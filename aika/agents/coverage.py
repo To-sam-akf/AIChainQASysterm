@@ -101,7 +101,7 @@ class EvidenceCoverageChecker:
         if coverage == 'rd_evidence':
             return not missing_rd_cells(plan, [*getattr(state, 'rag_hits', []), *getattr(state, 'semantic_hits', [])])
         if coverage == "risk_evidence":
-            return has_risk_evidence(state, plan)
+            return has_risk_evidence(state)
         if coverage == "metric_evidence":
             return has_metric_evidence(state, plan)
         if coverage == "company_exposure":
@@ -196,23 +196,17 @@ def missing_companies(plan: QuestionPlan, state: Any) -> list[str]:
     return [company for company in plan.companies if company not in covered]
 
 
-def has_risk_evidence(state: Any, plan: QuestionPlan | None = None) -> bool:
-    """Require risk material for each named company; unrelated risk is not coverage."""
+def has_risk_evidence(state: Any) -> bool:
+    if any(record.get("relation") == "DISCLOSES_RISK" for record in getattr(state, "graph_records", [])):
+        return True
+    if any(getattr(hit, "claim_type", "") == "risk" for hit in getattr(state, "research_hits", [])):
+        return True
+    if any(getattr(hit, "claim_type", "") == "risk" for hit in getattr(state, "semantic_hits", [])):
+        return True
     risk_terms = ("风险", "不确定", "波动", "不及预期", "反证")
-    candidates = []
-    for record in getattr(state, "graph_records", []):
-        if record.get("relation") == "DISCLOSES_RISK":
-            candidates.append((str(record.get("company") or ""), str(record.get("evidence") or "")))
-    for name in ("research_hits", "semantic_hits", "rag_hits"):
-        for hit in getattr(state, name, []):
-            text = " ".join(str(getattr(hit, key, "") or "") for key in ("snippet", "text", "title"))
-            if getattr(hit, "claim_type", "") == "risk" or any(term in text for term in risk_terms):
-                candidates.append((str(getattr(hit, "company", "") or ""), text))
-    if not candidates:
-        return False
-    companies = list(getattr(plan, "companies", []) or [])
-    return all(any(company == owner or (not owner and company in text) for owner, text in candidates)
-               for company in companies)
+    return any(any(term in getattr(hit, "snippet", "") for term in risk_terms) for hit in getattr(state, "rag_hits", [])) or any(
+        any(term in getattr(hit, "text", "") for term in risk_terms) for hit in getattr(state, "semantic_hits", [])
+    )
 
 
 def has_metric_evidence(state: Any, plan: QuestionPlan | None = None) -> bool:

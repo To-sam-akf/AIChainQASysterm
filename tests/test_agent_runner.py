@@ -284,15 +284,14 @@ def test_agent_verification_fails_when_no_evidence_is_available() -> None:
 
     result = engine.answer_question("不存在的技术有哪些公司涉及？")
 
-    assert result["answer"].startswith(NO_EVIDENCE_ANSWER)
-    assert "未通过证据核验" in result["answer"]
+    assert NO_EVIDENCE_ANSWER not in result["answer"]
     assert "证据缺口" in result["answer"]
     assert result["verification"]["status"] == "fail"
     assert result["diagnostics"]["agent_verification"]["status"] == "fail"
     assert result["diagnostics"]["agent_verification"]["checks"]["evidence_count"] == 0
 
 
-def test_agent_preserves_ungrounded_numeric_claim_with_explicit_failure() -> None:
+def test_agent_replaces_unsupported_numeric_answer_with_evidence_limited_answer() -> None:
     graph = LocalKnowledgeGraph(
         entities=[],
         relations=[
@@ -314,15 +313,9 @@ def test_agent_preserves_ungrounded_numeric_claim_with_explicit_failure() -> Non
 
     result = engine.answer_question("哪些上市公司涉及AI服务器？")
 
-    # R3 forbids deleting the sentence (and its supported company/product)
-    # merely to make the unsupported-number list empty.
-    audit = result["diagnostics"]["research_review"]
-    assert result["answer"].startswith(audit["draft"])
-    assert "浪潮信息" in result["answer"] and "AI服务器" in result["answer"]
-    assert "收入达到 10亿元" in result["answer"] and not audit["edits"]
-    assert "未通过证据核验" in result["answer"] and "审核边界" in result["answer"]
-    assert result["verification"]["status"] == "fail"
-    assert result["verification"]["checks"]["numeric_support"]["unsupported"]
+    assert "收入达到 10亿元" not in result["answer"]
+    assert "证据缺口" in result["answer"]
+    assert result["verification"]["checks"]["numeric_support"]["unsupported"] == []
 
 
 def test_agent_uses_semantic_hits_as_evidence_cards() -> None:

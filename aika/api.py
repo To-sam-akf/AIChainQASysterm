@@ -19,6 +19,8 @@ from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Response,
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
+from aika.agents.research_agent import ResearchAgent
+from aika.agents.store import AgentTaskNotFoundError, AgentTaskStore, InvalidAgentTaskError
 from aika.conversation_store import (
     ConversationConflictError,
     ConversationNotFoundError,
@@ -29,8 +31,10 @@ from aika.conversation_store import (
     conversation_markdown,
     conversation_messages_from_turns,
 )
+from aika.curated_graph import DEFAULT_CURATED_DIR
 from aika.eval.feedback import FeedbackStore, InvalidFeedbackError
-from aika.frontend_data import DEFAULT_WEB_GRAPH_DIR, LocalKnowledgeGraph, RELATION_LABELS, render_svg_graph, subgraph_edges
+from aika.eval.store import EvalRunNotFoundError, EvalRunStore, InvalidEvalRunError
+from aika.frontend_data import LocalKnowledgeGraph, RELATION_LABELS, render_svg_graph, subgraph_edges
 from aika.llm_client import load_dotenv
 from aika.qa_engine import QAEngine, normalize_agent_max_steps, normalize_agent_runner
 from aika.research_claims import normalize_claim_review
@@ -80,6 +84,13 @@ class KnowledgeUpdateRequest(BaseModel):
     tags: list[str] = []
     topic: str = ""
     company: str = ""
+
+
+class AgentTaskCreateRequest(BaseModel):
+    task_type: str = "research_brief"
+    goal: str
+    thinking_enabled: bool | None = None
+    reasoning_effort: str | None = None
 
 
 class ClaimReviewRequest(BaseModel):
@@ -154,6 +165,16 @@ def _cached_conversation_store() -> ConversationStore:
 
 
 @lru_cache(maxsize=1)
+def _cached_agent_task_store() -> AgentTaskStore:
+    return AgentTaskStore(Path(os.getenv("AGENT_TASK_DIR", "data/agent_tasks")))
+
+
+@lru_cache(maxsize=1)
+def _cached_eval_run_store() -> EvalRunStore:
+    return EvalRunStore(Path(os.getenv("EVAL_RUN_DIR", "data/eval_runs")))
+
+
+@lru_cache(maxsize=1)
 def _cached_feedback_store() -> FeedbackStore:
     return FeedbackStore(Path(os.getenv("FEEDBACK_DIR", "data/feedback")))
 
@@ -165,7 +186,7 @@ def _cached_qa_engine() -> QAEngine:
 
 @lru_cache(maxsize=1)
 def _cached_knowledge_graph() -> LocalKnowledgeGraph:
-    data_dir = Path(os.getenv("KG_DATA_DIR", str(DEFAULT_WEB_GRAPH_DIR)))
+    data_dir = Path(os.getenv("KG_DATA_DIR", str(DEFAULT_CURATED_DIR)))
     if not (data_dir / "entities.csv").exists() or not (data_dir / "relations.csv").exists():
         return LocalKnowledgeGraph.from_csvs()
     return LocalKnowledgeGraph.from_dir(data_dir)
@@ -173,6 +194,14 @@ def _cached_knowledge_graph() -> LocalKnowledgeGraph:
 
 async def get_conversation_store() -> ConversationStore:
     return _cached_conversation_store()
+
+
+async def get_agent_task_store() -> AgentTaskStore:
+    return _cached_agent_task_store()
+
+
+async def get_eval_run_store() -> EvalRunStore:
+    return _cached_eval_run_store()
 
 
 async def get_feedback_store() -> FeedbackStore:
@@ -272,8 +301,6 @@ def redact_deleted_sources(conversation: dict[str, Any]) -> dict[str, Any]:
     encoded = json.dumps(conversation, ensure_ascii=False)
     ids = set(re.findall(r"knowledge:([0-9a-f]{32}):", encoded))
     ids.update(re.findall(r'"(?:document_id|report_id)": "([0-9a-f]{32})"', encoded))
-    for documents in re.findall(r'"source_documents":\s*\[([^\]]*)\]', encoded):
-        ids.update(re.findall(r'"([0-9a-f]{32})"', documents))
     if not ids:
         return conversation
     service = knowledge_base()
@@ -285,26 +312,11 @@ def redact_deleted_sources(conversation: dict[str, Any]) -> dict[str, Any]:
     result = copy.deepcopy(conversation)
     for turn in result.get("turns", []):
         excerpts: set[str] = set()
-        review_source_deleted = False
-        turn_has_deleted_source = any(item in json.dumps(turn, ensure_ascii=False) for item in deleted)
         def scrub(value):
-            nonlocal review_source_deleted
             if isinstance(value, list):
                 return [scrub(item) for item in value]
             if not isinstance(value, dict):
                 return value
-            review = value.get("research_review")
-            if isinstance(review, dict) and turn_has_deleted_source:
-                review_source_deleted = True
-                # Drafts, local edits and short quotes can paraphrase or contain
-                # only part of an excerpt. Removing the complete audit body is
-                # safer than exact-string replacement of the full source text.
-                value["research_review"] = {
-                    "schema_version": review.get("schema_version"), "status": "warn",
-                    "source_deleted": True, "limitations": ["来源已删除"],
-                    "draft": "[来源已删除]", "final": "[来源已删除]",
-                    "rounds": [], "edits": [], "evidence": [], "counter_searches": [],
-                }
             ref = str(value.get("semantic_ref_id") or value.get("chunk_id") or "")
             doc_id = str(value.get("document_id") or value.get("report_id") or "")
             if doc_id in deleted or any(ref.startswith(f"knowledge:{item}:") for item in deleted):
@@ -318,30 +330,6 @@ def redact_deleted_sources(conversation: dict[str, Any]) -> dict[str, Any]:
         scrubbed = scrub(turn)
         turn.clear()
         turn.update(scrubbed)
-        if review_source_deleted or turn_has_deleted_source:
-            # The visible answer and replay events are copies of the audit's
-            # final artifact; exact full-source matching misses paraphrases.
-            def scrub_answer_copies(value):
-                if isinstance(value, list):
-                    for item in value:
-                        scrub_answer_copies(item)
-                elif isinstance(value, dict):
-                    # Rule snapshots contain short/paraphrased conflict quotes
-                    # without source IDs. The same-turn dependency is the only
-                    # reliable association for legacy and budget-omitted sources.
-                    for key in ("verification", "agent_verification", "initial_verification", "final_verification"):
-                        if isinstance(value.get(key), dict):
-                            value[key] = {"status": "warn", "source_deleted": True,
-                                          "checks": {}, "conflict_groups": [],
-                                          "evidence_gaps": [{"gap": "来源已删除"}]}
-                    for key in ("answer", "reasoning_content"):
-                        if isinstance(value.get(key), str):
-                            value[key] = "[来源已删除]"
-                    if value.get("type") == "answer_delta":
-                        value["content"] = "[来源已删除]"
-                    for item in value.values():
-                        scrub_answer_copies(item)
-            scrub_answer_copies(turn)
         if excerpts:
             for event in turn.get("events", []):
                 if event.get("type") == "answer_delta":
@@ -349,7 +337,7 @@ def redact_deleted_sources(conversation: dict[str, Any]) -> dict[str, Any]:
         for excerpt in sorted(excerpts, key=len, reverse=True):
             if excerpt:
                 turn["answer"] = str(turn.get("answer") or "").replace(excerpt, "[来源已删除]")
-                if isinstance(turn.get("result", {}).get("answer"), str):
+                if isinstance(turn["result"].get("answer"), str):
                     turn["result"]["answer"] = turn["result"]["answer"].replace(excerpt, "[来源已删除]")
     return result
 
@@ -372,6 +360,22 @@ def http_error_from_store(exc: Exception) -> HTTPException:
     return HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(exc))
 
 
+def http_error_from_agent_store(exc: Exception) -> HTTPException:
+    if isinstance(exc, AgentTaskNotFoundError):
+        return HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Agent task not found")
+    if isinstance(exc, InvalidAgentTaskError):
+        return HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc))
+    return HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(exc))
+
+
+def http_error_from_eval_store(exc: Exception) -> HTTPException:
+    if isinstance(exc, EvalRunNotFoundError):
+        return HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Eval run not found")
+    if isinstance(exc, InvalidEvalRunError):
+        return HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc))
+    return HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(exc))
+
+
 def http_error_from_feedback_store(exc: Exception) -> HTTPException:
     if isinstance(exc, InvalidFeedbackError):
         return HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc))
@@ -386,6 +390,108 @@ def public_stream_payload(event: dict[str, Any]) -> dict[str, Any]:
     payload = dict(event)
     payload.pop("type", None)
     return payload
+
+
+def agent_task_markdown(task: dict[str, Any]) -> str:
+    final_outputs = task.get("final_outputs") if isinstance(task.get("final_outputs"), dict) else {}
+    research_outputs = task.get("research_outputs") if isinstance(task.get("research_outputs"), dict) else {}
+    report = research_outputs.get("report") if isinstance(research_outputs, dict) else {}
+    if not isinstance(report, dict):
+        report = {}
+    title = str(final_outputs.get("report_title") or report.get("title") or task.get("title") or "Agent 研究任务")
+    report_markdown = str(final_outputs.get("report_markdown") or report.get("markdown") or final_outputs.get("qa_answer") or "")
+    task_type = str(final_outputs.get("task_type") or task.get("task_type") or "")
+    task_label = str(final_outputs.get("task_label") or task_type or "Agent 任务")
+    lines = [
+        f"# {title}",
+        "",
+        f"- 任务 ID：{task.get('task_id', '')}",
+        f"- 任务类型：{task_label}（{task_type}）",
+        f"- 状态：{task.get('status', '')}",
+        f"- 用户目标：{task.get('goal', '')}",
+        f"- 更新时间：{task.get('updated_at', '')}",
+        "",
+    ]
+    task_outputs = research_outputs.get("task_outputs") if isinstance(research_outputs, dict) else {}
+    task_output_markdown = agent_task_outputs_markdown(task_outputs if isinstance(task_outputs, dict) else {})
+    if task_output_markdown:
+        lines.extend([task_output_markdown, ""])
+    if report_markdown:
+        lines.extend([report_markdown, ""])
+    gaps = research_outputs.get("evidence_gaps") if isinstance(research_outputs, dict) else []
+    if isinstance(gaps, list) and gaps:
+        lines.extend(["## 证据缺口", ""])
+        for gap in gaps:
+            if isinstance(gap, dict):
+                lines.append(f"- {gap.get('gap', '')}（{gap.get('priority', '')}）")
+        lines.append("")
+    return "\n".join(lines)
+
+
+def agent_task_outputs_markdown(task_outputs: dict[str, Any]) -> str:
+    if not task_outputs:
+        return ""
+    schema_type = str(task_outputs.get("schema_type") or "")
+    lines = ["## 任务结构化输出", "", f"- Schema：{schema_type or 'unknown'}", ""]
+    title_map = {
+        "compare_table": "公司对比表",
+        "common_drivers": "共同驱动",
+        "differences": "差异点",
+        "risk_differences": "风险差异",
+        "profile": "公司画像",
+        "business_position": "业务卡位",
+        "technology_products": "产品/技术",
+        "indicators": "指标证据",
+        "risks": "风险",
+        "risk_checklist": "风险清单",
+        "counter_evidence": "反证/边界",
+        "follow_up_indicators": "跟踪指标",
+        "evidence_gaps": "证据缺口",
+        "missing_companies": "缺失公司证据",
+        "missing_metrics": "缺失指标证据",
+        "missing_risks": "缺失风险证据",
+        "suggested_sources": "建议补充来源",
+        "evidence_index": "证据索引",
+    }
+    for key, title in title_map.items():
+        value = task_outputs.get(key)
+        block = markdown_value_preview(value)
+        if block:
+            lines.extend([f"### {title}", "", block, ""])
+    return "\n".join(lines).strip()
+
+
+def markdown_value_preview(value: Any) -> str:
+    if isinstance(value, dict):
+        rows = value.get("rows")
+        if isinstance(rows, list):
+            return markdown_value_preview(rows)
+        items = [(str(key), str(item)) for key, item in value.items() if item not in (None, "", [], {})]
+        return "\n".join(f"- {key}：{item}" for key, item in items[:8])
+    if isinstance(value, list):
+        lines: list[str] = []
+        for item in value[:8]:
+            if isinstance(item, dict):
+                text = str(
+                    item.get("gap")
+                    or item.get("risk")
+                    or item.get("risks")
+                    or item.get("evidence")
+                    or item.get("indicator")
+                    or item.get("business_position")
+                    or item.get("suggested_source")
+                    or item.get("company")
+                    or item.get("scope")
+                    or item
+                )
+                extra = str(item.get("citation_id") or item.get("priority") or "")
+                lines.append(f"- {text}" + (f"（{extra}）" if extra else ""))
+            elif item:
+                lines.append(f"- {item}")
+        return "\n".join(lines)
+    if isinstance(value, str):
+        return value
+    return ""
 
 
 router = APIRouter(prefix="/api")
@@ -449,6 +555,25 @@ async def api_examples() -> dict[str, list[str]]:
     return {"examples": EXAMPLE_QUESTIONS}
 
 
+@router.get("/eval/runs")
+async def list_eval_runs(
+    limit: int = Query(20, ge=1, le=200),
+    store: EvalRunStore = Depends(get_eval_run_store),
+) -> dict[str, Any]:
+    return {"runs": store.list(limit=limit)}
+
+
+@router.get("/eval/runs/{run_id}")
+async def get_eval_run(
+    run_id: str,
+    store: EvalRunStore = Depends(get_eval_run_store),
+) -> dict[str, Any]:
+    try:
+        return store.get(run_id)
+    except Exception as exc:
+        raise http_error_from_eval_store(exc) from exc
+
+
 @router.get("/feedback")
 async def list_feedback(
     limit: int = Query(100, ge=1, le=500),
@@ -467,6 +592,80 @@ async def create_feedback(
     except Exception as exc:
         raise http_error_from_feedback_store(exc) from exc
     return {"feedback": feedback}
+
+
+@router.get("/agent/tasks")
+async def list_agent_tasks(
+    limit: int = Query(50, ge=1, le=200),
+    store: AgentTaskStore = Depends(get_agent_task_store),
+) -> dict[str, Any]:
+    return {"tasks": store.list(limit=limit)}
+
+
+@router.post("/agent/tasks", status_code=status.HTTP_201_CREATED)
+async def create_agent_task(
+    request: AgentTaskCreateRequest,
+    store: AgentTaskStore = Depends(get_agent_task_store),
+    engine: QAEngine = Depends(get_qa_engine),
+) -> dict[str, Any]:
+    goal = request.goal.strip()
+    if not goal:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Agent task goal cannot be empty")
+    if request.reasoning_effort and request.reasoning_effort not in REASONING_EFFORTS:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid reasoning effort")
+
+    thinking_enabled = default_thinking_enabled() if request.thinking_enabled is None else request.thinking_enabled
+    reasoning_effort = request.reasoning_effort or (default_reasoning_effort() if thinking_enabled else "")
+    try:
+        task = ResearchAgent(engine, store).run(
+            task_type=request.task_type,
+            goal=goal,
+            thinking_enabled=thinking_enabled,
+            reasoning_effort=reasoning_effort or None,
+        )
+    except Exception as exc:
+        raise http_error_from_agent_store(exc) from exc
+    return {"task": task}
+
+
+@router.get("/agent/tasks/{task_id}")
+async def get_agent_task(
+    task_id: str,
+    store: AgentTaskStore = Depends(get_agent_task_store),
+) -> dict[str, Any]:
+    try:
+        return store.get(task_id)
+    except Exception as exc:
+        raise http_error_from_agent_store(exc) from exc
+
+
+@router.get("/agent/tasks/{task_id}/export")
+async def export_agent_task(
+    task_id: str,
+    format: str = Query("md", pattern="^(md|json)$"),
+    store: AgentTaskStore = Depends(get_agent_task_store),
+) -> Response:
+    try:
+        task = store.get(task_id)
+    except Exception as exc:
+        raise http_error_from_agent_store(exc) from exc
+    fmt = format.casefold()
+    safe_title = str(task.get("title") or task_id).strip() or task_id
+    safe_title = "".join(char if char.isalnum() or char in "._-\u4e00-\u9fff" else "_" for char in safe_title).strip("_")
+    safe_title = safe_title or task_id
+    if fmt == "json":
+        content = json.dumps(task, ensure_ascii=False, indent=2)
+        filename = f"{safe_title}.json"
+        media_type = "application/json; charset=utf-8"
+    else:
+        content = agent_task_markdown(task)
+        filename = f"{safe_title}.md"
+        media_type = "text/markdown; charset=utf-8"
+    ascii_fallback = "agent_task.md" if fmt == "md" else "agent_task.json"
+    headers = {
+        "Content-Disposition": f"attachment; filename={ascii_fallback}; filename*=UTF-8''{quote(filename)}"
+    }
+    return Response(content=content, media_type=media_type, headers=headers)
 
 
 @router.get("/conversations")

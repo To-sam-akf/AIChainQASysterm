@@ -1,10 +1,47 @@
-"""Validate feature inventory and the separate lightweight task lifecycle."""
+"""Validate the feature/task inventory with the lightweight Harness V2 rules.
+
+Only constraints that carry real risk are checked:
+
+- IDs are nonempty and globally unique;
+- dependencies exist and do not form a cycle (per collection);
+- status is one of the known values;
+- a blocked item names its blocker, a done task points at evidence;
+- a task in progress or done has all its task dependencies done;
+- an optional ``risk_mode`` is one of explore/standard/strict.
+
+Stage contracts, WIP limits and transition histories are deliberately not
+enforced: they added process without protecting delivery.
+"""
 import json
 import sys
 from pathlib import Path
 
-TRANSITIONS = {'planned': {'in_progress', 'blocked'}, 'in_progress': {'done', 'blocked'},
-               'blocked': {'planned', 'in_progress'}, 'done': set()}
+STATUSES = {'planned', 'in_progress', 'done', 'blocked'}
+RISK_MODES = {'explore', 'standard', 'strict'}
+
+
+def dependency_errors(label, lookup):
+    errors = []
+    visiting, visited = set(), set()
+
+    def visit(node):
+        if node in visiting:
+            errors.append(f'{label} dependency cycle: {node}')
+            return
+        if node in visited:
+            return
+        visiting.add(node)
+        for dep in lookup[node].get('dependencies', []):
+            if dep not in lookup:
+                errors.append(f'{label} {node}: unknown dependency {dep}')
+            else:
+                visit(dep)
+        visiting.remove(node)
+        visited.add(node)
+
+    for node in lookup:
+        visit(node)
+    return errors
 
 
 def validate(data):
@@ -15,42 +52,20 @@ def validate(data):
     if any(not isinstance(i, str) or not i for i in ids) or len(ids) != len(set(ids)):
         errors.append('IDs must be nonempty and globally unique')
     for label, items in [('feature', features), ('task', tasks)]:
-        lookup = {item.get('id'): item for item in items}
-        visiting, visited = set(), set()
-        def visit(node):
-            if node in visiting:
-                errors.append(f'{label} dependency cycle: {node}')
-                return
-            if node in visited:
-                return
-            visiting.add(node)
-            for dep in lookup[node].get('dependencies', []):
-                if dep not in lookup:
-                    errors.append(f'{label} {node}: unknown dependency {dep}')
-                else:
-                    visit(dep)
-            visiting.remove(node)
-            visited.add(node)
-        for node in lookup:
-            visit(node)
-    if sum(t.get('status') == 'in_progress' for t in tasks) > 1:
-        errors.append('WIP exceeds one')
+        errors.extend(dependency_errors(label, {item.get('id'): item for item in items}))
     task_by_id = {t.get('id'): t for t in tasks}
     for task in tasks:
         ident, status = task.get('id'), task.get('status')
-        history = task.get('history', [])
-        if not history or history[0] != 'planned' or history[-1] != status:
-            errors.append(f'{ident}: invalid history')
-        if any(b not in TRANSITIONS.get(a, set()) for a, b in zip(history, history[1:])):
-            errors.append(f'{ident}: illegal transition')
-        if status not in TRANSITIONS:
-            errors.append(f'{ident}: invalid status')
-        if not str(task.get('acceptance_contract', '')).strip():
-            errors.append(f'{ident}: missing acceptance contract')
+        if status not in STATUSES:
+            errors.append(f'{ident}: invalid status {status!r}')
+            continue
+        mode = task.get('risk_mode')
+        if mode is not None and mode not in RISK_MODES:
+            errors.append(f'{ident}: invalid risk_mode {mode!r}')
         if status == 'blocked' and not str(task.get('blocker', '')).strip():
             errors.append(f'{ident}: missing blocker')
-        if status == 'done' and (not str(task.get('evidence', '')).strip() or not str(task.get('verification_command', '')).strip()):
-            errors.append(f'{ident}: missing acceptance evidence')
+        if status == 'done' and not str(task.get('evidence', '')).strip():
+            errors.append(f'{ident}: missing evidence')
         if status in {'in_progress', 'done'}:
             for dep in task.get('dependencies', []):
                 if dep in task_by_id and task_by_id[dep].get('status') != 'done':

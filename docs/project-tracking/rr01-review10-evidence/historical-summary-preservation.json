@@ -1,6 +1,0 @@
-{
-  "corrections": [
-    "> **2026-11-29 A1更正：** 本历史报告的smoke摘要“QA 3 pass/2 warn”有误；[原始日志](rr01-fix-evidence/eval-smoke.log)实际为 **QA 1 pass、4 warn、0 fail，overall_score=0.7093**，Agent2/2、demo completed。下文历史摘要保留用于审计，不再作为当前结果；这不是从3/2退化。逐份JSON核对见[更正证据](rr01-fix02-evidence/historical-smoke-audit.json)。后续修复交付见[RR-01-FIX-02.md](RR-01-FIX-02.md)，独立复审02的FAIL结论保留。"
-  ],
-  "old_wrong_summary_retained": true
-}

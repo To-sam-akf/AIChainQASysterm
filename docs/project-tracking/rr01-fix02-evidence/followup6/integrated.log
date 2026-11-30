@@ -1,1 +1,0 @@
-{"probe": "actual_langgraph_result_and_roles_redaction", "contract": "PASS", "counter_searches": [{"query": "浪潮信息 浪潮信息未来产品风险？ 风险 反证 不及预期 替代 约束", "company": "浪潮信息", "status": "completed", "hits": 1, "elapsed_ms": 0.09}], "initial_status": "pass", "final_status": "warn", "review_scrubbed": true, "answer_scrubbed": true, "leaked_paths": [], "llm_calls": {"total": 0}}

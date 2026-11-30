@@ -6,6 +6,13 @@ cd "$TASK_ROOT"
 python_ready() { [[ -x .venv/bin/python ]] || { echo '缺少 Python 环境：执行 init.sh setup 或参照 README。' >&2; exit 1; }; }
 frontend_ready() { [[ -d web/node_modules ]] || { echo '缺少前端依赖：执行 init.sh setup 或参照 README。' >&2; exit 1; }; }
 offline() { env TEST_DATABASE_URL='' DATABASE_URL='' LLM_API_KEY='' EMBEDDING_MODEL='' QA_DISABLE_POSTGRES=true QA_GRAPH_BACKEND=csv "$@"; }
+directed_tests() {
+  offline .venv/bin/python -m pytest -q tests/test_conversation_roles.py tests/test_conversation_store.py \
+    tests/test_api.py tests/test_centralized_multi_agent.py tests/test_dynamic_knowledge.py
+}
+web_changed() {
+  [[ -n "$(git status --porcelain -- web)" ]]
+}
 smoke() {
   python_ready
   local out
@@ -20,7 +27,7 @@ case "${1:-status}" in
     git status --short --branch
     git log -3 --oneline
     [[ ! -x .venv/bin/python ]] || .venv/bin/python --version
-    echo '上下文：AGENTS.md；当前状态：docs/project-tracking/HANDOFF.md'
+    echo '核心规则：AGENTS.md；最新状态：docs/project-tracking/HANDOFF.md（含当前模式与阻断）'
     ;;
   setup)
     command -v uv >/dev/null || { echo '缺少 uv' >&2; exit 1; }
@@ -35,13 +42,13 @@ case "${1:-status}" in
     ;;
   task-gate) python_ready; .venv/bin/python docs/project-tracking/task_gate.py ;;
   check)
-    python_ready; frontend_ready
+    python_ready
     "$0" task-gate
-    offline .venv/bin/python -m pytest -q tests/test_conversation_roles.py tests/test_conversation_store.py tests/test_api.py tests/test_centralized_multi_agent.py tests/test_dynamic_knowledge.py
-    npm --prefix web run lint
-    npm --prefix web run build
     git diff --check
+    directed_tests
+    if web_changed; then "$0" web-check; else echo 'web/ 无改动，跳过前端 lint/build。'; fi
     ;;
+  web-check) frontend_ready; npm --prefix web run lint; npm --prefix web run build ;;
   test)
     python_ready
     echo '运行全部 pytest；建议在含 Git 元数据、隔离环境变量和个人数据的副本中执行。'
@@ -61,11 +68,10 @@ case "${1:-status}" in
     offline .venv/bin/python main.py eval --suite qa --offline --report-dir "$out/eval" --json
     offline .venv/bin/python main.py eval --suite agent --offline --task-dir "$out/agent" --json
     ;;
-  verify-task) "$0" check; "$0" eval-smoke ;;
   offline-api)
     python_ready
     exec env QA_DISABLE_POSTGRES=true QA_GRAPH_BACKEND=csv LLM_API_KEY=replace-me .venv/bin/python main.py api --host 127.0.0.1 --port 8000
     ;;
   web) frontend_ready; (cd web && exec npm run dev -- --host 127.0.0.1) ;;
-  *) echo '用法：init.sh [status|setup|doctor|check|test|e2e|eval-smoke|eval-full|verify-task|task-gate|offline-api|web]' >&2; exit 2 ;;
+  *) echo '用法：init.sh [status|setup|doctor|check|web-check|test|e2e|eval-smoke|eval-full|task-gate|offline-api|web]' >&2; exit 2 ;;
 esac

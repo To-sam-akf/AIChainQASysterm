@@ -66,7 +66,7 @@ def source_snapshot(directory: Path) -> dict[str, Any]:
             path = ROOT_DIR / name
             if not name or not path.is_file() or path.is_symlink():
                 continue
-            if name.startswith("data/") and not name.startswith(("data/eval/", "data/verified/", "data/curated_merged/", "data/metadata/")):
+            if name.startswith("data/") and not name.startswith(("data/eval/", "data/verified/", "data/curated/", "data/metadata/")):
                 continue
             if any(part in {".env", ".git", "node_modules", ".venv"} for part in path.relative_to(ROOT_DIR).parts):
                 continue

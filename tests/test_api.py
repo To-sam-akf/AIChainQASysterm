@@ -6,13 +6,17 @@ import pytest
 
 from aika.api import (
     app,
+    get_agent_task_store,
     get_conversation_store,
+    get_eval_run_store,
     get_feedback_store,
     get_knowledge_graph,
     get_qa_engine,
 )
+from aika.agents.store import AgentTaskStore
 from aika.conversation_store import ConversationStore
 from aika.eval.feedback import FeedbackStore
+from aika.eval.store import EvalRunStore
 from aika.frontend_data import LocalKnowledgeGraph
 from aika.research_claims import ResearchMemory
 
@@ -117,6 +121,12 @@ def make_test_client(tmp_path: Path, engine: FakeEngine) -> httpx.AsyncClient:
     async def override_store() -> ConversationStore:
         return ConversationStore(tmp_path)
 
+    async def override_agent_store() -> AgentTaskStore:
+        return AgentTaskStore(tmp_path / "agent_tasks")
+
+    async def override_eval_run_store() -> EvalRunStore:
+        return EvalRunStore(tmp_path / "eval_runs")
+
     async def override_feedback_store() -> FeedbackStore:
         return FeedbackStore(tmp_path / "feedback")
 
@@ -127,6 +137,8 @@ def make_test_client(tmp_path: Path, engine: FakeEngine) -> httpx.AsyncClient:
         return graph
 
     app.dependency_overrides[get_conversation_store] = override_store
+    app.dependency_overrides[get_agent_task_store] = override_agent_store
+    app.dependency_overrides[get_eval_run_store] = override_eval_run_store
     app.dependency_overrides[get_feedback_store] = override_feedback_store
     app.dependency_overrides[get_qa_engine] = override_engine
     app.dependency_overrides[get_knowledge_graph] = override_graph
@@ -237,22 +249,29 @@ async def test_api_status_and_graph_endpoints(tmp_path: Path) -> None:
 
 
 @pytest.mark.anyio
-async def test_removed_task_and_eval_endpoints(tmp_path: Path) -> None:
-    client = make_test_client(tmp_path, FakeEngine())
-    try:
-        assert (await client.get("/api/agent/tasks")).status_code == 404
-        assert (await client.post("/api/agent/tasks", json={"goal": "液冷"})).status_code == 404
-        assert (await client.get("/api/eval/runs")).status_code == 404
-    finally:
-        await client.aclose()
-        app.dependency_overrides.clear()
-
-
-@pytest.mark.anyio
-async def test_api_feedback_endpoints(tmp_path: Path) -> None:
+async def test_api_eval_runs_and_feedback_endpoints(tmp_path: Path) -> None:
     engine = FakeEngine()
+    EvalRunStore(tmp_path / "eval_runs").save(
+        {
+            "run_id": "eval_api_test",
+            "created_at": "2026-01-01T00:00:00",
+            "dataset": {"name": "qa_benchmark_v1.jsonl", "hash": "abc123"},
+            "summary": {
+                "cases": 1,
+                "passed": 1,
+                "failed": 0,
+                "overall_score": 0.9,
+                "metrics": {"claim_recall@k": 1.0, "evidence_precision@k": 0.8},
+            },
+            "category_scores": [],
+            "failed_examples": [],
+            "results": [{"case_id": "case_1"}],
+        }
+    )
     client = make_test_client(tmp_path, engine)
     try:
+        listed_runs = await client.get("/api/eval/runs")
+        fetched_run = await client.get("/api/eval/runs/eval_api_test")
         feedback = await client.post(
             "/api/feedback",
             json={
@@ -274,10 +293,59 @@ async def test_api_feedback_endpoints(tmp_path: Path) -> None:
             json={"question": "液冷有哪些证据？", "citation_ids": []},
         )
 
+        assert listed_runs.status_code == 200
+        assert listed_runs.json()["runs"][0]["run_id"] == "eval_api_test"
+        assert fetched_run.status_code == 200
+        assert fetched_run.json()["results"][0]["case_id"] == "case_1"
         assert feedback.status_code == 201
         assert feedback.json()["feedback"]["human_score"] == 5
         assert listed_feedback.json()["feedback"][0]["citation_ids"] == ["E1"]
         assert invalid_feedback.status_code == 400
+    finally:
+        await client.aclose()
+        app.dependency_overrides.clear()
+
+
+@pytest.mark.anyio
+async def test_api_agent_task_lifecycle_and_export(tmp_path: Path) -> None:
+    engine = FakeEngine()
+    client = make_test_client(tmp_path, engine)
+    try:
+        task_types = ["research_brief", "company_compare", "company_profile", "risk_review", "evidence_gap_audit"]
+        tasks = []
+        for task_type in task_types:
+            created = await client.post(
+                "/api/agent/tasks",
+                json={"task_type": task_type, "goal": f"{task_type} 液冷产业链", "thinking_enabled": False},
+            )
+            assert created.status_code == 201
+            task = created.json()["task"]
+            tasks.append(task)
+            assert task["status"] == "completed"
+            assert task["task_type"] == task_type
+            assert task["final_outputs"]["task_type"] == task_type
+            assert task["research_outputs"]["task_outputs"]["schema_type"] == task_type
+            assert task["final_outputs"]["report_title"] == "测试投研简报"
+            assert task["final_outputs"]["evidence_gap_count"] == 1
+            assert task["final_outputs"]["verification_status"] == "warn"
+            assert task["final_outputs"]["conflict_group_count"] == 1
+        task = tasks[0]
+        assert "投研简报" in engine.calls[0]["question"]
+
+        listed = await client.get("/api/agent/tasks")
+        assert listed.status_code == 200
+        assert listed.json()["tasks"][0]["task_id"] in {item["task_id"] for item in tasks}
+
+        fetched = await client.get(f"/api/agent/tasks/{task['task_id']}")
+        assert fetched.status_code == 200
+        assert fetched.json()["task_id"] == task["task_id"]
+
+        exported_md = await client.get(f"/api/agent/tasks/{task['task_id']}/export?format=md")
+        exported_json = await client.get(f"/api/agent/tasks/{task['task_id']}/export?format=json")
+        assert exported_md.status_code == 200
+        assert "测试投研简报" in exported_md.text
+        assert exported_json.status_code == 200
+        assert exported_json.json()["task_id"] == task["task_id"]
     finally:
         await client.aclose()
         app.dependency_overrides.clear()

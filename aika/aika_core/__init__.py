@@ -1,7 +1,7 @@
 """AIKA Core lightweight research library.
 
 This package exposes the service-free core used by CLI, MCP tools, and the web
-app. The default backend reads local CSV/JSONL artifacts from data/curated_merged.
+app. The default backend reads local CSV/JSONL artifacts from data/curated.
 """
 
 from __future__ import annotations

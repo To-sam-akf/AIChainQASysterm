@@ -220,7 +220,7 @@ class AgentTools:
             len,
         )
 
-    def search_rag(self, question: str, plan: QuestionPlan, *, top_k: int | None = None) -> tuple[list[RagHit], AgentToolCall]:
+    def search_rag(self, question: str, plan: QuestionPlan) -> tuple[list[RagHit], AgentToolCall]:
         """基于 RAG 索引进行语义检索，获取非结构化的文本证据。
 
         Args:
@@ -233,8 +233,7 @@ class AgentTools:
         return self._call(
             "search_rag",
             {"question": question[:160], "answer_type": plan.answer_type},
-            lambda: (self.engine._search_rag(question, plan, self.errors, top_k=top_k)
-                     if top_k is not None else self.engine._search_rag(question, plan, self.errors)),
+            lambda: self.engine._search_rag(question, plan, self.errors),
             len,
         )
 

@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT_DIR))
 
-from aika.curated_graph import DEFAULT_CURATED_DIR, SOURCE_CURATED_DIR
+from aika.curated_graph import CURATED_RELATIONS_CSV, DEFAULT_CURATED_DIR
 from aika.llm_client import load_dotenv
 from aika.postgres_retrieval import PostgresRetrievalStore
 from aika.research_claims import build_research_artifacts
@@ -19,7 +19,7 @@ from aika.text_cleaner import CHUNKS_DIR
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Build professional research artifacts from curated KG relations.")
-    parser.add_argument("--relations", type=Path, default=SOURCE_CURATED_DIR / "relations.csv")
+    parser.add_argument("--relations", type=Path, default=CURATED_RELATIONS_CSV)
     parser.add_argument("--chunks-dir", type=Path, default=CHUNKS_DIR)
     parser.add_argument("--no-direct-claims", action="store_true", help="Only derive claims from curated KG relations.")
     return parser

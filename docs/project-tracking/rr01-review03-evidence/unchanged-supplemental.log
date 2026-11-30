@@ -1,6 +1,0 @@
-{"probe": "full_counter_set_rechecked_even_outside_model_pool", "contract": "PASS", "initial_status": "pass", "final_status": "warn", "rechecks": 1, "limitations": ["evidence_review_budget_exhausted"], "conflict_types": ["technical_route_conflict"]}
-Traceback (most recent call last):
-  File "/tmp/aika-rr01-review03-xhyvt_ec/repo/docs/project-tracking/rr01-review02-evidence/supplemental-probes.py", line 116, in <module>
-    leaked_paths=leaks, leaked_quote=turn['result']['verification']['conflict_groups'][0]['claim_b']['evidence'])
-                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
-IndexError: list index out of range
