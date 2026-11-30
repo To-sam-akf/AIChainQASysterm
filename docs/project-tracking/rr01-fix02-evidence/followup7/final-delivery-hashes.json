@@ -1,0 +1,22 @@
+{
+  "aika/api.py": "a0a9e5cb84ce86da8a05a3d04ed408b51077bc33e2e04a6e6b6d26deb9988aba",
+  "aika/agents/research_review.py": "ab8540fd0f6a436c1c71d22ce222e747fe44c0d951f22298b3626a4d5de7ab03",
+  "tests/test_rr01_review02_regressions.py": "579fbbfa6eda005d72722a79bc161b7703d7460cb37a22f4c6809150231c1ff1",
+  "tests/test_rr01_review03_regressions.py": "a637247265fcc8755be999a3dd158121e49d33838d3bf9193d77cf4f48ad5c06",
+  "tests/test_rr01_review04_regressions.py": "0cc8ef7621bf1a2c3fc02aea7d9e1ac6486f8571024ec96f3ab473efd7337b47",
+  "tests/test_rr01_review05_regressions.py": "6bd1c3ee97cb9e45149a2092f24f6f4fa141a8a5027023cefeb70413a980a953",
+  "tests/test_rr01_review06_regressions.py": "934e6459d003bf4e6d19480af09978cf364c912a4cb1aa1e0af2df9b98ec4c76",
+  "tests/test_rr01_review07_regressions.py": "d08dcb921a3041304afd8a3bd3e5aaa374a11b0e7b098893a7d4850804bfe000",
+  "tests/test_rr01_review08_regressions.py": "5d3da0718cf21ce03dcb71fe360a61ef556a3e50ef25d3069469c15869614171",
+  "tests/test_rr01_review09_regressions.py": "6be433dd0b421a5e70930171bed942335ade8e2fee296b93762493c971d7d4a5",
+  "docs/project-tracking/reviewer-completion-contract.md": "1f9ba618ad79e4e010f97da75a1d9420c2b897a9b2a5696c616fca6d9022011e",
+  "docs/project-tracking/RR-01-FIX.md": "e3b8591216416050f02100ed981958215d08bcaee8ac98e78f281358fdf39803",
+  "docs/project-tracking/RR-01-FIX-02.md": "ddb339667acde29bd49bf61a5d3f753e5f8394d9ecd8377b5becd5ced8008586",
+  "docs/project-tracking/RR-01-REVIEW-09.md": "0a12e7c974862a4ff361504411c91ec2e1fa87b3720aa081db3efb8e25542741",
+  "docs/project-tracking/RR-01-REVIEW-10.md": "e25a11408c4f06172d2cbaf2f611cec8752dbcea09152d41e80714517e3a83d0",
+  "docs/project-tracking/HANDOFF.md": "8539d928b321253ba9bc20ab2fe19e49b51cead10d55d5992a47628cb9b9109e",
+  "docs/project-tracking/PROGRESS.md": "0a5c6feab4db308ac33a36e2168d5137ff212783737fad8c263968ba6fe38997",
+  "docs/project-tracking/features.json": "eb7c054e0cfee5142fee6c3fde730e3041e539c3493cadc151a213c58b77bd27",
+  "docs/project-tracking/DECISIONS.md": "75572d395919d9b9f3c06e5b99db8ab92c8e230da9440c1ebbabaf6f7643125d",
+  "goldfish_review_report.md": "84ccde017dc7704aef8c1f215e0e457cc33c42704e4752cc56d9851c65748930"
+}

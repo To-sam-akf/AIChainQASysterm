@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT_DIR))
 
-from aika.curated_graph import DEFAULT_CURATED_DIR, build_curated_graph
+from aika.curated_graph import SOURCE_CURATED_DIR, build_curated_graph
 from aika.frontend_data import DEFAULT_ENTITIES_CSV, DEFAULT_RELATIONS_CSV
 from aika.llm_client import load_dotenv
 from aika.postgres_retrieval import PostgresRetrievalStore
@@ -22,7 +22,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Build curated professional KG CSVs from verified graph CSVs.")
     parser.add_argument("--entities", type=Path, default=DEFAULT_ENTITIES_CSV)
     parser.add_argument("--relations", type=Path, default=DEFAULT_RELATIONS_CSV)
-    parser.add_argument("--output-dir", type=Path, default=DEFAULT_CURATED_DIR)
+    parser.add_argument("--output-dir", type=Path, default=SOURCE_CURATED_DIR)
     return parser
 
 

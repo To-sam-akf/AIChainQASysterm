@@ -1,0 +1,86 @@
+{
+  "run_id": "experiment_20261123_215354_ca07ed1a",
+  "benchmark_sha256": "128adf1b70231e5f41c744da9cf5bda48a2c89ae5d24c06e7d50d5a9da679103",
+  "run_manifest_sha256": "f613ace59abc60b80d3d8a498d10189f8bb02d315f067b4c7785c158d919c88d",
+  "results_sha256": "e6e4d9dfcfe34c9efc185c81e91f35c15fe15978892bc1a535b1f5b537a914f5",
+  "score_sha256": "2d05c4af66ae9cf86dfcdba2636b5e6d95c779582aa5f90f15061a835bc97b8b",
+  "source_zip_sha256": "2de97c5d4d51c94a51a3736f2d718fb60d2625bab68527145272901873721f9c",
+  "answers": 80,
+  "points": 204,
+  "answer_hash_verified": 80,
+  "ef_pair_hash_and_id_verified": 20,
+  "scores": {
+    "A": {
+      "coverage_mean": 0.2208333333333333,
+      "answer_pending": 4,
+      "point_status": {
+        "missing": 37,
+        "correct": 12,
+        "incorrect": 2
+      },
+      "task": {
+        "unusable": 16,
+        "major_revision": 2,
+        "usable": 2
+      }
+    },
+    "B": {
+      "coverage_mean": 0.8333333333333333,
+      "answer_pending": 11,
+      "point_status": {
+        "incorrect": 2,
+        "missing": 9,
+        "correct": 40
+      },
+      "task": {
+        "unusable": 3,
+        "usable": 10,
+        "major_revision": 3,
+        "pending": 4
+      }
+    },
+    "E": {
+      "coverage_mean": 0.9833333333333332,
+      "answer_pending": 8,
+      "point_status": {
+        "correct": 48,
+        "missing": 3
+      },
+      "task": {
+        "usable": 13,
+        "pending": 4,
+        "major_revision": 1,
+        "minor_revision": 1,
+        "unusable": 1
+      }
+    },
+    "F": {
+      "coverage_mean": 0.9083333333333332,
+      "answer_pending": 7,
+      "point_status": {
+        "correct": 45,
+        "missing": 4,
+        "incorrect": 2
+      },
+      "task": {
+        "usable": 12,
+        "pending": 3,
+        "major_revision": 2,
+        "minor_revision": 1,
+        "unusable": 2
+      }
+    }
+  },
+  "ef_changed": [
+    "pilot_004",
+    "pilot_005",
+    "pilot_010",
+    "pilot_011",
+    "pilot_012",
+    "pilot_013",
+    "pilot_015",
+    "pilot_017"
+  ],
+  "ef_coverage_delta": -0.075,
+  "notes": "answer_sha256 是完整运行记录的 canonical JSON 哈希，不是最终答案纯文本哈希；pending 为答案级。"
+}

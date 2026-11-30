@@ -1,0 +1,50 @@
+--- before-review06-fix/aika/agents/research_review.py
++++ after-review06-fix/aika/agents/research_review.py
+@@ -195,8 +195,9 @@
+     "memory": r"GB|TB|MB",
+     "bandwidth": r"GB/s|Gb/s|Tb/s|Mbps|Gbps|Tbps",
+ }
+-DENOMINATOR_PREFIX = re.compile(r"(?:每(?:人|股|台|吨|户|件|套)|人均|户均|单价|单股)[^\d，,。；;！？?\n|]*$")
++DENOMINATOR_PREFIX = re.compile(r"(?:每|人均|户均|单价|单股)[^\d，,。；;！？?\n|]*$")
+ DIMENSION_ONLY = re.compile(r"\s*(?:其|的)?(?:金额|占比|比例|比重|增速|同比|人数|数量)(?:分别)?(?:是|为)?(?:多少|数值)?\s*")
++QUANTITATIVE_REQUEST = re.compile(r"额|数(?:量|值|目)|规模|多少|几|多(?:大|高|宽|重|快|少)")
+ 
+ 
+ def _metric_segments(text: str):
+@@ -218,7 +219,7 @@
+ def _quantity_constraints(question: str, subjects: list[str] | None = None) -> list[dict[str, str]]:
+     constraints = []
+     inherited = ""
+-    quantitative = bool(re.search(r"金额|多少|数值|几", question))
++    quantitative = bool(list(_metric_segments(question)) or QUANTITATIVE_REQUEST.search(question))
+     for clause in re.split(r"[，,。；;！？?、]|以及|[及与和]", question):
+         segments = list(_metric_segments(clause))
+         if not segments:
+@@ -233,13 +234,17 @@
+                     context = context.replace(subject, "")
+                 context = re.sub(r"(?:19|20)\d{2}年?", "", context)
+                 context = re.sub(r"^(?:请问|请|关于|对比|比较|列出|说明|分析)+|[的\s]", "", context)
+-                if context:
++                # These pure topics already have their own frozen requirement;
++                # they are not additional unrecognized monetary indicators.
++                if context and context not in {"研发", "风险", "反证", "单位", "口径"}:
+                     constraints.append({"metric": "未识别指标：" + clause.strip(), "dimension": "money"})
+                 continue
+         for metric, text in segments:
+             inherited = metric
+             if re.search(r"占比|比例|比重|(?<!功)(?<!速)率|增速|同比|百分比", text):
+                 dimension = "ratio"
++            elif "金额" in text:
++                dimension = "money"
+             elif metric in {"研发人数", "人数"} or re.search(r"人数|几人|多少人", text):
+                 dimension = "people"
+             elif metric == "数量":
+@@ -270,7 +275,7 @@
+             continue
+         dimension = constraint["dimension"]
+         if dimension == "money" and re.search(
+-                r"占比|比例|比重|率|人均|户均|单价|单股|每(?:人|股|台|吨|户|件|套)|[/／](?:人|股|台|吨|户|件|套)", segment):
++                r"占比|比例|比重|率|人均|户均|单价|单股|每|[/／](?:人|股|台|吨|户|件|套)", segment):
+             continue
+         pattern = (r"(?<![\d.])\d+(?:,\d{3})*(?:\.\d+)?\s*(?:" + QUANTITY_UNITS[dimension]
+                    + r")(?![/／A-Za-z0-9%％])")

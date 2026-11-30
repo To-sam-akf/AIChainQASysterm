@@ -511,13 +511,16 @@ def test_answer_question_stream_emits_progress_deltas_and_final_result() -> None
     events = list(engine.answer_question_stream("哪些上市公司涉及AI服务器？", thinking_enabled=True, reasoning_effort="low"))
 
     assert any(event.get("type") == "progress" for event in events)
-    assert [event.get("content") for event in events if event.get("type") == "answer_delta"] == [
-        "结论：",
-        "浪潮信息涉及 AI 服务器。",
-    ]
     final = events[-1]
     assert final["type"] == "final"
-    assert final["result"]["answer"] == "结论：浪潮信息涉及 AI 服务器。"
+    # Reviewed streams publish the final artifact, whose chunk boundaries may
+    # differ from the model's draft and which includes any review limitations.
+    visible = "".join(event.get("content", "") for event in events if event.get("type") == "answer_delta")
+    assert visible == final["result"]["answer"]
+    audit = final["result"]["diagnostics"]["research_review"]
+    assert audit["draft"] == "结论：浪潮信息涉及 AI 服务器。"
+    assert audit["final"] == visible and audit["status"] == "warn"
+    assert "审核边界" in visible
     assert final["result"]["diagnostics"]["agent_runner"] == "langgraph"
     assert final["result"]["diagnostics"]["langgraph_enabled"] is True
     assert final["result"]["diagnostics"]["llm_calls"]["stream_chat_messages"] == 1

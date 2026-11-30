@@ -99,3 +99,11 @@ data/knowledge_packs/*
 !data/knowledge_packs/sample/*.jsonl
 
 skillsDesign/
+
+# Curated research data, merged graph, and its source graph.
+!data/curated_merged/
+!data/curated_merged/*.csv
+!data/curated_merged/*.jsonl
+!data/curated_merged/merge-report.json
+!data/curated_merged/source_graph/
+!data/curated_merged/source_graph/*.csv

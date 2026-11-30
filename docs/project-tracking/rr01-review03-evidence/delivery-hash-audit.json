@@ -1,0 +1,13 @@
+{
+  "aika/api.py": true,
+  "aika/agents/research_review.py": true,
+  "tests/test_rr01_review02_regressions.py": true,
+  "docs/project-tracking/reviewer-completion-contract.md": true,
+  "docs/project-tracking/RR-01-FIX.md": true,
+  "docs/project-tracking/RR-01-FIX-02.md": false,
+  "docs/project-tracking/HANDOFF.md": true,
+  "docs/project-tracking/PROGRESS.md": true,
+  "docs/project-tracking/features.json": true,
+  "docs/project-tracking/DECISIONS.md": true,
+  "goldfish_review_report.md": true
+}

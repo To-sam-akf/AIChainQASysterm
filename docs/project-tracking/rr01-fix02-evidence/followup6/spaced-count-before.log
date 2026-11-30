@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+AssertionError
+{'id': 'Q1', 'requirement': '公司甲净利润金额是多少？', 'quantity_constraints': [{'metric': '净利润', 'dimension': 'money'}], 'status': 'covered', 'answer_spans': [{'id': 'S1', 'quote': '公司甲营业收入100亿元 每1 000名员工的净利润12万元[E1]。', 'start': 0, 'end': 35, 'evidence': [{'id': 'E1', 'quote': '公司甲营业收入100亿元 每1 000名员工的净利润12万元。', 'source_start': 0, 'source_end': 31}]}], 'reason': '已作答'}

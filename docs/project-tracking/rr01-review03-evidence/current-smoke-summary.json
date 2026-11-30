@@ -1,0 +1,24 @@
+[
+  {
+    "cases": 5,
+    "passed": 1,
+    "warned": 4,
+    "failed": 0,
+    "pass_rate": 0.2,
+    "overall_score": 0.7093,
+    "metrics": {
+      "claim_recall@k": 0.6934,
+      "evidence_precision@k": 0.6333,
+      "citation_validity": 1.0,
+      "answer_groundedness": 0.22,
+      "unsupported_claim_rate": 0.0,
+      "human_score": null
+    }
+  },
+  {
+    "cases": 1,
+    "score": 2,
+    "max_score": 2,
+    "accuracy": 1.0
+  }
+]

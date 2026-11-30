@@ -1,0 +1,1 @@
+cwd=/home/sanmu/AIQASYS; initial contract creation used python heredoc; exit=127; /bin/bash: line 1: python: command not found. No file created. Retried using python3.

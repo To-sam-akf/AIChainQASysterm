@@ -1,0 +1,13 @@
+{
+  "aika/api.py": "c8a721172ba9ce5489c5a126045b2ae0b8a72e7abbabfe3f0c45d145e5d0a50b",
+  "aika/agents/research_review.py": "0c1907cc1a1bebe2f0c49d08ba6553241f93fe8620403cd25d2eb93ae2f532de",
+  "tests/test_rr01_review02_regressions.py": "579fbbfa6eda005d72722a79bc161b7703d7460cb37a22f4c6809150231c1ff1",
+  "docs/project-tracking/reviewer-completion-contract.md": "6fc498dad9f47f09a33f68c23eb3d0c6998659da77d82fcda0ca60d472978915",
+  "docs/project-tracking/RR-01-FIX.md": "e3b8591216416050f02100ed981958215d08bcaee8ac98e78f281358fdf39803",
+  "docs/project-tracking/RR-01-FIX-02.md": "f4e4dc3400fe3f177fdd134813dc367faaf38efe488d49931f19fd595ce18d3f",
+  "docs/project-tracking/HANDOFF.md": "ba14c67e921aa57221a49e7755b83b48f080ea4d8455b080481a01c9333271d8",
+  "docs/project-tracking/PROGRESS.md": "e45856466f55f78624f971d0914071eb6d86f5cb693f492a9be52d2c336fc6fe",
+  "docs/project-tracking/features.json": "0237711e09ac77f1cac4baef704641e87644c76d2a2f766d0aa3dd03bc19dfbd",
+  "docs/project-tracking/DECISIONS.md": "c7fa102b03aca8894ba257fe0f5274c19578ca1165e38d1938f57961c7fc5305",
+  "goldfish_review_report.md": "2ffe5a824aa0355d75aad6074c28becb8a1ade70d27a5ede83410b6e36b2d509"
+}

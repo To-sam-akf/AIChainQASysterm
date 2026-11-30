@@ -118,3 +118,119 @@
 ### 2026-11-28 Harness 审查修复
 
 H01–H04 的实现及各项定向验证见 `HANDOFF.md`；独立审查仍待重新执行。真实数据库和外部服务未经调用。
+
+### 2026-11-28 历史 Bad Case 归因
+
+只读核对 20 题 A/B/E/F 的 80 份历史结果及图片所用评分快照，形成 [分析报告与台账](../eval-pilot/bad-case-20261128/report.md)。80/80 评分和运行记录哈希、20/20 E/F 配对核验通过；对 012、013、014、001 B、009 B 给出证据链和归因边界。未重跑模型、数据库或修改代码；30 份答案含待核，未进行新的独立盲审或正式独立题集评估。
+
+### 2026-11-28 会话收尾交接
+
+新增 [答案审核 Agent 候选设计与交接](../eval-pilot/bad-case-20261128/reviewer-design.md)，记录现有核验节点、逐条证据判断及修订流程、质量指标、待核事项和后续验收边界；方案未实现。清理本会话生成的 `/tmp/aika_bad_case_inventory.py`，保留归因报告和评测台账。未运行模型、连接数据库、修改业务代码或提交。
+
+### 2026-11-28 答案审核实现（未完成）
+
+写入 [验收合同及当前进度](../eval-pilot/bad-case-20261128/reviewer-implementation-contract.md)。实现 LangGraph 核验开启时仅在核验后流式输出最终回答，核验异常明确失败；相关定向测试 141 passed。逐项审核、反证检索及推理链等主体功能仍未实现，未完成独立审查或真实集成。未调用付费模型或数据库，未提交。
+
+续作：增加无引用告警、二次核验失败提示以及投资问题生成前风险覆盖、限轮补检和主体匹配；定向回归 173 passed，check 通过。真实只读 PostgreSQL 问答及 Chrome→前端→后端→数据库链路完成，模型和 embedding 未启用，答案核验为 warn；完整审核能力与真实模型端到端仍未完成，详见合同。未提交。
+
+### 2026-11-29 上下文工程实验计划归档
+
+按用户要求新增 [实验计划](../context-engineering-experiment-plan.md)，记录节点/子步骤/模型调用/请求尝试的关联、Token 与时间口径、上下文构成、真实基线、证据选择对照、题集与质量评审及 CE-01～CE-05 验收工作单，并在 HANDOFF 和 F08 中关联。用户明确暂不优化记忆。仅整理文档，业务代码和原有工作区差异保留；观测实现、真实模型实验、效果数字和独立审查均未完成，未连接数据库、提交或推送。
+
+文档验证：限定本次四个文件的 `git diff --check`、`init.sh task-gate` 均退出 0；Python 只读检查 JSON 语法、计划内 12 个本地链接、交接/进度反向链接、五阶段标识及新文档行尾空白均通过。未运行业务测试或真实集成；文档校验不等于实验验收。
+
+### 2026-11-29 实施上下文实验的前置任务 RR-01
+
+用户确认完整实验协议并要求实施，选择先完成答案审核并独立验收。将三方案、两层对照、分阶段规模、质量门槛、评审和统计补入实验计划第 13 节；唯一当前任务为 RR-01，先写 [审核收尾合同](reviewer-completion-contract.md)，CE-01～CE-05 未开始。
+
+新增 LangGraph 研究答案逐项证据审核、固定任务清单及推理检查、矛盾局部修订与重新审核、生成后按公司限次反证检索、审核/初稿/修订记录和来源删除脱敏；中央预算限制新增模型调用。保护原有业务、数据及文档差异。事实性标题纳入审核，表格带完整表头；复合陈述和跨主体/年份来源不自动整段替换。历史关闭最终核验的实验路径不增加新审核。
+
+隔离副本最终全量 **602 passed、3 skipped**，`init.sh check` 退出 0（38 passed、前端 lint/build，保留图谱包体积告警），`eval-smoke` 退出 0（demo completed、QA 3 pass/2 warn、Agent 2/2）。首次 Python 3.11 f-string 收集错误及旧流式断言失败已修正，完整过程见合同；没有隐去跳过或告警。未调用真实模型、embedding、数据库或做真实浏览器验收，不能据此声明答案质量或成本改善。独立审查尚未进行，RR-01 保持 in_progress，F10 仅工程实现、部分验证；未提交或推送。
+
+### 2026-11-29 RR-01 独立审查（未修复）
+
+独立审查结论 **FAIL：5 项 P1、1 项 P2**；详见 [报告](RR-01-REVIEW.md)、[独立复现脚本](rr01-review-probes.py) 和 [关键输出](rr01-review-probes.jsonl)。问题涉及预算省略来源后的审核脱敏、局部修订丢失正确事实、旧兜底删除表格行/正确子句、反证后规则状态过期、不完整引句与任务覆盖、空白拼接数字。
+
+独立副本 `/tmp/aika-rr01-independent-icde_xai/repo` 以空服务配置运行：`init.sh test` 退出 0（602 passed、3 skipped）；`check` 首次隔离 PATH 缺 npm 退出 127，补入已安装 Node 路径后退出 0（38 passed、lint/build 成功，1509.01 kB 图谱告警保留）；`eval-smoke` 退出 0（QA 3 pass/2 warn，Agent 2/2）；独立负例脚本退出 1（7 FAIL/1 PASS，归并 6 项问题）。这不是沿用历史测试结果，也不是实际模型准确率或真实服务验收。
+
+未修复业务代码、调用付费模型、连接真实数据库、运行迁移、暂存、提交或推送；原有改动保留。RR-01 保持 in_progress，CE-01～CE-05 未开始。独立代码审查已执行且未通过，真实 LLM/embedding/数据库/浏览器完整链路和独立质量验收仍未执行。
+
+## 2026-11-29 RR-01 R1～R6 实施修复与离线验证
+
+用户授权修复全部6项；先补合同、保留起始差异，在新隔离副本重放原始7 FAIL/1 PASS及首批回归19 fail/3 pass后实施。来源依赖独立于预算、整份相关审核及终稿/事件脱敏；数字修订保留其余原文字节；研究路径禁用旧整句/表格删行兜底；新增反证重跑确定性核验；完整连续引句带来源偏移，covered绑定当前答案和证据，拒绝空白拼数。原负例及历史结果保留，新增34项回归。详见 [修复说明](RR-01-FIX.md) 与 [EGM分类](../../goldfish_review_report.md)。
+
+实际最终结果：探针8 PASS；专项77 passed；全量test退出0（636 passed/3 skipped，数据库1/浏览器2）；check退出0（38 passed、lint/build，1509.01kB图谱告警，首次npm更新提示）；smoke退出0（demo completed，QA 3 pass/2 warn，Agent2/2）。首次专项63 pass/2 fail、后续69 pass/4 fail、首次全量617 pass/18 fail/3 skip全部保留原始日志；其中15项全量失败为隔离Git无HEAD，导入本地现有提交后恢复，其余是旧删除正文预期与R3保留合同冲突，改为严格验证正文保留及失败报告。无付费模型、真实数据库、迁移、破坏性操作、提交或推送；仅实现和离线验证完成，独立复审及真实服务/质量验收待执行。RR-01保持in_progress，CE-01～CE-05未开始。
+
+交付前另发现真实公司名覆盖只被模型标签确认的边界，新增负例重现1 failed/33 deselected后修复，最终全量636 passed/3 skipped（19.97s）、专项77 passed、原始探针8 PASS；命令及失败日志已同步保存。
+
+## 2026-11-29 RR-01 R1～R6 独立复审：FAIL，残留两项 P1
+
+本轮只审查和验证，未改业务代码或既有测试。先写 [独立复审合同及报告](RR-01-REVIEW-02.md)，在新隔离副本 `/tmp/aika-rr01-review02-8jf5jdd1/repo` 自行重放；结论 **R1 FAIL、R5 FAIL，R2/R3/R4/R6 在离线复审范围内 PASS**。R1-02：整份审核及答案虽脱敏，实际 LangGraph 结果的 verification、研究输出、diagnostics 和角色事件仍含已删除私有反证的冲突短引文；R5-02：金额问题只答占比10%或10个成员，完整来源/当轮定位下仍可双pass。各为P1，未修复。另发现P2：历史修复smoke摘要写3/2，原始日志实际1 pass/4 warn，与本轮一致；历史报告保留，不能沿用错误摘要。历史报告与goldfish实施记录保留，其“已修复”不代表本轮独立复审通过。
+
+本轮实际运行：原适配探针8 PASS；专项163 passed；统一test退出0（**636 passed、3 skipped，21.17s**，数据库1/浏览器2）；check退出0（38 passed、lint/build，图谱1509.01kB及npm提示）；eval-smoke退出0（demo completed，QA 1 pass/4 warn、Agent2/2）。独立新增24项约束探针为20 PASS/4 FAIL，实际LangGraph漏脱敏复现另1 FAIL；e2e缺地址退出2。另重放哈希匹配的未改动原始脚本，前7项PASS，末项因正确拒绝非法引句的ValueError未捕获而退出1，不能称八项完成。完整命令、失败/跳过/告警、旧断言diff和源码见报告及 [证据目录](rr01-review02-evidence/)。
+
+**独立复审已执行且未通过；真实LLM/embedding/数据库/浏览器完整链路和完整质量验收未执行。** 未调用付费模型、连接真实数据库、运行迁移或破坏性操作，未暂存、提交或推送，起始业务与数据差异保留。下一步处理R1-02/R5-02并重新独立复审，真实服务及独立质量验收仍待安排。RR-01保持唯一in_progress，CE-01～CE-05未开始，不冻结已验收基线。此前实施结果和旧复审文字均为历史记录。
+
+## 2026-11-29 RR-01复审02残留修复：交独立复审
+
+2026-11-29 RR-01复审02残留修复已实施并完成离线验证，交独立复审（未宣布验收通过）。R1-02按同turn来源关联清空所有层级规则核验与终稿/事件副本，覆盖预算省略来源、历史审核及无审核旧规则；R5-02从问题冻结指标/量纲，在答案与已锚定来源中匹配同指标量值，缺金额保持unknown/warn并保留完整事实与表格。A1已核对并更正历史修复smoke为QA1 pass/4 warn/0 fail，0.7093，保留旧报告及错误摘要。新隔离副本/tmp/aika-rr01-fix02-bayz3hbo/repo：修复前独立补充20 PASS/4 FAIL、集成泄漏1 FAIL；最终新增42项回归通过，专项208 passed/3 skipped，统一test退出0（678 passed/3 skipped，22.58s），check退出0（38 passed、lint/build、1509.01kB/npm告警），smoke退出0（demo completed、QA1 pass/4 warn、Agent2/2）。原探针8 PASS，补充展示兼容版24 PASS，原集成脚本PASS且leaked_paths=[]；e2e缺地址退出2。中间失败、跳过及实际命令见RR-01-FIX-02.md及rr01-fix02-evidence/。无付费模型/真实数据库/迁移/破坏性操作、未暂存提交推送；真实服务与完整质量验收未执行。RR-01保持in_progress，CE-01～CE-05未开始。
+
+详见[RR-01-FIX-02.md](RR-01-FIX-02.md)，旧报告保留；以下状态不表示独立验收通过。
+
+## 复审03 FAIL后的同任务第二次修复（2026-11-29）
+
+2026-11-29复审03后同RR-01第二次修复实施与离线验证完成，待再次独立复审。R1-03对同turn明确删除关联无条件清空整份审核，覆盖空/仅公开来源清单；R5-03分别冻结净利润/归母/扣非/毛利润/营业利润/利润总额和营业/主营/其他业务收入，拒绝每股等分母替代总额；未识别金额指标unknown。新隔离副本/tmp/aika-rr01-fix02-followup-560_x47d/repo：先重现独立23项16 PASS/7 FAIL，新增回归4 fail/10 pass，修复后独立脚本23 PASS、新增回归合计56 passed；专项222 passed/3 skipped，全量init.sh test退出0（692 passed/3 skipped，24.90s），smoke退出0（原始JSON QA1 pass/4 warn/0 fail，0.7093，Agent2/2，demo completed）。原探针8 PASS、原真实集成PASS且leaked_paths=[]。日志/命令见rr01-fix02-evidence/followup/，复审03 FAIL原报告与证据保留。无付费模型、真实数据库、迁移、破坏性操作及暂存提交推送；RR-01保持in_progress，CE-01～CE-05未开始，真实服务和完整质量验收未执行。
+
+详见[修复说明](RR-01-FIX-02.md)最新节；实施者不宣布验收通过。
+
+## 复审04后的第三次同任务实施（2026-11-29）
+
+2026-11-29复审04后第三次实施完成，交独立复核。R5-04a对未识别复合指标保留独立unknown，仅纯维度省略允许继承；R5-04b将每股/人均修饰语绑定对应指标，第二指标前也保留且不污染前一正确总额。第三个新副本/tmp/aika-rr01-fix02-final-gjyshdxi/repo先原样重现复审04的17 PASS/5 FAIL及新增2 fail；修复后复审04原脚本22 PASS，核心132 passed，专项224 passed/3 skipped，统一test退出0（694 passed/3 skipped，25.19s）。原实际LangGraph脱敏PASS、leaked_paths=[]、模型调用0；smoke退出0，原始JSON QA1 pass/4 warn/0 fail（0.7093）、Agent2/2、demo completed。全部命令/失败/跳过/告警见rr01-fix02-evidence/followup2/，复审03/04 FAIL原报告和证据保留。RR-01持续in_progress，CE-01～CE-05未开始；未调用付费模型/真实数据库、未迁移/破坏、未暂存提交推送，真实服务与完整质量验收未执行。
+
+见[修复说明最新节](RR-01-FIX-02.md)，待独立复核，实施者不宣布验收。
+
+## 复审05后同任务第四次修复（2026-11-29）
+
+2026-11-29复审05后第四次修复实施与离线验证完成，待独立复核。R5-05a按整问题数值请求保留各未解析任务片段为独立unknown，仅排除已识别主体/年份/礼貌上下文；不再枚举未知费用名称。R5-05b保守保留分母起点至指标边界的非数值修饰语，覆盖每股的/人均的/调整后的写法，第二指标不丢分母且正确邻项不误降。第四个新副本/tmp/aika-rr01-review05-fix-ayroqbh9/repo：先原样重现复审05的5 PASS/5 FAIL和新增4 fail，再修复；复审05原脚本10 PASS，核心136 passed；另补“分别几元”先重现fail后修复并纳入回归，最终专项229 passed/3 skipped、统一test退出0（699 passed/3 skipped，25.86s）。实际LangGraph脱敏PASS、leaked_paths=[]、模型调用0；smoke退出0，QA1 pass/4 warn/0 fail（0.7093）、Agent2/2、demo completed。完整命令/退出码/失败/跳过/告警见rr01-fix02-evidence/followup3/；复审03/04/05 FAIL原报告及证据全部保留。RR-01保持in_progress，CE-01～CE-05未开始；无付费模型/真实数据库/迁移/破坏性操作，未暂存提交推送，真实服务与完整质量验收未执行。
+
+详见[修复说明](RR-01-FIX-02.md)最新节，保持独立复核及真实服务边界。
+
+## 复审06后同任务第五次修复（2026-11-29）
+
+2026-11-29复审06后第五次修复实施与离线验证完成，交独立复核。R5-06a以已识别量化指标或明确数量/数额请求约束整个复合问题，未解析任务逐项unknown，纯已冻结话题和主体上下文独立处理；R5-06b用通用每…识别分母，不枚举每人/每股单位。另补设备金额优先于默认计数的实际失败及正反对照。新隔离副本/tmp/aika-rr01-review06-fix-8frxbi8c/repo：先重现独立7 PASS/3 FAIL及新增2 fail/2 pass，修复后原10项PASS、核心141 passed；补设备金额失败后修复，最终专项235 passed/3 skipped、统一test退出0（705 passed/3 skipped，26.79s）。实际LangGraph脱敏PASS、leaked_paths=[]、模型0；smoke退出0且原始JSON QA1 pass/4 warn/0 fail（0.7093）、Agent2/2、demo completed。日志见rr01-fix02-evidence/followup4/；所有独立FAIL、原始日志/哈希保留。RR-01/in_progress、CE-01～CE-05未开始；无付费模型/真实数据库/迁移/破坏，未暂存提交推送；真实服务和完整质量验收未执行。
+
+详见[修复说明](RR-01-FIX-02.md)最新节；独立复核另记，不以本次实施宣布验收。
+
+## 复审07后同任务第六次修复（2026-11-29）
+
+2026-11-29复审07后第六次修复实施与离线验证完成，交独立复核。R5-07a允许每10名员工等数字分母，并按完整带单位量值区分已完成前项与待绑定分母；R5-07b保留设备采购额等明确金额要求，不走默认计数跳过。新副本/tmp/aika-rr01-review07-fix-fbo4o1ts/repo先原样重现7 PASS/3 FAIL与新增4 fail/1 pass，修复后核心148 passed、专项240 passed/3 skipped，统一test退出0（710 passed/3 skipped，29.82s）。原07脚本9 PASS/1 FAIL、退出1：仅剩定性收入来源在初始真实metric_support即fail的既有限制，保留原判据与失败，不称十项全过。实际LangGraph脱敏PASS、leaked_paths=[]、模型0；smoke退出0，原始JSON QA1 pass/4 warn/0 fail（0.7093）、Agent2/2、demo completed。完整命令/退出码/失败/跳过/告警见rr01-fix02-evidence/followup5/，全部历史FAIL和封存材料保留。RR-01/in_progress、CE-01～CE-05未开始；无付费模型/真实数据库/迁移/破坏，未暂存提交推送；真实服务与完整质量验收未执行。
+
+[修复说明最新节](RR-01-FIX-02.md)与独立复核分开，不把原脚本9/1或既有限制隐藏为通过。
+
+## 复审08后同任务第七次修复（2026-11-29）
+
+2026-11-29复审08后第七次修复实施与离线验证完成，交独立复核。R5-08数字内部ASCII/中文逗号保留原文，不作分句边界；数字分母完整归属，非法金额分组不从逗号后截取部分数值。新副本/tmp/aika-rr01-review08-fix-9v2n7p0z/repo先重现独立8 PASS/2 FAIL和新增8 fail/1 pass；首修因分母定位器旧边界仍7 fail/150 pass，全量7 fail/712 pass/3 skip（退出1）已保留，修正后核心157 passed、专项249 passed/3 skipped、统一test退出0（719 passed/3 skipped，30.07s）。原08脚本10 PASS/退出0；原07既有定性收入来源限制仍保留为9/1及退出1，不称全过。实际LangGraph脱敏PASS、leaked_paths=[]、模型0；smoke退出0且原始JSON QA1 pass/4 warn/0 fail（0.7093）、Agent2/2、demo completed。命令/退出码/失败/跳过/告警见rr01-fix02-evidence/followup6/。全部封存历史FAIL保留，RR-01/in_progress、CE-01～CE-05未开始；无付费模型/真实数据库/迁移/破坏，未暂存提交推送；真实服务与完整质量验收未执行。
+
+详见[修复说明](RR-01-FIX-02.md)，实施与独立复核分开。
+
+## 2026-11-30最终交付验证补记
+
+2026-11-30交付补记：第七次修复补查空格数字分母，spaced-count-before实际退出1并保留误pass输出；按原始分母数值片段保守归属，不合并或输出新数值，增加空格/另一数字分隔写法正反对照。最终核心161 passed（8.14s），专项253 passed/3 skipped（9.81s），统一test退出0（723 passed/3 skipped，30.94s）；原08实际10 PASS/退出0，原07实际9 PASS/1既有规则FAIL、退出1。最新smoke退出0，原始JSON仍QA1 pass/4 warn/0 fail（0.7093）、Agent2/2、demo completed；当前冻结哈希followup6/code-hashes.json，补查前另存code-hashes-before-spaced-count.json。业务代码已冻结，交独立复核；RR-01保持in_progress，CE-01～CE-05未开始，未冻结已验收实验基线。所有历史失败、3项跳过、QA/构建告警及未验证真实服务边界不变，未暂存提交推送。
+
+详见[修复说明](RR-01-FIX-02.md)与原始命令/日志，不把实施验证或原07控制失败改写为独立验收。
+
+## 2026-11-30统一数字边界收口
+
+2026-11-30统一数字边界收口：共享最大原始数字片段用于分句、合法数值、量值和分母归属；非法片段整体unknown，原文/来源偏移/表格不变，货币分母不当裸总额。新副本/tmp/aika-rr01-numeric-boundaries-n4kkb7b9/repo先原样重现09的5 PASS/5 FAIL和固定矩阵14 fail/10 pass，修复后原09 10 PASS、矩阵及核心185 passed，专项277 passed/3 skipped（9.82s），统一test退出0（747 passed/3 skipped，30.86s）。真实LangGraph脱敏PASS、无泄漏/模型0；smoke退出0，原始JSON QA1 pass/4 warn/0 fail（0.7093）、Agent2/2、demo completed。命令及原始日志在rr01-fix02-evidence/followup7/。业务代码冻结，独立复审10正在新上下文执行并接续封存09中断历史事实；本轮该次复核后交付通过/未通过及剩余清单，不自动新开循环。RR-01/in_progress，CE未开始，全部旧FAIL和原07 9/1既有限制保留，真实服务/完整质量验收未执行，无付费模型/真实DB/迁移/破坏，未暂存提交推送，不冻结已验收实验基线。
+
+详见[修复说明](RR-01-FIX-02.md)最新节，本轮不自动追加下一修复/复核循环。
+
+## 2026-11-30本轮最终收口
+
+2026-11-30本轮收口：新独立上下文复审10已完成并封存，统一数字边界修复在定向离线范围PASS；原09/08各10 PASS，独立补充41 PASS，审查者自己的核心185 passed（9.48s），真实LangGraph无泄漏/模型0。09中断工件已由独立上下文重放旧版本5 PASS/5 FAIL并追加封存，不追认原上下文完成。实施侧全量747 passed/3 skipped、专项277 passed/3 skipped、check退出0（38 passed/lint/build）、smoke原始QA1 pass/4 warn/0 fail（0.7093）、Agent2/2，完整命令和失败历史保留。剩余既有P2：定性营业收入来源被要求数值，原07仍9 PASS/1 FAIL/退出1；真实LLM/embedding/数据库/浏览器完整链路、语义质量和费用未验收。RR-01保持in_progress，CE-01～CE-05未开始，不冻结已验收实验基线，未暂存提交推送；本轮到此交付，不自动再开修复/审查循环。
+
+[独立报告10](RR-01-REVIEW-10.md)给出实际定向PASS及剩余清单；[09](RR-01-REVIEW-09.md)只接续封存历史FAIL，不改写原日志。
+
+## 2026-11-30阶段checkpoint授权与范围
+
+用户已授权将当前完整工作区成果保存到`checkpoint/rr01-offline-20261130`，包含此前业务/数据依赖及本轮审核成果；明确文件清单和Git验收合同见[CHECKPOINT-20261130.md](CHECKPOINT-20261130.md)。本地提交后核对Git实际分支/提交号，main不前移、不推送；为下一会话准备独立P2分支/worktree。RR-01保持in_progress，CE未开始，定向离线PASS不代表完整验收。下方“未暂存/未提交”为各历史时点记录。

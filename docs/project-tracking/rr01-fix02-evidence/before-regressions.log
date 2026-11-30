@@ -1,0 +1,613 @@
+FFFFFFFFFFFFFFF..FFF..........FF                                         [100%]
+=================================== FAILURES ===================================
+_ test_deleted_source_scrubs_all_derived_rules_without_touching_other_turns[source_documents-False] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x76bd12d53410>
+legacy = False, association = 'source_documents'
+
+    @pytest.mark.parametrize('legacy', [False, True, 'no_audit'])
+    @pytest.mark.parametrize('association', ['source_documents', 'rag_hits'])
+    def test_deleted_source_scrubs_all_derived_rules_without_touching_other_turns(monkeypatch, legacy, association):
+        document = 'd' * 32
+        secret = '私有LPO短引文'
+        rules = {'status': 'pass', 'checks': {'private_diagnostic': secret},
+            'conflict_groups': [{'claim_b': {'evidence': secret, 'title': secret}}], 'evidence_gaps': [{'gap': secret}]}
+        audit = {'draft': secret, 'final': secret, 'initial_verification': copy.deepcopy(rules),
+                 'final_verification': copy.deepcopy(rules)}
+        result = {'answer': secret, 'verification': copy.deepcopy(rules),
+                  'research_outputs': {'verification': copy.deepcopy(rules)},
+                  'diagnostics': {'agent_verification': copy.deepcopy(rules)}}
+        if legacy != 'no_audit':
+            result['diagnostics']['research_review'] = audit
+        if association == 'source_documents' and not legacy:
+            audit['source_documents'] = [document]  # private card omitted by model budget
+        else:
+            result['rag_hits'] = [{'chunk_id': f'knowledge:{document}:1:0', 'text': secret + '完整原文'}]
+        events = [{'type': 'role_event', 'verification': copy.deepcopy(rules)},
+                  {'type': 'final', 'result': copy.deepcopy(result)}, {'type': 'answer_delta', 'content': secret}]
+        clean = {'answer': '公开答案', 'result': {'answer': '公开答案', 'verification': copy.deepcopy(rules)}}
+        original = {'turns': [{'answer': secret, 'result': result, 'events': events}, clean]}
+        before = copy.deepcopy(original)
+        @contextmanager
+        def connection():
+            yield SimpleNamespace(execute=lambda *a: SimpleNamespace(fetchall=lambda: [{'document_id': document}]))
+        monkeypatch.setattr('aika.api.knowledge_base', lambda: SimpleNamespace(
+            store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
+        redacted = redact_deleted_sources(original)
+        turn = redacted['turns'][0]
+>       assert secret not in json.dumps(turn, ensure_ascii=False)
+E       assert '私有LPO短引文' not in '{"answer": ..."[来源已删除]"}]}'
+E         
+E         '私有LPO短引文' is contained here:
+E         ?           ^^^
+E           nostic": "私有LPO短引文"}, "conflict_groups": [{"claim_b": {"evidence": "私有LPO短引文", "title": "私有LPO短引文"}}], "evidence_gaps": [{"gap": "私有LPO短引文"}]}, "research_outputs": {"verification": {"status": "pass", "checks": {"private_diagnostic": "私有LPO短引文"}, "conflict_groups": [{"claim_b": {"evidence": "私有LPO短引文", "title": "私有LPO短引文"}}], "evidence_gaps": [{"gap": "私有LPO短引文"}]}}, "diagnostics": {"agent_verification": {"status": "pass", "checks": {"private_diagnostic": "私有LPO短引文"}, "conflict_groups": [{"claim_b": {"evidence": "私有LPO短引文", "title": "私有LPO短引文"...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_rr01_review02_regressions.py:62: AssertionError
+_ test_deleted_source_scrubs_all_derived_rules_without_touching_other_turns[source_documents-True] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x76bd12d50b90>
+legacy = True, association = 'source_documents'
+
+    @pytest.mark.parametrize('legacy', [False, True, 'no_audit'])
+    @pytest.mark.parametrize('association', ['source_documents', 'rag_hits'])
+    def test_deleted_source_scrubs_all_derived_rules_without_touching_other_turns(monkeypatch, legacy, association):
+        document = 'd' * 32
+        secret = '私有LPO短引文'
+        rules = {'status': 'pass', 'checks': {'private_diagnostic': secret},
+            'conflict_groups': [{'claim_b': {'evidence': secret, 'title': secret}}], 'evidence_gaps': [{'gap': secret}]}
+        audit = {'draft': secret, 'final': secret, 'initial_verification': copy.deepcopy(rules),
+                 'final_verification': copy.deepcopy(rules)}
+        result = {'answer': secret, 'verification': copy.deepcopy(rules),
+                  'research_outputs': {'verification': copy.deepcopy(rules)},
+                  'diagnostics': {'agent_verification': copy.deepcopy(rules)}}
+        if legacy != 'no_audit':
+            result['diagnostics']['research_review'] = audit
+        if association == 'source_documents' and not legacy:
+            audit['source_documents'] = [document]  # private card omitted by model budget
+        else:
+            result['rag_hits'] = [{'chunk_id': f'knowledge:{document}:1:0', 'text': secret + '完整原文'}]
+        events = [{'type': 'role_event', 'verification': copy.deepcopy(rules)},
+                  {'type': 'final', 'result': copy.deepcopy(result)}, {'type': 'answer_delta', 'content': secret}]
+        clean = {'answer': '公开答案', 'result': {'answer': '公开答案', 'verification': copy.deepcopy(rules)}}
+        original = {'turns': [{'answer': secret, 'result': result, 'events': events}, clean]}
+        before = copy.deepcopy(original)
+        @contextmanager
+        def connection():
+            yield SimpleNamespace(execute=lambda *a: SimpleNamespace(fetchall=lambda: [{'document_id': document}]))
+        monkeypatch.setattr('aika.api.knowledge_base', lambda: SimpleNamespace(
+            store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
+        redacted = redact_deleted_sources(original)
+        turn = redacted['turns'][0]
+>       assert secret not in json.dumps(turn, ensure_ascii=False)
+E       assert '私有LPO短引文' not in '{"answer": ..."[来源已删除]"}]}'
+E         
+E         '私有LPO短引文' is contained here:
+E         ?           ^^^
+E           nostic": "私有LPO短引文"}, "conflict_groups": [{"claim_b": {"evidence": "私有LPO短引文", "title": "私有LPO短引文"}}], "evidence_gaps": [{"gap": "私有LPO短引文"}]}, "research_outputs": {"verification": {"status": "pass", "checks": {"private_diagnostic": "私有LPO短引文"}, "conflict_groups": [{"claim_b": {"evidence": "私有LPO短引文", "title": "私有LPO短引文"}}], "evidence_gaps": [{"gap": "私有LPO短引文"}]}}, "diagnostics": {"agent_verification": {"status": "pass", "checks": {"private_diagnostic": "私有LPO短引文"}, "conflict_groups": [{"claim_b": {"evidence": "私有LPO短引文", "title": "私有LPO短引文"...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_rr01_review02_regressions.py:62: AssertionError
+_ test_deleted_source_scrubs_all_derived_rules_without_touching_other_turns[source_documents-no_audit] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x76bd12d3e350>
+legacy = 'no_audit', association = 'source_documents'
+
+    @pytest.mark.parametrize('legacy', [False, True, 'no_audit'])
+    @pytest.mark.parametrize('association', ['source_documents', 'rag_hits'])
+    def test_deleted_source_scrubs_all_derived_rules_without_touching_other_turns(monkeypatch, legacy, association):
+        document = 'd' * 32
+        secret = '私有LPO短引文'
+        rules = {'status': 'pass', 'checks': {'private_diagnostic': secret},
+            'conflict_groups': [{'claim_b': {'evidence': secret, 'title': secret}}], 'evidence_gaps': [{'gap': secret}]}
+        audit = {'draft': secret, 'final': secret, 'initial_verification': copy.deepcopy(rules),
+                 'final_verification': copy.deepcopy(rules)}
+        result = {'answer': secret, 'verification': copy.deepcopy(rules),
+                  'research_outputs': {'verification': copy.deepcopy(rules)},
+                  'diagnostics': {'agent_verification': copy.deepcopy(rules)}}
+        if legacy != 'no_audit':
+            result['diagnostics']['research_review'] = audit
+        if association == 'source_documents' and not legacy:
+            audit['source_documents'] = [document]  # private card omitted by model budget
+        else:
+            result['rag_hits'] = [{'chunk_id': f'knowledge:{document}:1:0', 'text': secret + '完整原文'}]
+        events = [{'type': 'role_event', 'verification': copy.deepcopy(rules)},
+                  {'type': 'final', 'result': copy.deepcopy(result)}, {'type': 'answer_delta', 'content': secret}]
+        clean = {'answer': '公开答案', 'result': {'answer': '公开答案', 'verification': copy.deepcopy(rules)}}
+        original = {'turns': [{'answer': secret, 'result': result, 'events': events}, clean]}
+        before = copy.deepcopy(original)
+        @contextmanager
+        def connection():
+            yield SimpleNamespace(execute=lambda *a: SimpleNamespace(fetchall=lambda: [{'document_id': document}]))
+        monkeypatch.setattr('aika.api.knowledge_base', lambda: SimpleNamespace(
+            store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
+        redacted = redact_deleted_sources(original)
+        turn = redacted['turns'][0]
+>       assert secret not in json.dumps(turn, ensure_ascii=False)
+E       assert '私有LPO短引文' not in '{"answer": ..."[来源已删除]"}]}'
+E         
+E         '私有LPO短引文' is contained here:
+E         ?             ^^^^^^^^^^^^
+E           {"answer": "私有LPO短引文", "result": {"answer": "私有LPO短引文", "verification": {"status": "pass", "checks": {"private_diagnostic": "私有LPO短引文"}, "conflict_groups": [{"claim_b": {"evidence": "私有LPO短引文", "title": "私有LPO短引文"}}], "evidence_gaps": [{"gap": "私有LPO短引文"}]}, "research_outputs": {"verification": {"status": "pass", "checks": {"private_diagnostic": "私有LPO短引文"}, "conflict_groups": [{"claim_b": {"evidence": "私有LPO短引文", "title": "私有LPO短引文"}}], "evidence_gaps": [{"gap": "私有LPO短引文"}]}}, "diagnostics": {"agent_verification": {"status": "pas...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_rr01_review02_regressions.py:62: AssertionError
+_ test_deleted_source_scrubs_all_derived_rules_without_touching_other_turns[rag_hits-False] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x76bd12d52550>
+legacy = False, association = 'rag_hits'
+
+    @pytest.mark.parametrize('legacy', [False, True, 'no_audit'])
+    @pytest.mark.parametrize('association', ['source_documents', 'rag_hits'])
+    def test_deleted_source_scrubs_all_derived_rules_without_touching_other_turns(monkeypatch, legacy, association):
+        document = 'd' * 32
+        secret = '私有LPO短引文'
+        rules = {'status': 'pass', 'checks': {'private_diagnostic': secret},
+            'conflict_groups': [{'claim_b': {'evidence': secret, 'title': secret}}], 'evidence_gaps': [{'gap': secret}]}
+        audit = {'draft': secret, 'final': secret, 'initial_verification': copy.deepcopy(rules),
+                 'final_verification': copy.deepcopy(rules)}
+        result = {'answer': secret, 'verification': copy.deepcopy(rules),
+                  'research_outputs': {'verification': copy.deepcopy(rules)},
+                  'diagnostics': {'agent_verification': copy.deepcopy(rules)}}
+        if legacy != 'no_audit':
+            result['diagnostics']['research_review'] = audit
+        if association == 'source_documents' and not legacy:
+            audit['source_documents'] = [document]  # private card omitted by model budget
+        else:
+            result['rag_hits'] = [{'chunk_id': f'knowledge:{document}:1:0', 'text': secret + '完整原文'}]
+        events = [{'type': 'role_event', 'verification': copy.deepcopy(rules)},
+                  {'type': 'final', 'result': copy.deepcopy(result)}, {'type': 'answer_delta', 'content': secret}]
+        clean = {'answer': '公开答案', 'result': {'answer': '公开答案', 'verification': copy.deepcopy(rules)}}
+        original = {'turns': [{'answer': secret, 'result': result, 'events': events}, clean]}
+        before = copy.deepcopy(original)
+        @contextmanager
+        def connection():
+            yield SimpleNamespace(execute=lambda *a: SimpleNamespace(fetchall=lambda: [{'document_id': document}]))
+        monkeypatch.setattr('aika.api.knowledge_base', lambda: SimpleNamespace(
+            store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
+        redacted = redact_deleted_sources(original)
+        turn = redacted['turns'][0]
+>       assert secret not in json.dumps(turn, ensure_ascii=False)
+E       assert '私有LPO短引文' not in '{"answer": ..."[来源已删除]"}]}'
+E         
+E         '私有LPO短引文' is contained here:
+E         ?           ^^^
+E           nostic": "私有LPO短引文"}, "conflict_groups": [{"claim_b": {"evidence": "私有LPO短引文", "title": "私有LPO短引文"}}], "evidence_gaps": [{"gap": "私有LPO短引文"}]}, "research_outputs": {"verification": {"status": "pass", "checks": {"private_diagnostic": "私有LPO短引文"}, "conflict_groups": [{"claim_b": {"evidence": "私有LPO短引文", "title": "私有LPO短引文"}}], "evidence_gaps": [{"gap": "私有LPO短引文"}]}}, "diagnostics": {"agent_verification": {"status": "pass", "checks": {"private_diagnostic": "私有LPO短引文"}, "conflict_groups": [{"claim_b": {"evidence": "私有LPO短引文", "title": "私有LPO短引文"...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_rr01_review02_regressions.py:62: AssertionError
+_ test_deleted_source_scrubs_all_derived_rules_without_touching_other_turns[rag_hits-True] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x76bd12d52650>
+legacy = True, association = 'rag_hits'
+
+    @pytest.mark.parametrize('legacy', [False, True, 'no_audit'])
+    @pytest.mark.parametrize('association', ['source_documents', 'rag_hits'])
+    def test_deleted_source_scrubs_all_derived_rules_without_touching_other_turns(monkeypatch, legacy, association):
+        document = 'd' * 32
+        secret = '私有LPO短引文'
+        rules = {'status': 'pass', 'checks': {'private_diagnostic': secret},
+            'conflict_groups': [{'claim_b': {'evidence': secret, 'title': secret}}], 'evidence_gaps': [{'gap': secret}]}
+        audit = {'draft': secret, 'final': secret, 'initial_verification': copy.deepcopy(rules),
+                 'final_verification': copy.deepcopy(rules)}
+        result = {'answer': secret, 'verification': copy.deepcopy(rules),
+                  'research_outputs': {'verification': copy.deepcopy(rules)},
+                  'diagnostics': {'agent_verification': copy.deepcopy(rules)}}
+        if legacy != 'no_audit':
+            result['diagnostics']['research_review'] = audit
+        if association == 'source_documents' and not legacy:
+            audit['source_documents'] = [document]  # private card omitted by model budget
+        else:
+            result['rag_hits'] = [{'chunk_id': f'knowledge:{document}:1:0', 'text': secret + '完整原文'}]
+        events = [{'type': 'role_event', 'verification': copy.deepcopy(rules)},
+                  {'type': 'final', 'result': copy.deepcopy(result)}, {'type': 'answer_delta', 'content': secret}]
+        clean = {'answer': '公开答案', 'result': {'answer': '公开答案', 'verification': copy.deepcopy(rules)}}
+        original = {'turns': [{'answer': secret, 'result': result, 'events': events}, clean]}
+        before = copy.deepcopy(original)
+        @contextmanager
+        def connection():
+            yield SimpleNamespace(execute=lambda *a: SimpleNamespace(fetchall=lambda: [{'document_id': document}]))
+        monkeypatch.setattr('aika.api.knowledge_base', lambda: SimpleNamespace(
+            store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
+        redacted = redact_deleted_sources(original)
+        turn = redacted['turns'][0]
+>       assert secret not in json.dumps(turn, ensure_ascii=False)
+E       assert '私有LPO短引文' not in '{"answer": ..."[来源已删除]"}]}'
+E         
+E         '私有LPO短引文' is contained here:
+E         ?           ^^^
+E           nostic": "私有LPO短引文"}, "conflict_groups": [{"claim_b": {"evidence": "私有LPO短引文", "title": "私有LPO短引文"}}], "evidence_gaps": [{"gap": "私有LPO短引文"}]}, "research_outputs": {"verification": {"status": "pass", "checks": {"private_diagnostic": "私有LPO短引文"}, "conflict_groups": [{"claim_b": {"evidence": "私有LPO短引文", "title": "私有LPO短引文"}}], "evidence_gaps": [{"gap": "私有LPO短引文"}]}}, "diagnostics": {"agent_verification": {"status": "pass", "checks": {"private_diagnostic": "私有LPO短引文"}, "conflict_groups": [{"claim_b": {"evidence": "私有LPO短引文", "title": "私有LPO短引文"...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_rr01_review02_regressions.py:62: AssertionError
+_ test_deleted_source_scrubs_all_derived_rules_without_touching_other_turns[rag_hits-no_audit] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x76bd12d0b190>
+legacy = 'no_audit', association = 'rag_hits'
+
+    @pytest.mark.parametrize('legacy', [False, True, 'no_audit'])
+    @pytest.mark.parametrize('association', ['source_documents', 'rag_hits'])
+    def test_deleted_source_scrubs_all_derived_rules_without_touching_other_turns(monkeypatch, legacy, association):
+        document = 'd' * 32
+        secret = '私有LPO短引文'
+        rules = {'status': 'pass', 'checks': {'private_diagnostic': secret},
+            'conflict_groups': [{'claim_b': {'evidence': secret, 'title': secret}}], 'evidence_gaps': [{'gap': secret}]}
+        audit = {'draft': secret, 'final': secret, 'initial_verification': copy.deepcopy(rules),
+                 'final_verification': copy.deepcopy(rules)}
+        result = {'answer': secret, 'verification': copy.deepcopy(rules),
+                  'research_outputs': {'verification': copy.deepcopy(rules)},
+                  'diagnostics': {'agent_verification': copy.deepcopy(rules)}}
+        if legacy != 'no_audit':
+            result['diagnostics']['research_review'] = audit
+        if association == 'source_documents' and not legacy:
+            audit['source_documents'] = [document]  # private card omitted by model budget
+        else:
+            result['rag_hits'] = [{'chunk_id': f'knowledge:{document}:1:0', 'text': secret + '完整原文'}]
+        events = [{'type': 'role_event', 'verification': copy.deepcopy(rules)},
+                  {'type': 'final', 'result': copy.deepcopy(result)}, {'type': 'answer_delta', 'content': secret}]
+        clean = {'answer': '公开答案', 'result': {'answer': '公开答案', 'verification': copy.deepcopy(rules)}}
+        original = {'turns': [{'answer': secret, 'result': result, 'events': events}, clean]}
+        before = copy.deepcopy(original)
+        @contextmanager
+        def connection():
+            yield SimpleNamespace(execute=lambda *a: SimpleNamespace(fetchall=lambda: [{'document_id': document}]))
+        monkeypatch.setattr('aika.api.knowledge_base', lambda: SimpleNamespace(
+            store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
+        redacted = redact_deleted_sources(original)
+        turn = redacted['turns'][0]
+>       assert secret not in json.dumps(turn, ensure_ascii=False)
+E       assert '私有LPO短引文' not in '{"answer": ..."[来源已删除]"}]}'
+E         
+E         '私有LPO短引文' is contained here:
+E         ?             ^^^^^^^^^^^^
+E           {"answer": "私有LPO短引文", "result": {"answer": "私有LPO短引文", "verification": {"status": "pass", "checks": {"private_diagnostic": "私有LPO短引文"}, "conflict_groups": [{"claim_b": {"evidence": "私有LPO短引文", "title": "私有LPO短引文"}}], "evidence_gaps": [{"gap": "私有LPO短引文"}]}, "research_outputs": {"verification": {"status": "pass", "checks": {"private_diagnostic": "私有LPO短引文"}, "conflict_groups": [{"claim_b": {"evidence": "私有LPO短引文", "title": "私有LPO短引文"}}], "evidence_gaps": [{"gap": "私有LPO短引文"}]}}, "diagnostics": {"agent_verification": {"status": "pas...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_rr01_review02_regressions.py:62: AssertionError
+________ test_actual_offline_langgraph_and_role_events_source_deletion _________
+
+    def test_actual_offline_langgraph_and_role_events_source_deletion():
+        script = Path('docs/project-tracking/rr01-review02-evidence/integrated-redaction-probe.py')
+        result = subprocess.run([sys.executable, str(script)], capture_output=True, text=True, timeout=30)
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: {"probe": "actual_langgraph_result_and_roles_redaction", "contract": "FAIL", "counter_searches": [{"query": "浪潮信息 浪潮信息未来产品风险？ 风险 反证 不及预期 替代 约束", "company": "浪潮信息", "status": "completed", "hits": 1, "elapsed_ms": 0.06}], "initial_status": "pass", "final_status": "warn", "review_scrubbed": true, "answer_scrubbed": true, "leaked_paths": ["$.turns[0].result.research_outputs.verification.conflict_groups[0].claim_b.evidence", "$.turns[0].result.verification.conflict_groups[0].claim_b.evidence", "$.turns[0].result.diagnostics.agent_verification.conflict_groups[0].claim_b.evidence", "$.turns[0].events[14].verification.conflict_groups[0].claim_b.evidence"], "llm_calls": {"total": 0}}
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/tmp/aika-rr01-fix02-bayz3hbo/repo/.venv/bin/python', 'docs/project-tracking/rr01-review02-evi...", "$.turns[0].events[14].verification.conflict_groups[0].claim_b.evidence"], "llm_calls": {"total": 0}}\n', stderr='').returncode
+
+tests/test_rr01_review02_regressions.py:74: AssertionError
+_ test_wrong_metric_or_dimension_stays_unknown_and_preserves_facts[\u516c\u53f8\u7532\u7814\u53d1\u6295\u5165\u91d1\u989d\u662f\u591a\u5c11\uff1f-\u516c\u53f8\u7532\u7814\u53d1\u6295\u5165\u5360\u6bd410%] _
+
+question = '公司甲研发投入金额是多少？', text = '公司甲研发投入占比10%'
+
+    @pytest.mark.parametrize('question,text', [
+        ('公司甲研发投入金额是多少？', '公司甲研发投入占比10%'),
+        ('公司甲研发投入金额是多少？', '公司甲研发团队有10个成员'),
+        ('公司甲研发投入是多少？', '公司甲研发投入占比10%，收入20亿元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发投入占比10%且收入20亿元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发人员人均薪酬10万元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发设备10台'),
+        ('公司甲研发投入占比是多少？', '公司甲研发投入10亿元'),
+        ('公司甲研发人数是多少？', '公司甲研发投入10亿元'),
+        ('公司甲收入是多少？', '公司甲利润10亿元'),
+        ('公司甲利润是多少？', '公司甲收入10亿元'),
+        ('公司甲收入金额和利润率是多少？', '公司甲收入10亿元，利润20亿元'),
+        ('公司甲研发投入金额及占比是多少？', '公司甲研发投入占比10%'),
+        ('公司甲研发投入金额是多少？', '公司甲研发投入每人10万元'),
+    ])
+    def test_wrong_metric_or_dimension_stays_unknown_and_preserves_facts(question, text):
+        draft = text + '[E1]。'
+        final, _, verification, audit, _ = reviewed(question, draft, text + '。')
+        assert final.startswith(draft) and not audit['edits']
+>       assert audit['status'] != 'pass' and verification['status'] != 'pass'
+E       AssertionError: assert ('pass' != 'pass')
+
+tests/test_rr01_review02_regressions.py:99: AssertionError
+_ test_wrong_metric_or_dimension_stays_unknown_and_preserves_facts[\u516c\u53f8\u7532\u7814\u53d1\u6295\u5165\u91d1\u989d\u662f\u591a\u5c11\uff1f-\u516c\u53f8\u7532\u7814\u53d1\u56e2\u961f\u670910\u4e2a\u6210\u5458] _
+
+question = '公司甲研发投入金额是多少？', text = '公司甲研发团队有10个成员'
+
+    @pytest.mark.parametrize('question,text', [
+        ('公司甲研发投入金额是多少？', '公司甲研发投入占比10%'),
+        ('公司甲研发投入金额是多少？', '公司甲研发团队有10个成员'),
+        ('公司甲研发投入是多少？', '公司甲研发投入占比10%，收入20亿元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发投入占比10%且收入20亿元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发人员人均薪酬10万元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发设备10台'),
+        ('公司甲研发投入占比是多少？', '公司甲研发投入10亿元'),
+        ('公司甲研发人数是多少？', '公司甲研发投入10亿元'),
+        ('公司甲收入是多少？', '公司甲利润10亿元'),
+        ('公司甲利润是多少？', '公司甲收入10亿元'),
+        ('公司甲收入金额和利润率是多少？', '公司甲收入10亿元，利润20亿元'),
+        ('公司甲研发投入金额及占比是多少？', '公司甲研发投入占比10%'),
+        ('公司甲研发投入金额是多少？', '公司甲研发投入每人10万元'),
+    ])
+    def test_wrong_metric_or_dimension_stays_unknown_and_preserves_facts(question, text):
+        draft = text + '[E1]。'
+        final, _, verification, audit, _ = reviewed(question, draft, text + '。')
+        assert final.startswith(draft) and not audit['edits']
+>       assert audit['status'] != 'pass' and verification['status'] != 'pass'
+E       AssertionError: assert ('pass' != 'pass')
+
+tests/test_rr01_review02_regressions.py:99: AssertionError
+_ test_wrong_metric_or_dimension_stays_unknown_and_preserves_facts[\u516c\u53f8\u7532\u7814\u53d1\u6295\u5165\u662f\u591a\u5c11\uff1f-\u516c\u53f8\u7532\u7814\u53d1\u6295\u5165\u5360\u6bd410%\uff0c\u6536\u516520\u4ebf\u5143] _
+
+question = '公司甲研发投入是多少？', text = '公司甲研发投入占比10%，收入20亿元'
+
+    @pytest.mark.parametrize('question,text', [
+        ('公司甲研发投入金额是多少？', '公司甲研发投入占比10%'),
+        ('公司甲研发投入金额是多少？', '公司甲研发团队有10个成员'),
+        ('公司甲研发投入是多少？', '公司甲研发投入占比10%，收入20亿元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发投入占比10%且收入20亿元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发人员人均薪酬10万元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发设备10台'),
+        ('公司甲研发投入占比是多少？', '公司甲研发投入10亿元'),
+        ('公司甲研发人数是多少？', '公司甲研发投入10亿元'),
+        ('公司甲收入是多少？', '公司甲利润10亿元'),
+        ('公司甲利润是多少？', '公司甲收入10亿元'),
+        ('公司甲收入金额和利润率是多少？', '公司甲收入10亿元，利润20亿元'),
+        ('公司甲研发投入金额及占比是多少？', '公司甲研发投入占比10%'),
+        ('公司甲研发投入金额是多少？', '公司甲研发投入每人10万元'),
+    ])
+    def test_wrong_metric_or_dimension_stays_unknown_and_preserves_facts(question, text):
+        draft = text + '[E1]。'
+        final, _, verification, audit, _ = reviewed(question, draft, text + '。')
+        assert final.startswith(draft) and not audit['edits']
+>       assert audit['status'] != 'pass' and verification['status'] != 'pass'
+E       AssertionError: assert ('pass' != 'pass')
+
+tests/test_rr01_review02_regressions.py:99: AssertionError
+_ test_wrong_metric_or_dimension_stays_unknown_and_preserves_facts[\u516c\u53f8\u7532\u7814\u53d1\u6295\u5165\u91d1\u989d\u662f\u591a\u5c11\uff1f-\u516c\u53f8\u7532\u7814\u53d1\u6295\u5165\u5360\u6bd410%\u4e14\u6536\u516520\u4ebf\u5143] _
+
+question = '公司甲研发投入金额是多少？', text = '公司甲研发投入占比10%且收入20亿元'
+
+    @pytest.mark.parametrize('question,text', [
+        ('公司甲研发投入金额是多少？', '公司甲研发投入占比10%'),
+        ('公司甲研发投入金额是多少？', '公司甲研发团队有10个成员'),
+        ('公司甲研发投入是多少？', '公司甲研发投入占比10%，收入20亿元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发投入占比10%且收入20亿元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发人员人均薪酬10万元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发设备10台'),
+        ('公司甲研发投入占比是多少？', '公司甲研发投入10亿元'),
+        ('公司甲研发人数是多少？', '公司甲研发投入10亿元'),
+        ('公司甲收入是多少？', '公司甲利润10亿元'),
+        ('公司甲利润是多少？', '公司甲收入10亿元'),
+        ('公司甲收入金额和利润率是多少？', '公司甲收入10亿元，利润20亿元'),
+        ('公司甲研发投入金额及占比是多少？', '公司甲研发投入占比10%'),
+        ('公司甲研发投入金额是多少？', '公司甲研发投入每人10万元'),
+    ])
+    def test_wrong_metric_or_dimension_stays_unknown_and_preserves_facts(question, text):
+        draft = text + '[E1]。'
+        final, _, verification, audit, _ = reviewed(question, draft, text + '。')
+        assert final.startswith(draft) and not audit['edits']
+>       assert audit['status'] != 'pass' and verification['status'] != 'pass'
+E       AssertionError: assert ('pass' != 'pass')
+
+tests/test_rr01_review02_regressions.py:99: AssertionError
+_ test_wrong_metric_or_dimension_stays_unknown_and_preserves_facts[\u516c\u53f8\u7532\u7814\u53d1\u6295\u5165\u91d1\u989d\u662f\u591a\u5c11\uff1f-\u516c\u53f8\u7532\u7814\u53d1\u4eba\u5458\u4eba\u5747\u85aa\u916c10\u4e07\u5143] _
+
+question = '公司甲研发投入金额是多少？', text = '公司甲研发人员人均薪酬10万元'
+
+    @pytest.mark.parametrize('question,text', [
+        ('公司甲研发投入金额是多少？', '公司甲研发投入占比10%'),
+        ('公司甲研发投入金额是多少？', '公司甲研发团队有10个成员'),
+        ('公司甲研发投入是多少？', '公司甲研发投入占比10%，收入20亿元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发投入占比10%且收入20亿元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发人员人均薪酬10万元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发设备10台'),
+        ('公司甲研发投入占比是多少？', '公司甲研发投入10亿元'),
+        ('公司甲研发人数是多少？', '公司甲研发投入10亿元'),
+        ('公司甲收入是多少？', '公司甲利润10亿元'),
+        ('公司甲利润是多少？', '公司甲收入10亿元'),
+        ('公司甲收入金额和利润率是多少？', '公司甲收入10亿元，利润20亿元'),
+        ('公司甲研发投入金额及占比是多少？', '公司甲研发投入占比10%'),
+        ('公司甲研发投入金额是多少？', '公司甲研发投入每人10万元'),
+    ])
+    def test_wrong_metric_or_dimension_stays_unknown_and_preserves_facts(question, text):
+        draft = text + '[E1]。'
+        final, _, verification, audit, _ = reviewed(question, draft, text + '。')
+        assert final.startswith(draft) and not audit['edits']
+>       assert audit['status'] != 'pass' and verification['status'] != 'pass'
+E       AssertionError: assert ('pass' != 'pass')
+
+tests/test_rr01_review02_regressions.py:99: AssertionError
+_ test_wrong_metric_or_dimension_stays_unknown_and_preserves_facts[\u516c\u53f8\u7532\u7814\u53d1\u6295\u5165\u91d1\u989d\u662f\u591a\u5c11\uff1f-\u516c\u53f8\u7532\u7814\u53d1\u8bbe\u590710\u53f0] _
+
+question = '公司甲研发投入金额是多少？', text = '公司甲研发设备10台'
+
+    @pytest.mark.parametrize('question,text', [
+        ('公司甲研发投入金额是多少？', '公司甲研发投入占比10%'),
+        ('公司甲研发投入金额是多少？', '公司甲研发团队有10个成员'),
+        ('公司甲研发投入是多少？', '公司甲研发投入占比10%，收入20亿元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发投入占比10%且收入20亿元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发人员人均薪酬10万元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发设备10台'),
+        ('公司甲研发投入占比是多少？', '公司甲研发投入10亿元'),
+        ('公司甲研发人数是多少？', '公司甲研发投入10亿元'),
+        ('公司甲收入是多少？', '公司甲利润10亿元'),
+        ('公司甲利润是多少？', '公司甲收入10亿元'),
+        ('公司甲收入金额和利润率是多少？', '公司甲收入10亿元，利润20亿元'),
+        ('公司甲研发投入金额及占比是多少？', '公司甲研发投入占比10%'),
+        ('公司甲研发投入金额是多少？', '公司甲研发投入每人10万元'),
+    ])
+    def test_wrong_metric_or_dimension_stays_unknown_and_preserves_facts(question, text):
+        draft = text + '[E1]。'
+        final, _, verification, audit, _ = reviewed(question, draft, text + '。')
+        assert final.startswith(draft) and not audit['edits']
+>       assert audit['status'] != 'pass' and verification['status'] != 'pass'
+E       AssertionError: assert ('pass' != 'pass')
+
+tests/test_rr01_review02_regressions.py:99: AssertionError
+_ test_wrong_metric_or_dimension_stays_unknown_and_preserves_facts[\u516c\u53f8\u7532\u7814\u53d1\u6295\u5165\u5360\u6bd4\u662f\u591a\u5c11\uff1f-\u516c\u53f8\u7532\u7814\u53d1\u6295\u516510\u4ebf\u5143] _
+
+question = '公司甲研发投入占比是多少？', text = '公司甲研发投入10亿元'
+
+    @pytest.mark.parametrize('question,text', [
+        ('公司甲研发投入金额是多少？', '公司甲研发投入占比10%'),
+        ('公司甲研发投入金额是多少？', '公司甲研发团队有10个成员'),
+        ('公司甲研发投入是多少？', '公司甲研发投入占比10%，收入20亿元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发投入占比10%且收入20亿元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发人员人均薪酬10万元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发设备10台'),
+        ('公司甲研发投入占比是多少？', '公司甲研发投入10亿元'),
+        ('公司甲研发人数是多少？', '公司甲研发投入10亿元'),
+        ('公司甲收入是多少？', '公司甲利润10亿元'),
+        ('公司甲利润是多少？', '公司甲收入10亿元'),
+        ('公司甲收入金额和利润率是多少？', '公司甲收入10亿元，利润20亿元'),
+        ('公司甲研发投入金额及占比是多少？', '公司甲研发投入占比10%'),
+        ('公司甲研发投入金额是多少？', '公司甲研发投入每人10万元'),
+    ])
+    def test_wrong_metric_or_dimension_stays_unknown_and_preserves_facts(question, text):
+        draft = text + '[E1]。'
+        final, _, verification, audit, _ = reviewed(question, draft, text + '。')
+        assert final.startswith(draft) and not audit['edits']
+>       assert audit['status'] != 'pass' and verification['status'] != 'pass'
+E       AssertionError: assert ('pass' != 'pass')
+
+tests/test_rr01_review02_regressions.py:99: AssertionError
+_ test_wrong_metric_or_dimension_stays_unknown_and_preserves_facts[\u516c\u53f8\u7532\u7814\u53d1\u4eba\u6570\u662f\u591a\u5c11\uff1f-\u516c\u53f8\u7532\u7814\u53d1\u6295\u516510\u4ebf\u5143] _
+
+question = '公司甲研发人数是多少？', text = '公司甲研发投入10亿元'
+
+    @pytest.mark.parametrize('question,text', [
+        ('公司甲研发投入金额是多少？', '公司甲研发投入占比10%'),
+        ('公司甲研发投入金额是多少？', '公司甲研发团队有10个成员'),
+        ('公司甲研发投入是多少？', '公司甲研发投入占比10%，收入20亿元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发投入占比10%且收入20亿元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发人员人均薪酬10万元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发设备10台'),
+        ('公司甲研发投入占比是多少？', '公司甲研发投入10亿元'),
+        ('公司甲研发人数是多少？', '公司甲研发投入10亿元'),
+        ('公司甲收入是多少？', '公司甲利润10亿元'),
+        ('公司甲利润是多少？', '公司甲收入10亿元'),
+        ('公司甲收入金额和利润率是多少？', '公司甲收入10亿元，利润20亿元'),
+        ('公司甲研发投入金额及占比是多少？', '公司甲研发投入占比10%'),
+        ('公司甲研发投入金额是多少？', '公司甲研发投入每人10万元'),
+    ])
+    def test_wrong_metric_or_dimension_stays_unknown_and_preserves_facts(question, text):
+        draft = text + '[E1]。'
+        final, _, verification, audit, _ = reviewed(question, draft, text + '。')
+        assert final.startswith(draft) and not audit['edits']
+>       assert audit['status'] != 'pass' and verification['status'] != 'pass'
+E       AssertionError: assert ('pass' != 'pass')
+
+tests/test_rr01_review02_regressions.py:99: AssertionError
+_ test_wrong_metric_or_dimension_stays_unknown_and_preserves_facts[\u516c\u53f8\u7532\u6536\u5165\u91d1\u989d\u548c\u5229\u6da6\u7387\u662f\u591a\u5c11\uff1f-\u516c\u53f8\u7532\u6536\u516510\u4ebf\u5143\uff0c\u5229\u6da620\u4ebf\u5143] _
+
+question = '公司甲收入金额和利润率是多少？', text = '公司甲收入10亿元，利润20亿元'
+
+    @pytest.mark.parametrize('question,text', [
+        ('公司甲研发投入金额是多少？', '公司甲研发投入占比10%'),
+        ('公司甲研发投入金额是多少？', '公司甲研发团队有10个成员'),
+        ('公司甲研发投入是多少？', '公司甲研发投入占比10%，收入20亿元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发投入占比10%且收入20亿元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发人员人均薪酬10万元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发设备10台'),
+        ('公司甲研发投入占比是多少？', '公司甲研发投入10亿元'),
+        ('公司甲研发人数是多少？', '公司甲研发投入10亿元'),
+        ('公司甲收入是多少？', '公司甲利润10亿元'),
+        ('公司甲利润是多少？', '公司甲收入10亿元'),
+        ('公司甲收入金额和利润率是多少？', '公司甲收入10亿元，利润20亿元'),
+        ('公司甲研发投入金额及占比是多少？', '公司甲研发投入占比10%'),
+        ('公司甲研发投入金额是多少？', '公司甲研发投入每人10万元'),
+    ])
+    def test_wrong_metric_or_dimension_stays_unknown_and_preserves_facts(question, text):
+        draft = text + '[E1]。'
+        final, _, verification, audit, _ = reviewed(question, draft, text + '。')
+        assert final.startswith(draft) and not audit['edits']
+>       assert audit['status'] != 'pass' and verification['status'] != 'pass'
+E       AssertionError: assert ('pass' != 'pass')
+
+tests/test_rr01_review02_regressions.py:99: AssertionError
+_ test_wrong_metric_or_dimension_stays_unknown_and_preserves_facts[\u516c\u53f8\u7532\u7814\u53d1\u6295\u5165\u91d1\u989d\u53ca\u5360\u6bd4\u662f\u591a\u5c11\uff1f-\u516c\u53f8\u7532\u7814\u53d1\u6295\u5165\u5360\u6bd410%] _
+
+question = '公司甲研发投入金额及占比是多少？', text = '公司甲研发投入占比10%'
+
+    @pytest.mark.parametrize('question,text', [
+        ('公司甲研发投入金额是多少？', '公司甲研发投入占比10%'),
+        ('公司甲研发投入金额是多少？', '公司甲研发团队有10个成员'),
+        ('公司甲研发投入是多少？', '公司甲研发投入占比10%，收入20亿元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发投入占比10%且收入20亿元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发人员人均薪酬10万元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发设备10台'),
+        ('公司甲研发投入占比是多少？', '公司甲研发投入10亿元'),
+        ('公司甲研发人数是多少？', '公司甲研发投入10亿元'),
+        ('公司甲收入是多少？', '公司甲利润10亿元'),
+        ('公司甲利润是多少？', '公司甲收入10亿元'),
+        ('公司甲收入金额和利润率是多少？', '公司甲收入10亿元，利润20亿元'),
+        ('公司甲研发投入金额及占比是多少？', '公司甲研发投入占比10%'),
+        ('公司甲研发投入金额是多少？', '公司甲研发投入每人10万元'),
+    ])
+    def test_wrong_metric_or_dimension_stays_unknown_and_preserves_facts(question, text):
+        draft = text + '[E1]。'
+        final, _, verification, audit, _ = reviewed(question, draft, text + '。')
+        assert final.startswith(draft) and not audit['edits']
+>       assert audit['status'] != 'pass' and verification['status'] != 'pass'
+E       AssertionError: assert ('pass' != 'pass')
+
+tests/test_rr01_review02_regressions.py:99: AssertionError
+_ test_wrong_metric_or_dimension_stays_unknown_and_preserves_facts[\u516c\u53f8\u7532\u7814\u53d1\u6295\u5165\u91d1\u989d\u662f\u591a\u5c11\uff1f-\u516c\u53f8\u7532\u7814\u53d1\u6295\u5165\u6bcf\u4eba10\u4e07\u5143] _
+
+question = '公司甲研发投入金额是多少？', text = '公司甲研发投入每人10万元'
+
+    @pytest.mark.parametrize('question,text', [
+        ('公司甲研发投入金额是多少？', '公司甲研发投入占比10%'),
+        ('公司甲研发投入金额是多少？', '公司甲研发团队有10个成员'),
+        ('公司甲研发投入是多少？', '公司甲研发投入占比10%，收入20亿元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发投入占比10%且收入20亿元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发人员人均薪酬10万元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发设备10台'),
+        ('公司甲研发投入占比是多少？', '公司甲研发投入10亿元'),
+        ('公司甲研发人数是多少？', '公司甲研发投入10亿元'),
+        ('公司甲收入是多少？', '公司甲利润10亿元'),
+        ('公司甲利润是多少？', '公司甲收入10亿元'),
+        ('公司甲收入金额和利润率是多少？', '公司甲收入10亿元，利润20亿元'),
+        ('公司甲研发投入金额及占比是多少？', '公司甲研发投入占比10%'),
+        ('公司甲研发投入金额是多少？', '公司甲研发投入每人10万元'),
+    ])
+    def test_wrong_metric_or_dimension_stays_unknown_and_preserves_facts(question, text):
+        draft = text + '[E1]。'
+        final, _, verification, audit, _ = reviewed(question, draft, text + '。')
+        assert final.startswith(draft) and not audit['edits']
+>       assert audit['status'] != 'pass' and verification['status'] != 'pass'
+E       AssertionError: assert ('pass' != 'pass')
+
+tests/test_rr01_review02_regressions.py:99: AssertionError
+_ test_table_metric_units_bind_to_their_column_and_keep_complete_rows[10\u4ebf\u5143-covered] _
+
+value = '10亿元', expected = 'covered'
+
+    @pytest.mark.parametrize('value,expected', [('10%', 'unknown'), ('10亿元', 'covered')])
+    def test_table_metric_units_bind_to_their_column_and_keep_complete_rows(value, expected):
+        table = f'| 公司 | 研发投入 | 收入 |\n| --- | --- | --- |\n| 公司甲 | {value}[E1] | 20亿元[E1] |'
+        final, _, verification, audit, _ = reviewed('公司甲研发投入金额是多少？', table, table.replace('[E1]', ''))
+        assert final.startswith(table) and not audit['edits']
+>       assert audit['rounds'][0]['requirements'][0]['status'] == expected
+E       AssertionError: assert 'unknown' == 'covered'
+E         
+E         - covered
+E         + unknown
+
+tests/test_rr01_review02_regressions.py:126: AssertionError
+___ test_source_must_support_the_same_metric_and_unit_even_with_valid_quotes ___
+
+    def test_source_must_support_the_same_metric_and_unit_even_with_valid_quotes():
+        draft = '公司甲研发投入10亿元[E1]。'
+        final, _, verification, audit, _ = reviewed('公司甲研发投入金额是多少？', draft,
+            '公司甲研发投入占比10%，收入10亿元。')
+        assert final.startswith(draft) and not audit['edits']
+        assert audit['status'] != 'pass' and verification['status'] != 'pass'
+>       assert audit['rounds'][0]['requirements'][0]['status'] == 'unknown'
+E       AssertionError: assert 'covered' == 'unknown'
+E         
+E         - unknown
+E         + covered
+
+tests/test_rr01_review02_regressions.py:137: AssertionError
+20 failed, 12 passed in 2.09s

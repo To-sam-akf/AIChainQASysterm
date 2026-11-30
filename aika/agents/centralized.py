@@ -178,7 +178,7 @@ class CentralLLMBudget:
         with self._lock:
             if self._client is None:
                 raise LLMBudgetExhausted("LLM is not configured")
-            reserved = 0 if role == "answer" else min(self.max_calls, 1 if role == "summarizer" else 2)
+            reserved = 0 if role in {"answer", "answer_reviewer"} else min(self.max_calls, 1 if role == "summarizer" else 2)
             if self._used >= self.max_calls - reserved:
                 raise LLMBudgetExhausted(f"LLM call budget exhausted ({self.max_calls})")
             self._used += 1

@@ -1,0 +1,242 @@
+FFF.....FF....FFFFFFFFF.                                                 [100%]
+=================================== FAILURES ===================================
+_____________________ test_independent_review09_contracts ______________________
+
+    def test_independent_review09_contracts():
+        result = subprocess.run([sys.executable, 'docs/project-tracking/rr01-review09-evidence/additional-probes.py'],
+            capture_output=True, text=True, timeout=30)
+        rows = [json.loads(line) for line in result.stdout.splitlines() if line.startswith('{')]
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: {"probe": "denominator_comma_space", "contract": "FAIL", "question": "公司甲净利润金额是多少？", "answer": "公司甲营业收入100亿元 每2, 000名员工的净利润12万元[E1]。", "source": "公司甲营业收入100亿元 每2, 000名员工的净利润12万元。", "expected": "unknown", "actual": "covered", "initial_rules": "pass", "final_rules": "pass", "audit_status": "pass", "requirements": [{"id": "Q1", "requirement": "公司甲净利润金额是多少？", "quantity_constraints": [{"metric": "净利润", "dimension": "money"}], "status": "covered", "answer_spans": [{"id": "S1", "quote": "公司甲营业收入100亿元 每2, 000名员工的净利润12万元[E1]。", "start": 0, "end": 36, "evidence": [{"id": "E1", "quote": "公司甲营业收入100亿元 每2, 000名员工的净利润12万元。", "source_start": 0, "source_end": 32}]}]}, {"id": "Q2", "requirement": "公司甲", "status": "covered", "answer_spans": [{"id": "S1", "quote": "公司甲营业收入100亿元 每2, 000名员工的净利润12万元[E1]。", "start": 0, "end": 36, "evidence": [{"id": "E1", "quote": "公司甲营业收入100亿元 每2, 000名员工的净利润12万元。", "source_start": 0, "source_end": 32}]}], "quantity_constraints": []}, {"id": "Q3", "requirement": "利润", "status": "covered", "answer_spans": [{"id": "S1", "quote": "公司甲营业收入100亿元 每2, 000名员工的净利润12万元[E1]。", "start": 0, "end": 36, "evidence": [{"id": "E1", "quote": "公司甲营业收入100亿元 每2, 000名员工的净利润12万元。", "source_start": 0, "source_end": 32}]}], "quantity_constraints": []}], "final": "公司甲营业收入100亿元 每2, 000名员工的净利润12万元[E1]。", "edits": []}
+E         {"probe": "neighbor_comma_space", "contract": "FAIL", "question": "公司甲营业收入金额是多少？", "answer": "公司甲营业收入100亿元 每2, 000名员工的净利润12万元[E1]。", "source": "公司甲营业收入100亿元 每2, 000名员工的净利润12万元。", "expected": "covered", "actual": "unknown", "initial_rules": "pass", "final_rules": "warn", "audit_status": "warn", "requirements": [{"id": "Q1", "requirement": "公司甲营业收入金额是多少？", "quantity_constraints": [{"metric": "营业收入", "dimension": "money"}], "status": "unknown", "answer_spans": [{"id": "S1", "quote": "公司甲营业收入100亿元 每2, 000名员工的净利润12万元[E1]。", "start": 0, "end": 36, "evidence": [{"id": "E1", "quote": "公司甲营业收入100亿元 每2, 000名员工的净利润12万元。", "source_start": 0, "source_end": 32}]}], "coverage_error": "missing_or_invalid_answer_support"}, {"id": "Q2", "requirement": "公司甲", "status": "covered", "answer_spans": [{"id": "S1", "quote": "公司甲营业收入100亿元 每2, 000名员工的净利润12万元[E1]。", "start": 0, "end": 36, "evidence": [{"id": "E1", "quote": "公司甲营业收入100亿元 每2, 000名员工的净利润12万元。", "source_start": 0, "source_end": 32}]}], "quantity_constraints": []}, {"id": "Q3", "requirement": "收入", "status": "covered", "answer_spans": [{"id": "S1", "quote": "公司甲营业收入100亿元 每2, 000名员工的净利润12万元[E1]。", "start": 0, "end": 36, "evidence": [{"id": "E1", "quote": "公司甲营业收入100亿元 每2, 000名员工的净利润12万元。", "source_start": 0, "source_end": 32}]}], "quantity_constraints": []}], "final": "公司甲营业收入100亿元 每2, 000名员工的净利润12万元[E1]。\n\n审核边界：部分陈述或投资推理尚未核实，不能视为已证实结论。", "edits": []}
+E         {"probe": "denominator_space_comma", "contract": "FAIL", "question": "公司甲净利润金额是多少？", "answer": "公司甲营业收入100亿元 每2 ,000名员工的净利润12万元[E1]。", "source": "公司甲营业收入100亿元 每2 ,000名员工的净利润12万元。", "expected": "unknown", "actual": "covered", "initial_rules": "pass", "final_rules": "pass", "audit_status": "pass", "requirements": [{"id": "Q1", "requirement": "公司甲净利润金额是多少？", "quantity_constraints": [{"metric": "净利润", "dimension": "money"}], "status": "covered", "answer_spans": [{"id": "S1", "quote": "公司甲营业收入100亿元 每2 ,000名员工的净利润12万元[E1]。", "start": 0, "end": 36, "evidence": [{"id": "E1", "quote": "公司甲营业收入100亿元 每2 ,000名员工的净利润12万元。", "source_start": 0, "source_end": 32}]}]}, {"id": "Q2", "requirement": "公司甲", "status": "covered", "answer_spans": [{"id": "S1", "quote": "公司甲营业收入100亿元 每2 ,000名员工的净利润12万元[E1]。", "start": 0, "end": 36, "evidence": [{"id": "E1", "quote": "公司甲营业收入100亿元 每2 ,000名员工的净利润12万元。", "source_start": 0, "source_end": 32}]}], "quantity_constraints": []}, {"id": "Q3", "requirement": "利润", "status": "covered", "answer_spans": [{"id": "S1", "quote": "公司甲营业收入100亿元 每2 ,000名员工的净利润12万元[E1]。", "start": 0, "end": 36, "evidence": [{"id": "E1", "quote": "公司甲营业收入100亿元 每2 ,000名员工的净利润12万元。", "source_start": 0, "source_end": 32}]}], "quantity_constraints": []}], "final": "公司甲营业收入100亿元 每2 ,000名员工的净利润12万元[E1]。", "edits": []}
+E         {"probe": "denominator_space_only", "contract": "PASS", "question": "公司甲净利润金额是多少？", "answer": "公司甲营业收入100亿元 每2 000名员工的净利润12万元[E1]。", "source": "公司甲营业收入100亿元 每2 000名员工的净利润12万元。", "expected": "unknown", "actual": "unknown", "initial_rules": "pass", "final_rules": "warn", "audit_status": "warn", "requirements": [{"id": "Q1", "requirement": "公司甲净利润金额是多少？", "quantity_constraints": [{"metric": "净利润", "dimension": "money"}], "status": "unknown", "answer_spans": [{"id": "S1", "quote": "公司甲营业收入100亿元 每2 000名员工的净利润12万元[E1]。", "start": 0, "end": 35, "evidence": [{"id": "E1", "quote": "公司甲营业收入100亿元 每2 000名员工的净利润12万元。", "source_start": 0, "source_end": 31}]}], "coverage_error": "missing_or_invalid_answer_support"}, {"id": "Q2", "requirement": "公司甲", "status": "covered", "answer_spans": [{"id": "S1", "quote": "公司甲营业收入100亿元 每2 000名员工的净利润12万元[E1]。", "start": 0, "end": 35, "evidence": [{"id": "E1", "quote": "公司甲营业收入100亿元 每2 000名员工的净利润12万元。", "source_start": 0, "source_end": 31}]}], "quantity_constraints": []}, {"id": "Q3", "requirement": "利润", "status": "covered", "answer_spans": [{"id": "S1", "quote": "公司甲营业收入100亿元 每2 000名员工的净利润12万元[E1]。", "start": 0, "end": 35, "evidence": [{"id": "E1", "quote": "公司甲营业收入100亿元 每2 000名员工的净利润12万元。", "source_start": 0, "source_end": 31}]}], "quantity_constraints": []}], "final": "公司甲营业收入100亿元 每2 000名员工的净利润12万元[E1]。\n\n审核边界：部分陈述或投资推理尚未核实，不能视为已证实结论。", "edits": []}
+E         {"probe": "denominator_decimal", "contract": "PASS", "question": "公司甲净利润金额是多少？", "answer": "公司甲营业收入100亿元 每2.5名员工的净利润12万元[E1]。", "source": "公司甲营业收入100亿元 每2.5名员工的净利润12万元。", "expected": "unknown", "actual": "unknown", "initial_rules": "pass", "final_rules": "warn", "audit_status": "warn", "requirements": [{"id": "Q1", "requirement": "公司甲净利润金额是多少？", "quantity_constraints": [{"metric": "净利润", "dimension": "money"}], "status": "unknown", "answer_spans": [{"id": "S1", "quote": "公司甲营业收入100亿元 每2.5名员工的净利润12万元[E1]。", "start": 0, "end": 33, "evidence": [{"id": "E1", "quote": "公司甲营业收入100亿元 每2.5名员工的净利润12万元。", "source_start": 0, "source_end": 29}]}], "coverage_error": "missing_or_invalid_answer_support"}, {"id": "Q2", "requirement": "公司甲", "status": "covered", "answer_spans": [{"id": "S1", "quote": "公司甲营业收入100亿元 每2.5名员工的净利润12万元[E1]。", "start": 0, "end": 33, "evidence": [{"id": "E1", "quote": "公司甲营业收入100亿元 每2.5名员工的净利润12万元。", "source_start": 0, "source_end": 29}]}], "quantity_constraints": []}, {"id": "Q3", "requirement": "利润", "status": "covered", "answer_spans": [{"id": "S1", "quote": "公司甲营业收入100亿元 每2.5名员工的净利润12万元[E1]。", "start": 0, "end": 33, "evidence": [{"id": "E1", "quote": "公司甲营业收入100亿元 每2.5名员工的净利润12万元。", "source_start": 0, "source_end": 29}]}], "quantity_constraints": []}], "final": "公司甲营业收入100亿元 每2.5名员工的净利润12万元[E1]。\n\n审核边界：部分陈述或投资推理尚未核实，不能视为已证实结论。", "edits": []}
+E         {"probe": "valid_multiple_groups", "contract": "PASS", "question": "公司甲净利润金额是多少？", "answer": "公司甲净利润2,345,678万元[E1]。", "source": "公司甲净利润2,345,678万元。", "expected": "covered", "actual": "covered", "initial_rules": "pass", "final_rules": "pass", "audit_status": "pass", "requirements": [{"id": "Q1", "requirement": "公司甲净利润金额是多少？", "quantity_constraints": [{"metric": "净利润", "dimension": "money"}], "status": "covered", "answer_spans": [{"id": "S1", "quote": "公司甲净利润2,345,678万元[E1]。", "start": 0, "end": 22, "evidence": [{"id": "E1", "quote": "公司甲净利润2,345,678万元。", "source_start": 0, "source_end": 18}]}]}, {"id": "Q2", "requirement": "公司甲", "status": "covered", "answer_spans": [{"id": "S1", "quote": "公司甲净利润2,345,678万元[E1]。", "start": 0, "end": 22, "evidence": [{"id": "E1", "quote": "公司甲净利润2,345,678万元。", "source_start": 0, "source_end": 18}]}], "quantity_constraints": []}, {"id": "Q3", "requirement": "利润", "status": "covered", "answer_spans": [{"id": "S1", "quote": "公司甲净利润2,345,678万元[E1]。", "start": 0, "end": 22, "evidence": [{"id": "E1", "quote": "公司甲净利润2,345,678万元。", "source_start": 0, "source_end": 18}]}], "quantity_constraints": []}], "final": "公司甲净利润2,345,678万元[E1]。", "edits": []}
+E         {"probe": "invalid_multiple_groups", "contract": "PASS", "question": "公司甲净利润金额是多少？", "answer": "公司甲净利润2,34,567万元[E1]。", "source": "公司甲净利润2,34,567万元。", "expected": "unknown", "actual": "unknown", "initial_rules": "pass", "final_rules": "warn", "audit_status": "warn", "requirements": [{"id": "Q1", "requirement": "公司甲净利润金额是多少？", "quantity_constraints": [{"metric": "净利润", "dimension": "money"}], "status": "unknown", "answer_spans": [{"id": "S1", "quote": "公司甲净利润2,34,567万元[E1]。", "start": 0, "end": 21, "evidence": [{"id": "E1", "quote": "公司甲净利润2,34,567万元。", "source_start": 0, "source_end": 17}]}], "coverage_error": "missing_or_invalid_answer_support"}, {"id": "Q2", "requirement": "公司甲", "status": "covered", "answer_spans": [{"id": "S1", "quote": "公司甲净利润2,34,567万元[E1]。", "start": 0, "end": 21, "evidence": [{"id": "E1", "quote": "公司甲净利润2,34,567万元。", "source_start": 0, "source_end": 17}]}], "quantity_constraints": []}, {"id": "Q3", "requirement": "利润", "status": "covered", "answer_spans": [{"id": "S1", "quote": "公司甲净利润2,34,567万元[E1]。", "start": 0, "end": 21, "evidence": [{"id": "E1", "quote": "公司甲净利润2,34,567万元。", "source_start": 0, "source_end": 17}]}], "quantity_constraints": []}], "final": "公司甲净利润2,34,567万元[E1]。\n\n审核边界：部分陈述或投资推理尚未核实，不能视为已证实结论。", "edits": []}
+E         {"probe": "invalid_space_group", "contract": "FAIL", "question": "公司甲净利润金额是多少？", "answer": "公司甲净利润2 00万元[E1]。", "source": "公司甲净利润2 00万元。", "expected": "unknown", "actual": "covered", "initial_rules": "pass", "final_rules": "pass", "audit_status": "pass", "requirements": [{"id": "Q1", "requirement": "公司甲净利润金额是多少？", "quantity_constraints": [{"metric": "净利润", "dimension": "money"}], "status": "covered", "answer_spans": [{"id": "S1", "quote": "公司甲净利润2 00万元[E1]。", "start": 0, "end": 17, "evidence": [{"id": "E1", "quote": "公司甲净利润2 00万元。", "source_start": 0, "source_end": 13}]}]}, {"id": "Q2", "requirement": "公司甲", "status": "covered", "answer_spans": [{"id": "S1", "quote": "公司甲净利润2 00万元[E1]。", "start": 0, "end": 17, "evidence": [{"id": "E1", "quote": "公司甲净利润2 00万元。", "source_start": 0, "source_end": 13}]}], "quantity_constraints": []}, {"id": "Q3", "requirement": "利润", "status": "covered", "answer_spans": [{"id": "S1", "quote": "公司甲净利润2 00万元[E1]。", "start": 0, "end": 17, "evidence": [{"id": "E1", "quote": "公司甲净利润2 00万元。", "source_start": 0, "source_end": 13}]}], "quantity_constraints": []}], "final": "公司甲净利润2 00万元[E1]。", "edits": []}
+E         {"probe": "invalid_apostrophe_group", "contract": "FAIL", "question": "公司甲净利润金额是多少？", "answer": "公司甲净利润2'00万元[E1]。", "source": "公司甲净利润2'00万元。", "expected": "unknown", "actual": "covered", "initial_rules": "pass", "final_rules": "pass", "audit_status": "pass", "requirements": [{"id": "Q1", "requirement": "公司甲净利润金额是多少？", "quantity_constraints": [{"metric": "净利润", "dimension": "money"}], "status": "covered", "answer_spans": [{"id": "S1", "quote": "公司甲净利润2'00万元[E1]。", "start": 0, "end": 17, "evidence": [{"id": "E1", "quote": "公司甲净利润2'00万元。", "source_start": 0, "source_end": 13}]}]}, {"id": "Q2", "requirement": "公司甲", "status": "covered", "answer_spans": [{"id": "S1", "quote": "公司甲净利润2'00万元[E1]。", "start": 0, "end": 17, "evidence": [{"id": "E1", "quote": "公司甲净利润2'00万元。", "source_start": 0, "source_end": 13}]}], "quantity_constraints": []}, {"id": "Q3", "requirement": "利润", "status": "covered", "answer_spans": [{"id": "S1", "quote": "公司甲净利润2'00万元[E1]。", "start": 0, "end": 17, "evidence": [{"id": "E1", "quote": "公司甲净利润2'00万元。", "source_start": 0, "source_end": 13}]}], "quantity_constraints": []}], "final": "公司甲净利润2'00万元[E1]。", "edits": []}
+E         {"probe": "exact_plain_amount", "contract": "PASS", "question": "公司甲净利润金额是多少？", "answer": "公司甲净利润200万元[E1]。", "source": "公司甲净利润200万元。", "expected": "covered", "actual": "covered", "initial_rules": "pass", "final_rules": "pass", "audit_status": "pass", "requirements": [{"id": "Q1", "requirement": "公司甲净利润金额是多少？", "quantity_constraints": [{"metric": "净利润", "dimension": "money"}], "status": "covered", "answer_spans": [{"id": "S1", "quote": "公司甲净利润200万元[E1]。", "start": 0, "end": 16, "evidence": [{"id": "E1", "quote": "公司甲净利润200万元。", "source_start": 0, "source_end": 12}]}]}, {"id": "Q2", "requirement": "公司甲", "status": "covered", "answer_spans": [{"id": "S1", "quote": "公司甲净利润200万元[E1]。", "start": 0, "end": 16, "evidence": [{"id": "E1", "quote": "公司甲净利润200万元。", "source_start": 0, "source_end": 12}]}], "quantity_constraints": []}, {"id": "Q3", "requirement": "利润", "status": "covered", "answer_spans": [{"id": "S1", "quote": "公司甲净利润200万元[E1]。", "start": 0, "end": 16, "evidence": [{"id": "E1", "quote": "公司甲净利润200万元。", "source_start": 0, "source_end": 12}]}], "quantity_constraints": []}], "final": "公司甲净利润200万元[E1]。", "edits": []}
+E         {"summary": {"PASS": 5, "FAIL": 5}}
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/tmp/aika-rr01-numeric-boundaries-n4kkb7b9/repo/.venv/bin/python', 'docs/project-tracking/rr01...ntity_constraints": []}], "final": "公司甲净利润200万元[E1]。", "edits": []}\n{"summary": {"PASS": 5, "FAIL": 5}}\n', stderr='').returncode
+
+tests/test_rr01_review09_regressions.py:22: AssertionError
+______ test_invalid_numeric_fragment_cannot_supply_a_suffix_amount[2 00] _______
+
+number = '2 00'
+
+    @pytest.mark.parametrize('number', ['2 00', "2'00", '2, 000', '2 ,000', '2,34,567', '2，000', '2.00.0', '2/00', '2e3'])
+    def test_invalid_numeric_fragment_cannot_supply_a_suffix_amount(number):
+        text = f'公司甲净利润{number}万元'
+        draft, source = text+'[E1]。', text+'。'
+        final, _, verification, audit, _ = reviewed('公司甲净利润金额是多少？', draft, source)
+>       assert audit['rounds'][0]['requirements'][0]['status'] == 'unknown'
+E       AssertionError: assert 'covered' == 'unknown'
+E         
+E         - unknown
+E         + covered
+
+tests/test_rr01_review09_regressions.py:31: AssertionError
+______ test_invalid_numeric_fragment_cannot_supply_a_suffix_amount[2'00] _______
+
+number = "2'00"
+
+    @pytest.mark.parametrize('number', ['2 00', "2'00", '2, 000', '2 ,000', '2,34,567', '2，000', '2.00.0', '2/00', '2e3'])
+    def test_invalid_numeric_fragment_cannot_supply_a_suffix_amount(number):
+        text = f'公司甲净利润{number}万元'
+        draft, source = text+'[E1]。', text+'。'
+        final, _, verification, audit, _ = reviewed('公司甲净利润金额是多少？', draft, source)
+>       assert audit['rounds'][0]['requirements'][0]['status'] == 'unknown'
+E       AssertionError: assert 'covered' == 'unknown'
+E         
+E         - unknown
+E         + covered
+
+tests/test_rr01_review09_regressions.py:31: AssertionError
+______ test_invalid_numeric_fragment_cannot_supply_a_suffix_amount[2/00] _______
+
+number = '2/00'
+
+    @pytest.mark.parametrize('number', ['2 00', "2'00", '2, 000', '2 ,000', '2,34,567', '2，000', '2.00.0', '2/00', '2e3'])
+    def test_invalid_numeric_fragment_cannot_supply_a_suffix_amount(number):
+        text = f'公司甲净利润{number}万元'
+        draft, source = text+'[E1]。', text+'。'
+        final, _, verification, audit, _ = reviewed('公司甲净利润金额是多少？', draft, source)
+>       assert audit['rounds'][0]['requirements'][0]['status'] == 'unknown'
+E       AssertionError: assert 'covered' == 'unknown'
+E         
+E         - unknown
+E         + covered
+
+tests/test_rr01_review09_regressions.py:31: AssertionError
+_______ test_invalid_numeric_fragment_cannot_supply_a_suffix_amount[2e3] _______
+
+number = '2e3'
+
+    @pytest.mark.parametrize('number', ['2 00', "2'00", '2, 000', '2 ,000', '2,34,567', '2，000', '2.00.0', '2/00', '2e3'])
+    def test_invalid_numeric_fragment_cannot_supply_a_suffix_amount(number):
+        text = f'公司甲净利润{number}万元'
+        draft, source = text+'[E1]。', text+'。'
+        final, _, verification, audit, _ = reviewed('公司甲净利润金额是多少？', draft, source)
+>       assert audit['rounds'][0]['requirements'][0]['status'] == 'unknown'
+E       AssertionError: assert 'covered' == 'unknown'
+E         
+E         - unknown
+E         + covered
+
+tests/test_rr01_review09_regressions.py:31: AssertionError
+_ test_numeric_separator_whitespace_keeps_denominator_ownership[\u51c0\u5229\u6da6-unknown-2, 000] _
+
+count = '2, 000', metric = '净利润', expected = 'unknown'
+
+    @pytest.mark.parametrize('count', ['2, 000', '2 ,000', '2， 000', '2\t,000'])
+    @pytest.mark.parametrize('metric,expected', [('净利润', 'unknown'), ('营业收入', 'covered')])
+    def test_numeric_separator_whitespace_keeps_denominator_ownership(count, metric, expected):
+        text = f'公司甲营业收入100亿元 每{count}名员工的净利润12万元'
+        draft, source = text+'[E1]。', text+'。'
+        final, _, verification, audit, _ = reviewed(f'公司甲{metric}金额是多少？', draft, source)
+>       assert audit['rounds'][0]['requirements'][0]['status'] == expected
+E       AssertionError: assert 'covered' == 'unknown'
+E         
+E         - unknown
+E         + covered
+
+tests/test_rr01_review09_regressions.py:52: AssertionError
+_ test_numeric_separator_whitespace_keeps_denominator_ownership[\u51c0\u5229\u6da6-unknown-2 ,000] _
+
+count = '2 ,000', metric = '净利润', expected = 'unknown'
+
+    @pytest.mark.parametrize('count', ['2, 000', '2 ,000', '2， 000', '2\t,000'])
+    @pytest.mark.parametrize('metric,expected', [('净利润', 'unknown'), ('营业收入', 'covered')])
+    def test_numeric_separator_whitespace_keeps_denominator_ownership(count, metric, expected):
+        text = f'公司甲营业收入100亿元 每{count}名员工的净利润12万元'
+        draft, source = text+'[E1]。', text+'。'
+        final, _, verification, audit, _ = reviewed(f'公司甲{metric}金额是多少？', draft, source)
+>       assert audit['rounds'][0]['requirements'][0]['status'] == expected
+E       AssertionError: assert 'covered' == 'unknown'
+E         
+E         - unknown
+E         + covered
+
+tests/test_rr01_review09_regressions.py:52: AssertionError
+_ test_numeric_separator_whitespace_keeps_denominator_ownership[\u51c0\u5229\u6da6-unknown-2\uff0c 000] _
+
+count = '2， 000', metric = '净利润', expected = 'unknown'
+
+    @pytest.mark.parametrize('count', ['2, 000', '2 ,000', '2， 000', '2\t,000'])
+    @pytest.mark.parametrize('metric,expected', [('净利润', 'unknown'), ('营业收入', 'covered')])
+    def test_numeric_separator_whitespace_keeps_denominator_ownership(count, metric, expected):
+        text = f'公司甲营业收入100亿元 每{count}名员工的净利润12万元'
+        draft, source = text+'[E1]。', text+'。'
+        final, _, verification, audit, _ = reviewed(f'公司甲{metric}金额是多少？', draft, source)
+>       assert audit['rounds'][0]['requirements'][0]['status'] == expected
+E       AssertionError: assert 'covered' == 'unknown'
+E         
+E         - unknown
+E         + covered
+
+tests/test_rr01_review09_regressions.py:52: AssertionError
+_ test_numeric_separator_whitespace_keeps_denominator_ownership[\u51c0\u5229\u6da6-unknown-2\t,000] _
+
+count = '2\t,000', metric = '净利润', expected = 'unknown'
+
+    @pytest.mark.parametrize('count', ['2, 000', '2 ,000', '2， 000', '2\t,000'])
+    @pytest.mark.parametrize('metric,expected', [('净利润', 'unknown'), ('营业收入', 'covered')])
+    def test_numeric_separator_whitespace_keeps_denominator_ownership(count, metric, expected):
+        text = f'公司甲营业收入100亿元 每{count}名员工的净利润12万元'
+        draft, source = text+'[E1]。', text+'。'
+        final, _, verification, audit, _ = reviewed(f'公司甲{metric}金额是多少？', draft, source)
+>       assert audit['rounds'][0]['requirements'][0]['status'] == expected
+E       AssertionError: assert 'covered' == 'unknown'
+E         
+E         - unknown
+E         + covered
+
+tests/test_rr01_review09_regressions.py:52: AssertionError
+_ test_numeric_separator_whitespace_keeps_denominator_ownership[\u8425\u4e1a\u6536\u5165-covered-2, 000] _
+
+count = '2, 000', metric = '营业收入', expected = 'covered'
+
+    @pytest.mark.parametrize('count', ['2, 000', '2 ,000', '2， 000', '2\t,000'])
+    @pytest.mark.parametrize('metric,expected', [('净利润', 'unknown'), ('营业收入', 'covered')])
+    def test_numeric_separator_whitespace_keeps_denominator_ownership(count, metric, expected):
+        text = f'公司甲营业收入100亿元 每{count}名员工的净利润12万元'
+        draft, source = text+'[E1]。', text+'。'
+        final, _, verification, audit, _ = reviewed(f'公司甲{metric}金额是多少？', draft, source)
+>       assert audit['rounds'][0]['requirements'][0]['status'] == expected
+E       AssertionError: assert 'unknown' == 'covered'
+E         
+E         - covered
+E         + unknown
+
+tests/test_rr01_review09_regressions.py:52: AssertionError
+_ test_numeric_separator_whitespace_keeps_denominator_ownership[\u8425\u4e1a\u6536\u5165-covered-2 ,000] _
+
+count = '2 ,000', metric = '营业收入', expected = 'covered'
+
+    @pytest.mark.parametrize('count', ['2, 000', '2 ,000', '2， 000', '2\t,000'])
+    @pytest.mark.parametrize('metric,expected', [('净利润', 'unknown'), ('营业收入', 'covered')])
+    def test_numeric_separator_whitespace_keeps_denominator_ownership(count, metric, expected):
+        text = f'公司甲营业收入100亿元 每{count}名员工的净利润12万元'
+        draft, source = text+'[E1]。', text+'。'
+        final, _, verification, audit, _ = reviewed(f'公司甲{metric}金额是多少？', draft, source)
+>       assert audit['rounds'][0]['requirements'][0]['status'] == expected
+E       AssertionError: assert 'unknown' == 'covered'
+E         
+E         - covered
+E         + unknown
+
+tests/test_rr01_review09_regressions.py:52: AssertionError
+_ test_numeric_separator_whitespace_keeps_denominator_ownership[\u8425\u4e1a\u6536\u5165-covered-2\uff0c 000] _
+
+count = '2， 000', metric = '营业收入', expected = 'covered'
+
+    @pytest.mark.parametrize('count', ['2, 000', '2 ,000', '2， 000', '2\t,000'])
+    @pytest.mark.parametrize('metric,expected', [('净利润', 'unknown'), ('营业收入', 'covered')])
+    def test_numeric_separator_whitespace_keeps_denominator_ownership(count, metric, expected):
+        text = f'公司甲营业收入100亿元 每{count}名员工的净利润12万元'
+        draft, source = text+'[E1]。', text+'。'
+        final, _, verification, audit, _ = reviewed(f'公司甲{metric}金额是多少？', draft, source)
+>       assert audit['rounds'][0]['requirements'][0]['status'] == expected
+E       AssertionError: assert 'unknown' == 'covered'
+E         
+E         - covered
+E         + unknown
+
+tests/test_rr01_review09_regressions.py:52: AssertionError
+_ test_numeric_separator_whitespace_keeps_denominator_ownership[\u8425\u4e1a\u6536\u5165-covered-2\t,000] _
+
+count = '2\t,000', metric = '营业收入', expected = 'covered'
+
+    @pytest.mark.parametrize('count', ['2, 000', '2 ,000', '2， 000', '2\t,000'])
+    @pytest.mark.parametrize('metric,expected', [('净利润', 'unknown'), ('营业收入', 'covered')])
+    def test_numeric_separator_whitespace_keeps_denominator_ownership(count, metric, expected):
+        text = f'公司甲营业收入100亿元 每{count}名员工的净利润12万元'
+        draft, source = text+'[E1]。', text+'。'
+        final, _, verification, audit, _ = reviewed(f'公司甲{metric}金额是多少？', draft, source)
+>       assert audit['rounds'][0]['requirements'][0]['status'] == expected
+E       AssertionError: assert 'unknown' == 'covered'
+E         
+E         - covered
+E         + unknown
+
+tests/test_rr01_review09_regressions.py:52: AssertionError
+_ test_table_denominator_is_not_a_bare_money_unit[\u51c0\u5229\u6da6\uff08\u4e07\u5143/10\u4eba\uff09-unknown] _
+
+header = '净利润（万元/10人）', expected = 'unknown'
+
+    @pytest.mark.parametrize('header,expected', [('净利润（万元/10人）', 'unknown'), ('净利润', 'covered')])
+    def test_table_denominator_is_not_a_bare_money_unit(header, expected):
+        draft = f'| 公司 | {header} | 营业收入 |\n| --- | --- | --- |\n| 公司甲 | 12万元[E1] | 100亿元[E1] |'
+        source = draft.replace('[E1]', '')
+        final, _, verification, audit, _ = reviewed('公司甲净利润金额是多少？', draft, source)
+>       assert audit['rounds'][0]['requirements'][0]['status'] == expected
+E       AssertionError: assert 'covered' == 'unknown'
+E         
+E         - unknown
+E         + covered
+
+tests/test_rr01_review09_regressions.py:65: AssertionError
+14 failed, 10 passed in 1.63s

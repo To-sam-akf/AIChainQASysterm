@@ -254,7 +254,8 @@ def test_qa_engine_returns_evidence_gap_answer_without_evidence() -> None:
 
     result = engine.answer_question("不存在的技术有哪些公司涉及？")
 
-    assert NO_EVIDENCE_ANSWER not in result["answer"]
+    assert result["answer"].startswith(NO_EVIDENCE_ANSWER)
+    assert "未通过证据核验" in result["answer"]
     assert "证据缺口" in result["answer"]
     assert result["evidence"] == []
     assert result["evidence_cards"] == []

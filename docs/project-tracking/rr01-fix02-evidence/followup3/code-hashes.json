@@ -1,0 +1,8 @@
+{
+  "aika/api.py": "a0a9e5cb84ce86da8a05a3d04ed408b51077bc33e2e04a6e6b6d26deb9988aba",
+  "aika/agents/research_review.py": "af9b5452816c410764328b295b45827fbfe006cc9f1904e3bc1fe22185b89591",
+  "tests/test_rr01_review02_regressions.py": "579fbbfa6eda005d72722a79bc161b7703d7460cb37a22f4c6809150231c1ff1",
+  "tests/test_rr01_review03_regressions.py": "a637247265fcc8755be999a3dd158121e49d33838d3bf9193d77cf4f48ad5c06",
+  "tests/test_rr01_review04_regressions.py": "0cc8ef7621bf1a2c3fc02aea7d9e1ac6486f8571024ec96f3ab473efd7337b47",
+  "tests/test_rr01_review05_regressions.py": "6bd1c3ee97cb9e45149a2092f24f6f4fa141a8a5027023cefeb70413a980a953"
+}

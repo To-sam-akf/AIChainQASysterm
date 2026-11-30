@@ -1,0 +1,50 @@
+--- before-review08-fix/aika/agents/research_review.py
++++ after-review08-fix/aika/agents/research_review.py
+@@ -195,15 +195,18 @@
+     "memory": r"GB|TB|MB",
+     "bandwidth": r"GB/s|Gb/s|Tb/s|Mbps|Gbps|Tbps",
+ }
+-DENOMINATOR_PREFIX = re.compile(r"(?=((?:每|人均|户均|单价|单股)[^，,。；;！？?\n|]*$))")
++DENOMINATOR_PREFIX = re.compile(r"(?=((?:每|人均|户均|单价|单股)[^。；;！？?\n|]*$))")
+ QUANTITY_VALUE = re.compile(r"\d+(?:,\d{3})*(?:\.\d+)?\s*(?:" + "|".join(QUANTITY_UNITS.values()) + r")")
+ DIMENSION_ONLY = re.compile(r"\s*(?:其|的)?(?:金额|占比|比例|比重|增速|同比|人数|数量)(?:分别)?(?:是|为)?(?:多少|数值)?\s*")
+ QUANTITATIVE_REQUEST = re.compile(r"额|数(?:量|值|目)|规模|多少|几|多(?:大|高|宽|重|快|少)")
++PROSE_COMMA = r"(?<!\d)[,，]|[,，](?!\d)"
+ 
+ 
+ def _metric_segments(text: str):
+     """Keep a value with its own indicator, never a neighboring metric's unit."""
+-    for clause in re.split(r"[，,。；;！？?\n]|以及|并且|兼有|伴随|[且及与和]", CITATIONS.sub("", text)):
++    # Keep punctuation inside numeric tokens verbatim. Malformed groups stay
++    # unparsed; they must not lose a denominator or become a different amount.
++    for clause in re.split(r"[。；;！？?\n]|" + PROSE_COMMA + r"|以及|并且|兼有|伴随|[且及与和]", CITATIONS.sub("", text)):
+         matches = list(METRIC_PATTERN.finditer(clause))
+         starts = []
+         for index, match in enumerate(matches):
+@@ -212,7 +215,7 @@
+                 # A denominator may itself contain a count (每10名员工). Only
+                 # a subsequent complete quantity means this modifier already
+                 # belongs to a prior metric's value (研发投入每人12万元).
+-                pending = re.sub(r"^每\s*\d+(?:,\d{3})*(?:\.\d+)?", "每", candidate.group(1))
++                pending = re.sub(r"^每\s*\d[^\u4e00-\u9fff]*", "每", candidate.group(1))
+                 if not QUANTITY_VALUE.search(pending):
+                     modifier = candidate
+                     break
+@@ -229,7 +232,7 @@
+     constraints = []
+     inherited = ""
+     quantitative = bool(list(_metric_segments(question)) or QUANTITATIVE_REQUEST.search(question))
+-    for clause in re.split(r"[，,。；;！？?、]|以及|[及与和]", question):
++    for clause in re.split(r"[。；;！？?、]|" + PROSE_COMMA + r"|以及|[及与和]", question):
+         segments = list(_metric_segments(clause))
+         if not segments:
+             if inherited and DIMENSION_ONLY.fullmatch(clause):
+@@ -286,7 +289,7 @@
+         if dimension == "money" and re.search(
+                 r"占比|比例|比重|率|人均|户均|单价|单股|每|[/／](?:人|股|台|吨|户|件|套)", segment):
+             continue
+-        pattern = (r"(?<![\d.])\d+(?:,\d{3})*(?:\.\d+)?\s*(?:" + QUANTITY_UNITS[dimension]
++        pattern = (r"(?<![\d.,，])\d+(?:,\d{3})*(?:\.\d+)?\s*(?:" + QUANTITY_UNITS[dimension]
+                    + r")(?![/／A-Za-z0-9%％])")
+         values.update(re.sub(r"\s+", "", m.group()) for m in re.finditer(pattern, segment))
+     return values

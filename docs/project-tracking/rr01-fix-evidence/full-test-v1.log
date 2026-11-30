@@ -1,0 +1,1739 @@
+运行全部 pytest；建议在含 Git 元数据、隔离环境变量和个人数据的副本中执行。
+............FF.......................................................... [ 11%]
+........................................................................ [ 22%]
+........................................................................ [ 33%]
+........................................FFF.......FFFFF.F............... [ 45%]
+....................FFFFFF.............................................. [ 56%]
+........................................................................ [ 67%]
+.........s..............................F............................... [ 78%]
+........................................................................ [ 90%]
+............................................................ss           [100%]
+=================================== FAILURES ===================================
+_________ test_agent_verification_fails_when_no_evidence_is_available __________
+
+    def test_agent_verification_fails_when_no_evidence_is_available() -> None:
+        engine = QAEngine(csv_graph=None, rag_index=None, research_memory=None, llm_client=None)
+    
+        result = engine.answer_question("不存在的技术有哪些公司涉及？")
+    
+>       assert NO_EVIDENCE_ANSWER not in result["answer"]
+E       AssertionError: assert '当前知识库中未找到相关证据。' not in '当前知识库中未找到相关...据核验，不能视为已核实。'
+E         
+E         '当前知识库中未找到相关证据。' is contained here:
+E           当前知识库中未找到相关证据。
+E           
+E           审核边界：部分陈述或投资推理尚未核实，不能视为已证实结论。
+E           
+E           核验状态：最终回答未通过证据核验，不能视为已核实。
+
+tests/test_agent_runner.py:287: AssertionError
+_ test_agent_replaces_unsupported_numeric_answer_with_evidence_limited_answer __
+
+    def test_agent_replaces_unsupported_numeric_answer_with_evidence_limited_answer() -> None:
+        graph = LocalKnowledgeGraph(
+            entities=[],
+            relations=[
+                {
+                    "head_type": "Company",
+                    "head_name": "浪潮信息",
+                    "relation": "HAS_PRODUCT",
+                    "tail_type": "Product",
+                    "tail_name": "AI服务器",
+                    "evidence": "浪潮信息布局AI服务器。",
+                    "source_title": "报告",
+                    "page": "1",
+                    "source_tier": "1",
+                    "section": "主营业务",
+                }
+            ],
+        )
+        engine = QAEngine(csv_graph=graph, rag_index=None, llm_client=UnsupportedNumberLLMClient())
+    
+        result = engine.answer_question("哪些上市公司涉及AI服务器？")
+    
+>       assert "收入达到 10亿元" not in result["answer"]
+E       AssertionError: assert '收入达到 10亿元' not in '结论：浪潮信息 202...据核验，不能视为已核实。'
+E         
+E         '收入达到 10亿元' is contained here:
+E           结论：浪潮信息 2026 年 AI服务器收入达到 10亿元 [E1]。
+E         ?                     +++++++++
+E           
+E           审核边界：部分陈述或投资推理尚未核实，不能视为已证实结论。
+E           
+E           核验状态：最终回答未通过证据核验，不能视为已核实。
+
+tests/test_agent_runner.py:316: AssertionError
+_______ test_twenty_cases_produce_eighty_records_without_gold_in_prompts _______
+
+setup = namespace(provider=<test_experiments.Provider object at 0x72140ee6db10>, llm=<aika.llm_client.OpenAICompatibleClient o...qa_engine.QAEngine object at 0x72140ee6cd90>, runner=<aika.eval.experiments.ExperimentRunner object at 0x72140ee6ec10>)
+local_batch = {'runner_factory': <function local_batch.<locals>.<lambda> at 0x72140eb80c20>, 'snapshot_reader': <function local_batch.<locals>.<lambda> at 0x72140eb82700>}
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-175/test_twenty_cases_produce_eigh0')
+
+    def test_twenty_cases_produce_eighty_records_without_gold_in_prompts(setup, local_batch, tmp_path):
+>       manifest = cli.run_benchmark(output_dir=tmp_path, **local_batch)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_experiments.py:275: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/run_experiments.py:190: in run_benchmark
+    return _execute_batch(directory, manifest, previous, cases, selected, config, benchmark,
+scripts/run_experiments.py:221: in _execute_batch
+    manifest["code"] = source_snapshot(directory)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:75: in source_snapshot
+    "git_commit": git("rev-parse", "HEAD").strip(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:60: in git
+    return subprocess.check_output(["git", *args], cwd=ROOT_DIR).decode("utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['git', 'rev-parse', 'HEAD'],)
+kwargs = {'cwd': PosixPath('/tmp/aika-rr01-fix-wdhg_peq/repo'), 'stdout': -1}
+process = <Popen: returncode: 128 args: ['git', 'rev-parse', 'HEAD']>
+stdout = b'HEAD\n', stderr = None, retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:571: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+_________________ test_snapshot_drift_marks_entire_run_invalid _________________
+
+setup = namespace(provider=<test_experiments.Provider object at 0x72140e5ac390>, llm=<aika.llm_client.OpenAICompatibleClient o...qa_engine.QAEngine object at 0x72140e5ac890>, runner=<aika.eval.experiments.ExperimentRunner object at 0x72140e5af490>)
+local_batch = {'runner_factory': <function local_batch.<locals>.<lambda> at 0x72140e97ec00>, 'snapshot_reader': <function test_snapshot_drift_marks_entire_run_invalid.<locals>.<lambda> at 0x72140eb82b60>}
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-175/test_snapshot_drift_marks_enti0')
+
+    def test_snapshot_drift_marks_entire_run_invalid(setup, local_batch, tmp_path):
+        snapshots = iter([{"version": 1}, {"version": 2}])
+        local_batch["snapshot_reader"] = lambda runner: next(snapshots)
+>       manifest = cli.run_benchmark(output_dir=tmp_path, variants=["A"], limit=1, **local_batch)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_experiments.py:296: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/run_experiments.py:190: in run_benchmark
+    return _execute_batch(directory, manifest, previous, cases, selected, config, benchmark,
+scripts/run_experiments.py:221: in _execute_batch
+    manifest["code"] = source_snapshot(directory)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:75: in source_snapshot
+    "git_commit": git("rev-parse", "HEAD").strip(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:60: in git
+    return subprocess.check_output(["git", *args], cwd=ROOT_DIR).decode("utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['git', 'rev-parse', 'HEAD'],)
+kwargs = {'cwd': PosixPath('/tmp/aika-rr01-fix-wdhg_peq/repo'), 'stdout': -1}
+process = <Popen: returncode: 128 args: ['git', 'rev-parse', 'HEAD']>
+stdout = b'HEAD\n', stderr = None, retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:571: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+_______ test_initialization_failure_is_recorded_for_each_planned_output ________
+
+local_batch = {'runner_factory': <function test_initialization_failure_is_recorded_for_each_planned_output.<locals>.unavailable at 0x72140e97f740>, 'snapshot_reader': <function local_batch.<locals>.<lambda> at 0x72140e97c5e0>}
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-175/test_initialization_failure_is0')
+
+    def test_initialization_failure_is_recorded_for_each_planned_output(local_batch, tmp_path):
+        def unavailable(*args):
+            raise RuntimeError("database unavailable")
+        local_batch["runner_factory"] = unavailable
+>       manifest = cli.run_benchmark(output_dir=tmp_path, limit=1, **local_batch)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_experiments.py:305: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/run_experiments.py:190: in run_benchmark
+    return _execute_batch(directory, manifest, previous, cases, selected, config, benchmark,
+scripts/run_experiments.py:221: in _execute_batch
+    manifest["code"] = source_snapshot(directory)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:75: in source_snapshot
+    "git_commit": git("rev-parse", "HEAD").strip(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:60: in git
+    return subprocess.check_output(["git", *args], cwd=ROOT_DIR).decode("utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['git', 'rev-parse', 'HEAD'],)
+kwargs = {'cwd': PosixPath('/tmp/aika-rr01-fix-wdhg_peq/repo'), 'stdout': -1}
+process = <Popen: returncode: 128 args: ['git', 'rev-parse', 'HEAD']>
+stdout = b'HEAD\n', stderr = None, retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:571: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+_____________ test_interruption_cannot_leave_a_successful_manifest _____________
+
+local_batch = {'runner_factory': <function test_interruption_cannot_leave_a_successful_manifest.<locals>.interrupt at 0x72140eb81ee0>, 'snapshot_reader': <function local_batch.<locals>.<lambda> at 0x72140eb831a0>}
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-175/test_interruption_cannot_leave0')
+
+    def test_interruption_cannot_leave_a_successful_manifest(local_batch, tmp_path):
+        def interrupt(*args):
+            raise KeyboardInterrupt()
+        local_batch["runner_factory"] = interrupt
+>       manifest = cli.run_benchmark(output_dir=tmp_path, limit=1, **local_batch)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_experiments.py:434: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/run_experiments.py:190: in run_benchmark
+    return _execute_batch(directory, manifest, previous, cases, selected, config, benchmark,
+scripts/run_experiments.py:221: in _execute_batch
+    manifest["code"] = source_snapshot(directory)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:75: in source_snapshot
+    "git_commit": git("rev-parse", "HEAD").strip(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:60: in git
+    return subprocess.check_output(["git", *args], cwd=ROOT_DIR).decode("utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['git', 'rev-parse', 'HEAD'],)
+kwargs = {'cwd': PosixPath('/tmp/aika-rr01-fix-wdhg_peq/repo'), 'stdout': -1}
+process = <Popen: returncode: 128 args: ['git', 'rev-parse', 'HEAD']>
+stdout = b'HEAD\n', stderr = None, retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:571: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+_________ test_resume_restores_f_from_saved_e_without_more_model_calls _________
+
+setup = namespace(provider=<test_experiments.Provider object at 0x72140ffcf3d0>, llm=<aika.llm_client.OpenAICompatibleClient o...qa_engine.QAEngine object at 0x72140ffcf850>, runner=<aika.eval.experiments.ExperimentRunner object at 0x72140ffcd150>)
+local_batch = {'runner_factory': <function local_batch.<locals>.<lambda> at 0x72140eb80ae0>, 'snapshot_reader': <function local_batch.<locals>.<lambda> at 0x72140eb81d00>}
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-175/test_resume_restores_f_from_sa0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72140ffcd7d0>
+
+    def test_resume_restores_f_from_saved_e_without_more_model_calls(setup, local_batch, tmp_path, monkeypatch):
+        original_run = setup.runner.run
+        def interrupted(question, *, save_result, **kwargs):
+            def save(payload):
+                save_result(payload)
+                if payload["variant"] == "E":
+                    raise KeyboardInterrupt()
+            return original_run(question, save_result=save, **kwargs)
+        monkeypatch.setattr(setup.runner, "run", interrupted)
+>       first = cli.run_benchmark(output_dir=tmp_path, variants=["E", "F"], limit=1, **local_batch)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_experiments.py:448: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/run_experiments.py:190: in run_benchmark
+    return _execute_batch(directory, manifest, previous, cases, selected, config, benchmark,
+scripts/run_experiments.py:221: in _execute_batch
+    manifest["code"] = source_snapshot(directory)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:75: in source_snapshot
+    "git_commit": git("rev-parse", "HEAD").strip(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:60: in git
+    return subprocess.check_output(["git", *args], cwd=ROOT_DIR).decode("utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['git', 'rev-parse', 'HEAD'],)
+kwargs = {'cwd': PosixPath('/tmp/aika-rr01-fix-wdhg_peq/repo'), 'stdout': -1}
+process = <Popen: returncode: 128 args: ['git', 'rev-parse', 'HEAD']>
+stdout = b'HEAD\n', stderr = None, retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:571: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+_______ test_resume_rejects_changed_budgets_before_model_initialization ________
+
+setup = namespace(provider=<test_experiments.Provider object at 0x72140d6dd710>, llm=<aika.llm_client.OpenAICompatibleClient o...qa_engine.QAEngine object at 0x72140d6de950>, runner=<aika.eval.experiments.ExperimentRunner object at 0x72140d6dff90>)
+local_batch = {'runner_factory': <function local_batch.<locals>.<lambda> at 0x72140e97c5e0>, 'snapshot_reader': <function local_batch.<locals>.<lambda> at 0x72140e97dbc0>}
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-175/test_resume_rejects_changed_bu0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72140d6dd150>
+
+    def test_resume_rejects_changed_budgets_before_model_initialization(setup, local_batch, tmp_path, monkeypatch):
+        monkeypatch.setattr(setup.runner, "run", lambda *args, **kwargs: (_ for _ in ()).throw(KeyboardInterrupt()))
+>       first = cli.run_benchmark(output_dir=tmp_path, variants=["A"], limit=1, **local_batch)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_experiments.py:467: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/run_experiments.py:190: in run_benchmark
+    return _execute_batch(directory, manifest, previous, cases, selected, config, benchmark,
+scripts/run_experiments.py:221: in _execute_batch
+    manifest["code"] = source_snapshot(directory)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:75: in source_snapshot
+    "git_commit": git("rev-parse", "HEAD").strip(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:60: in git
+    return subprocess.check_output(["git", *args], cwd=ROOT_DIR).decode("utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['git', 'rev-parse', 'HEAD'],)
+kwargs = {'cwd': PosixPath('/tmp/aika-rr01-fix-wdhg_peq/repo'), 'stdout': -1}
+process = <Popen: returncode: 128 args: ['git', 'rev-parse', 'HEAD']>
+stdout = b'HEAD\n', stderr = None, retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:571: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+_____________ test_resume_rejects_runtime_drift_before_generating ______________
+
+setup = namespace(provider=<test_experiments.Provider object at 0x72140d8ae050>, llm=<aika.llm_client.OpenAICompatibleClient o...qa_engine.QAEngine object at 0x72140d8ade10>, runner=<aika.eval.experiments.ExperimentRunner object at 0x72140d8aecd0>)
+local_batch = {'runner_factory': <function local_batch.<locals>.<lambda> at 0x72140eb839c0>, 'snapshot_reader': <function local_batch.<locals>.<lambda> at 0x72140eb81080>}
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-175/test_resume_rejects_runtime_dr0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72140d8aded0>
+
+    def test_resume_rejects_runtime_drift_before_generating(setup, local_batch, tmp_path, monkeypatch):
+        original_run = setup.runner.run
+        monkeypatch.setattr(setup.runner, "run", lambda *args, **kwargs: (_ for _ in ()).throw(KeyboardInterrupt()))
+>       first = cli.run_benchmark(output_dir=tmp_path, variants=["A"], limit=1, **local_batch)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_experiments.py:475: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/run_experiments.py:190: in run_benchmark
+    return _execute_batch(directory, manifest, previous, cases, selected, config, benchmark,
+scripts/run_experiments.py:221: in _execute_batch
+    manifest["code"] = source_snapshot(directory)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:75: in source_snapshot
+    "git_commit": git("rev-parse", "HEAD").strip(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:60: in git
+    return subprocess.check_output(["git", *args], cwd=ROOT_DIR).decode("utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['git', 'rev-parse', 'HEAD'],)
+kwargs = {'cwd': PosixPath('/tmp/aika-rr01-fix-wdhg_peq/repo'), 'stdout': -1}
+process = <Popen: returncode: 128 args: ['git', 'rev-parse', 'HEAD']>
+stdout = b'HEAD\n', stderr = None, retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:571: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+_____________ test_completed_resume_is_noop_even_without_services ______________
+
+setup = namespace(provider=<test_experiments.Provider object at 0x72140ee12cd0>, llm=<aika.llm_client.OpenAICompatibleClient o...qa_engine.QAEngine object at 0x72140ee13710>, runner=<aika.eval.experiments.ExperimentRunner object at 0x72140ee139d0>)
+local_batch = {'runner_factory': <function local_batch.<locals>.<lambda> at 0x72140eb80220>, 'snapshot_reader': <function local_batch.<locals>.<lambda> at 0x72140eb825c0>}
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-175/test_completed_resume_is_noop_0')
+
+    def test_completed_resume_is_noop_even_without_services(setup, local_batch, tmp_path):
+>       first = cli.run_benchmark(output_dir=tmp_path, variants=["A"], limit=1, **local_batch)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_experiments.py:485: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/run_experiments.py:190: in run_benchmark
+    return _execute_batch(directory, manifest, previous, cases, selected, config, benchmark,
+scripts/run_experiments.py:221: in _execute_batch
+    manifest["code"] = source_snapshot(directory)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:75: in source_snapshot
+    "git_commit": git("rev-parse", "HEAD").strip(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:60: in git
+    return subprocess.check_output(["git", *args], cwd=ROOT_DIR).decode("utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['git', 'rev-parse', 'HEAD'],)
+kwargs = {'cwd': PosixPath('/tmp/aika-rr01-fix-wdhg_peq/repo'), 'stdout': -1}
+process = <Popen: returncode: 128 args: ['git', 'rev-parse', 'HEAD']>
+stdout = b'HEAD\n', stderr = None, retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:571: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+_____________ test_resume_after_failed_e_does_not_regenerate_for_f _____________
+
+setup = namespace(provider=<test_experiments.Provider object at 0x72140ff10dd0>, llm=<aika.llm_client.OpenAICompatibleClient o...qa_engine.QAEngine object at 0x72140ea02c10>, runner=<aika.eval.experiments.ExperimentRunner object at 0x72140ea00f50>)
+local_batch = {'runner_factory': <function local_batch.<locals>.<lambda> at 0x72140eb83420>, 'snapshot_reader': <function local_batch.<locals>.<lambda> at 0x72140eb83100>}
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-175/test_resume_after_failed_e_doe0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72140ff7c710>
+
+    def test_resume_after_failed_e_does_not_regenerate_for_f(setup, local_batch, tmp_path, monkeypatch):
+        original_run = setup.runner.run
+        def fail_and_interrupt(question, *, save_result, **kwargs):
+            save_result({"variant": "E", "status": "failed", "question": question, "raw_answer": "", "final_answer": "",
+                         "errors": ["Shared generation failed"], "model_calls": [], "pair_id": "failed-pair"})
+            raise KeyboardInterrupt()
+        monkeypatch.setattr(setup.runner, "run", fail_and_interrupt)
+>       first = cli.run_benchmark(output_dir=tmp_path, variants=["E", "F"], limit=1, **local_batch)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_experiments.py:507: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/run_experiments.py:190: in run_benchmark
+    return _execute_batch(directory, manifest, previous, cases, selected, config, benchmark,
+scripts/run_experiments.py:221: in _execute_batch
+    manifest["code"] = source_snapshot(directory)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:75: in source_snapshot
+    "git_commit": git("rev-parse", "HEAD").strip(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:60: in git
+    return subprocess.check_output(["git", *args], cwd=ROOT_DIR).decode("utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['git', 'rev-parse', 'HEAD'],)
+kwargs = {'cwd': PosixPath('/tmp/aika-rr01-fix-wdhg_peq/repo'), 'stdout': -1}
+process = <Popen: returncode: 128 args: ['git', 'rev-parse', 'HEAD']>
+stdout = b'HEAD\n', stderr = None, retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:571: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+______ test_saved_answers_can_be_scored_and_resumed_without_regeneration _______
+
+saved_run = PosixPath('/tmp/pytest-of-sanmu/pytest-175/test_saved_answers_can_be_scor0/generation')
+judge_model = ([], <function judge_model.<locals>.<lambda> at 0x72140eef82c0>)
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-175/test_saved_answers_can_be_scor0')
+
+    def test_saved_answers_can_be_scored_and_resumed_without_regeneration(saved_run, judge_model, tmp_path):
+        seen, factory = judge_model
+>       result = score_runner.run_scoring(saved_run, output_dir=tmp_path / "scores", client_factory=factory)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_independent_judge.py:371: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+aika/eval/score_runner.py:281: in run_scoring
+    manifest["code"] = source_snapshot(directory)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:75: in source_snapshot
+    "git_commit": git("rev-parse", "HEAD").strip(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:60: in git
+    return subprocess.check_output(["git", *args], cwd=ROOT_DIR).decode("utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['git', 'rev-parse', 'HEAD'],)
+kwargs = {'cwd': PosixPath('/tmp/aika-rr01-fix-wdhg_peq/repo'), 'stdout': -1}
+process = <Popen: returncode: 128 args: ['git', 'rev-parse', 'HEAD']>
+stdout = b'HEAD\n', stderr = None, retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:571: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+____________ test_rules_only_never_invents_scores_or_human_approval ____________
+
+saved_run = PosixPath('/tmp/pytest-of-sanmu/pytest-175/test_rules_only_never_invents_0/generation')
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-175/test_rules_only_never_invents_0')
+
+    def test_rules_only_never_invents_scores_or_human_approval(saved_run, tmp_path):
+>       result = score_runner.run_scoring(saved_run, output_dir=tmp_path / "scores", rules_only=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_independent_judge.py:388: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+aika/eval/score_runner.py:281: in run_scoring
+    manifest["code"] = source_snapshot(directory)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:75: in source_snapshot
+    "git_commit": git("rev-parse", "HEAD").strip(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:60: in git
+    return subprocess.check_output(["git", *args], cwd=ROOT_DIR).decode("utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['git', 'rev-parse', 'HEAD'],)
+kwargs = {'cwd': PosixPath('/tmp/aika-rr01-fix-wdhg_peq/repo'), 'stdout': -1}
+process = <Popen: returncode: 128 args: ['git', 'rev-parse', 'HEAD']>
+stdout = b'HEAD\n', stderr = None, retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:571: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+___________ test_invalid_model_judgment_becomes_pending_not_success ____________
+
+saved_run = PosixPath('/tmp/pytest-of-sanmu/pytest-175/test_invalid_model_judgment_be0/generation')
+judge_model = ([], <function judge_model.<locals>.<lambda> at 0x72140e06fe20>)
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-175/test_invalid_model_judgment_be0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72140d87d410>
+
+    def test_invalid_model_judgment_becomes_pending_not_success(saved_run, judge_model, tmp_path, monkeypatch):
+        monkeypatch.setattr("aika.llm_client.requests.post", lambda *args, **kwargs: SimpleNamespace(
+            status_code=200, raise_for_status=lambda: None, json=lambda: {"model": "test", "usage": {"prompt_tokens": 2},
+            "choices": [{"message": {"content": '{"points":[]}'}}]}))
+>       result = score_runner.run_scoring(saved_run, output_dir=tmp_path / "scores", client_factory=judge_model[1])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_independent_judge.py:399: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+aika/eval/score_runner.py:281: in run_scoring
+    manifest["code"] = source_snapshot(directory)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:75: in source_snapshot
+    "git_commit": git("rev-parse", "HEAD").strip(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:60: in git
+    return subprocess.check_output(["git", *args], cwd=ROOT_DIR).decode("utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['git', 'rev-parse', 'HEAD'],)
+kwargs = {'cwd': PosixPath('/tmp/aika-rr01-fix-wdhg_peq/repo'), 'stdout': -1}
+process = <Popen: returncode: 128 args: ['git', 'rev-parse', 'HEAD']>
+stdout = b'HEAD\n', stderr = None, retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:571: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+__________ test_review_import_requires_attribution_and_current_hashes __________
+
+saved_run = PosixPath('/tmp/pytest-of-sanmu/pytest-175/test_review_import_requires_at0/generation')
+judge_model = ([], <function judge_model.<locals>.<lambda> at 0x72140eef8ae0>)
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-175/test_review_import_requires_at0')
+
+    def test_review_import_requires_attribution_and_current_hashes(saved_run, judge_model, tmp_path):
+>       result = score_runner.run_scoring(saved_run, output_dir=tmp_path / "scores", client_factory=judge_model[1])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_independent_judge.py:406: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+aika/eval/score_runner.py:281: in run_scoring
+    manifest["code"] = source_snapshot(directory)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:75: in source_snapshot
+    "git_commit": git("rev-parse", "HEAD").strip(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:60: in git
+    return subprocess.check_output(["git", *args], cwd=ROOT_DIR).decode("utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['git', 'rev-parse', 'HEAD'],)
+kwargs = {'cwd': PosixPath('/tmp/aika-rr01-fix-wdhg_peq/repo'), 'stdout': -1}
+process = <Popen: returncode: 128 args: ['git', 'rev-parse', 'HEAD']>
+stdout = b'HEAD\n', stderr = None, retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:571: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+__________________ test_changed_answer_blocks_scoring_resume ___________________
+
+saved_run = PosixPath('/tmp/pytest-of-sanmu/pytest-175/test_changed_answer_blocks_sco0/generation')
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-175/test_changed_answer_blocks_sco0')
+
+    def test_changed_answer_blocks_scoring_resume(saved_run, tmp_path):
+>       result = score_runner.run_scoring(saved_run, output_dir=tmp_path / "scores", rules_only=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_independent_judge.py:424: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+aika/eval/score_runner.py:281: in run_scoring
+    manifest["code"] = source_snapshot(directory)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:75: in source_snapshot
+    "git_commit": git("rev-parse", "HEAD").strip(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:60: in git
+    return subprocess.check_output(["git", *args], cwd=ROOT_DIR).decode("utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['git', 'rev-parse', 'HEAD'],)
+kwargs = {'cwd': PosixPath('/tmp/aika-rr01-fix-wdhg_peq/repo'), 'stdout': -1}
+process = <Popen: returncode: 128 args: ['git', 'rev-parse', 'HEAD']>
+stdout = b'HEAD\n', stderr = None, retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:571: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+_____________ test_judge_retries_only_errors_and_keeps_prior_costs _____________
+
+saved_run = PosixPath('/tmp/pytest-of-sanmu/pytest-175/test_judge_retries_only_errors0/generation')
+judge_model = ([], <function judge_model.<locals>.<lambda> at 0x72140e06f920>)
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-175/test_judge_retries_only_errors0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72140e5ecf50>
+
+    def test_judge_retries_only_errors_and_keeps_prior_costs(saved_run, judge_model, tmp_path, monkeypatch):
+        original = score_runner.assess
+        def failed(*args, **kwargs):
+            row, payload = original(*args, **{**kwargs, "rules_only": True})
+            row["status"] = "judge_error"
+            row["model_calls"] = [{"call_id": kwargs["answer_id"] + ":failed", "request_id": kwargs["answer_id"], "kind": "llm", "usage": None}]
+            return row, payload
+        monkeypatch.setattr(score_runner, "assess", failed)
+>       first = score_runner.run_scoring(saved_run, output_dir=tmp_path / "scores", client_factory=judge_model[1])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_independent_judge.py:440: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+aika/eval/score_runner.py:281: in run_scoring
+    manifest["code"] = source_snapshot(directory)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:75: in source_snapshot
+    "git_commit": git("rev-parse", "HEAD").strip(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+aika/eval/experiment_artifacts.py:60: in git
+    return subprocess.check_output(["git", *args], cwd=ROOT_DIR).decode("utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['git', 'rev-parse', 'HEAD'],)
+kwargs = {'cwd': PosixPath('/tmp/aika-rr01-fix-wdhg_peq/repo'), 'stdout': -1}
+process = <Popen: returncode: 128 args: ['git', 'rev-parse', 'HEAD']>
+stdout = b'HEAD\n', stderr = None, retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py:571: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+_________ test_qa_engine_returns_evidence_gap_answer_without_evidence __________
+
+    def test_qa_engine_returns_evidence_gap_answer_without_evidence() -> None:
+        engine = QAEngine(
+            llm_client=FakeLLMClient(),
+            graph_client=FakeGraphClient([]),
+            rag_index=None,
+            enable_llm_cypher=False,
+        )
+    
+        result = engine.answer_question("不存在的技术有哪些公司涉及？")
+    
+>       assert NO_EVIDENCE_ANSWER not in result["answer"]
+E       AssertionError: assert '当前知识库中未找到相关证据。' not in '当前知识库中未找到相关...据核验，不能视为已核实。'
+E         
+E         '当前知识库中未找到相关证据。' is contained here:
+E           当前知识库中未找到相关证据。
+E           
+E           审核边界：部分陈述或投资推理尚未核实，不能视为已证实结论。
+E           
+E           核验状态：最终回答未通过证据核验，不能视为已核实。
+
+tests/test_rag_qa.py:257: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_agent_runner.py::test_agent_verification_fails_when_no_evidence_is_available
+FAILED tests/test_agent_runner.py::test_agent_replaces_unsupported_numeric_answer_with_evidence_limited_answer
+FAILED tests/test_experiments.py::test_twenty_cases_produce_eighty_records_without_gold_in_prompts
+FAILED tests/test_experiments.py::test_snapshot_drift_marks_entire_run_invalid
+FAILED tests/test_experiments.py::test_initialization_failure_is_recorded_for_each_planned_output
+FAILED tests/test_experiments.py::test_interruption_cannot_leave_a_successful_manifest
+FAILED tests/test_experiments.py::test_resume_restores_f_from_saved_e_without_more_model_calls
+FAILED tests/test_experiments.py::test_resume_rejects_changed_budgets_before_model_initialization
+FAILED tests/test_experiments.py::test_resume_rejects_runtime_drift_before_generating
+FAILED tests/test_experiments.py::test_completed_resume_is_noop_even_without_services
+FAILED tests/test_experiments.py::test_resume_after_failed_e_does_not_regenerate_for_f
+FAILED tests/test_independent_judge.py::test_saved_answers_can_be_scored_and_resumed_without_regeneration
+FAILED tests/test_independent_judge.py::test_rules_only_never_invents_scores_or_human_approval
+FAILED tests/test_independent_judge.py::test_invalid_model_judgment_becomes_pending_not_success
+FAILED tests/test_independent_judge.py::test_review_import_requires_attribution_and_current_hashes
+FAILED tests/test_independent_judge.py::test_changed_answer_blocks_scoring_resume
+FAILED tests/test_independent_judge.py::test_judge_retries_only_errors_and_keeps_prior_costs
+FAILED tests/test_rag_qa.py::test_qa_engine_returns_evidence_gap_answer_without_evidence
+18 failed, 617 passed, 3 skipped in 18.07s

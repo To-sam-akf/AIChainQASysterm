@@ -15,6 +15,7 @@ from aika.extraction_schema import normalize_name
 
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
+DEFAULT_WEB_GRAPH_DIR = ROOT_DIR / "data" / "curated_merged"
 DEFAULT_ENTITIES_CSV = ROOT_DIR / "data" / "verified" / "entities.csv"
 DEFAULT_RELATIONS_CSV = ROOT_DIR / "data" / "verified" / "relations.csv"
 

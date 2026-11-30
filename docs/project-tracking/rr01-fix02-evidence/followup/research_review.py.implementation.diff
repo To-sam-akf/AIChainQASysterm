@@ -1,0 +1,64 @@
+--- before-followup/aika/agents/research_review.py
++++ after-followup/aika/agents/research_review.py
+@@ -163,17 +163,28 @@
+ # the frozen indicator/unit checks on both answer and anchored source text.
+ QUANTITY_METRICS = {
+     "研发投入": r"研发(?:投入|费用|支出|经费|开支)",
+-    "收入": r"营业收入|营收|收入",
+-    "利润": r"净利润|利润",
++    "主营业务收入": r"主营业务收入",
++    "其他业务收入": r"其他业务收入",
++    "营业收入": r"营业收入|营收",
++    "收入": r"收入",
++    "扣非归母净利润": r"扣非归母净利润",
++    "扣非净利润": r"扣非净利润",
++    "归母净利润": r"归母净利润|归属于母公司(?:股东)?的?净利润",
++    "净利润": r"净利润",
++    "毛利润": r"毛利润|毛利(?!率)",
++    "营业利润": r"营业利润",
++    "利润总额": r"利润总额",
++    "利润": r"利润",
+     "研发人数": r"研发(?:人员|人数|团队)",
+     "人数": r"员工|职工|人数|人员",
+     "数量": r"设备|台数|数量|销量|出货量",
+     "毛利率": r"毛利率",
+-    "金额": r"投入|费用|支出|经费|开支",
+     "功率": r"功率",
+     "容量": r"内存容量|显存容量|存储容量|容量",
+     "带宽": r"端口速率|速率|带宽",
+ }
++MONEY_METRICS = {"研发投入", "主营业务收入", "其他业务收入", "营业收入", "收入", "扣非归母净利润",
++                 "扣非净利润", "归母净利润", "净利润", "毛利润", "营业利润", "利润总额", "利润"}
+ METRIC_PATTERN = re.compile("|".join(f"(?P<m{i}>{pattern})" for i, pattern in enumerate(QUANTITY_METRICS.values())))
+ QUANTITY_UNITS = {
+     "money": r"(?:亿|万|千|百)?(?:美元|港元|欧元|人民币|元)",
+@@ -193,7 +204,9 @@
+         for index, match in enumerate(matches):
+             key = list(QUANTITY_METRICS)[int(match.lastgroup[1:])]
+             end = matches[index + 1].start() if index + 1 < len(matches) else len(clause)
+-            yield key, clause[match.start():end]
++            # Keep leading qualifiers such as 每股净利润. Dropping the prefix
++            # would turn a per-share value into an apparent total amount.
++            yield key, clause[0 if index == 0 else match.start():end]
+ 
+ 
+ def _quantity_constraints(question: str) -> list[dict[str, str]]:
+@@ -215,7 +228,7 @@
+                 dimension = "count"
+             elif metric in {"功率", "容量", "带宽"}:
+                 dimension = {"功率": "power", "容量": "memory", "带宽": "bandwidth"}[metric]
+-            elif metric in {"研发投入", "收入", "利润", "金额"} or re.search(r"金额|几亿|几万", text):
++            elif metric in MONEY_METRICS or re.search(r"金额|几亿|几万", text):
+                 dimension = "money"
+             else:
+                 continue
+@@ -236,7 +249,8 @@
+         if metric != constraint["metric"]:
+             continue
+         dimension = constraint["dimension"]
+-        if dimension == "money" and re.search(r"占比|比例|比重|率|人均|每人|每台|[/／](?:人|台)", segment):
++        if dimension == "money" and re.search(
++                r"占比|比例|比重|率|人均|户均|单价|单股|每(?:人|股|台|吨|户|件|套)|[/／](?:人|股|台|吨|户|件|套)", segment):
+             continue
+         pattern = (r"(?<![\d.])\d+(?:,\d{3})*(?:\.\d+)?\s*(?:" + QUANTITY_UNITS[dimension]
+                    + r")(?![/／A-Za-z0-9%％])")

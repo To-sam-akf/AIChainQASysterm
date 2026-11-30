@@ -20,7 +20,8 @@ from aika.frontend_data import DEFAULT_ENTITIES_CSV, DEFAULT_RELATIONS_CSV
 
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
-DEFAULT_CURATED_DIR = ROOT_DIR / "data" / "curated"
+DEFAULT_CURATED_DIR = ROOT_DIR / "data" / "curated_merged"
+SOURCE_CURATED_DIR = DEFAULT_CURATED_DIR / "source_graph"
 CURATED_ENTITIES_CSV = DEFAULT_CURATED_DIR / "entities.csv"
 CURATED_RELATIONS_CSV = DEFAULT_CURATED_DIR / "relations.csv"
 
@@ -79,7 +80,7 @@ def build_curated_graph(
     *,
     entities_csv: Path = DEFAULT_ENTITIES_CSV,
     relations_csv: Path = DEFAULT_RELATIONS_CSV,
-    output_dir: Path = DEFAULT_CURATED_DIR,
+    output_dir: Path = SOURCE_CURATED_DIR,
 ) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
     entities = read_csv(entities_csv)
     relations = read_csv(relations_csv)

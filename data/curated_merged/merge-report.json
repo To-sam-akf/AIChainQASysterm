@@ -1,0 +1,343 @@
+{
+  "historical_revision": "92c9ad3",
+  "current_sources_preferred": [
+    "annual_000938_2025"
+  ],
+  "entities": 6968,
+  "relations": 10539,
+  "companies": [
+    "中科曙光",
+    "中际旭创",
+    "光环新网",
+    "光迅科技",
+    "华工科技",
+    "天孚通信",
+    "太辰光",
+    "奥飞数据",
+    "宝信软件",
+    "寒武纪",
+    "工业富联",
+    "数据港",
+    "新易盛",
+    "新雷能",
+    "欧陆通",
+    "沪电股份",
+    "浪潮信息",
+    "海光信息",
+    "深南电路",
+    "源杰科技",
+    "澜起科技",
+    "生益科技",
+    "申菱环境",
+    "科华数据",
+    "紫光股份",
+    "胜宏科技",
+    "英维克",
+    "锐捷网络",
+    "飞荣达",
+    "高澜股份"
+  ],
+  "entity_conflicts": [
+    {
+      "type": "Metric",
+      "name": "国内收入",
+      "fields": [
+        "properties"
+      ]
+    },
+    {
+      "type": "Metric",
+      "name": "国外收入",
+      "fields": [
+        "properties"
+      ]
+    },
+    {
+      "type": "Metric",
+      "name": "归属于上市公司股东的净利润",
+      "fields": [
+        "properties"
+      ]
+    },
+    {
+      "type": "Metric",
+      "name": "归属于上市公司股东的扣除非经常性损益的净利润",
+      "fields": [
+        "properties"
+      ]
+    },
+    {
+      "type": "Metric",
+      "name": "归母净利润",
+      "fields": [
+        "properties"
+      ]
+    },
+    {
+      "type": "Metric",
+      "name": "扣非归母净利润",
+      "fields": [
+        "properties"
+      ]
+    },
+    {
+      "type": "Metric",
+      "name": "毛利率",
+      "fields": [
+        "properties"
+      ]
+    },
+    {
+      "type": "Metric",
+      "name": "研发投入占营业收入比例",
+      "fields": [
+        "properties"
+      ]
+    },
+    {
+      "type": "Metric",
+      "name": "研发投入资本化的金额",
+      "fields": [
+        "properties"
+      ]
+    },
+    {
+      "type": "Metric",
+      "name": "研发投入金额",
+      "fields": [
+        "properties"
+      ]
+    },
+    {
+      "type": "Metric",
+      "name": "研发费用_2024",
+      "fields": [
+        "properties"
+      ]
+    },
+    {
+      "type": "Metric",
+      "name": "研发费用_2025",
+      "fields": [
+        "properties"
+      ]
+    },
+    {
+      "type": "Metric",
+      "name": "研发费用同比增减",
+      "fields": [
+        "properties"
+      ]
+    },
+    {
+      "type": "Metric",
+      "name": "经营活动产生的现金流量净额",
+      "fields": [
+        "properties"
+      ]
+    },
+    {
+      "type": "Metric",
+      "name": "经营活动产生的现金流量净额_2024",
+      "fields": [
+        "properties"
+      ]
+    },
+    {
+      "type": "Metric",
+      "name": "营业收入",
+      "fields": [
+        "properties"
+      ]
+    },
+    {
+      "type": "Metric",
+      "name": "营业收入_2024",
+      "fields": [
+        "properties"
+      ]
+    },
+    {
+      "type": "Metric",
+      "name": "营业收入_2025",
+      "fields": [
+        "properties"
+      ]
+    },
+    {
+      "type": "Metric",
+      "name": "营业收入同比增减",
+      "fields": [
+        "properties"
+      ]
+    },
+    {
+      "type": "Policy",
+      "name": "乡村全面振兴规划（2024—2027年）",
+      "fields": [
+        "name"
+      ]
+    },
+    {
+      "type": "Policy",
+      "name": "研发费用加计扣除政策",
+      "fields": [
+        "properties"
+      ]
+    },
+    {
+      "type": "Product",
+      "name": "CAS虚拟化产品",
+      "fields": [
+        "name"
+      ]
+    }
+  ],
+  "unmatched_relation_endpoints": [
+    {
+      "type": "Product",
+      "name": "DDR5 第五子代RCD芯片",
+      "occurrences": 1
+    },
+    {
+      "type": "Technology",
+      "name": "X86架构",
+      "occurrences": 4
+    },
+    {
+      "type": "Product",
+      "name": "DDR5内存接口芯片",
+      "occurrences": 2
+    },
+    {
+      "type": "Product",
+      "name": "BattCool储能全链条液冷解决方案",
+      "occurrences": 1
+    },
+    {
+      "type": "Product",
+      "name": "PCIe Retimer 芯片",
+      "occurrences": 2
+    },
+    {
+      "type": "Product",
+      "name": "津逮® 产品",
+      "occurrences": 1
+    },
+    {
+      "type": "Company",
+      "name": "台积电",
+      "occurrences": 1
+    },
+    {
+      "type": "Technology",
+      "name": "CXL 互连技术",
+      "occurrences": 4
+    },
+    {
+      "type": "Product",
+      "name": "DDR5第四子代RCD芯片",
+      "occurrences": 2
+    },
+    {
+      "type": "Product",
+      "name": "1550 波段车载激光雷达激光器芯片",
+      "occurrences": 1
+    },
+    {
+      "type": "Technology",
+      "name": "HBM3e",
+      "occurrences": 1
+    },
+    {
+      "type": "Company",
+      "name": "微软",
+      "occurrences": 1
+    },
+    {
+      "type": "IndustryConcept",
+      "name": "AI 推理",
+      "occurrences": 1
+    },
+    {
+      "type": "IndustryConcept",
+      "name": "AI PC",
+      "occurrences": 1
+    },
+    {
+      "type": "Company",
+      "name": "亚马逊",
+      "occurrences": 1
+    },
+    {
+      "type": "Company",
+      "name": "国外企业",
+      "occurrences": 1
+    },
+    {
+      "type": "IndustryChain",
+      "name": "AI 算力产业链",
+      "occurrences": 3
+    },
+    {
+      "type": "Product",
+      "name": "PCIe Switch 芯片",
+      "occurrences": 1
+    },
+    {
+      "type": "Policy",
+      "name": "欧盟碳边境调节机制(CBAM)",
+      "occurrences": 2
+    },
+    {
+      "type": "Product",
+      "name": "IDC解决方案",
+      "occurrences": 1
+    },
+    {
+      "type": "Policy",
+      "name": "关于深入实施“东数西算”工程 加快构建全国一体化算力网的实施意见",
+      "occurrences": 1
+    },
+    {
+      "type": "Product",
+      "name": "CXL MXC 芯片",
+      "occurrences": 3
+    },
+    {
+      "type": "Product",
+      "name": "有源光缆（AOC）",
+      "occurrences": 1
+    },
+    {
+      "type": "Technology",
+      "name": "PCIe 互连技术",
+      "occurrences": 1
+    },
+    {
+      "type": "IndustryConcept",
+      "name": "AI 训练",
+      "occurrences": 1
+    },
+    {
+      "type": "Technology",
+      "name": "uBUMP",
+      "occurrences": 1
+    },
+    {
+      "type": "Standard",
+      "name": "ISO 27701",
+      "occurrences": 1
+    },
+    {
+      "type": "IndustryConcept",
+      "name": "AI 服务器",
+      "occurrences": 1
+    },
+    {
+      "type": "Technology",
+      "name": "X86",
+      "occurrences": 1
+    }
+  ]
+}

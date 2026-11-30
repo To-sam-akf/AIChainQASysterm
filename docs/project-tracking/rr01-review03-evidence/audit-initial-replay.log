@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/home/sanmu/AIQASYS/docs/project-tracking/rr01-review03-evidence/audit-initial-replay.py", line 24, in <module>
+    assert all(verified.values()),verified
+AssertionError: {'aika/api.py': True, 'aika/agents/research_review.py': True, 'tests/test_rr01_review02_regressions.py': True, 'docs/project-tracking/reviewer-completion-contract.md': True, 'docs/project-tracking/RR-01-FIX.md': True, 'docs/project-tracking/RR-01-FIX-02.md': False, 'docs/project-tracking/HANDOFF.md': True, 'docs/project-tracking/PROGRESS.md': True, 'docs/project-tracking/features.json': True, 'docs/project-tracking/DECISIONS.md': True, 'goldfish_review_report.md': True}

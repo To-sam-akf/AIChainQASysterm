@@ -1,0 +1,38 @@
+[
+  {
+    "path": "/home/sanmu/AIQASYS/docs/project-tracking/rr01-fix02-evidence/followup2/eval-smoke.log",
+    "sha256": "7a04b950cedea6bffcd5e68151f710e33fcf1fec408d134166a6fb0d5069f54c",
+    "qa_summary": {
+      "cases": 5,
+      "passed": 1,
+      "warned": 4,
+      "failed": 0,
+      "pass_rate": 0.2,
+      "overall_score": 0.7093,
+      "metrics": {
+        "claim_recall@k": 0.6934,
+        "evidence_precision@k": 0.6333,
+        "citation_validity": 1.0,
+        "answer_groundedness": 0.22,
+        "unsupported_claim_rate": 0.0,
+        "human_score": null
+      }
+    },
+    "agent_summary": {
+      "cases": 1,
+      "score": 2,
+      "max_score": 2,
+      "accuracy": 1.0
+    },
+    "qa_engine_status": {
+      "graph_backend": "csv",
+      "neo4j_enabled": false,
+      "csv_graph_enabled": true,
+      "rag_enabled": false,
+      "research_enabled": false,
+      "embedding_enabled": false,
+      "llm_enabled": false
+    },
+    "demo_completed": true
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "aika/agents/research_review.py": {
+    "sha256": "108bbd925badcb8a0c0dd0768d6e342aefa3a2fdb62b2dd16a82b408b45518c3",
+    "matches_fix_delivery": true
+  },
+  "aika/api.py": {
+    "sha256": "6cf47f3132af3394605e46b5a4f0b2609387ef55e1aae107893b70bfb4bd403e",
+    "matches_fix_delivery": true
+  },
+  "tests/test_research_review.py": {
+    "sha256": "52c371b18c41535670da028d60a0d8ab7929213dee0a69e4be75bdf81ed6a03a",
+    "matches_fix_delivery": true
+  },
+  "tests/test_reviewed_stream.py": {
+    "sha256": "897b4244297ee7fa885790e75dbdf665450a96c1b8755dbaaf9c907b13e4a7e2",
+    "matches_fix_delivery": true
+  },
+  "tests/test_agent_runner.py": {
+    "sha256": "34ade4e8c55e14b0f72d51acd7792b48322bf5e94f4ed3845c2ffad21d6e6053",
+    "matches_fix_delivery": true
+  },
+  "tests/test_rag_qa.py": {
+    "sha256": "582e80b68f61c9fe1a6b7291ab2645b100d7f4cada932e2bb357cba37bfa3588",
+    "matches_fix_delivery": true
+  },
+  "tests/test_rr01_review_regressions.py": {
+    "sha256": "b0ba14554a979f2b54249df441926f645b4de5b634303b5a789b1dc9c0ca5394",
+    "matches_fix_delivery": true
+  },
+  "docs/project-tracking/rr01-review-probes.py": {
+    "sha256": "882f821356f4789bb42a77b11a238601f396891c8f633c90b09784263077b1f2",
+    "matches_fix_delivery": true
+  },
+  "docs/project-tracking/rr01-review-probes.jsonl": {
+    "sha256": "1b0086b4e0a7d130d1608b3ba132e81a5866c86788dcaa19d037df7f80b1aaf4",
+    "matches_fix_delivery": true
+  },
+  "docs/project-tracking/RR-01-REVIEW.md": {
+    "sha256": "ba27c4d07f58ae6a83363eca4fe46244ff944cba8293b566c05836224eede44e",
+    "matches_fix_delivery": true
+  }
+}

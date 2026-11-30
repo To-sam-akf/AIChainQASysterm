@@ -1,0 +1,20 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____ test_task_coverage_cannot_omit_a_real_company_while_marking_it_covered ____
+
+    def test_task_coverage_cannot_omit_a_real_company_while_marking_it_covered():
+        from aika.agents.research_review import review_research_answer
+        from aika.question_planner import QuestionPlan
+        p = QuestionPlan(question='对比浪潮信息与中科曙光的研发投入。', answer_type='company_compare',
+                         companies=['浪潮信息', '中科曙光'])
+        source = card('浪潮信息研发投入10亿元。')
+        _, _, verification, audit, _ = review_research_answer(question=p.question, plan=p,
+            answer='浪潮信息研发投入10亿元[E1]。', evidence_cards=[source], raw_cards=[],
+            verification={'status': 'pass'}, tools=Tools(), client=Client())
+>       assert audit['status'] != 'pass' and verification['status'] != 'pass'
+E       AssertionError: assert ('pass' != 'pass')
+
+tests/test_rr01_review_regressions.py:224: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rr01_review_regressions.py::test_task_coverage_cannot_omit_a_real_company_while_marking_it_covered
+1 failed, 33 deselected in 0.21s
