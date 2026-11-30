@@ -1,6 +1,18 @@
 {
-  "as_of": "2026-11-28",
+  "as_of": "2026-11-30",
   "scope": "本地工作树，包含用户已有未提交修改；状态不是发布验收。",
+  "parallel_workstreams": [
+    {
+      "id": "rr01",
+      "worktree": "/home/sanmu/AIQASYS-rr01-p2",
+      "scope": "另一会话继续 RR-01/P2 修复；本会话不操作其工作区，不共享可写数据库、索引或运行产物。"
+    },
+    {
+      "id": "hr01",
+      "worktree": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "scope": "混合检索目标工作区；任务按用户授权连续推进，隔离输出，不写共享数据库、不操作RR工作区。当前任务状态见tasks和HANDOFF。"
+    }
+  ],
   "status_definitions": {
     "implemented": "有代码实现",
     "partially_implemented": "仅部分目标实现",
@@ -18,7 +30,7 @@
       "verification_status": "partially_verified",
       "acceptance_criteria": "会话请求生成结果并保留引用、失败状态和事件",
       "verification_command": "init.sh check; init.sh eval-smoke",
-      "verification_evidence": "pytest 通过；离线 QA 5 题 3 通过、2 告警",
+      "verification_evidence": "相关pytest与离线验证完成；本轮QA5题1 pass/4 warn/0 fail。旧修复摘要3/2有误，原文和更正保留，见RR-01-FIX-02.md及各轮原始smoke JSON；不代表真实服务验收",
       "blocker": "真实模型与完整检索未验"
     },
     {
@@ -98,7 +110,7 @@
       "verification_status": "verified_with_warnings",
       "acceptance_criteria": "离线 demo 完成且 smoke 保留逐题状态",
       "verification_command": "init.sh eval-smoke",
-      "verification_evidence": "demo 完成；QA 5 题 3 通过 2 告警；Agent 1 题 2/2",
+      "verification_evidence": "本轮原始JSON核对：demo completed，QA5题1 pass/4 warn/0 fail（0.7093），Agent2/2；历史修复轮摘要3/2已明确更正并保留原文，见RR-01-FIX-02.md及rr01-fix02-evidence/smoke-audit.log",
       "blocker": "结果不代表真实模型效果"
     },
     {
@@ -112,8 +124,8 @@
       "verification_status": "blocked",
       "acceptance_criteria": "冻结独立题集、配置、原始输出和人工复核并报告待核项",
       "verification_command": "参见 docs/quantitative-evaluation-guide.md",
-      "verification_evidence": "历史 20 题为探索性开发题；本次未执行付费实验",
-      "blocker": "独立题集、人工复核及授权的模型服务未就绪"
+      "verification_evidence": "历史20题属探索；HR-01十题dev试标、HR-02评分契约、HR-03有界工程预检已完成，限定验收见docs/hr03/rounds/r03/acceptance.json。尚无正式六组效果比较或独立测试结论；CE尚未开始。",
+      "blocker": "正式对照需要真实可比基线、独立题集与人工复核；新增付费运行需有效预算，不能沿用已耗尽预检额度。"
     },
     {
       "id": "F09",
@@ -122,10 +134,25 @@
       "dependencies": [],
       "implementation_status": "implemented",
       "verification_status": "partially_verified",
-      "acceptance_criteria": "命令入口、架构、状态、交接和验证记录可供下一会话使用",
-      "verification_command": "init.sh verify-task; bash -n docs/project-tracking/init.sh",
-      "verification_evidence": "最终定向复审 H01、H02、H04 通过；H03 在 REVIEW-02 通过；定向回归 39 passed、1 skipped",
-      "blocker": "等待人工确认 Harness V1.0 checkpoint 范围；真实集成未验"
+      "acceptance_criteria": "Lightweight Harness支持目标级授权、风险分级、定向验证与最新交接；保留依赖和安全边界。",
+      "verification_command": "init.sh task-gate; 定向tests/test_task_gate.py; bash -n docs/project-tracking/init.sh",
+      "verification_evidence": "V1历史复审保留；V2实际验证结果见docs/project-tracking/HANDOFF.md。",
+      "blocker": ""
+    },
+    {
+      "id": "F10",
+      "name": "研究答案自动审核与反证",
+      "priority": "P1",
+      "dependencies": [
+        "F01",
+        "F03"
+      ],
+      "implementation_status": "implemented",
+      "verification_status": "partially_verified",
+      "acceptance_criteria": "研究类回答自动逐项核验和局部修订，检查投资推理及反证，明确失败和缺口，保留可追溯记录",
+      "verification_command": "实施隔离副本 init.sh test/check/eval-smoke；独立报告RR-01-REVIEW-10.md：185 passed、独立41 PASS、原09/08 10 PASS，原07既有9/1/退出1另记",
+      "verification_evidence": "本分支保存状态：独立复审10在定向离线范围PASS；185项核心、41项独立补充通过。既有定性收入来源P2及真实服务/质量未验收；不代表另一工作区实时状态。详见docs/project-tracking/RR-01-REVIEW-10.md，逐轮历史在archive/pre-lightweight-20261130.tar.gz及原证据目录。",
+      "blocker": "定向独立复审10 PASS；既有P2定性收入来源限制保留，真实服务/完整质量验收未完成；RR-01仍in_progress，CE未开始"
     }
   ],
   "tasks": [
@@ -142,7 +169,8 @@
       "acceptance_contract": "防止离线数据库连接；破坏性测试显式启用且验证隔离",
       "verification_command": "pytest tests/test_database_test_safety.py tests/test_postgres_retrieval.py",
       "evidence": "收尾定向回归 17 passed、1 skipped；地址别名及未知普通目标在连接前拒绝",
-      "blocker": ""
+      "blocker": "",
+      "mode": "Strict"
     },
     {
       "id": "H02",
@@ -194,6 +222,142 @@
       "verification_command": "TEST_DATABASE_URL='' DATABASE_URL='' .venv/bin/python -m pytest -q tests/test_task_gate.py; ./docs/project-tracking/init.sh task-gate",
       "evidence": "pytest 3 passed；实际清单门禁退出 0，重复 ID 副本退出 1；CI 已调用门禁",
       "blocker": ""
+    },
+    {
+      "id": "RR-01",
+      "name": "完成上下文实验前置答案审核并交独立审查",
+      "dependencies": [],
+      "status": "in_progress",
+      "history": [
+        "planned",
+        "in_progress"
+      ],
+      "acceptance_contract": "docs/project-tracking/reviewer-completion-contract.md",
+      "verification_command": "实施隔离副本 init.sh test/check/eval-smoke；独立报告RR-01-REVIEW-10.md：185 passed、独立41 PASS、原09/08 10 PASS，原07既有9/1/退出1另记",
+      "evidence": "本分支保存状态：独立复审10在定向离线范围PASS；185项核心、41项独立补充通过。既有定性收入来源P2及真实服务/质量未验收；不代表另一工作区实时状态。详见docs/project-tracking/RR-01-REVIEW-10.md，逐轮历史在archive/pre-lightweight-20261130.tar.gz及原证据目录。",
+      "blocker": "定向独立复审10 PASS；既有P2定性收入来源限制保留，真实服务/完整质量验收未完成；RR-01仍in_progress，CE未开始",
+      "mode": "Strict"
+    },
+    {
+      "id": "HR-01",
+      "name": "跨公司场景与10题开发试标",
+      "dependencies": [],
+      "scheduling_note": "2026-11-30 用户明确启动 HR-01；与 RR-01 隔离并行，仅本地10题开发试标。正式实验基线、原文及人工复核另核验。",
+      "status": "done",
+      "history": [
+        "planned",
+        "in_progress",
+        "done"
+      ],
+      "acceptance_contract": "docs/project-tracking/HR-01-contract.md",
+      "verification_command": "历史验证见docs/hr01/rounds/r05/verification.json",
+      "evidence": "九份原报告已核；十题dev、23来源锚点/36单元经用户接受，09人民币元为人审默认而非原文明确单位。当前docs/hr01/current.json；验收docs/hr01/rounds/r05/acceptance.json。不代表独立测试集、线上入库或正式基线。",
+      "blocker": "",
+      "mode": "Explore"
+    },
+    {
+      "id": "HR-02",
+      "name": "检索指标、证据组合与评分契约",
+      "dependencies": [
+        "HR-01"
+      ],
+      "status": "done",
+      "history": [
+        "planned",
+        "in_progress",
+        "done"
+      ],
+      "acceptance_contract": "docs/project-tracking/HR-02-contract.md",
+      "verification_command": "历史验证见docs/hr02/verification.json",
+      "evidence": "独立评分契约已实现；历史46项unittest通过，fixture不代表检索收益。当前使用prepared-v2与HR-03后续绑定，原验证/资源记录保留在docs/hr02/。",
+      "blocker": "",
+      "mode": "Explore"
+    },
+    {
+      "id": "HR-03",
+      "name": "混合检索消融与观测能力",
+      "dependencies": [
+        "HR-02"
+      ],
+      "status": "done",
+      "history": [
+        "planned",
+        "in_progress",
+        "done"
+      ],
+      "acceptance_contract": "docs/project-tracking/HR-03-contract.md",
+      "verification_command": "历史验证见docs/hr03/rounds/r03/verification.json",
+      "evidence": "用户限定接受r02修复和一次FULL工程预检，独立复审为waived_by_user；见docs/hr03/rounds/r03/acceptance.json。5调用/1chat，H length截断、G触顶，估算$0.0009042、实付unknown；不证明策略收益或正式基线，未启动HR-04。",
+      "blocker": "",
+      "mode": "Explore"
+    },
+    {
+      "id": "HR-04",
+      "name": "开发集探索与预算确定",
+      "dependencies": [
+        "HR-03"
+      ],
+      "status": "done",
+      "history": [
+        "planned",
+        "in_progress",
+        "done"
+      ],
+      "verification_command": "docs/hr04/final/validation.json：60任务/160调用/348来源页/128评分对核验，264旧实验文件未变；当前task-gate、git diff --check；定向脚本预算/引句核验。",
+      "evidence": "2026-11-30 用户确认 DeepSeek-v4-pro/H512非thinking/G2000两跳/K6/32000bytes/应用输出4096及阶段$1硬上限、$0.10先汇报，明确开始HR-04。执行配置docs/hr04/config.json；首批42开发任务，最多8chat/88后端/40query embedding，无答案生成评分、共享DB或正式测试。 首批已真实完成42/42，88后端调用B32/V40/H8/G8。H8次stop无截断，G4/8仍触顶；prompt862/completion1884；峰价估算$0.00859848、实付unknown，低于$0.10/$1阈值。已生成逐题上下文/token/延迟、HR02区间评分、同题差值及匿名池；最终K93问题页待补标，全池348。89项离线测试、门禁、实际来源/轨迹/代码哈希/旧资料保护核验通过。入口docs/hr04/README.md及run-v1/report.md。 2026-11-30用户要求只要最后结论并快速完成；据此补齐18个任务，十题六策略60/60全部ok、160后端调用。10次Pro辅助评审覆盖128问题页，既有标签保留、2处财务复合指标误判按原文纠正；新增人审0，质量点估计以AI标签为条件。累计30请求峰价估算$0.20989980、实付unknown，在首次预留跨$0.10前已汇报，未超$1。最终报告docs/hr04/final/report.md：B55%/BV61.7%/BVH71.7%完整题召回，G/FULL45%；BVH最高完整覆盖20%，当前G无净收益。按快速收口目标完成本轮开发实验，不冒充正式独立测试或完整Agent验收；HR05-07仍planned。",
+      "blocker": "",
+      "mode": "Explore",
+      "acceptance_criteria": "按用户要求快速完成当前十题六策略开发检索实验，交付召回/精确率/上下文/延迟/费用及策略收益结论；新增标签明确AI辅助评审而非人审，独立测试与完整Agent不在本轮收口范围。"
+    },
+    {
+      "id": "HR-05",
+      "name": "混合检索正式实验冻结",
+      "dependencies": [
+        "HR-04"
+      ],
+      "status": "planned",
+      "history": [
+        "planned"
+      ],
+      "verification_command": "",
+      "evidence": "",
+      "blocker": "",
+      "mode": "Explore",
+      "acceptance_criteria": "正式对照前核验独立题集、代码/数据/模型/参数及评分口径，保存可复现基线并隔离标签。"
+    },
+    {
+      "id": "HR-06",
+      "name": "受控层与完整链路正式运行和评分",
+      "dependencies": [
+        "HR-05"
+      ],
+      "status": "planned",
+      "history": [
+        "planned"
+      ],
+      "verification_command": "",
+      "evidence": "",
+      "blocker": "",
+      "mode": "Explore",
+      "acceptance_criteria": "在已授权预算内真实运行，保持对照可比，记录全部终态、原始输出、评分、耗时/Token/费用及未知项。"
+    },
+    {
+      "id": "HR-07",
+      "name": "混合检索统计报告与展示",
+      "dependencies": [
+        "HR-06"
+      ],
+      "status": "planned",
+      "history": [
+        "planned"
+      ],
+      "verification_command": "",
+      "evidence": "",
+      "blocker": "",
+      "mode": "Explore",
+      "acceptance_criteria": "给出配对统计、分类结果、收益与退步及成本；保留未决项，审查按风险或用户要求安排。"
     }
-  ]
+  ],
+  "harness_version": "2.0",
+  "execution_policy": "目标级授权；任务模式按性质选择，阶段合同/WIP/白名单不作普通任务前置；保留真实依赖、费用上限与隔离安全。历史合同字段仅供溯源。"
 }

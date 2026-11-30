@@ -1,0 +1,14 @@
+{
+  "name": "diff-check",
+  "argv": [
+    "git",
+    "diff",
+    "--check"
+  ],
+  "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+  "observed_at_utc": "2026-11-30T06:45:16.929620+00:00",
+  "exit_code": 0,
+  "expected_exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

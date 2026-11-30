@@ -1,0 +1,40 @@
+{
+  "case_id": "HR01-09",
+  "judgment_basis": "model_assisted_unconfirmed",
+  "input_sha256": "653580e79409f647ae2b46932ea0f988bb7b5f8f240cb9eaf517d03cdef527be",
+  "private_page_map": {
+    "p01": "hr03_page_5bf298788a8798032e5663815fa64e81366082f9302d35e5ee8c143c2104644e",
+    "p02": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+    "p03": "hr03_page_37a6a25d832cf5a3e9b18f8003c2d98b8a2b9efecb0f0c432531e237b12beeb7",
+    "p04": "hr03_page_f62b90cdf2ddac48cd93cec706f842e111fd298aa89af05715258816233cfbc5",
+    "p05": "hr03_page_afd8c02e46d721423ac177a45b2cf96fb234f5f669f160db6a553c656a6f7e6b",
+    "p06": "hr03_page_43ef60cf10e1225210bcd6ab51f33070f1c3a175580f6c319bd9694a86ddcde7",
+    "p07": "hr03_page_e0798d89ba22b562719be9b9eac36d90b215f02db182f0af23f540a1178f2105",
+    "p08": "hr03_page_10dddcfa750ce10eaeb228398eb2deea7e18f428aea929b82d4dab992f6e9d82",
+    "p09": "hr03_page_ecbccd7c485f7217775f5127777fe3304d595cca2e6f88b5a14067d5c606850d",
+    "p10": "hr03_page_fe43d48ec87d381039d68c67e978bfcf123cc755f70586a418cbad4fbd0dab99",
+    "p11": "hr03_page_1e911e9f78fbe79ce2099cd020e389eb1a2df69ffc2014a46c87b838ba0ace82",
+    "p12": "hr03_page_58d57dd2ec5fa85df738bf4483e990b175cb317b14836fd20f6c7d840bed9dee",
+    "p13": "hr03_page_395b8908f665d1b2fcc16d5be6fe1e98f851a3f7b8fa1d6283084ee3b835296c",
+    "p14": "hr03_page_6cf0d20cb53a14dd28eff9af315f585ddcee19fe9ddbe6f4a60cdda436970380"
+  },
+  "raw_content": "{\n  \"judgments\": [\n    {\n      \"id\": \"p01\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无客户1订单金额及占比信息\"\n    },\n    {\n      \"id\": \"p02\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"工业富联页面，与中际旭创客户1无关\"\n    },\n    {\n      \"id\": \"p03\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"募集资金项目内容，无客户1订单信息\"\n    },\n    {\n      \"id\": \"p04\",\n      \"grade\": 2,\n      \"matches\": [\n        {\n          \"anchor_id\": \"E22\",\n          \"quotes\": [\n            \"客户 1             其他                          720,000            1,955,560,000.00            5.10%           否\"\n          ]\n        }\n      ],\n      \"contradiction\": false,\n      \"reason\": \"直接匹配E22锚点\"\n    },\n    {\n      \"id\": \"p05\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"经营模式描述，无客户1订单信息\"\n    },\n    {\n      \"id\": \"p06\",\n      \"grade\": 2,\n      \"matches\": [\n        {\n          \"anchor_id\": \"E19\",\n          \"quotes\": [\n            \"元、万元            指         人民币元、万元\"\n          ]\n        }\n      ],\n      \"contradiction\": false,\n      \"reason\": \"直接匹配E19锚点\"\n    },\n    {\n      \"id\": \"p07\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"风险因素内容，无客户1订单信息\"\n    },\n    {\n      \"id\": \"p08\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"关联交易情况，无客户1订单信息\"\n    },\n    {\n      \"id\": \"p09\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"工业富联页面，与中际旭创客户1无关\"\n    },\n    {\n      \"id\": \"p10\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"北交所化工报告，与中际旭创客户1无关\"\n    },\n    {\n      \"id\": \"p11\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"费用与研发投入，无客户1订单信息\"\n    },\n    {\n      \"id\": \"p12\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"收入分类表格，无客户1订单信息\"\n    },\n    {\n      \"id\": \"p13\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"营业收入构成，无客户1订单信息\"\n    },\n    {\n      \"id\": \"p14\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"应收账款前五名，无订单金额及占比\"\n    }\n  ]\n}",
+  "metadata": {
+    "requested_model": "deepseek-v4-pro",
+    "actual_billed_usd": null,
+    "usage": {
+      "prompt_tokens": 10531,
+      "completion_tokens": 763,
+      "total_tokens": 11294,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 10275
+    },
+    "returned_model": "deepseek-v4-pro",
+    "finish_reason": "stop",
+    "status": "completed",
+    "estimated_usd": 0.0169224
+  }
+}

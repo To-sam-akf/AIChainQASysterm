@@ -45,7 +45,7 @@ B 与 F 对比的是整个回答流程，不能把差异归因于某一个组件
 - **证据驱动问答**：结合原文检索、结构化 Claim 和知识图谱，生成带引用的回答。
 - **投研 Agent**：支持任务规划、证据检索和研究报告生成。
 - **MCP / Skill**：在 Claude Code 或 Codex 中调用本地投研工具。
-- **Web 开发界面**：查看对话、证据、图谱和 Agent 任务，适合本地调试与演示。
+- **Web 开发界面**：查看对话、证据、图谱和知识库，适合本地调试与演示。
 
 技术栈：Python、LangGraph、FastAPI、React、SQLite、PostgreSQL / ParadeDB、Neo4j。
 
@@ -111,7 +111,7 @@ npm run dev
    uv run python scripts/bootstrap_postgres_retrieval.py
    ```
 
-   导入需要本地已有 `data/rag/documents.jsonl` 和 `data/curated/` 数据；原文 RAG 数据不随公开示例知识包提供。数据准备和索引构建见[详细文档](docs/README-extended.md)。语义检索还需配置 Embedding 服务并构建向量索引。
+   导入需要本地已有 `data/rag/documents.jsonl` 和 `data/curated_merged/` 研究数据及图谱文件（`entities.csv` 和 `relations.csv`）。这些本地资料不随公开示例知识包提供。数据准备和索引构建见[详细文档](docs/README-extended.md)。语义检索还需配置 Embedding 服务并构建向量索引。
 3. 分别启动后端和前端：
 
    ```bash
@@ -125,7 +125,7 @@ npm run dev
    npm run dev
    ```
 
-默认使用 CSV 图谱，Neo4j 可作为可选增强。模型和 Embedding 调用可能产生费用。
+默认使用 `data/curated_merged/` 的 CSV 图谱；图谱展示与问答使用相同的图谱配置。PostgreSQL 的 Claim 来自该目录下的研究数据，原文来自 RAG 数据，图谱公司数量并不代表每家公司都有完整证据。整理图谱的重建脚本默认写入 `data/curated_merged/source_graph/`，不会覆盖合并图谱。Neo4j 可通过配置作为可选增强。模型和 Embedding 调用可能产生费用。
 
 
 ## 动态知识库
@@ -139,7 +139,7 @@ npm run dev
 
 在“智能问答”的同一输入框提交任务，系统按实际需要展示首席研究员、资料管理员、研报分析师、产业研究员与证据审查员。点击“角色协作”查看按发生顺序保存的状态、工作摘要、失败原因与关联原文；流式回答在核查结束前标为草稿。角色事件独立于思考模式显示。
 
-可通过“牵头角色”下拉框或消息开头的 `@研报分析师` 等名称指定角色；下拉框的显式选择优先，其他角色仍可协助。“了解角色”展示职责及可用能力。职责不适用时会给出建议，不执行不适用的操作。资料收录和重新处理会跟踪实际索引状态；失败后可按原资料 ID 重试，不另建资料。
+可通过消息开头的 `@研报分析师` 等名称指定角色，其他角色仍可协助。职责不适用时会给出建议，不执行不适用的操作。资料收录和重新处理会跟踪实际索引状态；失败后可按原资料 ID 重试，不另建资料。
 
 任务和事件随会话保存在 `data/conversations`。刷新、断线或切换会话不会终止后台任务；返回会话后自动恢复事件及最终结果。服务停止或重启导致的中断显示失败，需主动重新提交；同一会话同时执行一个任务，执行期间不能删除会话。当前运行方式为本地单用户、单后端进程，不支持多个进程同时写入同一会话目录。
 
@@ -148,7 +148,8 @@ npm run dev
 
 ## 项目跟进记录
 
-- [进度与验收边界](docs/project-tracking/PROGRESS.md)：当前完成情况、验证记录和下一步。
+- [最新交接](docs/project-tracking/HANDOFF.md)：新会话默认与根 AGENTS.md 一起阅读；当前目标、完成项、下一步及真实阻断。
+- [里程碑](docs/project-tracking/PROGRESS.md)：重要交付及验证边界，详细历史按需查归档。
 - [设计决策](docs/project-tracking/DECISIONS.md)：关键选择、原因、代价和未决事项。
 - [接手与恢复流程](docs/project-tracking/AGENTS.md)：如何继续工作、保存与查看检查点。
-- `./docs/project-tracking/init.sh status` 查看状态；`./docs/project-tracking/init.sh check` 执行相关回归和前端构建。实现检查点为 `f466506`，可用 `git show --stat f466506` 查看修改范围。
+- `./docs/project-tracking/init.sh status` 查看状态；`init.sh check tests/test_x.py` 执行指定定向测试；无参数只检查清单。前端按需用 `frontend-check`，原综合检查用 `regression`。模式及安全约束见 [QUALITY.md](docs/QUALITY.md)。历史实现检查点为 `f466506`。

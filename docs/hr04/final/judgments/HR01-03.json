@@ -1,0 +1,40 @@
+{
+  "case_id": "HR01-03",
+  "judgment_basis": "model_assisted_unconfirmed",
+  "input_sha256": "1add4bfb3dfed322c0913c13b7668f929e08e7dec061137782f7b2dd81785883",
+  "private_page_map": {
+    "p01": "hr03_page_bf39eed3d52d47a51fdf0da7b82941ff28b598d80b10b12ff2c098a885a8aee6",
+    "p02": "hr03_page_edd64391c6ad831aa7fe595652927690456bbb0634f076be7b01d6968cf0898b",
+    "p03": "hr03_page_294777ce74c43045fc9b6c38dcebfb821097f105153b6df84aa9b4233131f4f2",
+    "p04": "hr03_page_c82df105720e2c91b228d82c82649ac752f9185fc149a6499703bdab92325e78",
+    "p05": "hr03_page_19f22e9064a76bf594e7ae0879a3b0aff0dc47571c88c2033d45475ba5569e22",
+    "p06": "hr03_page_e6d3b1e4c2b80f23af2362515c46b06b408b247153b266ffd76f75ab4a33af8e",
+    "p07": "hr03_page_e1d7693083dbde32b3fcfd6955f264275e72aeebd0b0e57ff510fe9689d3ac78",
+    "p08": "hr03_page_84c6138336eb4ea859a739da8b94fbc72c4784ac7e729328388b3beb9b19cf73",
+    "p09": "hr03_page_2436a2503bcdc5d42f043a45d6576c910923b7e65668b7d8b256d684b5ce7309",
+    "p10": "hr03_page_2157c24d443bdb99ce52f56964640a2c4a6beb40f0f64245f9fbe85a2fafcd5f"
+  },
+  "raw_content": "{\n  \"judgments\": [\n    {\n      \"id\": \"p01\",\n      \"grade\": 2,\n      \"matches\": [\n        {\n          \"anchor_id\": \"E08\",\n          \"quotes\": [\n            \"CDU 循环泵驱动二次侧低温冷却液由浸没\\n                腔体底部进入，流经竖插在浸没腔体中的 IT 设备时带走发热器件热量\"\n          ]\n        },\n        {\n          \"anchor_id\": \"E09\",\n          \"quotes\": [\n            \"通过 CDU 内部的板式换热器\\n                将吸收的热量传递给一次侧冷却液\"\n          ]\n        },\n        {\n          \"anchor_id\": \"E10\",\n          \"quotes\": [\n            \"吸热升温后的一次侧冷却液通过外部冷却装置\\n                （如冷却塔）将热量排放到大气环境中，完成整个制冷过程。\"\n          ]\n        }\n      ],\n      \"contradiction\": false,\n      \"reason\": \"直接支持E08/E09/E10锚点\"\n    },\n    {\n      \"id\": \"p02\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"仅介绍液冷系统组成，无锚点事实\"\n    },\n    {\n      \"id\": \"p03\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"仅背景介绍浸没液冷，无锚点事实\"\n    },\n    {\n      \"id\": \"p04\",\n      \"grade\": 2,\n      \"matches\": [\n        {\n          \"anchor_id\": \"E12\",\n          \"quotes\": [\n            \"其中液冷系列产品主要有 CDU、Manifold、一体化冷源、干冷器、预制化一二次侧管网、液冷门、冷源模块、水力\\n模块、整装式液冷模块、快速接头、冷板等\"\n          ]\n        }\n      ],\n      \"contradiction\": false,\n      \"reason\": \"直接支持E12锚点\"\n    },\n    {\n      \"id\": \"p05\",\n      \"grade\": 2,\n      \"matches\": [\n        {\n          \"anchor_id\": \"E11\",\n          \"quotes\": [\n            \"从冷板、快速接头、Manifold、CDU、机柜，到 SoluKing 长效液冷工质、管路、冷源等“端到端”的\\n产品覆盖\"\n          ]\n        }\n      ],\n      \"contradiction\": false,\n      \"reason\": \"直接支持E11锚点\"\n    },\n    {\n      \"id\": \"p06\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无锚点事实\"\n    },\n    {\n      \"id\": \"p07\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无锚点事实\"\n    },\n    {\n      \"id\": \"p08\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无锚点事实\"\n    },\n    {\n      \"id\": \"p09\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无锚点事实\"\n    },\n    {\n      \"id\": \"p10\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无锚点事实\"\n    }\n  ]\n}",
+  "metadata": {
+    "requested_model": "deepseek-v4-pro",
+    "actual_billed_usd": null,
+    "usage": {
+      "prompt_tokens": 11251,
+      "completion_tokens": 1228,
+      "total_tokens": 12479,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 462
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 10995
+    },
+    "returned_model": "deepseek-v4-pro",
+    "finish_reason": "stop",
+    "status": "completed",
+    "estimated_usd": 0.0197142
+  }
+}

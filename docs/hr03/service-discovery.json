@@ -1,0 +1,518 @@
+{
+  "checked_at_utc": "2026-11-30T05:15:34.289923+00:00",
+  "scope": "read-only service metadata; no database/index writes; no credential values persisted",
+  "postgres": {
+    "container": "aiqasys-postgres",
+    "port": 5432,
+    "database": "aiqasys",
+    "role": "aiqasys",
+    "exit_code": 0,
+    "stdout": "BEGIN\n current_database | current_user |                                                       version                                                        \n------------------+--------------+----------------------------------------------------------------------------------------------------------------------\n aiqasys          | aiqasys      | PostgreSQL 17.10 (Debian 17.10-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit\n(1 row)\n\n        extname         | extversion \n------------------------+------------\n fuzzystrmatch          | 1.2\n pg_ivm                 | 1.13\n pg_search              | 0.24.0\n pg_stat_statements     | 1.11\n plpgsql                | 1.0\n postgis                | 3.6.3\n postgis_tiger_geocoder | 3.6.3\n postgis_topology       | 3.6.3\n vector                 | 0.8.2\n(9 rows)\n\n         table_name          \n-----------------------------\n claim_reviews\n geography_columns\n geometry_columns\n knowledge_documents\n knowledge_versions\n pg_stat_statements\n pg_stat_statements_info\n rag_chunks\n research_claims\n retrieval_builds\n retrieval_schema_migrations\n segment_dossiers\n spatial_ref_sys\n(13 rows)\n\n   column_name    |        data_type         \n------------------+--------------------------\n id               | bigint\n chunk_id         | text\n report_id        | text\n kind             | text\n company          | text\n source_title     | text\n source_url       | text\n source_tier      | text\n source_type      | text\n page             | text\n section          | text\n content_type     | text\n table_id         | text\n text             | text\n search_text      | text\n semantic_text    | text\n token_counts     | jsonb\n token_count      | integer\n content_hash     | text\n embedding        | USER-DEFINED\n embedding_status | text\n embedding_model  | text\n embedded_at      | timestamp with time zone\n created_at       | timestamp with time zone\n updated_at       | timestamp with time zone\n(25 rows)\n\nCOMMIT\n",
+    "stderr": "",
+    "transaction_mode": "BEGIN READ ONLY"
+  },
+  "neo4j": {
+    "container": "aiqasys-neo4j",
+    "port": 7474,
+    "http_status": 200,
+    "errors": [],
+    "results": [
+      {
+        "columns": [
+          "name",
+          "versions",
+          "edition"
+        ],
+        "data": [
+          {
+            "row": [
+              "Neo4j Kernel",
+              [
+                "5.26.28"
+              ],
+              "community"
+            ],
+            "meta": [
+              null,
+              null,
+              null
+            ]
+          }
+        ]
+      },
+      {
+        "columns": [
+          "labels",
+          "count"
+        ],
+        "data": [
+          {
+            "row": [
+              [
+                "Metric"
+              ],
+              266
+            ],
+            "meta": [
+              null,
+              null
+            ]
+          },
+          {
+            "row": [
+              [
+                "Product"
+              ],
+              161
+            ],
+            "meta": [
+              null,
+              null
+            ]
+          },
+          {
+            "row": [
+              [
+                "Technology"
+              ],
+              72
+            ],
+            "meta": [
+              null,
+              null
+            ]
+          },
+          {
+            "row": [
+              [
+                "Report"
+              ],
+              61
+            ],
+            "meta": [
+              null,
+              null
+            ]
+          },
+          {
+            "row": [
+              [
+                "Company"
+              ],
+              48
+            ],
+            "meta": [
+              null,
+              null
+            ]
+          },
+          {
+            "row": [
+              [
+                "ValueChainSegment"
+              ],
+              34
+            ],
+            "meta": [
+              null,
+              null
+            ]
+          },
+          {
+            "row": [
+              [
+                "IndustryConcept"
+              ],
+              33
+            ],
+            "meta": [
+              null,
+              null
+            ]
+          },
+          {
+            "row": [
+              [
+                "Workload"
+              ],
+              33
+            ],
+            "meta": [
+              null,
+              null
+            ]
+          },
+          {
+            "row": [
+              [
+                "Risk"
+              ],
+              24
+            ],
+            "meta": [
+              null,
+              null
+            ]
+          },
+          {
+            "row": [
+              [
+                "Policy"
+              ],
+              15
+            ],
+            "meta": [
+              null,
+              null
+            ]
+          }
+        ]
+      },
+      {
+        "columns": [
+          "type",
+          "count"
+        ],
+        "data": [
+          {
+            "row": [
+              "MENTIONED_IN",
+              707
+            ],
+            "meta": [
+              null,
+              null
+            ]
+          },
+          {
+            "row": [
+              "HAS_METRIC",
+              245
+            ],
+            "meta": [
+              null,
+              null
+            ]
+          },
+          {
+            "row": [
+              "HAS_PRODUCT",
+              142
+            ],
+            "meta": [
+              null,
+              null
+            ]
+          },
+          {
+            "row": [
+              "USES_TECHNOLOGY",
+              47
+            ],
+            "meta": [
+              null,
+              null
+            ]
+          },
+          {
+            "row": [
+              "DISCLOSES_RISK",
+              21
+            ],
+            "meta": [
+              null,
+              null
+            ]
+          },
+          {
+            "row": [
+              "SUPPORTED_BY_POLICY",
+              20
+            ],
+            "meta": [
+              null,
+              null
+            ]
+          },
+          {
+            "row": [
+              "BELONGS_TO_CHAIN",
+              10
+            ],
+            "meta": [
+              null,
+              null
+            ]
+          },
+          {
+            "row": [
+              "HAS_EXPOSURE",
+              6
+            ],
+            "meta": [
+              null,
+              null
+            ]
+          },
+          {
+            "row": [
+              "DRIVES",
+              6
+            ],
+            "meta": [
+              null,
+              null
+            ]
+          },
+          {
+            "row": [
+              "ENABLES",
+              6
+            ],
+            "meta": [
+              null,
+              null
+            ]
+          }
+        ]
+      },
+      {
+        "columns": [
+          "head_keys",
+          "edge_keys",
+          "tail_keys"
+        ],
+        "data": [
+          {
+            "row": [
+              [
+                "normalized_name",
+                "source_report_ids",
+                "review_status",
+                "entity_id",
+                "name"
+              ],
+              [
+                "evidence",
+                "review_status",
+                "relation_id",
+                "section",
+                "confidence",
+                "source_title",
+                "source_tier",
+                "source_report_id",
+                "page"
+              ],
+              [
+                "source_type",
+                "source_site",
+                "source_tier",
+                "pdf_url",
+                "published_at",
+                "source_url",
+                "sha256",
+                "kind",
+                "local_path",
+                "name",
+                "pages",
+                "entity_id",
+                "year",
+                "report_id",
+                "review_status",
+                "normalized_name",
+                "source_report_ids"
+              ]
+            ],
+            "meta": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          {
+            "row": [
+              [
+                "normalized_name",
+                "review_status",
+                "name",
+                "entity_id",
+                "source_report_ids"
+              ],
+              [
+                "relation_id",
+                "confidence",
+                "review_status",
+                "evidence",
+                "section",
+                "source_title",
+                "source_tier",
+                "source_report_id",
+                "page"
+              ],
+              [
+                "source_type",
+                "source_site",
+                "source_tier",
+                "pdf_url",
+                "published_at",
+                "source_url",
+                "sha256",
+                "kind",
+                "local_path",
+                "name",
+                "pages",
+                "entity_id",
+                "year",
+                "report_id",
+                "review_status",
+                "normalized_name",
+                "source_report_ids"
+              ]
+            ],
+            "meta": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          {
+            "row": [
+              [
+                "metric_name",
+                "normalized_name",
+                "value",
+                "unit",
+                "name",
+                "review_status",
+                "entity_id",
+                "source_report_ids"
+              ],
+              [
+                "evidence",
+                "review_status",
+                "relation_id",
+                "section",
+                "confidence",
+                "source_title",
+                "source_tier",
+                "source_report_id",
+                "page"
+              ],
+              [
+                "source_type",
+                "source_site",
+                "source_tier",
+                "pdf_url",
+                "published_at",
+                "source_url",
+                "sha256",
+                "kind",
+                "local_path",
+                "name",
+                "pages",
+                "entity_id",
+                "year",
+                "report_id",
+                "review_status",
+                "normalized_name",
+                "source_report_ids"
+              ]
+            ],
+            "meta": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

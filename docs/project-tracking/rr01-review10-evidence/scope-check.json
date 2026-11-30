@@ -1,0 +1,76 @@
+{
+  "head_unchanged": true,
+  "index_unchanged": true,
+  "baseline_changed": {
+    "docs/project-tracking/DECISIONS.md": {
+      "before": "e3fcc078bf72bbd0a08c05574dda58b5e609ebdd40f5eca77645a96bcd47f3aa",
+      "after": "75572d395919d9b9f3c06e5b99db8ab92c8e230da9440c1ebbabaf6f7643125d",
+      "attribution": "root declared final validation/documentation"
+    },
+    "docs/project-tracking/HANDOFF.md": {
+      "before": "f6eb899c229f1c4f77d33ff9207a9c1817360a0c0a17412a9be0429b644ecf52",
+      "after": "be737c10b2c32479647f55cacb660d86f8a48894f9865e87a17c8944c0e3f242",
+      "attribution": "root declared final validation/documentation"
+    },
+    "docs/project-tracking/PROGRESS.md": {
+      "before": "9a859ffc04143d5f3259c4f7bb41c8690666056412da2a06aaa206b4ecd1afc8",
+      "after": "1fd04266d88565cdb22b464f838782ab94b717d321b3a8aceb47d821891414f5",
+      "attribution": "root declared final validation/documentation"
+    },
+    "docs/project-tracking/RR-01-FIX-02.md": {
+      "before": "08b380ee23f5bfcada074b2728a02e748d7adadbaf81952ddb716de5f3cc10a3",
+      "after": "55279f67a31c2cc5a645e8a5dd195a27d03c2138ceb641468d8fdd3577692efa",
+      "attribution": "root declared final validation/documentation"
+    },
+    "docs/project-tracking/RR-01-REVIEW-09.md": {
+      "before": "7bd3285845453c221bc6504c11b8fa9107b84da71fdba9ecabab08ff49c7d1b6",
+      "after": "0a12e7c974862a4ff361504411c91ec2e1fa87b3720aa081db3efb8e25542741",
+      "attribution": "reviewer09 append"
+    },
+    "docs/project-tracking/features.json": {
+      "before": "3089b9fec8f62566f316591428834042e2c755dd257973d266d929e44da5a590",
+      "after": "3cd6ad0970307e1d0a379fd112a1684ed6384a01518757872fcc69a6739e5fa4",
+      "attribution": "root declared final validation/documentation"
+    },
+    "docs/project-tracking/rr01-fix02-evidence/followup7/commands.jsonl": {
+      "before": "302a93c046b9657ded822a71b0b40f1b98ccf3ab6ce188f434b3b7753a3ca1b1",
+      "after": "1cff4317de160cd707b85692efcfeb0b55851c80aa5e21f4b31f8b719939a4dc",
+      "attribution": "root declared final validation/documentation"
+    },
+    "goldfish_review_report.md": {
+      "before": "d16085831a2ae52c9ab1218f3767372dd884d1f49da23f9064318088bfaa944f",
+      "after": "4ca0392d372b835de8bd38439b0ba42e46a04fe3a2a7f69519264ecb4478d3f4",
+      "attribution": "root declared final validation/documentation"
+    }
+  },
+  "unexpected_changed": [],
+  "original09_artifacts_unchanged": {
+    "docs/project-tracking/rr01-review09-evidence/integrated.log": true,
+    "docs/project-tracking/rr01-review09-evidence/prepare-commands.jsonl": true,
+    "docs/project-tracking/rr01-review09-evidence/original03.log": true,
+    "docs/project-tracking/rr01-review09-evidence/original06.log": true,
+    "docs/project-tracking/rr01-review09-evidence/commands.jsonl": true,
+    "docs/project-tracking/rr01-review09-evidence/copy-manifest.json": true,
+    "docs/project-tracking/rr01-review09-evidence/original07.log": true,
+    "docs/project-tracking/rr01-review09-evidence/workspace.json": true,
+    "docs/project-tracking/rr01-review09-evidence/original08.log": true,
+    "docs/project-tracking/rr01-review09-evidence/run.py": true,
+    "docs/project-tracking/rr01-review09-evidence/index-before.txt": true,
+    "docs/project-tracking/rr01-review09-evidence/source-before.json": true,
+    "docs/project-tracking/rr01-review09-evidence/original04.log": true,
+    "docs/project-tracking/rr01-review09-evidence/additional.log": true,
+    "docs/project-tracking/rr01-review09-evidence/git-status-before.txt": true,
+    "docs/project-tracking/rr01-review09-evidence/numeric-audit.py": true,
+    "docs/project-tracking/rr01-review09-evidence/targeted.log": true,
+    "docs/project-tracking/rr01-review09-evidence/additional-probes.py": true,
+    "docs/project-tracking/rr01-review09-evidence/original05.log": true,
+    "docs/project-tracking/rr01-review09-evidence/prepare.py": true
+  },
+  "report09_append_only": true,
+  "current_frozen_10_files_unchanged": true,
+  "reviewer_scope": [
+    "append docs/project-tracking/RR-01-REVIEW-09.md",
+    "new docs/project-tracking/RR-01-REVIEW-10.md",
+    "new docs/project-tracking/rr01-review10-evidence/"
+  ]
+}

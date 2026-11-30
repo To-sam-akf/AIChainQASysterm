@@ -96,7 +96,7 @@ def required_coverage_for_plan(plan: QuestionPlan) -> list[str]:
         required.append("company_coverage")
         if comparison_requirements(plan):
             required.append("comparison_evidence")
-    if plan.answer_type == "risk_analysis" or plan.needs_risk:
+    if plan.answer_type == "risk_analysis" or plan.needs_risk or investment_question(plan.question):
         required.append("risk_evidence")
     if plan.needs_metrics or "HAS_METRIC" in plan.relations or "HAS_INDICATOR" in plan.relations:
         required.append("metric_evidence")
@@ -107,6 +107,15 @@ def required_coverage_for_plan(plan: QuestionPlan) -> list[str]:
     if plan.answer_type in {"industry_bottleneck", "thematic_research"}:
         required.append("mechanism_evidence")
     return unique(required)
+
+
+def investment_question(question: str) -> bool:
+    """Recognize explicit investment or forward-looking questions conservatively.
+
+    This is a retrieval trigger, not a semantic judgment of the answer.
+    """
+    terms = ("投资", "估值", "股价", "买入", "卖出", "受益", "盈利预测", "增长前景", "发展趋势", "未来趋势", "能否增长", "会增长", "能否成为主流", "会成为主流")
+    return any(term in str(question or "") for term in terms)
 
 
 def query_suffix_for_coverage(coverage: str) -> str:

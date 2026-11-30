@@ -1,0 +1,47 @@
+{
+  "stage": "HR-03",
+  "round": "r03",
+  "status": "done",
+  "runtime_protocol": "hr03_v2",
+  "corpus": "docs/hr03/runtime/corpus-v3.sqlite",
+  "corpus_manifest": "docs/hr03/corpus-v3-manifest.json",
+  "graph": "docs/hr03/runtime/corpus-v3.graph.sqlite",
+  "vectors": "docs/hr03/runtime/vectors.npz",
+  "vector_manifest": "docs/hr03/vector-current-manifest.json",
+  "scoring_side_only": "docs/hr03/bound-v2",
+  "public_tasks": "docs/hr02/prepared-v2/tasks.public.jsonl",
+  "implementation_review_manifest": "docs/hr03/artifact-manifest-r02.json",
+  "review_status": "user_accepted_independent_review_waived",
+  "real_preflight": {
+    "B": "ok",
+    "BVG": "ok",
+    "FULL": "ok_with_bounded_output_caveats",
+    "H": "completed; finish_reason=length; max_tokens=192",
+    "trace": "docs/hr03/preflight/full-r02-v1.json",
+    "result": "docs/hr03/rounds/r02/logs/full-r02-result.json",
+    "graph": "expansion_cap=500; cap_reached=true"
+  },
+  "formal_experiment_baseline": false,
+  "next_stage_started": false,
+  "evidence_manifest": "docs/hr03/rounds/r02/evidence-manifest-r02.json",
+  "preservation": "docs/hr03/rounds/r03/preservation.json",
+  "verification": "docs/hr03/rounds/r03/verification.json",
+  "resource_usage": "docs/hr03/rounds/r02/resource-usage-r02.json",
+  "vector_manifest_r02": "docs/hr03/vector-manifest-r02.json",
+  "r02_repair": {
+    "status": "user_accepted_independent_review_waived",
+    "p2_01_evidence_seal": "docs/hr03/rounds/r02/evidence-manifest-r02.json",
+    "p2_02_persisted_baseline": "docs/hr03/rounds/r02/baseline-before-hashes.json",
+    "preflight_plan": "docs/hr03/rounds/r02/preflight-plan-r02.md",
+    "auth_diagnosis": "docs/hr03/rounds/r02/deepseek-auth-diagnosis.md"
+  },
+  "acceptance": "docs/hr03/rounds/r03/acceptance.json",
+  "independent_review": "waived_by_user",
+  "historical_seals": {
+    "artifact": "docs/hr03/artifact-manifest-r02.json",
+    "evidence": "docs/hr03/rounds/r02/evidence-manifest-r02.json",
+    "verification": "docs/hr03/rounds/r02/verification-r02.json",
+    "preservation": "docs/hr03/rounds/r02/preservation-r02.json",
+    "note": "原字节保留；清单包含旧 current/跟踪文档，因此当前状态推进后预期不匹配，不重写历史清单。"
+  }
+}

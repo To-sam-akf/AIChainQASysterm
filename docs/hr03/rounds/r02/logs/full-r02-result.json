@@ -1,0 +1,237 @@
+{
+  "status": "FULL_OK_WITH_BOUNDED_OUTPUT_CAVEATS",
+  "trace_status": "ok",
+  "task": {
+    "request_id": "task_5003158d608aab019f12d2f3",
+    "case_id": "HR01-10",
+    "reason": "HR01-10: three-hop cross-company materials chain; representative of the multi-hop/edge-boundary scenario and exercises B, V, H, second V and G"
+  },
+  "started_at_utc": "2026-11-30T07:40:39.465389+00:00",
+  "total_calls": 5,
+  "call_order": [
+    "B",
+    "V",
+    "H",
+    "V",
+    "G"
+  ],
+  "effective_max_calls": 5,
+  "calls": [
+    {
+      "channel": "B",
+      "status": "completed",
+      "elapsed_seconds": 2.602714583999841,
+      "usage": null,
+      "raw_candidate_count": 20,
+      "error_type": null
+    },
+    {
+      "channel": "V",
+      "status": "completed",
+      "elapsed_seconds": 1.289936535000379,
+      "usage": null,
+      "raw_candidate_count": 20,
+      "error_type": null
+    },
+    {
+      "channel": "H",
+      "status": "completed",
+      "elapsed_seconds": 4.659243620999405,
+      "usage": {
+        "prompt_tokens": 109,
+        "completion_tokens": 192,
+        "total_tokens": 301,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 109
+      },
+      "raw_candidate_count": null,
+      "error_type": null
+    },
+    {
+      "channel": "V",
+      "status": "completed",
+      "elapsed_seconds": 0.04524125699936121,
+      "usage": null,
+      "raw_candidate_count": 20,
+      "error_type": null
+    },
+    {
+      "channel": "G",
+      "status": "completed",
+      "elapsed_seconds": 0.028777145998901688,
+      "usage": {
+        "matched_seed_names": [
+          "工业富联",
+          "浪潮信息",
+          "生益科技",
+          "胜宏科技"
+        ],
+        "expanded_edges": 500,
+        "expansion_cap": 500,
+        "cap_reached": true,
+        "matched_pages": 111
+      },
+      "raw_candidate_count": 20,
+      "error_type": null
+    }
+  ],
+  "h": {
+    "status": "completed",
+    "usage": {
+      "prompt_tokens": 109,
+      "completion_tokens": 192,
+      "total_tokens": 301,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 109
+    },
+    "finish_reason": "length",
+    "reservation": 1,
+    "requested_model": "deepseek-v4-pro",
+    "returned_model": "deepseek-v4-pro",
+    "elapsed_seconds": 4.659243620999405,
+    "hypothetical_length_chars": 306,
+    "hypothetical_sha256": "d46360616c201cbabb14e3eb76025fc2e20d0fb40b1644fd215fa2fea88d37f2",
+    "complete": false,
+    "caveat": "finish_reason=length: output hit the 192-token cap; hypothesis is truncated, used only as a vector query"
+  },
+  "graph": {
+    "expanded_edges": 500,
+    "expansion_cap": 500,
+    "cap_reached": true,
+    "matched_pages": 111,
+    "caveat": "graph expansion reached its 500-edge cap; graph candidate generation is truncated"
+  },
+  "evidence": [
+    {
+      "chunk_id": "hr03_page_2c10611363a1cad49d80b50c548aa4ebfc44735dfc441fb29069672f8b21c5d6",
+      "report_id": "annual_300476_2025",
+      "physical_page": 11,
+      "company": "胜宏科技",
+      "title": "2025年年度报告",
+      "text_sha256": "558678a9f914380c7055c10c4652bb294f1f1f19a87dad9d073ff06d7e4ab79c"
+    },
+    {
+      "chunk_id": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+      "report_id": "annual_601138_2025",
+      "physical_page": 55,
+      "company": "工业富联",
+      "title": "富士康工业互联网股份有限公司2025年年度报告",
+      "text_sha256": "8b852e3e7cbe80a597030d2ec9131c6a44bf5c0fcccb21beceda0fd342c20ec8"
+    },
+    {
+      "chunk_id": "hr03_page_a60d3dbf8a99ffaf77a08e14c8e9da7ac72a784c9288bf4e89e1f67c4757761d",
+      "report_id": "annual_601138_2025",
+      "physical_page": 69,
+      "company": "工业富联",
+      "title": "富士康工业互联网股份有限公司2025年年度报告",
+      "text_sha256": "d4ef12bf008c5f4c4499a8372b277ccc573aa5628f276233c194b6a4955d0986"
+    }
+  ],
+  "evidence_count": 3,
+  "context_bytes": 11760,
+  "skipped": [
+    {
+      "chunk_id": "hr03_page_cf2af8550e7cc0f876214a7bb2026a4684037c6aa82eb609cc24407061b674d5",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 14432
+    }
+  ],
+  "elapsed_seconds": 8.629384112999105,
+  "usage_total": {
+    "prompt_tokens": 109,
+    "completion_tokens": 192,
+    "total_tokens": 301,
+    "cached_tokens": 0
+  },
+  "cost": {
+    "estimated_usd": 0.0009042,
+    "actual_billed_usd": null,
+    "status": "actual bill unknown; usage retained",
+    "budget_cap_usd": 0.02,
+    "within_budget": true
+  },
+  "isolation_checks": {
+    "h_text_in_evidence": false,
+    "source_trace_mismatches": [],
+    "context_bytes_recomputed": 11760,
+    "key_leak_in_new_assets": false,
+    "authorization_header_in_trace": false,
+    "old_r01_ledger_and_responses_unchanged": true
+  },
+  "new_files": {
+    "trace": {
+      "path": "docs/hr03/preflight/full-r02-v1.json",
+      "sha256": "4ed371cd7b7f3da45a97a7bf1174a6c2e66d06ace71cc905e7f7bf1d11c59be4"
+    },
+    "ledger": {
+      "path": "docs/hr03/runtime/r02/hyde-ledger.jsonl",
+      "sha256": "31f5e5de9e8a90301d412f6f3c5a521d2959918f780f52421fe6e80ee5606d24"
+    },
+    "response": {
+      "path": "docs/hr03/runtime/r02/hyde-response-1.json",
+      "sha256": "bc79ff19e0935799749fbdff9af15c8e9b44bd3788188cf59ddcf770b4854b90"
+    },
+    "summary": {
+      "path": "docs/hr03/runtime/r02/full-r02-summary.json",
+      "sha256": "68ab3c6021d589fc8120b95f80c78bd5466677c1e0ac23030935a3741526981b"
+    }
+  },
+  "models_probe": {
+    "endpoint": "https://api.deepseek.com/models",
+    "remote_http_requests": 1,
+    "model_tokens": 0,
+    "key_var": "LLM_API_KEY",
+    "key_persisted": false,
+    "http_status": 200,
+    "models": [
+      "deepseek-flash",
+      "deepseek-v4-pro"
+    ],
+    "status": "OK"
+  },
+  "local_integrity": {
+    "fastembed": "0.9.1",
+    "tokenizers": "0.23.3",
+    "onnxruntime": "1.32.0",
+    "numpy": "2.4.6",
+    "model": "BAAI/bge-small-zh-v1.5",
+    "dimension_manifest": 512,
+    "tokenizers_manifest": "0.23.3",
+    "vector_source_manifest_match": true,
+    "vector_index_hash_match": true,
+    "corpus_hash_match": true,
+    "model_file_hash_mismatches": [],
+    "pages": 1711,
+    "reports": 9,
+    "graph_edges": 918,
+    "vector_shape": [
+      1711,
+      512
+    ],
+    "segments": 14897,
+    "max_segments": 31,
+    "norm_min": 0.9999999403953552,
+    "norm_max": 1.0,
+    "new_paths": {
+      "hyde-ledger-r02": false,
+      "full-r02-v1": false
+    },
+    "remote_calls_made": 0,
+    "status": "LOCAL_INTEGRITY_OK"
+  },
+  "deviation_from_plan": "used docs/hr03/runtime/r02/ instead of docs/hr03/runtime/ for ledger/response, because HyDE response names are index-based and would overwrite old r01 hyde-response-1.json",
+  "not_run": [
+    "second FULL",
+    "10x6 comparison",
+    "answer generation/scoring",
+    "shared database",
+    "HR-04"
+  ],
+  "hr03_status": "in_progress"
+}

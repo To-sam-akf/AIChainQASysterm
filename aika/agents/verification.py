@@ -87,6 +87,7 @@ def verify_answer_support(
         "citation_ids": citation_ids,
         "cited_ids": cited_ids,
         "missing_citations": missing_citations,
+        "no_citations": bool(str(answer or "").strip() and cards and not cited_ids),
         "status": "fail" if missing_citations else "pass",
     }
     checks = {
@@ -583,6 +584,8 @@ def evidence_gap_rows(checks: dict[str, Any], conflict_groups: list[dict[str, An
         gaps.append({"gap": "当前问题没有召回可用证据卡片。", "priority": "高", "suggested_source": "补充年报、研报原文或行业白皮书后重建 Claim/RAG 索引。"})
     if checks["citation_validity"]["missing_citations"]:
         gaps.append({"gap": "答案引用了不存在的证据编号：" + "、".join(checks["citation_validity"]["missing_citations"]), "priority": "高", "suggested_source": "重新生成答案或检查 evidence pack 编号。"})
+    if checks["citation_validity"].get("no_citations"):
+        gaps.append({"gap": "回答未标注证据引用，无法追溯具体陈述。", "priority": "中", "suggested_source": "为事实陈述补充对应原文引用并核对上下文。"})
     if checks["company_coverage"]["missing"]:
         gaps.append({"gap": "缺少公司证据：" + "、".join(checks["company_coverage"]["missing"]), "priority": "高", "suggested_source": "补充对应公司年报、公告、研报或投资者关系记录。"})
     if checks["numeric_support"]["unsupported"]:

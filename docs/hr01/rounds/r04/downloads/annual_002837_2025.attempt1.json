@@ -1,0 +1,30 @@
+{
+  "report_id": "annual_002837_2025",
+  "argv": [
+    "curl",
+    "--fail",
+    "--location",
+    "--connect-timeout",
+    "15",
+    "--max-time",
+    "90",
+    "--user-agent",
+    "AIKA-HR01-source-verification/1.0",
+    "--dump-header",
+    "/home/sanmu/AIQASYS-hybrid-retrieval-plan/docs/hr01/rounds/r04/downloads/annual_002837_2025.attempt1.headers.txt",
+    "--output",
+    "/home/sanmu/AIQASYS-hybrid-retrieval-plan/docs/hr01/rounds/r04/downloads/annual_002837_2025.attempt1.part",
+    "--write-out",
+    "%{http_code}\n%{url_effective}\n%{content_type}\n%{size_download}\n",
+    "https://static.cninfo.com.cn/finalpage/2026-04-21/1225131813.PDF"
+  ],
+  "started_at_utc": "2026-11-30T04:09:47.919526+00:00",
+  "completed_at_utc": "2026-11-30T04:09:47.963273+00:00",
+  "exit_code": 7,
+  "stdout": "000\nhttps://static.cninfo.com.cn/finalpage/2026-04-21/1225131813.PDF\n\n0\n",
+  "stderr": "curl: (7) Couldn't connect to server\n",
+  "historical_sha256": "2cbfc5dc8a60b01212b68d930fb06d0a25bd74563cd1942bd87161246c3a1472",
+  "url": "https://static.cninfo.com.cn/finalpage/2026-04-21/1225131813.PDF",
+  "path": "data/raw_pdfs/annual/英维克_2025年报.pdf",
+  "status": "failed_network_or_non_pdf"
+}

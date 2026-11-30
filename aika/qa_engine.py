@@ -34,9 +34,8 @@ from pathlib import Path
 from typing import Any
 
 from aika.cypher_generator import GeneratedCypher, generate_cypher
-from aika.curated_graph import DEFAULT_CURATED_DIR
 from aika.extraction_schema import normalize_name
-from aika.frontend_data import LocalKnowledgeGraph, RELATION_LABELS, subgraph_edges
+from aika.frontend_data import DEFAULT_WEB_GRAPH_DIR, LocalKnowledgeGraph, RELATION_LABELS, subgraph_edges
 from aika.llm_client import OpenAICompatibleClient, load_dotenv
 from aika.neo4j_client import Neo4jReadClient
 from aika.agents.verification import build_evidence_limited_answer, verify_answer_support
@@ -380,7 +379,7 @@ class QAEngine:
         multi_agent_max_workers = int(os.getenv("QA_MULTI_AGENT_MAX_WORKERS", "5"))
         multi_agent_max_llm_calls = int(os.getenv("QA_MULTI_AGENT_MAX_LLM_CALLS", "12"))
         multi_agent_task_timeout_seconds = float(os.getenv("QA_MULTI_AGENT_TASK_TIMEOUT_SECONDS", "90"))
-        graph_backend = os.getenv("QA_GRAPH_BACKEND", "auto").casefold()
+        graph_backend = os.getenv("QA_GRAPH_BACKEND", "csv").casefold()
         disable_postgres = os.getenv("QA_DISABLE_POSTGRES", "false").strip().casefold() in {
             "1",
             "true",
@@ -431,7 +430,7 @@ class QAEngine:
         # CSV 图谱
         csv_graph = None
         graph_error = ""
-        graph_data_dir = Path(os.getenv("KG_DATA_DIR", str(DEFAULT_CURATED_DIR)))
+        graph_data_dir = Path(os.getenv("KG_DATA_DIR", str(DEFAULT_WEB_GRAPH_DIR)))
         if not (graph_data_dir / "entities.csv").exists() or not (graph_data_dir / "relations.csv").exists():
             graph_data_dir = Path(__file__).resolve().parents[1] / "data" / "verified"
         try:
@@ -1337,7 +1336,7 @@ class QAEngine:
                 return search_csv_graph(self.csv_graph, plan, limit=self.graph_limit)
             return []
 
-    def _search_rag(self, question: str, plan: QuestionPlan, errors: list[str]) -> list[RagHit]:
+    def _search_rag(self, question: str, plan: QuestionPlan, errors: list[str], *, top_k: int | None = None) -> list[RagHit]:
         """在 RAG 索引中检索非结构化文本证据。
 
         当问题只涉及一家公司且为风险分析或公司画像时，按公司名过滤检索。
@@ -1360,7 +1359,8 @@ class QAEngine:
             if len(plan.companies) == 1 and plan.answer_type in {"risk_analysis", "company_profile"}:
                 filters["company"] = plan.companies[0]
             query = " ".join([question, *plan.expanded_topics])
-            return self.rag_index.search(query, top_k=max(self.rag_top_k, min(self.rerank_top_n, 20)), filters=filters)
+            limit = max(self.rag_top_k, min(self.rerank_top_n, 20)) if top_k is None else max(1, int(top_k))
+            return self.rag_index.search(query, top_k=limit, filters=filters)
         except Exception as exc:
             errors.append(f"RAG search failed: {exc}")
             return []

@@ -1,0 +1,51 @@
+--- before-review05-fix/aika/agents/research_review.py
++++ after-review05-fix/aika/agents/research_review.py
+@@ -195,7 +195,7 @@
+     "memory": r"GB|TB|MB",
+     "bandwidth": r"GB/s|Gb/s|Tb/s|Mbps|Gbps|Tbps",
+ }
+-DENOMINATOR_PREFIX = re.compile(r"(?:每(?:人|股|台|吨|户|件|套)|人均|户均|单价|单股)\s*(?:基本|稀释|摊薄)?\s*$")
++DENOMINATOR_PREFIX = re.compile(r"(?:每(?:人|股|台|吨|户|件|套)|人均|户均|单价|单股)[^\d，,。；;！？?\n|]*$")
+ DIMENSION_ONLY = re.compile(r"\s*(?:其|的)?(?:金额|占比|比例|比重|增速|同比|人数|数量)(?:分别)?(?:是|为)?(?:多少|数值)?\s*")
+ 
+ 
+@@ -215,18 +215,26 @@
+             yield key, clause[starts[index]:end]
+ 
+ 
+-def _quantity_constraints(question: str) -> list[dict[str, str]]:
++def _quantity_constraints(question: str, subjects: list[str] | None = None) -> list[dict[str, str]]:
+     constraints = []
+     inherited = ""
++    quantitative = bool(re.search(r"金额|多少|数值|几", question))
+     for clause in re.split(r"[，,。；;！？?、]|以及|[及与和]", question):
+         segments = list(_metric_segments(clause))
+         if not segments:
+             if inherited and DIMENSION_ONLY.fullmatch(clause):
+                 segments = [(inherited, clause)]
+-            elif re.search(r"金额|多少|数值|几亿|几万|费用|支出|投入|经费|开支", clause):
++            elif quantitative or re.search(r"费用|支出|投入|经费|开支", clause):
+                 # Preserve every unresolved requested indicator, including one
+-                # before or after a known metric in a compound question.
+-                constraints.append({"metric": "未识别指标：" + clause.strip(), "dimension": "money"})
++                # before or after a known metric. A trailing question quantifier
++                # applies to the whole request, not only its final clause.
++                context = clause
++                for subject in sorted(subjects or [], key=len, reverse=True):
++                    context = context.replace(subject, "")
++                context = re.sub(r"(?:19|20)\d{2}年?", "", context)
++                context = re.sub(r"^(?:请问|请|关于|对比|比较|列出|说明|分析)+|[的\s]", "", context)
++                if context:
++                    constraints.append({"metric": "未识别指标：" + clause.strip(), "dimension": "money"})
+                 continue
+         for metric, text in segments:
+             inherited = metric
+@@ -301,7 +309,7 @@
+     texts.extend(re.findall(r"(?:19|20)\d{2}年?", question))
+     texts.extend(term for term in ("收入", "利润", "研发", "风险", "反证", "比较", "对比", "单位", "口径") if term in question)
+     requirements = [{"id": f"Q{i + 1}", "requirement": text} for i, text in enumerate(dict.fromkeys(texts))]
+-    requirements[0]["quantity_constraints"] = _quantity_constraints(question)
++    requirements[0]["quantity_constraints"] = _quantity_constraints(question, list(getattr(plan, "companies", []) or []))
+     return requirements
+ 
+ 

@@ -1,0 +1,276 @@
+{
+  "round_id": "r02",
+  "status": "PASS_FINAL_EXECUTED_LOCAL_CHECKS_WITH_RECORDED_RECOVERED_UPDATE_FAILURE",
+  "records": [
+    {
+      "argv": [
+        "pwd"
+      ],
+      "started_at_utc": "2026-11-30T03:45:12.406621+00:00",
+      "exit_code": 0,
+      "stdout": "/home/sanmu/AIQASYS-hybrid-retrieval-plan\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short",
+        "--branch"
+      ],
+      "started_at_utc": "2026-11-30T03:45:12.408914+00:00",
+      "exit_code": 0,
+      "stdout": "## docs/hybrid-retrieval-plan-20261130\n M AGENTS.md\n M docs/QUALITY.md\n M docs/project-tracking/AGENTS.md\n M docs/project-tracking/DECISIONS.md\n M docs/project-tracking/HANDOFF.md\n M docs/project-tracking/PROGRESS.md\n M docs/project-tracking/features.json\n M docs/project-tracking/task_gate.py\n M tests/test_task_gate.py\n?? docs/hr01/\n?? docs/hybrid-retrieval-experiment-plan.md\n?? docs/project-tracking/HR-01-contract.md\n?? docs/project-tracking/HYBRID-RETRIEVAL-HANDOFF.md\n?? docs/project-tracking/hybrid-retrieval-plan-contract.md\n?? docs/project-tracking/parallel-wip-contract.md\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "worktree",
+        "list"
+      ],
+      "started_at_utc": "2026-11-30T03:45:12.412713+00:00",
+      "exit_code": 0,
+      "stdout": "/home/sanmu/AIQASYS                        f0758d3 [checkpoint/rr01-offline-20261130]\n/home/sanmu/AIQASYS-hybrid-retrieval-plan  f0758d3 [docs/hybrid-retrieval-plan-20261130]\n/home/sanmu/AIQASYS-rr01-p2                f0758d3 [rr01/fix-qualitative-income-p2-20261130]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "started_at_utc": "2026-11-30T03:45:12.414362+00:00",
+      "exit_code": 0,
+      "stdout": "f0758d3a042dde9eb7f32229df44a16b229d9565\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "./docs/project-tracking/init.sh",
+        "status"
+      ],
+      "started_at_utc": "2026-11-30T03:45:12.415656+00:00",
+      "exit_code": 0,
+      "stdout": "## docs/hybrid-retrieval-plan-20261130\n M AGENTS.md\n M docs/QUALITY.md\n M docs/project-tracking/AGENTS.md\n M docs/project-tracking/DECISIONS.md\n M docs/project-tracking/HANDOFF.md\n M docs/project-tracking/PROGRESS.md\n M docs/project-tracking/features.json\n M docs/project-tracking/task_gate.py\n M tests/test_task_gate.py\n?? docs/hr01/\n?? docs/hybrid-retrieval-experiment-plan.md\n?? docs/project-tracking/HR-01-contract.md\n?? docs/project-tracking/HYBRID-RETRIEVAL-HANDOFF.md\n?? docs/project-tracking/hybrid-retrieval-plan-contract.md\n?? docs/project-tracking/parallel-wip-contract.md\nf0758d3 chore(checkpoint): preserve current RR-01 offline work state\n0739f0b Merge remote-tracking branch 'origin/main' into harness-v1-sync-20261128\nc74e85b feat(harness): establish AIKA development harness v1.0\n上下文：AGENTS.md；当前状态：docs/project-tracking/HANDOFF.md\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "docs/project-tracking/task_gate.py"
+      ],
+      "started_at_utc": "2026-11-30T03:45:12.423435+00:00",
+      "exit_code": 0,
+      "stdout": "Task gate: OK\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "docs/hr01/validate.py"
+      ],
+      "started_at_utc": "2026-11-30T03:45:12.442262+00:00",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS_LOCAL_DRAFT_CHECKS_ONLY\",\n  \"case_count\": 10,\n  \"evidence_count\": 22,\n  \"local_excerpt_locations_checked\": 33,\n  \"group_members\": {\n    \"materials\": [\n      \"HR01-01\",\n      \"HR01-10\"\n    ],\n    \"optics\": [\n      \"HR01-02\",\n      \"HR01-04\",\n      \"HR01-07\",\n      \"HR01-09\"\n    ],\n    \"cooling\": [\n      \"HR01-03\",\n      \"HR01-06\",\n      \"HR01-08\"\n    ],\n    \"servers\": [\n      \"HR01-05\"\n    ]\n  },\n  \"links_checked\": 33,\n  \"original_verified_cases\": 0,\n  \"human_approved_cases\": 0,\n  \"limits\": [\n    \"未验证PDF真伪/页码/完整chunk/语义蕴含\",\n    \"未执行检索实验、指标评分、真实服务或独立审查\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "docs/hr01/validate_round02.py"
+      ],
+      "started_at_utc": "2026-11-30T03:45:12.557572+00:00",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS_R02_LOCAL_LEDGER_AND_REVIEW_SCOPE_ONLY\",\n  \"case_count\": 10,\n  \"unit_checks\": 35,\n  \"source_requests\": 9,\n  \"required_sources_available\": 0,\n  \"original_verified_cases\": 0,\n  \"original_differences\": \"unassessable\",\n  \"human_reviewed_cases\": 0,\n  \"shared_evidence_pairs\": [\n    [\n      \"HR01-01\",\n      \"HR01-10\",\n      [\n        \"E01\",\n        \"E03\"\n      ]\n    ],\n    [\n      \"HR01-02\",\n      \"HR01-04\",\n      [\n        \"E05\",\n        \"E06\"\n      ]\n    ],\n    [\n      \"HR01-03\",\n      \"HR01-06\",\n      [\n        \"E11\"\n      ]\n    ],\n    [\n      \"HR01-03\",\n      \"HR01-08\",\n      [\n        \"E11\",\n        \"E12\"\n      ]\n    ],\n    [\n      \"HR01-05\",\n      \"HR01-10\",\n      [\n        \"E13\",\n        \"E14\"\n      ]\n    ],\n    [\n      \"HR01-06\",\n      \"HR01-08\",\n      [\n        \"E11\"\n      ]\n    ],\n    [\n      \"HR01-07\",\n      \"HR01-09\",\n      [\n        \"E19\"\n      ]\n    ]\n  ],\n  \"near_pairs_bigram_jaccard_ge_030\": [],\n  \"near_duplicate_limit\": \"Heuristic + explicit groups only; no semantic independence certification\",\n  \"relative_links_checked\": 135\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import runpy; ns=runpy.run_path('tests/test_task_gate.py'); tests=sorted((n,f) for n,f in ns.items() if n.startswith('test_') and callable(f)); [(f(),print('PASS',n)) for n,f in tests]; print(str(len(tests))+' tests passed via direct Python invocation; not pytest')"
+      ],
+      "started_at_utc": "2026-11-30T03:45:12.594868+00:00",
+      "exit_code": 0,
+      "stdout": "PASS test_authorization_does_not_waive_lifecycle_or_evidence\nPASS test_authorization_does_not_waive_real_dependencies\nPASS test_authorized_parallel_inventory\nPASS test_default_still_rejects_parallel_inventory\nPASS test_duplicate_unknown_and_cycle\nPASS test_each_workstream_has_one_wip\nPASS test_gate_cli_against_actual_inventory\nPASS test_malformed_parallel_configuration_fails_even_when_idle\nPASS test_parallel_fields_and_membership_are_validated\nPASS test_real_inventory_allows_only_rr01_and_hr01_parallel\nPASS test_single_task_can_still_run_serially_without_parallel_registration\nPASS test_unregistered_third_task_cannot_join_parallel_work\nPASS test_valid_inventory\nPASS test_wip_transition_contract_evidence_blocker_and_dependencies\nPASS test_worktree_overlap_is_rejected\n15 tests passed via direct Python invocation; not pytest\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "started_at_utc": "2026-11-30T03:45:12.641538+00:00",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "R02 handoff update first attempt",
+      "argv": [
+        "python3",
+        "-B",
+        "/tmp/hr01_update_handoff_r02.py"
+      ],
+      "exit_code": 1,
+      "stderr": "StopIteration locating HR-01 in features; HR-01 belongs to tasks. HANDOFF/HYBRID handoff were already prepended; features/progress/checklist not yet changed. Resume without repeating prepends.",
+      "correction": "Select tasks explicitly; preserve the two successful prepends; validate all non-HR01 task/feature objects unchanged."
+    },
+    {
+      "label": "R02 state-update recovery",
+      "argv": [
+        "python3",
+        "-B",
+        "/tmp/hr01_resume_handoff_r02.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Updated only HR-01 status/handoff and review pointers; prior text retained\n",
+      "note": "Actual command completed before this log entry; no duplicated prepends or history transitions"
+    },
+    {
+      "label": "availability probe only; no tests run",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "pytest",
+        "--version"
+      ],
+      "started_at_utc": "2026-11-30T03:48:28.245285+00:00",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "/usr/bin/python3: No module named pytest\n",
+      "expected_exit_code": null
+    },
+    {
+      "label": "final worktree PDF availability scan",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "from pathlib import Path\nimport os,json\nr=Path.cwd(); found=[]; skipped=[]\nfor base,dirs,names in os.walk(r,followlinks=False):\n dirs[:]=[d for d in dirs if d not in {'.git','.venv','node_modules','__pycache__'}]\n for d in list(dirs):\n  p=Path(base)/d\n  if p.is_symlink(): skipped.append(str(p.relative_to(r)));dirs.remove(d)\n for n in names:\n  p=Path(base)/n\n  if p.is_symlink(): skipped.append(str(p.relative_to(r)))\n  elif p.suffix.lower()=='.pdf': found.append(str(p.relative_to(r)))\na=json.loads(Path('docs/hr01/rounds/r02/audit.json').read_text())\nassert sorted(found)==sorted(a['pdf_scan']['found'])\nassert sorted(skipped)==sorted(a['pdf_scan']['symlinks_skipped'])\nprint(json.dumps({'pdfs':found,'symlinks_skipped':skipped},ensure_ascii=False))\n"
+      ],
+      "started_at_utc": "2026-11-30T03:48:28.258766+00:00",
+      "exit_code": 0,
+      "stdout": "{\"pdfs\": [\"README.pdf\"], \"symlinks_skipped\": []}\n",
+      "stderr": "",
+      "expected_exit_code": 0
+    },
+    {
+      "label": "final task inventory",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/project-tracking/task_gate.py"
+      ],
+      "started_at_utc": "2026-11-30T03:48:28.290561+00:00",
+      "exit_code": 0,
+      "stdout": "Task gate: OK\n",
+      "stderr": "",
+      "expected_exit_code": 0
+    },
+    {
+      "label": "final original draft checks",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/hr01/validate.py"
+      ],
+      "started_at_utc": "2026-11-30T03:48:28.311796+00:00",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS_LOCAL_DRAFT_CHECKS_ONLY\",\n  \"case_count\": 10,\n  \"evidence_count\": 22,\n  \"local_excerpt_locations_checked\": 33,\n  \"group_members\": {\n    \"materials\": [\n      \"HR01-01\",\n      \"HR01-10\"\n    ],\n    \"optics\": [\n      \"HR01-02\",\n      \"HR01-04\",\n      \"HR01-07\",\n      \"HR01-09\"\n    ],\n    \"cooling\": [\n      \"HR01-03\",\n      \"HR01-06\",\n      \"HR01-08\"\n    ],\n    \"servers\": [\n      \"HR01-05\"\n    ]\n  },\n  \"links_checked\": 41,\n  \"original_verified_cases\": 0,\n  \"human_approved_cases\": 0,\n  \"limits\": [\n    \"未验证PDF真伪/页码/完整chunk/语义蕴含\",\n    \"未执行检索实验、指标评分、真实服务或独立审查\"\n  ]\n}\n",
+      "stderr": "",
+      "expected_exit_code": 0
+    },
+    {
+      "label": "final round ledger/scope/links",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/hr01/validate_round02.py"
+      ],
+      "started_at_utc": "2026-11-30T03:48:28.461562+00:00",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS_R02_LOCAL_LEDGER_AND_REVIEW_SCOPE_ONLY\",\n  \"case_count\": 10,\n  \"unit_checks\": 35,\n  \"source_requests\": 9,\n  \"required_sources_available\": 0,\n  \"original_verified_cases\": 0,\n  \"original_differences\": \"unassessable\",\n  \"human_reviewed_cases\": 0,\n  \"shared_evidence_pairs\": [\n    [\n      \"HR01-01\",\n      \"HR01-10\",\n      [\n        \"E01\",\n        \"E03\"\n      ]\n    ],\n    [\n      \"HR01-02\",\n      \"HR01-04\",\n      [\n        \"E05\",\n        \"E06\"\n      ]\n    ],\n    [\n      \"HR01-03\",\n      \"HR01-06\",\n      [\n        \"E11\"\n      ]\n    ],\n    [\n      \"HR01-03\",\n      \"HR01-08\",\n      [\n        \"E11\",\n        \"E12\"\n      ]\n    ],\n    [\n      \"HR01-05\",\n      \"HR01-10\",\n      [\n        \"E13\",\n        \"E14\"\n      ]\n    ],\n    [\n      \"HR01-06\",\n      \"HR01-08\",\n      [\n        \"E11\"\n      ]\n    ],\n    [\n      \"HR01-07\",\n      \"HR01-09\",\n      [\n        \"E19\"\n      ]\n    ]\n  ],\n  \"near_pairs_bigram_jaccard_ge_030\": [],\n  \"near_duplicate_limit\": \"Heuristic + explicit groups only; no semantic independence certification\",\n  \"relative_links_checked\": 163\n}\n",
+      "stderr": "",
+      "expected_exit_code": 0
+    },
+    {
+      "label": "final tracked whitespace",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "started_at_utc": "2026-11-30T03:48:28.501678+00:00",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "expected_exit_code": 0
+    },
+    {
+      "label": "final scope and prior changes preserved",
+      "argv": [
+        "python3",
+        "-B",
+        "/tmp/hr01_preserve_r02.py"
+      ],
+      "started_at_utc": "2026-11-30T03:48:28.511136+00:00",
+      "exit_code": 0,
+      "stdout": "{\n  \"round_id\": \"r02\",\n  \"status\": \"PASS_LOCAL_WORKTREE_SCOPE_ONLY\",\n  \"baseline_location\": \"/tmp/aika-hr01-r02-kr8bpbsu/before-hashes.json\",\n  \"baseline_existing_files\": 851,\n  \"unchanged_existing_files\": 843,\n  \"changed_existing_files\": [\n    \"docs/hr01/evidence.json\",\n    \"docs/hr01/inventory.json\",\n    \"docs/hr01/inventory.md\",\n    \"docs/hr01/review-checklist.md\",\n    \"docs/project-tracking/HANDOFF.md\",\n    \"docs/project-tracking/HYBRID-RETRIEVAL-HANDOFF.md\",\n    \"docs/project-tracking/PROGRESS.md\",\n    \"docs/project-tracking/features.json\"\n  ],\n  \"allowed_new_files\": [\n    \"docs/hr01/review-packet.md\",\n    \"docs/hr01/rounds/r02/audit.json\",\n    \"docs/hr01/rounds/r02/human-review.json\",\n    \"docs/hr01/rounds/r02/preservation.json\",\n    \"docs/hr01/rounds/r02/review-scope.json\",\n    \"docs/hr01/rounds/r02/saved-context.md\",\n    \"docs/hr01/rounds/r02/source-requests.json\",\n    \"docs/hr01/rounds/r02/source-requests.md\",\n    \"docs/hr01/rounds/r02/verification.json\",\n    \"docs/hr01/validate_round02.py\"\n  ],\n  \"preexisting_task_gate_tests_contract_plan_and_old_hr01_verification_unchanged\": true,\n  \"rr01_canonical_before_sha256\": \"791ac8d63ed5ed585cc5434b6661b0e82b8a83ad43041b544bb60397b77c2764\",\n  \"rr01_canonical_after_sha256\": \"791ac8d63ed5ed585cc5434b6661b0e82b8a83ad43041b544bb60397b77c2764\",\n  \"all_other_task_and_feature_objects_unchanged\": true,\n  \"parallel_whitelist_unchanged\": true,\n  \"prior_handoff_progress_text_retained\": true,\n  \"original_evidence_fields_retained\": true,\n  \"cases_draft_template_validator_and_old_logs_unchanged\": true,\n  \"baseline_and_final_hashes\": {\n    \"docs/hr01/evidence.json\": {\n      \"before\": \"a9454da19f1b8c47ee60f56daa8047a2b7cec7738fa7df9aea2cfdafe4c45553\",\n      \"after\": \"af2ed50667b3b9bd87599bfd55a6f2604675ff8809b9c721a041f80730780d6a\"\n    },\n    \"docs/hr01/inventory.json\": {\n      \"before\": \"d401cbf5d2cef77183354f610cfb1ad10c351310fb15573687ec2883edce9609\",\n      \"after\": \"7b0bbc758fc53c1ae92c46ff6ac043027808fe9b75e5df9d140d791a1b675c9e\"\n    },\n    \"docs/hr01/inventory.md\": {\n      \"before\": \"2d5cf9ec95ed34ff010347823c68fe7c1aa94a3fe6e5a15dc44e592d26ca69be\",\n      \"after\": \"1bbeab135682c24b5c7bdb81d5cfb961fca8c4556b683192c9f2c025fe020a20\"\n    },\n    \"docs/hr01/review-checklist.md\": {\n      \"before\": \"ed41e63b2365e5a364d44dac8f1912259ada47a53b3fe97c02a1ba265f8542c7\",\n      \"after\": \"661756d0a633664ec8129f19645a3a90c6663de78634823c68430e358220cab5\"\n    },\n    \"docs/project-tracking/HANDOFF.md\": {\n      \"before\": \"a0d8d7a300d74bba02e84a4d6bd42b51d4f9f64cfd33fca95a6b9611968c1576\",\n      \"after\": \"fadfc6f636d29973b6fd4e40e27487c0837dff6c512084be068c11b0efd637b4\"\n    },\n    \"docs/project-tracking/HYBRID-RETRIEVAL-HANDOFF.md\": {\n      \"before\": \"5b70c8004f37b9bb83729907cc3822c37068dd597f8613b957e7ab7f83083cfd\",\n      \"after\": \"804336562cfc2aa6504515267e371cbd5c97e12cfd7ebff771aa27dc88a7c14b\"\n    },\n    \"docs/project-tracking/PROGRESS.md\": {\n      \"before\": \"4347c2c67f30f9d151a2a02cdaf3a2c9afa04c5d69d9e3b35b6634e9ced47180\",\n      \"after\": \"b39708c99fdc1625afa07591442a1491d443cf8426a52c6dcd1d92d2c80d31d4\"\n    },\n    \"docs/project-tracking/features.json\": {\n      \"before\": \"45c2ff7efd75f03a26619ea368da6700e5ffab10e011d392ebe407928224cc5f\",\n      \"after\": \"9a5ca49eab0a379bb38d2cca6cd49141d76598243e812463a49c0b988c5be0b7\"\n    }\n  },\n  \"head\": \"f0758d3a042dde9eb7f32229df44a16b229d9565\",\n  \"branch\": \"docs/hybrid-retrieval-plan-20261130\",\n  \"limits\": \"Current worktree content comparison only; no access to protected worktrees or inference of their live status\"\n}\n",
+      "stderr": "",
+      "expected_exit_code": 0
+    },
+    {
+      "label": "final Git status",
+      "argv": [
+        "git",
+        "status",
+        "--short",
+        "--branch"
+      ],
+      "started_at_utc": "2026-11-30T03:48:28.576091+00:00",
+      "exit_code": 0,
+      "stdout": "## docs/hybrid-retrieval-plan-20261130\n M AGENTS.md\n M docs/QUALITY.md\n M docs/project-tracking/AGENTS.md\n M docs/project-tracking/DECISIONS.md\n M docs/project-tracking/HANDOFF.md\n M docs/project-tracking/PROGRESS.md\n M docs/project-tracking/features.json\n M docs/project-tracking/task_gate.py\n M tests/test_task_gate.py\n?? docs/hr01/\n?? docs/hybrid-retrieval-experiment-plan.md\n?? docs/project-tracking/HR-01-contract.md\n?? docs/project-tracking/HYBRID-RETRIEVAL-HANDOFF.md\n?? docs/project-tracking/hybrid-retrieval-plan-contract.md\n?? docs/project-tracking/parallel-wip-contract.md\n",
+      "stderr": "",
+      "expected_exit_code": 0
+    },
+    {
+      "label": "final HEAD",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "started_at_utc": "2026-11-30T03:48:28.580874+00:00",
+      "exit_code": 0,
+      "stdout": "f0758d3a042dde9eb7f32229df44a16b229d9565\n",
+      "stderr": "",
+      "expected_exit_code": 0
+    }
+  ],
+  "not_run": [
+    "PDF actual SHA-256 comparison, physical/printed pages, original context/semantic edge checks: originals missing",
+    "complete chunk verification: no full chunks",
+    "pytest test suite (probe is not a test run)",
+    "full business check/test/verify-task; no implementation changed",
+    "human approval and independent review",
+    "LLM/embedding/retrieval variants/formal DB/experiments"
+  ],
+  "scope_limit": "No original PDFs verified; no human approval; no experiment or independent review",
+  "pytest_probe": {
+    "exit_code": 1,
+    "tests_run": false,
+    "module_available": false
+  },
+  "failed_final_checks": [],
+  "original_verified_cases": 0,
+  "human_reviewed_cases": 0,
+  "original_differences": "unassessable_missing_originals"
+}

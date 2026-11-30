@@ -1,0 +1,74 @@
+{
+  "round_id": "r02",
+  "status": "PASS_LOCAL_WORKTREE_SCOPE_ONLY",
+  "baseline_location": "/tmp/aika-hr01-r02-kr8bpbsu/before-hashes.json",
+  "baseline_existing_files": 851,
+  "unchanged_existing_files": 843,
+  "changed_existing_files": [
+    "docs/hr01/evidence.json",
+    "docs/hr01/inventory.json",
+    "docs/hr01/inventory.md",
+    "docs/hr01/review-checklist.md",
+    "docs/project-tracking/HANDOFF.md",
+    "docs/project-tracking/HYBRID-RETRIEVAL-HANDOFF.md",
+    "docs/project-tracking/PROGRESS.md",
+    "docs/project-tracking/features.json"
+  ],
+  "allowed_new_files": [
+    "docs/hr01/review-packet.md",
+    "docs/hr01/rounds/r02/audit.json",
+    "docs/hr01/rounds/r02/human-review.json",
+    "docs/hr01/rounds/r02/preservation.json",
+    "docs/hr01/rounds/r02/review-scope.json",
+    "docs/hr01/rounds/r02/saved-context.md",
+    "docs/hr01/rounds/r02/source-requests.json",
+    "docs/hr01/rounds/r02/source-requests.md",
+    "docs/hr01/rounds/r02/verification.json",
+    "docs/hr01/validate_round02.py"
+  ],
+  "preexisting_task_gate_tests_contract_plan_and_old_hr01_verification_unchanged": true,
+  "rr01_canonical_before_sha256": "791ac8d63ed5ed585cc5434b6661b0e82b8a83ad43041b544bb60397b77c2764",
+  "rr01_canonical_after_sha256": "791ac8d63ed5ed585cc5434b6661b0e82b8a83ad43041b544bb60397b77c2764",
+  "all_other_task_and_feature_objects_unchanged": true,
+  "parallel_whitelist_unchanged": true,
+  "prior_handoff_progress_text_retained": true,
+  "original_evidence_fields_retained": true,
+  "cases_draft_template_validator_and_old_logs_unchanged": true,
+  "baseline_and_final_hashes": {
+    "docs/hr01/evidence.json": {
+      "before": "a9454da19f1b8c47ee60f56daa8047a2b7cec7738fa7df9aea2cfdafe4c45553",
+      "after": "af2ed50667b3b9bd87599bfd55a6f2604675ff8809b9c721a041f80730780d6a"
+    },
+    "docs/hr01/inventory.json": {
+      "before": "d401cbf5d2cef77183354f610cfb1ad10c351310fb15573687ec2883edce9609",
+      "after": "7b0bbc758fc53c1ae92c46ff6ac043027808fe9b75e5df9d140d791a1b675c9e"
+    },
+    "docs/hr01/inventory.md": {
+      "before": "2d5cf9ec95ed34ff010347823c68fe7c1aa94a3fe6e5a15dc44e592d26ca69be",
+      "after": "1bbeab135682c24b5c7bdb81d5cfb961fca8c4556b683192c9f2c025fe020a20"
+    },
+    "docs/hr01/review-checklist.md": {
+      "before": "ed41e63b2365e5a364d44dac8f1912259ada47a53b3fe97c02a1ba265f8542c7",
+      "after": "661756d0a633664ec8129f19645a3a90c6663de78634823c68430e358220cab5"
+    },
+    "docs/project-tracking/HANDOFF.md": {
+      "before": "a0d8d7a300d74bba02e84a4d6bd42b51d4f9f64cfd33fca95a6b9611968c1576",
+      "after": "fadfc6f636d29973b6fd4e40e27487c0837dff6c512084be068c11b0efd637b4"
+    },
+    "docs/project-tracking/HYBRID-RETRIEVAL-HANDOFF.md": {
+      "before": "5b70c8004f37b9bb83729907cc3822c37068dd597f8613b957e7ab7f83083cfd",
+      "after": "804336562cfc2aa6504515267e371cbd5c97e12cfd7ebff771aa27dc88a7c14b"
+    },
+    "docs/project-tracking/PROGRESS.md": {
+      "before": "4347c2c67f30f9d151a2a02cdaf3a2c9afa04c5d69d9e3b35b6634e9ced47180",
+      "after": "b39708c99fdc1625afa07591442a1491d443cf8426a52c6dcd1d92d2c80d31d4"
+    },
+    "docs/project-tracking/features.json": {
+      "before": "45c2ff7efd75f03a26619ea368da6700e5ffab10e011d392ebe407928224cc5f",
+      "after": "9a5ca49eab0a379bb38d2cca6cd49141d76598243e812463a49c0b988c5be0b7"
+    }
+  },
+  "head": "f0758d3a042dde9eb7f32229df44a16b229d9565",
+  "branch": "docs/hybrid-retrieval-plan-20261130",
+  "limits": "Current worktree content comparison only; no access to protected worktrees or inference of their live status"
+}

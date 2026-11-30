@@ -1,0 +1,42 @@
+{
+  "checked_at_utc": "2026-11-30T09:11:34.611871+00:00",
+  "commands": [
+    {
+      "argv": [
+        "./docs/project-tracking/init.sh",
+        "task-gate"
+      ],
+      "exit_code": 0,
+      "stdout": "Task gate: OK\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "numeric_scope_guard_tests": 4,
+  "quote_location_tests": 2,
+  "new_sources_compile": true,
+  "current_doc_links": 41,
+  "other_tasks_and_workstreams_unchanged": true,
+  "git_head_unchanged": true,
+  "credentials_not_in_outputs": true,
+  "prior_hybrid_unittests": {
+    "count": 89,
+    "source": "docs/hr04/checks.json",
+    "rerun": false,
+    "reason": "runtime/core unchanged this turn; new scripts validated against actual complete outputs and targeted budget/quote/numeric checks"
+  },
+  "script_sha256": {
+    "docs/hr04/finish.py": "3edccbc4d195876747d709d8f84838507e24f90f58b4bdd7df5069a2801c546d",
+    "docs/hr04/finalize.py": "f7f6f6a00246ea0df0978e65e77f145f5fcce43c6a9f075a36a563aa0e1e7840"
+  },
+  "scope": "10-query six-strategy completed development retrieval benchmark; AI-assisted labels, no independent test or full Agent claim"
+}

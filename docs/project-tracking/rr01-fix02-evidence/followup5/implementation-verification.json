@@ -1,0 +1,163 @@
+{
+  "before-independent07": {
+    "command": [
+      ".venv/bin/python",
+      "docs/project-tracking/rr01-review07-evidence/additional-probes.py"
+    ],
+    "cwd": "/tmp/aika-rr01-review07-fix-fbo4o1ts/repo",
+    "exit_code": 1,
+    "log": "docs/project-tracking/rr01-fix02-evidence/followup5/before-independent07.log"
+  },
+  "before-regressions07": {
+    "command": [
+      ".venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-rs",
+      "tests/test_rr01_review07_regressions.py"
+    ],
+    "cwd": "/tmp/aika-rr01-review07-fix-fbo4o1ts/repo",
+    "exit_code": 1,
+    "log": "docs/project-tracking/rr01-fix02-evidence/followup5/before-regressions07.log"
+  },
+  "after-regressions07": {
+    "command": [
+      ".venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-rs",
+      "tests/test_rr01_review07_regressions.py",
+      "tests/test_rr01_review06_regressions.py",
+      "tests/test_rr01_review05_regressions.py",
+      "tests/test_rr01_review04_regressions.py",
+      "tests/test_rr01_review03_regressions.py",
+      "tests/test_rr01_review02_regressions.py",
+      "tests/test_rr01_review_regressions.py",
+      "tests/test_research_review.py"
+    ],
+    "cwd": "/tmp/aika-rr01-review07-fix-fbo4o1ts/repo",
+    "exit_code": 0,
+    "log": "docs/project-tracking/rr01-fix02-evidence/followup5/after-regressions07.log",
+    "pytest_summary": {
+      "passed": 148,
+      "skipped": 0,
+      "seconds": 7.3
+    }
+  },
+  "independent07-after": {
+    "command": [
+      ".venv/bin/python",
+      "docs/project-tracking/rr01-review07-evidence/additional-probes.py"
+    ],
+    "cwd": "/tmp/aika-rr01-review07-fix-fbo4o1ts/repo",
+    "exit_code": 1,
+    "log": "docs/project-tracking/rr01-fix02-evidence/followup5/independent07-after.log",
+    "probe_summary": {
+      "PASS": 9,
+      "FAIL": 1
+    },
+    "failed_probes": [
+      {
+        "name": "qualitative_income_source",
+        "initial_rules": "fail",
+        "final_rules": "fail"
+      }
+    ]
+  },
+  "targeted": {
+    "command": [
+      ".venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-rs",
+      "tests/test_rr01_review07_regressions.py",
+      "tests/test_rr01_review06_regressions.py",
+      "tests/test_rr01_review05_regressions.py",
+      "tests/test_rr01_review04_regressions.py",
+      "tests/test_rr01_review03_regressions.py",
+      "tests/test_rr01_review02_regressions.py",
+      "tests/test_rr01_review_regressions.py",
+      "tests/test_research_review.py",
+      "tests/test_reviewed_stream.py",
+      "tests/test_investment_risk_retrieval.py",
+      "tests/test_agent_verification.py",
+      "tests/test_numeric_evidence.py",
+      "tests/test_semantic_evidence.py",
+      "tests/test_postgres_retrieval.py",
+      "tests/test_workspace_browser.py"
+    ],
+    "cwd": "/tmp/aika-rr01-review07-fix-fbo4o1ts/repo",
+    "exit_code": 0,
+    "log": "docs/project-tracking/rr01-fix02-evidence/followup5/targeted.log",
+    "pytest_summary": {
+      "passed": 240,
+      "skipped": 3,
+      "seconds": 7.73
+    }
+  },
+  "full-test": {
+    "command": [
+      "./docs/project-tracking/init.sh",
+      "test"
+    ],
+    "cwd": "/tmp/aika-rr01-review07-fix-fbo4o1ts/repo",
+    "exit_code": 0,
+    "log": "docs/project-tracking/rr01-fix02-evidence/followup5/full-test.log",
+    "pytest_summary": {
+      "passed": 710,
+      "skipped": 3,
+      "seconds": 29.82
+    }
+  },
+  "integrated": {
+    "command": [
+      ".venv/bin/python",
+      "docs/project-tracking/rr01-review02-evidence/integrated-redaction-probe.py"
+    ],
+    "cwd": "/tmp/aika-rr01-review07-fix-fbo4o1ts/repo",
+    "exit_code": 0,
+    "log": "docs/project-tracking/rr01-fix02-evidence/followup5/integrated.log"
+  },
+  "eval-smoke": {
+    "command": [
+      "./docs/project-tracking/init.sh",
+      "eval-smoke"
+    ],
+    "cwd": "/tmp/aika-rr01-review07-fix-fbo4o1ts/repo",
+    "exit_code": 0,
+    "log": "docs/project-tracking/rr01-fix02-evidence/followup5/eval-smoke.log"
+  },
+  "smoke-audit": {
+    "command": [
+      ".venv/bin/python",
+      "/home/sanmu/AIQASYS/docs/project-tracking/rr01-fix02-evidence/audit-smoke.py",
+      "/home/sanmu/AIQASYS/docs/project-tracking/rr01-fix02-evidence/followup5/eval-smoke.log"
+    ],
+    "cwd": "/tmp/aika-rr01-review07-fix-fbo4o1ts/repo",
+    "exit_code": 0,
+    "log": "docs/project-tracking/rr01-fix02-evidence/followup5/smoke-audit.log"
+  },
+  "check": {
+    "command": [
+      "./docs/project-tracking/init.sh",
+      "check"
+    ],
+    "cwd": "/tmp/aika-rr01-review07-fix-fbo4o1ts/repo",
+    "exit_code": 0,
+    "log": "docs/project-tracking/rr01-fix02-evidence/followup5/check.log"
+  },
+  "code_freeze_matches": {
+    "aika/api.py": true,
+    "aika/agents/research_review.py": true,
+    "tests/test_rr01_review02_regressions.py": true,
+    "tests/test_rr01_review03_regressions.py": true,
+    "tests/test_rr01_review04_regressions.py": true,
+    "tests/test_rr01_review05_regressions.py": true,
+    "tests/test_rr01_review06_regressions.py": true,
+    "tests/test_rr01_review07_regressions.py": true
+  },
+  "acceptance_boundary": "implementation/offline verification only; RR-01 in_progress; independent review08 pending; real services and full quality acceptance not performed"
+}

@@ -1,0 +1,38 @@
+--- before-review07-fix/aika/agents/research_review.py
++++ after-review07-fix/aika/agents/research_review.py
+@@ -195,7 +195,8 @@
+     "memory": r"GB|TB|MB",
+     "bandwidth": r"GB/s|Gb/s|Tb/s|Mbps|Gbps|Tbps",
+ }
+-DENOMINATOR_PREFIX = re.compile(r"(?:每|人均|户均|单价|单股)[^\d，,。；;！？?\n|]*$")
++DENOMINATOR_PREFIX = re.compile(r"(?=((?:每|人均|户均|单价|单股)[^，,。；;！？?\n|]*$))")
++QUANTITY_VALUE = re.compile(r"\d+(?:,\d{3})*(?:\.\d+)?\s*(?:" + "|".join(QUANTITY_UNITS.values()) + r")")
+ DIMENSION_ONLY = re.compile(r"\s*(?:其|的)?(?:金额|占比|比例|比重|增速|同比|人数|数量)(?:分别)?(?:是|为)?(?:多少|数值)?\s*")
+ QUANTITATIVE_REQUEST = re.compile(r"额|数(?:量|值|目)|规模|多少|几|多(?:大|高|宽|重|快|少)")
+ 
+@@ -206,7 +207,15 @@
+         matches = list(METRIC_PATTERN.finditer(clause))
+         starts = []
+         for index, match in enumerate(matches):
+-            modifier = DENOMINATOR_PREFIX.search(clause[:match.start()])
++            modifier = None
++            for candidate in DENOMINATOR_PREFIX.finditer(clause[:match.start()]):
++                # A denominator may itself contain a count (每10名员工). Only
++                # a subsequent complete quantity means this modifier already
++                # belongs to a prior metric's value (研发投入每人12万元).
++                pending = re.sub(r"^每\s*\d+(?:,\d{3})*(?:\.\d+)?", "每", candidate.group(1))
++                if not QUANTITY_VALUE.search(pending):
++                    modifier = candidate
++                    break
+             starts.append(0 if index == 0 else modifier.start() if modifier else match.start())
+         for index, match in enumerate(matches):
+             key = list(QUANTITY_METRICS)[int(match.lastgroup[1:])]
+@@ -243,7 +252,7 @@
+             inherited = metric
+             if re.search(r"占比|比例|比重|(?<!功)(?<!速)率|增速|同比|百分比", text):
+                 dimension = "ratio"
+-            elif "金额" in text:
++            elif "额" in text and "份额" not in text:
+                 dimension = "money"
+             elif metric in {"研发人数", "人数"} or re.search(r"人数|几人|多少人", text):
+                 dimension = "people"

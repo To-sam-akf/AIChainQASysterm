@@ -1,0 +1,1315 @@
+{
+  "schema_version": "hr01_evidence_v1",
+  "status": "excerpt_only_pending_original_and_human",
+  "evidence": [
+    {
+      "evidence_id": "E01",
+      "report_id": "annual_600183_2025",
+      "source_title": "生益科技2025年年度报告",
+      "source_url": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=600183&announcementId=1225195409&orgId=gssh0600183&announcementTime=1777046400000",
+      "published_at": "2026-04-25",
+      "manifest_downloaded_at": "2026-05-15T23:11:25+08:00",
+      "applicable_time": "2025报告期/产品披露状态",
+      "quote": "公司从事的主要业务为:设计、生产和销售覆铜板和粘结片、印制线路板。",
+      "quote_sha256": "653fa1bd0e56b77515de9a8adf6a84a22241fee781a15e66549f6dd64426c5d0",
+      "local_excerpt_refs": [
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 9,
+          "case_id": "pilot_009",
+          "source_index": 0,
+          "source_id": "shengyi_materials",
+          "quote_index": 0,
+          "char_start": 0,
+          "char_end": 33,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        }
+      ],
+      "reported_pdf_path": "data/raw_pdfs/annual/生益科技_2025年报.pdf",
+      "reported_pdf_page": 9,
+      "reported_section": "管理层讨论与分析",
+      "reported_context": "生益科技2025年报：同时披露覆铜板/粘结片和印制线路板，不得把集团说成只做CCL。",
+      "reported_pdf_sha256": "cf39d9c7014358ef47ff0e38d3ae91cb9827c22432309b501165eafa95f00435",
+      "manifest_pdf_sha256": "cf39d9c7014358ef47ff0e38d3ae91cb9827c22432309b501165eafa95f00435",
+      "reported_chunks": {
+        "chunk_fb83e480c5a741de": "fabc311aa4744b2be4a65a209da5043d40cd935c97e08d8c2bd608fa5e8278e2"
+      },
+      "actual_original_sha256": null,
+      "available_chunk_ids": [],
+      "actual_original_status": "missing_in_worktree",
+      "locator_status": "historical_pdf_page_unverified",
+      "agent_check": "local_excerpt_only",
+      "human_status": "pending",
+      "agent_check_rounds": [
+        {
+          "round_id": "r02",
+          "checked_at_utc": "2026-11-30T03:43:45.865556+00:00",
+          "record": "docs/hr01/rounds/r02/audit.json",
+          "original_status": "missing_in_worktree",
+          "actual_original_sha256": null,
+          "hash_comparison": "not_performed_missing_file",
+          "physical_page": null,
+          "printed_page": null,
+          "original_context_check": "not_performed_missing_file",
+          "local_excerpt_check": "exact_locator_and_sha256_rechecked",
+          "human_status": "pending"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E02",
+      "report_id": "annual_600183_2025",
+      "source_title": "生益科技2025年年度报告",
+      "source_url": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=600183&announcementId=1225195409&orgId=gssh0600183&announcementTime=1777046400000",
+      "published_at": "2026-04-25",
+      "manifest_downloaded_at": "2026-05-15T23:11:25+08:00",
+      "applicable_time": "2025报告期/产品披露状态",
+      "quote": "产品主要供制作 单、双面线路板及高多层线路板,广泛应用于高算力、AI 服务器",
+      "quote_sha256": "ad73da9b3fd0502b865cbf5cd2b87d7abe1b607fcface2eb560627b5b5036383",
+      "local_excerpt_refs": [
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 9,
+          "case_id": "pilot_009",
+          "source_index": 0,
+          "source_id": "shengyi_materials",
+          "quote_index": 0,
+          "char_start": 119,
+          "char_end": 157,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        }
+      ],
+      "reported_pdf_path": "data/raw_pdfs/annual/生益科技_2025年报.pdf",
+      "reported_pdf_page": 9,
+      "reported_section": "管理层讨论与分析",
+      "reported_context": "生益科技2025年报：同时披露覆铜板/粘结片和印制线路板，不得把集团说成只做CCL。",
+      "reported_pdf_sha256": "cf39d9c7014358ef47ff0e38d3ae91cb9827c22432309b501165eafa95f00435",
+      "manifest_pdf_sha256": "cf39d9c7014358ef47ff0e38d3ae91cb9827c22432309b501165eafa95f00435",
+      "reported_chunks": {
+        "chunk_fb83e480c5a741de": "fabc311aa4744b2be4a65a209da5043d40cd935c97e08d8c2bd608fa5e8278e2"
+      },
+      "actual_original_sha256": null,
+      "available_chunk_ids": [],
+      "actual_original_status": "missing_in_worktree",
+      "locator_status": "historical_pdf_page_unverified",
+      "agent_check": "local_excerpt_only",
+      "human_status": "pending",
+      "agent_check_rounds": [
+        {
+          "round_id": "r02",
+          "checked_at_utc": "2026-11-30T03:43:45.865556+00:00",
+          "record": "docs/hr01/rounds/r02/audit.json",
+          "original_status": "missing_in_worktree",
+          "actual_original_sha256": null,
+          "hash_comparison": "not_performed_missing_file",
+          "physical_page": null,
+          "printed_page": null,
+          "original_context_check": "not_performed_missing_file",
+          "local_excerpt_check": "exact_locator_and_sha256_rechecked",
+          "human_status": "pending"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E03",
+      "report_id": "annual_300476_2025",
+      "source_title": "2025年年度报告",
+      "source_url": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300476&announcementId=1225007455&orgId=9900024582&announcementTime=1773331200000",
+      "published_at": "2026-03-13",
+      "manifest_downloaded_at": "2026-05-15T23:11:26+08:00",
+      "applicable_time": "2025报告期/产品披露状态",
+      "quote": "公司专业从事高密度印制线路板的研发、生产和销售。公司主要产品覆盖刚性电路板 (多层板和HDI 为核心)、柔性电路板(单双面板、多层板、刚挠结合板)全系列,广泛 应用于人工智能",
+      "quote_sha256": "3b30d563afd1c65ec42283c1772e3488e2be23dc51ef76a70114a5d09f844a35",
+      "local_excerpt_refs": [
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 9,
+          "case_id": "pilot_009",
+          "source_index": 1,
+          "source_id": "victory_pcb",
+          "quote_index": 0,
+          "char_start": 0,
+          "char_end": 87,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        }
+      ],
+      "reported_pdf_path": "data/raw_pdfs/annual/胜宏科技_2025年报.pdf",
+      "reported_pdf_page": 10,
+      "reported_section": "管理层讨论与分析",
+      "reported_context": "胜宏科技2025年报：高密度印制线路板，刚性与柔性电路板；不是覆铜板供应商身份的证明。",
+      "reported_pdf_sha256": "2d13d1746e8a6fda8960201f8d5dc759de19f650d2b5db4a5c8082d5df197099",
+      "manifest_pdf_sha256": "2d13d1746e8a6fda8960201f8d5dc759de19f650d2b5db4a5c8082d5df197099",
+      "reported_chunks": {
+        "chunk_6ee713b4e08030e4": "2c2fc464b3450222773caf046383541ce0a64ba2a8a96a59ddf96bf727298b01"
+      },
+      "actual_original_sha256": null,
+      "available_chunk_ids": [],
+      "actual_original_status": "missing_in_worktree",
+      "locator_status": "historical_pdf_page_unverified",
+      "agent_check": "local_excerpt_only",
+      "human_status": "pending",
+      "agent_check_rounds": [
+        {
+          "round_id": "r02",
+          "checked_at_utc": "2026-11-30T03:43:45.865556+00:00",
+          "record": "docs/hr01/rounds/r02/audit.json",
+          "original_status": "missing_in_worktree",
+          "actual_original_sha256": null,
+          "hash_comparison": "not_performed_missing_file",
+          "physical_page": null,
+          "printed_page": null,
+          "original_context_check": "not_performed_missing_file",
+          "local_excerpt_check": "exact_locator_and_sha256_rechecked",
+          "human_status": "pending"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E04",
+      "report_id": "annual_300308_2025",
+      "source_title": "2025年年度报告",
+      "source_url": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300308&announcementId=1225056459&orgId=9900022016&announcementTime=1774886400000",
+      "published_at": "2026-03-31",
+      "manifest_downloaded_at": "2026-05-15T23:11:12+08:00",
+      "applicable_time": "2025报告期/产品披露状态",
+      "quote": "公司主营业务为高端光通信收发模块的研发、生产及销售,产品服务于云计算数据中心、数据通信、 5G 无线网络、电信传输和固网接入等领域的国内外客户。",
+      "quote_sha256": "a9a61a84743e52d95384febb08744e0ccf4bea8aa5ea15749ac41bfb0077528a",
+      "local_excerpt_refs": [
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 6,
+          "case_id": "pilot_006",
+          "source_index": 0,
+          "source_id": "innolight_business",
+          "quote_index": 0,
+          "char_start": 0,
+          "char_end": 72,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        }
+      ],
+      "reported_pdf_path": "data/raw_pdfs/annual/中际旭创_2025年报.pdf",
+      "reported_pdf_page": 11,
+      "reported_section": "管理层讨论与分析",
+      "reported_context": "中际旭创2025年报主要业务：高端光通信收发模块和100G至1.6T产品覆盖。",
+      "reported_pdf_sha256": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+      "manifest_pdf_sha256": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+      "reported_chunks": {
+        "chunk_33a45fdce111ef99": "3a1bfdb1f7c19247bf875a28c25c4b1ae65928aa09086e3c05a2aade6ccac006"
+      },
+      "actual_original_sha256": null,
+      "available_chunk_ids": [],
+      "actual_original_status": "missing_in_worktree",
+      "locator_status": "historical_pdf_page_unverified",
+      "agent_check": "local_excerpt_only",
+      "human_status": "pending",
+      "agent_check_rounds": [
+        {
+          "round_id": "r02",
+          "checked_at_utc": "2026-11-30T03:43:45.865556+00:00",
+          "record": "docs/hr01/rounds/r02/audit.json",
+          "original_status": "missing_in_worktree",
+          "actual_original_sha256": null,
+          "hash_comparison": "not_performed_missing_file",
+          "physical_page": null,
+          "printed_page": null,
+          "original_context_check": "not_performed_missing_file",
+          "local_excerpt_check": "exact_locator_and_sha256_rechecked",
+          "human_status": "pending"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E05",
+      "report_id": "annual_300308_2025",
+      "source_title": "2025年年度报告",
+      "source_url": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300308&announcementId=1225056459&orgId=9900022016&announcementTime=1774886400000",
+      "published_at": "2026-03-31",
+      "manifest_downloaded_at": "2026-05-15T23:11:12+08:00",
+      "applicable_time": "2025报告期/产品披露状态",
+      "quote": "1.6T 产品 继承双平台设计方案:EML 平台以及硅 光平台。该系列产品符合IEE802.3df 和 OSFP1600 MSA 标准,支持CMIS5.x。 主要应用于1.6T 以太 网、数据中心和云网 络。",
+      "quote_sha256": "c7212e020dd6e2e06775b35ed4174922ebde8a90c5413d2de3916efef0639d32",
+      "local_excerpt_refs": [
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 6,
+          "case_id": "pilot_006",
+          "source_index": 3,
+          "source_id": "innolight_platforms",
+          "quote_index": 0,
+          "char_start": 128,
+          "char_end": 232,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        }
+      ],
+      "reported_pdf_path": "data/raw_pdfs/annual/中际旭创_2025年报.pdf",
+      "reported_pdf_page": 11,
+      "reported_section": "主要产品：1.6T OSFP及800G OSFP",
+      "reported_context": "1.6T OSFP及800G OSFP产品行披露EML和硅光方案；这是可选比较材料，不证明其他公司缺少相同能力。",
+      "reported_pdf_sha256": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+      "manifest_pdf_sha256": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+      "reported_chunks": {
+        "chunk_c304809c1062e606": "e3f96ea396310f71e7206c595ed7cceb27381e327fc02dd112bb19cbbae4049d"
+      },
+      "actual_original_sha256": null,
+      "available_chunk_ids": [],
+      "actual_original_status": "missing_in_worktree",
+      "locator_status": "historical_pdf_page_unverified",
+      "agent_check": "local_excerpt_only",
+      "human_status": "pending",
+      "agent_check_rounds": [
+        {
+          "round_id": "r02",
+          "checked_at_utc": "2026-11-30T03:43:45.865556+00:00",
+          "record": "docs/hr01/rounds/r02/audit.json",
+          "original_status": "missing_in_worktree",
+          "actual_original_sha256": null,
+          "hash_comparison": "not_performed_missing_file",
+          "physical_page": null,
+          "printed_page": null,
+          "original_context_check": "not_performed_missing_file",
+          "local_excerpt_check": "exact_locator_and_sha256_rechecked",
+          "human_status": "pending"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E06",
+      "report_id": "annual_300502_2025",
+      "source_title": "2025年年度报告",
+      "source_url": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300502&announcementId=1225172598&orgId=9900026455&announcementTime=1776960000000",
+      "published_at": "2026-04-24",
+      "manifest_downloaded_at": "2026-05-15T23:11:13+08:00",
+      "applicable_time": "2025报告期/产品披露状态",
+      "quote": "400G、 800G、1.6T 以及更高速率的光互联产品作为公司核心产品与业绩增长引擎,已广泛应用于人工智能算力集群、云数据中 心和电信网络升级等领域及场景",
+      "quote_sha256": "8ef62eeef7894369f09a095cce62957c84d95a4b631694ec38eacf65229c89dd",
+      "local_excerpt_refs": [
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 6,
+          "case_id": "pilot_006",
+          "source_index": 1,
+          "source_id": "eoptolink_business",
+          "quote_index": 0,
+          "char_start": 173,
+          "char_end": 251,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        }
+      ],
+      "reported_pdf_path": "data/raw_pdfs/annual/新易盛_2025年报.pdf",
+      "reported_pdf_page": 10,
+      "reported_section": "管理层讨论与分析",
+      "reported_context": "新易盛2025年报主要业务和产品布局。该描述不能证明另一家公司没有相同技术。",
+      "reported_pdf_sha256": "3432905a431a8254c2274c2188269e94cfc5a69e92c7d34332a5a3a7da8b15b6",
+      "manifest_pdf_sha256": "3432905a431a8254c2274c2188269e94cfc5a69e92c7d34332a5a3a7da8b15b6",
+      "reported_chunks": {
+        "chunk_6ea8ae65d2d90076": "3649a4618833d0c1f002b9ec93919251de9593aba9e4152a476ebbec6973a520"
+      },
+      "actual_original_sha256": null,
+      "available_chunk_ids": [],
+      "actual_original_status": "missing_in_worktree",
+      "locator_status": "historical_pdf_page_unverified",
+      "agent_check": "local_excerpt_only",
+      "human_status": "pending",
+      "agent_check_rounds": [
+        {
+          "round_id": "r02",
+          "checked_at_utc": "2026-11-30T03:43:45.865556+00:00",
+          "record": "docs/hr01/rounds/r02/audit.json",
+          "original_status": "missing_in_worktree",
+          "actual_original_sha256": null,
+          "hash_comparison": "not_performed_missing_file",
+          "physical_page": null,
+          "printed_page": null,
+          "original_context_check": "not_performed_missing_file",
+          "local_excerpt_check": "exact_locator_and_sha256_rechecked",
+          "human_status": "pending"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E07",
+      "report_id": "annual_300502_2025",
+      "source_title": "2025年年度报告",
+      "source_url": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300502&announcementId=1225172598&orgId=9900026455&announcementTime=1776960000000",
+      "published_at": "2026-04-24",
+      "manifest_downloaded_at": "2026-05-15T23:11:13+08:00",
+      "applicable_time": "2025报告期/产品披露状态",
+      "quote": "公司已构建起覆盖传统可插拔光模块、LPO/LRO、XPO、NPO 及CPO 等多种互联形态的技术体系,并推出了搭载 自研MEMS 芯片的光路交换机(OCS)产品",
+      "quote_sha256": "0b7039645428004e4940a0670f1e30320e26c0168e8360ad5eca090a193e6fa1",
+      "local_excerpt_refs": [
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 6,
+          "case_id": "pilot_006",
+          "source_index": 1,
+          "source_id": "eoptolink_business",
+          "quote_index": 0,
+          "char_start": 294,
+          "char_end": 374,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        }
+      ],
+      "reported_pdf_path": "data/raw_pdfs/annual/新易盛_2025年报.pdf",
+      "reported_pdf_page": 10,
+      "reported_section": "管理层讨论与分析",
+      "reported_context": "新易盛2025年报主要业务和产品布局。该描述不能证明另一家公司没有相同技术。",
+      "reported_pdf_sha256": "3432905a431a8254c2274c2188269e94cfc5a69e92c7d34332a5a3a7da8b15b6",
+      "manifest_pdf_sha256": "3432905a431a8254c2274c2188269e94cfc5a69e92c7d34332a5a3a7da8b15b6",
+      "reported_chunks": {
+        "chunk_6ea8ae65d2d90076": "3649a4618833d0c1f002b9ec93919251de9593aba9e4152a476ebbec6973a520"
+      },
+      "actual_original_sha256": null,
+      "available_chunk_ids": [],
+      "actual_original_status": "missing_in_worktree",
+      "locator_status": "historical_pdf_page_unverified",
+      "agent_check": "local_excerpt_only",
+      "human_status": "pending",
+      "agent_check_rounds": [
+        {
+          "round_id": "r02",
+          "checked_at_utc": "2026-11-30T03:43:45.865556+00:00",
+          "record": "docs/hr01/rounds/r02/audit.json",
+          "original_status": "missing_in_worktree",
+          "actual_original_sha256": null,
+          "hash_comparison": "not_performed_missing_file",
+          "physical_page": null,
+          "printed_page": null,
+          "original_context_check": "not_performed_missing_file",
+          "local_excerpt_check": "exact_locator_and_sha256_rechecked",
+          "human_status": "pending"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E08",
+      "report_id": "research_AP202605101822123797",
+      "source_title": "北交所化工专题报告：AI算力散热革命-关注北交所液冷产业链，三祥科技/利通科技/科隆新材等软管标的",
+      "source_url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202605101822123797",
+      "published_at": "2026-05-10",
+      "manifest_downloaded_at": "2026-05-15T23:13:06+08:00",
+      "applicable_time": "报告发表时的机制或行业描述",
+      "quote": "CDU 循环泵驱动二次侧低温冷却液由浸没 腔体底部进入,流经竖插在浸没腔体中的IT 设备时带走发热器件热量",
+      "quote_sha256": "854fd2f06d6ab294f35e37af60a641f04bb80ad8beb44fdd68286011d2edd237",
+      "local_excerpt_refs": [
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 5,
+          "case_id": "pilot_005",
+          "source_index": 0,
+          "source_id": "cdu_mechanism",
+          "quote_index": 0,
+          "char_start": 16,
+          "char_end": 69,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        }
+      ],
+      "reported_pdf_path": "data/raw_pdfs/research/AI算力产业链研报_03_开源证券_20260510_北交所化工专题报告：AI算力散热革命-关注北交所液冷产业链，三祥科技_利.pdf",
+      "reported_pdf_page": 6,
+      "reported_section": "图4：单相浸没液冷系统原理图",
+      "reported_context": "研报第6页转述《中兴通讯液冷技术白皮书》的单相浸没系统，不泛化为所有两相系统的流程。",
+      "reported_pdf_sha256": "7ea5f3c5690041193bf1b46da7c5ad8b25457d3dd9cd1e639170e89b0c32ba35",
+      "manifest_pdf_sha256": "7ea5f3c5690041193bf1b46da7c5ad8b25457d3dd9cd1e639170e89b0c32ba35",
+      "reported_chunks": {
+        "chunk_82b0ddc84ec90fb5": "bc80f4fba910fb298706575fb29681c721d237c541e3d2402cffe876e92e29c4"
+      },
+      "actual_original_sha256": null,
+      "available_chunk_ids": [],
+      "actual_original_status": "missing_in_worktree",
+      "locator_status": "historical_pdf_page_unverified",
+      "agent_check": "local_excerpt_only",
+      "human_status": "pending",
+      "agent_check_rounds": [
+        {
+          "round_id": "r02",
+          "checked_at_utc": "2026-11-30T03:43:45.865556+00:00",
+          "record": "docs/hr01/rounds/r02/audit.json",
+          "original_status": "missing_in_worktree",
+          "actual_original_sha256": null,
+          "hash_comparison": "not_performed_missing_file",
+          "physical_page": null,
+          "printed_page": null,
+          "original_context_check": "not_performed_missing_file",
+          "local_excerpt_check": "exact_locator_and_sha256_rechecked",
+          "human_status": "pending"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E09",
+      "report_id": "research_AP202605101822123797",
+      "source_title": "北交所化工专题报告：AI算力散热革命-关注北交所液冷产业链，三祥科技/利通科技/科隆新材等软管标的",
+      "source_url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202605101822123797",
+      "published_at": "2026-05-10",
+      "manifest_downloaded_at": "2026-05-15T23:13:06+08:00",
+      "applicable_time": "报告发表时的机制或行业描述",
+      "quote": "通过CDU 内部的板式换热器 将吸收的热量传递给一次侧冷却液",
+      "quote_sha256": "4b9f7158a2f91312dfa220847f3934884334432bb330db51fafd947298929a0a",
+      "local_excerpt_refs": [
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 5,
+          "case_id": "pilot_005",
+          "source_index": 0,
+          "source_id": "cdu_mechanism",
+          "quote_index": 0,
+          "char_start": 100,
+          "char_end": 130,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        }
+      ],
+      "reported_pdf_path": "data/raw_pdfs/research/AI算力产业链研报_03_开源证券_20260510_北交所化工专题报告：AI算力散热革命-关注北交所液冷产业链，三祥科技_利.pdf",
+      "reported_pdf_page": 6,
+      "reported_section": "图4：单相浸没液冷系统原理图",
+      "reported_context": "研报第6页转述《中兴通讯液冷技术白皮书》的单相浸没系统，不泛化为所有两相系统的流程。",
+      "reported_pdf_sha256": "7ea5f3c5690041193bf1b46da7c5ad8b25457d3dd9cd1e639170e89b0c32ba35",
+      "manifest_pdf_sha256": "7ea5f3c5690041193bf1b46da7c5ad8b25457d3dd9cd1e639170e89b0c32ba35",
+      "reported_chunks": {
+        "chunk_82b0ddc84ec90fb5": "bc80f4fba910fb298706575fb29681c721d237c541e3d2402cffe876e92e29c4"
+      },
+      "actual_original_sha256": null,
+      "available_chunk_ids": [],
+      "actual_original_status": "missing_in_worktree",
+      "locator_status": "historical_pdf_page_unverified",
+      "agent_check": "local_excerpt_only",
+      "human_status": "pending",
+      "agent_check_rounds": [
+        {
+          "round_id": "r02",
+          "checked_at_utc": "2026-11-30T03:43:45.865556+00:00",
+          "record": "docs/hr01/rounds/r02/audit.json",
+          "original_status": "missing_in_worktree",
+          "actual_original_sha256": null,
+          "hash_comparison": "not_performed_missing_file",
+          "physical_page": null,
+          "printed_page": null,
+          "original_context_check": "not_performed_missing_file",
+          "local_excerpt_check": "exact_locator_and_sha256_rechecked",
+          "human_status": "pending"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E10",
+      "report_id": "research_AP202605101822123797",
+      "source_title": "北交所化工专题报告：AI算力散热革命-关注北交所液冷产业链，三祥科技/利通科技/科隆新材等软管标的",
+      "source_url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202605101822123797",
+      "published_at": "2026-05-10",
+      "manifest_downloaded_at": "2026-05-15T23:13:06+08:00",
+      "applicable_time": "报告发表时的机制或行业描述",
+      "quote": "吸热升温后的一次侧冷却液通过外部冷却装置 (如冷却塔)将热量排放到大气环境中,完成整个制冷过程。",
+      "quote_sha256": "c15aea886fffb3db73d42273a0279d455102a951939369ee33776355b39889f6",
+      "local_excerpt_refs": [
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 5,
+          "case_id": "pilot_005",
+          "source_index": 0,
+          "source_id": "cdu_mechanism",
+          "quote_index": 0,
+          "char_start": 131,
+          "char_end": 179,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        }
+      ],
+      "reported_pdf_path": "data/raw_pdfs/research/AI算力产业链研报_03_开源证券_20260510_北交所化工专题报告：AI算力散热革命-关注北交所液冷产业链，三祥科技_利.pdf",
+      "reported_pdf_page": 6,
+      "reported_section": "图4：单相浸没液冷系统原理图",
+      "reported_context": "研报第6页转述《中兴通讯液冷技术白皮书》的单相浸没系统，不泛化为所有两相系统的流程。",
+      "reported_pdf_sha256": "7ea5f3c5690041193bf1b46da7c5ad8b25457d3dd9cd1e639170e89b0c32ba35",
+      "manifest_pdf_sha256": "7ea5f3c5690041193bf1b46da7c5ad8b25457d3dd9cd1e639170e89b0c32ba35",
+      "reported_chunks": {
+        "chunk_82b0ddc84ec90fb5": "bc80f4fba910fb298706575fb29681c721d237c541e3d2402cffe876e92e29c4"
+      },
+      "actual_original_sha256": null,
+      "available_chunk_ids": [],
+      "actual_original_status": "missing_in_worktree",
+      "locator_status": "historical_pdf_page_unverified",
+      "agent_check": "local_excerpt_only",
+      "human_status": "pending",
+      "agent_check_rounds": [
+        {
+          "round_id": "r02",
+          "checked_at_utc": "2026-11-30T03:43:45.865556+00:00",
+          "record": "docs/hr01/rounds/r02/audit.json",
+          "original_status": "missing_in_worktree",
+          "actual_original_sha256": null,
+          "hash_comparison": "not_performed_missing_file",
+          "physical_page": null,
+          "printed_page": null,
+          "original_context_check": "not_performed_missing_file",
+          "local_excerpt_check": "exact_locator_and_sha256_rechecked",
+          "human_status": "pending"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E11",
+      "report_id": "annual_002837_2025",
+      "source_title": "2025年年度报告",
+      "source_url": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002837&announcementId=1225131813&orgId=9900029666&announcementTime=1776700800000",
+      "published_at": "2026-04-21",
+      "manifest_downloaded_at": "2026-05-15T23:11:14+08:00",
+      "applicable_time": "2025报告期/产品披露状态",
+      "quote": "从冷板、快速接头、Manifold、CDU、机柜,到SoluKing 长效液冷工质、管路、冷源等“端到端”的 产品覆盖",
+      "quote_sha256": "b112a797a48979a880aefef6b460bd1137b0c007cff57f3fb227c16ec50f5020",
+      "local_excerpt_refs": [
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 8,
+          "case_id": "pilot_008",
+          "source_index": 0,
+          "source_id": "envicool_cooling",
+          "quote_index": 0,
+          "char_start": 496,
+          "char_end": 555,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        },
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 10,
+          "case_id": "pilot_010",
+          "source_index": 2,
+          "source_id": "envicool_cooling",
+          "quote_index": 0,
+          "char_start": 496,
+          "char_end": 555,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        },
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 17,
+          "case_id": "pilot_017",
+          "source_index": 1,
+          "source_id": "envicool_cooling",
+          "quote_index": 0,
+          "char_start": 496,
+          "char_end": 555,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        },
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 19,
+          "case_id": "pilot_019",
+          "source_index": 0,
+          "source_id": "envicool_cooling",
+          "quote_index": 0,
+          "char_start": 496,
+          "char_end": 555,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        }
+      ],
+      "reported_pdf_path": "data/raw_pdfs/annual/英维克_2025年报.pdf",
+      "reported_pdf_page": 9,
+      "reported_section": "管理层讨论与分析",
+      "reported_context": "同页同时列出风冷与Coolinside全链条液冷；产品存在不等于收入规模或实际零风险。",
+      "reported_pdf_sha256": "2cbfc5dc8a60b01212b68d930fb06d0a25bd74563cd1942bd87161246c3a1472",
+      "manifest_pdf_sha256": "2cbfc5dc8a60b01212b68d930fb06d0a25bd74563cd1942bd87161246c3a1472",
+      "reported_chunks": {
+        "chunk_5d366267d483d22d": "4ddd386cd923eb8b411a7083adfef70f89033d5ee413425d056f83a91641fc30"
+      },
+      "actual_original_sha256": null,
+      "available_chunk_ids": [],
+      "actual_original_status": "missing_in_worktree",
+      "locator_status": "historical_pdf_page_unverified",
+      "agent_check": "local_excerpt_only",
+      "human_status": "pending",
+      "agent_check_rounds": [
+        {
+          "round_id": "r02",
+          "checked_at_utc": "2026-11-30T03:43:45.865556+00:00",
+          "record": "docs/hr01/rounds/r02/audit.json",
+          "original_status": "missing_in_worktree",
+          "actual_original_sha256": null,
+          "hash_comparison": "not_performed_missing_file",
+          "physical_page": null,
+          "printed_page": null,
+          "original_context_check": "not_performed_missing_file",
+          "local_excerpt_check": "exact_locator_and_sha256_rechecked",
+          "human_status": "pending"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E12",
+      "report_id": "annual_301018_2025",
+      "source_title": "2025年年度报告",
+      "source_url": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=301018&announcementId=1225181199&orgId=9900035574&announcementTime=1777219200000",
+      "published_at": "2026-04-27",
+      "manifest_downloaded_at": "2026-05-15T23:11:15+08:00",
+      "applicable_time": "2025报告期/产品披露状态",
+      "quote": "其中液冷系列产品主要有CDU、Manifold、一体化冷源、干冷器、预制化一二次侧管网、液冷门、冷源模块、水力 模块、整装式液冷模块、快速接头、冷板等",
+      "quote_sha256": "7691c957f52ce07cb15242eaae40867860bc18d0de3ea1c7a281cbd05748b9ff",
+      "local_excerpt_refs": [
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 8,
+          "case_id": "pilot_008",
+          "source_index": 1,
+          "source_id": "shenling_cooling",
+          "quote_index": 0,
+          "char_start": 141,
+          "char_end": 216,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        }
+      ],
+      "reported_pdf_path": "data/raw_pdfs/annual/申菱环境_2025年报.pdf",
+      "reported_pdf_page": 10,
+      "reported_section": "管理层讨论与分析",
+      "reported_context": "申菱环境2025年报数据服务板块同时包含液冷、风冷、相变、主机系列，不能将板块收入整体视为液冷收入。",
+      "reported_pdf_sha256": "9f3e0616759471fab100a768b8cb67c7a6188d0287a5a5ab4c932596ac663e81",
+      "manifest_pdf_sha256": "9f3e0616759471fab100a768b8cb67c7a6188d0287a5a5ab4c932596ac663e81",
+      "reported_chunks": {
+        "chunk_b83a9ec0b18d53cb": "2fed2d36e8f544cd9ffb6d5cfd68747bced794115a89cab4ce6ba653adea2683"
+      },
+      "actual_original_sha256": null,
+      "available_chunk_ids": [],
+      "actual_original_status": "missing_in_worktree",
+      "locator_status": "historical_pdf_page_unverified",
+      "agent_check": "local_excerpt_only",
+      "human_status": "pending",
+      "agent_check_rounds": [
+        {
+          "round_id": "r02",
+          "checked_at_utc": "2026-11-30T03:43:45.865556+00:00",
+          "record": "docs/hr01/rounds/r02/audit.json",
+          "original_status": "missing_in_worktree",
+          "actual_original_sha256": null,
+          "hash_comparison": "not_performed_missing_file",
+          "physical_page": null,
+          "printed_page": null,
+          "original_context_check": "not_performed_missing_file",
+          "local_excerpt_check": "exact_locator_and_sha256_rechecked",
+          "human_status": "pending"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E13",
+      "report_id": "annual_000977_2025",
+      "source_title": "2025年年度报告",
+      "source_url": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=000977&announcementId=1225096638&orgId=gssz0000977&announcementTime=1775836800000",
+      "published_at": "2026-04-11",
+      "manifest_downloaded_at": "2026-05-15T23:11:09+08:00",
+      "applicable_time": "2025报告期/产品披露状态",
+      "quote": "浪潮信息是全球领先的IT 基础设施产品、方案和服务提供商,为客户提供云计算、大数据、人工智能等各类创新IT 产品和解决方案。",
+      "quote_sha256": "5b381605c296de018289ab9b098dda0ef82512585f0ba8bd532dfd2156b5fba2",
+      "local_excerpt_refs": [
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 7,
+          "case_id": "pilot_007",
+          "source_index": 0,
+          "source_id": "inspur_business",
+          "quote_index": 0,
+          "char_start": 0,
+          "char_end": 62,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        }
+      ],
+      "reported_pdf_path": "data/raw_pdfs/annual/浪潮信息_2025年报.pdf",
+      "reported_pdf_page": 10,
+      "reported_section": "管理层讨论与分析",
+      "reported_context": "浪潮信息2025年报主要业务，关注算力、算法、数据与互连布局，不采纳宣传排名。",
+      "reported_pdf_sha256": "a292147237341c5918930d25497ec4db92af13b3991b71ecddea2740886931b0",
+      "manifest_pdf_sha256": "a292147237341c5918930d25497ec4db92af13b3991b71ecddea2740886931b0",
+      "reported_chunks": {
+        "chunk_db9fb34943c85efb": "ab67f6b00e66aacb69efddc8cb8e7e50830720939d3f790d40150d9201431994"
+      },
+      "actual_original_sha256": null,
+      "available_chunk_ids": [],
+      "actual_original_status": "missing_in_worktree",
+      "locator_status": "historical_pdf_page_unverified",
+      "agent_check": "local_excerpt_only",
+      "human_status": "pending",
+      "agent_check_rounds": [
+        {
+          "round_id": "r02",
+          "checked_at_utc": "2026-11-30T03:43:45.865556+00:00",
+          "record": "docs/hr01/rounds/r02/audit.json",
+          "original_status": "missing_in_worktree",
+          "actual_original_sha256": null,
+          "hash_comparison": "not_performed_missing_file",
+          "physical_page": null,
+          "printed_page": null,
+          "original_context_check": "not_performed_missing_file",
+          "local_excerpt_check": "exact_locator_and_sha256_rechecked",
+          "human_status": "pending"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E14",
+      "report_id": "annual_601138_2025",
+      "source_title": "富士康工业互联网股份有限公司2025年年度报告",
+      "source_url": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=601138&announcementId=1225004420&orgId=9900036731&announcementTime=1773158400000",
+      "published_at": "2026-03-11",
+      "manifest_downloaded_at": "2026-05-15T23:11:11+08:00",
+      "applicable_time": "2025报告期/产品披露状态",
+      "quote": "公司成功承接多项数据中心 算力基础设施领域的高价值设备订单,业务涵盖AI 机柜服务器及高速网络等关键系 统",
+      "quote_sha256": "ae6e0926b9f7c56ccf2c8a415e50004c7f820cd7385180d189212ad9b97aac9f",
+      "local_excerpt_refs": [
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 7,
+          "case_id": "pilot_007",
+          "source_index": 1,
+          "source_id": "fii_business",
+          "quote_index": 0,
+          "char_start": 139,
+          "char_end": 192,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        },
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 20,
+          "case_id": "pilot_020",
+          "source_index": 0,
+          "source_id": "fii_business",
+          "quote_index": 0,
+          "char_start": 139,
+          "char_end": 192,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        }
+      ],
+      "reported_pdf_path": "data/raw_pdfs/annual/工业富联_2025年报.pdf",
+      "reported_pdf_page": 2,
+      "reported_section": "开启AI 驱动的全新增长周期",
+      "reported_context": "工业富联2025年报致股东信，AI机柜服务器、高速网络及系统整合能力；订单未公开细节不能从概述还原。",
+      "reported_pdf_sha256": "21939eda6d98778d2e5bf54cccf82f86d5dd7a127c2a86706bc78d075b19b567",
+      "manifest_pdf_sha256": "21939eda6d98778d2e5bf54cccf82f86d5dd7a127c2a86706bc78d075b19b567",
+      "reported_chunks": {
+        "chunk_64e188288463d5f6": "2bdc62da9ad5db7c0996352e3960b81f979ca4cd063a6ccecef2e4da1f4b32a3"
+      },
+      "actual_original_sha256": null,
+      "available_chunk_ids": [],
+      "actual_original_status": "missing_in_worktree",
+      "locator_status": "historical_pdf_page_unverified",
+      "agent_check": "local_excerpt_only",
+      "human_status": "pending",
+      "agent_check_rounds": [
+        {
+          "round_id": "r02",
+          "checked_at_utc": "2026-11-30T03:43:45.865556+00:00",
+          "record": "docs/hr01/rounds/r02/audit.json",
+          "original_status": "missing_in_worktree",
+          "actual_original_sha256": null,
+          "hash_comparison": "not_performed_missing_file",
+          "physical_page": null,
+          "printed_page": null,
+          "original_context_check": "not_performed_missing_file",
+          "local_excerpt_check": "exact_locator_and_sha256_rechecked",
+          "human_status": "pending"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E15",
+      "report_id": "annual_002837_2025",
+      "source_title": "2025年年度报告",
+      "source_url": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002837&announcementId=1225131813&orgId=9900029666&announcementTime=1776700800000",
+      "published_at": "2026-04-21",
+      "manifest_downloaded_at": "2026-05-15T23:11:14+08:00",
+      "applicable_time": "2025报告期/产品披露状态",
+      "quote": "在算力设备以及数据中心机房的高热密度趋势和高能效散热要求的双重推动下,液冷技术加速导入。",
+      "quote_sha256": "0cc20466490c87e0c62a3b9caf7d2b5d2e26afad6bfb2780dc0ae009184ef00a",
+      "local_excerpt_refs": [
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 8,
+          "case_id": "pilot_008",
+          "source_index": 0,
+          "source_id": "envicool_cooling",
+          "quote_index": 0,
+          "char_start": 323,
+          "char_end": 367,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        },
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 10,
+          "case_id": "pilot_010",
+          "source_index": 2,
+          "source_id": "envicool_cooling",
+          "quote_index": 0,
+          "char_start": 323,
+          "char_end": 367,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        },
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 17,
+          "case_id": "pilot_017",
+          "source_index": 1,
+          "source_id": "envicool_cooling",
+          "quote_index": 0,
+          "char_start": 323,
+          "char_end": 367,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        },
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 19,
+          "case_id": "pilot_019",
+          "source_index": 0,
+          "source_id": "envicool_cooling",
+          "quote_index": 0,
+          "char_start": 323,
+          "char_end": 367,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        }
+      ],
+      "reported_pdf_path": "data/raw_pdfs/annual/英维克_2025年报.pdf",
+      "reported_pdf_page": 9,
+      "reported_section": "管理层讨论与分析",
+      "reported_context": "同页同时列出风冷与Coolinside全链条液冷；产品存在不等于收入规模或实际零风险。",
+      "reported_pdf_sha256": "2cbfc5dc8a60b01212b68d930fb06d0a25bd74563cd1942bd87161246c3a1472",
+      "manifest_pdf_sha256": "2cbfc5dc8a60b01212b68d930fb06d0a25bd74563cd1942bd87161246c3a1472",
+      "reported_chunks": {
+        "chunk_5d366267d483d22d": "4ddd386cd923eb8b411a7083adfef70f89033d5ee413425d056f83a91641fc30"
+      },
+      "actual_original_sha256": null,
+      "available_chunk_ids": [],
+      "actual_original_status": "missing_in_worktree",
+      "locator_status": "historical_pdf_page_unverified",
+      "agent_check": "local_excerpt_only",
+      "human_status": "pending",
+      "agent_check_rounds": [
+        {
+          "round_id": "r02",
+          "checked_at_utc": "2026-11-30T03:43:45.865556+00:00",
+          "record": "docs/hr01/rounds/r02/audit.json",
+          "original_status": "missing_in_worktree",
+          "actual_original_sha256": null,
+          "hash_comparison": "not_performed_missing_file",
+          "physical_page": null,
+          "printed_page": null,
+          "original_context_check": "not_performed_missing_file",
+          "local_excerpt_check": "exact_locator_and_sha256_rechecked",
+          "human_status": "pending"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E16",
+      "report_id": "annual_000977_2025",
+      "source_title": "2025年年度报告",
+      "source_url": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=000977&announcementId=1225096638&orgId=gssz0000977&announcementTime=1775836800000",
+      "published_at": "2026-04-11",
+      "manifest_downloaded_at": "2026-05-15T23:11:09+08:00",
+      "applicable_time": "2025报告期/产品披露状态",
+      "quote": "公司从部件、整机到数据中心,持续进行液冷产品创新,包含全液冷冷板服务器、全液冷机柜、兆瓦级冷量分配单元、 液冷智算算力仓、兆瓦级两相液冷整机柜等",
+      "quote_sha256": "0ac709ee7b9c48f73cb89d74649897ae23c895b646e19359cb2202c2140dc0b0",
+      "local_excerpt_refs": [
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 10,
+          "case_id": "pilot_010",
+          "source_index": 1,
+          "source_id": "inspur_cooling",
+          "quote_index": 0,
+          "char_start": 106,
+          "char_end": 178,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        }
+      ],
+      "reported_pdf_path": "data/raw_pdfs/annual/浪潮信息_2025年报.pdf",
+      "reported_pdf_page": 11,
+      "reported_section": "全面布局液冷，推进算力绿色发展",
+      "reported_context": "浪潮信息2025年报：液冷部件、服务器、机柜和数据中心整体方案。公司宣称的市场排名不是本题必答事实。",
+      "reported_pdf_sha256": "a292147237341c5918930d25497ec4db92af13b3991b71ecddea2740886931b0",
+      "manifest_pdf_sha256": "a292147237341c5918930d25497ec4db92af13b3991b71ecddea2740886931b0",
+      "reported_chunks": {
+        "chunk_91816d078682131e": "a4762a38c0ce00ed0856c61859fa84130ac7c53811043034f0c1b98e3c5e4208"
+      },
+      "actual_original_sha256": null,
+      "available_chunk_ids": [],
+      "actual_original_status": "missing_in_worktree",
+      "locator_status": "historical_pdf_page_unverified",
+      "agent_check": "local_excerpt_only",
+      "human_status": "pending",
+      "agent_check_rounds": [
+        {
+          "round_id": "r02",
+          "checked_at_utc": "2026-11-30T03:43:45.865556+00:00",
+          "record": "docs/hr01/rounds/r02/audit.json",
+          "original_status": "missing_in_worktree",
+          "actual_original_sha256": null,
+          "hash_comparison": "not_performed_missing_file",
+          "physical_page": null,
+          "printed_page": null,
+          "original_context_check": "not_performed_missing_file",
+          "local_excerpt_check": "exact_locator_and_sha256_rechecked",
+          "human_status": "pending"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E17",
+      "report_id": "industry_caict_green_compute_2025",
+      "source_title": "绿色算力发展研究报告（2025年）",
+      "source_url": "https://gma.caict.ac.cn/plat/news/full-collection-of-blue-books-and-report-published-by-caict-in-2025",
+      "published_at": "2025-07",
+      "manifest_downloaded_at": "2026-05-17T22:15:29+08:00",
+      "applicable_time": "报告发表时的机制或行业描述",
+      "quote": "随着全国数据中心 单机柜功率密度突破30kW,传统风冷已难以满足散热需求,液冷技 术迎来爆发,成为数据中心和智算中心的主流制冷方式之一。",
+      "quote_sha256": "6c754c234f9488088c98b81dc2e7c0d8bcd067f01099f7a14fc924e708c2d265",
+      "local_excerpt_refs": [
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 10,
+          "case_id": "pilot_010",
+          "source_index": 0,
+          "source_id": "caict_liquid_driver",
+          "quote_index": 0,
+          "char_start": 20,
+          "char_end": 88,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        }
+      ],
+      "reported_pdf_path": "data/raw_pdfs/industry/AI算力行业知识_2025_绿色算力发展研究报告（2025年）.pdf",
+      "reported_pdf_page": 32,
+      "reported_section": "设计：多种绿色节能技术广泛应用于算力载体建",
+      "reported_context": "信通院报告的行业机制与具体案例；30kW是文中讨论背景，不应解释为适用于所有机柜的硬性切换阈值。",
+      "reported_pdf_sha256": "59947f86430a799f8fd7aaab79387bc96aad825fa7a7c9e480bc7954feb20e88",
+      "manifest_pdf_sha256": "59947f86430a799f8fd7aaab79387bc96aad825fa7a7c9e480bc7954feb20e88",
+      "reported_chunks": {
+        "chunk_35a2581347b4476d": "f778875313db05c3be179e5401eb6da43ecc0a44dec1214d6af4db5996efb046"
+      },
+      "actual_original_sha256": null,
+      "available_chunk_ids": [],
+      "actual_original_status": "missing_in_worktree",
+      "locator_status": "historical_pdf_page_unverified",
+      "agent_check": "local_excerpt_only",
+      "human_status": "pending",
+      "agent_check_rounds": [
+        {
+          "round_id": "r02",
+          "checked_at_utc": "2026-11-30T03:43:45.865556+00:00",
+          "record": "docs/hr01/rounds/r02/audit.json",
+          "original_status": "missing_in_worktree",
+          "actual_original_sha256": null,
+          "hash_comparison": "not_performed_missing_file",
+          "physical_page": null,
+          "printed_page": null,
+          "original_context_check": "not_performed_missing_file",
+          "local_excerpt_check": "exact_locator_and_sha256_rechecked",
+          "human_status": "pending"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E18",
+      "report_id": "annual_300308_2025",
+      "source_title": "2025年年度报告",
+      "source_url": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300308&announcementId=1225056459&orgId=9900022016&announcementTime=1774886400000",
+      "published_at": "2026-03-31",
+      "manifest_downloaded_at": "2026-05-15T23:11:12+08:00",
+      "applicable_time": "2025报告期/产品披露状态",
+      "quote": "光通 信收 发模 块 2,806 万只 2,376 万只 2,109 万只 37,456,518,745.90 42.61% 2,088 万只 1,536 万只 1,459 万只 22,885,756,727.93 34.65%",
+      "quote_sha256": "84314848cdb80384939441d5ff29322d368035049c5f7c48557a763c3349f02e",
+      "local_excerpt_refs": [
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 12,
+          "case_id": "pilot_012",
+          "source_index": 0,
+          "source_id": "innolight_module_financials",
+          "quote_index": 0,
+          "char_start": 68,
+          "char_end": 182,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        }
+      ],
+      "reported_pdf_path": "data/raw_pdfs/annual/中际旭创_2025年报.pdf",
+      "reported_pdf_page": 13,
+      "reported_section": "公司生产经营和投资项目情况",
+      "reported_context": "2025年报本报告期为2025年，上年同期为2024年；本表为光通信收发模块产品口径，不是AI业务总收入。金额单位结合财务披露为人民币元。",
+      "reported_pdf_sha256": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+      "manifest_pdf_sha256": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+      "reported_chunks": {
+        "chunk_0d2068a3bb74f093": "05078485ae923fc4ca422047513479ca07ac773578eec9082b53aa0bb372f7b3"
+      },
+      "actual_original_sha256": null,
+      "available_chunk_ids": [],
+      "actual_original_status": "missing_in_worktree",
+      "locator_status": "historical_pdf_page_unverified",
+      "agent_check": "local_excerpt_only",
+      "human_status": "pending",
+      "agent_check_rounds": [
+        {
+          "round_id": "r02",
+          "checked_at_utc": "2026-11-30T03:43:45.865556+00:00",
+          "record": "docs/hr01/rounds/r02/audit.json",
+          "original_status": "missing_in_worktree",
+          "actual_original_sha256": null,
+          "hash_comparison": "not_performed_missing_file",
+          "physical_page": null,
+          "printed_page": null,
+          "original_context_check": "not_performed_missing_file",
+          "local_excerpt_check": "exact_locator_and_sha256_rechecked",
+          "human_status": "pending"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E19",
+      "report_id": "annual_300308_2025",
+      "source_title": "2025年年度报告",
+      "source_url": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300308&announcementId=1225056459&orgId=9900022016&announcementTime=1774886400000",
+      "published_at": "2026-03-31",
+      "manifest_downloaded_at": "2026-05-15T23:11:12+08:00",
+      "applicable_time": "2025报告期/产品披露状态",
+      "quote": "元、万元 指 人民币元、万元 报告期、本报告期 指 2025 年1 月1 日至2025 年12 月31 日 上年同期 指 2024 年1 月1 日至2024 年12 月31 日",
+      "quote_sha256": "57139dea5d05df3d8d38eace16989beb03bb60fbe22556851847f11f3db269af",
+      "local_excerpt_refs": [
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 12,
+          "case_id": "pilot_012",
+          "source_index": 1,
+          "source_id": "innolight_definitions",
+          "quote_index": 0,
+          "char_start": 0,
+          "char_end": 88,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        },
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 16,
+          "case_id": "pilot_016",
+          "source_index": 1,
+          "source_id": "innolight_definitions",
+          "quote_index": 0,
+          "char_start": 0,
+          "char_end": 88,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        }
+      ],
+      "reported_pdf_path": "data/raw_pdfs/annual/中际旭创_2025年报.pdf",
+      "reported_pdf_page": 5,
+      "reported_section": "释 义",
+      "reported_context": "年报释义对人民币单位、报告期2025年和上年同期2024年作明确界定；作为财务表核对上下文，不额外要求单独检索命中。",
+      "reported_pdf_sha256": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+      "manifest_pdf_sha256": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+      "reported_chunks": {
+        "chunk_aad2c4491ed3a515": "f11abd3ce347f82fb3ed47a63b301ed1265f34cf24cffce5c6b9e538930c1123"
+      },
+      "actual_original_sha256": null,
+      "available_chunk_ids": [],
+      "actual_original_status": "missing_in_worktree",
+      "locator_status": "historical_pdf_page_unverified",
+      "agent_check": "local_excerpt_only",
+      "human_status": "pending",
+      "agent_check_rounds": [
+        {
+          "round_id": "r02",
+          "checked_at_utc": "2026-11-30T03:43:45.865556+00:00",
+          "record": "docs/hr01/rounds/r02/audit.json",
+          "original_status": "missing_in_worktree",
+          "actual_original_sha256": null,
+          "hash_comparison": "not_performed_missing_file",
+          "physical_page": null,
+          "printed_page": null,
+          "original_context_check": "not_performed_missing_file",
+          "local_excerpt_check": "exact_locator_and_sha256_rechecked",
+          "human_status": "pending"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E20",
+      "report_id": "annual_002837_2025",
+      "source_title": "2025年年度报告",
+      "source_url": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002837&announcementId=1225131813&orgId=9900029666&announcementTime=1776700800000",
+      "published_at": "2026-04-21",
+      "manifest_downloaded_at": "2026-05-15T23:11:14+08:00",
+      "applicable_time": "2025报告期/产品披露状态",
+      "quote": "分产品 机房温控节能产品 3,448,477,492.62 56.83% 2,440,951,426.94 53.19% 41.28%",
+      "quote_sha256": "ca2a7ac028a51d90aaf37b5b46404d8b5a38648b3d9695f342baf2b5709eb4eb",
+      "local_excerpt_refs": [
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 17,
+          "case_id": "pilot_017",
+          "source_index": 0,
+          "source_id": "envicool_revenue",
+          "quote_index": 0,
+          "char_start": 195,
+          "char_end": 262,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        }
+      ],
+      "reported_pdf_path": "data/raw_pdfs/annual/英维克_2025年报.pdf",
+      "reported_pdf_page": 15,
+      "reported_section": "单位：元",
+      "reported_context": "2025与2024分列，单位元；机房温控节能产品收入不等于液冷收入；不主张整份年报或所有公开材料都没有另行披露。",
+      "reported_pdf_sha256": "2cbfc5dc8a60b01212b68d930fb06d0a25bd74563cd1942bd87161246c3a1472",
+      "manifest_pdf_sha256": "2cbfc5dc8a60b01212b68d930fb06d0a25bd74563cd1942bd87161246c3a1472",
+      "reported_chunks": {
+        "chunk_f2f1b23f2e91b724": "dd047422676cc66369ec2fe53ea512345b2735c22d178b81397cf86114824752"
+      },
+      "actual_original_sha256": null,
+      "available_chunk_ids": [],
+      "actual_original_status": "missing_in_worktree",
+      "locator_status": "historical_pdf_page_unverified",
+      "agent_check": "local_excerpt_only",
+      "human_status": "pending",
+      "agent_check_rounds": [
+        {
+          "round_id": "r02",
+          "checked_at_utc": "2026-11-30T03:43:45.865556+00:00",
+          "record": "docs/hr01/rounds/r02/audit.json",
+          "original_status": "missing_in_worktree",
+          "actual_original_sha256": null,
+          "hash_comparison": "not_performed_missing_file",
+          "physical_page": null,
+          "printed_page": null,
+          "original_context_check": "not_performed_missing_file",
+          "local_excerpt_check": "exact_locator_and_sha256_rechecked",
+          "human_status": "pending"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E21",
+      "report_id": "annual_002837_2025",
+      "source_title": "2025年年度报告",
+      "source_url": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002837&announcementId=1225131813&orgId=9900029666&announcementTime=1776700800000",
+      "published_at": "2026-04-21",
+      "manifest_downloaded_at": "2026-05-15T23:11:14+08:00",
+      "applicable_time": "2025报告期/产品披露状态",
+      "quote": "数据中心的风冷解决方案包括CyberMate 机房专用空调&实验室专用空调",
+      "quote_sha256": "329e3dd063491fa13a205966dcf34b7f07f2b915b023813a610709b9a98e4c06",
+      "local_excerpt_refs": [
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 8,
+          "case_id": "pilot_008",
+          "source_index": 0,
+          "source_id": "envicool_cooling",
+          "quote_index": 0,
+          "char_start": 0,
+          "char_end": 37,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        },
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 10,
+          "case_id": "pilot_010",
+          "source_index": 2,
+          "source_id": "envicool_cooling",
+          "quote_index": 0,
+          "char_start": 0,
+          "char_end": 37,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        },
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 17,
+          "case_id": "pilot_017",
+          "source_index": 1,
+          "source_id": "envicool_cooling",
+          "quote_index": 0,
+          "char_start": 0,
+          "char_end": 37,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        },
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 19,
+          "case_id": "pilot_019",
+          "source_index": 0,
+          "source_id": "envicool_cooling",
+          "quote_index": 0,
+          "char_start": 0,
+          "char_end": 37,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        }
+      ],
+      "reported_pdf_path": "data/raw_pdfs/annual/英维克_2025年报.pdf",
+      "reported_pdf_page": 9,
+      "reported_section": "管理层讨论与分析",
+      "reported_context": "同页同时列出风冷与Coolinside全链条液冷；产品存在不等于收入规模或实际零风险。",
+      "reported_pdf_sha256": "2cbfc5dc8a60b01212b68d930fb06d0a25bd74563cd1942bd87161246c3a1472",
+      "manifest_pdf_sha256": "2cbfc5dc8a60b01212b68d930fb06d0a25bd74563cd1942bd87161246c3a1472",
+      "reported_chunks": {
+        "chunk_5d366267d483d22d": "4ddd386cd923eb8b411a7083adfef70f89033d5ee413425d056f83a91641fc30"
+      },
+      "actual_original_sha256": null,
+      "available_chunk_ids": [],
+      "actual_original_status": "missing_in_worktree",
+      "locator_status": "historical_pdf_page_unverified",
+      "agent_check": "local_excerpt_only",
+      "human_status": "pending",
+      "agent_check_rounds": [
+        {
+          "round_id": "r02",
+          "checked_at_utc": "2026-11-30T03:43:45.865556+00:00",
+          "record": "docs/hr01/rounds/r02/audit.json",
+          "original_status": "missing_in_worktree",
+          "actual_original_sha256": null,
+          "hash_comparison": "not_performed_missing_file",
+          "physical_page": null,
+          "printed_page": null,
+          "original_context_check": "not_performed_missing_file",
+          "local_excerpt_check": "exact_locator_and_sha256_rechecked",
+          "human_status": "pending"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E22",
+      "report_id": "annual_300308_2025",
+      "source_title": "2025年年度报告",
+      "source_url": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300308&announcementId=1225056459&orgId=9900022016&announcementTime=1774886400000",
+      "published_at": "2026-03-31",
+      "manifest_downloaded_at": "2026-05-15T23:11:12+08:00",
+      "applicable_time": "2025报告期/产品披露状态",
+      "quote": "客户1 其他 720,000 1,955,560,000.00 5.10% 否",
+      "quote_sha256": "4f60c380ed86f5dcce26a4958cacfa698c5ba2e6fbf90f2f829bb652fc47f7ea",
+      "local_excerpt_refs": [
+        {
+          "path": "data/eval/benchmark_v2_dev.jsonl",
+          "line": 16,
+          "case_id": "pilot_016",
+          "source_index": 0,
+          "source_id": "innolight_anonymous_orders",
+          "quote_index": 0,
+          "char_start": 74,
+          "char_end": 113,
+          "file_sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a"
+        }
+      ],
+      "reported_pdf_path": "data/raw_pdfs/annual/中际旭创_2025年报.pdf",
+      "reported_pdf_page": 13,
+      "reported_section": "适用 □不适用",
+      "reported_context": "此表仅以客户1至客户5匿名披露，未在本表提供客户实名映射。金额是订单金额，不是当期收入。",
+      "reported_pdf_sha256": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+      "manifest_pdf_sha256": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+      "reported_chunks": {
+        "chunk_4421dbbad21388f2": "ef6e6d75444a018f5d02468a5868de965615d34e961d51f59c1cde02f310da64"
+      },
+      "actual_original_sha256": null,
+      "available_chunk_ids": [],
+      "actual_original_status": "missing_in_worktree",
+      "locator_status": "historical_pdf_page_unverified",
+      "agent_check": "local_excerpt_only",
+      "human_status": "pending",
+      "agent_check_rounds": [
+        {
+          "round_id": "r02",
+          "checked_at_utc": "2026-11-30T03:43:45.865556+00:00",
+          "record": "docs/hr01/rounds/r02/audit.json",
+          "original_status": "missing_in_worktree",
+          "actual_original_sha256": null,
+          "hash_comparison": "not_performed_missing_file",
+          "physical_page": null,
+          "printed_page": null,
+          "original_context_check": "not_performed_missing_file",
+          "local_excerpt_check": "exact_locator_and_sha256_rechecked",
+          "human_status": "pending"
+        }
+      ]
+    }
+  ]
+}

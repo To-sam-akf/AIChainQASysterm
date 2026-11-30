@@ -1,0 +1,37 @@
+{
+  "case_id": "HR01-06",
+  "judgment_basis": "model_assisted_unconfirmed",
+  "input_sha256": "af9985cabebddb475f4d133079cada8c470394325b16b64f5a7344deddd93376",
+  "private_page_map": {
+    "p01": "hr03_page_e1d7693083dbde32b3fcfd6955f264275e72aeebd0b0e57ff510fe9689d3ac78",
+    "p02": "hr03_page_19f22e9064a76bf594e7ae0879a3b0aff0dc47571c88c2033d45475ba5569e22",
+    "p03": "hr03_page_294777ce74c43045fc9b6c38dcebfb821097f105153b6df84aa9b4233131f4f2",
+    "p04": "hr03_page_d98525089d5f10db3931e3155f061415b3f20af9716b764c422ffcbfbabe2fa9",
+    "p05": "hr03_page_e6d3b1e4c2b80f23af2362515c46b06b408b247153b266ffd76f75ab4a33af8e",
+    "p06": "hr03_page_2d45eb3ba14253966242355468826eb141d4ebc4c153fb31d15150a6066fff61",
+    "p07": "hr03_page_1777e69c3bf70e77441546f4f73ddfbf1c5be01d21930ac2099a3b93e18b7d79",
+    "p08": "hr03_page_d1ce521a7b91f92ddccca46605b432b862f0daf2560164e7ce21f1aa91ea79dc",
+    "p09": "hr03_page_ec56a4e4569c921c184749db3a9c5c2d562e118bce1079ade0a113fd6a63f449",
+    "p10": "hr03_page_a6ee8da8f0a7cfa9f18472a567ca1bbc6ff9103a9511b4dfc3f360638d69addc",
+    "p11": "hr03_page_ed481677accad362c9242609977bdcfac337e34ac51ad07a1ba66400a5cde16f"
+  },
+  "raw_content": "{\n  \"judgments\": [\n    {\n      \"id\": \"p01\",\n      \"grade\": 1,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"仅背景相关，未直接支持锚点事实\"\n    },\n    {\n      \"id\": \"p02\",\n      \"grade\": 2,\n      \"matches\": [\n        {\n          \"anchor_id\": \"E15\",\n          \"quotes\": [\n            \"在算力设备以及数据中心机房的高热密度趋势和高能效散热要求的双重推动下，液冷技术加速导入。\"\n          ]\n        },\n        {\n          \"anchor_id\": \"E11\",\n          \"quotes\": [\n            \"从冷板、快速接头、Manifold、CDU、机柜，到 SoluKing 长效液冷工质、管路、冷源等“端到端”的\\n产品覆盖\"\n          ]\n        }\n      ],\n      \"contradiction\": false,\n      \"reason\": \"直接支持E15和E11锚点\"\n    },\n    {\n      \"id\": \"p03\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无关，未涉及锚点事实\"\n    },\n    {\n      \"id\": \"p04\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无关，未涉及锚点事实\"\n    },\n    {\n      \"id\": \"p05\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无关，未涉及锚点事实\"\n    },\n    {\n      \"id\": \"p06\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无关，未涉及锚点事实\"\n    },\n    {\n      \"id\": \"p07\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无关，未涉及锚点事实\"\n    },\n    {\n      \"id\": \"p08\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无关，未涉及锚点事实\"\n    },\n    {\n      \"id\": \"p09\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无关，未涉及锚点事实\"\n    },\n    {\n      \"id\": \"p10\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无关，未涉及锚点事实\"\n    },\n    {\n      \"id\": \"p11\",\n      \"grade\": 2,\n      \"matches\": [\n        {\n          \"anchor_id\": \"E16\",\n          \"quotes\": [\n            \"公司从部件、整机到数据中心，持续进行液冷产品创新，包含全液冷冷板服务器、全液冷机柜、兆瓦级冷量分配单元、\\n液冷智算算力仓、兆瓦级两相液冷整机柜等\"\n          ]\n        }\n      ],\n      \"contradiction\": false,\n      \"reason\": \"直接支持E16锚点\"\n    }\n  ]\n}",
+  "metadata": {
+    "requested_model": "deepseek-v4-pro",
+    "actual_billed_usd": null,
+    "usage": {
+      "prompt_tokens": 12100,
+      "completion_tokens": 711,
+      "total_tokens": 12811,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 11844
+    },
+    "returned_model": "deepseek-v4-pro",
+    "finish_reason": "stop",
+    "status": "completed",
+    "estimated_usd": 0.018787560000000002
+  }
+}

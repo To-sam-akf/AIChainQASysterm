@@ -1,0 +1,41 @@
+{
+  "case_id": "HR01-05",
+  "judgment_basis": "model_assisted_unconfirmed",
+  "input_sha256": "90b9cf4a16eec444e17cb599063e65ba708880e242b3a04524d597cbb9207fb7",
+  "private_page_map": {
+    "p01": "hr03_page_214e47ea1509a143a5b6e2cc3a202721fe4a1d8cd46aa6f1410af66602b6f912",
+    "p02": "hr03_page_ecbccd7c485f7217775f5127777fe3304d595cca2e6f88b5a14067d5c606850d",
+    "p03": "hr03_page_c9c3232f42d35d1a5c8a3e59d4dc01d2917766657d1e320117e8eb00ab8612e4",
+    "p04": "hr03_page_a5e92937ee01e225a4ae1fd29e8575eb2951eefd7e3c90daf71f9db4f9ad97a3",
+    "p05": "hr03_page_9cd07369418446bb2d1ae4f2efd1f0e8dc634d826191af5e162996beb097ade4",
+    "p06": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+    "p07": "hr03_page_df02cc0014208054d10a928e9d1c4cac3c4b80957f9989e0496cd7ca8c7b9c11",
+    "p08": "hr03_page_ed481677accad362c9242609977bdcfac337e34ac51ad07a1ba66400a5cde16f",
+    "p09": "hr03_page_f90d71e99a2e3233a1f0c79b87550c25b948963e768c267f77841cad7b8242b0",
+    "p10": "hr03_page_0b866f02b53e90cf4da0410902ad3ced3182ff4c0d3fb51c72049f5593b2a372",
+    "p11": "hr03_page_9f0670377846fa19f84e19100402a7ee5a1335a20e291e4af87f59ad9e28c222",
+    "p12": "hr03_page_e1d7693083dbde32b3fcfd6955f264275e72aeebd0b0e57ff510fe9689d3ac78",
+    "p13": "hr03_page_08489722a272ff5c95bf6239c71bb2b6734fc3d5468eb199f35a6ffe0e1a3243",
+    "p14": "hr03_page_77553126a4ee56bae2750e32cdfc63bb9aafbee33fcfde66fb8ee2d5c63a5c11",
+    "p15": "hr03_page_5d8dc3f5110b44438c970e05e1f9d287555ddd5a4108de6ea312b8c391d8a46c"
+  },
+  "raw_content": "{\n  \"judgments\": [\n    {\n      \"id\": \"p01\",\n      \"grade\": 1,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"仅背景相关，未直接支持锚点\"\n    },\n    {\n      \"id\": \"p02\",\n      \"grade\": 1,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"仅背景相关，未直接支持锚点\"\n    },\n    {\n      \"id\": \"p03\",\n      \"grade\": 1,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"仅背景相关，未直接支持锚点\"\n    },\n    {\n      \"id\": \"p04\",\n      \"grade\": 1,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"仅背景相关，未直接支持锚点\"\n    },\n    {\n      \"id\": \"p05\",\n      \"grade\": 1,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"仅背景相关，未直接支持锚点\"\n    },\n    {\n      \"id\": \"p06\",\n      \"grade\": 1,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"仅背景相关，未直接支持锚点\"\n    },\n    {\n      \"id\": \"p07\",\n      \"grade\": 2,\n      \"matches\": [\n        {\n          \"anchor_id\": \"E14\",\n          \"quotes\": [\n            \"公司成功承接多项数据中心\\n算力基础设施领域的高价值设备订单，业务涵盖 AI 机柜服务器及高速网络等关键系\\n统\"\n          ]\n        }\n      ],\n      \"contradiction\": false,\n      \"reason\": \"直接支持E14锚点\"\n    },\n    {\n      \"id\": \"p08\",\n      \"grade\": 1,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"仅背景相关，未直接支持锚点\"\n    },\n    {\n      \"id\": \"p09\",\n      \"grade\": 1,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"仅背景相关，未直接支持锚点\"\n    },\n    {\n      \"id\": \"p10\",\n      \"grade\": 2,\n      \"matches\": [\n        {\n          \"anchor_id\": \"E13\",\n          \"quotes\": [\n            \"浪潮信息是全球领先的 IT 基础设施产品、方案和服务提供商，为客户提供云计算、大数据、人工智能等各类创新 IT\\n产品和解决方案。\"\n          ]\n        }\n      ],\n      \"contradiction\": false,\n      \"reason\": \"直接支持E13锚点\"\n    },\n    {\n      \"id\": \"p11\",\n      \"grade\": 1,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"仅背景相关，未直接支持锚点\"\n    },\n    {\n      \"id\": \"p12\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"主体不符，与锚点无关\"\n    },\n    {\n      \"id\": \"p13\",\n      \"grade\": 1,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"仅背景相关，未直接支持锚点\"\n    },\n    {\n      \"id\": \"p14\",\n      \"grade\": 1,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"仅背景相关，未直接支持锚点\"\n    },\n    {\n      \"id\": \"p15\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"审计报告内容，与锚点无关\"\n    }\n  ]\n}",
+  "metadata": {
+    "requested_model": "deepseek-v4-pro",
+    "actual_billed_usd": null,
+    "usage": {
+      "prompt_tokens": 13159,
+      "completion_tokens": 817,
+      "total_tokens": 13976,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 12903
+    },
+    "returned_model": "deepseek-v4-pro",
+    "finish_reason": "stop",
+    "status": "completed",
+    "estimated_usd": 0.0206052
+  }
+}

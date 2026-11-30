@@ -1,0 +1,245 @@
+{
+  "round": "HR03-r02",
+  "scope": "offline repair/regression checks; no paid model, no hosted embedding, no shared database, no remote HTTP",
+  "artifact_manifest_r02_sha256": "4ab47351e617a8d5d98fa9a27cc9250bbbfef45f2adeb69c0e0fb2ca6436c4a4",
+  "records": [
+    {
+      "name": "pwd",
+      "argv": [
+        "pwd"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T06:45:15.932488+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/rounds/r02/logs/pwd.json"
+    },
+    {
+      "name": "git-status",
+      "argv": [
+        "git",
+        "status",
+        "--short",
+        "--branch"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T06:45:15.933591+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/rounds/r02/logs/git-status.json"
+    },
+    {
+      "name": "git-head",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T06:45:15.937633+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/rounds/r02/logs/git-head.json"
+    },
+    {
+      "name": "init-status",
+      "argv": [
+        "./docs/project-tracking/init.sh",
+        "status"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T06:45:15.939057+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/rounds/r02/logs/init-status.json"
+    },
+    {
+      "name": "runtime-tests",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_hybrid_runtime.py",
+        "-v"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T06:45:15.947466+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/rounds/r02/logs/runtime-tests.json"
+    },
+    {
+      "name": "runtime-r02-tests",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_hybrid_runtime_r02.py",
+        "-v"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T06:45:16.216535+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/rounds/r02/logs/runtime-r02-tests.json"
+    },
+    {
+      "name": "evaluation-tests",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_hybrid_eval.py",
+        "-v"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T06:45:16.294296+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/rounds/r02/logs/evaluation-tests.json"
+    },
+    {
+      "name": "gate-functions",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import runpy; ns=runpy.run_path('tests/test_task_gate.py'); fs=sorted((n,f) for n,f in ns.items() if n.startswith('test_') and callable(f)); [(f(),print('PASS',n)) for n,f in fs]; print('plain gate functions:',len(fs),'(not pytest)')"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T06:45:16.630590+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/rounds/r02/logs/gate-functions.json"
+    },
+    {
+      "name": "task-gate",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/project-tracking/task_gate.py"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T06:45:16.675434+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/rounds/r02/logs/task-gate.json"
+    },
+    {
+      "name": "hr01-current",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/hr01/validate.py"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T06:45:16.694988+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/rounds/r02/logs/hr01-current.json"
+    },
+    {
+      "name": "hr02-historical-seal",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/hr02/verify.py"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T06:45:16.819601+00:00",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "interpretation": "expected historical seal difference after HR03 gate test evolution; not called PASS",
+      "raw_log": "docs/hr03/rounds/r02/logs/hr02-historical-seal.json"
+    },
+    {
+      "name": "diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T06:45:16.929620+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/rounds/r02/logs/diff-check.json"
+    },
+    {
+      "name": "auth-diagnosis-check",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/hr03/rounds/r02/diagnose_deepseek_auth.py"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T06:45:16.934396+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/rounds/r02/logs/auth-diagnosis-check.json"
+    },
+    {
+      "name": "cli-hr-b",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "aika.hybrid_runtime",
+        "--task-file",
+        "docs/hr02/prepared-v2/tasks.public.jsonl",
+        "--request-id",
+        "task_e1f3353536d77434669a4804",
+        "--variant",
+        "HR_B",
+        "--runtime",
+        "docs/hr03/runtime",
+        "--context-bytes",
+        "12000",
+        "--final-k",
+        "2",
+        "--candidate-depth",
+        "3",
+        "--max-calls",
+        "1",
+        "--rrf-constant",
+        "10",
+        "--output",
+        "/tmp/hr03-r02-63iaffwa/b.json"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T06:45:16.974072+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/rounds/r02/logs/cli-hr-b.json"
+    }
+  ],
+  "all_exit_codes_match_expectations": true,
+  "historical_expected_failures": [
+    "HR02 historical seal: shared tests/test_task_gate.py evolved",
+    "old docs/hr03/verify.py: expected artifact-manifest failure after r02 code changes; run post-seal"
+  ],
+  "not_verified": [
+    "real HyDE/FULL and H→V2→fusion",
+    "BVG re-execution without a model run",
+    "shared PostgreSQL/Neo4j re-query",
+    "human acceptance",
+    "formal experiment baseline"
+  ],
+  "evidence_manifest_pending": "docs/hr03/rounds/r02/evidence-manifest-r02.json is created after this record; see post-seal verify log",
+  "status": "offline r02 checks recorded; HR03 remains in_progress"
+}

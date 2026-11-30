@@ -1,0 +1,243 @@
+{
+  "round": "HR03-r01",
+  "scope": "actual offline checks, not pytest, no paid/model/DB calls in this script",
+  "records": [
+    {
+      "name": "pwd",
+      "argv": [
+        "pwd"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T05:38:23.072864+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/logs/pwd.json"
+    },
+    {
+      "name": "git-status",
+      "argv": [
+        "git",
+        "status",
+        "--short",
+        "--branch"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T05:38:23.075183+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/logs/git-status.json"
+    },
+    {
+      "name": "git-worktrees",
+      "argv": [
+        "git",
+        "worktree",
+        "list"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T05:38:23.078898+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/logs/git-worktrees.json"
+    },
+    {
+      "name": "git-head",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T05:38:23.080463+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/logs/git-head.json"
+    },
+    {
+      "name": "init-status",
+      "argv": [
+        "./docs/project-tracking/init.sh",
+        "status"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T05:38:23.081776+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/logs/init-status.json"
+    },
+    {
+      "name": "runtime-tests",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_hybrid_runtime.py",
+        "-v"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T05:38:23.089463+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/logs/runtime-tests.json"
+    },
+    {
+      "name": "evaluation-tests",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_hybrid_eval.py",
+        "-v"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T05:38:23.370416+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/logs/evaluation-tests.json"
+    },
+    {
+      "name": "gate-functions",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import runpy; ns=runpy.run_path('tests/test_task_gate.py'); fs=sorted((n,f) for n,f in ns.items() if n.startswith('test_') and callable(f)); [(f(),print('PASS',n)) for n,f in fs]; print('plain gate functions:',len(fs),'(not pytest)')"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T05:38:23.691354+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/logs/gate-functions.json"
+    },
+    {
+      "name": "task-gate",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/project-tracking/task_gate.py"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T05:38:23.734498+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/logs/task-gate.json"
+    },
+    {
+      "name": "hr01-current",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/hr01/validate.py"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T05:38:23.752015+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/logs/hr01-current.json"
+    },
+    {
+      "name": "hr02-historical-seal",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/hr02/verify.py"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T05:38:23.873089+00:00",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "interpretation": "actual FAIL of immutable HR02 historical seal after the shared live gate test evolved; not called PASS",
+      "raw_log": "docs/hr03/logs/hr02-historical-seal.json"
+    },
+    {
+      "name": "hr03-current",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/hr03/verify.py"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T05:38:23.981732+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/logs/hr03-current.json"
+    },
+    {
+      "name": "diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T05:38:24.837891+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/logs/diff-check.json"
+    },
+    {
+      "name": "python-test-tools",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import importlib.util;print({'pytest_available':importlib.util.find_spec('pytest') is not None})"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T05:38:24.844484+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/logs/python-test-tools.json"
+    },
+    {
+      "name": "runtime-dependencies",
+      "argv": [
+        "/tmp/aika-hr03-runtime-venv/bin/python",
+        "-B",
+        "-c",
+        "import sys,json,importlib.metadata as m;print(json.dumps({'python':sys.version,'packages':{d.metadata['Name']:d.version for d in m.distributions()}},indent=2))"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T05:38:24.855554+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/logs/runtime-dependencies.json"
+    }
+  ],
+  "all_exit_codes_match_expectations": true,
+  "earlier_operations": "docs/hr03/operation-ledger.json",
+  "failed_checks": [
+    "HR02 historical seal: shared tests/test_task_gate.py evolved"
+  ],
+  "failed_preflights": [
+    "FULL v1 configuration check",
+    "FULL v2 URLError",
+    "FULL v3 HTTP401"
+  ],
+  "skipped": [
+    "pytest unavailable; no install",
+    "full business checks/tests",
+    "10x6 quality/effect comparison",
+    "answer generation/scoring",
+    "database writes/migrations",
+    "HR04 and later"
+  ],
+  "not_verified": [
+    "real HyDE completion and FULL integration",
+    "independent context review",
+    "online Neo4j nine-report graph coverage",
+    "production Qwen2048 retrieval",
+    "formal experiment baseline and token/cost policy"
+  ],
+  "status": "structural checks recorded; HR03 remains in_progress"
+}

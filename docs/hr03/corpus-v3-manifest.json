@@ -1,0 +1,45 @@
+{
+  "pages": 1711,
+  "reports": 9,
+  "raw_characters": 3370373,
+  "inputs": {
+    "data/raw_pdfs/annual/浪潮信息_2025年报.pdf": "a292147237341c5918930d25497ec4db92af13b3991b71ecddea2740886931b0",
+    "docs/hr01/rounds/r04/extracted/annual_000977_2025.layout.txt": "39784bee12ada9fcff70153a9ea7935965f3aad700dda4760f3475dd2fe56fee",
+    "data/raw_pdfs/annual/英维克_2025年报.pdf": "2cbfc5dc8a60b01212b68d930fb06d0a25bd74563cd1942bd87161246c3a1472",
+    "docs/hr01/rounds/r04/extracted/annual_002837_2025.layout.txt": "6867931b90ad9b7f8b64faba4fd6f6b0a79d90738c1d345a809119d91cf6c488",
+    "data/raw_pdfs/annual/中际旭创_2025年报.pdf": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+    "docs/hr01/rounds/r04/extracted/annual_300308_2025.layout.txt": "c1312fa6a16797210698c597fcef5f599bf552ac2803c2d5f96939efd2a19e6d",
+    "data/raw_pdfs/annual/胜宏科技_2025年报.pdf": "2d13d1746e8a6fda8960201f8d5dc759de19f650d2b5db4a5c8082d5df197099",
+    "docs/hr01/rounds/r04/extracted/annual_300476_2025.layout.txt": "861250476a41cb216109d53245f2701384c59ab18be1d771d3b449192ce8b533",
+    "data/raw_pdfs/annual/新易盛_2025年报.pdf": "3432905a431a8254c2274c2188269e94cfc5a69e92c7d34332a5a3a7da8b15b6",
+    "docs/hr01/rounds/r04/extracted/annual_300502_2025.layout.txt": "24f542a7f66231b752a36c0c9414ee1c076d318eb953d441c0ec91d3fa5dfb81",
+    "data/raw_pdfs/annual/申菱环境_2025年报.pdf": "9f3e0616759471fab100a768b8cb67c7a6188d0287a5a5ab4c932596ac663e81",
+    "docs/hr01/rounds/r04/extracted/annual_301018_2025.layout.txt": "0e4eab6339a830299c430ebf9dead7629553a65174f652fc6d534547ccefb8fb",
+    "data/raw_pdfs/annual/生益科技_2025年报.pdf": "cf39d9c7014358ef47ff0e38d3ae91cb9827c22432309b501165eafa95f00435",
+    "docs/hr01/rounds/r04/extracted/annual_600183_2025.layout.txt": "ac89a5c81461b6dcce8b895f3898646e248f28a85b0c5104b9fe8d9d908c79f3",
+    "data/raw_pdfs/annual/工业富联_2025年报.pdf": "21939eda6d98778d2e5bf54cccf82f86d5dd7a127c2a86706bc78d075b19b567",
+    "docs/hr01/rounds/r04/extracted/annual_601138_2025.layout.txt": "ef00ca1ec36f6403b0c38b0913347ed0d1c06dcf4c412d0829f41c2c4851a36d",
+    "data/raw_pdfs/research/AI算力产业链研报_03_开源证券_20260510_北交所化工专题报告：AI算力散热革命-关注北交所液冷产业链，三祥科技_利.pdf": "7ea5f3c5690041193bf1b46da7c5ad8b25457d3dd9cd1e639170e89b0c32ba35",
+    "docs/hr01/rounds/r04/extracted/research_AP202605101822123797.layout.txt": "9be8c345d01cb37494abd4215376e672ebb6aa26da29fc17a8ec22542e5d249b"
+  },
+  "sqlite_sha256": "55d07285625597e35372bc4123c7f2ab53e75a2342ef6a66631b381e054ee852",
+  "graph": {
+    "backend": "isolated curated_merged CSV source graph; not live Neo4j",
+    "index_file": "corpus-v3.graph.sqlite",
+    "index_sha256": "50caa4948470f882080a0b56b62947f479e7c9f882b6599cbf5cd2a21ff4beb8",
+    "snapshot_sha256": "2cbac6ffbe881b72a7f76c4d29df7ccfb77108c72e1eb69868b00fae748872c0",
+    "snapshot_edges": 10539,
+    "located_edges": 918,
+    "excluded": {
+      "outside_scope_or_invalid_page": 8801,
+      "unlocated_quote": 820
+    },
+    "semantics": "automatic; quotation location alone does not establish relationship truth"
+  },
+  "bm25": {
+    "tokenizer": "nfkc_ascii_cjk_unigram_bigram_v1",
+    "k1": 1.5,
+    "b": 0.75
+  },
+  "chunk_policy": "entire physical page, new content-addressed IDs; no historical chunk recovery"
+}

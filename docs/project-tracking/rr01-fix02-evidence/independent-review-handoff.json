@@ -1,0 +1,10 @@
+{
+  "task": "/root/rr01_independent_review03",
+  "fork_turns": "none",
+  "status": "dispatched; completion requires actual independent report/tool result",
+  "target_report": "docs/project-tracking/RR-01-REVIEW-03.md",
+  "target_evidence": "docs/project-tracking/rr01-review03-evidence/",
+  "code_frozen": true,
+  "scope": "R1-02/P1 R5-02/P1 A1/P2 and relevant interactions",
+  "full_acceptance": "not claimed"
+}

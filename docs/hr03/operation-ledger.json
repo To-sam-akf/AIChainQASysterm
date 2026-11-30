@@ -1,0 +1,130 @@
+{
+  "scope": "Earlier actual tool operations before the structured final checks; outputs not saved are identified, never reconstructed as raw files",
+  "operations": [
+    {
+      "command": "initial pwd / git status --short --branch / git worktree list / git rev-parse HEAD / init.sh status",
+      "exit_code": 0,
+      "result": "correct isolated worktree/branch/HEAD; existing dirty files snapshotted at /tmp/aika-hr03-k0ldj_x6/before-hashes.json",
+      "raw_output": "tool transcript; later independently repeated in logs/"
+    },
+    {
+      "command": "docker ps (sandbox)",
+      "exit_code": 1,
+      "result": "socket permission denied; escalated read-only retry exited0, initially no running containers; user later started PG/Neo4j"
+    },
+    {
+      "command": "initial guessed-file rg and later nonexistent hybrid_runtime directory rg",
+      "exit_code": 2,
+      "result": "paths absent; read discovery corrected; no mutations"
+    },
+    {
+      "command": "python3 import tomllib",
+      "exit_code": 1,
+      "result": "system Python3.10 lacks module; safe config-key scan used instead"
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/uv-cache uv venv /tmp/aika-hr03-runtime-venv",
+      "exit_code": 0,
+      "result": "own CPython3.11 isolated environment"
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/uv-cache uv pip install --python /tmp/aika-hr03-runtime-venv/bin/python fastembed==0.9.1 (sandbox)",
+      "exit_code": 2,
+      "result": "network Operation not permitted; escalated identical install exited0,28packages installed"
+    },
+    {
+      "command": "python3 -B docs/hr03/discover_services.py (escalated)",
+      "exit_code": 0,
+      "result": "actual read-only metadata saved in service-discovery.json"
+    },
+    {
+      "command": "python3 -B docs/hr03/export_services.py (escalated)",
+      "exit_code": 0,
+      "result": "read-only PG aggregate and1219edge Neo4j snapshot under runtime; no secrets"
+    },
+    {
+      "command": "first inline model probe",
+      "exit_code": 1,
+      "result": "SyntaxError mismatched parenthesis, before model download or inference"
+    },
+    {
+      "command": "/tmp/aika-hr03-runtime-venv/bin/python -B docs/hr03/model_probe.py (escalated)",
+      "exit_code": 0,
+      "result": "actual model download succeeded; query512d; HF unauthenticated rate-limit notice; no key supplied"
+    },
+    {
+      "command": "build_corpus for corpus.sqlite / corpus-v2.sqlite / corpus-v3.sqlite",
+      "exit_code": 0,
+      "result": "all independent versions retained; first graph0, then918CSVedges; v3 graph split from source page DB"
+    },
+    {
+      "command": "build_vectors for corpus-v2.sqlite; finalize_indexes.py",
+      "exit_code": 0,
+      "result": "1711pages/14897actualsegments; all v2/v3 page objects verified equal; vectors unchanged; provenance manifests retained"
+    },
+    {
+      "command": "binding.bind to bound-v1 / bound-v2",
+      "exit_code": 0,
+      "result": "each10dev/23anchors/14pages; original HR02 cases unmodified"
+    },
+    {
+      "command": "CLI with deliberately invalid request_id",
+      "exit_code": 2,
+      "result": "expected refusal before retrieval; invalid.json not created"
+    },
+    {
+      "command": "HR_B real preflight",
+      "exit_code": 0,
+      "trace": "docs/hr03/preflight/b-v1.json"
+    },
+    {
+      "command": "HR_FULL first preflight",
+      "exit_code": 2,
+      "trace": "docs/hr03/preflight/full-v1.json",
+      "result": "configuration check failed before HTTP; exact /anthropic protocol-path adaptation added and tested"
+    },
+    {
+      "command": "HR_FULL second preflight (escalated)",
+      "exit_code": 2,
+      "trace": "docs/hr03/preflight/full-v2.json",
+      "result": "first actual bounded HTTP reservation failed URLError"
+    },
+    {
+      "command": "official origin HEAD diagnostic (escalated, no auth/model tokens)",
+      "exit_code": 0,
+      "result": "HTTP401 response; domain reachable; secret values never printed"
+    },
+    {
+      "command": "HR_FULL third preflight (escalated)",
+      "exit_code": 2,
+      "trace": "docs/hr03/preflight/full-v3.json",
+      "result": "second actual bounded HTTP reservation failed401; no remaining requests, no retries"
+    },
+    {
+      "command": "HR_BVG real preflight",
+      "exit_code": 0,
+      "trace": "docs/hr03/preflight/bvg-v1.json",
+      "result": "B,V,G actual source candidates and full pages; no effect scoring"
+    },
+    {
+      "command": "intermediate unittest HR03 / HR02",
+      "exit_code": 0,
+      "result": "initial29then31HR03;46HR02; later final independent command logs saved"
+    },
+    {
+      "command": "intermediate docs/hr02/verify.py",
+      "exit_code": 1,
+      "result": "historical shared test_task_gate hash mismatch; old manifest preserved; current verifier checks all other sealed files unchanged"
+    }
+  ],
+  "warnings": [
+    "ONNX could not persist telemetry device ID, used memory; inference succeeded",
+    "HF model download was unauthenticated; rate-limit notice"
+  ],
+  "unknown": [
+    "actual charge/usage for failed remote requests",
+    "real HyDE/FULL completion",
+    "independent review"
+  ],
+  "not_pytest": true
+}

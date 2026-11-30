@@ -1,0 +1,333 @@
+{
+  "started_at_utc": "2026-11-30T08:46:19.793593+00:00",
+  "config": {
+    "protocol": "hr04_dev_v1",
+    "authorized_at_observed_utc": "2026-11-30T08:38:09.136847+00:00",
+    "authorization": "用户确认全部建议参数，并明确要求使用这套开始实验。",
+    "model": "deepseek-v4-pro",
+    "hyde_max_tokens": 512,
+    "thinking": false,
+    "graph_expansion_cap": 2000,
+    "graph_max_hops": 2,
+    "final_k": 6,
+    "context_bytes": 32000,
+    "candidate_depth": 20,
+    "rrf_constant": 60,
+    "query_bytes": 4096,
+    "wall_seconds": 120,
+    "http_timeout_seconds": 45,
+    "retries": 0,
+    "concurrency": 1,
+    "stage_budget_usd": 1.0,
+    "report_threshold_usd": 0.1,
+    "max_remote_chat_requests": 8,
+    "max_backend_calls": 88,
+    "max_query_embedding_calls": 40,
+    "max_tasks": 42,
+    "answer_max_tokens_future_only": 4096,
+    "answer_generation_enabled": false,
+    "public_tasks": "docs/hr02/prepared-v2/tasks.public.jsonl",
+    "runtime_assets": "docs/hr03/runtime",
+    "vector_manifest": "docs/hr03/vector-manifest-r02.json",
+    "output": "docs/hr04/run-v1",
+    "random_seed": 20261130,
+    "pricing": {
+      "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "observed_date": "2026-11-30",
+      "input_usd_per_million": 1.32,
+      "output_usd_per_million": 3.96,
+      "basis": "peak uncached conservative estimates; actual bill unknown"
+    },
+    "token_reservation": {
+      "input_bound": "UTF-8 prompt bytes + 1024 framing margin, prompt <=4096 bytes",
+      "max_per_request_estimated_usd": 0.008785920000000001,
+      "eight_request_upper_estimate_usd": 0.07028736000000001
+    },
+    "cache": "no query/HyDE cache; static indexes/model lazily loaded and reused; initialization separately recorded",
+    "subset_selection": "HR01-10 materials partial, HR01-02 optics full, HR01-03 cooling partial, HR01-05 servers full; chosen before any HR04 results",
+    "strongest_single_rule": "higher macro recall lower bound on full cases; tie: higher direct precision lower bound; tie: lower median retrieval latency; dev-only provisional selection",
+    "formal_test": false
+  },
+  "schedule": [
+    {
+      "job_id": "A-task_4f856613d1779890384fa3d4-HR_B",
+      "batch": "A",
+      "request_id": "task_4f856613d1779890384fa3d4",
+      "variant": "HR_B"
+    },
+    {
+      "job_id": "A-task_4f856613d1779890384fa3d4-HR_V",
+      "batch": "A",
+      "request_id": "task_4f856613d1779890384fa3d4",
+      "variant": "HR_V"
+    },
+    {
+      "job_id": "A-task_4f856613d1779890384fa3d4-HR_BV",
+      "batch": "A",
+      "request_id": "task_4f856613d1779890384fa3d4",
+      "variant": "HR_BV"
+    },
+    {
+      "job_id": "A-task_e3cd1b2ccb063255e50fb248-HR_V",
+      "batch": "A",
+      "request_id": "task_e3cd1b2ccb063255e50fb248",
+      "variant": "HR_V"
+    },
+    {
+      "job_id": "A-task_e3cd1b2ccb063255e50fb248-HR_BV",
+      "batch": "A",
+      "request_id": "task_e3cd1b2ccb063255e50fb248",
+      "variant": "HR_BV"
+    },
+    {
+      "job_id": "A-task_e3cd1b2ccb063255e50fb248-HR_B",
+      "batch": "A",
+      "request_id": "task_e3cd1b2ccb063255e50fb248",
+      "variant": "HR_B"
+    },
+    {
+      "job_id": "A-task_339c1509b32c44870c8c1365-HR_BV",
+      "batch": "A",
+      "request_id": "task_339c1509b32c44870c8c1365",
+      "variant": "HR_BV"
+    },
+    {
+      "job_id": "A-task_339c1509b32c44870c8c1365-HR_B",
+      "batch": "A",
+      "request_id": "task_339c1509b32c44870c8c1365",
+      "variant": "HR_B"
+    },
+    {
+      "job_id": "A-task_339c1509b32c44870c8c1365-HR_V",
+      "batch": "A",
+      "request_id": "task_339c1509b32c44870c8c1365",
+      "variant": "HR_V"
+    },
+    {
+      "job_id": "A-task_d10bdf523687c48ed378fd52-HR_B",
+      "batch": "A",
+      "request_id": "task_d10bdf523687c48ed378fd52",
+      "variant": "HR_B"
+    },
+    {
+      "job_id": "A-task_d10bdf523687c48ed378fd52-HR_V",
+      "batch": "A",
+      "request_id": "task_d10bdf523687c48ed378fd52",
+      "variant": "HR_V"
+    },
+    {
+      "job_id": "A-task_d10bdf523687c48ed378fd52-HR_BV",
+      "batch": "A",
+      "request_id": "task_d10bdf523687c48ed378fd52",
+      "variant": "HR_BV"
+    },
+    {
+      "job_id": "A-task_2d87e25ebd798870c625bff0-HR_V",
+      "batch": "A",
+      "request_id": "task_2d87e25ebd798870c625bff0",
+      "variant": "HR_V"
+    },
+    {
+      "job_id": "A-task_2d87e25ebd798870c625bff0-HR_BV",
+      "batch": "A",
+      "request_id": "task_2d87e25ebd798870c625bff0",
+      "variant": "HR_BV"
+    },
+    {
+      "job_id": "A-task_2d87e25ebd798870c625bff0-HR_B",
+      "batch": "A",
+      "request_id": "task_2d87e25ebd798870c625bff0",
+      "variant": "HR_B"
+    },
+    {
+      "job_id": "A-task_3113fe59734c47c0205de765-HR_BV",
+      "batch": "A",
+      "request_id": "task_3113fe59734c47c0205de765",
+      "variant": "HR_BV"
+    },
+    {
+      "job_id": "A-task_3113fe59734c47c0205de765-HR_B",
+      "batch": "A",
+      "request_id": "task_3113fe59734c47c0205de765",
+      "variant": "HR_B"
+    },
+    {
+      "job_id": "A-task_3113fe59734c47c0205de765-HR_V",
+      "batch": "A",
+      "request_id": "task_3113fe59734c47c0205de765",
+      "variant": "HR_V"
+    },
+    {
+      "job_id": "A-task_5003158d608aab019f12d2f3-HR_B",
+      "batch": "A",
+      "request_id": "task_5003158d608aab019f12d2f3",
+      "variant": "HR_B"
+    },
+    {
+      "job_id": "A-task_5003158d608aab019f12d2f3-HR_V",
+      "batch": "A",
+      "request_id": "task_5003158d608aab019f12d2f3",
+      "variant": "HR_V"
+    },
+    {
+      "job_id": "A-task_5003158d608aab019f12d2f3-HR_BV",
+      "batch": "A",
+      "request_id": "task_5003158d608aab019f12d2f3",
+      "variant": "HR_BV"
+    },
+    {
+      "job_id": "A-task_06ff696a63fa463274693e9c-HR_V",
+      "batch": "A",
+      "request_id": "task_06ff696a63fa463274693e9c",
+      "variant": "HR_V"
+    },
+    {
+      "job_id": "A-task_06ff696a63fa463274693e9c-HR_BV",
+      "batch": "A",
+      "request_id": "task_06ff696a63fa463274693e9c",
+      "variant": "HR_BV"
+    },
+    {
+      "job_id": "A-task_06ff696a63fa463274693e9c-HR_B",
+      "batch": "A",
+      "request_id": "task_06ff696a63fa463274693e9c",
+      "variant": "HR_B"
+    },
+    {
+      "job_id": "A-task_e1f3353536d77434669a4804-HR_BV",
+      "batch": "A",
+      "request_id": "task_e1f3353536d77434669a4804",
+      "variant": "HR_BV"
+    },
+    {
+      "job_id": "A-task_e1f3353536d77434669a4804-HR_B",
+      "batch": "A",
+      "request_id": "task_e1f3353536d77434669a4804",
+      "variant": "HR_B"
+    },
+    {
+      "job_id": "A-task_e1f3353536d77434669a4804-HR_V",
+      "batch": "A",
+      "request_id": "task_e1f3353536d77434669a4804",
+      "variant": "HR_V"
+    },
+    {
+      "job_id": "A-task_d3bc6daeebe0c49139c1d1d8-HR_B",
+      "batch": "A",
+      "request_id": "task_d3bc6daeebe0c49139c1d1d8",
+      "variant": "HR_B"
+    },
+    {
+      "job_id": "A-task_d3bc6daeebe0c49139c1d1d8-HR_V",
+      "batch": "A",
+      "request_id": "task_d3bc6daeebe0c49139c1d1d8",
+      "variant": "HR_V"
+    },
+    {
+      "job_id": "A-task_d3bc6daeebe0c49139c1d1d8-HR_BV",
+      "batch": "A",
+      "request_id": "task_d3bc6daeebe0c49139c1d1d8",
+      "variant": "HR_BV"
+    },
+    {
+      "job_id": "B-task_5003158d608aab019f12d2f3-HR_BVH",
+      "batch": "B",
+      "request_id": "task_5003158d608aab019f12d2f3",
+      "variant": "HR_BVH"
+    },
+    {
+      "job_id": "B-task_5003158d608aab019f12d2f3-HR_BVG",
+      "batch": "B",
+      "request_id": "task_5003158d608aab019f12d2f3",
+      "variant": "HR_BVG"
+    },
+    {
+      "job_id": "B-task_5003158d608aab019f12d2f3-HR_FULL",
+      "batch": "B",
+      "request_id": "task_5003158d608aab019f12d2f3",
+      "variant": "HR_FULL"
+    },
+    {
+      "job_id": "B-task_e3cd1b2ccb063255e50fb248-HR_BVG",
+      "batch": "B",
+      "request_id": "task_e3cd1b2ccb063255e50fb248",
+      "variant": "HR_BVG"
+    },
+    {
+      "job_id": "B-task_e3cd1b2ccb063255e50fb248-HR_FULL",
+      "batch": "B",
+      "request_id": "task_e3cd1b2ccb063255e50fb248",
+      "variant": "HR_FULL"
+    },
+    {
+      "job_id": "B-task_e3cd1b2ccb063255e50fb248-HR_BVH",
+      "batch": "B",
+      "request_id": "task_e3cd1b2ccb063255e50fb248",
+      "variant": "HR_BVH"
+    },
+    {
+      "job_id": "B-task_d10bdf523687c48ed378fd52-HR_FULL",
+      "batch": "B",
+      "request_id": "task_d10bdf523687c48ed378fd52",
+      "variant": "HR_FULL"
+    },
+    {
+      "job_id": "B-task_d10bdf523687c48ed378fd52-HR_BVH",
+      "batch": "B",
+      "request_id": "task_d10bdf523687c48ed378fd52",
+      "variant": "HR_BVH"
+    },
+    {
+      "job_id": "B-task_d10bdf523687c48ed378fd52-HR_BVG",
+      "batch": "B",
+      "request_id": "task_d10bdf523687c48ed378fd52",
+      "variant": "HR_BVG"
+    },
+    {
+      "job_id": "B-task_d3bc6daeebe0c49139c1d1d8-HR_BVH",
+      "batch": "B",
+      "request_id": "task_d3bc6daeebe0c49139c1d1d8",
+      "variant": "HR_BVH"
+    },
+    {
+      "job_id": "B-task_d3bc6daeebe0c49139c1d1d8-HR_BVG",
+      "batch": "B",
+      "request_id": "task_d3bc6daeebe0c49139c1d1d8",
+      "variant": "HR_BVG"
+    },
+    {
+      "job_id": "B-task_d3bc6daeebe0c49139c1d1d8-HR_FULL",
+      "batch": "B",
+      "request_id": "task_d3bc6daeebe0c49139c1d1d8",
+      "variant": "HR_FULL"
+    }
+  ],
+  "runtime_code_sha256": "78e8230d5c23f94effa42afa184820aba0767b12588eade5ecf03d35b38da93b",
+  "config_sha256": "98ccd868ea0749ebce1342fe1684e606186c98f3afe0652ce7066e2064044a9c",
+  "schedule_sha256": "6a1265757bc7f6d5974fea9a8b75d1809fb23917ff5beb9b1733ceb49ba78235",
+  "public_tasks_sha256": "daf7c6c8dc263d8cb545ae14a1fbcf5b2bfb659fc37e6d9a68a52b058d0a4317",
+  "corpus_sha256": "55d07285625597e35372bc4123c7f2ab53e75a2342ef6a66631b381e054ee852",
+  "graph_sha256": "50caa4948470f882080a0b56b62947f479e7c9f882b6599cbf5cd2a21ff4beb8",
+  "vectors_sha256": "f9de344d129a4ba28e47440aef36c104a4b1e883dbcf8ab885b0f5a49a755b96",
+  "tokenizer": {
+    "source": "https://cdn.deepseek.com/api-docs/deepseek_v4_tokenizer.zip",
+    "json_sha256": "89085f12ef79460ac5f66d1119325ddfc694b4ab209d80bbd81d35f081dc9614",
+    "method": "tokenizers.Tokenizer.encode(add_special_tokens=False)",
+    "scope": "offline token count of exact evidence JSON; not actual billed prompt tokens"
+  },
+  "environment_mapping": {
+    "key_source": "LLM_API_KEY from .env; value never logged",
+    "base_source": "LLM_BASE_URL normalized to official origin",
+    "model_source": "explicit user-approved config; app alias ignored",
+    "dotenv_modified": false
+  },
+  "packages": {
+    "fastembed": "0.9.1",
+    "tokenizers": "0.23.3",
+    "numpy": "2.4.6",
+    "onnxruntime": "1.32.0"
+  },
+  "formal_test": false,
+  "answer_generation": false,
+  "scoring_inputs_accessed": false
+}

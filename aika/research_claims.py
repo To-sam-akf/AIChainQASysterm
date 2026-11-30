@@ -34,7 +34,7 @@ from aika.frontend_data import RELATION_LABELS
 
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
-DEFAULT_RESEARCH_DIR = ROOT_DIR / "data" / "curated"
+DEFAULT_RESEARCH_DIR = ROOT_DIR / "data" / "curated_merged"
 CLAIMS_FILE = "claims.csv"
 EVIDENCE_SPANS_FILE = "evidence_spans.csv"
 SEGMENT_DOSSIERS_FILE = "segment_dossiers.jsonl"

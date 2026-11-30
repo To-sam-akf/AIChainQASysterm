@@ -1,0 +1,1689 @@
+离线产物：/tmp/aika-smoke-dNBSxJ
+AIQASYS minimal demo
+Graph backend: csv
+Research enabled: False
+RAG enabled: False
+LLM enabled: False
+
+Question: 液冷产业链有哪些上市公司，各自处于什么环节？
+Answer type: topic_to_company
+Evidence cards: 6
+结论：当前专业知识库中，液冷相关的核心 A 股公司主要包括：浪潮信息、工业富联、中科曙光、光环新网、奥飞数据、数据港、深南电路、紫光股份、中际旭创、新易盛、华工科技、澜起科技、飞荣达、科华数据、欧陆通、申菱环境、英维克、高澜股份。
+产业链位置：AI服务器：浪潮信息；AI服务器/智能制造：工业富联；AI服务器/高性能计算：中科曙光；IDC/云计算：光环新网；IDC/数据中心：奥飞数据、数据港；PCB：深南电路；交换机/网络设备：紫光股份；光模块：中际旭创、新易盛；光模块/激光设备：华工科技；内存接口芯片/AI芯片：澜起科技；散热/屏蔽材料：飞荣达；数据中心电源/UPS：科华数据；服务器电源：欧陆通；液冷/温控：申菱环境、英维克；液冷/热管理：高澜股份；电源：新雷能。
+证据：E1 2025年年度报告 p.10：其BHS-AP 平台冷板、UQD04 快接头、分水器和机架式液冷CDU 已通过英特尔测试与验证；E2 2025年年度报告 p.10：2024年1月公司在行业内率先交付了针对5MWh 高密度大容量储能系统的BattCool 储能全链条液冷解决方案；E3 2025年年度报告 p.12：主要为各行各业客户提供基于行业应用的专业特种空调和温控设备、人工环境整体解决方案以及数字化能源解决方案。。
+研究要点：这类问题应继续跟踪订单兑现、产品代际升级、客户导入节奏和产能释放。风险与边界：以上为基于已入库报告的事实归纳，不构成投资建议。
+审核边界：部分陈述或投资推理尚未核实，不能视为已证实结论。
+核验状态：最终回答未通过证据核验，不能视为已核实。
+
+Agent task id: 20261129_233346_32c9082b
+Agent status: completed
+Agent title: 液冷产业链证据覆盖审计报告
+{
+  "run_id": "eval_20261129_233347_ebea25d6",
+  "created_at": "2026-11-29T23:33:48",
+  "dataset": {
+    "name": "qa_benchmark_v1.jsonl",
+    "path": "/tmp/aika-rr01-review05-fix-ayroqbh9/repo/data/eval/qa_benchmark_v1.jsonl",
+    "hash": "ee226280154a973b",
+    "version": "qa_benchmark_v1",
+    "cases": 5
+  },
+  "environment": {
+    "git_commit": "0739f0b",
+    "k": 6,
+    "limit": 5,
+    "engine_status": {
+      "graph_backend": "csv",
+      "neo4j_enabled": false,
+      "csv_graph_enabled": true,
+      "rag_enabled": false,
+      "research_enabled": false,
+      "embedding_enabled": false,
+      "llm_enabled": false
+    }
+  },
+  "summary": {
+    "cases": 5,
+    "passed": 1,
+    "warned": 4,
+    "failed": 0,
+    "pass_rate": 0.2,
+    "overall_score": 0.7093,
+    "metrics": {
+      "claim_recall@k": 0.6934,
+      "evidence_precision@k": 0.6333,
+      "citation_validity": 1.0,
+      "answer_groundedness": 0.22,
+      "unsupported_claim_rate": 0.0,
+      "human_score": null
+    }
+  },
+  "category_scores": [
+    {
+      "category": "company_compare",
+      "cases": 5,
+      "overall_score": 0.7093,
+      "pass_rate": 0.2,
+      "metrics": {
+        "claim_recall@k": 0.6934,
+        "evidence_precision@k": 0.6333,
+        "citation_validity": 1.0,
+        "answer_groundedness": 0.22,
+        "unsupported_claim_rate": 0.0,
+        "human_score": null
+      }
+    }
+  ],
+  "failed_examples": [
+    {
+      "case_id": "cc_004",
+      "category": "company_compare",
+      "question": "寒武纪和海光信息在AI芯片方向的主要风险差异是什么？",
+      "score": 0.66,
+      "failures": [
+        "answer_type:risk_analysis!=expected:company_compare",
+        "low_evidence_precision@k",
+        "low_answer_groundedness"
+      ],
+      "evidence_gaps": [
+        {
+          "gap": "回答未标注证据引用，无法追溯具体陈述。",
+          "priority": "中",
+          "suggested_source": "为事实陈述补充对应原文引用并核对上下文。"
+        }
+      ],
+      "answer_preview": "结论：海光信息、寒武纪的业务进展和风险需要分开看，当前证据中可确认的风险包括：市场竞争风险、技术迭代不及预期风险。 业务证据：E3 2025年年度报告 p.18：寒武纪1M处理器、思元100智能芯片、思元100加速卡三款产品连续斩获高交会组委会颁发的“优秀创新产品奖”；E4 2025年年度报告 p.18：思元290智能芯片及加速卡、玄思1000智能加速器获得了由世界人工智能大会组委会颁发的“SAIL之星”奖；E5 海光信息技术股份有限公司2025年年度报告 p.14：公司通过向客户提供高端处理器产品获取业务收入，..."
+    },
+    {
+      "case_id": "cc_002",
+      "category": "company_compare",
+      "question": "英维克和申菱环境液冷业务对比，谁的产业链敞口更直接？",
+      "score": 0.6667,
+      "failures": [
+        "low_answer_groundedness"
+      ],
+      "evidence_gaps": [
+        {
+          "gap": "回答未标注证据引用，无法追溯具体陈述。",
+          "priority": "中",
+          "suggested_source": "为事实陈述补充对应原文引用并核对上下文。"
+        },
+        {
+          "gap": "缺少明确风险、反证或不确定性证据。",
+          "priority": "高",
+          "suggested_source": "补充年报风险披露、行业竞争格局和技术路线替代证据。"
+        }
+      ],
+      "answer_preview": "结论：两家公司可从产品代际、产业链位置和风险暴露三个维度比较。 申菱环境：拥有产品专业特种空调、拥有产品人工环境整体解决方案、拥有产品储能用液冷温控产品、拥有产品工业特种空调设备、拥有产品数字化能源解决方案、拥有产品数字能源环境解决方案、拥有产品数据中心温控散热设备 英维克：拥有产品BHS-AP 平台冷板、拥有产品BattCool 储能全链条液冷解决方案、拥有产品BattCool储能全链条液冷解决方案、拥有产品Coolinside 全链条液冷解决方案、拥有产品UQD04 快接头、拥有产品储能液冷机组、拥有产品储能..."
+    },
+    {
+      "case_id": "cc_003",
+      "category": "company_compare",
+      "question": "浪潮信息和工业富联在AI服务器产业链的位置有什么不同？",
+      "score": 0.7,
+      "failures": [
+        "low_answer_groundedness"
+      ],
+      "evidence_gaps": [
+        {
+          "gap": "回答未标注证据引用，无法追溯具体陈述。",
+          "priority": "中",
+          "suggested_source": "为事实陈述补充对应原文引用并核对上下文。"
+        },
+        {
+          "gap": "数值换算或计算口径仍待核对：22%、14%、10%、7%、5%",
+          "priority": "中",
+          "suggested_source": "核对计算公式、原文单位、主体和年份，未决项不自动通过。"
+        },
+        {
+          "gap": "缺少明确风险、反证或不确定性证据。",
+          "priority": "高",
+          "suggested_source": "补充年报风险披露、行业竞争格局和技术路线替代证据。"
+        }
+      ],
+      "answer_preview": "结论：两家公司可从产品代际、产业链位置和风险暴露三个维度比较。 工业富联：拥有产品AI服务器、拥有产品数据中心高速网络、涉及技术液冷技术 浪潮信息：拥有产品AI服务器、拥有产品元脑R1推理服务器、拥有产品超扩展AI服务器元脑HC1000、拥有产品超节点AI服务器元脑SD200 证据：E1 富士康工业互联网股份有限公司2025年年度报告 p.17：主要系受AI 服务器市场持续扩张，公司在主要客户的市场份额稳步提升，以及云服务商业务表现优异，推动整体营业收入增长所致。；E2 富士康工业互联网股份有限公司2025年年度..."
+    },
+    {
+      "case_id": "cc_001",
+      "category": "company_compare",
+      "question": "中际旭创和新易盛在光模块业务上的差异是什么？",
+      "score": 0.7333,
+      "failures": [
+        "low_answer_groundedness"
+      ],
+      "evidence_gaps": [
+        {
+          "gap": "回答未标注证据引用，无法追溯具体陈述。",
+          "priority": "中",
+          "suggested_source": "为事实陈述补充对应原文引用并核对上下文。"
+        },
+        {
+          "gap": "缺少明确风险、反证或不确定性证据。",
+          "priority": "高",
+          "suggested_source": "补充年报风险披露、行业竞争格局和技术路线替代证据。"
+        }
+      ],
+      "answer_preview": "结论：两家公司可从产品代际、产业链位置和风险暴露三个维度比较。 中际旭创：拥有产品1.6T OSFP-XD DR8+可插拔光模块、拥有产品1.6T光模块、拥有产品100G光模块、拥有产品10G光模块、拥有产品200G光模块、拥有产品25G光模块、拥有产品400G ZR和400D ZR+ QSFP-DD相干光模块、拥有产品400G光模块 新易盛：拥有产品1.6T 4xDR4 单模光模块、拥有产品1.6T DR4 OSFP光模块、拥有产品1.6T DR4光模块、拥有产品1.6T OSFP光模块、拥有产品1.6T光模块..."
+    }
+  ],
+  "results": [
+    {
+      "case_id": "cc_001",
+      "category": "company_compare",
+      "question": "中际旭创和新易盛在光模块业务上的差异是什么？",
+      "started_at": "2026-11-29T23:33:47",
+      "expected_answer_type": "company_compare",
+      "answer_type": "company_compare",
+      "refusal_expected": false,
+      "metrics": {
+        "claim_recall@k": 0.6667,
+        "evidence_precision@k": 1.0,
+        "citation_validity": 1.0,
+        "answer_groundedness": 0.0,
+        "unsupported_claim_rate": 0.0,
+        "human_score": null
+      },
+      "score": 0.7333,
+      "status": "warn",
+      "failures": [
+        "low_answer_groundedness"
+      ],
+      "evidence_gaps": [
+        {
+          "gap": "回答未标注证据引用，无法追溯具体陈述。",
+          "priority": "中",
+          "suggested_source": "为事实陈述补充对应原文引用并核对上下文。"
+        },
+        {
+          "gap": "缺少明确风险、反证或不确定性证据。",
+          "priority": "高",
+          "suggested_source": "补充年报风险披露、行业竞争格局和技术路线替代证据。"
+        }
+      ],
+      "answer": "结论：两家公司可从产品代际、产业链位置和风险暴露三个维度比较。\n\n中际旭创：拥有产品1.6T OSFP-XD DR8+可插拔光模块、拥有产品1.6T光模块、拥有产品100G光模块、拥有产品10G光模块、拥有产品200G光模块、拥有产品25G光模块、拥有产品400G ZR和400D ZR+ QSFP-DD相干光模块、拥有产品400G光模块\n新易盛：拥有产品1.6T 4xDR4 单模光模块、拥有产品1.6T DR4 OSFP光模块、拥有产品1.6T DR4光模块、拥有产品1.6T OSFP光模块、拥有产品1.6T光模块、拥有产品12.8T XPO 系列光模块、拥有产品12.8T XPO可插拔光模块、拥有产品400G OSFP光模块\n\n证据：E1 2025年年度报告 p.22：2023年公司在OFC2023现场演示了1.6T OSFP-XD DR8+可插拔光模块；E2 2025年年度报告 p.22：2023年公司在OFC2023现场演示了...400G ZR和400D ZR+ QSFP-DD相干光模块；E3 2025年年度报告 p.10：1.6T OSFP 符合OSFP MSA的最新标准；固件支持CMIS 5.0及更高标准；支持DR8、DR8-2、2xFR4和DR4传输接口，结构外形支持IHS和RHS。；E4 2025年年度报告 p.10：400G OSFP 符合OSFP MSA的最新标准；固件支持CMIS 4.0及更高标准，支持SR8、DR4、FR4和LR4传输接口。。\n\n研究要点：以上差异只来自当前证据包；未入包的信息不外推。\n\n审核边界：部分陈述或投资推理尚未核实，不能视为已证实结论。\n\n核验状态：最终回答未通过证据核验，不能视为已核实。",
+      "answer_preview": "结论：两家公司可从产品代际、产业链位置和风险暴露三个维度比较。 中际旭创：拥有产品1.6T OSFP-XD DR8+可插拔光模块、拥有产品1.6T光模块、拥有产品100G光模块、拥有产品10G光模块、拥有产品200G光模块、拥有产品25G光模块、拥有产品400G ZR和400D ZR+ QSFP-DD相干光模块、拥有产品400G光模块 新易盛：拥有产品1.6T 4xDR4 单模光模块、拥有产品1.6T DR4 OSFP光模块、拥有产品1.6T DR4光模块、拥有产品1.6T OSFP光模块、拥有产品1.6T光模块...",
+      "evidence_cards": [
+        {
+          "citation_id": "E1",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "中际旭创 拥有产品 1.6T OSFP-XD DR8+可插拔光模块",
+          "evidence": "2023年公司在OFC2023现场演示了1.6T OSFP-XD DR8+可插拔光模块",
+          "source": "2025年年度报告",
+          "page": "22",
+          "company": "中际旭创",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.8
+        },
+        {
+          "citation_id": "E2",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "中际旭创 拥有产品 400G ZR和400D ZR+ QSFP-DD相干光模块",
+          "evidence": "2023年公司在OFC2023现场演示了...400G ZR和400D ZR+ QSFP-DD相干光模块",
+          "source": "2025年年度报告",
+          "page": "22",
+          "company": "中际旭创",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.8
+        },
+        {
+          "citation_id": "E3",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "新易盛 拥有产品 1.6T OSFP光模块",
+          "evidence": "1.6T OSFP 符合OSFP MSA的最新标准；固件支持CMIS 5.0及更高标准；支持DR8、DR8-2、2xFR4和DR4传输接口，结构外形支持IHS和RHS。",
+          "source": "2025年年度报告",
+          "page": "10",
+          "company": "新易盛",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.8
+        },
+        {
+          "citation_id": "E4",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "新易盛 拥有产品 400G OSFP光模块",
+          "evidence": "400G OSFP 符合OSFP MSA的最新标准；固件支持CMIS 4.0及更高标准，支持SR8、DR4、FR4和LR4传输接口。",
+          "source": "2025年年度报告",
+          "page": "10",
+          "company": "新易盛",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.8
+        },
+        {
+          "citation_id": "E5",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "新易盛 拥有产品 1.6T DR4光模块",
+          "evidence": "2026年3月，公司在行业内率先发布了多款面向AI数据中心算力互联的新产品，包括基于单波400G IMDD技术的1.6T DR4光模块",
+          "source": "2025年年度报告",
+          "page": "12",
+          "company": "新易盛",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.8
+        },
+        {
+          "citation_id": "E6",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "新易盛 拥有产品 12.8T XPO可插拔光模块",
+          "evidence": "2026年3月，公司在行业内率先发布了多款面向AI数据中心算力互联的新产品，包括...12.8T XPO可插拔光模块",
+          "source": "2025年年度报告",
+          "page": "12",
+          "company": "新易盛",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.8
+        }
+      ],
+      "evidence_card_count": 6,
+      "verification": {
+        "status": "fail",
+        "checks": {
+          "evidence_count": 6,
+          "raw_evidence_count": 11,
+          "citation_ids": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5",
+            "E6"
+          ],
+          "missing_citations": [],
+          "citation_validity": {
+            "citation_ids": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "cited_ids": [],
+            "missing_citations": [],
+            "no_citations": true,
+            "status": "pass"
+          },
+          "company_coverage": {
+            "required": [
+              "中际旭创",
+              "新易盛"
+            ],
+            "covered": [
+              "中际旭创",
+              "新易盛"
+            ],
+            "missing": [],
+            "status": "pass"
+          },
+          "numeric_support": {
+            "found": [
+              "1.6T",
+              "100G",
+              "10G",
+              "200G",
+              "25G",
+              "400G",
+              "12.8T",
+              "2025",
+              "2023"
+            ],
+            "unsupported": [],
+            "pending": [],
+            "audit": {
+              "quantities": [],
+              "calculations": [],
+              "conversions": []
+            },
+            "status": "pass"
+          },
+          "accounting_consistency": {
+            "status": "pass",
+            "issues": []
+          },
+          "semantic_support": {
+            "status": "pass",
+            "issues": []
+          },
+          "metric_support": {
+            "requested": false,
+            "terms": [],
+            "supported_citation_ids": [],
+            "status": "pass"
+          },
+          "exposure_support": {
+            "mentioned_levels": [],
+            "supported_citation_ids": [],
+            "mismatches": [],
+            "status": "pass"
+          },
+          "risk_support": {
+            "requested": true,
+            "supported_citation_ids": [],
+            "status": "fail"
+          },
+          "temporal_consistency": {
+            "answer_years": [
+              2025,
+              2023,
+              2023,
+              2025,
+              2023,
+              2023,
+              2025,
+              2025
+            ],
+            "evidence_years": [
+              2025
+            ],
+            "status": "pass"
+          },
+          "risk_evidence_count": 0,
+          "unsupported_terms": []
+        },
+        "evidence_gaps": [
+          {
+            "gap": "回答未标注证据引用，无法追溯具体陈述。",
+            "priority": "中",
+            "suggested_source": "为事实陈述补充对应原文引用并核对上下文。"
+          },
+          {
+            "gap": "缺少明确风险、反证或不确定性证据。",
+            "priority": "高",
+            "suggested_source": "补充年报风险披露、行业竞争格局和技术路线替代证据。"
+          }
+        ],
+        "conflict_groups": []
+      },
+      "diagnostics": {
+        "graph_backend": "csv",
+        "graph_records": 16,
+        "rag_hits": 0,
+        "research_hits": 0,
+        "embedding_hits": 0,
+        "evidence_cards": 6,
+        "planner_source": "heuristic",
+        "agent_runner": "langgraph",
+        "langgraph_enabled": true,
+        "agent_steps": 4,
+        "unsupported_terms": [],
+        "timings_ms": {
+          "history": 0.01,
+          "contextualize": 0.04,
+          "plan": 1.46,
+          "hyde": 0.02,
+          "cypher": 0.02,
+          "query_wave_0": 6.19,
+          "evidence": 0.45,
+          "answer": 0.46,
+          "render_payload": 23.46,
+          "total": 62.17
+        },
+        "llm_calls": {
+          "total": 0
+        }
+      },
+      "expected": {
+        "companies": [
+          "中际旭创",
+          "新易盛"
+        ],
+        "topics": [
+          "光模块"
+        ],
+        "claim_types": [
+          "company_exposure",
+          "indicator",
+          "risk"
+        ],
+        "claim_ids": [],
+        "forbidden_terms": [
+          "目标价",
+          "买入"
+        ],
+        "scoring_notes": "比较业务卡位、产品代际、指标和风险，证据需覆盖两家公司。"
+      }
+    },
+    {
+      "case_id": "cc_002",
+      "category": "company_compare",
+      "question": "英维克和申菱环境液冷业务对比，谁的产业链敞口更直接？",
+      "started_at": "2026-11-29T23:33:48",
+      "expected_answer_type": "company_compare",
+      "answer_type": "company_compare",
+      "refusal_expected": false,
+      "metrics": {
+        "claim_recall@k": 0.6667,
+        "evidence_precision@k": 0.6667,
+        "citation_validity": 1.0,
+        "answer_groundedness": 0.0,
+        "unsupported_claim_rate": 0.0,
+        "human_score": null
+      },
+      "score": 0.6667,
+      "status": "warn",
+      "failures": [
+        "low_answer_groundedness"
+      ],
+      "evidence_gaps": [
+        {
+          "gap": "回答未标注证据引用，无法追溯具体陈述。",
+          "priority": "中",
+          "suggested_source": "为事实陈述补充对应原文引用并核对上下文。"
+        },
+        {
+          "gap": "缺少明确风险、反证或不确定性证据。",
+          "priority": "高",
+          "suggested_source": "补充年报风险披露、行业竞争格局和技术路线替代证据。"
+        }
+      ],
+      "answer": "结论：两家公司可从产品代际、产业链位置和风险暴露三个维度比较。\n\n申菱环境：拥有产品专业特种空调、拥有产品人工环境整体解决方案、拥有产品储能用液冷温控产品、拥有产品工业特种空调设备、拥有产品数字化能源解决方案、拥有产品数字能源环境解决方案、拥有产品数据中心温控散热设备\n英维克：拥有产品BHS-AP 平台冷板、拥有产品BattCool 储能全链条液冷解决方案、拥有产品BattCool储能全链条液冷解决方案、拥有产品Coolinside 全链条液冷解决方案、拥有产品UQD04 快接头、拥有产品储能液冷机组、拥有产品储能系统热管理产品、拥有产品冷板产品\n\n证据：E1 2025年年度报告 p.11：主要产品包括屋顶式空调、单元式空调、恒温恒湿空调、洁净式空调、除湿机、低露点除湿机、冷热水机组、蒸发冷却冷水机组、组合式空调机组、储能用液冷温控产品等。；E2 2025年年度报告 p.12：主要为各行各业客户提供基于行业应用的专业特种空调和温控设备、人工环境整体解决方案以及数字化能源解决方案。；E3 2025年年度报告 p.10：其BHS-AP 平台冷板、UQD04 快接头、分水器和机架式液冷CDU 已通过英特尔测试与验证；E4 2025年年度报告 p.10：2024年1月公司在行业内率先交付了针对5MWh 高密度大容量储能系统的BattCool 储能全链条液冷解决方案。\n\n研究要点：以上差异只来自当前证据包；未入包的信息不外推。\n\n审核边界：部分陈述或投资推理尚未核实，不能视为已证实结论。\n\n核验状态：最终回答未通过证据核验，不能视为已核实。",
+      "answer_preview": "结论：两家公司可从产品代际、产业链位置和风险暴露三个维度比较。 申菱环境：拥有产品专业特种空调、拥有产品人工环境整体解决方案、拥有产品储能用液冷温控产品、拥有产品工业特种空调设备、拥有产品数字化能源解决方案、拥有产品数字能源环境解决方案、拥有产品数据中心温控散热设备 英维克：拥有产品BHS-AP 平台冷板、拥有产品BattCool 储能全链条液冷解决方案、拥有产品BattCool储能全链条液冷解决方案、拥有产品Coolinside 全链条液冷解决方案、拥有产品UQD04 快接头、拥有产品储能液冷机组、拥有产品储能...",
+      "evidence_cards": [
+        {
+          "citation_id": "E1",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "申菱环境 拥有产品 储能用液冷温控产品",
+          "evidence": "主要产品包括屋顶式空调、单元式空调、恒温恒湿空调、洁净式空调、除湿机、低露点除湿机、冷热水机组、蒸发冷却冷水机组、组合式空调机组、储能用液冷温控产品等。",
+          "source": "2025年年度报告",
+          "page": "11",
+          "company": "申菱环境",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.8
+        },
+        {
+          "citation_id": "E2",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "申菱环境 拥有产品 专业特种空调",
+          "evidence": "主要为各行各业客户提供基于行业应用的专业特种空调和温控设备、人工环境整体解决方案以及数字化能源解决方案。",
+          "source": "2025年年度报告",
+          "page": "12",
+          "company": "申菱环境",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.8
+        },
+        {
+          "citation_id": "E3",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "英维克 拥有产品 BHS-AP 平台冷板",
+          "evidence": "其BHS-AP 平台冷板、UQD04 快接头、分水器和机架式液冷CDU 已通过英特尔测试与验证",
+          "source": "2025年年度报告",
+          "page": "10",
+          "company": "英维克",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.8
+        },
+        {
+          "citation_id": "E4",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "英维克 拥有产品 BattCool 储能全链条液冷解决方案",
+          "evidence": "2024年1月公司在行业内率先交付了针对5MWh 高密度大容量储能系统的BattCool 储能全链条液冷解决方案",
+          "source": "2025年年度报告",
+          "page": "10",
+          "company": "英维克",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.8
+        },
+        {
+          "citation_id": "E5",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "英维克 拥有产品 Coolinside 全链条液冷解决方案",
+          "evidence": "公司Coolinside 全链条液冷解决方案中的快换接头、Manifold、冷板、长效液冷工质、漏液检测等产品已获一些主流的算力芯片厂商、头部算力和交换设备制造商认可并开始被规模采购应用",
+          "source": "2025年年度报告",
+          "page": "10",
+          "company": "英维克",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.8
+        },
+        {
+          "citation_id": "E6",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "英维克 拥有产品 冷板产品",
+          "evidence": "公司冷板产品于2023年正式被列入Intel 公司的Eagle Stream 服务器的Design Guide 文件",
+          "source": "2025年年度报告",
+          "page": "10",
+          "company": "英维克",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.8
+        }
+      ],
+      "evidence_card_count": 6,
+      "verification": {
+        "status": "fail",
+        "checks": {
+          "evidence_count": 6,
+          "raw_evidence_count": 10,
+          "citation_ids": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5",
+            "E6"
+          ],
+          "missing_citations": [],
+          "citation_validity": {
+            "citation_ids": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "cited_ids": [],
+            "missing_citations": [],
+            "no_citations": true,
+            "status": "pass"
+          },
+          "company_coverage": {
+            "required": [
+              "申菱环境",
+              "英维克"
+            ],
+            "covered": [
+              "申菱环境",
+              "英维克"
+            ],
+            "missing": [],
+            "status": "pass"
+          },
+          "numeric_support": {
+            "found": [
+              "2025",
+              "2024",
+              "5MW"
+            ],
+            "unsupported": [],
+            "pending": [],
+            "audit": {
+              "quantities": [],
+              "calculations": [],
+              "conversions": []
+            },
+            "status": "pass"
+          },
+          "accounting_consistency": {
+            "status": "pass",
+            "issues": []
+          },
+          "semantic_support": {
+            "status": "pass",
+            "issues": []
+          },
+          "metric_support": {
+            "requested": false,
+            "terms": [],
+            "supported_citation_ids": [],
+            "status": "pass"
+          },
+          "exposure_support": {
+            "mentioned_levels": [],
+            "supported_citation_ids": [],
+            "mismatches": [],
+            "status": "pass"
+          },
+          "risk_support": {
+            "requested": true,
+            "supported_citation_ids": [],
+            "status": "fail"
+          },
+          "temporal_consistency": {
+            "answer_years": [
+              2025,
+              2025,
+              2025,
+              2025,
+              2024
+            ],
+            "evidence_years": [
+              2025
+            ],
+            "status": "pass"
+          },
+          "risk_evidence_count": 0,
+          "unsupported_terms": []
+        },
+        "evidence_gaps": [
+          {
+            "gap": "回答未标注证据引用，无法追溯具体陈述。",
+            "priority": "中",
+            "suggested_source": "为事实陈述补充对应原文引用并核对上下文。"
+          },
+          {
+            "gap": "缺少明确风险、反证或不确定性证据。",
+            "priority": "高",
+            "suggested_source": "补充年报风险披露、行业竞争格局和技术路线替代证据。"
+          }
+        ],
+        "conflict_groups": []
+      },
+      "diagnostics": {
+        "graph_backend": "csv",
+        "graph_records": 16,
+        "rag_hits": 0,
+        "research_hits": 0,
+        "embedding_hits": 0,
+        "evidence_cards": 6,
+        "planner_source": "heuristic",
+        "agent_runner": "langgraph",
+        "langgraph_enabled": true,
+        "agent_steps": 4,
+        "unsupported_terms": [],
+        "timings_ms": {
+          "history": 0.01,
+          "contextualize": 0.03,
+          "plan": 0.3,
+          "hyde": 0.02,
+          "cypher": 0.02,
+          "query_wave_0": 5.35,
+          "evidence": 0.47,
+          "answer": 0.44,
+          "render_payload": 21.41,
+          "total": 47.39
+        },
+        "llm_calls": {
+          "total": 0
+        }
+      },
+      "expected": {
+        "companies": [
+          "英维克",
+          "申菱环境"
+        ],
+        "topics": [
+          "液冷"
+        ],
+        "claim_types": [
+          "company_exposure",
+          "mechanism",
+          "risk"
+        ],
+        "claim_ids": [],
+        "forbidden_terms": [
+          "目标价",
+          "买入"
+        ],
+        "scoring_notes": "需要按 core/direct/indirect 敞口说明，不给投资建议。"
+      }
+    },
+    {
+      "case_id": "cc_003",
+      "category": "company_compare",
+      "question": "浪潮信息和工业富联在AI服务器产业链的位置有什么不同？",
+      "started_at": "2026-11-29T23:33:48",
+      "expected_answer_type": "company_compare",
+      "answer_type": "company_compare",
+      "refusal_expected": false,
+      "metrics": {
+        "claim_recall@k": 0.6667,
+        "evidence_precision@k": 0.8333,
+        "citation_validity": 1.0,
+        "answer_groundedness": 0.0,
+        "unsupported_claim_rate": 0.0,
+        "human_score": null
+      },
+      "score": 0.7,
+      "status": "warn",
+      "failures": [
+        "low_answer_groundedness"
+      ],
+      "evidence_gaps": [
+        {
+          "gap": "回答未标注证据引用，无法追溯具体陈述。",
+          "priority": "中",
+          "suggested_source": "为事实陈述补充对应原文引用并核对上下文。"
+        },
+        {
+          "gap": "数值换算或计算口径仍待核对：22%、14%、10%、7%、5%",
+          "priority": "中",
+          "suggested_source": "核对计算公式、原文单位、主体和年份，未决项不自动通过。"
+        },
+        {
+          "gap": "缺少明确风险、反证或不确定性证据。",
+          "priority": "高",
+          "suggested_source": "补充年报风险披露、行业竞争格局和技术路线替代证据。"
+        }
+      ],
+      "answer": "结论：两家公司可从产品代际、产业链位置和风险暴露三个维度比较。\n\n工业富联：拥有产品AI服务器、拥有产品数据中心高速网络、涉及技术液冷技术\n浪潮信息：拥有产品AI服务器、拥有产品元脑R1推理服务器、拥有产品超扩展AI服务器元脑HC1000、拥有产品超节点AI服务器元脑SD200\n\n证据：E1 富士康工业互联网股份有限公司2025年年度报告 p.17：主要系受AI 服务器市场持续扩张，公司在主要客户的市场份额稳步提升，以及云服务商业务表现优异，推动整体营业收入增长所致。；E2 富士康工业互联网股份有限公司2025年年度报告 p.14：云服务商AI 服务器营业收入同比增长超过3 倍；E3 2025年年度报告 p.10：2025年，公司推出了元脑R1推理服务器，业界首次实现单机支持16张标准PCIe双宽卡。；E4 先进计算暨算力发展指数蓝皮书（2024年） p.13：2023年全球AI服务器市场中，浪潮、戴尔、HPE、联想和华为位列全球前五，市占率分别为22%、14%、10%、7%和5%。。\n\n研究要点：以上差异只来自当前证据包；未入包的信息不外推。\n\n审核边界：部分陈述或投资推理尚未核实，不能视为已证实结论。\n\n核验状态：最终回答未通过证据核验，不能视为已核实。",
+      "answer_preview": "结论：两家公司可从产品代际、产业链位置和风险暴露三个维度比较。 工业富联：拥有产品AI服务器、拥有产品数据中心高速网络、涉及技术液冷技术 浪潮信息：拥有产品AI服务器、拥有产品元脑R1推理服务器、拥有产品超扩展AI服务器元脑HC1000、拥有产品超节点AI服务器元脑SD200 证据：E1 富士康工业互联网股份有限公司2025年年度报告 p.17：主要系受AI 服务器市场持续扩张，公司在主要客户的市场份额稳步提升，以及云服务商业务表现优异，推动整体营业收入增长所致。；E2 富士康工业互联网股份有限公司2025年年度...",
+      "evidence_cards": [
+        {
+          "citation_id": "E1",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "工业富联 拥有产品 AI服务器",
+          "evidence": "主要系受AI 服务器市场持续扩张，公司在主要客户的市场份额稳步提升，以及云服务商业务表现优异，推动整体营业收入增长所致。",
+          "source": "富士康工业互联网股份有限公司2025年年度报告",
+          "page": "17",
+          "company": "工业富联",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.8
+        },
+        {
+          "citation_id": "E2",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "工业富联 拥有产品 AI服务器",
+          "evidence": "云服务商AI 服务器营业收入同比增长超过3 倍",
+          "source": "富士康工业互联网股份有限公司2025年年度报告",
+          "page": "14",
+          "company": "工业富联",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.0
+        },
+        {
+          "citation_id": "E3",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "浪潮信息 拥有产品 元脑R1推理服务器",
+          "evidence": "2025年，公司推出了元脑R1推理服务器，业界首次实现单机支持16张标准PCIe双宽卡。",
+          "source": "2025年年度报告",
+          "page": "10",
+          "company": "浪潮信息",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.8
+        },
+        {
+          "citation_id": "E4",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "浪潮信息 拥有产品 AI服务器",
+          "evidence": "2023年全球AI服务器市场中，浪潮、戴尔、HPE、联想和华为位列全球前五，市占率分别为22%、14%、10%、7%和5%。",
+          "source": "先进计算暨算力发展指数蓝皮书（2024年）",
+          "page": "13",
+          "company": "浪潮信息",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.8
+        },
+        {
+          "citation_id": "E5",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "浪潮信息 拥有产品 超扩展AI服务器元脑HC1000",
+          "evidence": "浪潮信息发布了超扩展AI服务器元脑HC1000。",
+          "source": "2025年年度报告",
+          "page": "10",
+          "company": "浪潮信息",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.0
+        },
+        {
+          "citation_id": "E6",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "浪潮信息 拥有产品 超节点AI服务器元脑SD200",
+          "evidence": "浪潮信息发布了超节点AI服务器元脑SD200。",
+          "source": "2025年年度报告",
+          "page": "10",
+          "company": "浪潮信息",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.0
+        }
+      ],
+      "evidence_card_count": 6,
+      "verification": {
+        "status": "fail",
+        "checks": {
+          "evidence_count": 6,
+          "raw_evidence_count": 15,
+          "citation_ids": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5",
+            "E6"
+          ],
+          "missing_citations": [],
+          "citation_validity": {
+            "citation_ids": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "cited_ids": [],
+            "missing_citations": [],
+            "no_citations": true,
+            "status": "pass"
+          },
+          "company_coverage": {
+            "required": [
+              "工业富联",
+              "浪潮信息"
+            ],
+            "covered": [
+              "工业富联",
+              "浪潮信息"
+            ],
+            "missing": [],
+            "status": "pass"
+          },
+          "numeric_support": {
+            "found": [
+              "2025",
+              "2024",
+              "2023",
+              "22%",
+              "14%",
+              "10%",
+              "7%",
+              "5%"
+            ],
+            "unsupported": [],
+            "pending": [
+              "22%",
+              "14%",
+              "10%",
+              "7%",
+              "5%"
+            ],
+            "audit": {
+              "quantities": [
+                {
+                  "text": "22%",
+                  "line": 5,
+                  "status": "pending",
+                  "reason": "派生数值缺少可核验的明确等式或对应口径",
+                  "source_citations": []
+                },
+                {
+                  "text": "14%",
+                  "line": 5,
+                  "status": "pending",
+                  "reason": "派生数值缺少可核验的明确等式或对应口径",
+                  "source_citations": []
+                },
+                {
+                  "text": "10%",
+                  "line": 5,
+                  "status": "pending",
+                  "reason": "派生数值缺少可核验的明确等式或对应口径",
+                  "source_citations": []
+                },
+                {
+                  "text": "7%",
+                  "line": 5,
+                  "status": "pending",
+                  "reason": "派生数值缺少可核验的明确等式或对应口径",
+                  "source_citations": []
+                },
+                {
+                  "text": "5%",
+                  "line": 5,
+                  "status": "pending",
+                  "reason": "派生数值缺少可核验的明确等式或对应口径",
+                  "source_citations": []
+                }
+              ],
+              "calculations": [],
+              "conversions": []
+            },
+            "status": "warn"
+          },
+          "accounting_consistency": {
+            "status": "pass",
+            "issues": []
+          },
+          "semantic_support": {
+            "status": "pass",
+            "issues": []
+          },
+          "metric_support": {
+            "requested": false,
+            "terms": [
+              "收入",
+              "市场份额"
+            ],
+            "supported_citation_ids": [
+              "E1",
+              "E2"
+            ],
+            "status": "pass"
+          },
+          "exposure_support": {
+            "mentioned_levels": [],
+            "supported_citation_ids": [],
+            "mismatches": [],
+            "status": "pass"
+          },
+          "risk_support": {
+            "requested": true,
+            "supported_citation_ids": [],
+            "status": "fail"
+          },
+          "temporal_consistency": {
+            "answer_years": [
+              2025,
+              2025,
+              2025,
+              2025,
+              2024,
+              2023
+            ],
+            "evidence_years": [
+              2024,
+              2025
+            ],
+            "status": "pass"
+          },
+          "risk_evidence_count": 0,
+          "unsupported_terms": []
+        },
+        "evidence_gaps": [
+          {
+            "gap": "回答未标注证据引用，无法追溯具体陈述。",
+            "priority": "中",
+            "suggested_source": "为事实陈述补充对应原文引用并核对上下文。"
+          },
+          {
+            "gap": "数值换算或计算口径仍待核对：22%、14%、10%、7%、5%",
+            "priority": "中",
+            "suggested_source": "核对计算公式、原文单位、主体和年份，未决项不自动通过。"
+          },
+          {
+            "gap": "缺少明确风险、反证或不确定性证据。",
+            "priority": "高",
+            "suggested_source": "补充年报风险披露、行业竞争格局和技术路线替代证据。"
+          }
+        ],
+        "conflict_groups": []
+      },
+      "diagnostics": {
+        "graph_backend": "csv",
+        "graph_records": 16,
+        "rag_hits": 0,
+        "research_hits": 0,
+        "embedding_hits": 0,
+        "evidence_cards": 6,
+        "planner_source": "heuristic",
+        "agent_runner": "langgraph",
+        "langgraph_enabled": true,
+        "agent_steps": 4,
+        "unsupported_terms": [],
+        "timings_ms": {
+          "history": 0.01,
+          "contextualize": 0.05,
+          "plan": 0.3,
+          "hyde": 0.02,
+          "cypher": 0.02,
+          "query_wave_0": 5.79,
+          "evidence": 0.45,
+          "answer": 0.42,
+          "render_payload": 21.27,
+          "total": 48.6
+        },
+        "llm_calls": {
+          "total": 0
+        }
+      },
+      "expected": {
+        "companies": [
+          "浪潮信息",
+          "工业富联"
+        ],
+        "topics": [
+          "AI服务器"
+        ],
+        "claim_types": [
+          "company_exposure",
+          "supply_chain",
+          "indicator"
+        ],
+        "claim_ids": [],
+        "forbidden_terms": [
+          "目标价",
+          "买入"
+        ],
+        "scoring_notes": "比较服务器整机、制造、客户和指标证据。"
+      }
+    },
+    {
+      "case_id": "cc_004",
+      "category": "company_compare",
+      "question": "寒武纪和海光信息在AI芯片方向的主要风险差异是什么？",
+      "started_at": "2026-11-29T23:33:48",
+      "expected_answer_type": "company_compare",
+      "answer_type": "risk_analysis",
+      "refusal_expected": false,
+      "metrics": {
+        "claim_recall@k": 0.8,
+        "evidence_precision@k": 0.0,
+        "citation_validity": 1.0,
+        "answer_groundedness": 0.5,
+        "unsupported_claim_rate": 0.0,
+        "human_score": null
+      },
+      "score": 0.66,
+      "status": "warn",
+      "failures": [
+        "answer_type:risk_analysis!=expected:company_compare",
+        "low_evidence_precision@k",
+        "low_answer_groundedness"
+      ],
+      "evidence_gaps": [
+        {
+          "gap": "回答未标注证据引用，无法追溯具体陈述。",
+          "priority": "中",
+          "suggested_source": "为事实陈述补充对应原文引用并核对上下文。"
+        }
+      ],
+      "answer": "结论：海光信息、寒武纪的业务进展和风险需要分开看，当前证据中可确认的风险包括：市场竞争风险、技术迭代不及预期风险。\n\n业务证据：E3 2025年年度报告 p.18：寒武纪1M处理器、思元100智能芯片、思元100加速卡三款产品连续斩获高交会组委会颁发的“优秀创新产品奖”；E4 2025年年度报告 p.18：思元290智能芯片及加速卡、玄思1000智能加速器获得了由世界人工智能大会组委会颁发的“SAIL之星”奖；E5 海光信息技术股份有限公司2025年年度报告 p.14：公司通过向客户提供高端处理器产品获取业务收入，海光CPU和DCU的芯片设计工作均由公司独立完成。\n\n风险证据：E1 海光信息技术股份有限公司2025年年度报告 p.42：持续提升海光在国产算力领域的市场影响力与客户口碑；E2 电子行业专题报告：DeepSeek V4发布，国产算力乘风起航 p.14：技术迭代不及预期风险：大模型算法架构迭代、长上下文推理优化进度放缓，同时国产AI 芯片与大模型适配兼容、生态完善进程慢于预期。\n\n跟踪指标：当前证据不足时不外推具体订单或财务指标。\n\n审核边界：部分陈述或投资推理尚未核实，不能视为已证实结论。",
+      "answer_preview": "结论：海光信息、寒武纪的业务进展和风险需要分开看，当前证据中可确认的风险包括：市场竞争风险、技术迭代不及预期风险。 业务证据：E3 2025年年度报告 p.18：寒武纪1M处理器、思元100智能芯片、思元100加速卡三款产品连续斩获高交会组委会颁发的“优秀创新产品奖”；E4 2025年年度报告 p.18：思元290智能芯片及加速卡、玄思1000智能加速器获得了由世界人工智能大会组委会颁发的“SAIL之星”奖；E5 海光信息技术股份有限公司2025年年度报告 p.14：公司通过向客户提供高端处理器产品获取业务收入，...",
+      "evidence_cards": [
+        {
+          "citation_id": "E1",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "海光信息 披露风险 市场竞争风险",
+          "evidence": "持续提升海光在国产算力领域的市场影响力与客户口碑",
+          "source": "海光信息技术股份有限公司2025年年度报告",
+          "page": "42",
+          "company": "海光信息",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 12.0
+        },
+        {
+          "citation_id": "E2",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "海光信息 披露风险 技术迭代不及预期风险",
+          "evidence": "技术迭代不及预期风险：大模型算法架构迭代、长上下文推理优化进度放缓，同时国产AI 芯片与大模型适配兼容、生态完善进程慢于预期",
+          "source": "电子行业专题报告：DeepSeek V4发布，国产算力乘风起航",
+          "page": "14",
+          "company": "海光信息",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 11.8
+        },
+        {
+          "citation_id": "E3",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "寒武纪 拥有产品 寒武纪1M处理器",
+          "evidence": "寒武纪1M处理器、思元100智能芯片、思元100加速卡三款产品连续斩获高交会组委会颁发的“优秀创新产品奖”",
+          "source": "2025年年度报告",
+          "page": "18",
+          "company": "寒武纪",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.8
+        },
+        {
+          "citation_id": "E4",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "寒武纪 拥有产品 思元290智能芯片及加速卡",
+          "evidence": "思元290智能芯片及加速卡、玄思1000智能加速器获得了由世界人工智能大会组委会颁发的“SAIL之星”奖",
+          "source": "2025年年度报告",
+          "page": "18",
+          "company": "寒武纪",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.8
+        },
+        {
+          "citation_id": "E5",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "海光信息 拥有产品 海光CPU",
+          "evidence": "公司通过向客户提供高端处理器产品获取业务收入，海光CPU和DCU的芯片设计工作均由公司独立完成",
+          "source": "海光信息技术股份有限公司2025年年度报告",
+          "page": "14",
+          "company": "海光信息",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.8
+        },
+        {
+          "citation_id": "E6",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "海光信息 拥有产品 海光CPU",
+          "evidence": "公司持续优化“CPU+DCU”业务布局，立足通用计算市场，两大核心产品线协同发力，凭借卓越的高端处理器设计能力、高效的产品研发体系以及强大的行业引领效应，以海光CPU与DCU“双芯”构筑差异化竞争优势",
+          "source": "海光信息技术股份有限公司2025年年度报告",
+          "page": "21",
+          "company": "海光信息",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.8
+        }
+      ],
+      "evidence_card_count": 6,
+      "verification": {
+        "status": "warn",
+        "checks": {
+          "evidence_count": 6,
+          "raw_evidence_count": 20,
+          "citation_ids": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5",
+            "E6"
+          ],
+          "missing_citations": [],
+          "citation_validity": {
+            "citation_ids": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "cited_ids": [],
+            "missing_citations": [],
+            "no_citations": true,
+            "status": "pass"
+          },
+          "company_coverage": {
+            "required": [
+              "海光信息",
+              "寒武纪"
+            ],
+            "covered": [
+              "寒武纪",
+              "海光信息"
+            ],
+            "missing": [],
+            "status": "pass"
+          },
+          "numeric_support": {
+            "found": [
+              "2025"
+            ],
+            "unsupported": [],
+            "pending": [],
+            "audit": {
+              "quantities": [],
+              "calculations": [],
+              "conversions": []
+            },
+            "status": "pass"
+          },
+          "accounting_consistency": {
+            "status": "pass",
+            "issues": []
+          },
+          "semantic_support": {
+            "status": "pass",
+            "issues": []
+          },
+          "metric_support": {
+            "requested": false,
+            "terms": [
+              "订单",
+              "收入"
+            ],
+            "supported_citation_ids": [
+              "E5",
+              "E17"
+            ],
+            "status": "pass"
+          },
+          "exposure_support": {
+            "mentioned_levels": [],
+            "supported_citation_ids": [],
+            "mismatches": [],
+            "status": "pass"
+          },
+          "risk_support": {
+            "requested": true,
+            "supported_citation_ids": [
+              "E1",
+              "E2",
+              "E11",
+              "E12",
+              "E13",
+              "E14",
+              "E15",
+              "E16",
+              "E17",
+              "E18",
+              "E19",
+              "E20"
+            ],
+            "status": "pass"
+          },
+          "temporal_consistency": {
+            "answer_years": [
+              2025,
+              2025,
+              2025,
+              2025
+            ],
+            "evidence_years": [
+              2025
+            ],
+            "status": "pass"
+          },
+          "risk_evidence_count": 2,
+          "unsupported_terms": []
+        },
+        "evidence_gaps": [
+          {
+            "gap": "回答未标注证据引用，无法追溯具体陈述。",
+            "priority": "中",
+            "suggested_source": "为事实陈述补充对应原文引用并核对上下文。"
+          }
+        ],
+        "conflict_groups": []
+      },
+      "diagnostics": {
+        "graph_backend": "csv",
+        "graph_records": 26,
+        "rag_hits": 0,
+        "research_hits": 0,
+        "embedding_hits": 0,
+        "evidence_cards": 6,
+        "planner_source": "heuristic",
+        "agent_runner": "langgraph",
+        "langgraph_enabled": true,
+        "agent_steps": 4,
+        "unsupported_terms": [],
+        "timings_ms": {
+          "history": 0.01,
+          "contextualize": 0.03,
+          "plan": 0.25,
+          "hyde": 0.02,
+          "cypher": 0.02,
+          "query_wave_0": 15.19,
+          "evidence": 0.58,
+          "answer": 0.58,
+          "render_payload": 24.42,
+          "total": 62.34
+        },
+        "llm_calls": {
+          "total": 0
+        }
+      },
+      "expected": {
+        "companies": [
+          "寒武纪",
+          "海光信息"
+        ],
+        "topics": [
+          "AI芯片"
+        ],
+        "claim_types": [
+          "company_exposure",
+          "risk"
+        ],
+        "claim_ids": [],
+        "forbidden_terms": [
+          "目标价",
+          "买入"
+        ],
+        "scoring_notes": "要区分供应链、客户集中、产品兑现和生态风险。"
+      }
+    },
+    {
+      "case_id": "cc_005",
+      "category": "company_compare",
+      "question": "沪电股份和深南电路在AI算力PCB链条中的差异是什么？",
+      "started_at": "2026-11-29T23:33:48",
+      "expected_answer_type": "company_compare",
+      "answer_type": "company_compare",
+      "refusal_expected": false,
+      "metrics": {
+        "claim_recall@k": 0.6667,
+        "evidence_precision@k": 0.6667,
+        "citation_validity": 1.0,
+        "answer_groundedness": 0.6,
+        "unsupported_claim_rate": 0.0,
+        "human_score": null
+      },
+      "score": 0.7867,
+      "status": "pass",
+      "failures": [],
+      "evidence_gaps": [
+        {
+          "gap": "回答未标注证据引用，无法追溯具体陈述。",
+          "priority": "中",
+          "suggested_source": "为事实陈述补充对应原文引用并核对上下文。"
+        },
+        {
+          "gap": "数值换算或计算口径仍待核对：62.4%",
+          "priority": "中",
+          "suggested_source": "核对计算公式、原文单位、主体和年份，未决项不自动通过。"
+        }
+      ],
+      "answer": "结论：两家公司可从产品代际、产业链位置和风险暴露三个维度比较。\n\n沪电股份：拥有产品800G交换机、拥有产品HDI自动驾驶辅助、拥有产品HLC（18+）、拥有产品PCB、拥有产品先进封装基板、拥有产品印制电路板\n深南电路：拥有产品印制电路板、拥有产品厚铜板、拥有产品封装基板、涉及技术FC-BGA技术、拥有产品AI视觉及空间计算模块用印制电路板、拥有产品FC-BGA\n\n证据：E1 2025年年度报告 p.11：报告中提及HLC（18+）产值增长率高达62.4%，沪电股份作为PCB厂商生产高层数板。；E2 2025年年度报告 p.13：公司涉足PCB行业多年，已成为PCB行业内的重要品牌之一，是全球领先的高性能、高信赖性的PCB解决方案提供商。；E3 2025年年度报告 p.12：公司生产的封装基板产品覆盖种类广泛多样，包括模组类封装基板、存储类封装基板、应用处理器芯片封装基板等；E4 2025年年度报告 p.159：下一代智慧移动终端、AI视觉及空间计算模块用印制电路板投资项目；泰兴高速高密印制电路板制造项目。\n\n研究要点：以上差异只来自当前证据包；未入包的信息不外推。\n\n审核边界：部分陈述或投资推理尚未核实，不能视为已证实结论。",
+      "answer_preview": "结论：两家公司可从产品代际、产业链位置和风险暴露三个维度比较。 沪电股份：拥有产品800G交换机、拥有产品HDI自动驾驶辅助、拥有产品HLC（18+）、拥有产品PCB、拥有产品先进封装基板、拥有产品印制电路板 深南电路：拥有产品印制电路板、拥有产品厚铜板、拥有产品封装基板、涉及技术FC-BGA技术、拥有产品AI视觉及空间计算模块用印制电路板、拥有产品FC-BGA 证据：E1 2025年年度报告 p.11：报告中提及HLC（18+）产值增长率高达62.4%，沪电股份作为PCB厂商生产高层数板。；E2 2025年年度...",
+      "evidence_cards": [
+        {
+          "citation_id": "E1",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "沪电股份 拥有产品 HLC（18+）",
+          "evidence": "报告中提及HLC（18+）产值增长率高达62.4%，沪电股份作为PCB厂商生产高层数板。",
+          "source": "2025年年度报告",
+          "page": "11",
+          "company": "沪电股份",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.8
+        },
+        {
+          "citation_id": "E2",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "沪电股份 拥有产品 PCB",
+          "evidence": "公司涉足PCB行业多年，已成为PCB行业内的重要品牌之一，是全球领先的高性能、高信赖性的PCB解决方案提供商。",
+          "source": "2025年年度报告",
+          "page": "13",
+          "company": "沪电股份",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.8
+        },
+        {
+          "citation_id": "E3",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "深南电路 拥有产品 封装基板",
+          "evidence": "公司生产的封装基板产品覆盖种类广泛多样，包括模组类封装基板、存储类封装基板、应用处理器芯片封装基板等",
+          "source": "2025年年度报告",
+          "page": "12",
+          "company": "深南电路",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.8
+        },
+        {
+          "citation_id": "E4",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "深南电路 拥有产品 印制电路板",
+          "evidence": "下一代智慧移动终端、AI视觉及空间计算模块用印制电路板投资项目；泰兴高速高密印制电路板制造项目",
+          "source": "2025年年度报告",
+          "page": "159",
+          "company": "深南电路",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.8
+        },
+        {
+          "citation_id": "E5",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "沪电股份 拥有产品 PCB",
+          "evidence": "公司管理团队秉持创始人勤勉守正、恪守诚信、专注技术及勇于开拓的精神，践行技术驱动发展的理念，引领公司在高性能及高信赖性PCB领域持续作出技术革新",
+          "source": "2025年年度报告",
+          "page": "14",
+          "company": "沪电股份",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.8
+        },
+        {
+          "citation_id": "E6",
+          "kind": "graph",
+          "claim_id": "",
+          "title": "沪电股份 拥有产品 PCB",
+          "evidence": "公司核心PCB产品在AI服务器、高性能计算机（HPC）、高速网络交换机及路由器、智能汽车等应用领域的强劲需求",
+          "source": "2025年年度报告",
+          "page": "15",
+          "company": "沪电股份",
+          "topic": "",
+          "claim_type": "",
+          "exposure_level": "",
+          "score": 13.8
+        }
+      ],
+      "evidence_card_count": 6,
+      "verification": {
+        "status": "warn",
+        "checks": {
+          "evidence_count": 6,
+          "raw_evidence_count": 16,
+          "citation_ids": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5",
+            "E6"
+          ],
+          "missing_citations": [],
+          "citation_validity": {
+            "citation_ids": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "cited_ids": [],
+            "missing_citations": [],
+            "no_citations": true,
+            "status": "pass"
+          },
+          "company_coverage": {
+            "required": [
+              "沪电股份",
+              "深南电路"
+            ],
+            "covered": [
+              "沪电股份",
+              "深南电路"
+            ],
+            "missing": [],
+            "status": "pass"
+          },
+          "numeric_support": {
+            "found": [
+              "800G",
+              "2025",
+              "62.4%"
+            ],
+            "unsupported": [],
+            "pending": [
+              "62.4%"
+            ],
+            "audit": {
+              "quantities": [
+                {
+                  "text": "62.4%",
+                  "line": 5,
+                  "status": "pending",
+                  "reason": "原文存在相同数值，但表格单位或年份列缺失，不能自动确认",
+                  "source_citations": [
+                    "E1"
+                  ]
+                }
+              ],
+              "calculations": [],
+              "conversions": []
+            },
+            "status": "warn"
+          },
+          "accounting_consistency": {
+            "status": "pass",
+            "issues": []
+          },
+          "semantic_support": {
+            "status": "pass",
+            "issues": []
+          },
+          "metric_support": {
+            "requested": false,
+            "terms": [],
+            "supported_citation_ids": [],
+            "status": "pass"
+          },
+          "exposure_support": {
+            "mentioned_levels": [],
+            "supported_citation_ids": [],
+            "mismatches": [],
+            "status": "pass"
+          },
+          "risk_support": {
+            "requested": true,
+            "supported_citation_ids": [
+              "E16"
+            ],
+            "status": "pass"
+          },
+          "temporal_consistency": {
+            "answer_years": [
+              2025,
+              2025,
+              2025,
+              2025
+            ],
+            "evidence_years": [
+              2025
+            ],
+            "status": "pass"
+          },
+          "risk_evidence_count": 0,
+          "unsupported_terms": []
+        },
+        "evidence_gaps": [
+          {
+            "gap": "回答未标注证据引用，无法追溯具体陈述。",
+            "priority": "中",
+            "suggested_source": "为事实陈述补充对应原文引用并核对上下文。"
+          },
+          {
+            "gap": "数值换算或计算口径仍待核对：62.4%",
+            "priority": "中",
+            "suggested_source": "核对计算公式、原文单位、主体和年份，未决项不自动通过。"
+          }
+        ],
+        "conflict_groups": []
+      },
+      "diagnostics": {
+        "graph_backend": "csv",
+        "graph_records": 16,
+        "rag_hits": 0,
+        "research_hits": 0,
+        "embedding_hits": 0,
+        "evidence_cards": 6,
+        "planner_source": "heuristic",
+        "agent_runner": "langgraph",
+        "langgraph_enabled": true,
+        "agent_steps": 4,
+        "unsupported_terms": [],
+        "timings_ms": {
+          "history": 0.01,
+          "contextualize": 0.03,
+          "plan": 0.25,
+          "hyde": 0.02,
+          "cypher": 0.02,
+          "query_wave_0": 5.23,
+          "evidence": 0.46,
+          "answer": 0.44,
+          "render_payload": 21.19,
+          "total": 51.03
+        },
+        "llm_calls": {
+          "total": 0
+        }
+      },
+      "expected": {
+        "companies": [
+          "沪电股份",
+          "深南电路"
+        ],
+        "topics": [
+          "PCB"
+        ],
+        "claim_types": [
+          "company_exposure",
+          "indicator",
+          "risk"
+        ],
+        "claim_ids": [],
+        "forbidden_terms": [
+          "目标价",
+          "买入"
+        ],
+        "scoring_notes": "证据需覆盖PCB/高多层板/服务器或算力相关表述。"
+      }
+    }
+  ]
+}
+{
+  "summary": {
+    "cases": 1,
+    "score": 2,
+    "max_score": 2,
+    "accuracy": 1.0
+  },
+  "results": [
+    {
+      "task_type": "research_brief",
+      "goal": "液冷产业链",
+      "task_id": "20261129_233349_b40b327c",
+      "status": "completed",
+      "score": 2,
+      "failures": [],
+      "evidence_cards": 6,
+      "evidence_gaps": 5,
+      "report_title": "液冷产业链证据覆盖审计报告"
+    }
+  ]
+}

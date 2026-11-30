@@ -1,0 +1,46 @@
+{
+  "task_id": "HR-01",
+  "scope": "10题开发标注与原来源核对；非正式实验或独立测试基线",
+  "criteria": [
+    {
+      "criterion": "十题关键报告来源可获得并有实际哈希/页码/语境追溯",
+      "status": "met",
+      "evidence": "docs/hr01/rounds/r04/original-checks.json"
+    },
+    {
+      "criterion": "已接受路径逐边核对，缺边交易路径不接受",
+      "status": "met",
+      "evidence": "docs/hr01/rounds/r04/cases.jsonl"
+    },
+    {
+      "criterion": "实际用户接受十题回答与裁决，并裁决最后单位问题",
+      "status": "met_with_explicit_unit_assumption",
+      "evidence": [
+        "docs/hr01/rounds/r03/user-approval.json",
+        "docs/hr01/rounds/r05/user-adjudication.json"
+      ]
+    },
+    {
+      "criterion": "本轮门禁/追溯/范围检查",
+      "status": "met",
+      "evidence": "docs/hr01/rounds/r05/verification.json"
+    }
+  ],
+  "accepted_dev_cases": 10,
+  "unresolved_review_items": [],
+  "source_unit_explicit": false,
+  "case_default_assumptions": [
+    {
+      "case_id": "HR01-09",
+      "assumption": "人民币元",
+      "basis": "真实用户裁决；不是原表披露"
+    }
+  ],
+  "remaining_outside_HR01": [
+    "历史chunk未恢复、未入库/建索引",
+    "正式题集、代码/索引/模型基线未冻结",
+    "HR-02～HR-07/CE未推进，费用/服务未授权运行"
+  ],
+  "final_acceptance_status": "accepted_development_annotation_with_explicit_human_unit_default",
+  "scoring_boundary": "HR01-09默认人民币元不属于原文明确单位证据；后续评分须保留此标记"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "git-worktrees",
+  "argv": [
+    "git",
+    "worktree",
+    "list"
+  ],
+  "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+  "observed_at_utc": "2026-11-30T05:38:23.078898+00:00",
+  "exit_code": 0,
+  "expected_exit_code": 0,
+  "stdout": "/home/sanmu/AIQASYS                        f0758d3 [checkpoint/rr01-offline-20261130]\n/home/sanmu/AIQASYS-hybrid-retrieval-plan  f0758d3 [docs/hybrid-retrieval-plan-20261130]\n/home/sanmu/AIQASYS-rr01-p2                7007de6 [rr01/fix-qualitative-income-p2-20261130]\n",
+  "stderr": ""
+}

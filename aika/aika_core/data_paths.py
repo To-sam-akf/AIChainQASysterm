@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT_DIR / "data"
-DEFAULT_CURATED_DIR = DATA_DIR / "curated"
+DEFAULT_CURATED_DIR = DATA_DIR / "curated_merged"
 DEFAULT_VERIFIED_DIR = DATA_DIR / "verified"
 
 CLAIMS_FILE = "claims.csv"

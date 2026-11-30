@@ -1,0 +1,989 @@
+{
+  "runtime_version": "hr03_v2",
+  "runtime_code_sha256": "78e8230d5c23f94effa42afa184820aba0767b12588eade5ecf03d35b38da93b",
+  "variant_max_calls": 1,
+  "effective_max_calls": 1,
+  "run_id": "8fa4b811-055a-41e7-ba03-ed4c36a79101",
+  "request_id": "task_e1f3353536d77434669a4804",
+  "started_at_utc": "2026-11-30T08:46:24.683205+00:00",
+  "question": "依据截至2026-05-15发表的指定资料，标注来源并区分事实、推理和缺口。生益科技的覆铜板/粘结片如何连接到线路板环节？结合胜宏科技的业务说明，比较材料与PCB制造角色，并指出不能确认的公司间关系。",
+  "variant": "HR_V",
+  "enabled": [
+    "V"
+  ],
+  "budget": {
+    "final_k": 6,
+    "candidate_depth": 20,
+    "context_bytes": 32000,
+    "query_bytes": 4096,
+    "wall_seconds": 120,
+    "max_calls": 5,
+    "rrf_constant": 60
+  },
+  "status": "ok",
+  "calls": [
+    {
+      "channel": "V",
+      "query": "依据截至2026-05-15发表的指定资料，标注来源并区分事实、推理和缺口。生益科技的覆铜板/粘结片如何连接到线路板环节？结合胜宏科技的业务说明，比较材料与PCB制造角色，并指出不能确认的公司间关系。",
+      "query_sha256": "4d6ab9158179c95189b5e57d48c3abfc9300f5588b3960eccbd78fef5f6aaa74",
+      "status": "completed",
+      "provider": {
+        "class": "VectorSearch"
+      },
+      "usage": null,
+      "raw_candidate_count": 20,
+      "candidates": [
+        {
+          "chunk_id": "hr03_page_979dda2bcf5f03d019bf0a2be344c1e90559de8b634b4938441cb1f9e5c34569",
+          "score": 0.7352439165115356,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_9dd5f79cc79d731c43f00f0bd708912f22ef59565b906feb35a06dbbb7f6cdfb",
+          "score": 0.7105468511581421,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_390fb6f96df7d6a7cc7691497f835677ab04b78c8bf7e5505090bc73e9dae8fd",
+          "score": 0.7101764678955078,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_9306fca9ddc1e97df28e97d98592567022ed4d19b25d744d3bd8fd7d63839c0a",
+          "score": 0.7055996060371399,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_72d7292cddac7c717efae8a0ce70c0d90b150adcd5460d4ccb574977e9c7a72e",
+          "score": 0.7053900957107544,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_8e89db9f2cfe116260c3ffa016c63ad833f1570b394108dad16e033589d3dae7",
+          "score": 0.698067307472229,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_b68c4586398665e6cd08619dffb0250a67d4cffedc65efb4498a5ad52cf82ea4",
+          "score": 0.6916998624801636,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_33c2e14102315edf6bd52ec213315a9bf5d4d98a6ca8ff51de86093a14e51db3",
+          "score": 0.6817663908004761,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_9faa6fbd0a86940235ca6db1b8efcd34f4ea36563c8d5afa0a5cad5984808a88",
+          "score": 0.6813485026359558,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_daa6601ac13085f42abf445558f2dd2b8caabd8e6923fd5cf5015c5c0f8087d5",
+          "score": 0.680979311466217,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_38c314efa5d0fbccee5993e866552374badc925ce3402079ee62306155fe728a",
+          "score": 0.6786060333251953,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_2ea751bfce0c4d18fdd711e040576691c40795774ef7d2098cb533f3b8587a52",
+          "score": 0.6763042211532593,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_4803fab19e4efd03e1f764738c0e4c19611fb1e6dc6abc740c4904e2b11f785f",
+          "score": 0.6719715595245361,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_b858c9ef240ffefd523bd8c9208de1fb570396e86965117ec476cdb4d5948c9c",
+          "score": 0.6701078414916992,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_05c80bd6fdacc991bd38fdbc25d2d3447b5898ae3c3aae1d812fdf6c1d5aa53d",
+          "score": 0.667568027973175,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_4d528cb466175d35f4623f54bffb9a1650fe47d083658e283a1a6a5a56fb67ec",
+          "score": 0.6642774343490601,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_2c10611363a1cad49d80b50c548aa4ebfc44735dfc441fb29069672f8b21c5d6",
+          "score": 0.6623452305793762,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_f07b3e8b8dbc396da49aa5f98a36b648b41397c8c7bbb65219497b3245f1c646",
+          "score": 0.6620476245880127,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_cf2af8550e7cc0f876214a7bb2026a4684037c6aa82eb609cc24407061b674d5",
+          "score": 0.660671055316925,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_9c75135a0c7ea917db3e2a6715aeafa6158d8b8ba44664f106b1f49dc6cf9346",
+          "score": 0.6589512228965759,
+          "query_embedding_segments": 1
+        }
+      ],
+      "elapsed_seconds": 0.017830255999797373
+    }
+  ],
+  "channel_candidates": {
+    "V": [
+      {
+        "chunk_id": "hr03_page_979dda2bcf5f03d019bf0a2be344c1e90559de8b634b4938441cb1f9e5c34569",
+        "score": 0.01639344262295082,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_9dd5f79cc79d731c43f00f0bd708912f22ef59565b906feb35a06dbbb7f6cdfb",
+        "score": 0.016129032258064516,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 2
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_390fb6f96df7d6a7cc7691497f835677ab04b78c8bf7e5505090bc73e9dae8fd",
+        "score": 0.015873015873015872,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_9306fca9ddc1e97df28e97d98592567022ed4d19b25d744d3bd8fd7d63839c0a",
+        "score": 0.015625,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 4
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_72d7292cddac7c717efae8a0ce70c0d90b150adcd5460d4ccb574977e9c7a72e",
+        "score": 0.015384615384615385,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 5
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_8e89db9f2cfe116260c3ffa016c63ad833f1570b394108dad16e033589d3dae7",
+        "score": 0.015151515151515152,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 6
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_b68c4586398665e6cd08619dffb0250a67d4cffedc65efb4498a5ad52cf82ea4",
+        "score": 0.014925373134328358,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 7
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_33c2e14102315edf6bd52ec213315a9bf5d4d98a6ca8ff51de86093a14e51db3",
+        "score": 0.014705882352941176,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 8
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_9faa6fbd0a86940235ca6db1b8efcd34f4ea36563c8d5afa0a5cad5984808a88",
+        "score": 0.014492753623188406,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 9
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_daa6601ac13085f42abf445558f2dd2b8caabd8e6923fd5cf5015c5c0f8087d5",
+        "score": 0.014285714285714285,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 10
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_38c314efa5d0fbccee5993e866552374badc925ce3402079ee62306155fe728a",
+        "score": 0.014084507042253521,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 11
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_2ea751bfce0c4d18fdd711e040576691c40795774ef7d2098cb533f3b8587a52",
+        "score": 0.013888888888888888,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 12
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_4803fab19e4efd03e1f764738c0e4c19611fb1e6dc6abc740c4904e2b11f785f",
+        "score": 0.0136986301369863,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 13
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_b858c9ef240ffefd523bd8c9208de1fb570396e86965117ec476cdb4d5948c9c",
+        "score": 0.013513513513513514,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 14
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_05c80bd6fdacc991bd38fdbc25d2d3447b5898ae3c3aae1d812fdf6c1d5aa53d",
+        "score": 0.013333333333333334,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 15
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_4d528cb466175d35f4623f54bffb9a1650fe47d083658e283a1a6a5a56fb67ec",
+        "score": 0.013157894736842105,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 16
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_2c10611363a1cad49d80b50c548aa4ebfc44735dfc441fb29069672f8b21c5d6",
+        "score": 0.012987012987012988,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 17
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_f07b3e8b8dbc396da49aa5f98a36b648b41397c8c7bbb65219497b3245f1c646",
+        "score": 0.01282051282051282,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 18
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_cf2af8550e7cc0f876214a7bb2026a4684037c6aa82eb609cc24407061b674d5",
+        "score": 0.012658227848101266,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 19
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_9c75135a0c7ea917db3e2a6715aeafa6158d8b8ba44664f106b1f49dc6cf9346",
+        "score": 0.0125,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 20
+          }
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "chunk_id": "hr03_page_979dda2bcf5f03d019bf0a2be344c1e90559de8b634b4938441cb1f9e5c34569",
+      "report_id": "annual_600183_2025",
+      "pdf_path": "data/raw_pdfs/annual/生益科技_2025年报.pdf",
+      "pdf_sha256": "cf39d9c7014358ef47ff0e38d3ae91cb9827c22432309b501165eafa95f00435",
+      "physical_page": 18,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_600183_2025.layout.txt",
+      "text": "                    广东生益科技股份有限公司2025 年年度报告\n\n\n学历结构类别                                       学历结构人数\n博士研究生                                                     2\n硕士研究生                                                   145\n本科                                                    1,040\n专科                                                      758\n高中及以下                                                    86\n                          研发人员年龄结构\n年龄结构类别                                       年龄结构人数\n30 岁以下（不含 30 岁）                                         770\n30-40 岁（含 30 岁，不含 40 岁）                                 805\n40-50 岁（含 40 岁，不含 50 岁）                                 365\n50-60 岁（含 50 岁，不含 60 岁）                                  87\n60 岁及以上                                                   4\n\n(3).情况说明\n√适用 □不适用\n  报告期内，公司研发投入主要集中在以下几个方面：\n  （1）汽车电子用高 Tg 高耐热覆铜板基材技术研究\n  为了应对新能源汽车的快速发展对汽车材料提出的更高耐热可靠性、更高耐电压和 HDI 适应\n性的要求，并面向 800V 高压平台，本项目在前期研究基础上，迭代开发出的汽车电子用更高耐\n热覆铜板技术平台，通过优化树脂与填料协同体系，具有高 Tg、低热膨胀系数和优异耐 CAF 性\n能等特点，耐高电压性能优良，适配 HDI 制程要求，满足了汽车电子高耐热可靠的需求，为汽车\n电控系统的高压化、集成化提供了关键材料支撑。\n  （2）Al PCB 用无卤高耐热、高可靠中等损耗覆铜板基材技术研究\n  当前 Al PCB 用无卤高耐热高可靠中等损耗覆铜板基材主要应用于 AI 混压和 AI 二次电源等\n应用中，不仅需要满足高多层和厚铜的耐热性、耐 CAF 可靠性以及与高速材料的混压匹配性等性\n能要求，同时因为电源层多采用薄芯厚铜结构，薄介质芯板需要具备良好的耐压绝缘能力。本项\n目重点研究了不同树脂、固化剂、阻燃剂、填料、助剂组合在耐热性、可靠性、混压兼容性以及\n耐压能力上的表现，最终设计出满足项目要求的无卤高耐热、高可靠的中等损耗覆铜板材料方案。\n  （3）高尺寸稳定性无胶单面挠性覆铜板技术研究\n  本项目系统研究了聚酰亚胺分子结构与性能的关系，并开展聚合物合成、精密涂布及高温亚\n胺化等工艺技术研究，最终开发出一种高尺寸稳定性的无胶单面挠性覆铜板，兼具高尺寸稳定性、\n高耐热性、高耐撕裂强度和高层间结合力等特点，其中尺寸稳定性达到行业领先水平，可用于制\n备挠性印制电路板、刚挠印制电路板和多层挠性印制电路板，广泛应用于消费类电子、汽车电子\n及通信设备等领域。\n  （4）FC-BGA 用 Low CTE、高模量封装基材技术研究\n  完成针对下一代高性能计算（HPC）和人工智能（AI）芯片需求的倒装芯片球栅阵列（FC-BGA）\n封装基材材料体系开发，重点解决大尺寸封装（>55x55mm）因热膨胀系数（CTE）不匹配导致的\n翘曲、可靠性风险，以及满足高密度布线所需的高尺寸稳定性和机械强度。目前项目产品关键性\n能指标已达到国际领先水平，争取更多订单落地。\n  （5）HDI 用低介电高性能覆铜板技术研究\n  本项目旨在研发一款适用于 HDI 板的高性能低介电覆铜板。该产品具备高 Tg、低 CTE，可\n满足 24 层高多层 HDI 类 PCB 的高可靠性加工要求，为高密度互连与高速信号传输提供关键基材\n支撑。借助实验室快速评估手段，不断优化各组分配比，筛选出最优核心方案；同时结合 PCB 应\n用验证，全面评估材料的加工适配性与可靠性，最终形成 HDI 用低介电高性能基板的关键技术。\n目前，项目已完成实验室配方研究，并顺利转入小批量生产阶段。\n  （6）四级碳足迹 CEM-1 覆铜板\n\n\n\n                             18 / 235\n",
+      "text_sha256": "81c2ef634510ba59be222cdf00df8b135cb591009241daf1208fb08c12fdebc7",
+      "char_start": 0,
+      "char_end": 2043,
+      "company": "生益科技",
+      "title": "生益科技2025年年度报告",
+      "published_at": "2026-04-25",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_9dd5f79cc79d731c43f00f0bd708912f22ef59565b906feb35a06dbbb7f6cdfb",
+      "report_id": "annual_600183_2025",
+      "pdf_path": "data/raw_pdfs/annual/生益科技_2025年报.pdf",
+      "pdf_sha256": "cf39d9c7014358ef47ff0e38d3ae91cb9827c22432309b501165eafa95f00435",
+      "physical_page": 16,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_600183_2025.layout.txt",
+      "text": "                  广东生益科技股份有限公司2025 年年度报告\n\n\n覆铜板和   直接材\n             11,828,155,228.79   87.46      9,993,953,477.58   86.10    18.35\n粘结 片   料\n覆铜板和   直接人\n               612,591,948.23      4.53      530,900,820.29    4.57     15.39\n粘结片    工\n覆铜板和   制造费\n             1,082,858,369.23      8.01     1,082,747,275.20   9.33     0.01\n粘结片    用\n印制线路   直接材\n             4,789,675,666.26    73.37      2,297,681,015.59   63.60   108.46\n板      料\n印制线路   直接人\n               556,847,941.03      8.53      366,689,658.93    10.15    51.86\n板      工\n印制线路   制造费\n             1,181,588,245.32    18.10       948,335,324.83    26.25    24.60\n板      用\n废弃资源   直接材\n               613,483,967.20    84.29       542,538,749.01    83.26    13.08\n综合利用   料\n废弃资源   直接人\n                 8,078,861.12      1.11         6,746,519.80   1.04     19.75\n综合利用   工\n废弃资源   制造费\n               106,262,497.58    14.60       102,325,451.11    15.70    3.85\n综合利用   用\n       房地产\n       开发及\n房地产              92,283,707.55   100.00               不适用      不适用     不适用\n       物业服\n       务\n\n\n成本分析其他情况说明\n分行业及分产品分为覆铜板和粘结片、印制线路板、房地产、废弃资源综合利用。\n\n(5). 报告期主要子公司股权变动导致合并范围变化\n□适用 √不适用\n\n(6). 公司报告期内业务、产品或服务发生重大变化或调整有关情况\n□适用 √不适用\n\n(7). 主要销售客户及主要供应商情况\n属于同一控制人控制的客户或供应商视为同一客户或供应商合并列示，受同一国有资产管理机构\n实际控制的除外。\n下列客户及供应商信息按照同一控制口径合并计算列示的情况说明\n无\n\nA.公司主要销售客户及主要供应商情况\n√适用 □不适用\n前五名客户销售额828,049.37万元，占年度销售总额29.71%；其中前五名客户销售额中关联方销\n售额0万元，占年度销售总额0 。\n\n前五名供应商采购额508,841.63万元，占年度采购总额27.45%；其中前五名供应商采购额中关联\n方采购额0万元，占年度采购总额0。\n\n\n\n                                 16 / 235\n",
+      "text_sha256": "399273002923282dc5fe8e7bd0b80178acce67ef28d189b6bc8bf747b77c9600",
+      "char_start": 0,
+      "char_end": 1486,
+      "company": "生益科技",
+      "title": "生益科技2025年年度报告",
+      "published_at": "2026-04-25",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_390fb6f96df7d6a7cc7691497f835677ab04b78c8bf7e5505090bc73e9dae8fd",
+      "report_id": "annual_300476_2025",
+      "pdf_path": "data/raw_pdfs/annual/胜宏科技_2025年报.pdf",
+      "pdf_sha256": "2d13d1746e8a6fda8960201f8d5dc759de19f650d2b5db4a5c8082d5df197099",
+      "physical_page": 23,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_300476_2025.layout.txt",
+      "text": "胜宏科技（惠州）股份有限公司                                2025 年年度报告全文\n\n\n智能控制器电路板研发                     已完成\n\n高多层算力主控电路板\n                               进行中\n研发\n\n智能 PC 计算终端电路\n                               进行中\n板研发\n\n服务器 OAM 交换模块\n                               进行中\n电路板研发\n\n光传输光模块电路板研\n                               进行中\n发\n                 研究解决产品压合层\n高端智能服务器算力电\n                间管控技术、背钻管控     进行中\n路板研发\n                技术、BGA 尺寸管控\n5G 基站交换机电路板\n                阻抗管控技术、压合管     进行中\n研发\n                控技术、阶梯金手指管\n农用智能监测电路板关\n                控技术。           进行中\n键技术研发\n\n工控 wifi 电路板研发                  进行中\n\n无线基站高频天线电路\n                               已完成\n板研发\n                                     满足拳头     提升公司在 5G 通\n远端机射频拉远单元电\n                               已完成   产品的前沿   讯领域的产品性能和\n路板研发\n                                     应用，以及   附加价值，提升该领\n超高频混合材料电路板\n                               已完成    量产。     域技术优势。\n研发               研究解决产品高频天\n通讯 M2 加速器用电路    线线宽控制技术、高频\n                               进行中\n板研发             天线铜 PAD 尺寸控制\n\n无线物联网通讯模块电      技术、高频天线基材保\n                               进行中\n路板研发            护技术、阶梯半孔的生\n\n云数据中心交换机电路        产管控技术。\n                               进行中\n板研发\n\n超级云存储数据中心电\n                               进行中\n路板研发\n\n服务器 PCIE 加速卡用\n                               进行中\n电路板研发\n\n\n\n                                                           23\n",
+      "text_sha256": "8888407516669f389291bf868396641790e9cef9dbb1b220a4f34be4633c0a1a",
+      "char_start": 0,
+      "char_end": 1318,
+      "company": "胜宏科技",
+      "title": "2025年年度报告",
+      "published_at": "2026-03-13",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_9306fca9ddc1e97df28e97d98592567022ed4d19b25d744d3bd8fd7d63839c0a",
+      "report_id": "annual_300476_2025",
+      "pdf_path": "data/raw_pdfs/annual/胜宏科技_2025年报.pdf",
+      "pdf_sha256": "2d13d1746e8a6fda8960201f8d5dc759de19f650d2b5db4a5c8082d5df197099",
+      "physical_page": 21,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_300476_2025.layout.txt",
+      "text": "胜宏科技（惠州）股份有限公司                               2025 年年度报告全文\n\n\n作站电路板研发         作技术、铜厚管控技\n\niLet 仿生胰腺电路板关   术、ICD 管控技术。\n                              进行中\n键工艺技术研发\n\n智能电子烟控制主板技\n                解决产品线路蚀刻      已完成\n术研发\n                SMT 尺寸管控技术、\n海洋信息电子用电路板\n                电路板盖孔电镀技术、    进行中\n关键技术研发\n                BGA 焊盘尺寸管控技\n稀有金属探测仪电路板\n                术、成品阻焊技术。     已完成\n研发\n\n笔记本电脑电池用电路\n                              进行中\n板研发\n\nCCM 摄像头电路板研\n                              进行中\n发               研究解决产品埋置元器          满足拳头产   进一步提升公司产品\n高端 VR 视觉交互电路    件技术、解决埋置元器          品的前沿应   在消费电子领域的附\n                              进行中\n板研发             件脱焊技术、埋置元器          用，以及量   加价值，提升该领域\n\n氮化镓快充主板技术研      件压合可靠性。             产。      技术优势。\n                              进行中\n发\n\n嵌入式电脑主板技术研\n                              已完成\n发\n\n超视距无人机电路板研\n                              已完成\n发\n\n机载雷达电路主板研发       研究解决产品阶梯半    已完成           拓宽无人机应用领\n                                    提高无人机\n无人机智能交互电路板      孔的生产管控技术、矩                  域，提高公司市场竞\n                              进行中   产品性能。\n研发              阵焊盘精度管制技术。                  争力。\n\n垂直飞行器控制系统电\n                              进行中\n路板研发\n\n高端智能网卡（NIC）\n                              进行中   提升高端\n电路板研发           研究解决产品阵列设\n                                    显卡产品的   进一步提升高端显卡\nDDR6 双通道高速显存    计、阵列阶梯盲孔、控\n                              进行中   技术创新能   电路板拳头产品的高\n电路板研发           深钻的制作工艺以等工\n                                    力和技术领   附加值和竞争力。\n交换机用高频阶梯插头      艺技术。\n                              已完成   先优势。\n线路板研发\n\n\n\n\n                                                        21\n",
+      "text_sha256": "2ebd84448e54a86156b2784d85f0f5f3eca4cf221921907748cb7a764ffb0a08",
+      "char_start": 0,
+      "char_end": 1556,
+      "company": "胜宏科技",
+      "title": "2025年年度报告",
+      "published_at": "2026-03-13",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_72d7292cddac7c717efae8a0ce70c0d90b150adcd5460d4ccb574977e9c7a72e",
+      "report_id": "annual_300476_2025",
+      "pdf_path": "data/raw_pdfs/annual/胜宏科技_2025年报.pdf",
+      "pdf_sha256": "2d13d1746e8a6fda8960201f8d5dc759de19f650d2b5db4a5c8082d5df197099",
+      "physical_page": 22,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_300476_2025.layout.txt",
+      "text": "胜宏科技（惠州）股份有限公司                                      2025 年年度报告全文\n\n\n平面变压器电路板研发                       已完成\n                   研究解决产品介质层           满足拳头产      加大公司在电源、电\n光伏逆变器电源电路板\n                  厚度管控技术、图形转     进行中   品的前沿应      池类产品，特别是新\n研发\n                  移制作技术、防焊制作           用，以及量      能源类的市场布局，\n逆变器控制电路板技术\n                  技术。            已完成   产。         争取市场份额。\n研发\n\n车载智能互联网终端用\n                                 进行中\n电路板研发\n\n新能源车图像传感器用\n                                 进行中\n电路板研发\n\n汽车工业计算机用主板        研究解决产品可靠性技           满足拳头产      进一步提升公司汽车\n                                 已完成\n技术研发              术、电镀管控技术，防           品的前沿应      电子的性能和附加价\n\n新能源汽车充电桩用电        焊生产技术、压合管控           用，以及量      值，提升该领域技术\n                                 已完成\n路板研发              技术。                  产。         优势。\n\n智驾激光雷达用高阶电\n                                 进行中\n路板研发\n\n印制电路电机线路板研\n                                 进行中\n发\n\n新一代高阶 Micro LED\n                  研究解决超常规公差管     进行中\n电路板关键技术研究                              满足拳头产\n                  控技术、HDI 线宽线距                    拓宽 Mini LED、光\n智能灯用控制器电路板                             品的前沿应\n                  超常规公差管控技术，     已完成              电产品类的应用，提\n研发                                     用，以及量\n                  跨层镭射孔真圆度的生                      高市场竞争力。\nLCD 控制模块用电路                            产。\n                  产技术。           进行中\n板研发\n\n高动态机器人主控驱动\n                  研究解决产品主控驱动     进行中\n电路板研发\n                  电路板卡槽精度管控技\n新一代 AI 电脑线路板\n                  术、回流焊涨缩管控技     进行中   增 加 AI 领\n关键工艺技术研发\n                  术、盲孔 PAD 拉力管         域类产品的      加 速 布 局 AI 领 域 的\n智能 PAC 控制器线路\n                  控技术、机械应力可靠     进行中   技术能力，      产品，争取更多市场\n板研发\n                  性管控技术、混合高频           前沿技术应      份额。\n多模态超算模组电路板\n                  材料阻抗控制、高多层     进行中   用。\n研发\n                  板层间对准度控制技\n新一代 AI 深度学习模\n                  术。             进行中\n型运算用电路板研发\n\n\n                                                                  22\n",
+      "text_sha256": "25b3a4c76cb77c4d3a7842637ea6d2d5909019b5fe5888e6c6b534df2b7c9646",
+      "char_start": 0,
+      "char_end": 1916,
+      "company": "胜宏科技",
+      "title": "2025年年度报告",
+      "published_at": "2026-03-13",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_8e89db9f2cfe116260c3ffa016c63ad833f1570b394108dad16e033589d3dae7",
+      "report_id": "annual_600183_2025",
+      "pdf_path": "data/raw_pdfs/annual/生益科技_2025年报.pdf",
+      "pdf_sha256": "cf39d9c7014358ef47ff0e38d3ae91cb9827c22432309b501165eafa95f00435",
+      "physical_page": 19,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_600183_2025.layout.txt",
+      "text": "                广东生益科技股份有限公司2025 年年度报告\n\n\n   该项目基于全球低碳发展趋势，为响应电子行业碳减排需求，旨在开发碳足迹降低 20%以上\n的低碳 CEM-1 覆铜板产品。项目目前已顺利完成产品开发、上线扩试与工程化验证，过程平稳无\n异常，并通过 PCB 及终端客户认证，实现量产。\n   （7）Anylayer 制程主板高阶 HDI 材料的开发\n   随着电子产品不断地向小型化和多功能化方向发展，印制电路板(PCB)的任意层互连设计必将\n成为智能手机、平板电脑等移动互联终端产品的主流设计。由于 HDI 技术的高精密性，在过程中\n必须确保所形成的埋孔、盲孔等层间电性连接结构的位置变动在可控制的范围内。本项目开发具\n有高耐热性、 低吸水性、 低热膨胀性、优异介电性能、高模量的 HDI 基板材料，满足 Anylayer\n制程主板高阶 HDI 基板要求。\n   （8）新一代高端光通信核心组件产品研发\n   研究开发高速光模块 PCB 产品制作工艺技术，攻克技术难点，并实现产业化。\n   （9）新一代智能算力核心加速组件产品开发\n   研究开发 AI 用高阶 HDI 加速卡产品，提升公司在 AI 服务器领域的市场竞争力，并实现产业\n化。\n   （10）新一代高速大尺寸芯片网络产品技术开发\n   研究开发高速网络交换产品，提升公司在高端交换机领域的市场竞争力，并实现产业化。\n\n(4).研发人员构成发生重大变化的原因及对公司未来发展的影响\n□适用 √不适用\n\n\n5、 现金流\n√适用 □不适用\n详见本节“主营业务分析”之“利润表及现金流量表相关科目变动分析表”。\n\n(二) 非主营业务导致利润重大变化的说明\n□适用 √不适用\n\n(三) 资产、负债情况分析\n√适用   □不适用\n\n\n\n\n                         19 / 235\n",
+      "text_sha256": "bbb88850e4371420e4e9f1cf0dbaf432fa6e8a171d6a9b1e1b350f44b1b49536",
+      "char_start": 0,
+      "char_end": 797,
+      "company": "生益科技",
+      "title": "生益科技2025年年度报告",
+      "published_at": "2026-04-25",
+      "time_key": "annual:2025"
+    }
+  ],
+  "context_bytes": 21111,
+  "skipped": [],
+  "deadline_type": "soft wall check; HTTP separately bounded",
+  "cache_policy": "no persistent query/result/HyDE cache",
+  "retry_count": 0,
+  "context_budget_unit": "UTF-8 serialized source records, not generator tokens",
+  "vector_fusion": {
+    "inputs": {
+      "original": [
+        {
+          "chunk_id": "hr03_page_979dda2bcf5f03d019bf0a2be344c1e90559de8b634b4938441cb1f9e5c34569",
+          "score": 0.7352439165115356,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_9dd5f79cc79d731c43f00f0bd708912f22ef59565b906feb35a06dbbb7f6cdfb",
+          "score": 0.7105468511581421,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_390fb6f96df7d6a7cc7691497f835677ab04b78c8bf7e5505090bc73e9dae8fd",
+          "score": 0.7101764678955078,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_9306fca9ddc1e97df28e97d98592567022ed4d19b25d744d3bd8fd7d63839c0a",
+          "score": 0.7055996060371399,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_72d7292cddac7c717efae8a0ce70c0d90b150adcd5460d4ccb574977e9c7a72e",
+          "score": 0.7053900957107544,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_8e89db9f2cfe116260c3ffa016c63ad833f1570b394108dad16e033589d3dae7",
+          "score": 0.698067307472229,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_b68c4586398665e6cd08619dffb0250a67d4cffedc65efb4498a5ad52cf82ea4",
+          "score": 0.6916998624801636,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_33c2e14102315edf6bd52ec213315a9bf5d4d98a6ca8ff51de86093a14e51db3",
+          "score": 0.6817663908004761,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_9faa6fbd0a86940235ca6db1b8efcd34f4ea36563c8d5afa0a5cad5984808a88",
+          "score": 0.6813485026359558,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_daa6601ac13085f42abf445558f2dd2b8caabd8e6923fd5cf5015c5c0f8087d5",
+          "score": 0.680979311466217,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_38c314efa5d0fbccee5993e866552374badc925ce3402079ee62306155fe728a",
+          "score": 0.6786060333251953,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_2ea751bfce0c4d18fdd711e040576691c40795774ef7d2098cb533f3b8587a52",
+          "score": 0.6763042211532593,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_4803fab19e4efd03e1f764738c0e4c19611fb1e6dc6abc740c4904e2b11f785f",
+          "score": 0.6719715595245361,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_b858c9ef240ffefd523bd8c9208de1fb570396e86965117ec476cdb4d5948c9c",
+          "score": 0.6701078414916992,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_05c80bd6fdacc991bd38fdbc25d2d3447b5898ae3c3aae1d812fdf6c1d5aa53d",
+          "score": 0.667568027973175,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_4d528cb466175d35f4623f54bffb9a1650fe47d083658e283a1a6a5a56fb67ec",
+          "score": 0.6642774343490601,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_2c10611363a1cad49d80b50c548aa4ebfc44735dfc441fb29069672f8b21c5d6",
+          "score": 0.6623452305793762,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_f07b3e8b8dbc396da49aa5f98a36b648b41397c8c7bbb65219497b3245f1c646",
+          "score": 0.6620476245880127,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_cf2af8550e7cc0f876214a7bb2026a4684037c6aa82eb609cc24407061b674d5",
+          "score": 0.660671055316925,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_9c75135a0c7ea917db3e2a6715aeafa6158d8b8ba44664f106b1f49dc6cf9346",
+          "score": 0.6589512228965759,
+          "query_embedding_segments": 1
+        }
+      ]
+    },
+    "output": [
+      {
+        "chunk_id": "hr03_page_979dda2bcf5f03d019bf0a2be344c1e90559de8b634b4938441cb1f9e5c34569",
+        "score": 0.01639344262295082,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_9dd5f79cc79d731c43f00f0bd708912f22ef59565b906feb35a06dbbb7f6cdfb",
+        "score": 0.016129032258064516,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 2
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_390fb6f96df7d6a7cc7691497f835677ab04b78c8bf7e5505090bc73e9dae8fd",
+        "score": 0.015873015873015872,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_9306fca9ddc1e97df28e97d98592567022ed4d19b25d744d3bd8fd7d63839c0a",
+        "score": 0.015625,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 4
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_72d7292cddac7c717efae8a0ce70c0d90b150adcd5460d4ccb574977e9c7a72e",
+        "score": 0.015384615384615385,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 5
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_8e89db9f2cfe116260c3ffa016c63ad833f1570b394108dad16e033589d3dae7",
+        "score": 0.015151515151515152,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 6
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_b68c4586398665e6cd08619dffb0250a67d4cffedc65efb4498a5ad52cf82ea4",
+        "score": 0.014925373134328358,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 7
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_33c2e14102315edf6bd52ec213315a9bf5d4d98a6ca8ff51de86093a14e51db3",
+        "score": 0.014705882352941176,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 8
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_9faa6fbd0a86940235ca6db1b8efcd34f4ea36563c8d5afa0a5cad5984808a88",
+        "score": 0.014492753623188406,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 9
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_daa6601ac13085f42abf445558f2dd2b8caabd8e6923fd5cf5015c5c0f8087d5",
+        "score": 0.014285714285714285,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 10
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_38c314efa5d0fbccee5993e866552374badc925ce3402079ee62306155fe728a",
+        "score": 0.014084507042253521,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 11
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_2ea751bfce0c4d18fdd711e040576691c40795774ef7d2098cb533f3b8587a52",
+        "score": 0.013888888888888888,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 12
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_4803fab19e4efd03e1f764738c0e4c19611fb1e6dc6abc740c4904e2b11f785f",
+        "score": 0.0136986301369863,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 13
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_b858c9ef240ffefd523bd8c9208de1fb570396e86965117ec476cdb4d5948c9c",
+        "score": 0.013513513513513514,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 14
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_05c80bd6fdacc991bd38fdbc25d2d3447b5898ae3c3aae1d812fdf6c1d5aa53d",
+        "score": 0.013333333333333334,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 15
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_4d528cb466175d35f4623f54bffb9a1650fe47d083658e283a1a6a5a56fb67ec",
+        "score": 0.013157894736842105,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 16
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_2c10611363a1cad49d80b50c548aa4ebfc44735dfc441fb29069672f8b21c5d6",
+        "score": 0.012987012987012988,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 17
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_f07b3e8b8dbc396da49aa5f98a36b648b41397c8c7bbb65219497b3245f1c646",
+        "score": 0.01282051282051282,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 18
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_cf2af8550e7cc0f876214a7bb2026a4684037c6aa82eb609cc24407061b674d5",
+        "score": 0.012658227848101266,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 19
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_9c75135a0c7ea917db3e2a6715aeafa6158d8b8ba44664f106b1f49dc6cf9346",
+        "score": 0.0125,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 20
+          }
+        ]
+      }
+    ]
+  },
+  "fusion": [
+    {
+      "chunk_id": "hr03_page_979dda2bcf5f03d019bf0a2be344c1e90559de8b634b4938441cb1f9e5c34569",
+      "score": 0.01639344262295082,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_9dd5f79cc79d731c43f00f0bd708912f22ef59565b906feb35a06dbbb7f6cdfb",
+      "score": 0.016129032258064516,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_390fb6f96df7d6a7cc7691497f835677ab04b78c8bf7e5505090bc73e9dae8fd",
+      "score": 0.015873015873015872,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_9306fca9ddc1e97df28e97d98592567022ed4d19b25d744d3bd8fd7d63839c0a",
+      "score": 0.015625,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_72d7292cddac7c717efae8a0ce70c0d90b150adcd5460d4ccb574977e9c7a72e",
+      "score": 0.015384615384615385,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_8e89db9f2cfe116260c3ffa016c63ad833f1570b394108dad16e033589d3dae7",
+      "score": 0.015151515151515152,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 6
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_b68c4586398665e6cd08619dffb0250a67d4cffedc65efb4498a5ad52cf82ea4",
+      "score": 0.014925373134328358,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 7
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_33c2e14102315edf6bd52ec213315a9bf5d4d98a6ca8ff51de86093a14e51db3",
+      "score": 0.014705882352941176,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_9faa6fbd0a86940235ca6db1b8efcd34f4ea36563c8d5afa0a5cad5984808a88",
+      "score": 0.014492753623188406,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 9
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_daa6601ac13085f42abf445558f2dd2b8caabd8e6923fd5cf5015c5c0f8087d5",
+      "score": 0.014285714285714285,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_38c314efa5d0fbccee5993e866552374badc925ce3402079ee62306155fe728a",
+      "score": 0.014084507042253521,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 11
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_2ea751bfce0c4d18fdd711e040576691c40795774ef7d2098cb533f3b8587a52",
+      "score": 0.013888888888888888,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 12
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_4803fab19e4efd03e1f764738c0e4c19611fb1e6dc6abc740c4904e2b11f785f",
+      "score": 0.0136986301369863,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 13
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_b858c9ef240ffefd523bd8c9208de1fb570396e86965117ec476cdb4d5948c9c",
+      "score": 0.013513513513513514,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 14
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_05c80bd6fdacc991bd38fdbc25d2d3447b5898ae3c3aae1d812fdf6c1d5aa53d",
+      "score": 0.013333333333333334,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 15
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_4d528cb466175d35f4623f54bffb9a1650fe47d083658e283a1a6a5a56fb67ec",
+      "score": 0.013157894736842105,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 16
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_2c10611363a1cad49d80b50c548aa4ebfc44735dfc441fb29069672f8b21c5d6",
+      "score": 0.012987012987012988,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 17
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_f07b3e8b8dbc396da49aa5f98a36b648b41397c8c7bbb65219497b3245f1c646",
+      "score": 0.01282051282051282,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 18
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_cf2af8550e7cc0f876214a7bb2026a4684037c6aa82eb609cc24407061b674d5",
+      "score": 0.012658227848101266,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 19
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_9c75135a0c7ea917db3e2a6715aeafa6158d8b8ba44664f106b1f49dc6cf9346",
+      "score": 0.0125,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 20
+        }
+      ]
+    }
+  ],
+  "elapsed_seconds": 0.019012741999176797,
+  "total_calls": 1,
+  "provider_initializations": [],
+  "context_tokens_offline": 5124,
+  "context_tokenizer_sha256": "89085f12ef79460ac5f66d1119325ddfc694b4ab209d80bbd81d35f081dc9614",
+  "provenance": {
+    "runtime_code_sha256": "78e8230d5c23f94effa42afa184820aba0767b12588eade5ecf03d35b38da93b",
+    "config_sha256": "98ccd868ea0749ebce1342fe1684e606186c98f3afe0652ce7066e2064044a9c",
+    "public_tasks_sha256": "daf7c6c8dc263d8cb545ae14a1fbcf5b2bfb659fc37e6d9a68a52b058d0a4317",
+    "corpus_sha256": "55d07285625597e35372bc4123c7f2ab53e75a2342ef6a66631b381e054ee852",
+    "graph_sha256": "50caa4948470f882080a0b56b62947f479e7c9f882b6599cbf5cd2a21ff4beb8",
+    "vectors_sha256": "f9de344d129a4ba28e47440aef36c104a4b1e883dbcf8ab885b0f5a49a755b96"
+  },
+  "job": {
+    "job_id": "A-task_e1f3353536d77434669a4804-HR_V",
+    "batch": "A",
+    "request_id": "task_e1f3353536d77434669a4804",
+    "variant": "HR_V"
+  }
+}

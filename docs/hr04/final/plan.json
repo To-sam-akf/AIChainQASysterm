@@ -1,0 +1,21 @@
+{
+  "started_at_utc": "2026-11-30T08:59:56.840636+00:00",
+  "authorization": "用户要求只要最后结论数据并快速完成；沿用总额$1及$0.10先汇报，补齐同十题六策略与AI辅助评分，既有42任务不重跑。",
+  "retrieval_parameters": "unchanged: Pro/H512 nonthinking/G2000 two hops/K6/32000 bytes/candidates20/RRF60",
+  "new_retrieval_tasks": 18,
+  "new_H_calls_max": 12,
+  "new_judge_calls_max": 10,
+  "total_stage_calls_max": 30,
+  "judge_model": "deepseek-v4-pro",
+  "judge_max_tokens": 4096,
+  "judge_temperature": 0,
+  "judge_thinking": false,
+  "judge_input": "anonymous pooled final evidence plus hidden existing positives for calibration; question and source anchors only; no variant labels",
+  "label_basis": "model_assisted_unconfirmed; zero new human reviews; exact source quotes validated; prior human labels retained",
+  "cost_hard_cap_usd": 1,
+  "cost_report_threshold_usd": 0.1,
+  "no_independent_test_claim": true,
+  "answer_generation": false,
+  "new_raw_outputs": "docs/hr04/final",
+  "old_outputs_preserved": true
+}

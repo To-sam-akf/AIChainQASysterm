@@ -1,0 +1,33 @@
+{
+  "role": "HR03 implementation/review snapshot only; not formal experiment baseline",
+  "independent_review": "pending",
+  "files": {
+    "aika/hybrid_runtime/__init__.py": "4b9189291082276f20a729b5f488189e6abec081b68348effc202d7f3937ae5e",
+    "aika/hybrid_runtime/__main__.py": "01b94adcde7b1087f76003117ce1b809da72afb6b5e58fd218f8f0d7c5fe3f80",
+    "aika/hybrid_runtime/binding.py": "3b866ba2659f1ff7c780f72c788b147e48206442bc2cb5a446ed6f02f061beb6",
+    "aika/hybrid_runtime/corpus.py": "664bd0ea86b4ceb41d064d946c67c29e41233b4c0975a2fb3cc48aa05fdc37f7",
+    "aika/hybrid_runtime/providers.py": "b9e752ec1bdc9924354cf49436d0961aa02b5643cdbf8257170ee395707c960f",
+    "aika/hybrid_runtime/runner.py": "db8f88faf615c2d4628c866e83d7ce13ec4e31ce98197a632e2a37092749bcca",
+    "docs/hr03/README.md": "5c3464af91706d090ec8cf289b009dab60d55ade5e443db9e621090d52105fe8",
+    "docs/hr03/ROUTES.md": "7e87128628ef4e161ba127af968f8c3c5a8cffdc0e14758c80f97a0e7578c761",
+    "docs/hr03/bound-v2/manifest.json": "8cf58753516403b3ad2d56bf7d030ca417f1033bccceaeb6fb858157a16bacce",
+    "docs/hr03/capture_preservation.py": "7b4ed877338b443c70d5ccbf8c0907daa1e2029290547337e68f745b1d0b2b7a",
+    "docs/hr03/checks.py": "607ce90fda87064cbb359313aa53b6f752eba8f7a49483baf79a659b7b2cf8c6",
+    "docs/hr03/corpus-v3-manifest.json": "bb67144b6f816055fffa225c4aa2d192df7e30d60e6ed56c154a7b2e38a64eb0",
+    "docs/hr03/discover_services.py": "07d9ccbd1c183b0dfee6e6ea63592364fae5b5973337fa7ff472a530cc0ffc87",
+    "docs/hr03/export_services.py": "d4f589ab569b26472948a29b748c094f71d8782a0ba5a92c6ba546407546441d",
+    "docs/hr03/finalize_indexes.py": "1d6516153de189a610195c1decf357aba5b4817c08afe36f81427e96442c5fd7",
+    "docs/hr03/model_probe.py": "73e037aba0dc467a3e5ecea4db402652d7d60afd5153cfa199815a939d199cc8",
+    "docs/hr03/preflight/b-v1.json": "023da9c57047ee1df79c9650228dda7874fd74486619ea5fc41507e2bfde8da0",
+    "docs/hr03/preflight/bvg-v1.json": "91b7657f974b75139eeb31d05f762971486bb564967b34209ee0c6a2edb840ae",
+    "docs/hr03/preflight/full-v1.json": "54320a7e8ef2e59fed4f5707c1d0d0adec40c7508290df772d8b9ca88a30b9c8",
+    "docs/hr03/preflight/full-v2.json": "6aa2bc279ec1c056b34767b25d90f21f95ad4baabca837154e2f137027b0ffb6",
+    "docs/hr03/preflight/full-v3.json": "3ccecfd659d109f982a129e6358d238f496e23ef68b6b1e9f9d980d4d7f54e3a",
+    "docs/hr03/review-packet.md": "9a660d2cf30de894c05edde8f478af736cab7e9ae48754f768e83f5d1fb9af63",
+    "docs/hr03/vector-current-manifest.json": "fa51544cd9cf4a9e63c605b5d9b6a7d2791695d94a6480523854f0230635545f",
+    "docs/hr03/verify.py": "c8f5802a5cf4d4c1813fb5c7263df0200cbdb743743a8d078be5e9c9ef49bf77",
+    "docs/project-tracking/HR-03-contract.md": "16e1070d5da3f5686854683640061d3b4c80514c632d0539cd508fc730b46144",
+    "tests/test_hybrid_runtime.py": "3ba2b0b37751297c7a7b473e344883a687bbd8b95b3ea2679ca741bc7665bbf0",
+    "tests/test_task_gate.py": "c48a0572c936c86432310ddd7cedf13b05f23bd0acb2c36e2158e5bc34adafe5"
+  }
+}

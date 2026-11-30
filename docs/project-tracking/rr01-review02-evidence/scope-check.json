@@ -1,0 +1,15 @@
+{
+  "snapshot_files_checked": 1634,
+  "changed_initial_files": [
+    "docs/project-tracking/features.json",
+    "docs/project-tracking/PROGRESS.md",
+    "docs/project-tracking/RR-01-REVIEW-02.md",
+    "docs/project-tracking/HANDOFF.md"
+  ],
+  "missing_initial_files": [],
+  "unexpected_changes": [],
+  "head": "0739f0b9bc837b52f6c4e6d6588bc82b8fb1ce1f",
+  "initial_head": "0739f0b9bc837b52f6c4e6d6588bc82b8fb1ce1f",
+  "staged": [],
+  "business_and_existing_tests_unchanged": true
+}

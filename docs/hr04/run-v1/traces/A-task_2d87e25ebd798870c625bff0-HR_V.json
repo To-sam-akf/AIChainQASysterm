@@ -1,0 +1,989 @@
+{
+  "runtime_version": "hr03_v2",
+  "runtime_code_sha256": "78e8230d5c23f94effa42afa184820aba0767b12588eade5ecf03d35b38da93b",
+  "variant_max_calls": 1,
+  "effective_max_calls": 1,
+  "run_id": "4a5f1f92-7e99-43dd-92df-4455323a84a9",
+  "request_id": "task_2d87e25ebd798870c625bff0",
+  "started_at_utc": "2026-11-30T08:46:22.800794+00:00",
+  "question": "依据截至2026-05-15发表的指定资料，标注来源并区分事实、推理和缺口。中际旭创2025年报招投标订单表中客户1的订单金额及当期营收占比是多少？仅凭匿名表，能否确认客户1为NVIDIA并建立直接供应边？",
+  "variant": "HR_V",
+  "enabled": [
+    "V"
+  ],
+  "budget": {
+    "final_k": 6,
+    "candidate_depth": 20,
+    "context_bytes": 32000,
+    "query_bytes": 4096,
+    "wall_seconds": 120,
+    "max_calls": 5,
+    "rrf_constant": 60
+  },
+  "status": "ok",
+  "calls": [
+    {
+      "channel": "V",
+      "query": "依据截至2026-05-15发表的指定资料，标注来源并区分事实、推理和缺口。中际旭创2025年报招投标订单表中客户1的订单金额及当期营收占比是多少？仅凭匿名表，能否确认客户1为NVIDIA并建立直接供应边？",
+      "query_sha256": "07b64c37bb2bf96bc8ffbdea8be245360d31a12bd221a677960de6ae0dc237c2",
+      "status": "completed",
+      "provider": {
+        "class": "VectorSearch"
+      },
+      "usage": null,
+      "raw_candidate_count": 20,
+      "candidates": [
+        {
+          "chunk_id": "hr03_page_5bf298788a8798032e5663815fa64e81366082f9302d35e5ee8c143c2104644e",
+          "score": 0.8439646363258362,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_f62b90cdf2ddac48cd93cec706f842e111fd298aa89af05715258816233cfbc5",
+          "score": 0.834895670413971,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_58d57dd2ec5fa85df738bf4483e990b175cb317b14836fd20f6c7d840bed9dee",
+          "score": 0.8130437135696411,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_395b8908f665d1b2fcc16d5be6fe1e98f851a3f7b8fa1d6283084ee3b835296c",
+          "score": 0.8112996816635132,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_10dddcfa750ce10eaeb228398eb2deea7e18f428aea929b82d4dab992f6e9d82",
+          "score": 0.8109428882598877,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_6cf0d20cb53a14dd28eff9af315f585ddcee19fe9ddbe6f4a60cdda436970380",
+          "score": 0.8105062246322632,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_afd8c02e46d721423ac177a45b2cf96fb234f5f669f160db6a553c656a6f7e6b",
+          "score": 0.8096389770507812,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_37a6a25d832cf5a3e9b18f8003c2d98b8a2b9efecb0f0c432531e237b12beeb7",
+          "score": 0.8086972832679749,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_314ed3bf17de32bfa4f1e9d9d563ef95ebf8d58c9f2d3d656329d4fd6043df72",
+          "score": 0.8042207956314087,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_3d06702cbdb320ac407385ad30818991c66951de9ab8c3981cfd6b31754693e9",
+          "score": 0.8006953001022339,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_2fc9deaa293bac8846438033d00f5f7677b485f276f78cf439872ee3299444db",
+          "score": 0.8002941608428955,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_8bf95da39f0fca35dfe1fd563067fcd3241d9f88f792d20d2751b0be7aff9f56",
+          "score": 0.8002163171768188,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_f3a2751121b295aeacbff5a08ee7b8742479d7187cd0d0c07a47e9a13bca03a9",
+          "score": 0.7999265789985657,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_60f433331c6fe65e6d2195494f92d65c6d2e98c681a5aba7ccdd8248c7e5112b",
+          "score": 0.7982360124588013,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_1e911e9f78fbe79ce2099cd020e389eb1a2df69ffc2014a46c87b838ba0ace82",
+          "score": 0.7967711091041565,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_60386c7c175c39d9bd4c6950cfa8f0cf5db488618303e2a832d5ad4b37218aa5",
+          "score": 0.7960237860679626,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_9db531cd9b8f99b30cc5efca3885399f7af2d0d22f567a40ec188be39a7f740d",
+          "score": 0.7950336933135986,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_232e85cb0f8d6a4c7f08f92288faad7a7df65e639021efb70a2e3797ccb2a7c4",
+          "score": 0.7949728965759277,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_3de2550875cc8bd2bb196cbf8387f9885c546b755b596c4c46c25345ae5b1c37",
+          "score": 0.7944592237472534,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_20cf6f35f06d8bb41d0d43b3600646ddf6534544f895a59133be292e0b462e4c",
+          "score": 0.7944533228874207,
+          "query_embedding_segments": 1
+        }
+      ],
+      "elapsed_seconds": 0.029942252998807817
+    }
+  ],
+  "channel_candidates": {
+    "V": [
+      {
+        "chunk_id": "hr03_page_5bf298788a8798032e5663815fa64e81366082f9302d35e5ee8c143c2104644e",
+        "score": 0.01639344262295082,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_f62b90cdf2ddac48cd93cec706f842e111fd298aa89af05715258816233cfbc5",
+        "score": 0.016129032258064516,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 2
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_58d57dd2ec5fa85df738bf4483e990b175cb317b14836fd20f6c7d840bed9dee",
+        "score": 0.015873015873015872,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_395b8908f665d1b2fcc16d5be6fe1e98f851a3f7b8fa1d6283084ee3b835296c",
+        "score": 0.015625,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 4
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_10dddcfa750ce10eaeb228398eb2deea7e18f428aea929b82d4dab992f6e9d82",
+        "score": 0.015384615384615385,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 5
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_6cf0d20cb53a14dd28eff9af315f585ddcee19fe9ddbe6f4a60cdda436970380",
+        "score": 0.015151515151515152,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 6
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_afd8c02e46d721423ac177a45b2cf96fb234f5f669f160db6a553c656a6f7e6b",
+        "score": 0.014925373134328358,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 7
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_37a6a25d832cf5a3e9b18f8003c2d98b8a2b9efecb0f0c432531e237b12beeb7",
+        "score": 0.014705882352941176,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 8
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_314ed3bf17de32bfa4f1e9d9d563ef95ebf8d58c9f2d3d656329d4fd6043df72",
+        "score": 0.014492753623188406,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 9
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_3d06702cbdb320ac407385ad30818991c66951de9ab8c3981cfd6b31754693e9",
+        "score": 0.014285714285714285,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 10
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_2fc9deaa293bac8846438033d00f5f7677b485f276f78cf439872ee3299444db",
+        "score": 0.014084507042253521,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 11
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_8bf95da39f0fca35dfe1fd563067fcd3241d9f88f792d20d2751b0be7aff9f56",
+        "score": 0.013888888888888888,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 12
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_f3a2751121b295aeacbff5a08ee7b8742479d7187cd0d0c07a47e9a13bca03a9",
+        "score": 0.0136986301369863,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 13
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_60f433331c6fe65e6d2195494f92d65c6d2e98c681a5aba7ccdd8248c7e5112b",
+        "score": 0.013513513513513514,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 14
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_1e911e9f78fbe79ce2099cd020e389eb1a2df69ffc2014a46c87b838ba0ace82",
+        "score": 0.013333333333333334,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 15
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_60386c7c175c39d9bd4c6950cfa8f0cf5db488618303e2a832d5ad4b37218aa5",
+        "score": 0.013157894736842105,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 16
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_9db531cd9b8f99b30cc5efca3885399f7af2d0d22f567a40ec188be39a7f740d",
+        "score": 0.012987012987012988,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 17
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_232e85cb0f8d6a4c7f08f92288faad7a7df65e639021efb70a2e3797ccb2a7c4",
+        "score": 0.01282051282051282,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 18
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_3de2550875cc8bd2bb196cbf8387f9885c546b755b596c4c46c25345ae5b1c37",
+        "score": 0.012658227848101266,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 19
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_20cf6f35f06d8bb41d0d43b3600646ddf6534544f895a59133be292e0b462e4c",
+        "score": 0.0125,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 20
+          }
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "chunk_id": "hr03_page_5bf298788a8798032e5663815fa64e81366082f9302d35e5ee8c143c2104644e",
+      "report_id": "annual_300308_2025",
+      "pdf_path": "data/raw_pdfs/annual/中际旭创_2025年报.pdf",
+      "pdf_sha256": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+      "physical_page": 26,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_300308_2025.layout.txt",
+      "text": "                                                    中际旭创股份有限公司 2025 年年度报告全文\n\n\n（6） 报告期内合并范围是否发生变动\n\n\n是 □否\n\n    本年度新纳入合并范围的子公司主要有中际旭创(上海)投资有限公司(以下简称“旭创投资”)、广\n东深度智冷科技有限公司(以下简称“深度智冷”)、Picmore (Thailand) Co., Ltd (以下简称“Picmore\nThailand”)、TeraHop Holdings Inc. (以下简称“TeraHop Holdings”)、TeraHop Photonics Inc. (以下简称\n“TeraHop Photonics”)、宁波创泽云投资合伙企业(有限合伙)(以下简称“创泽云投资”)、重庆澈界感\n知电子科技有限公司(以下简称“重庆澈界”)及 Vincrest holdings Pte. Ltd. (以下简称“Vincrest Pte”)及\nLunaris Holding Company Limited（以下简称“Lunaris Holding”）。\n\n\n（7） 公司报告期内业务、产品或服务发生重大变化或调整有关情况\n\n\n□适用 不适用\n\n\n（8） 主要销售客户和主要供应商情况\n\n\n公司主要销售客户情况\n 前五名客户合计销售金额（元）                                                            29,055,570,800.33\n 前五名客户合计销售金额占年度销售总额比例                                                                75.98%\n 前五名客户销售额中关联方销售额占年度销售总额比例                                                             8.10%\n\n公司前 5 大客户资料\n\n         序号                  客户名称                 销售额（元）                占年度销售总额比例\n          1                   客户 A                   9,201,495,755.91                24.06%\n          2                   客户 B                   6,981,202,208.21                18.26%\n          3                   客户 C                   5,438,189,570.59                14.22%\n          4                   客户 D                   4,337,902,496.40                11.34%\n          5                   客户 E                   3,096,780,769.22                 8.10%\n         合计                     --                  29,055,570,800.33                75.98%\n\n主要客户其他情况说明\n□适用 不适用\n公司主要供应商情况\n 前五名供应商合计采购金额（元）                                                           12,796,800,648.87\n 前五名供应商合计采购金额占年度采购总额比例                                                               51.50%\n 前五名供应商采购额中关联方采购额占年度采购总额比例                                                            0.00%\n公司前 5 名供应商资料\n         序号                 供应商名称                 采购额（元）                占年度采购总额比例\n          1                  供应商 A                   8,885,926,791.46                35.76%\n          2                  供应商 B                   1,230,014,576.53                 4.95%\n          3                  供应商 C                   1,118,969,898.81                 4.50%\n          4                  供应商 D                    789,695,027.30                  3.18%\n          5                  供应商 E                    772,252,396.31                  3.11%\n         合计                     --                  12,796,858,690.41                51.50%\n\n\n                                         - 26 -\n",
+      "text_sha256": "114570e0c3479d91f0963ff92b85e583a8e7b6f9f3a1c095aba6474a05ac2745",
+      "char_start": 0,
+      "char_end": 2505,
+      "company": "中际旭创",
+      "title": "2025年年度报告",
+      "published_at": "2026-03-31",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_f62b90cdf2ddac48cd93cec706f842e111fd298aa89af05715258816233cfbc5",
+      "report_id": "annual_300308_2025",
+      "pdf_path": "data/raw_pdfs/annual/中际旭创_2025年报.pdf",
+      "pdf_sha256": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+      "physical_page": 13,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_300308_2025.layout.txt",
+      "text": "                                                                        中际旭创股份有限公司 2025 年年度报告全文\n\n\n人机制激励下，公司员工的工作积极性和创新动能被充分激发。他们通过自主研制新工艺、开发新产品，\n改进了产品质量，降低了生产成本，提高了公司的盈利能力，进而满足了公司生产经营的需要，在各类\n产品研发生产方面拥有多项核心技术。为保持公司核心竞争力，避免技术流失，公司采取了严密的技术\n保护措施，并在实践中取得了良好效果。\n\n 1、产品或业务适用的关键技术或性能指标情况\n\n\n从事通信传输设备或其零部件制造适用的关键技术或性能指标\n□适用 不适用\n从事通信交换设备或其零部件制造适用的关键技术或性能指标\n□适用 不适用\n从事通信接入设备或其零部件制造适用的关键技术或性能指标\n适用 □不适用\n\n                                                                                                 控制管理软件性能指\n       产品名称              接入网类型                      传输速率                       带宽利用率\n                                                                                                     标\n       光模块                光纤接入                      详见下文                           不适用                  不适用\n\n从事通信配套服务的关键技术或性能指标\n□适用 不适用\n\n     传输速率是指理论上能达到的最高传输速率，即每秒钟传送的数据量大小，以 bps（比特/秒）为单\n位。公司产品传输速率主要为 100G/200G/400G/800G/1.6T，报告期内未发生重大变化，未对公司业务\n产生重大影响。\n2、公司生产经营和投资项目情况\n\n产品                         本报告期                                                          上年同期\n名称      产能      产量      销量         营业收入             毛利率            产能       产量      销量         营业收入             毛利率\n光通\n信收      2,806   2,376   2,109                                     2,088    1,536    1,459\n                                37,456,518,745.90   42.61%                                  22,885,756,727.93   34.65%\n发模      万只      万只      万只                                        万只       万只       万只\n块\n变化情况\n\n\n通过招投标方式获得订单情况\n适用 □不适用\n\n                                                                                   订单金额当期营           相关合同履行是\n  客户名称              招投标方式               订单数量                      订单金额\n                                                                                    业收入比重            否发生重大变化\n客户 1             其他                          720,000            1,955,560,000.00            5.10%           否\n客户 2             其他                          850,000             799,500,000.00             2.10%           否\n客户 3             其他                          600,000             488,490,000.00             1.30%           否\n客户 4             其他                          140,000             126,140,000.00             0.30%           否\n客户 5             其他                           60,000              54,230,000.00             0.10%           否\n\n重大投资项目建设情况\n□适用 不适用\n\n\n                                                       - 13 -\n",
+      "text_sha256": "dc33057637edf09b67469cd92e4b837b735422363645cad8f57bbe7cfdedd6da",
+      "char_start": 0,
+      "char_end": 2428,
+      "company": "中际旭创",
+      "title": "2025年年度报告",
+      "published_at": "2026-03-31",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_58d57dd2ec5fa85df738bf4483e990b175cb317b14836fd20f6c7d840bed9dee",
+      "report_id": "annual_300308_2025",
+      "pdf_path": "data/raw_pdfs/annual/中际旭创_2025年报.pdf",
+      "pdf_sha256": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+      "physical_page": 227,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_300308_2025.layout.txt",
+      "text": "                                           中际旭创股份有限公司 2025 年年度报告全文\n\n\n          营业收入   营业成本   营业收入    营业成本      营业收入   营业成本   营业收入    营业成本\n业务类型\n其中：\n\n\n按经营地\n区分类\n 其中：\n\n\n市场或客\n户类型\n 其中：\n\n\n合同类型\n 其中：\n\n\n按商品转\n让的时间\n分类\n 其中：\n\n\n按合同期\n限分类\n 其中：\n\n\n按销售渠\n道分类\n 其中：\n\n\n合计\n\n与履约义务相关的信息：\n\n\n                                                   公司承担的预      公司提供的质\n           履行履约义务   重要的支付条     公司承诺转让     是否为主要责\n     项目                                            期将退还给客      量保证类型及\n            的时间       款        商品的性质        任人\n                                                    户的款项        相关义务\n\n其他说明\n\n\n\n与分摊至剩余履约义务的交易价格相关的信息：\n本报告期末已签订合同、但尚未履行或尚未履行完毕的履约义务所对应的收入金额为 0.00 元，其中，元预计将于年度确\n认收入，元预计将于年度确认收入，元预计将于年度确认收入。\n重大合同变更或重大交易价格调整\n\n                                                                单位：元\n\n           项目                  会计处理方法               对收入的影响金额\n\n其他说明：\n\n\n\n\n                                - 227 -\n",
+      "text_sha256": "0b5aeb1af9a77f8c6b77b7e6e85e9847d53768221f77c012223dce062803cf60",
+      "char_start": 0,
+      "char_end": 884,
+      "company": "中际旭创",
+      "title": "2025年年度报告",
+      "published_at": "2026-03-31",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_395b8908f665d1b2fcc16d5be6fe1e98f851a3f7b8fa1d6283084ee3b835296c",
+      "report_id": "annual_300308_2025",
+      "pdf_path": "data/raw_pdfs/annual/中际旭创_2025年报.pdf",
+      "pdf_sha256": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+      "physical_page": 24,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_300308_2025.layout.txt",
+      "text": "                                                          中际旭创股份有限公司 2025 年年度报告全文\n\n\n产负债结构，持续推进公司国际化战略，为长远发展奠定坚实基础，公司及新股东 Platinum Orchid B\n2018 RSC Limited（阿布扎比投资局间接持股的全资下属平台）、Daxue Investments Pte. Ltd.（淡马锡间\n接持股的全资下属企业）\n          、True Light Investments P Pte. Ltd.（淡马锡间接全资持有的独立子公司）拟合\n计出资 5.17 亿美元对公司控股孙公司 TeraHop Pte. Ltd.进行增资，合计认购 TeraHop 16,089,272 股普通\n股。本次增资完成后，公司合计持有 Terahop 股权比例仍为 67.71%，较本次增资前保持一致。\n\n\n2、收入与成本\n\n（1） 营业收入构成\n\n营业收入整体情况\n                                                                                            单位：元\n                          2025 年                               2024 年\n                                                                                          同比增减\n                 金额             占营业收入比重               金额              占营业收入比重\n营业收入合计      38,239,935,640.67           100%     23,862,159,738.37                100%        60.25%\n分行业\n光通信收发模块     37,456,518,745.90          97.95%    22,885,756,727.93            95.91%           63.67%\n其他             783,416,894.77           2.05%       976,403,010.44             4.09%          -19.77%\n分产品\n光通信收发模块     37,456,518,745.90          97.95%    22,885,756,727.93            95.91%           63.67%\n其他             783,416,894.77           2.05%       976,403,010.44             4.09%          -19.77%\n分地区\n境外          34,636,523,292.07          90.58%    20,715,714,496.46            86.81%          67.20%\n境内           3,603,412,348.60           9.42%     3,146,445,241.91            13.19%          14.52%\n分销售模式\n直销          37,738,951,113.82          98.69%    23,500,873,808.86            98.49%          60.59%\n渠道             500,984,526.85           1.31%       361,285,929.51             1.51%          38.67%\n公司需遵守《深圳证券交易所上市公司自律监管指引第 4 号——创业板行业信息披露》中的“通信相关业务”的披露要\n求\n对主要收入来源地的销售情况\n\n     产品名称         主要收入来源地                  销售量                       销售收入                回款情况\n 光通信收发模块               境外                 1812 万只             34,613,665,877.00          回款率 98%\n\n当地汇率或贸易政策的重大变化情况及对公司生产经营的影响；\n\n     公司产品主要面向北美、欧洲等国家或地区，其部分关键原材料亦源自海外采购，若汇率或贸易政\n策发生重大变化可能会导致光模块产品需求减少，关键原材料采购难度增加，但目前公司与主要客户和\n供应商均建立了良好的长期合作关系，并通过外汇套期保值以及加快海外布局等方式应对相应风险。\n\n\n（2） 占公司营业收入或营业利润 10%以上的行业、产品、地区、销售模式的情况\n\n\n适用 □不适用\n                                                                                            单位：元\n                                                           营业收入比上           营业成本比上        毛利率比上年\n            营业收入                营业成本            毛利率\n                                                           年同期增减            年同期增减          同期增减\n\n\n\n                                           - 24 -\n",
+      "text_sha256": "817235f8ac7d463c885d61a76aefcb1d454c9d13868b79071350092885e3a91f",
+      "char_start": 0,
+      "char_end": 2593,
+      "company": "中际旭创",
+      "title": "2025年年度报告",
+      "published_at": "2026-03-31",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_10dddcfa750ce10eaeb228398eb2deea7e18f428aea929b82d4dab992f6e9d82",
+      "report_id": "annual_300308_2025",
+      "pdf_path": "data/raw_pdfs/annual/中际旭创_2025年报.pdf",
+      "pdf_sha256": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+      "physical_page": 212,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_300308_2025.layout.txt",
+      "text": "                                                      中际旭创股份有限公司 2025 年年度报告全文\n\n其他说明：\n\n\n5、关联交易情况\n\n（1） 购销商品、提供和接受劳务的关联交易\n\n采购商品/接受劳务情况表\n\n                                                                                 单位：元\n\n                                                               是否超过交易额\n   关联方         关联交易内容         本期发生额           获批的交易额度                        上期发生额\n                                                                  度\n联营企业          采购商品           234,926,368.71                                    455,737.60\n出售商品/提供劳务情况表\n\n                                                                                 单位：元\n\n        关联方               关联交易内容                     本期发生额               上期发生额\n联营企业                 销售商品                            3,097,151,244.97         3,733,478.14\n联营企业                 提供服务                                5,207,567.45         2,692,738.95\n购销商品、提供和接受劳务的关联交易说明\n\n\n（2） 关联受托管理/承包及委托管理/出包情况\n\n本公司受托管理/承包情况表：\n\n                                                                                 单位：元\n\n                                                                    托管收益/承    本期确认的托\n 委托方/出包       受托方/承包      受托/承包资      受托/承包起         受托/承包终\n                                                                    包收益定价依    管收益/承包\n  方名称          方名称         产类型          始日             止日\n                                                                      据         收益\n\n关联托管/承包情况说明\n\n\n本公司委托管理/出包情况表：\n\n                                                                                 单位：元\n\n 委托方/出包       受托方/承包      委托/出包资      委托/出包起         委托/出包终         托管费/出包    本期确认的托\n  方名称          方名称         产类型          始日             止日           费定价依据     管费/出包费\n\n关联管理/出包情况说明\n\n\n\n\n（3） 关联租赁情况\n\n本公司作为出租方：\n\n                                                                                 单位：元\n\n      承租方名称               租赁资产种类                   本期确认的租赁收入            上期确认的租赁收入\n联营企业                 设备                                 1,322,727.91           271,984.47\n本公司作为承租方：\n\n                                                                                 单位：元\n\n               简化处理的短期      未纳入租赁负债\n出租方     租赁资                                        支付的租金       承担的租赁负债       增加的使用权资\n               租赁和低价值资      计量的可变租赁\n\n                                         - 212 -\n",
+      "text_sha256": "38b2c3779d23bb732a18f594ccc5d48a4f3dc625c50565cffcdca1db4446a95e",
+      "char_start": 0,
+      "char_end": 2308,
+      "company": "中际旭创",
+      "title": "2025年年度报告",
+      "published_at": "2026-03-31",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_6cf0d20cb53a14dd28eff9af315f585ddcee19fe9ddbe6f4a60cdda436970380",
+      "report_id": "annual_300308_2025",
+      "pdf_path": "data/raw_pdfs/annual/中际旭创_2025年报.pdf",
+      "pdf_sha256": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+      "physical_page": 145,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_300308_2025.layout.txt",
+      "text": "                                                     中际旭创股份有限公司 2025 年年度报告全文\n\n\n                                                                             确定原坏账准备计提\n     单位名称        收回或转回金额               转回原因                    收回方式          比例的依据及其合理\n                                                                                 性\n\n\n\n\n（4） 本期实际核销的应收账款情况\n\n                                                                                        单位：元\n                 项目                                                   核销金额\n实际核销的应收账款                                                                           26,631,848.14\n\n其中重要的应收账款核销情况：\n\n                                                                                        单位：元\n\n                                                                                    款项是否由关联\n  单位名称       应收账款性质            核销金额               核销原因           履行的核销程序\n                                                                                      交易产生\n\n应收账款核销说明：\n\n\n\n\n（5） 按欠款方归集的期末余额前五名的应收账款和合同资产情况\n\n                                                                                        单位：元\n                                                                 占应收账款和合            应收账款坏账准\n            应收账款期末余           合同资产期末余        应收账款和合同\n  单位名称                                                           同资产期末余额            备和合同资产减\n               额                 额            资产期末余额\n                                                                  合计数的比例            值准备期末余额\n            1,553,955,967.9                  1,553,955,967.9\n客户 1                                  0.00                              24.54%         999,093.00\n                          6                                6\n            1,135,586,656.0                  1,135,586,656.0\n客户 2                                  0.00                              17.93%       4,733,143.11\n                          8                                8\n客户 3         856,375,995.75           0.00    856,375,995.75            13.52%         699,087.82\n客户 4         328,441,264.61           0.00    328,441,264.61             5.19%         129,013.33\n客户 5         283,443,338.71           0.00    283,443,338.71             4.48%          87,761.98\n            4,157,803,223.1                  4,157,803,223.1\n合计                                    0.00                              65.66%       6,648,099.24\n                          1                                1\n\n\n\n6、合同资产\n\n（1） 合同资产情况\n\n                                                                                        单位：元\n                          期末余额                                         期初余额\n     项目\n            账面余额          坏账准备         账面价值           账面余额             坏账准备           账面价值\n合同资产             0.00          0.00           0.00             0.00          0.00            0.00\n合计               0.00          0.00                            0.00          0.00\n\n\n\n\n                                        - 145 -\n",
+      "text_sha256": "13fed7e4db7a98c16188c32b8901e97464929ef119482f1840a6c44ad6f2eca3",
+      "char_start": 0,
+      "char_end": 2991,
+      "company": "中际旭创",
+      "title": "2025年年度报告",
+      "published_at": "2026-03-31",
+      "time_key": "annual:2025"
+    }
+  ],
+  "context_bytes": 23880,
+  "skipped": [],
+  "deadline_type": "soft wall check; HTTP separately bounded",
+  "cache_policy": "no persistent query/result/HyDE cache",
+  "retry_count": 0,
+  "context_budget_unit": "UTF-8 serialized source records, not generator tokens",
+  "vector_fusion": {
+    "inputs": {
+      "original": [
+        {
+          "chunk_id": "hr03_page_5bf298788a8798032e5663815fa64e81366082f9302d35e5ee8c143c2104644e",
+          "score": 0.8439646363258362,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_f62b90cdf2ddac48cd93cec706f842e111fd298aa89af05715258816233cfbc5",
+          "score": 0.834895670413971,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_58d57dd2ec5fa85df738bf4483e990b175cb317b14836fd20f6c7d840bed9dee",
+          "score": 0.8130437135696411,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_395b8908f665d1b2fcc16d5be6fe1e98f851a3f7b8fa1d6283084ee3b835296c",
+          "score": 0.8112996816635132,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_10dddcfa750ce10eaeb228398eb2deea7e18f428aea929b82d4dab992f6e9d82",
+          "score": 0.8109428882598877,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_6cf0d20cb53a14dd28eff9af315f585ddcee19fe9ddbe6f4a60cdda436970380",
+          "score": 0.8105062246322632,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_afd8c02e46d721423ac177a45b2cf96fb234f5f669f160db6a553c656a6f7e6b",
+          "score": 0.8096389770507812,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_37a6a25d832cf5a3e9b18f8003c2d98b8a2b9efecb0f0c432531e237b12beeb7",
+          "score": 0.8086972832679749,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_314ed3bf17de32bfa4f1e9d9d563ef95ebf8d58c9f2d3d656329d4fd6043df72",
+          "score": 0.8042207956314087,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_3d06702cbdb320ac407385ad30818991c66951de9ab8c3981cfd6b31754693e9",
+          "score": 0.8006953001022339,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_2fc9deaa293bac8846438033d00f5f7677b485f276f78cf439872ee3299444db",
+          "score": 0.8002941608428955,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_8bf95da39f0fca35dfe1fd563067fcd3241d9f88f792d20d2751b0be7aff9f56",
+          "score": 0.8002163171768188,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_f3a2751121b295aeacbff5a08ee7b8742479d7187cd0d0c07a47e9a13bca03a9",
+          "score": 0.7999265789985657,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_60f433331c6fe65e6d2195494f92d65c6d2e98c681a5aba7ccdd8248c7e5112b",
+          "score": 0.7982360124588013,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_1e911e9f78fbe79ce2099cd020e389eb1a2df69ffc2014a46c87b838ba0ace82",
+          "score": 0.7967711091041565,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_60386c7c175c39d9bd4c6950cfa8f0cf5db488618303e2a832d5ad4b37218aa5",
+          "score": 0.7960237860679626,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_9db531cd9b8f99b30cc5efca3885399f7af2d0d22f567a40ec188be39a7f740d",
+          "score": 0.7950336933135986,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_232e85cb0f8d6a4c7f08f92288faad7a7df65e639021efb70a2e3797ccb2a7c4",
+          "score": 0.7949728965759277,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_3de2550875cc8bd2bb196cbf8387f9885c546b755b596c4c46c25345ae5b1c37",
+          "score": 0.7944592237472534,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_20cf6f35f06d8bb41d0d43b3600646ddf6534544f895a59133be292e0b462e4c",
+          "score": 0.7944533228874207,
+          "query_embedding_segments": 1
+        }
+      ]
+    },
+    "output": [
+      {
+        "chunk_id": "hr03_page_5bf298788a8798032e5663815fa64e81366082f9302d35e5ee8c143c2104644e",
+        "score": 0.01639344262295082,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_f62b90cdf2ddac48cd93cec706f842e111fd298aa89af05715258816233cfbc5",
+        "score": 0.016129032258064516,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 2
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_58d57dd2ec5fa85df738bf4483e990b175cb317b14836fd20f6c7d840bed9dee",
+        "score": 0.015873015873015872,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_395b8908f665d1b2fcc16d5be6fe1e98f851a3f7b8fa1d6283084ee3b835296c",
+        "score": 0.015625,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 4
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_10dddcfa750ce10eaeb228398eb2deea7e18f428aea929b82d4dab992f6e9d82",
+        "score": 0.015384615384615385,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 5
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_6cf0d20cb53a14dd28eff9af315f585ddcee19fe9ddbe6f4a60cdda436970380",
+        "score": 0.015151515151515152,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 6
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_afd8c02e46d721423ac177a45b2cf96fb234f5f669f160db6a553c656a6f7e6b",
+        "score": 0.014925373134328358,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 7
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_37a6a25d832cf5a3e9b18f8003c2d98b8a2b9efecb0f0c432531e237b12beeb7",
+        "score": 0.014705882352941176,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 8
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_314ed3bf17de32bfa4f1e9d9d563ef95ebf8d58c9f2d3d656329d4fd6043df72",
+        "score": 0.014492753623188406,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 9
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_3d06702cbdb320ac407385ad30818991c66951de9ab8c3981cfd6b31754693e9",
+        "score": 0.014285714285714285,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 10
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_2fc9deaa293bac8846438033d00f5f7677b485f276f78cf439872ee3299444db",
+        "score": 0.014084507042253521,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 11
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_8bf95da39f0fca35dfe1fd563067fcd3241d9f88f792d20d2751b0be7aff9f56",
+        "score": 0.013888888888888888,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 12
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_f3a2751121b295aeacbff5a08ee7b8742479d7187cd0d0c07a47e9a13bca03a9",
+        "score": 0.0136986301369863,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 13
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_60f433331c6fe65e6d2195494f92d65c6d2e98c681a5aba7ccdd8248c7e5112b",
+        "score": 0.013513513513513514,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 14
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_1e911e9f78fbe79ce2099cd020e389eb1a2df69ffc2014a46c87b838ba0ace82",
+        "score": 0.013333333333333334,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 15
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_60386c7c175c39d9bd4c6950cfa8f0cf5db488618303e2a832d5ad4b37218aa5",
+        "score": 0.013157894736842105,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 16
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_9db531cd9b8f99b30cc5efca3885399f7af2d0d22f567a40ec188be39a7f740d",
+        "score": 0.012987012987012988,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 17
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_232e85cb0f8d6a4c7f08f92288faad7a7df65e639021efb70a2e3797ccb2a7c4",
+        "score": 0.01282051282051282,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 18
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_3de2550875cc8bd2bb196cbf8387f9885c546b755b596c4c46c25345ae5b1c37",
+        "score": 0.012658227848101266,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 19
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_20cf6f35f06d8bb41d0d43b3600646ddf6534544f895a59133be292e0b462e4c",
+        "score": 0.0125,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 20
+          }
+        ]
+      }
+    ]
+  },
+  "fusion": [
+    {
+      "chunk_id": "hr03_page_5bf298788a8798032e5663815fa64e81366082f9302d35e5ee8c143c2104644e",
+      "score": 0.01639344262295082,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_f62b90cdf2ddac48cd93cec706f842e111fd298aa89af05715258816233cfbc5",
+      "score": 0.016129032258064516,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_58d57dd2ec5fa85df738bf4483e990b175cb317b14836fd20f6c7d840bed9dee",
+      "score": 0.015873015873015872,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_395b8908f665d1b2fcc16d5be6fe1e98f851a3f7b8fa1d6283084ee3b835296c",
+      "score": 0.015625,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_10dddcfa750ce10eaeb228398eb2deea7e18f428aea929b82d4dab992f6e9d82",
+      "score": 0.015384615384615385,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_6cf0d20cb53a14dd28eff9af315f585ddcee19fe9ddbe6f4a60cdda436970380",
+      "score": 0.015151515151515152,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 6
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_afd8c02e46d721423ac177a45b2cf96fb234f5f669f160db6a553c656a6f7e6b",
+      "score": 0.014925373134328358,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 7
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_37a6a25d832cf5a3e9b18f8003c2d98b8a2b9efecb0f0c432531e237b12beeb7",
+      "score": 0.014705882352941176,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_314ed3bf17de32bfa4f1e9d9d563ef95ebf8d58c9f2d3d656329d4fd6043df72",
+      "score": 0.014492753623188406,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 9
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_3d06702cbdb320ac407385ad30818991c66951de9ab8c3981cfd6b31754693e9",
+      "score": 0.014285714285714285,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_2fc9deaa293bac8846438033d00f5f7677b485f276f78cf439872ee3299444db",
+      "score": 0.014084507042253521,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 11
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_8bf95da39f0fca35dfe1fd563067fcd3241d9f88f792d20d2751b0be7aff9f56",
+      "score": 0.013888888888888888,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 12
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_f3a2751121b295aeacbff5a08ee7b8742479d7187cd0d0c07a47e9a13bca03a9",
+      "score": 0.0136986301369863,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 13
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_60f433331c6fe65e6d2195494f92d65c6d2e98c681a5aba7ccdd8248c7e5112b",
+      "score": 0.013513513513513514,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 14
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_1e911e9f78fbe79ce2099cd020e389eb1a2df69ffc2014a46c87b838ba0ace82",
+      "score": 0.013333333333333334,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 15
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_60386c7c175c39d9bd4c6950cfa8f0cf5db488618303e2a832d5ad4b37218aa5",
+      "score": 0.013157894736842105,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 16
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_9db531cd9b8f99b30cc5efca3885399f7af2d0d22f567a40ec188be39a7f740d",
+      "score": 0.012987012987012988,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 17
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_232e85cb0f8d6a4c7f08f92288faad7a7df65e639021efb70a2e3797ccb2a7c4",
+      "score": 0.01282051282051282,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 18
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_3de2550875cc8bd2bb196cbf8387f9885c546b755b596c4c46c25345ae5b1c37",
+      "score": 0.012658227848101266,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 19
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_20cf6f35f06d8bb41d0d43b3600646ddf6534544f895a59133be292e0b462e4c",
+      "score": 0.0125,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 20
+        }
+      ]
+    }
+  ],
+  "elapsed_seconds": 0.03135524000026635,
+  "total_calls": 1,
+  "provider_initializations": [],
+  "context_tokens_offline": 5206,
+  "context_tokenizer_sha256": "89085f12ef79460ac5f66d1119325ddfc694b4ab209d80bbd81d35f081dc9614",
+  "provenance": {
+    "runtime_code_sha256": "78e8230d5c23f94effa42afa184820aba0767b12588eade5ecf03d35b38da93b",
+    "config_sha256": "98ccd868ea0749ebce1342fe1684e606186c98f3afe0652ce7066e2064044a9c",
+    "public_tasks_sha256": "daf7c6c8dc263d8cb545ae14a1fbcf5b2bfb659fc37e6d9a68a52b058d0a4317",
+    "corpus_sha256": "55d07285625597e35372bc4123c7f2ab53e75a2342ef6a66631b381e054ee852",
+    "graph_sha256": "50caa4948470f882080a0b56b62947f479e7c9f882b6599cbf5cd2a21ff4beb8",
+    "vectors_sha256": "f9de344d129a4ba28e47440aef36c104a4b1e883dbcf8ab885b0f5a49a755b96"
+  },
+  "job": {
+    "job_id": "A-task_2d87e25ebd798870c625bff0-HR_V",
+    "batch": "A",
+    "request_id": "task_2d87e25ebd798870c625bff0",
+    "variant": "HR_V"
+  }
+}

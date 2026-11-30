@@ -1,0 +1,20 @@
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 200 OK
+Date: Mon, 30 Nov 2026 04:17:47 GMT
+Content-Type: application/pdf
+Content-Length: 8440116
+Connection: keep-alive
+Server: openresty
+Last-Modified: Fri, 10 Apr 2026 14:16:22 GMT
+IsLatest: true
+X-CCDN-Expires: 4752176
+via: CHN-BJ-SSPedu2-CACHE7[18],CHN-BJ-SSPedu2-CACHE2[0,TCP_HIT,15],CHN-HAzhengzhou-GLOBAL3-CACHE90[18],CHN-HAzhengzhou-GLOBAL3-CACHE76[0,TCP_HIT,17],CHN-HNchangsha-GLOBAL1-CACHE50[11],CHN-HNchangsha-GLOBAL1-CACHE76[0,TCP_HIT,7]
+x-hcs-proxy-type: 1
+X-CCDN-CacheTTL: 31104000
+X-CCDN-REQ-ID-46B1: 61804f7c139b983d25cf91082a89c485
+nginx-hit: 1
+Age: 431824
+Accept-Ranges: bytes
+Access-Control-Allow-Origin: http://*.cninfo.com.cn,https://*.cninfo.com.cn,https://*.cs.com.cn
+

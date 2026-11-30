@@ -1,0 +1,11 @@
+{
+  "protocol_version": "hr02_v1",
+  "prepared_directory": "docs/hr02/prepared-v2",
+  "contract": "docs/hr02/SCORING.md",
+  "validator": "docs/hr02/verify.py",
+  "code": "aika/hybrid_eval",
+  "fixture_results": "docs/hr02/fixture-scores-v1",
+  "actual_retrieval_runs": 0,
+  "runtime_chunk_binding": "unbound",
+  "previous_prepared_version": "docs/hr02/prepared-v1"
+}

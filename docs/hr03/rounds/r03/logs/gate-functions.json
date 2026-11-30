@@ -1,0 +1,17 @@
+{
+  "name": "gate-functions",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import runpy; ns=runpy.run_path('tests/test_task_gate.py'); fs=sorted((n,f) for n,f in ns.items() if n.startswith('test_') and callable(f)); [(f(),print('PASS',n)) for n,f in fs]; print('plain gate functions:',len(fs),'(not pytest)')"
+  ],
+  "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+  "observed_at_utc": "2026-11-30T08:13:12.262233+00:00",
+  "exit_code": 0,
+  "expected_exit_code": 0,
+  "stdout": "PASS test_authorization_does_not_waive_lifecycle_or_evidence\nPASS test_authorization_does_not_waive_real_dependencies\nPASS test_authorized_parallel_inventory\nPASS test_default_still_rejects_parallel_inventory\nPASS test_duplicate_unknown_and_cycle\nPASS test_each_workstream_has_one_wip\nPASS test_gate_cli_against_actual_inventory\nPASS test_malformed_parallel_configuration_fails_even_when_idle\nPASS test_parallel_fields_and_membership_are_validated\nPASS test_real_inventory_allows_only_rr01_and_authorized_hr03_parallel\nPASS test_single_task_can_still_run_serially_without_parallel_registration\nPASS test_unregistered_third_task_cannot_join_parallel_work\nPASS test_valid_inventory\nPASS test_wip_transition_contract_evidence_blocker_and_dependencies\nPASS test_worktree_overlap_is_rejected\nplain gate functions: 15 (not pytest)\n",
+  "stderr": "",
+  "expected_failure_text": null,
+  "matches_expectation": true
+}

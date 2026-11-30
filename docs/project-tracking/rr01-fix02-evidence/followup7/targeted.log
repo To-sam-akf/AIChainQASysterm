@@ -1,0 +1,9 @@
+........................................................................ [ 25%]
+........................................................................ [ 51%]
+........................................................................ [ 77%]
+.............................................................sss         [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_postgres_retrieval.py:72: destructive PostgreSQL test requires --allow-destructive-postgres
+SKIPPED [1] tests/test_workspace_browser.py:71: set AIKA_WEB_TEST_URL and install Chrome/Chromium to run browser checks
+SKIPPED [1] tests/test_workspace_browser.py:102: set AIKA_WEB_TEST_URL and install Chrome/Chromium to run browser checks
+277 passed, 3 skipped in 9.82s

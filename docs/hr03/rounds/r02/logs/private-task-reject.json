@@ -1,0 +1,10 @@
+{
+  "name": "private-task-reject",
+  "observed_at_utc": "2026-11-30T06:46:42.071599+00:00",
+  "exit_code": 2,
+  "expected_exit_code": 2,
+  "trace_created": false,
+  "stdout": "",
+  "stderr": "usage: __main__.py [-h] --task-file TASK_FILE --request-id REQUEST_ID\n                   --variant {HR_B,HR_BV,HR_BVG,HR_BVH,HR_FULL,HR_V} --output\n                   OUTPUT [--runtime RUNTIME] [--context-bytes CONTEXT_BYTES]\n                   [--final-k FINAL_K] [--candidate-depth CANDIDATE_DEPTH]\n                   [--query-bytes QUERY_BYTES] [--wall-seconds WALL_SECONDS]\n                   [--max-calls MAX_CALLS] [--rrf-constant RRF_CONSTANT]\n__main__.py: error: public task rejected: public task contains private/unexpected fields\n",
+  "interpretation": "private field rejected before retrieval; no traceback expected"
+}

@@ -1,0 +1,592 @@
+{
+  "runtime_version": "hr03_v2",
+  "runtime_code_sha256": "78e8230d5c23f94effa42afa184820aba0767b12588eade5ecf03d35b38da93b",
+  "variant_max_calls": 1,
+  "effective_max_calls": 1,
+  "run_id": "80e7ae64-76ae-4a13-b223-8aa40540511f",
+  "request_id": "task_d3bc6daeebe0c49139c1d1d8",
+  "started_at_utc": "2026-11-30T08:46:24.718121+00:00",
+  "question": "依据截至2026-05-15发表的指定资料，标注来源并区分事实、推理和缺口。用单相浸没系统材料追踪“IT发热器件→二次侧冷却液→一次侧冷却液→大气”三跳热量路径，说明CDU中泵与板式换热器作用。英维克和申菱各有何相关产品披露？能否确认它们的产品用于该示例系统？",
+  "variant": "HR_B",
+  "enabled": [
+    "B"
+  ],
+  "budget": {
+    "final_k": 6,
+    "candidate_depth": 20,
+    "context_bytes": 32000,
+    "query_bytes": 4096,
+    "wall_seconds": 120,
+    "max_calls": 5,
+    "rrf_constant": 60
+  },
+  "status": "ok",
+  "calls": [
+    {
+      "channel": "B",
+      "query": "依据截至2026-05-15发表的指定资料，标注来源并区分事实、推理和缺口。用单相浸没系统材料追踪“IT发热器件→二次侧冷却液→一次侧冷却液→大气”三跳热量路径，说明CDU中泵与板式换热器作用。英维克和申菱各有何相关产品披露？能否确认它们的产品用于该示例系统？",
+      "query_sha256": "9db6d7d697a35600cdebb9f901c7e1426c9eb42754ca1a175d1adaa6000dfcd8",
+      "status": "completed",
+      "provider": {
+        "class": "BM25"
+      },
+      "usage": null,
+      "raw_candidate_count": 20,
+      "candidates": [
+        {
+          "chunk_id": "hr03_page_bf39eed3d52d47a51fdf0da7b82941ff28b598d80b10b12ff2c098a885a8aee6",
+          "score": 348.8530338878372
+        },
+        {
+          "chunk_id": "hr03_page_294777ce74c43045fc9b6c38dcebfb821097f105153b6df84aa9b4233131f4f2",
+          "score": 232.70483082577346
+        },
+        {
+          "chunk_id": "hr03_page_84c6138336eb4ea859a739da8b94fbc72c4784ac7e729328388b3beb9b19cf73",
+          "score": 166.55966723862264
+        },
+        {
+          "chunk_id": "hr03_page_c82df105720e2c91b228d82c82649ac752f9185fc149a6499703bdab92325e78",
+          "score": 153.18091321521956
+        },
+        {
+          "chunk_id": "hr03_page_19f22e9064a76bf594e7ae0879a3b0aff0dc47571c88c2033d45475ba5569e22",
+          "score": 140.74156421249637
+        },
+        {
+          "chunk_id": "hr03_page_1777e69c3bf70e77441546f4f73ddfbf1c5be01d21930ac2099a3b93e18b7d79",
+          "score": 130.36934224996287
+        },
+        {
+          "chunk_id": "hr03_page_3fc76cfea35c85ad8c37cac0e953ace23b3043011296466c7fb5b33e6db97679",
+          "score": 130.24395157652032
+        },
+        {
+          "chunk_id": "hr03_page_2d45eb3ba14253966242355468826eb141d4ebc4c153fb31d15150a6066fff61",
+          "score": 125.28711415380963
+        },
+        {
+          "chunk_id": "hr03_page_2157c24d443bdb99ce52f56964640a2c4a6beb40f0f64245f9fbe85a2fafcd5f",
+          "score": 124.091626643492
+        },
+        {
+          "chunk_id": "hr03_page_e6d3b1e4c2b80f23af2362515c46b06b408b247153b266ffd76f75ab4a33af8e",
+          "score": 121.70383348606704
+        },
+        {
+          "chunk_id": "hr03_page_e1d7693083dbde32b3fcfd6955f264275e72aeebd0b0e57ff510fe9689d3ac78",
+          "score": 117.10670867817774
+        },
+        {
+          "chunk_id": "hr03_page_2436a2503bcdc5d42f043a45d6576c910923b7e65668b7d8b256d684b5ce7309",
+          "score": 113.80000093068075
+        },
+        {
+          "chunk_id": "hr03_page_7edaf07f46fe2ecb7adf43a0365fb145adab9625291a5e714dd5ed0d1356cdcc",
+          "score": 109.61939096891842
+        },
+        {
+          "chunk_id": "hr03_page_a6ee8da8f0a7cfa9f18472a567ca1bbc6ff9103a9511b4dfc3f360638d69addc",
+          "score": 109.22450742385989
+        },
+        {
+          "chunk_id": "hr03_page_62af97c2590e2af1adac5b8c7df5e0f4c4f64a2019fcfa5257b26dbd6f6985d9",
+          "score": 108.20850387185243
+        },
+        {
+          "chunk_id": "hr03_page_edd64391c6ad831aa7fe595652927690456bbb0634f076be7b01d6968cf0898b",
+          "score": 107.2933694302063
+        },
+        {
+          "chunk_id": "hr03_page_4bf2ca0ac40a8004a1b9c148113c5b2bce58650523aeecd136332881c46e0ff3",
+          "score": 103.36482643331452
+        },
+        {
+          "chunk_id": "hr03_page_58e25239986ec90c6d739e9a8b479378f72c667a043381fd519c3a439f81612b",
+          "score": 102.99529331442538
+        },
+        {
+          "chunk_id": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+          "score": 102.28030645206208
+        },
+        {
+          "chunk_id": "hr03_page_20c2346232d38b575effff65b6040a673fe71dc119bacdfc55e0e7bcb62011de",
+          "score": 101.92606667284
+        }
+      ],
+      "elapsed_seconds": 0.1450085289998242
+    }
+  ],
+  "channel_candidates": {
+    "B": [
+      {
+        "chunk_id": "hr03_page_bf39eed3d52d47a51fdf0da7b82941ff28b598d80b10b12ff2c098a885a8aee6",
+        "score": 348.8530338878372
+      },
+      {
+        "chunk_id": "hr03_page_294777ce74c43045fc9b6c38dcebfb821097f105153b6df84aa9b4233131f4f2",
+        "score": 232.70483082577346
+      },
+      {
+        "chunk_id": "hr03_page_84c6138336eb4ea859a739da8b94fbc72c4784ac7e729328388b3beb9b19cf73",
+        "score": 166.55966723862264
+      },
+      {
+        "chunk_id": "hr03_page_c82df105720e2c91b228d82c82649ac752f9185fc149a6499703bdab92325e78",
+        "score": 153.18091321521956
+      },
+      {
+        "chunk_id": "hr03_page_19f22e9064a76bf594e7ae0879a3b0aff0dc47571c88c2033d45475ba5569e22",
+        "score": 140.74156421249637
+      },
+      {
+        "chunk_id": "hr03_page_1777e69c3bf70e77441546f4f73ddfbf1c5be01d21930ac2099a3b93e18b7d79",
+        "score": 130.36934224996287
+      },
+      {
+        "chunk_id": "hr03_page_3fc76cfea35c85ad8c37cac0e953ace23b3043011296466c7fb5b33e6db97679",
+        "score": 130.24395157652032
+      },
+      {
+        "chunk_id": "hr03_page_2d45eb3ba14253966242355468826eb141d4ebc4c153fb31d15150a6066fff61",
+        "score": 125.28711415380963
+      },
+      {
+        "chunk_id": "hr03_page_2157c24d443bdb99ce52f56964640a2c4a6beb40f0f64245f9fbe85a2fafcd5f",
+        "score": 124.091626643492
+      },
+      {
+        "chunk_id": "hr03_page_e6d3b1e4c2b80f23af2362515c46b06b408b247153b266ffd76f75ab4a33af8e",
+        "score": 121.70383348606704
+      },
+      {
+        "chunk_id": "hr03_page_e1d7693083dbde32b3fcfd6955f264275e72aeebd0b0e57ff510fe9689d3ac78",
+        "score": 117.10670867817774
+      },
+      {
+        "chunk_id": "hr03_page_2436a2503bcdc5d42f043a45d6576c910923b7e65668b7d8b256d684b5ce7309",
+        "score": 113.80000093068075
+      },
+      {
+        "chunk_id": "hr03_page_7edaf07f46fe2ecb7adf43a0365fb145adab9625291a5e714dd5ed0d1356cdcc",
+        "score": 109.61939096891842
+      },
+      {
+        "chunk_id": "hr03_page_a6ee8da8f0a7cfa9f18472a567ca1bbc6ff9103a9511b4dfc3f360638d69addc",
+        "score": 109.22450742385989
+      },
+      {
+        "chunk_id": "hr03_page_62af97c2590e2af1adac5b8c7df5e0f4c4f64a2019fcfa5257b26dbd6f6985d9",
+        "score": 108.20850387185243
+      },
+      {
+        "chunk_id": "hr03_page_edd64391c6ad831aa7fe595652927690456bbb0634f076be7b01d6968cf0898b",
+        "score": 107.2933694302063
+      },
+      {
+        "chunk_id": "hr03_page_4bf2ca0ac40a8004a1b9c148113c5b2bce58650523aeecd136332881c46e0ff3",
+        "score": 103.36482643331452
+      },
+      {
+        "chunk_id": "hr03_page_58e25239986ec90c6d739e9a8b479378f72c667a043381fd519c3a439f81612b",
+        "score": 102.99529331442538
+      },
+      {
+        "chunk_id": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+        "score": 102.28030645206208
+      },
+      {
+        "chunk_id": "hr03_page_20c2346232d38b575effff65b6040a673fe71dc119bacdfc55e0e7bcb62011de",
+        "score": 101.92606667284
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "chunk_id": "hr03_page_bf39eed3d52d47a51fdf0da7b82941ff28b598d80b10b12ff2c098a885a8aee6",
+      "report_id": "research_AP202605101822123797",
+      "pdf_path": "data/raw_pdfs/research/AI算力产业链研报_03_开源证券_20260510_北交所化工专题报告：AI算力散热革命-关注北交所液冷产业链，三祥科技_利.pdf",
+      "pdf_sha256": "7ea5f3c5690041193bf1b46da7c5ad8b25457d3dd9cd1e639170e89b0c32ba35",
+      "physical_page": 6,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/research_AP202605101822123797.layout.txt",
+      "text": "                                               北交所策略专题报告\n\n                含 CDU、浸没腔体、IT 设备、二次侧管网和二次侧冷却液。使用过程中 IT 设备完\n                全浸没在二次侧冷却液中，因此二次侧循环冷却液需要采用不导电液体，如矿物油、\n                硅油、氟化液等。\n\n图4：单相浸没液冷系统原理图\n\n\n\n\n资料来源：\n    《中兴通讯液冷技术白皮书》\n\n                  单相浸没液冷系统原理如图上所示，CDU 循环泵驱动二次侧低温冷却液由浸没\n                腔体底部进入，流经竖插在浸没腔体中的 IT 设备时带走发热器件热量；吸收热量升\n                温后的二次侧冷却液由浸没腔体顶部出口流回 CDU；通过 CDU 内部的板式换热器\n                将吸收的热量传递给一次侧冷却液；吸热升温后的一次侧冷却液通过外部冷却装置\n                （如冷却塔）将热量排放到大气环境中，完成整个制冷过程。\n\n图5：两相浸没液冷系统原理\n\n\n\n\n资料来源：\n    《中兴通讯液冷技术白皮书》\n\n                  两相浸没液冷系统原理图如上图所示，其传热路径与单相浸没液冷基本一致。\n                主要差异在于二次侧冷却液仅在浸没腔体内部循环，浸没腔体内顶部为气态区、底\n                部为液态区：IT 设备完全浸没在低沸点的液态冷却液中，液态冷却液吸收设备热量\n                后发生沸腾，汽化产生的高温气态冷却液因密度较小，会逐渐汇聚到浸没腔体顶部，\n                与安装在顶部的冷凝器发生换热后冷凝为低温液态冷却液，随后在重力作用下回流\n                至腔体底部，实现对 IT 设备的散热。\n\n请务必参阅正文后面的信息披露和法律声明                                    6 / 20\n",
+      "text_sha256": "7d520afb5d71ac4b9eedbf6776b38a36364309045c119774d6a304ffeda134cb",
+      "char_start": 0,
+      "char_end": 917,
+      "company": "",
+      "title": "北交所化工专题报告：AI算力散热革命-关注北交所液冷产业链，三祥科技/利通科技/科隆新材等软管标的",
+      "published_at": "2026-05-10",
+      "time_key": "report:2026-05-10"
+    },
+    {
+      "chunk_id": "hr03_page_294777ce74c43045fc9b6c38dcebfb821097f105153b6df84aa9b4233131f4f2",
+      "report_id": "research_AP202605101822123797",
+      "pdf_path": "data/raw_pdfs/research/AI算力产业链研报_03_开源证券_20260510_北交所化工专题报告：AI算力散热革命-关注北交所液冷产业链，三祥科技_利.pdf",
+      "pdf_sha256": "7ea5f3c5690041193bf1b46da7c5ad8b25457d3dd9cd1e639170e89b0c32ba35",
+      "physical_page": 5,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/research_AP202605101822123797.layout.txt",
+      "text": "                                              北交所策略专题报告\n\n               图2：典型数据中心能耗占比\n\n\n\n\n               资料来源：\n                   《中兴通讯液冷技术白皮书》\n\n                 近年来，为了降低制冷系统电能消耗，行业内对机房制冷技术进行了持续的创\n               新和探索；间蒸/直蒸技术通过缩短制冷链路，减少过程能量损耗实现数据中心 PUE\n               降至 1.15~1.35；液冷则利用液体的高导热、高传热特性，在进一步缩短传热路径的\n               同时充分利用自然冷源，实现了 PUE 小于 1.25 的极佳节能效果。\n\n图3：数据中心制冷技术对应 PUE 范围\n\n\n\n\n资料来源：\n    《中兴通讯液冷技术白皮书》\n\n                 以散热效果最好的浸没式液冷技术为例；浸没式液冷是以冷却液作为传热介质，\n               将发热器件完全浸没在冷却液中，发热器件与冷却液直接接触并进行热交换的制冷\n               形式。浸没式液冷系统室外侧包含冷却塔、一次侧管网、一次侧冷却液；室内侧包\n请务必参阅正文后面的信息披露和法律声明                                   5 / 20\n",
+      "text_sha256": "4ef2c95e4bb8cca79b11d98bb50cfd7ac80a8fb1f5ba23d0b8796fa309c26402",
+      "char_start": 0,
+      "char_end": 630,
+      "company": "",
+      "title": "北交所化工专题报告：AI算力散热革命-关注北交所液冷产业链，三祥科技/利通科技/科隆新材等软管标的",
+      "published_at": "2026-05-10",
+      "time_key": "report:2026-05-10"
+    },
+    {
+      "chunk_id": "hr03_page_84c6138336eb4ea859a739da8b94fbc72c4784ac7e729328388b3beb9b19cf73",
+      "report_id": "annual_301018_2025",
+      "pdf_path": "data/raw_pdfs/annual/申菱环境_2025年报.pdf",
+      "pdf_sha256": "9f3e0616759471fab100a768b8cb67c7a6188d0287a5a5ab4c932596ac663e81",
+      "physical_page": 20,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_301018_2025.layout.txt",
+      "text": "                                           广东申菱环境系统股份有限公司 2025 年年度报告全文\n\n\n          安全。                    通风等多种控制模式，根据新风工况和控制要       场，提升高湿低能耗技术\n                                 求实现控制模式自动切换从而大幅度降低核电       壁垒，增强“双碳”背景\n                                 库房空调的运行成本。                 下的行业竞争力。\n                                 本项目开发一款采用水系统和氟系统双冷源架\n          开发新产品，解决传统房间级\n                                 构，充分利用自然冷却，通过智控系统实现冷       本项目满足“东数西算”\n智算中心      的空调无法满足高密度服务器\n                                 量弹性控制；同时采用矩阵式近端风墙，通过       及碳达峰对绿色算力的刚\n全栈高密      的风冷散热需求，有效避免局      在\n                                 “靠近热源直接送冷” 的设计，缩短冷风输送      性要求，助力公司抢占存\n风墙系统      部设备因高温触发故障，降低      研\n                                 路径，减少冷风在传输过程中的冷量损耗，大       量机房节能改造与新建智\n研发项       散热设备能耗，提升机房整体\n                                 大减少风机的运行功耗，进一步提升空调设备       算中心两大市场。\n          运行稳定性。\n                                 的能效。\n                                 本项目旨在开发新一代大型喷淋干冷器，具备\n                                                            本项目可适配不同规模、\n          开发新产品，解决传统喷淋干          高性能、低能耗、低水耗、高可靠性等核心优\n                                                            不同气候带的智算中心场\n大型喷淋      冷器换热效率不足，抗结垢能          势。项目将融合热力学拓扑优化、材料界面工\n                             在                              景，大幅提升我司在智算\n式干冷器      力弱，全工况适配性差，防冻          程与智能控制算法等多维度技术突破，构建可\n                             研                              中心干冷器市场的占有\n研发项目      能耗高，国产化程度低等行业          适配多气候带、多场景需求的模块化散热解决\n                                                            率，实现国产高端散热设\n          瓶颈。                    方案，全面满足国家数据中心强制性国标及\n                                                            备的自主化。\n                                 “双碳”战略要求。\n                                 氟泵一体机以实现全场景高能效为核心目标，\n                                 通过智能双模切换技术，整合氟泵自然冷、双       本项目可拓展至边缘数据\n          开发新产品，针对北方缺水地\n数据中心                             擎混合制冷、压缩机制冷三种模式，根据室外       中心、5G 基站、储能温\n          区，采用氟泵作为动力源，有\n氟泵一体                         在   温度与机房负载动态调整，大幅度拓宽氟泵自       控等冷却场景。抢占“双\n          效解决北方缺水地区数据中心\n机研发项                         研   然冷却节能运行温度区间，突破了传统氟泵仅       碳”政策下高能效市场，\n          的冷却问题，最大化应用自然\n目                                依赖低温自然冷源的局限，可覆盖极端气候环       提升数据中心及新能源温\n          冷源，提高数据中心的能效。\n                                 境区域，北方地区无水运行，南方地区低 WUE     控领域的份额。\n                                 运行，助力数据中心实现 PUE≤1.25 目标。\n          开发新产品，解决当前传统风\n                                 本项目旨在开发一款小型一体化集成，优化水       本项目能使产品成为存量\n          液式 CDU“冷量冗余、能耗偏\nAI 一体                            力模型与热力交换结构，适合标准机柜嵌入快       数据中心与边缘计算市场\n          高”的问题，创新采用“小冷\n机风液                          在   速部署，实现设备与服务器机柜的无缝适配，       的优选方案，打开分布式\n          量精准适配”中小功率散热需\nCDU 研发                       研   与服务器同柜部署、近距离散热，减少冷却液       算力散热这一新兴赛道，\n          求设计，避免“大马拉小车”\n项目                               管路长度，降低流阻损耗，同时避免机房布局       拓展公司产品的市场份\n          的能源浪费，实现冷量与服务\n                                 改造，大幅提升机房空间利用率。            额。\n          器负载的精准匹配。\n低 PUE 数   开发新产品，攻克传统制冷技          本项目旨在打造一种“全工况高效、极简运\n                                                            本项目将彻底突破水资源\n据中心磁      术的能效瓶颈，突破单一制冷          维、灵活适配”的新一代制冷解决方案，通过\n                                                            瓶颈，构建我司产品在数\n悬浮相变      技术的场景局限，既满足数据      在   磁悬浮无油技术、相变换热、多联架构的三重\n                                                            据中心无水或缺水区域的\n多联冷却      中心超低 PUE 合规要求，又适   研   协同，配合智能三模切换，实现超宽温域高效\n                                                            产品竞争力，抢占市场份\n系统研发      配高热密度、跨气候带、模块          运行，跨区域灵活部署，实现节能节水双重目\n                                                            额。\n项目        化部署的多元需求。              标，助力数据中心 PUE 降至 1.15 以下。\n                                                            本项目通过掌握相变浸没\n                                                            液冷核心技术，保持公司\n          开发新产品，为解决常规风冷\n                                                            在液冷温控领域的技术领\n          系统散热应对服务器机柜大功          本项目旨在开发一种浸没式相变的高效散热液\n浸没式相                                                        先地位，可应用于超算中\n          率、芯片高热流密度场景散热          冷温控系统。该系统将服务器机柜浸入冷却液\n变液冷温                         在                              心、AI 训练集群、边缘\n          能力不足问题，同时增强芯片          中，精准控温，采用液位和压力多形态耦合技\n控技术研                         研                              计算节点、军工电子及高\n          运行稳定性，延长设备寿命，          术，解决服务器骤升骤降的热负荷特点，保障\n发项目                                                         密度车载计算平台等高散\n          助力“双碳”战略下绿色数据          服务器节点在最佳温度稳定高效运行。\n                                                            热需求场景，提高公司在\n          中心建设。\n                                                            高密度散热液冷方向的市\n                                                            场份额。\n          开发新产品，解决当前数据中\n          心液冷系统中存在的调节范围          本项目旨在开发一种自备份式宽调节范围液冷       本项目将显著提升公司在\n自备份式\n          有限，单点故障风险高，难以          分配及温度控制单元，通过板换、调节阀自备       高功率液冷领域的技术壁\n宽调节范\n          应对负载突变等问题，实现宽          份、多泵并联智能运行控制策略，具备更大能       垒与产品竞争力，助力切\n围液冷分                         在\n          范围连续调节、提供不间断冷          力满足大换热量要求，且调节范围更宽以及应       入高端数据中心市场，降\n配及温度                         研\n          却、提升液冷系统容错能力和          对不同负载变化的需求。在更大调节范围连续       低客户运维风险，为后续\n控制单元\n          适应性等，为高功率密度数据          为液冷服务器提供不间断换热工质，为液冷系       推广高可靠液冷方案奠定\n研发项目\n          中心的长期稳定运行提供关键          统的安全稳定运行提供保障。              核心优势。\n          技术保障。\n\n\n                                                                      20\n",
+      "text_sha256": "67587c2cf407dfc5012164e3e85d1da0e019a6e88472f64d878e5f632aa2fe72",
+      "char_start": 0,
+      "char_end": 5321,
+      "company": "申菱环境",
+      "title": "2025年年度报告",
+      "published_at": "2026-04-27",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_c82df105720e2c91b228d82c82649ac752f9185fc149a6499703bdab92325e78",
+      "report_id": "annual_301018_2025",
+      "pdf_path": "data/raw_pdfs/annual/申菱环境_2025年报.pdf",
+      "pdf_sha256": "9f3e0616759471fab100a768b8cb67c7a6188d0287a5a5ab4c932596ac663e81",
+      "physical_page": 10,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_301018_2025.layout.txt",
+      "text": "                                       广东申菱环境系统股份有限公司 2025 年年度报告全文\n\n\n\n\n                    第三节 管理层讨论与分析\n\n一、报告期内公司从事的主要业务\n\n  公司主营业务围绕专业特种空调和温控设备为代表的人工环境调节设备开展，集研发设计、生产制造、营销服务、\n集成实施、运营维护于一体，致力于为数据服务产业环境、工业工艺产研环境、专业特种应用环境、公共建筑及商用环\n境等应用场景提供专业特种空调和温控设备、数字化的能源及人工环境整体解决方案。\n  结合产业发展趋势，公司业务更多聚焦于数字与算力，电力与能源这两大应用领域，以专业特种空调和温控设备为\n核心，结合客户实际使用场景，以更好解决客户需求为目标，大力拓展垂直一体化的智慧能源与环境解决方案。\n  2025 年度，公司实现营业收入 420,919.88 万元，同比增长 39.55%；实现归属于上市公司股东的净利润 21,677.72\n万元，同比增长 87.59%。具体分行业板块情况如下：\n  （一）数据服务板块\n  数据服务产品主要应用于云数据中心、算力中心、通信基建、计算机技术服务、精密电子仪器生产等领域，用于对\n温度、湿度、洁净度、气流分布等各项指标进行高精度、高可靠度调控，实现数据设备的稳定、高效、持续化运行。主\n要产品包括液冷系列、风冷系列、相变系列、主机系列等。\n  其中液冷系列产品主要有 CDU、Manifold、一体化冷源、干冷器、预制化一二次侧管网、液冷门、冷源模块、水力\n模块、整装式液冷模块、快速接头、冷板等；风冷系列产品主要有机房空调、列间空调、直接蒸发冷却空调、间接蒸发\n冷却空调、风冷算力柜等；相变系列产品主要有热管背板、DPC 相变冷却系统、氟泵自然冷却机组、氟泵双循环机组\n等；主机系列产品主要有预制化集成冷站、蒸发冷却冷水机组、自然冷却冷水机组等。\n  历年来公司数据服务产品已广泛服务于中国移动、电信、联通、华为、字节跳动、腾讯、阿里巴巴、百度、美团、\n快手、京东、中金数据、秦淮数据、中兴、世纪互联、中联云港、润泽科技、浪潮、普洛斯、万国数据、国防科大、超\n聚变、曙光等众多知名客户。\n  报告期内公司数据服务板块营收同比增长 51.42%。营收的增长主要来自于符合未来发展趋势的高能效创新产品，更\n为重要的是，基于对公司技术创新能力、质量保障能力、快速交付能力的认可，与 H 公司、字节、腾讯、阿里以及主要\nCOLO 商等重要头部客户的合作粘性进一步强化。\n  报告期内公司数据服务板块新增订单同比增长约 72%，作为重要新增长点的海外业务和液冷都取得较好进展。随着\n订单陆续交付落地，预期未来相关业务将实现可持续的良性增长。\n  公司自 2011 年开始研究数据中心液冷散热技术，参与了中国移动南方基地的“数据中心液/气双通道精准高效致冷\n系统关键技术及应用”科研项目，在南方基地的主导下，与浪潮信息、新创意、华南理工等合作完成了定制液冷服务器\n及液冷散热系统的开发，搭建了国内较早的商用液冷微模块数据中心，并实现了长期稳定运行。相关项目成果于 2016 年\n11 月被工业和信息化部鉴定为“国际领先水平”。\n  公司在数据中心液冷领域拥有专利 72 项，其中发明专利 34 项，公司液冷产品被国家专利保护协会认定为“专利密\n集型产品”。公司主编或参编的液冷标准规范主要有《液/气双通道散热数据中心机房设计规范》、《液气双通道散热系\n统通用技术规范》、《单相浸没式直接液冷数据中心设计规范》、《喷淋式直接液冷数据中心设计规范》、《数据中心\n液冷系统技术规程》、《数据中心冷板式液冷测试验证技术白皮书》等。\n  根据赛迪顾问发布的《2024-2025 中国液冷数据中心市场研究年度报告》，公司在 2024 年中国液冷数据中心市场\nCDU 厂商排名第一，在 2024 年中国智算行业液冷数据中心市场厂商排名第一。\n  报告期内，公司位于广东顺德的新基建领域智能温控产品智造基地正式投产。液冷测试中心、液冷长运平台、净化\n车间、智能化产线等全新设施将大幅提高公司在液冷产品上的研发测试和加工制造能力，大幅提升交付产能和质量保障\n能力，更好的满足头部客户对于液冷产品的可靠性和高质量要求，构建更强大的竞争力，为液冷业务规模快速增长提供\n强有力的保障。\n  （二）工业板块\n\n\n\n                                                                         10\n",
+      "text_sha256": "46cde67d7e00fff5eb9dc14c015dd69fc660a21da985432510f57f6f21d09a50",
+      "char_start": 0,
+      "char_end": 1909,
+      "company": "申菱环境",
+      "title": "2025年年度报告",
+      "published_at": "2026-04-27",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_19f22e9064a76bf594e7ae0879a3b0aff0dc47571c88c2033d45475ba5569e22",
+      "report_id": "annual_002837_2025",
+      "pdf_path": "data/raw_pdfs/annual/英维克_2025年报.pdf",
+      "pdf_sha256": "2cbfc5dc8a60b01212b68d930fb06d0a25bd74563cd1942bd87161246c3a1472",
+      "physical_page": 9,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_002837_2025.layout.txt",
+      "text": "                                            深圳市英维克科技股份有限公司 2025 年年度报告全文\n\n\n\n\n                         第三节 管理层讨论与分析\n\n一、报告期内公司从事的主要业务\n\n   英维克是业内领先的精密温控节能解决方案和产品提供商，致力于为数据中心/智算中心、算力设备、电化学储能\n系统、通信网络、电力电网、电动汽车充电桩、工业自动化、电源转换等领域提供设备散热解决方案及精密环境控制解\n决方案，为地铁、多种电动商用车等领域提供相关车用的空调、冷机等产品及服务，并为人居健康空气环境推出系列的\n空气环境机等产品。具体情况如下：\n   （一）机房温控节能产品\n   公司的机房温控节能产品主要针对数据中心/智算中心、算力设备、通信机房、高精度实验室等领域的房间级专用\n温控节能解决方案，用于对设备机房、制造工艺及测试装备、实验室空间等场景的设备散热以及精密温湿度和洁净度的\n控制调节。\n   数据中心的风冷解决方案包括 CyberMate 机房专用空调＆实验室专用空调、iFreecooling 多联式泵循环自然冷却\n机组、XRow 列间空调、XFlex 模块化间接蒸发冷却机组、XStorm 直接蒸发式高效风墙冷却系统、XSpace 微模块数据中心、\n                     3\nXRack 微模块机柜解决方案、XEC 高效复合蒸发冷却冷水系统、XMint 高效蒸发复合多联空调系统、XSource 蒸发冷集成\n冷站方案、XFreeCooling 气动热管、XRow 4.0 列间空调、XSpace 微模块液冷、XStorm3.0 风墙、XFlex5.0 无水运行式\n间接蒸发冷等产品与解决方案，在 2025 年公司发布了 XStorm 薄型风墙等新产品与解决方案。\n   在算力设备以及数据中心机房的高热密度趋势和高能效散热要求的双重推动下，液冷技术加速导入。液冷作为高热\n密度数据中心散热优化的重要技术，已经开始进入规模应用阶段。随着 AI 算力时代的到来，高功率算力芯片对服务器的\n热设计理念带来的新变化，也带来一系列新的挑战。作为全链条液冷的开创者，英维克率先推出高可靠 Coolinside 全链\n条液冷解决方案。从冷板、快速接头、Manifold、CDU、机柜，到 SoluKing 长效液冷工质、管路、冷源等“端到端”的\n产品覆盖；英维克还推出了五合一及六合一集成液冷服务器测试设备、XSpace 6S 液冷算力仓、全预制化撬块数据中心、\n泵驱两相冷板式液冷系统等产品，实现了从服务器制造工厂，到数据中心运行现场的“厂到场”交付场景覆盖；英维克\n全链条液冷的产品和服务不断延伸，通过自主研发、自主生产、自主交付、自主服务，全面保障液冷系统的零风险运行。\n2025 年 OCP 全球峰会期间，公司展出了为 Google 定制开发的 Deschutes 5 的 CDU 产品。“端到端、全链条”的平台化\n布局以及“系统性思维、全链条规划、端到端产品、厂到场交付”的系统方法论已成为公司在液冷业务领域的重要核心\n竞争优势。\n   公司的产品直接或通过系统集成商提供给数据中心业主、IDC 运营商、大型互联网公司、通信运营商，历年来公司\n已为字节跳动、腾讯、阿里巴巴、秦淮数据、万国数据、数据港、中国移动、中国电信等用户的大型数据中心提供了大\n量高效节能的制冷产品及系统。在一些数据中心建设项目中，公司在向客户提供温控节能系统的同时，还可能根据项目\n情况提供模块化数据中心系统、数据中心基础设施等整体方案和集成总包服务。\n   报告期内公司的机房温控节能营业收入同比快速增长，下半年的增速较上半年有所放缓。2025 年下半年的机房温\n控业务的海外收入显著提高，2025 年下半年以及报告期内的毛利率与上年度同期相比显著上升。\n   （二）机柜温控节能产品\n   公司的机柜温控节能产品主要针对无线通信基站、储能电站、智能电网各级输配电设备柜、电动汽车充电桩、无人\n机机场等户外机柜或集装箱的应用场合提供温控解决方案，以及用于智能制造设备的机柜温控产品。公司的该等产品主\n要为下游客户提供设备散热功能，根据采用的散热技术和设备散热需求的差异，可选用的产品包括：交流供电压缩机空\n调、直流供电压缩机空调、压缩机空调与热管一体机、热管换热器、水冷机组、激光器直冷系统、FlatCool 无人机机场\n空调等。\n  公司是最早涉足电化学储能系统温控的厂商，在储能温控行业处于领导地位，也是众多储能系统提供商重要的温控\n产品供应商。随着“双碳”目标的展开，储能电站的建设需求已迎来持续高速增长。在原有风冷系列机柜空调基础上，\n公司在 2020 年推出系列的水冷机组并开始批量应用于国内外各种储能应用场景；2022 年 11 月公司发布的 BattCool 储\n能全链条液冷解决方案 2.0 从整体方案、全链条、全方位、全场景、多维度升级了系统性能和运维效率，进一步丰富了\n\n                                                                                9\n",
+      "text_sha256": "d58c17b3cf0f68662e63f67c68900f8753c35b0b19f5c0289178d667f983c63a",
+      "char_start": 0,
+      "char_end": 2170,
+      "company": "英维克",
+      "title": "2025年年度报告",
+      "published_at": "2026-04-21",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_edd64391c6ad831aa7fe595652927690456bbb0634f076be7b01d6968cf0898b",
+      "report_id": "research_AP202605101822123797",
+      "pdf_path": "data/raw_pdfs/research/AI算力产业链研报_03_开源证券_20260510_北交所化工专题报告：AI算力散热革命-关注北交所液冷产业链，三祥科技_利.pdf",
+      "pdf_sha256": "7ea5f3c5690041193bf1b46da7c5ad8b25457d3dd9cd1e639170e89b0c32ba35",
+      "physical_page": 7,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/research_AP202605101822123797.layout.txt",
+      "text": "                                                                       北交所策略专题报告\n\n                          一个典型的液冷系统主要包括五部分：液冷服务器、液冷机柜、Manifold（分水\n                      管） 、PDU（Power Distribution Unit，电源分配单元）以及 CDU（Coolant Distribution\n                      Unit，冷液分配装置）    。\n\n图6：典型液冷系统的组成\n\n\n\n\n资料来源：Hansen Fluid\n\n\n\n\n                      1.2、 北交所液冷设备产业链软管相关公司\n                        目前北交所液冷设备产业链相关软管产品以各类耐高温高压的为主，例如利通\n                      科技、科隆新材、三祥科技等公司，其生产的耐高温高压软管、快速接头、密封圈\n                      等产品已经顺利导入液冷设备产业链，用于各类液冷介质的传输以及液冷设备关键\n                      部位的密封保护。\n\n表1：北交所液冷设备产业链相关标的\n                                                          2025 年营业收入     2025 年归母净利润\n   公司简称              相关产品                产品开发进度\n                                                             （亿元）           （亿元）\n   利通科技        各类耐高温高压软管、快速连接 取得 UL 认证且已获得小批量订\n                                                               4.61           0.83\n                     接头等                     单\n   科隆新材       PTFE 螺纹软管、液冷圆截面密封 中试阶段，部分配套产品已通过\n                                                               4.84           0.59\n                    圈等核心部件                客户认证\n   三祥科技             液冷软管产品               获得 UL 认证             11.35           1.12\n数据来源：Wind、开源证券研究所\n\n\n\n\n请务必参阅正文后面的信息披露和法律声明                                                                  7 / 20\n",
+      "text_sha256": "633f3e83092f11f7c4959746b7f869e0e37878d0066f8887e201a30479bdc23e",
+      "char_start": 0,
+      "char_end": 1353,
+      "company": "",
+      "title": "北交所化工专题报告：AI算力散热革命-关注北交所液冷产业链，三祥科技/利通科技/科隆新材等软管标的",
+      "published_at": "2026-05-10",
+      "time_key": "report:2026-05-10"
+    }
+  ],
+  "context_bytes": 30397,
+  "skipped": [
+    {
+      "chunk_id": "hr03_page_1777e69c3bf70e77441546f4f73ddfbf1c5be01d21930ac2099a3b93e18b7d79",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 35103
+    },
+    {
+      "chunk_id": "hr03_page_3fc76cfea35c85ad8c37cac0e953ace23b3043011296466c7fb5b33e6db97679",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 36751
+    },
+    {
+      "chunk_id": "hr03_page_2d45eb3ba14253966242355468826eb141d4ebc4c153fb31d15150a6066fff61",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 35086
+    },
+    {
+      "chunk_id": "hr03_page_2157c24d443bdb99ce52f56964640a2c4a6beb40f0f64245f9fbe85a2fafcd5f",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 34039
+    },
+    {
+      "chunk_id": "hr03_page_e6d3b1e4c2b80f23af2362515c46b06b408b247153b266ffd76f75ab4a33af8e",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 33725
+    },
+    {
+      "chunk_id": "hr03_page_e1d7693083dbde32b3fcfd6955f264275e72aeebd0b0e57ff510fe9689d3ac78",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 34102
+    },
+    {
+      "chunk_id": "hr03_page_2436a2503bcdc5d42f043a45d6576c910923b7e65668b7d8b256d684b5ce7309",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 34193
+    },
+    {
+      "chunk_id": "hr03_page_7edaf07f46fe2ecb7adf43a0365fb145adab9625291a5e714dd5ed0d1356cdcc",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 36320
+    },
+    {
+      "chunk_id": "hr03_page_a6ee8da8f0a7cfa9f18472a567ca1bbc6ff9103a9511b4dfc3f360638d69addc",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 34426
+    },
+    {
+      "chunk_id": "hr03_page_62af97c2590e2af1adac5b8c7df5e0f4c4f64a2019fcfa5257b26dbd6f6985d9",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 33792
+    }
+  ],
+  "deadline_type": "soft wall check; HTTP separately bounded",
+  "cache_policy": "no persistent query/result/HyDE cache",
+  "retry_count": 0,
+  "context_budget_unit": "UTF-8 serialized source records, not generator tokens",
+  "fusion": [
+    {
+      "chunk_id": "hr03_page_bf39eed3d52d47a51fdf0da7b82941ff28b598d80b10b12ff2c098a885a8aee6",
+      "score": 0.01639344262295082,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_294777ce74c43045fc9b6c38dcebfb821097f105153b6df84aa9b4233131f4f2",
+      "score": 0.016129032258064516,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_84c6138336eb4ea859a739da8b94fbc72c4784ac7e729328388b3beb9b19cf73",
+      "score": 0.015873015873015872,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_c82df105720e2c91b228d82c82649ac752f9185fc149a6499703bdab92325e78",
+      "score": 0.015625,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_19f22e9064a76bf594e7ae0879a3b0aff0dc47571c88c2033d45475ba5569e22",
+      "score": 0.015384615384615385,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_1777e69c3bf70e77441546f4f73ddfbf1c5be01d21930ac2099a3b93e18b7d79",
+      "score": 0.015151515151515152,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 6
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_3fc76cfea35c85ad8c37cac0e953ace23b3043011296466c7fb5b33e6db97679",
+      "score": 0.014925373134328358,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 7
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_2d45eb3ba14253966242355468826eb141d4ebc4c153fb31d15150a6066fff61",
+      "score": 0.014705882352941176,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_2157c24d443bdb99ce52f56964640a2c4a6beb40f0f64245f9fbe85a2fafcd5f",
+      "score": 0.014492753623188406,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 9
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_e6d3b1e4c2b80f23af2362515c46b06b408b247153b266ffd76f75ab4a33af8e",
+      "score": 0.014285714285714285,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_e1d7693083dbde32b3fcfd6955f264275e72aeebd0b0e57ff510fe9689d3ac78",
+      "score": 0.014084507042253521,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 11
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_2436a2503bcdc5d42f043a45d6576c910923b7e65668b7d8b256d684b5ce7309",
+      "score": 0.013888888888888888,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 12
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_7edaf07f46fe2ecb7adf43a0365fb145adab9625291a5e714dd5ed0d1356cdcc",
+      "score": 0.0136986301369863,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 13
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_a6ee8da8f0a7cfa9f18472a567ca1bbc6ff9103a9511b4dfc3f360638d69addc",
+      "score": 0.013513513513513514,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 14
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_62af97c2590e2af1adac5b8c7df5e0f4c4f64a2019fcfa5257b26dbd6f6985d9",
+      "score": 0.013333333333333334,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 15
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_edd64391c6ad831aa7fe595652927690456bbb0634f076be7b01d6968cf0898b",
+      "score": 0.013157894736842105,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 16
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_4bf2ca0ac40a8004a1b9c148113c5b2bce58650523aeecd136332881c46e0ff3",
+      "score": 0.012987012987012988,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 17
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_58e25239986ec90c6d739e9a8b479378f72c667a043381fd519c3a439f81612b",
+      "score": 0.01282051282051282,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 18
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+      "score": 0.012658227848101266,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 19
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_20c2346232d38b575effff65b6040a673fe71dc119bacdfc55e0e7bcb62011de",
+      "score": 0.0125,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 20
+        }
+      ]
+    }
+  ],
+  "elapsed_seconds": 0.14729805199931434,
+  "total_calls": 1,
+  "provider_initializations": [],
+  "context_tokens_offline": 6745,
+  "context_tokenizer_sha256": "89085f12ef79460ac5f66d1119325ddfc694b4ab209d80bbd81d35f081dc9614",
+  "provenance": {
+    "runtime_code_sha256": "78e8230d5c23f94effa42afa184820aba0767b12588eade5ecf03d35b38da93b",
+    "config_sha256": "98ccd868ea0749ebce1342fe1684e606186c98f3afe0652ce7066e2064044a9c",
+    "public_tasks_sha256": "daf7c6c8dc263d8cb545ae14a1fbcf5b2bfb659fc37e6d9a68a52b058d0a4317",
+    "corpus_sha256": "55d07285625597e35372bc4123c7f2ab53e75a2342ef6a66631b381e054ee852",
+    "graph_sha256": "50caa4948470f882080a0b56b62947f479e7c9f882b6599cbf5cd2a21ff4beb8",
+    "vectors_sha256": "f9de344d129a4ba28e47440aef36c104a4b1e883dbcf8ab885b0f5a49a755b96"
+  },
+  "job": {
+    "job_id": "A-task_d3bc6daeebe0c49139c1d1d8-HR_B",
+    "batch": "A",
+    "request_id": "task_d3bc6daeebe0c49139c1d1d8",
+    "variant": "HR_B"
+  }
+}

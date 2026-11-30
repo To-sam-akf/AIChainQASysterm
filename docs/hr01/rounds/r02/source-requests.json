@@ -1,0 +1,446 @@
+{
+  "round_id": "r02",
+  "checked_at_utc": "2026-11-30T03:43:45.865556+00:00",
+  "required_count": 9,
+  "required_available_count": 0,
+  "optional_count": 1,
+  "sources": [
+    {
+      "report_id": "annual_000977_2025",
+      "required": true,
+      "historical_manifest": {
+        "report_id": "annual_000977_2025",
+        "kind": "annual",
+        "company": "浪潮信息",
+        "stock_code": "000977",
+        "year": "2025",
+        "title": "2025年年度报告",
+        "source_site": "巨潮资讯",
+        "source_url": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=000977&announcementId=1225096638&orgId=gssz0000977&announcementTime=1775836800000",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-04-11/1225096638.PDF",
+        "local_path": "data/raw_pdfs/annual/浪潮信息_2025年报.pdf",
+        "published_at": "2026-04-11",
+        "downloaded_at": "2026-05-15T23:11:09+08:00",
+        "sha256": "a292147237341c5918930d25497ec4db92af13b3991b71ecddea2740886931b0",
+        "file_size": "8440116",
+        "pages": "186",
+        "status": "downloaded",
+        "error": "",
+        "source_tier": "1",
+        "source_type": "company_annual_report"
+      },
+      "affected_cases": [
+        "HR01-05",
+        "HR01-06",
+        "HR01-10"
+      ],
+      "evidence_ids": [
+        "E13",
+        "E16"
+      ],
+      "historical_pages": [
+        10,
+        11
+      ],
+      "page_number_basis": "historical pdf_page field; physical/printed mapping unverified",
+      "original_status": "missing_in_worktree",
+      "actual_sha256": null,
+      "hash_comparison": "not_performed_missing_file",
+      "physical_pages": null,
+      "printed_pages": null,
+      "original_context_checks": "not_performed_missing_file"
+    },
+    {
+      "report_id": "annual_002837_2025",
+      "required": true,
+      "historical_manifest": {
+        "report_id": "annual_002837_2025",
+        "kind": "annual",
+        "company": "英维克",
+        "stock_code": "002837",
+        "year": "2025",
+        "title": "2025年年度报告",
+        "source_site": "巨潮资讯",
+        "source_url": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002837&announcementId=1225131813&orgId=9900029666&announcementTime=1776700800000",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-04-21/1225131813.PDF",
+        "local_path": "data/raw_pdfs/annual/英维克_2025年报.pdf",
+        "published_at": "2026-04-21",
+        "downloaded_at": "2026-05-15T23:11:14+08:00",
+        "sha256": "2cbfc5dc8a60b01212b68d930fb06d0a25bd74563cd1942bd87161246c3a1472",
+        "file_size": "5170591",
+        "pages": "196",
+        "status": "downloaded",
+        "error": "",
+        "source_tier": "1",
+        "source_type": "company_annual_report"
+      },
+      "affected_cases": [
+        "HR01-03",
+        "HR01-06",
+        "HR01-08"
+      ],
+      "evidence_ids": [
+        "E11",
+        "E15",
+        "E20",
+        "E21"
+      ],
+      "historical_pages": [
+        9,
+        15
+      ],
+      "page_number_basis": "historical pdf_page field; physical/printed mapping unverified",
+      "original_status": "missing_in_worktree",
+      "actual_sha256": null,
+      "hash_comparison": "not_performed_missing_file",
+      "physical_pages": null,
+      "printed_pages": null,
+      "original_context_checks": "not_performed_missing_file"
+    },
+    {
+      "report_id": "annual_300308_2025",
+      "required": true,
+      "historical_manifest": {
+        "report_id": "annual_300308_2025",
+        "kind": "annual",
+        "company": "中际旭创",
+        "stock_code": "300308",
+        "year": "2025",
+        "title": "2025年年度报告",
+        "source_site": "巨潮资讯",
+        "source_url": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300308&announcementId=1225056459&orgId=9900022016&announcementTime=1774886400000",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056459.PDF",
+        "local_path": "data/raw_pdfs/annual/中际旭创_2025年报.pdf",
+        "published_at": "2026-03-31",
+        "downloaded_at": "2026-05-15T23:11:12+08:00",
+        "sha256": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+        "file_size": "6150814",
+        "pages": "229",
+        "status": "downloaded",
+        "error": "",
+        "source_tier": "1",
+        "source_type": "company_annual_report"
+      },
+      "affected_cases": [
+        "HR01-02",
+        "HR01-04",
+        "HR01-07",
+        "HR01-09"
+      ],
+      "evidence_ids": [
+        "E04",
+        "E05",
+        "E18",
+        "E19",
+        "E22"
+      ],
+      "historical_pages": [
+        5,
+        11,
+        13
+      ],
+      "page_number_basis": "historical pdf_page field; physical/printed mapping unverified",
+      "original_status": "missing_in_worktree",
+      "actual_sha256": null,
+      "hash_comparison": "not_performed_missing_file",
+      "physical_pages": null,
+      "printed_pages": null,
+      "original_context_checks": "not_performed_missing_file"
+    },
+    {
+      "report_id": "annual_300476_2025",
+      "required": true,
+      "historical_manifest": {
+        "report_id": "annual_300476_2025",
+        "kind": "annual",
+        "company": "胜宏科技",
+        "stock_code": "300476",
+        "year": "2025",
+        "title": "2025年年度报告",
+        "source_site": "巨潮资讯",
+        "source_url": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300476&announcementId=1225007455&orgId=9900024582&announcementTime=1773331200000",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-03-13/1225007455.PDF",
+        "local_path": "data/raw_pdfs/annual/胜宏科技_2025年报.pdf",
+        "published_at": "2026-03-13",
+        "downloaded_at": "2026-05-15T23:11:26+08:00",
+        "sha256": "2d13d1746e8a6fda8960201f8d5dc759de19f650d2b5db4a5c8082d5df197099",
+        "file_size": "1841498",
+        "pages": "230",
+        "status": "downloaded",
+        "error": "",
+        "source_tier": "1",
+        "source_type": "company_annual_report"
+      },
+      "affected_cases": [
+        "HR01-01",
+        "HR01-10"
+      ],
+      "evidence_ids": [
+        "E03"
+      ],
+      "historical_pages": [
+        10
+      ],
+      "page_number_basis": "historical pdf_page field; physical/printed mapping unverified",
+      "original_status": "missing_in_worktree",
+      "actual_sha256": null,
+      "hash_comparison": "not_performed_missing_file",
+      "physical_pages": null,
+      "printed_pages": null,
+      "original_context_checks": "not_performed_missing_file"
+    },
+    {
+      "report_id": "annual_300502_2025",
+      "required": true,
+      "historical_manifest": {
+        "report_id": "annual_300502_2025",
+        "kind": "annual",
+        "company": "新易盛",
+        "stock_code": "300502",
+        "year": "2025",
+        "title": "2025年年度报告",
+        "source_site": "巨潮资讯",
+        "source_url": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300502&announcementId=1225172598&orgId=9900026455&announcementTime=1776960000000",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225172598.PDF",
+        "local_path": "data/raw_pdfs/annual/新易盛_2025年报.pdf",
+        "published_at": "2026-04-24",
+        "downloaded_at": "2026-05-15T23:11:13+08:00",
+        "sha256": "3432905a431a8254c2274c2188269e94cfc5a69e92c7d34332a5a3a7da8b15b6",
+        "file_size": "2902416",
+        "pages": "170",
+        "status": "downloaded",
+        "error": "",
+        "source_tier": "1",
+        "source_type": "company_annual_report"
+      },
+      "affected_cases": [
+        "HR01-02",
+        "HR01-04"
+      ],
+      "evidence_ids": [
+        "E06",
+        "E07"
+      ],
+      "historical_pages": [
+        10
+      ],
+      "page_number_basis": "historical pdf_page field; physical/printed mapping unverified",
+      "original_status": "missing_in_worktree",
+      "actual_sha256": null,
+      "hash_comparison": "not_performed_missing_file",
+      "physical_pages": null,
+      "printed_pages": null,
+      "original_context_checks": "not_performed_missing_file"
+    },
+    {
+      "report_id": "annual_301018_2025",
+      "required": true,
+      "historical_manifest": {
+        "report_id": "annual_301018_2025",
+        "kind": "annual",
+        "company": "申菱环境",
+        "stock_code": "301018",
+        "year": "2025",
+        "title": "2025年年度报告",
+        "source_site": "巨潮资讯",
+        "source_url": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=301018&announcementId=1225181199&orgId=9900035574&announcementTime=1777219200000",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-04-27/1225181199.PDF",
+        "local_path": "data/raw_pdfs/annual/申菱环境_2025年报.pdf",
+        "published_at": "2026-04-27",
+        "downloaded_at": "2026-05-15T23:11:15+08:00",
+        "sha256": "9f3e0616759471fab100a768b8cb67c7a6188d0287a5a5ab4c932596ac663e81",
+        "file_size": "1113271",
+        "pages": "175",
+        "status": "downloaded",
+        "error": "",
+        "source_tier": "1",
+        "source_type": "company_annual_report"
+      },
+      "affected_cases": [
+        "HR01-03",
+        "HR01-08"
+      ],
+      "evidence_ids": [
+        "E12"
+      ],
+      "historical_pages": [
+        10
+      ],
+      "page_number_basis": "historical pdf_page field; physical/printed mapping unverified",
+      "original_status": "missing_in_worktree",
+      "actual_sha256": null,
+      "hash_comparison": "not_performed_missing_file",
+      "physical_pages": null,
+      "printed_pages": null,
+      "original_context_checks": "not_performed_missing_file"
+    },
+    {
+      "report_id": "annual_600183_2025",
+      "required": true,
+      "historical_manifest": {
+        "report_id": "annual_600183_2025",
+        "kind": "annual",
+        "company": "生益科技",
+        "stock_code": "600183",
+        "year": "2025",
+        "title": "生益科技2025年年度报告",
+        "source_site": "巨潮资讯",
+        "source_url": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=600183&announcementId=1225195409&orgId=gssh0600183&announcementTime=1777046400000",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225195409.PDF",
+        "local_path": "data/raw_pdfs/annual/生益科技_2025年报.pdf",
+        "published_at": "2026-04-25",
+        "downloaded_at": "2026-05-15T23:11:25+08:00",
+        "sha256": "cf39d9c7014358ef47ff0e38d3ae91cb9827c22432309b501165eafa95f00435",
+        "file_size": "1799800",
+        "pages": "235",
+        "status": "downloaded",
+        "error": "",
+        "source_tier": "1",
+        "source_type": "company_annual_report"
+      },
+      "affected_cases": [
+        "HR01-01",
+        "HR01-10"
+      ],
+      "evidence_ids": [
+        "E01",
+        "E02"
+      ],
+      "historical_pages": [
+        9
+      ],
+      "page_number_basis": "historical pdf_page field; physical/printed mapping unverified",
+      "original_status": "missing_in_worktree",
+      "actual_sha256": null,
+      "hash_comparison": "not_performed_missing_file",
+      "physical_pages": null,
+      "printed_pages": null,
+      "original_context_checks": "not_performed_missing_file"
+    },
+    {
+      "report_id": "annual_601138_2025",
+      "required": true,
+      "historical_manifest": {
+        "report_id": "annual_601138_2025",
+        "kind": "annual",
+        "company": "工业富联",
+        "stock_code": "601138",
+        "year": "2025",
+        "title": "富士康工业互联网股份有限公司2025年年度报告",
+        "source_site": "巨潮资讯",
+        "source_url": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=601138&announcementId=1225004420&orgId=9900036731&announcementTime=1773158400000",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-03-11/1225004420.PDF",
+        "local_path": "data/raw_pdfs/annual/工业富联_2025年报.pdf",
+        "published_at": "2026-03-11",
+        "downloaded_at": "2026-05-15T23:11:11+08:00",
+        "sha256": "21939eda6d98778d2e5bf54cccf82f86d5dd7a127c2a86706bc78d075b19b567",
+        "file_size": "1623666",
+        "pages": "270",
+        "status": "downloaded",
+        "error": "",
+        "source_tier": "1",
+        "source_type": "company_annual_report"
+      },
+      "affected_cases": [
+        "HR01-05",
+        "HR01-10"
+      ],
+      "evidence_ids": [
+        "E14"
+      ],
+      "historical_pages": [
+        2
+      ],
+      "page_number_basis": "historical pdf_page field; physical/printed mapping unverified",
+      "original_status": "missing_in_worktree",
+      "actual_sha256": null,
+      "hash_comparison": "not_performed_missing_file",
+      "physical_pages": null,
+      "printed_pages": null,
+      "original_context_checks": "not_performed_missing_file"
+    },
+    {
+      "report_id": "research_AP202605101822123797",
+      "required": true,
+      "historical_manifest": {
+        "report_id": "research_AP202605101822123797",
+        "kind": "research",
+        "company": "",
+        "stock_code": "",
+        "year": "2026",
+        "title": "北交所化工专题报告：AI算力散热革命-关注北交所液冷产业链，三祥科技/利通科技/科隆新材等软管标的",
+        "source_site": "东方财富研报",
+        "source_url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202605101822123797",
+        "pdf_url": "https://pdf.dfcfw.com/pdf/H3_AP202605101822123797_1.pdf",
+        "local_path": "data/raw_pdfs/research/AI算力产业链研报_03_开源证券_20260510_北交所化工专题报告：AI算力散热革命-关注北交所液冷产业链，三祥科技_利.pdf",
+        "published_at": "2026-05-10",
+        "downloaded_at": "2026-05-15T23:13:06+08:00",
+        "sha256": "7ea5f3c5690041193bf1b46da7c5ad8b25457d3dd9cd1e639170e89b0c32ba35",
+        "file_size": "2318225",
+        "pages": "20",
+        "status": "downloaded",
+        "error": "",
+        "source_tier": "2",
+        "source_type": "broker_research"
+      },
+      "affected_cases": [
+        "HR01-03"
+      ],
+      "evidence_ids": [
+        "E08",
+        "E09",
+        "E10"
+      ],
+      "historical_pages": [
+        6
+      ],
+      "page_number_basis": "historical pdf_page field; physical/printed mapping unverified",
+      "original_status": "missing_in_worktree",
+      "actual_sha256": null,
+      "hash_comparison": "not_performed_missing_file",
+      "physical_pages": null,
+      "printed_pages": null,
+      "original_context_checks": "not_performed_missing_file"
+    },
+    {
+      "report_id": "industry_caict_green_compute_2025",
+      "required": false,
+      "historical_manifest": {
+        "report_id": "industry_caict_green_compute_2025",
+        "kind": "industry",
+        "company": "",
+        "stock_code": "",
+        "year": "2025",
+        "title": "绿色算力发展研究报告（2025年）",
+        "source_site": "中国信通院",
+        "source_url": "https://gma.caict.ac.cn/plat/news/full-collection-of-blue-books-and-report-published-by-caict-in-2025",
+        "pdf_url": "https://www.caict.ac.cn/kxyj/qwfb/ztbg/202507/P020250724397149741659.pdf",
+        "local_path": "data/raw_pdfs/industry/AI算力行业知识_2025_绿色算力发展研究报告（2025年）.pdf",
+        "published_at": "2025-07",
+        "downloaded_at": "2026-05-17T22:15:29+08:00",
+        "sha256": "59947f86430a799f8fd7aaab79387bc96aad825fa7a7c9e480bc7954feb20e88",
+        "file_size": "2754559",
+        "pages": "69",
+        "status": "downloaded",
+        "error": "",
+        "source_tier": "1",
+        "source_type": "authority_whitepaper"
+      },
+      "affected_cases": [],
+      "evidence_ids": [
+        "E17"
+      ],
+      "historical_pages": [
+        32
+      ],
+      "page_number_basis": "historical pdf_page field; physical/printed mapping unverified",
+      "original_status": "missing_in_worktree",
+      "actual_sha256": null,
+      "hash_comparison": "not_performed_missing_file",
+      "physical_pages": null,
+      "printed_pages": null,
+      "original_context_checks": "not_performed_missing_file"
+    }
+  ],
+  "input_manifest_sha256": "bd4bc93412e76fd328024cc9a450fae1a5a604af4ba928c7c3bada8e5b7fc696"
+}

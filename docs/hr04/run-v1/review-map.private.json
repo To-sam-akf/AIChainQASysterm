@@ -1,0 +1,3815 @@
+{
+  "e679ec0e12a342afaa05cf31": {
+    "case_id": "HR01-08",
+    "chunk_id": "hr03_page_fc330198fed686e577f171de2ceca32d586dc7121ac6fcfa5739a451b7cba067",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "0f2d18ea9cbaeb7044f724a3": {
+    "case_id": "HR01-08",
+    "chunk_id": "hr03_page_3fd8772eb5f35be226b55b73eb6aec54eb377d08fb89e00de3f6fc597475dc5a",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV"
+    ]
+  },
+  "fe35b7d78d11cea34b1fe54a": {
+    "case_id": "HR01-08",
+    "chunk_id": "hr03_page_84c6138336eb4ea859a739da8b94fbc72c4784ac7e729328388b3beb9b19cf73",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "5ad239fe18ebde4a809db07c": {
+    "case_id": "HR01-08",
+    "chunk_id": "hr03_page_2157c24d443bdb99ce52f56964640a2c4a6beb40f0f64245f9fbe85a2fafcd5f",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "8ec63d0e0c470329f0caf5f9": {
+    "case_id": "HR01-08",
+    "chunk_id": "hr03_page_f7f3dd21413ba98237e38776d78a7331079dd87236122851806b234c7d373ca3",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV"
+    ]
+  },
+  "09ec627a0ba46a7e97b793a2": {
+    "case_id": "HR01-08",
+    "chunk_id": "hr03_page_76861941017d83c2d805313bdbba0b686247aca9d0465e2344b38a6dc9833ee3",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV"
+    ]
+  },
+  "02c75fbda39df1d63f5f7251": {
+    "case_id": "HR01-08",
+    "chunk_id": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV"
+    ]
+  },
+  "f218291f7790226ea3b45358": {
+    "case_id": "HR01-08",
+    "chunk_id": "hr03_page_ec56a4e4569c921c184749db3a9c5c2d562e118bce1079ade0a113fd6a63f449",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "24b14cf26a6f55d363f7f449": {
+    "case_id": "HR01-08",
+    "chunk_id": "hr03_page_210ca10e554792781f8295a8252cf7a90b951f1d6a5774e1f9261b38acdd0bc0",
+    "selected_by": [
+      "HR_BV"
+    ],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "011197a08eb035656560e626": {
+    "case_id": "HR01-08",
+    "chunk_id": "hr03_page_7830152da8200beaa58581d7e3e318a71a814c5dcfbc675a319e767cabc28213",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV"
+    ]
+  },
+  "03f58bc3d9892112ba6eaa75": {
+    "case_id": "HR01-08",
+    "chunk_id": "hr03_page_3fc76cfea35c85ad8c37cac0e953ace23b3043011296466c7fb5b33e6db97679",
+    "selected_by": [
+      "HR_BV"
+    ],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "723a5dbbf34736f95707e734": {
+    "case_id": "HR01-08",
+    "chunk_id": "hr03_page_e6d3b1e4c2b80f23af2362515c46b06b408b247153b266ffd76f75ab4a33af8e",
+    "selected_by": [
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "0dab6a0055f9b4bc67973978": {
+    "case_id": "HR01-08",
+    "chunk_id": "hr03_page_e1d7693083dbde32b3fcfd6955f264275e72aeebd0b0e57ff510fe9689d3ac78",
+    "selected_by": [
+      "HR_B"
+    ],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "5120e18a4720b8b2a50cf6ab": {
+    "case_id": "HR01-08",
+    "chunk_id": "hr03_page_a6ee8da8f0a7cfa9f18472a567ca1bbc6ff9103a9511b4dfc3f360638d69addc",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV"
+    ]
+  },
+  "fe88aa2d015de92bce711980": {
+    "case_id": "HR01-08",
+    "chunk_id": "hr03_page_c1bb6307d95d8e6e6d3fecc872b3c30ceb3dcaed22e519a630d13c938e2e1d0f",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV"
+    ]
+  },
+  "66324dc05bfc1c8c7970a538": {
+    "case_id": "HR01-08",
+    "chunk_id": "hr03_page_2436a2503bcdc5d42f043a45d6576c910923b7e65668b7d8b256d684b5ce7309",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "bb3c5a9c1c6db4ba57f35fca": {
+    "case_id": "HR01-08",
+    "chunk_id": "hr03_page_62af97c2590e2af1adac5b8c7df5e0f4c4f64a2019fcfa5257b26dbd6f6985d9",
+    "selected_by": [
+      "HR_B"
+    ],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "350ed74479acd8cebe36be51": {
+    "case_id": "HR01-08",
+    "chunk_id": "hr03_page_5a22ded0dbbcfb1a94f8301482f2170177301660fa9e1c5e7cc69b79f671f2b9",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "1d3bda40333c474d0161ce4f": {
+    "case_id": "HR01-08",
+    "chunk_id": "hr03_page_4bf2ca0ac40a8004a1b9c148113c5b2bce58650523aeecd136332881c46e0ff3",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "62eb120f1b1e79a86d7fcab9": {
+    "case_id": "HR01-08",
+    "chunk_id": "hr03_page_eb7e20475b6df409554aa6fb1287f3c87f4910e3b9a87110aa4c34c62ed275e8",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "c771f13738b290763cdd56d8": {
+    "case_id": "HR01-08",
+    "chunk_id": "hr03_page_1139970a102947146e60ece26550a88c14f907b5dc4e23e812c7051c58d78b64",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "a936ff0dca956d58399c2a84": {
+    "case_id": "HR01-08",
+    "chunk_id": "hr03_page_e1f9d8a4cf10e0bf6da50e1790b24fbf7171627206df3f11dda972a7b3a412bd",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "91a07314225777d9d687778a": {
+    "case_id": "HR01-08",
+    "chunk_id": "hr03_page_1777e69c3bf70e77441546f4f73ddfbf1c5be01d21930ac2099a3b93e18b7d79",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "f566026db6abad12b7c6183e": {
+    "case_id": "HR01-08",
+    "chunk_id": "hr03_page_2d45eb3ba14253966242355468826eb141d4ebc4c153fb31d15150a6066fff61",
+    "selected_by": [
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "0e414c260a636fd5e69dc08a": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_19c754912952616b517b5a2052e99da4b8d277d680a4908f4ffe9481c1d4938d",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "83cc1bc82327a240977104b1": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_f90d71e99a2e3233a1f0c79b87550c25b948963e768c267f77841cad7b8242b0",
+    "selected_by": [
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "7af35912ddb646d249bf1ad1": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_d108a8aa0e8611b874d555e253eb3fac637592b0883e663e1e36be998eb93184",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "d9dd6c6a1709da9f767f6f22": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_214e47ea1509a143a5b6e2cc3a202721fe4a1d8cd46aa6f1410af66602b6f912",
+    "selected_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_B",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_B",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "517a5dc31f6e16870b94daeb": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_b5c052572df8141588742ccd775093d94e51ef75f5fdb7ee10c421631574e3d7",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "9346e9ccb726ca8a6ed2004a": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_11d1454e70daaefaf65425a1680944763958730e6760935d953a483d54a3009d",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "895c85deafdbecd300666dd2": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_3530caab78bf17a12ebde7c7a3ab4a81917edfeb56f427d9c91f5e67e0601d9a",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVG"
+    ]
+  },
+  "9a1055d071aea73336cde530": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_9f0670377846fa19f84e19100402a7ee5a1335a20e291e4af87f59ad9e28c222",
+    "selected_by": [
+      "HR_BV"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_B",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "15a1f3f614809c6d23905d4c": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+    "selected_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_B",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "90c434aaddbc9551a4448eb9": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_a5e92937ee01e225a4ae1fd29e8575eb2951eefd7e3c90daf71f9db4f9ad97a3",
+    "selected_by": [
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "1427e09825d86ec047f68835": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_c9c3232f42d35d1a5c8a3e59d4dc01d2917766657d1e320117e8eb00ab8612e4",
+    "selected_by": [
+      "HR_BV",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_B",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "d6602060553fcd30bddcea3e": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_e4a1ec82875aa3372be52a876f720c408043a01814cc7029bb9a489c797f0026",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "5e8797df9a8a73122d0c74ea": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_6f805265472841fc6e725e59883866cbb573a13f58c8b24dca2be510ffb1a511",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "1d1eb15b867c047f6e3a2d8a": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_adf5ecc67b307c09bbb86a6d165a250671107ee0c149eb8216d1b498404ab382",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVG"
+    ]
+  },
+  "ed41fc2538fbbe1a8a87d441": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_b7e8f950ba4c4a397abf4147c368ba9d3f85f1750254b0bdd833f87183064069",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVG"
+    ]
+  },
+  "87b898ddd9257771787d2b25": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_77553126a4ee56bae2750e32cdfc63bb9aafbee33fcfde66fb8ee2d5c63a5c11",
+    "selected_by": [
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "a96832e2da04eaca94f77948": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_9cd07369418446bb2d1ae4f2efd1f0e8dc634d826191af5e162996beb097ade4",
+    "selected_by": [
+      "HR_BV",
+      "HR_BVG",
+      "HR_FULL"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_B",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "64dcdc62afff43582c4286a9": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_08489722a272ff5c95bf6239c71bb2b6734fc3d5468eb199f35a6ffe0e1a3243",
+    "selected_by": [
+      "HR_V",
+      "HR_BVG",
+      "HR_FULL"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "b82d48239365a4e2a89ff05c": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_a2fc04261865b709558e43493e8e35a8ef6881e74c94707fbace337e20018d5f",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "94cde1976ac4b41191285e67": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_ed481677accad362c9242609977bdcfac337e34ac51ad07a1ba66400a5cde16f",
+    "selected_by": [
+      "HR_B",
+      "HR_BVH"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "7f4604b2bf7c2a5240940f10": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_7038f79b24875ac2ec76371d2d31e3bdc56acec5189d69c7a8fbe64de56de087",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "7fd5b50ed7ab17416b8dbd95": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_76861941017d83c2d805313bdbba0b686247aca9d0465e2344b38a6dc9833ee3",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "53481265ba72106fd3e2352a": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_5d8dc3f5110b44438c970e05e1f9d287555ddd5a4108de6ea312b8c391d8a46c",
+    "selected_by": [
+      "HR_B"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "6cf5e98f2293b1df4b3ae36c": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_e1d7693083dbde32b3fcfd6955f264275e72aeebd0b0e57ff510fe9689d3ac78",
+    "selected_by": [
+      "HR_B"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "c4a56e78e9a47b506eed4476": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_15d0b750709326457874d4b1ed9bbce5883c9f0a2d0888e9afa2950a165d4a48",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "ec5ecb136e60b24851919d9e": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_99f7c83a91fb7240559647294130c50fdf0213c652ec6d73795da9c91c04a3be",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "eca8abe338fa710cfd06816f": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_f7f3dd21413ba98237e38776d78a7331079dd87236122851806b234c7d373ca3",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "80c600be5ae6b950399212d4": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_9faa6fbd0a86940235ca6db1b8efcd34f4ea36563c8d5afa0a5cad5984808a88",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "5e77391ee074e8c7c7d54d07": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_ecbccd7c485f7217775f5127777fe3304d595cca2e6f88b5a14067d5c606850d",
+    "selected_by": [
+      "HR_B",
+      "HR_BVG",
+      "HR_FULL"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "e468543fb016499e70dbe820": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_a956eac9f8739a52a0435ab6b38f24a1b556487366c7a4631ac82580a7d9807f",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "26327d83213659c52d1f4c43": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_8c85225ace198d3cc095d73923ffb54e0c4446ea77740c8aa4be93c5b5b8d5e3",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "a2e7644340ea1529ad50911b": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_62af97c2590e2af1adac5b8c7df5e0f4c4f64a2019fcfa5257b26dbd6f6985d9",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "217c2c4befbe5773dc9a5234": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_36cf8ce384fc5126867d6f04170f9c6a85443f76db172614b7cf66b868d1a36b",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "7b77fb51eba2165f7e520536": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_88ea7b7f936e068279db95c3c7325dee009e139e89fc8bd8af8c6a721b79d427",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "4aa411a8bde424775fea5365": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_37a6a25d832cf5a3e9b18f8003c2d98b8a2b9efecb0f0c432531e237b12beeb7",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "12d59601db3961731972463b": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_15f0912824d3f43b935fc410aec5351c85fbe75edf683288a6bf13de08f8b922",
+    "selected_by": [
+      "HR_B"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "02fec3c87d066ee8a4d7e7d7": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_7038f79b24875ac2ec76371d2d31e3bdc56acec5189d69c7a8fbe64de56de087",
+    "selected_by": [
+      "HR_B"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "65caaa1c7e29b12903453c50": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_ed481677accad362c9242609977bdcfac337e34ac51ad07a1ba66400a5cde16f",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "ab3eb9f6f5908ce51e3639c6": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "1deca16782cb8898514cd80c": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_221a2fe2d4fb62637b8a5fc97191704a95cf72f29cb42ff54e9c3a0909c17220",
+    "selected_by": [
+      "HR_B"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "cd00f5d770df5fe9872acb1c": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_d36c470e7ea88ddbc8e1527e2c42da6f6564f83468eafd77df76c93515814675",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "833c1f98cbd3d21cbf7ccd7f": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_c8d948188825c197b76f0c1208822efe7dea294c18c2d5a8d1028abfa9501448",
+    "selected_by": [
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "d9c1d9bfefb6d72aa683ea40": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_9c75135a0c7ea917db3e2a6715aeafa6158d8b8ba44664f106b1f49dc6cf9346",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "3cfdcac57e1ba52fe17d379f": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_77fc8c6bf6b2c9e50f535533e98e7110941162ff365392b7bb96e89f3124d092",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "f98873cb9a808a919e4f3ba4": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_9db531cd9b8f99b30cc5efca3885399f7af2d0d22f567a40ec188be39a7f740d",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "2009b7a2322698ad026a05b8": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_81b311e019bf3bf1861daa1854b7f6d124832402352b73d2bc9899141be2d34e",
+    "selected_by": [
+      "HR_BV",
+      "HR_B"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_V"
+    ]
+  },
+  "c64d9f27c85aafa73d9761c5": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_15d0b750709326457874d4b1ed9bbce5883c9f0a2d0888e9afa2950a165d4a48",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "e1e76b357c5d96869474e610": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_a047a03d353a4e8dbc6f0ea85e0ce660ea5a6fcdb327d3d99e3a9aab7d65573f",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "0a3a433afdc96b94806d2882": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_2ae61699c0d96dc22a404ceb56dc4c01497eb082f061430964b9d784dd176084",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "b74a2d39d8b1388011f14b40": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_d5662816034389653109608676b33a0175f5130500dcb22507cce5527078538b",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "cdc5e696d372abdb1e4f41ed": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_476f5263a71e64afd38b38eb06d2bf37801c7f315b742de15104b3dbe1635f70",
+    "selected_by": [
+      "HR_BV",
+      "HR_B"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_V"
+    ]
+  },
+  "8731114f980ce3e73ea5e4b4": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_e0798d89ba22b562719be9b9eac36d90b215f02db182f0af23f540a1178f2105",
+    "selected_by": [
+      "HR_BV"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_V"
+    ]
+  },
+  "813bdcc51448492a0df1b15f": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_c7e88fe1ab8084f50af7d214eb88dc93c1f036e9695dcda4fa8a837817d6224d",
+    "selected_by": [
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "d45cc1e74fbad6b4d377596e": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_5e799c6c5a9ed3e4fa99e211eb8f636ab6f1d7dfd99b7eeeb4d1294ca13351bc",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "a1df411c33a72b46e6060466": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_320f530927abdedd27466ce040630b4d90b497553391906d29cb7c47b7f83d23",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "9b7e55510601f274575e017a": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_f53d17222b8262999ae59846a4deff60ca40af0a29aae5efb368f113ff3e1dbf",
+    "selected_by": [
+      "HR_BV",
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_V"
+    ]
+  },
+  "643cec45a70ced8b7a99daf6": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_e2d5b1bd4a63d07259a9d7f0d7a3a1b33192c4b46eba655ea482b31bcc0b7547",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_V"
+    ]
+  },
+  "b8b62d4edbedfa607ac56aad": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_214e47ea1509a143a5b6e2cc3a202721fe4a1d8cd46aa6f1410af66602b6f912",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "3b57041141ddb67f3f0f4034": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_f62b90cdf2ddac48cd93cec706f842e111fd298aa89af05715258816233cfbc5",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "d47ee239c1c1311ba6ec1fc6": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_b7b902565266c24823f987415a9f5107489ac9a3b29c478a3f699d5d0fe963a6",
+    "selected_by": [
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "00d5e70bd172f0285a282e35": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_a31da9919d9a160ef11df666af8747c77ef72811a01d6ad5bd4299ecba8bf4c9",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "fc7e723cf5de438f57471009": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_afd8c02e46d721423ac177a45b2cf96fb234f5f669f160db6a553c656a6f7e6b",
+    "selected_by": [
+      "HR_BV",
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_V"
+    ]
+  },
+  "55ba528fcb2df83ac70ed35f": {
+    "case_id": "HR01-04",
+    "chunk_id": "hr03_page_fa3b678d3f097a084ed65aa44a9d241ed99e202c6a75bc6025cc6ef630b66ec8",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "43d3cec4f0c7b2c1733518c3": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_476f5263a71e64afd38b38eb06d2bf37801c7f315b742de15104b3dbe1635f70",
+    "selected_by": [
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "3a588251aae321d07ef2905b": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_15f0912824d3f43b935fc410aec5351c85fbe75edf683288a6bf13de08f8b922",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "e4323dffd20b04d90853cd93": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_7038f79b24875ac2ec76371d2d31e3bdc56acec5189d69c7a8fbe64de56de087",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "bb8741c855737eea353e34e2": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_ed481677accad362c9242609977bdcfac337e34ac51ad07a1ba66400a5cde16f",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "9a8011f1b704d7aa6c435c9e": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_c7e88fe1ab8084f50af7d214eb88dc93c1f036e9695dcda4fa8a837817d6224d",
+    "selected_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "f0a3bb385c4f774aee6b4ea3": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_320f530927abdedd27466ce040630b4d90b497553391906d29cb7c47b7f83d23",
+    "selected_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "a8dbb0d9d7efae0d19a8e162": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_f53d17222b8262999ae59846a4deff60ca40af0a29aae5efb368f113ff3e1dbf",
+    "selected_by": [
+      "HR_FULL",
+      "HR_BVG"
+    ],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "47ed8fa77a34a8ee87e439f4": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_e2d5b1bd4a63d07259a9d7f0d7a3a1b33192c4b46eba655ea482b31bcc0b7547",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "1acf76bcd8faad408222ddc6": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "b5ba9dbbe69a3f467ebd11d8": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_221a2fe2d4fb62637b8a5fc97191704a95cf72f29cb42ff54e9c3a0909c17220",
+    "selected_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "969172c4303c2b0d9d225c6b": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_c8d948188825c197b76f0c1208822efe7dea294c18c2d5a8d1028abfa9501448",
+    "selected_by": [
+      "HR_FULL",
+      "HR_BVG"
+    ],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "c00bc27444ea9af3c052bf48": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_77fc8c6bf6b2c9e50f535533e98e7110941162ff365392b7bb96e89f3124d092",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "70ffc2506204461701349dc1": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_42e0f4b28ff909f33184425fcb2befa53947fb0c5b90ec0cedd89fd2b236658a",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "adfb444093973ed46b88152d": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_81b311e019bf3bf1861daa1854b7f6d124832402352b73d2bc9899141be2d34e",
+    "selected_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_BVH"
+    ],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "0a6cb319c44e9f18226e7f7a": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_afd8c02e46d721423ac177a45b2cf96fb234f5f669f160db6a553c656a6f7e6b",
+    "selected_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_BVH"
+    ],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "7faa0f21f99c940eb33e3cc5": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_834068fe294bf76263fc25203421e1d1f6e39b66f7b4502211442520a3c83ffa",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "8eec8abb3a4960e72b7e0272": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_a047a03d353a4e8dbc6f0ea85e0ce660ea5a6fcdb327d3d99e3a9aab7d65573f",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "b5c219bdef88861b6a01d62f": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_2ae61699c0d96dc22a404ceb56dc4c01497eb082f061430964b9d784dd176084",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "73ae746d6f5dd06ee53bbea2": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_d5662816034389653109608676b33a0175f5130500dcb22507cce5527078538b",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVG"
+    ]
+  },
+  "6e2f48bdcaf8beadfe762602": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_37a6a25d832cf5a3e9b18f8003c2d98b8a2b9efecb0f0c432531e237b12beeb7",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "4a80a7c6d33871d37c495443": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_e0798d89ba22b562719be9b9eac36d90b215f02db182f0af23f540a1178f2105",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "df1a2ee920d4a453d21563a7": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_a8ef71d117ecab0c70516dd80745ecb614aae8b183d0e4e323b74d94dd6e3869",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "75d5e2bbfb696078e495e597": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_b7b902565266c24823f987415a9f5107489ac9a3b29c478a3f699d5d0fe963a6",
+    "selected_by": [
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "3e485872467693270cdbbff2": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_9db531cd9b8f99b30cc5efca3885399f7af2d0d22f567a40ec188be39a7f740d",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "bbf34eec9b1ee31a05402a59": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_20cf6f35f06d8bb41d0d43b3600646ddf6534544f895a59133be292e0b462e4c",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "b7aaa7a5b9979f7450565069": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_395b8908f665d1b2fcc16d5be6fe1e98f851a3f7b8fa1d6283084ee3b835296c",
+    "selected_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_B"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "2b675fe45f2d3678ab20028b": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_3d06702cbdb320ac407385ad30818991c66951de9ab8c3981cfd6b31754693e9",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "35160e125f7775616ac5efc5": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_37a6a25d832cf5a3e9b18f8003c2d98b8a2b9efecb0f0c432531e237b12beeb7",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "7801cf809d0e2af94231e9ba": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_6cf0d20cb53a14dd28eff9af315f585ddcee19fe9ddbe6f4a60cdda436970380",
+    "selected_by": [
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "4f17eb5e641a3c576ee4a80f": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_3de2550875cc8bd2bb196cbf8387f9885c546b755b596c4c46c25345ae5b1c37",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "fb0a01bc3007417fe12ec9cf": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_314ed3bf17de32bfa4f1e9d9d563ef95ebf8d58c9f2d3d656329d4fd6043df72",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "c393c070ee07ade55b1792fe": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_8bf95da39f0fca35dfe1fd563067fcd3241d9f88f792d20d2751b0be7aff9f56",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "f4923f7859d342f34c3a20e4": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_2fc9deaa293bac8846438033d00f5f7677b485f276f78cf439872ee3299444db",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "f5ae4c648562d26480c5d006": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_60f433331c6fe65e6d2195494f92d65c6d2e98c681a5aba7ccdd8248c7e5112b",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "c7d7e1f0ebd7435417f80b49": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_5bf298788a8798032e5663815fa64e81366082f9302d35e5ee8c143c2104644e",
+    "selected_by": [
+      "HR_V",
+      "HR_BV"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "f0891e5447657211eb6837ba": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_1e911e9f78fbe79ce2099cd020e389eb1a2df69ffc2014a46c87b838ba0ace82",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "fdbaa6291a967cf52c7557cd": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_f3a2751121b295aeacbff5a08ee7b8742479d7187cd0d0c07a47e9a13bca03a9",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "91ab0bbd292c9468de5a9224": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_232e85cb0f8d6a4c7f08f92288faad7a7df65e639021efb70a2e3797ccb2a7c4",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "aeb0c9097d0da69de817bde9": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_9db531cd9b8f99b30cc5efca3885399f7af2d0d22f567a40ec188be39a7f740d",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "0e913229ab01b10ecf3a1082": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_60386c7c175c39d9bd4c6950cfa8f0cf5db488618303e2a832d5ad4b37218aa5",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "9683d880c629fbd7dfa25c13": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_afd8c02e46d721423ac177a45b2cf96fb234f5f669f160db6a553c656a6f7e6b",
+    "selected_by": [
+      "HR_BV",
+      "HR_B"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "16c45a44ccbbbfd539c6f0cf": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_58d57dd2ec5fa85df738bf4483e990b175cb317b14836fd20f6c7d840bed9dee",
+    "selected_by": [
+      "HR_V",
+      "HR_BV"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "04da8d41e2e4c248ec5f5913": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_10dddcfa750ce10eaeb228398eb2deea7e18f428aea929b82d4dab992f6e9d82",
+    "selected_by": [
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "7be5f3884f424993af954196": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_58e25239986ec90c6d739e9a8b479378f72c667a043381fd519c3a439f81612b",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "5415a07c1bda5815553033e2": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_94c92d0fcd399260f394d46bbc83a877157e7920793919a5562ffdb948154b75",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "9c4a87beccbd34e96dec70e5": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+    "selected_by": [
+      "HR_B"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "9e8651ad0b28f9220814cc85": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_e4a1ec82875aa3372be52a876f720c408043a01814cc7029bb9a489c797f0026",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "a636d6e62730834962af22dc": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_81b311e019bf3bf1861daa1854b7f6d124832402352b73d2bc9899141be2d34e",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "df644d7fc9bfa9f94ffb2c74": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_e692ffa90a5ac8539944315a858437ae2389dd0509250d5350eb86587551248c",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "2b004eeea5abf52bddaa775e": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_fe43d48ec87d381039d68c67e978bfcf123cc755f70586a418cbad4fbd0dab99",
+    "selected_by": [
+      "HR_BV",
+      "HR_B"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "ebe550cce4b663d2179e856e": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_c09e0ef51ac25847416b33f461c708011701c64e15cd9997ff166b9d730786d8",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "cb9b5623b457feb0fad0b0ca": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_99f7c83a91fb7240559647294130c50fdf0213c652ec6d73795da9c91c04a3be",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "67872797aff955c656660169": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_e0798d89ba22b562719be9b9eac36d90b215f02db182f0af23f540a1178f2105",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "9dd93d46e1821d0366774ff5": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_f7f3dd21413ba98237e38776d78a7331079dd87236122851806b234c7d373ca3",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "6f2a7ee28b462347dfa34c0c": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_a8ef71d117ecab0c70516dd80745ecb614aae8b183d0e4e323b74d94dd6e3869",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "0682681f595a7567e31d1fd9": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_6e6d1dfdd2f9537f142783539ca315c17a9005dd22ec94c6acdfe1b977a7029a",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "435fff693dd08370c7c3de3e": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_9faa6fbd0a86940235ca6db1b8efcd34f4ea36563c8d5afa0a5cad5984808a88",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "e7c652095550d97ad2c6fa14": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_cf2af8550e7cc0f876214a7bb2026a4684037c6aa82eb609cc24407061b674d5",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "41468daf8c345ead7864e677": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_ecbccd7c485f7217775f5127777fe3304d595cca2e6f88b5a14067d5c606850d",
+    "selected_by": [
+      "HR_B"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "7d4b8be2ffa6c3d2ebc49abb": {
+    "case_id": "HR01-09",
+    "chunk_id": "hr03_page_d781e050137b254f5999760847e96d1f2c3c24d392d69703a048dc21d31df176",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "1ce30867bebd622afdcb20db": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_3d06702cbdb320ac407385ad30818991c66951de9ab8c3981cfd6b31754693e9",
+    "selected_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_V"
+    ]
+  },
+  "6bfca765baba949af8bf43c1": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_37a6a25d832cf5a3e9b18f8003c2d98b8a2b9efecb0f0c432531e237b12beeb7",
+    "selected_by": [
+      "HR_BV",
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_V"
+    ]
+  },
+  "582f695a0a473243b07f2abf": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_7038f79b24875ac2ec76371d2d31e3bdc56acec5189d69c7a8fbe64de56de087",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "27466722994d7733d0bff6ac": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_3de2550875cc8bd2bb196cbf8387f9885c546b755b596c4c46c25345ae5b1c37",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_V"
+    ]
+  },
+  "a6ce3ae36ee0e138530f827e": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_e0798d89ba22b562719be9b9eac36d90b215f02db182f0af23f540a1178f2105",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_V"
+    ]
+  },
+  "fb9de60a805c72a6350857d2": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_5e799c6c5a9ed3e4fa99e211eb8f636ab6f1d7dfd99b7eeeb4d1294ca13351bc",
+    "selected_by": [
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "9623c327310c00add0295c6d": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_cf6699c1e83d8ea6f5c49be57730578af1aa282195611aa0385df9af8ee8a333",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "c15301828a94a70a7255c3c2": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_f53d17222b8262999ae59846a4deff60ca40af0a29aae5efb368f113ff3e1dbf",
+    "selected_by": [
+      "HR_BV",
+      "HR_B"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_V"
+    ]
+  },
+  "b47f8ff950a10431036fb8e2": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_ec9028aa9724981a345cce41013490ec251de4a89323eadc94706d87abac0a0d",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "f94f215da6ce8a92cd97f7b2": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_e2d5b1bd4a63d07259a9d7f0d7a3a1b33192c4b46eba655ea482b31bcc0b7547",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "1a9929b3ca2720c1be916919": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_72e0957721a41f9728423148df1620837c230ce694fe421d5b9a4b999138e66b",
+    "selected_by": [
+      "HR_B"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "03908c885887ea7a68c01c60": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_1336e5e940b747071d1741e2bcd24a855453fc74015cdcb36ef3d6139f64d94a",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "7a39856200a7a2bd145cfb87": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_48af973390f0d471606a785cbdaf3dc477695884223c3ec36e76d6cda169b0e5",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "ecbbf95f382f3ac5daa8baf2": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_1e911e9f78fbe79ce2099cd020e389eb1a2df69ffc2014a46c87b838ba0ace82",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "2feec2c4d0d3ed0d0c2c6fd4": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_ea0b45c508f010c98c84b70ebe8b777ce73e4f4a7bb80224918a4836a4afb547",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "50cb3b275e9b355ebbd11fe2": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_c8d948188825c197b76f0c1208822efe7dea294c18c2d5a8d1028abfa9501448",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_V"
+    ]
+  },
+  "6e9d809ae9b0fa09b83f3b51": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_1ed5d44f0d626b92f9d03bdc44f82ef8846242bc4642750c449d0ec574f6b463",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "41b47a23e2a24f675733108e": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_ec2b17b08b91114dae7ec787ea271e297ad4082bff3715d65c9428185517f94f",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_V"
+    ]
+  },
+  "682c2c40f76cc77fb12c6627": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_cd0fd5fe8cb2d08ba728abace9e867772486e3fb8f405c6a7278ce342e97381c",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "3f0eeeab0debd7f98ac89dbe": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_2b7e199218da633f5ad35300d38ccc2d33ed341f214d1d8193c0a530e611b02d",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_V"
+    ]
+  },
+  "9fa048e95a6672ff4d9b4d1f": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_9db531cd9b8f99b30cc5efca3885399f7af2d0d22f567a40ec188be39a7f740d",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "d18cd2634a12d83527b6639a": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_e9a43bf458f2573c29aa1d6c14a58b11a70e686d6581f3165993494a41cdbc3b",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "9ba66527fbecbba7d043fd82": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_81b311e019bf3bf1861daa1854b7f6d124832402352b73d2bc9899141be2d34e",
+    "selected_by": [
+      "HR_B"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "de403dde99b42981a8516155": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_afd8c02e46d721423ac177a45b2cf96fb234f5f669f160db6a553c656a6f7e6b",
+    "selected_by": [
+      "HR_BV",
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_V"
+    ]
+  },
+  "34938f64b51ca9ae39ab10e9": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_a047a03d353a4e8dbc6f0ea85e0ce660ea5a6fcdb327d3d99e3a9aab7d65573f",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "46c80d32aeb3ce3ab3c61552": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_daf344680538fe2f6c89bd58b7b41e7c4f6046e64604581947f7125ab712d2df",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "4567d92e9a8112a0efc99611": {
+    "case_id": "HR01-07",
+    "chunk_id": "hr03_page_fa3b678d3f097a084ed65aa44a9d241ed99e202c6a75bc6025cc6ef630b66ec8",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "6094051a36b75ca928a092c7": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_689a39fb545031c19a214d2eb3dd57b4458d263d3975598f3b8e19002a459043",
+    "selected_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_BVH"
+    ],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "a56c6866355173855cb78c05": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_99f7c83a91fb7240559647294130c50fdf0213c652ec6d73795da9c91c04a3be",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "1bf5cd59f69aef70043a7c1f": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_40f77f2f2c8b7fd76f70de78eb414f0f7911670f9fe22ed8667abf2367a6a8cd",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "3fbd35930a7a34f5781f41c7": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_ed481677accad362c9242609977bdcfac337e34ac51ad07a1ba66400a5cde16f",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "b7c168f458465b919af74973": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_67616f5324f2983cbbacf8e136a0f00c3d8f00fd42c82252d64394d0c07f43c8",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "7a417cded28c62f387ab4ceb": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_9b288ea0fa00c68e433fefa9ab27899221172985a35bfbdac57c1c6f00e3444e",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "2910f1da6264c712b4228dd4": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_968d60b4194bcf697b2dbd72577740be05bf69cbf8fa76bc47c0bb68d2f8f97f",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "58d4b1fea2ffd4aca4376e8c": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_2539e1d7cee8663bb9251e7fb1cb983ed1980b9bbb7e6443d2ed64d629098952",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "ab24d355590e5fd40ec4aa52": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+    "selected_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "49d905749def7c0b4ecfe0d6": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_a5e92937ee01e225a4ae1fd29e8575eb2951eefd7e3c90daf71f9db4f9ad97a3",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "f88ddb045f1e6215613b599e": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_05c80bd6fdacc991bd38fdbc25d2d3447b5898ae3c3aae1d812fdf6c1d5aa53d",
+    "selected_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "ab981928d2b90eb2392df564": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_adf5ecc67b307c09bbb86a6d165a250671107ee0c149eb8216d1b498404ab382",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "d0613ecb0be022c28729121e": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_5d8dc3f5110b44438c970e05e1f9d287555ddd5a4108de6ea312b8c391d8a46c",
+    "selected_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG"
+    ],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "9aafb9dd72be806866d22edf": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_80c2db0388667c8e2b91c5a855d7c71fcdc2abdb9c2868f0a92c2d7145766da3",
+    "selected_by": [
+      "HR_B"
+    ],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "9aeb6972c6215b5014c71c24": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_07b1d2d0b7c8bedc21a410b7fc682fc87a9d05b84fec445082220747260c08cf",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "3a64e5830346a8988bccb2e7": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_15d0b750709326457874d4b1ed9bbce5883c9f0a2d0888e9afa2950a165d4a48",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "f45dd770c5f065ed8ba3af13": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_8c85225ace198d3cc095d73923ffb54e0c4446ea77740c8aa4be93c5b5b8d5e3",
+    "selected_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "7032e99440445cf815f781eb": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_d781e050137b254f5999760847e96d1f2c3c24d392d69703a048dc21d31df176",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "0b0c6a9cbf6cd4edfba5aa56": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_b0000e8fde81ad4d0dc0f2027f6a8e64ab017d95da9d565a61ba7870d6aa030e",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "fb2fed9c115819035870647d": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_0dbf32ff348d4d66990fc27e0b80a9614835d69809327bc938cce1b4a9675e1c",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVG"
+    ]
+  },
+  "cea94330bec3c43b21220d40": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_19c754912952616b517b5a2052e99da4b8d277d680a4908f4ffe9481c1d4938d",
+    "selected_by": [
+      "HR_BVH"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "2006d754565f7fafb2d61597": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_3dcda2461c401869afa2071560d8a4de05003b2959bbb1afa001e8a48dcc846f",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "9e6814517de3d118dc54564c": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_b5c052572df8141588742ccd775093d94e51ef75f5fdb7ee10c421631574e3d7",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "54498428d76dd1f75ae8df9c": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_71092215f84cb102cc8b2e7e0645f2d93fab0cd3c096652844c505cb28a9779e",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVG"
+    ]
+  },
+  "6e241ce05cf7224ade733341": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_0af016c685a661d380997eec2ac22e6a6d5cf823909e641a4446e2a18f44fc79",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "76f4d1b3ad57929d3594bbaf": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_9c75135a0c7ea917db3e2a6715aeafa6158d8b8ba44664f106b1f49dc6cf9346",
+    "selected_by": [
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "b88fbc7d8909799f6a161bbb": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_a60d3dbf8a99ffaf77a08e14c8e9da7ac72a784c9288bf4e89e1f67c4757761d",
+    "selected_by": [
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "ac1e09cfc07a027f78c941bf": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_b7e8f950ba4c4a397abf4147c368ba9d3f85f1750254b0bdd833f87183064069",
+    "selected_by": [
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "dbcc91eca427607e753e3d6f": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_7431e6e7057faa120f8d5acad93326536d3e0296d000c64f4f9b9bafa421c4f7",
+    "selected_by": [
+      "HR_V",
+      "HR_BV"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "b795f702a66ae6affa282647": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_b5ae18c7800336f73a745a6d624074ce4623b532f9e4cfeec1bfa98db05e5e01",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVG"
+    ]
+  },
+  "31eee1c7ec23e2bd6d61f659": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_2886fce5279244f419c080d9eb1629248c580d20150ac2f3c4a1160b4cfa5802",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "30ac7270b0ff67f7a0081a0e": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_cf2af8550e7cc0f876214a7bb2026a4684037c6aa82eb609cc24407061b674d5",
+    "selected_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "f49260b2daff5ff211ffa0ba": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_77553126a4ee56bae2750e32cdfc63bb9aafbee33fcfde66fb8ee2d5c63a5c11",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "d8829db12439fe46a59a6793": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_08489722a272ff5c95bf6239c71bb2b6734fc3d5468eb199f35a6ffe0e1a3243",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "da384e4462480a4e55b307ff": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_a4502c7c97c43da4fc6cc4f950298b2acbbc169ec545643c09bb89c639d92af5",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVG"
+    ]
+  },
+  "84c9ce4fd1a06c913b252c03": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_8cbbb6b462153343a04d1c9a18869c8c7e61c5b41c4c9e9e27ec82dd798f1310",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "5598df6a545422d49fed017c": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_e2ef0d8c3b7f5bc5a3504f708181b2e5efcb77c7be92f2a4f1c16d4a87852e44",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVG"
+    ]
+  },
+  "fcf2651e2bf2585410f90199": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_d2513c3cad33ab87f8d869bb5cdddb2a29268004147de9683dd743ccaf445caa",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVG"
+    ]
+  },
+  "2b201b9115dc08c060055915": {
+    "case_id": "HR01-06",
+    "chunk_id": "hr03_page_fc330198fed686e577f171de2ceca32d586dc7121ac6fcfa5739a451b7cba067",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "bf0f63ade21cb379b783f94f": {
+    "case_id": "HR01-06",
+    "chunk_id": "hr03_page_40f77f2f2c8b7fd76f70de78eb414f0f7911670f9fe22ed8667abf2367a6a8cd",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "9ad8bbe4bc61bfc65170e5b5": {
+    "case_id": "HR01-06",
+    "chunk_id": "hr03_page_f90d71e99a2e3233a1f0c79b87550c25b948963e768c267f77841cad7b8242b0",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "e5a9399228908d2688e8046a": {
+    "case_id": "HR01-06",
+    "chunk_id": "hr03_page_2157c24d443bdb99ce52f56964640a2c4a6beb40f0f64245f9fbe85a2fafcd5f",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "c2c6a198ec7a9eac245c6a25": {
+    "case_id": "HR01-06",
+    "chunk_id": "hr03_page_294777ce74c43045fc9b6c38dcebfb821097f105153b6df84aa9b4233131f4f2",
+    "selected_by": [
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "44c7f07d4d58b67c0e84c443": {
+    "case_id": "HR01-06",
+    "chunk_id": "hr03_page_a5e92937ee01e225a4ae1fd29e8575eb2951eefd7e3c90daf71f9db4f9ad97a3",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "ce1a8718d8646618dc19b829": {
+    "case_id": "HR01-06",
+    "chunk_id": "hr03_page_d1ce521a7b91f92ddccca46605b432b862f0daf2560164e7ce21f1aa91ea79dc",
+    "selected_by": [
+      "HR_BV",
+      "HR_B"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "af4a1c6ea71fa4707cd253b9": {
+    "case_id": "HR01-06",
+    "chunk_id": "hr03_page_edd64391c6ad831aa7fe595652927690456bbb0634f076be7b01d6968cf0898b",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "468a3aa6163b8ddcf8218796": {
+    "case_id": "HR01-06",
+    "chunk_id": "hr03_page_ec56a4e4569c921c184749db3a9c5c2d562e118bce1079ade0a113fd6a63f449",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "1f79641baa43a48915a9641a": {
+    "case_id": "HR01-06",
+    "chunk_id": "hr03_page_bf39eed3d52d47a51fdf0da7b82941ff28b598d80b10b12ff2c098a885a8aee6",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "aa9ae0e8b26ae5cdcfb8b61e": {
+    "case_id": "HR01-06",
+    "chunk_id": "hr03_page_e6d3b1e4c2b80f23af2362515c46b06b408b247153b266ffd76f75ab4a33af8e",
+    "selected_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_B"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "1fcae071ce2380a7203c74d6": {
+    "case_id": "HR01-06",
+    "chunk_id": "hr03_page_e1d7693083dbde32b3fcfd6955f264275e72aeebd0b0e57ff510fe9689d3ac78",
+    "selected_by": [
+      "HR_BV",
+      "HR_B"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "8c0d4f220d36c8570779e8e7": {
+    "case_id": "HR01-06",
+    "chunk_id": "hr03_page_a6ee8da8f0a7cfa9f18472a567ca1bbc6ff9103a9511b4dfc3f360638d69addc",
+    "selected_by": [
+      "HR_B"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "2b81f8cc290feabf9849d494": {
+    "case_id": "HR01-06",
+    "chunk_id": "hr03_page_1777e69c3bf70e77441546f4f73ddfbf1c5be01d21930ac2099a3b93e18b7d79",
+    "selected_by": [
+      "HR_V",
+      "HR_BV"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "b5cede433af6ae59cbc39a56": {
+    "case_id": "HR01-06",
+    "chunk_id": "hr03_page_2436a2503bcdc5d42f043a45d6576c910923b7e65668b7d8b256d684b5ce7309",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV"
+    ]
+  },
+  "0ce5bb6e0bc1056e5a587de6": {
+    "case_id": "HR01-06",
+    "chunk_id": "hr03_page_2d45eb3ba14253966242355468826eb141d4ebc4c153fb31d15150a6066fff61",
+    "selected_by": [
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "118d0a15039dfb25cc609e2b": {
+    "case_id": "HR01-06",
+    "chunk_id": "hr03_page_62af97c2590e2af1adac5b8c7df5e0f4c4f64a2019fcfa5257b26dbd6f6985d9",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "fab3232215ae55bfe74791fb": {
+    "case_id": "HR01-06",
+    "chunk_id": "hr03_page_d98525089d5f10db3931e3155f061415b3f20af9716b764c422ffcbfbabe2fa9",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "123e92555375460b5b551504": {
+    "case_id": "HR01-06",
+    "chunk_id": "hr03_page_476f5263a71e64afd38b38eb06d2bf37801c7f315b742de15104b3dbe1635f70",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "48d8fa0e9a88fb8db995a523": {
+    "case_id": "HR01-06",
+    "chunk_id": "hr03_page_84c6138336eb4ea859a739da8b94fbc72c4784ac7e729328388b3beb9b19cf73",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "10d0a4c3426bdf4f8774c052": {
+    "case_id": "HR01-06",
+    "chunk_id": "hr03_page_f7f3dd21413ba98237e38776d78a7331079dd87236122851806b234c7d373ca3",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "c682696fd4ae92b05f26d9a8": {
+    "case_id": "HR01-06",
+    "chunk_id": "hr03_page_214e47ea1509a143a5b6e2cc3a202721fe4a1d8cd46aa6f1410af66602b6f912",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "8e7b80e397c933539ee661c6": {
+    "case_id": "HR01-06",
+    "chunk_id": "hr03_page_20c2346232d38b575effff65b6040a673fe71dc119bacdfc55e0e7bcb62011de",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "0d02cdbdd83bdb62ecc105ec": {
+    "case_id": "HR01-06",
+    "chunk_id": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "754a2dc51d3f6d0db46ffa3e": {
+    "case_id": "HR01-06",
+    "chunk_id": "hr03_page_c82df105720e2c91b228d82c82649ac752f9185fc149a6499703bdab92325e78",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "45fda124151e34f07fac5c94": {
+    "case_id": "HR01-06",
+    "chunk_id": "hr03_page_e3c08bd9b9557ebde5ee83ea955b4495b479ac86a1d56c7cbc5ee0c0c293b70f",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "8f38891fd2e048ecc052f099": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_9dd5f79cc79d731c43f00f0bd708912f22ef59565b906feb35a06dbbb7f6cdfb",
+    "selected_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_V"
+    ]
+  },
+  "30af788050425092755d665c": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_72d7292cddac7c717efae8a0ce70c0d90b150adcd5460d4ccb574977e9c7a72e",
+    "selected_by": [
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "543b47d924c060ab6f7cbc62": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_4803fab19e4efd03e1f764738c0e4c19611fb1e6dc6abc740c4904e2b11f785f",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "232557a9c36da765d3971fb1": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_b68c4586398665e6cd08619dffb0250a67d4cffedc65efb4498a5ad52cf82ea4",
+    "selected_by": [
+      "HR_BV",
+      "HR_B"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_V"
+    ]
+  },
+  "12d5e21c70aba4a486d4c636": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_4ac169b37a5534a30105dd4f0e1677d415b0ac6abb8e5b38e47908c8f9e71977",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "efd61234a253247942cf2a84": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_ec9028aa9724981a345cce41013490ec251de4a89323eadc94706d87abac0a0d",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "039f105a96d2131867385dc8": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_f07b3e8b8dbc396da49aa5f98a36b648b41397c8c7bbb65219497b3245f1c646",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "635ae60f8e96d625c0b9b7e9": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_4d528cb466175d35f4623f54bffb9a1650fe47d083658e283a1a6a5a56fb67ec",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "ec99ed5a9c518a7a5698c4cf": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_979dda2bcf5f03d019bf0a2be344c1e90559de8b634b4938441cb1f9e5c34569",
+    "selected_by": [
+      "HR_BV",
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_V"
+    ]
+  },
+  "153cb6c638c51509838207a5": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_05c80bd6fdacc991bd38fdbc25d2d3447b5898ae3c3aae1d812fdf6c1d5aa53d",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_V"
+    ]
+  },
+  "3c90fbd9e23122dcda242e44": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_31f829457d8d782cb973a27857a60193607cbd384d30921141c176a2ff0b0507",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "475e4986203fc4d17c10d843": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_390fb6f96df7d6a7cc7691497f835677ab04b78c8bf7e5505090bc73e9dae8fd",
+    "selected_by": [
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "8c1b125e239c54d1b8f2c1af": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_9c75135a0c7ea917db3e2a6715aeafa6158d8b8ba44664f106b1f49dc6cf9346",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_V"
+    ]
+  },
+  "fd09566c42936fadf3859535": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_38c314efa5d0fbccee5993e866552374badc925ce3402079ee62306155fe728a",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "c6a5bf53939200724a9043d6": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_9faa6fbd0a86940235ca6db1b8efcd34f4ea36563c8d5afa0a5cad5984808a88",
+    "selected_by": [
+      "HR_BV"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_V"
+    ]
+  },
+  "5b44aabf7c335f6f7420cb02": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_48d1d9bf24dc3759181c57bb8f739c9d7129ddd5c83667eebd29f7cb8c7fc27e",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "901bffa4fec9381dd59dbcd9": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_8e89db9f2cfe116260c3ffa016c63ad833f1570b394108dad16e033589d3dae7",
+    "selected_by": [
+      "HR_BV",
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B",
+      "HR_V"
+    ]
+  },
+  "30b05bd0d8beeefcdf97dca6": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_569c3faf0bcece7aeb24fa54ac385b755a38f3e315a308c6dda1279ac280ff0d",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "e5045102e543194fa521dd15": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_daa6601ac13085f42abf445558f2dd2b8caabd8e6923fd5cf5015c5c0f8087d5",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "affb014c25f6b37f0d7bf180": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_33c2e14102315edf6bd52ec213315a9bf5d4d98a6ca8ff51de86093a14e51db3",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "235d6f3cdd41b64d5b832e8f": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_3ab40d03af2f9ff1a37e45ae5c5eb1943bd94e3bc0678153b23f7b9d880f745a",
+    "selected_by": [
+      "HR_B"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "580bdcafd1cc977c0081def0": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_cf2af8550e7cc0f876214a7bb2026a4684037c6aa82eb609cc24407061b674d5",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "29a5181bc3dad647b8de8710": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_2c10611363a1cad49d80b50c548aa4ebfc44735dfc441fb29069672f8b21c5d6",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "cb5ae5da0f184b10ab1a145f": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_81b311e019bf3bf1861daa1854b7f6d124832402352b73d2bc9899141be2d34e",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "a8a1f5ffa2e5c7b84e4becf8": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_9306fca9ddc1e97df28e97d98592567022ed4d19b25d744d3bd8fd7d63839c0a",
+    "selected_by": [
+      "HR_V"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_V"
+    ]
+  },
+  "7c847f1c70cea3369800c1f8": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_07b1d2d0b7c8bedc21a410b7fc682fc87a9d05b84fec445082220747260c08cf",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "a02996889d340455281aa763": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_a082b5c14157a780f00dd4f8c363f966a67b18e9d7aa8c7dea3987ea1c41e2e4",
+    "selected_by": [
+      "HR_B"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "d157b8434c3da3a2213f886e": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_f91237c56dcf927255a37dcfe3ce36bc5c1ebb3ee2b6f2f5f863e0d6f2b2507e",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "297aef58f6b38e548dfce2b3": {
+    "case_id": "HR01-01",
+    "chunk_id": "hr03_page_f6cffc36026eb2904208e2b1db1bdbbb79b3650256ed6c4cd3833c30f968b29e",
+    "selected_by": [
+      "HR_B"
+    ],
+    "candidate_by": [
+      "HR_BV",
+      "HR_B"
+    ]
+  },
+  "f55ed936bc18873fdea3a630": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_58e25239986ec90c6d739e9a8b479378f72c667a043381fd519c3a439f81612b",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "ce6c4e182e1c392f849f27c4": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_84c6138336eb4ea859a739da8b94fbc72c4784ac7e729328388b3beb9b19cf73",
+    "selected_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_BVH"
+    ],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "1679190443a9cdfec1845242": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_2157c24d443bdb99ce52f56964640a2c4a6beb40f0f64245f9fbe85a2fafcd5f",
+    "selected_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "8f61cd46dde2583c701e0feb": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_7edaf07f46fe2ecb7adf43a0365fb145adab9625291a5e714dd5ed0d1356cdcc",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "1f9b244db9a907ce8e83dc84": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_20c2346232d38b575effff65b6040a673fe71dc119bacdfc55e0e7bcb62011de",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "0f81010cf40d581b907a1d1d": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_4bf2ca0ac40a8004a1b9c148113c5b2bce58650523aeecd136332881c46e0ff3",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "80531dd065798f9e45c1431e": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_294777ce74c43045fc9b6c38dcebfb821097f105153b6df84aa9b4233131f4f2",
+    "selected_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "e0c2aac12b9955830334dd92": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "480155db809a5294d61b2484": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_edd64391c6ad831aa7fe595652927690456bbb0634f076be7b01d6968cf0898b",
+    "selected_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_BVH"
+    ],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "1d6652d9f7bde44348b6b835": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_3fc76cfea35c85ad8c37cac0e953ace23b3043011296466c7fb5b33e6db97679",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "267318181f3f101375cc57ac": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_e6d3b1e4c2b80f23af2362515c46b06b408b247153b266ffd76f75ab4a33af8e",
+    "selected_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVG",
+      "HR_FULL"
+    ],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "e9fac5ecc20397aa1401095f": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_e1d7693083dbde32b3fcfd6955f264275e72aeebd0b0e57ff510fe9689d3ac78",
+    "selected_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "acfc6c8c9d9dcb9ee1649c87": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_a6ee8da8f0a7cfa9f18472a567ca1bbc6ff9103a9511b4dfc3f360638d69addc",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "8e4603ba5ef60df5d04416bc": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_1777e69c3bf70e77441546f4f73ddfbf1c5be01d21930ac2099a3b93e18b7d79",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "c0e20185ac4561fc6209dca9": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_2436a2503bcdc5d42f043a45d6576c910923b7e65668b7d8b256d684b5ce7309",
+    "selected_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "4aff2095994d7ca341650e12": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_2d45eb3ba14253966242355468826eb141d4ebc4c153fb31d15150a6066fff61",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "da473e199a518b5f296608f2": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_62af97c2590e2af1adac5b8c7df5e0f4c4f64a2019fcfa5257b26dbd6f6985d9",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_B",
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "74714889c228b355c8fa3d5b": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_40f77f2f2c8b7fd76f70de78eb414f0f7911670f9fe22ed8667abf2367a6a8cd",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "4c185d7008e54aef2eff92a8": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_d1ce521a7b91f92ddccca46605b432b862f0daf2560164e7ce21f1aa91ea79dc",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "3c4ad4516e25b9a2054dd131": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_eb7e20475b6df409554aa6fb1287f3c87f4910e3b9a87110aa4c34c62ed275e8",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "cd17ec278f197f5645ea63ab": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_e1f9d8a4cf10e0bf6da50e1790b24fbf7171627206df3f11dda972a7b3a412bd",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_V",
+      "HR_BV",
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "f3f4af5b27319647b3c0d996": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_d36c470e7ea88ddbc8e1527e2c42da6f6564f83468eafd77df76c93515814675",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "4910eff13e8797d13ed2ac45": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_b68c4586398665e6cd08619dffb0250a67d4cffedc65efb4498a5ad52cf82ea4",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVH",
+      "HR_FULL"
+    ]
+  },
+  "3d29925a0c460e4f606bfe0e": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_214e47ea1509a143a5b6e2cc3a202721fe4a1d8cd46aa6f1410af66602b6f912",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "e6f807571259f5a27c68a1a8": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_2c10611363a1cad49d80b50c548aa4ebfc44735dfc441fb29069672f8b21c5d6",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "a80fc0ba57ca9428fab07063": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_9cd07369418446bb2d1ae4f2efd1f0e8dc634d826191af5e162996beb097ade4",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVH",
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "9e72a2ce2026fb69de5e1845": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_a956eac9f8739a52a0435ab6b38f24a1b556487366c7a4631ac82580a7d9807f",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVH"
+    ]
+  },
+  "7aacf32c5b8f7ca5db4e39a1": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_a2fc04261865b709558e43493e8e35a8ef6881e74c94707fbace337e20018d5f",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVH"
+    ]
+  },
+  "875bbab5042d55d3942512e0": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_f240788cd9dd22bb6ce63769bebb63ea9881cea790fef46badc478a7eee2937c",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "c6e1c62a540007b7517b60e4": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_188526d482deb0373d8415f79c8585d45515e1d95d7f3565ce99067aae123817",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "891799cfd63b25b16c62b909": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_4c1c53ca84406591a880c7dc7e9b28f6353b51ef67b98cdb1597a9441eacfefc",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "dc14f4f28c56a46306f1216d": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_6bf12e1b54e5d85c0cca25e10fa95bef3ea5c62eca7be346e654d67579cae974",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "13f90a01306faebb77249152": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_33c2e14102315edf6bd52ec213315a9bf5d4d98a6ca8ff51de86093a14e51db3",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "4b15d6a910469eaf3023caaf": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_a082b5c14157a780f00dd4f8c363f966a67b18e9d7aa8c7dea3987ea1c41e2e4",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "e24047bac03d8fb4f4a53400": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_ec9028aa9724981a345cce41013490ec251de4a89323eadc94706d87abac0a0d",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "3cb106cd6f6ce977bc8d6b93": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_9faa6fbd0a86940235ca6db1b8efcd34f4ea36563c8d5afa0a5cad5984808a88",
+    "selected_by": [
+      "HR_FULL"
+    ],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "0c7a0d159afbcb67192afe54": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_e1f9d8a4cf10e0bf6da50e1790b24fbf7171627206df3f11dda972a7b3a412bd",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "b6704201dfda16cb1734b28a": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_569c3faf0bcece7aeb24fa54ac385b755a38f3e315a308c6dda1279ac280ff0d",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "108c0d225a4bb25612ecd753": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_ecbccd7c485f7217775f5127777fe3304d595cca2e6f88b5a14067d5c606850d",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "cbb4940b046bad3e02d00338": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_f406796fdb879dd74cae8ff0e88c46dfc43d648fca897f462e0345d2d87fef7a",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "ecb9cb8a45196a80d119da04": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_1577ceca81f34d65041e11365bcb786a54a827ff1b17832ed15b28dec0ad5595",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "d2c968ff98c8d560ccbbf551": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_9dd5f79cc79d731c43f00f0bd708912f22ef59565b906feb35a06dbbb7f6cdfb",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_FULL"
+    ]
+  },
+  "f81fb8a64565314b553dcdf7": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_f90d71e99a2e3233a1f0c79b87550c25b948963e768c267f77841cad7b8242b0",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_FULL"
+    ]
+  },
+  "b3102f9fbad008f09fdd7312": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_979dda2bcf5f03d019bf0a2be344c1e90559de8b634b4938441cb1f9e5c34569",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_FULL"
+    ]
+  },
+  "bd65a6efca2d8f1a32f856d8": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_11d1454e70daaefaf65425a1680944763958730e6760935d953a483d54a3009d",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_FULL"
+    ]
+  },
+  "c5d858e83e46d3f679af907c": {
+    "case_id": "HR01-10",
+    "chunk_id": "hr03_page_8e89db9f2cfe116260c3ffa016c63ad833f1570b394108dad16e033589d3dae7",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_FULL"
+    ]
+  },
+  "723c56c01901005812a8b24d": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_a972c23ab687f6a53ec0de6e6d65d9ea66eea505edef5faf302c2f06f0a85ef2",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "48090fdc1f5eca9a98398a34": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_6b05a258eed2559fa755f124961ab801fc2aa2738163aec59209d0f4fa5ba612",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "90bc8e020d752279f4dfa8f0": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_d36c470e7ea88ddbc8e1527e2c42da6f6564f83468eafd77df76c93515814675",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "cd1d4f4c9f21bb53b3d959a0": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_05c80bd6fdacc991bd38fdbc25d2d3447b5898ae3c3aae1d812fdf6c1d5aa53d",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "cc7f41d1663e240d08bf54d8": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_d35955c4f8a1781da51d55534a3087e154acbeb31e8cd494aecf61d8c1e8570c",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "0600f2394873f5fad1a8d28b": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_8cbbb6b462153343a04d1c9a18869c8c7e61c5b41c4c9e9e27ec82dd798f1310",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "c4402f5aaa2abaa4f7184e2b": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_0af016c685a661d380997eec2ac22e6a6d5cf823909e641a4446e2a18f44fc79",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "849085bde63de94b046caa6d": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_a60d3dbf8a99ffaf77a08e14c8e9da7ac72a784c9288bf4e89e1f67c4757761d",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "200a989430d304e66baad7a7": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_f7bf2e3e5c6c6dd400c02e43e26fd28ad97d6b434e28a1cb15a734d2cdb29dba",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "3c7fc777892661263846d1a8": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_a31da9919d9a160ef11df666af8747c77ef72811a01d6ad5bd4299ecba8bf4c9",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "011a4177c0e38b0019a08bea": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_f406796fdb879dd74cae8ff0e88c46dfc43d648fca897f462e0345d2d87fef7a",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "32a6014ad7341f3a9b20d7b9": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_393070782f489a99d8efade3255cff2825caf80ffdaba4e418ad15160f3de059",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "d4a108b8fce0414bc43a6a33": {
+    "case_id": "HR01-05",
+    "chunk_id": "hr03_page_c118588e3d6f56e1e4bc126ad0b0c954436785c07325e094f3f0a985df2c2f0c",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVH"
+    ]
+  },
+  "584cdf118a6103d30d9e20db": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_e7c8ff9d9f6d3e6afad37717d972e652b9a8d1f93a30e0f72b096aff9b8ce904",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_FULL",
+      "HR_BVG"
+    ]
+  },
+  "34037876c17d0c0f52215431": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_7e0712abc379916935f1d97a481a546345d78d33e2b3ea81c99b33effc047e9d",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_FULL",
+      "HR_BVG"
+    ]
+  },
+  "e35ce9ed2917230ec2b49c16": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_7c1441ebb6bff0abf7d5f262a68c64c0b828f4356536f7fb2ca6f6717536ba6f",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_FULL",
+      "HR_BVG"
+    ]
+  },
+  "6d337ca071e79237f6219140": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_e8d99282ee2cefbe3b7d4d66f55dd26d4cf7c64a78bb2fff5110a166f56697c8",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_FULL",
+      "HR_BVG"
+    ]
+  },
+  "43fc85bcf9a11ad450f72845": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_5e799c6c5a9ed3e4fa99e211eb8f636ab6f1d7dfd99b7eeeb4d1294ca13351bc",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_FULL",
+      "HR_BVH",
+      "HR_BVG"
+    ]
+  },
+  "6b268fae6eabe13009fc841a": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_197f6a1370c21b906d254a04d6d0917b43034945a384eb17969ec7aeedcf7a20",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_FULL",
+      "HR_BVG"
+    ]
+  },
+  "167a0ec49d1d874bffdf3695": {
+    "case_id": "HR01-02",
+    "chunk_id": "hr03_page_fa3b678d3f097a084ed65aa44a9d241ed99e202c6a75bc6025cc6ef630b66ec8",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_FULL",
+      "HR_BVH"
+    ]
+  },
+  "f65497a44e608f466efa1109": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_76861941017d83c2d805313bdbba0b686247aca9d0465e2344b38a6dc9833ee3",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "6c2a5e0420d496ecbe35ec7b": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_188526d482deb0373d8415f79c8585d45515e1d95d7f3565ce99067aae123817",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "80d9e00690591b464ad1dac5": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_53a83cd58e297ddbf39a8d4b9c332e522a0dde44ac0d0ad9bf736182e7c0ffea",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "e0a7aeb1a6bbd7965c0823cb": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_2888ba9f911d82d88710d80365bd89cecbad82be7b9c0647856530bc0e649771",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "87b5459e25df4915eef0a3a9": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_e3c08bd9b9557ebde5ee83ea955b4495b479ac86a1d56c7cbc5ee0c0c293b70f",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "e79fa4e49766e301edea1194": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_fcf13ce7827f826132f81a11d1381c452249ada39ca0c8ee5a8e40666e0db2fa",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "b338ec0481272e96fd118bf9": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_9b288ea0fa00c68e433fefa9ab27899221172985a35bfbdac57c1c6f00e3444e",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "4bad4665a9a5015bbaa1a744": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_7fd219b51f09b06d18d5fa27b70f793dc0037ab55fa8d6a987df92047d73957a",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "f6e09a3b900e3b2183fa5ec9": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_62a2ad97f65f612f719871c306a8c85cfde2ae198ee99b8f4440d0010eae18b8",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "5a3f24938fa12fed4d7b98b7": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_214e47ea1509a143a5b6e2cc3a202721fe4a1d8cd46aa6f1410af66602b6f912",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "c04f9c1d0e4d3dd87c174ae1": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_ec56a4e4569c921c184749db3a9c5c2d562e118bce1079ade0a113fd6a63f449",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "b819747427986c7cbe077471": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_02c93eff21c9a8eee58dfdef69d1d427ed082d7ceb3ad90895ea17b618bf0174",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "72aa727d536a7c187e2bdfe0": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_d50e8fe76d1154d86013d23c68b6ca6e117222c0ccb9e9ca88da6e2215b93b5b",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "fcb2b77c32b5b485027feef3": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_d98525089d5f10db3931e3155f061415b3f20af9716b764c422ffcbfbabe2fa9",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_BVG",
+      "HR_FULL"
+    ]
+  },
+  "3249ff98fe7f6b9561b138f2": {
+    "case_id": "HR01-03",
+    "chunk_id": "hr03_page_508c2b696aaecbc31c352c90d5c2fef13e6231a31c759988e44e9634c1563f14",
+    "selected_by": [],
+    "candidate_by": [
+      "HR_FULL"
+    ]
+  }
+}

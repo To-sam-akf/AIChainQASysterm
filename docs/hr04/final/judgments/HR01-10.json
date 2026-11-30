@@ -1,0 +1,43 @@
+{
+  "case_id": "HR01-10",
+  "judgment_basis": "model_assisted_unconfirmed",
+  "input_sha256": "4dd2a216fccfb3257758c5d7f653e7ffc968eacd3a49948e3a4ce1183275151d",
+  "private_page_map": {
+    "p01": "hr03_page_cf2af8550e7cc0f876214a7bb2026a4684037c6aa82eb609cc24407061b674d5",
+    "p02": "hr03_page_9faa6fbd0a86940235ca6db1b8efcd34f4ea36563c8d5afa0a5cad5984808a88",
+    "p03": "hr03_page_2ea751bfce0c4d18fdd711e040576691c40795774ef7d2098cb533f3b8587a52",
+    "p04": "hr03_page_05c80bd6fdacc991bd38fdbc25d2d3447b5898ae3c3aae1d812fdf6c1d5aa53d",
+    "p05": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+    "p06": "hr03_page_df02cc0014208054d10a928e9d1c4cac3c4b80957f9989e0496cd7ca8c7b9c11",
+    "p07": "hr03_page_19c754912952616b517b5a2052e99da4b8d277d680a4908f4ffe9481c1d4938d",
+    "p08": "hr03_page_a60d3dbf8a99ffaf77a08e14c8e9da7ac72a784c9288bf4e89e1f67c4757761d",
+    "p09": "hr03_page_5d8dc3f5110b44438c970e05e1f9d287555ddd5a4108de6ea312b8c391d8a46c",
+    "p10": "hr03_page_b7e8f950ba4c4a397abf4147c368ba9d3f85f1750254b0bdd833f87183064069",
+    "p11": "hr03_page_b858c9ef240ffefd523bd8c9208de1fb570396e86965117ec476cdb4d5948c9c",
+    "p12": "hr03_page_7431e6e7057faa120f8d5acad93326536d3e0296d000c64f4f9b9bafa421c4f7",
+    "p13": "hr03_page_80c2db0388667c8e2b91c5a855d7c71fcdc2abdb9c2868f0a92c2d7145766da3",
+    "p14": "hr03_page_9c75135a0c7ea917db3e2a6715aeafa6158d8b8ba44664f106b1f49dc6cf9346",
+    "p15": "hr03_page_0b866f02b53e90cf4da0410902ad3ced3182ff4c0d3fb51c72049f5593b2a372",
+    "p16": "hr03_page_689a39fb545031c19a214d2eb3dd57b4458d263d3975598f3b8e19002a459043",
+    "p17": "hr03_page_8c85225ace198d3cc095d73923ffb54e0c4446ea77740c8aa4be93c5b5b8d5e3"
+  },
+  "raw_content": "{\n  \"judgments\": [\n    {\n      \"id\": \"p01\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无直接供货链证据\"\n    },\n    {\n      \"id\": \"p02\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无直接供货链证据\"\n    },\n    {\n      \"id\": \"p03\",\n      \"grade\": 2,\n      \"matches\": [\n        {\n          \"anchor_id\": \"E01\",\n          \"quotes\": [\n            \"公司从事的主要业务为：设计、生产和销售覆铜板和粘结片、印制线路板。\"\n          ]\n        }\n      ],\n      \"contradiction\": false,\n      \"reason\": \"直接支持E01\"\n    },\n    {\n      \"id\": \"p04\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无直接供货链证据\"\n    },\n    {\n      \"id\": \"p05\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无直接供货链证据\"\n    },\n    {\n      \"id\": \"p06\",\n      \"grade\": 2,\n      \"matches\": [\n        {\n          \"anchor_id\": \"E14\",\n          \"quotes\": [\n            \"公司成功承接多项数据中心\\n算力基础设施领域的高价值设备订单，业务涵盖 AI 机柜服务器及高速网络等关键系\\n统\"\n          ]\n        }\n      ],\n      \"contradiction\": false,\n      \"reason\": \"直接支持E14\"\n    },\n    {\n      \"id\": \"p07\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无直接供货链证据\"\n    },\n    {\n      \"id\": \"p08\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无直接供货链证据\"\n    },\n    {\n      \"id\": \"p09\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无直接供货链证据\"\n    },\n    {\n      \"id\": \"p10\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无直接供货链证据\"\n    },\n    {\n      \"id\": \"p11\",\n      \"grade\": 2,\n      \"matches\": [\n        {\n          \"anchor_id\": \"E03\",\n          \"quotes\": [\n            \"公司专业从事高密度印制线路板的研发、生产和销售。公司主要产品覆盖刚性电路板\\n（多层板和 HDI 为核心）、柔性电路板（单双面板、多层板、刚挠结合板）全系列，广泛\\n应用于人工智能\"\n          ]\n        }\n      ],\n      \"contradiction\": false,\n      \"reason\": \"直接支持E03\"\n    },\n    {\n      \"id\": \"p12\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无直接供货链证据\"\n    },\n    {\n      \"id\": \"p13\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无直接供货链证据\"\n    },\n    {\n      \"id\": \"p14\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无直接供货链证据\"\n    },\n    {\n      \"id\": \"p15\",\n      \"grade\": 2,\n      \"matches\": [\n        {\n          \"anchor_id\": \"E13\",\n          \"quotes\": [\n            \"浪潮信息是全球领先的 IT 基础设施产品、方案和服务提供商，为客户提供云计算、大数据、人工智能等各类创新 IT\\n产品和解决方案。\"\n          ]\n        }\n      ],\n      \"contradiction\": false,\n      \"reason\": \"直接支持E13\"\n    },\n    {\n      \"id\": \"p16\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无直接供货链证据\"\n    },\n    {\n      \"id\": \"p17\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无直接供货链证据\"\n    }\n  ]\n}",
+  "metadata": {
+    "requested_model": "deepseek-v4-pro",
+    "actual_billed_usd": null,
+    "usage": {
+      "prompt_tokens": 14688,
+      "completion_tokens": 972,
+      "total_tokens": 15660,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 14432
+    },
+    "returned_model": "deepseek-v4-pro",
+    "finish_reason": "stop",
+    "status": "completed",
+    "estimated_usd": 0.02323728
+  }
+}

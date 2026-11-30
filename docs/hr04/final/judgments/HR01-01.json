@@ -1,0 +1,40 @@
+{
+  "case_id": "HR01-01",
+  "judgment_basis": "model_assisted_unconfirmed",
+  "input_sha256": "13742d461357d575db3d086b8d8dedeccc79b8e879acdbb81c6336e1a9114523",
+  "private_page_map": {
+    "p01": "hr03_page_b858c9ef240ffefd523bd8c9208de1fb570396e86965117ec476cdb4d5948c9c",
+    "p02": "hr03_page_9dd5f79cc79d731c43f00f0bd708912f22ef59565b906feb35a06dbbb7f6cdfb",
+    "p03": "hr03_page_b68c4586398665e6cd08619dffb0250a67d4cffedc65efb4498a5ad52cf82ea4",
+    "p04": "hr03_page_979dda2bcf5f03d019bf0a2be344c1e90559de8b634b4938441cb1f9e5c34569",
+    "p05": "hr03_page_390fb6f96df7d6a7cc7691497f835677ab04b78c8bf7e5505090bc73e9dae8fd",
+    "p06": "hr03_page_3ab40d03af2f9ff1a37e45ae5c5eb1943bd94e3bc0678153b23f7b9d880f745a",
+    "p07": "hr03_page_2ea751bfce0c4d18fdd711e040576691c40795774ef7d2098cb533f3b8587a52",
+    "p08": "hr03_page_05c80bd6fdacc991bd38fdbc25d2d3447b5898ae3c3aae1d812fdf6c1d5aa53d",
+    "p09": "hr03_page_a082b5c14157a780f00dd4f8c363f966a67b18e9d7aa8c7dea3987ea1c41e2e4",
+    "p10": "hr03_page_8e89db9f2cfe116260c3ffa016c63ad833f1570b394108dad16e033589d3dae7",
+    "p11": "hr03_page_72d7292cddac7c717efae8a0ce70c0d90b150adcd5460d4ccb574977e9c7a72e",
+    "p12": "hr03_page_9306fca9ddc1e97df28e97d98592567022ed4d19b25d744d3bd8fd7d63839c0a",
+    "p13": "hr03_page_9faa6fbd0a86940235ca6db1b8efcd34f4ea36563c8d5afa0a5cad5984808a88",
+    "p14": "hr03_page_f6cffc36026eb2904208e2b1db1bdbbb79b3650256ed6c4cd3833c30f968b29e"
+  },
+  "raw_content": "{\n  \"judgments\": [\n    {\n      \"id\": \"p01\",\n      \"grade\": 2,\n      \"matches\": [\n        {\n          \"anchor_id\": \"E03\",\n          \"quotes\": [\n            \"公司专业从事高密度印制线路板的研发、生产和销售。公司主要产品覆盖刚性电路板\\n（多层板和 HDI 为核心）、柔性电路板（单双面板、多层板、刚挠结合板）全系列，广泛\\n应用于人工智能\"\n          ]\n        }\n      ],\n      \"contradiction\": false,\n      \"reason\": \"直接支持E03锚点\"\n    },\n    {\n      \"id\": \"p02\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"成本数据，不直接支持锚点\"\n    },\n    {\n      \"id\": \"p03\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"风险描述，不直接支持锚点\"\n    },\n    {\n      \"id\": \"p04\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"研发项目，不直接支持锚点\"\n    },\n    {\n      \"id\": \"p05\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"研发项目列表，不直接支持锚点\"\n    },\n    {\n      \"id\": \"p06\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"子公司信息，不直接支持锚点\"\n    },\n    {\n      \"id\": \"p07\",\n      \"grade\": 2,\n      \"matches\": [\n        {\n          \"anchor_id\": \"E01\",\n          \"quotes\": [\n            \"公司从事的主要业务为：设计、生产和销售覆铜板和粘结片、印制线路板。\"\n          ]\n        },\n        {\n          \"anchor_id\": \"E02\",\n          \"quotes\": [\n            \"产品主要供制作\\n单、双面线路板及高多层线路板，广泛应用于高算力、AI 服务器\"\n          ]\n        }\n      ],\n      \"contradiction\": false,\n      \"reason\": \"直接支持E01和E02锚点\"\n    },\n    {\n      \"id\": \"p08\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"行业趋势，不直接支持锚点\"\n    },\n    {\n      \"id\": \"p09\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"经营计划，不直接支持锚点\"\n    },\n    {\n      \"id\": \"p10\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"研发项目，不直接支持锚点\"\n    },\n    {\n      \"id\": \"p11\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"研发项目列表，不直接支持锚点\"\n    },\n    {\n      \"id\": \"p12\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"研发项目列表，不直接支持锚点\"\n    },\n    {\n      \"id\": \"p13\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"市场地位，不直接支持锚点\"\n    },\n    {\n      \"id\": \"p14\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"经营数据，不直接支持锚点\"\n    }\n  ]\n}",
+  "metadata": {
+    "requested_model": "deepseek-v4-pro",
+    "actual_billed_usd": null,
+    "usage": {
+      "prompt_tokens": 10951,
+      "completion_tokens": 829,
+      "total_tokens": 11780,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 10951
+    },
+    "returned_model": "deepseek-v4-pro",
+    "finish_reason": "stop",
+    "status": "completed",
+    "estimated_usd": 0.017738160000000003
+  }
+}

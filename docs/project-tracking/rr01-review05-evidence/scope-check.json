@@ -1,0 +1,13 @@
+{
+  "existing_files": 529,
+  "unchanged": 529,
+  "changed": [],
+  "missing": [],
+  "head": "0739f0b9bc837b52f6c4e6d6588bc82b8fb1ce1f",
+  "head_unchanged": true,
+  "index_unchanged": true,
+  "only_reviewer_files_authorized": [
+    "docs/project-tracking/RR-01-REVIEW-05.md",
+    "docs/project-tracking/rr01-review05-evidence/"
+  ]
+}

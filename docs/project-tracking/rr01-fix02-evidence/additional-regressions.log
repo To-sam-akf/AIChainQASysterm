@@ -1,0 +1,67 @@
+...................................F.F....                               [100%]
+=================================== FAILURES ===================================
+_ test_matching_metric_and_dimension_can_pass[\u516c\u53f8\u7532\u529f\u7387\u662f\u591a\u5c11\uff1f-\u516c\u53f8\u7532\u529f\u738710kW] _
+
+question = '公司甲功率是多少？', text = '公司甲功率10kW'
+
+    @pytest.mark.parametrize('question,text', [
+        ('公司甲研发投入金额是多少？', '公司甲研发投入10亿元'),
+        ('公司甲研发投入是多少？', '公司甲研发投入10万元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发投入10元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发投入10万美元'),
+        ('公司甲研发投入占比是多少？', '公司甲研发投入占比10%'),
+        ('公司甲研发人数是多少？', '公司甲研发团队有10个成员'),
+        ('公司甲收入是多少？', '公司甲收入10亿元'),
+        ('公司甲利润是多少？', '公司甲利润10亿元'),
+        ('公司甲研发投入金额及占比是多少？', '公司甲研发投入10亿元，研发投入占比10%'),
+        ('公司甲研发投入金额、占比是多少？', '公司甲研发投入10亿元，研发投入占比10%'),
+        ('公司甲功率是多少？', '公司甲功率10kW'),
+        ('公司甲内存容量是多少？', '公司甲内存容量10GB'),
+        ('公司甲端口速率是多少？', '公司甲端口速率10Gbps'),
+    ])
+    def test_matching_metric_and_dimension_can_pass(question, text):
+        draft = text + '[E1]。'
+        final, _, verification, audit, _ = reviewed(question, draft, text + '。')
+>       assert final == draft and audit['edits'] == []
+E       AssertionError: assert ('公司甲功率10kW[E1...核实，不能视为已证实结论。' == '公司甲功率10kW[E1]。'
+E         
+E         - 公司甲功率10kW[E1]。
+E         + 公司甲功率10kW[E1]。
+E         ?               +
+E         + 
+E         + 审核边界：部分陈述或投资推理尚未核实，不能视为已证实结论。)
+
+tests/test_rr01_review02_regressions.py:126: AssertionError
+_ test_matching_metric_and_dimension_can_pass[\u516c\u53f8\u7532\u7aef\u53e3\u901f\u7387\u662f\u591a\u5c11\uff1f-\u516c\u53f8\u7532\u7aef\u53e3\u901f\u738710Gbps] _
+
+question = '公司甲端口速率是多少？', text = '公司甲端口速率10Gbps'
+
+    @pytest.mark.parametrize('question,text', [
+        ('公司甲研发投入金额是多少？', '公司甲研发投入10亿元'),
+        ('公司甲研发投入是多少？', '公司甲研发投入10万元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发投入10元'),
+        ('公司甲研发投入金额是多少？', '公司甲研发投入10万美元'),
+        ('公司甲研发投入占比是多少？', '公司甲研发投入占比10%'),
+        ('公司甲研发人数是多少？', '公司甲研发团队有10个成员'),
+        ('公司甲收入是多少？', '公司甲收入10亿元'),
+        ('公司甲利润是多少？', '公司甲利润10亿元'),
+        ('公司甲研发投入金额及占比是多少？', '公司甲研发投入10亿元，研发投入占比10%'),
+        ('公司甲研发投入金额、占比是多少？', '公司甲研发投入10亿元，研发投入占比10%'),
+        ('公司甲功率是多少？', '公司甲功率10kW'),
+        ('公司甲内存容量是多少？', '公司甲内存容量10GB'),
+        ('公司甲端口速率是多少？', '公司甲端口速率10Gbps'),
+    ])
+    def test_matching_metric_and_dimension_can_pass(question, text):
+        draft = text + '[E1]。'
+        final, _, verification, audit, _ = reviewed(question, draft, text + '。')
+>       assert final == draft and audit['edits'] == []
+E       AssertionError: assert ('公司甲端口速率10Gbp...核实，不能视为已证实结论。' == '公司甲端口速率10Gbps[E1]。'
+E         
+E         - 公司甲端口速率10Gbps[E1]。
+E         + 公司甲端口速率10Gbps[E1]。
+E         ?                   +
+E         + 
+E         + 审核边界：部分陈述或投资推理尚未核实，不能视为已证实结论。)
+
+tests/test_rr01_review02_regressions.py:126: AssertionError
+2 failed, 40 passed in 1.88s

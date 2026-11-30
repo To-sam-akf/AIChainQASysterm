@@ -1,0 +1,15 @@
+{
+  "name": "hr02-historical-seal",
+  "argv": [
+    "python3",
+    "-B",
+    "docs/hr02/verify.py"
+  ],
+  "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+  "observed_at_utc": "2026-11-30T06:45:16.819601+00:00",
+  "exit_code": 1,
+  "expected_exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/home/sanmu/AIQASYS-hybrid-retrieval-plan/docs/hr02/verify.py\", line 109, in <module>\n    main()\n  File \"/home/sanmu/AIQASYS-hybrid-retrieval-plan/docs/hr02/verify.py\", line 100, in main\n    assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == h, name\nAssertionError: tests/test_task_gate.py\n",
+  "interpretation": "expected historical seal difference after HR03 gate test evolution; not called PASS"
+}

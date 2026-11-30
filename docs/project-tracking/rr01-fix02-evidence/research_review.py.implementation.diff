@@ -1,0 +1,174 @@
+--- before/aika/agents/research_review.py
++++ after/aika/agents/research_review.py
+@@ -35,6 +35,7 @@
+ 每个输入单元和任务要求必须且只能有一个判定；不得新增任务要求、补写初稿、推荐答案或自评分。
+ supported 和 contradiction 都必须给出直接支持该判定的原文引句。
+ covered 必须用 answer_spans 定位当前答案中的完整单元，并由该单元的引句提供依据；没有依据填 unknown。
++quantity_constraints 是从问题冻结的指标和量纲要求；比例、人数、其他指标的金额不能代替所问金额。
+ """
+ 
+ 
+@@ -157,13 +158,125 @@
+             {"start": a.start(), "end": a.end(), "before": a[0], "after": b[0]})
+ 
+ 
+-def question_requirements(question: str, plan: Any) -> list[dict[str, str]]:
++# These are conservative coverage guards, not a semantic truth oracle. Unknown
++# metrics still require model review; recognized numeric requests must also pass
++# the frozen indicator/unit checks on both answer and anchored source text.
++QUANTITY_METRICS = {
++    "研发投入": r"研发(?:投入|费用|支出|经费|开支)",
++    "收入": r"营业收入|营收|收入",
++    "利润": r"净利润|利润",
++    "研发人数": r"研发(?:人员|人数|团队)",
++    "人数": r"员工|职工|人数|人员",
++    "数量": r"设备|台数|数量|销量|出货量",
++    "毛利率": r"毛利率",
++    "金额": r"投入|费用|支出|经费|开支",
++    "功率": r"功率",
++    "容量": r"内存容量|显存容量|存储容量|容量",
++    "带宽": r"端口速率|速率|带宽",
++}
++METRIC_PATTERN = re.compile("|".join(f"(?P<m{i}>{pattern})" for i, pattern in enumerate(QUANTITY_METRICS.values())))
++QUANTITY_UNITS = {
++    "money": r"(?:亿|万|千|百)?(?:美元|港元|欧元|人民币|元)",
++    "ratio": r"%|％|个百分点",
++    "people": r"(?:万|千)?(?:人|名|个成员)",
++    "count": r"(?:万|千)?(?:台|套|个|件|只)",
++    "power": r"kW|MW|W",
++    "memory": r"GB|TB|MB",
++    "bandwidth": r"GB/s|Gb/s|Tb/s|Mbps|Gbps|Tbps",
++}
++
++
++def _metric_segments(text: str):
++    """Keep a value with its own indicator, never a neighboring metric's unit."""
++    for clause in re.split(r"[，,。；;！？?\n]|以及|并且|兼有|伴随|[且及与和]", CITATIONS.sub("", text)):
++        matches = list(METRIC_PATTERN.finditer(clause))
++        for index, match in enumerate(matches):
++            key = list(QUANTITY_METRICS)[int(match.lastgroup[1:])]
++            end = matches[index + 1].start() if index + 1 < len(matches) else len(clause)
++            yield key, clause[match.start():end]
++
++
++def _quantity_constraints(question: str) -> list[dict[str, str]]:
++    constraints = []
++    inherited = ""
++    for clause in re.split(r"[，,。；;！？?、]|以及|[及与和]", question):
++        segments = list(_metric_segments(clause))
++        if not segments and inherited and re.search(r"金额|占比|比例|比重|比率|增速|同比|人数|数量", clause):
++            segments = [(inherited, clause)]
++        for metric, text in segments:
++            inherited = metric
++            if re.search(r"占比|比例|比重|(?<!功)(?<!速)率|增速|同比|百分比", text):
++                dimension = "ratio"
++            elif metric in {"研发人数", "人数"} or re.search(r"人数|几人|多少人", text):
++                dimension = "people"
++            elif metric == "数量":
++                if not re.search(r"数量|台数|几台|多少台|销量|出货量", text):
++                    continue  # e.g. 设备功率 asks power, not a device count.
++                dimension = "count"
++            elif metric in {"功率", "容量", "带宽"}:
++                dimension = {"功率": "power", "容量": "memory", "带宽": "bandwidth"}[metric]
++            elif metric in {"研发投入", "收入", "利润", "金额"} or re.search(r"金额|几亿|几万", text):
++                dimension = "money"
++            else:
++                continue
++            constraint = {"metric": metric, "dimension": dimension}
++            if constraint not in constraints:
++                constraints.append(constraint)
++            if "金额" in text and dimension != "money":
++                constraints.append({"metric": metric, "dimension": "money"})
++    if not constraints and re.search(r"金额|几亿|几万", question):
++        # An unrecognized indicator cannot be certified by arbitrary quantities.
++        constraints.append({"metric": "未识别金额指标", "dimension": "money"})
++    return constraints
++
++
++def _quantity_values(text: str, constraint: dict[str, str]) -> set[str]:
++    values = set()
++    for metric, segment in _metric_segments(text):
++        if metric != constraint["metric"]:
++            continue
++        dimension = constraint["dimension"]
++        if dimension == "money" and re.search(r"占比|比例|比重|率|人均|每人|每台|[/／](?:人|台)", segment):
++            continue
++        pattern = (r"(?<![\d.])\d+(?:,\d{3})*(?:\.\d+)?\s*(?:" + QUANTITY_UNITS[dimension]
++                   + r")(?![/／A-Za-z0-9%％])")
++        values.update(re.sub(r"\s+", "", m.group()) for m in re.finditer(pattern, segment))
++    return values
++
++
++def _quantity_covered(item: dict[str, Any], constraint: dict[str, str], sources: dict[str, Any]) -> bool:
++    def contexts(text, header=""):
++        if "|" in text and header:
++            cells, headers = text.strip().strip("|").split("|"), header.strip().strip("|").split("|")
++            if len(cells) == len(headers):
++                return [h.strip() + " " + c.strip() for h, c in zip(headers, cells)]
++        return [text]
++    values = set().union(*(_quantity_values(text, constraint) for text in contexts(item["text"], item["table_header"])))
++    if not values:
++        return False
++    # Use the validated continuous quotes, with table headers only from their
++    # actual source. Never borrow an answer header to reinterpret source cells.
++    for link in item["evidence"]:
++        source_units = split_statements(sources[link["id"]]["evidence"])
++        source_values = set()
++        for unit in source_units:
++            if link["source_start"] <= unit["start"] and unit["end"] <= link["source_end"]:
++                for text in contexts(unit["text"], unit["table_header"]):
++                    source_values.update(_quantity_values(text, constraint))
++        if values & source_values:
++            return True
++    return False
++
++
++def question_requirements(question: str, plan: Any) -> list[dict[str, Any]]:
+     """Freeze public task requirements before asking the reviewing model."""
+     texts = [question]
+     texts.extend(company for company in getattr(plan, "companies", []) if company in question)
+     texts.extend(re.findall(r"(?:19|20)\d{2}年?", question))
+     texts.extend(term for term in ("收入", "利润", "研发", "风险", "反证", "比较", "对比", "单位", "口径") if term in question)
+-    return [{"id": f"Q{i + 1}", "requirement": text} for i, text in enumerate(dict.fromkeys(texts))]
++    requirements = [{"id": f"Q{i + 1}", "requirement": text} for i, text in enumerate(dict.fromkeys(texts))]
++    requirements[0]["quantity_constraints"] = _quantity_constraints(question)
++    return requirements
+ 
+ 
+ def _identity(card: Any) -> tuple[str, ...]:
+@@ -198,7 +311,7 @@
+ 
+ 
+ def _validated_round(payload: Any, units: list[dict[str, Any]], pool: list[dict[str, Any]],
+-                     *, investment: bool, expected_requirements: list[dict[str, str]]) -> dict[str, Any]:
++                     *, investment: bool, expected_requirements: list[dict[str, Any]]) -> dict[str, Any]:
+     if not isinstance(payload, dict) or not isinstance(payload.get("items"), list):
+         raise ValueError("invalid_review_schema")
+     by_id = {row["review_id"]: row for row in pool}
+@@ -275,7 +388,7 @@
+                     located.append({"id": item["id"], "quote": item["text"],
+                                     "start": item["start"], "end": item["end"],
+                                     "evidence": item["evidence"]})
+-        text = "\n".join(span["quote"] for span in located)
++        text = "\n".join(reviewed[span["id"]]["table_header"] + "\n" + span["quote"] for span in located)
+         task = row["requirement"]
+         terms = re.findall(r"(?:19|20)\d{2}年?|收入|利润|研发|风险|反证|单位|口径", task)
+         # Discrete subject/year/metric requirements come from the frozen task
+@@ -285,8 +398,15 @@
+             terms.append(task)
+         complete = (bool(located) and len(located) == len(spans)
+                     and all(term in text for term in terms))
+-        if re.search(r"多少|金额|数值|几亿|几万", task) and not re.search(
+-                r"\d+(?:\.\d+)?\s*(?:亿|万|元|%|％|台|个|倍|GB|TB|kW|MW)", CITATIONS.sub("", text)):
++        constraints = next(r for r in expected_requirements if r["id"] == row["id"]).get("quantity_constraints", [])
++        row["quantity_constraints"] = constraints
++        if constraints:
++            if not all(any(_quantity_covered(reviewed[span["id"]], constraint, by_id) for span in located)
++                       for constraint in constraints):
++                complete = False
++        elif re.search(r"多少|金额|数值|几亿|几万", task):
++            # No recognized metric/unit contract: an arbitrary quantity is
++            # insufficient to certify coverage of the requested indicator.
+             complete = False
+         if row["status"] == "covered" and not complete:
+             row["status"] = "unknown"

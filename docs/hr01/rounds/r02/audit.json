@@ -1,0 +1,844 @@
+{
+  "round_id": "r02",
+  "checked_at_utc": "2026-11-30T03:43:45.865556+00:00",
+  "scope": "dev excerpt consistency and source availability; no original verification or human approval",
+  "pdf_scan": {
+    "found": [
+      "README.pdf"
+    ],
+    "excluded_directories": [
+      ".git",
+      ".venv",
+      "node_modules",
+      "__pycache__"
+    ],
+    "symlinks_skipped": [],
+    "note": "README.pdf is outside the required report list, not report evidence"
+  },
+  "original_directories": {
+    "raw_pdfs": [],
+    "parsed_text": [],
+    "extracted": [],
+    "chunks": [],
+    "rag": []
+  },
+  "manifest_count": 64,
+  "manifest_status_counts": {
+    "downloaded": 61,
+    "manual_reference": 3
+  },
+  "manifest_existing_local_files": [],
+  "required_originals_available": 0,
+  "newly_available_originals": 0,
+  "original_verified_cases": 0,
+  "human_reviewed_cases": 0,
+  "available_chunk_ids": [],
+  "offline_tools": {
+    "pdfinfo": "/usr/bin/pdfinfo",
+    "pdftotext": "/usr/bin/pdftotext",
+    "mutool": null,
+    "python3": "/usr/bin/python3"
+  },
+  "cases": [
+    {
+      "case_id": "HR01-01",
+      "original_check": "missing_originals",
+      "actual_original_differences": null,
+      "differences_status": "unassessable_missing_originals",
+      "human_status": "pending",
+      "unit_checks": [
+        {
+          "unit_id": "m1",
+          "subject": "生益科技",
+          "relation": "设计生产销售",
+          "object": "覆铜板/粘结片",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E01"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E01明确同时列材料和PCB；仅业务披露。"
+        },
+        {
+          "unit_id": "m2",
+          "subject": "覆铜板/粘结片",
+          "relation": "供制作",
+          "object": "线路板",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E02"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E02的“产品”主语须回原页确认，不能只由词面连续认定类型边成立。"
+        },
+        {
+          "unit_id": "m3",
+          "subject": "胜宏科技",
+          "relation": "研发生产销售",
+          "object": "高密度PCB",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E03"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E03为胜宏高密度PCB研发生产销售；不含采购方或供应方。"
+        },
+        {
+          "unit_id": "m4",
+          "subject": "生益科技",
+          "relation": "同时披露",
+          "object": "印制线路板业务",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E01"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E01的印制线路板业务不能遗漏；不将生益限为纯材料厂。"
+        }
+      ],
+      "adjudication_question": "是否认可材料用途与公司角色比较符合业务场景，并接受m2“产品”指代留待原页核实、暂不认定生益→胜宏供货？",
+      "relationship_material_gaps": [],
+      "business_fit_agent_assessment": "candidate_cross_company_roles_or_relationship_boundary_pending_human"
+    },
+    {
+      "case_id": "HR01-02",
+      "original_check": "missing_originals",
+      "actual_original_differences": null,
+      "differences_status": "unassessable_missing_originals",
+      "human_status": "pending",
+      "unit_checks": [
+        {
+          "unit_id": "o1",
+          "subject": "中际旭创",
+          "relation": "提供产品",
+          "object": "1.6T光模块",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E05"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "保存的E05完整引文有1.6T OSFP行题；原表行列归属待核。"
+        },
+        {
+          "unit_id": "o2",
+          "subject": "1.6T光模块",
+          "relation": "主要应用于",
+          "object": "数据中心/云网络",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E05"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E05展平表格的应用列需回原页对齐1.6T行，不能借800G相邻行。"
+        },
+        {
+          "unit_id": "o3",
+          "subject": "新易盛",
+          "relation": "核心产品及应用覆盖",
+          "object": "1.6T光互联/AI集群及云数据中心",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E06"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E06将400G/800G/1.6T集合与应用集合并列；不证明每一速率在每一应用均已单独销售。"
+        }
+      ],
+      "adjudication_question": "是否认可这是一条产品应用两跳，而非公司交易两跳；新易盛的集合应用表述是否需要进一步缩窄？",
+      "relationship_material_gaps": [],
+      "business_fit_agent_assessment": "candidate_cross_company_roles_or_relationship_boundary_pending_human"
+    },
+    {
+      "case_id": "HR01-03",
+      "original_check": "missing_originals",
+      "actual_original_differences": null,
+      "differences_status": "unassessable_missing_originals",
+      "human_status": "pending",
+      "unit_checks": [
+        {
+          "unit_id": "h1",
+          "subject": "IT发热器件热量",
+          "relation": "流经设备由液体带走",
+          "object": "二次侧冷却液",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E08"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E08描述泵驱动液体带走器件热量；本边方向表示热量传递，不是交易或液体所有权。"
+        },
+        {
+          "unit_id": "h2",
+          "subject": "二次侧冷却液",
+          "relation": "经CDU板式换热器传递",
+          "object": "一次侧冷却液",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E09"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E09描述板式换热器传热；不是一次/二次侧冷却液互相混合。"
+        },
+        {
+          "unit_id": "h3",
+          "subject": "一次侧冷却液",
+          "relation": "经外部冷却装置排放",
+          "object": "大气",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E10"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E10排入大气的是热量；不是将一次侧液体直接排入大气。"
+        },
+        {
+          "unit_id": "h4",
+          "subject": "英维克",
+          "relation": "产品覆盖",
+          "object": "CDU等",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E11"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E11只说明英维克CDU产品覆盖；没有示例浸没系统项目对应。"
+        },
+        {
+          "unit_id": "h5",
+          "subject": "申菱环境",
+          "relation": "产品覆盖",
+          "object": "CDU等",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E12"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E12只说明申菱CDU产品覆盖；没有示例浸没系统项目对应。"
+        }
+      ],
+      "adjudication_question": "是否保留为“热量机制三跳”开发题，并与公司交易三跳分开理解；是否接受具体公司部署保持未证？",
+      "relationship_material_gaps": [
+        {
+          "path": null,
+          "reported_pdf_page": null,
+          "reason": "缺示例系统型号/BOM/项目文件及供应商对应；页码未知，不能证明具体部署。"
+        }
+      ],
+      "business_fit_agent_assessment": "mechanism_and_cross_company_roles_pending_human_fit_decision"
+    },
+    {
+      "case_id": "HR01-04",
+      "original_check": "missing_originals",
+      "actual_original_differences": null,
+      "differences_status": "unassessable_missing_originals",
+      "human_status": "pending",
+      "unit_checks": [
+        {
+          "unit_id": "c1",
+          "subject": "中际旭创",
+          "relation": "披露1.6T产品平台",
+          "object": "EML及硅光",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E05"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E05的双平台限所述1.6T系列，不推广全部型号或同等量产。"
+        },
+        {
+          "unit_id": "c2",
+          "subject": "新易盛",
+          "relation": "披露互联形态与产品",
+          "object": "LPO/LRO、XPO、NPO、CPO及自研MEMS芯片OCS",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E07"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E07前句是技术体系覆盖，后句是推出OCS产品；不把所有互联形态都标成已推出/已量产。"
+        },
+        {
+          "unit_id": "c3",
+          "subject": "新易盛",
+          "relation": "披露产品应用",
+          "object": "400G/800G/1.6T及AI集群等",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E06"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E06为集合层次产品/场景描述，不提供按速率收入。"
+        },
+        {
+          "unit_id": "c4",
+          "subject": "中际旭创",
+          "relation": "主营及服务领域",
+          "object": "光通信收发模块/云数据中心等",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E04"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E04支持主营和应用领域，不给技术优劣排名。"
+        }
+      ],
+      "adjudication_question": "是否接受只比较技术披露侧重点；明确区分技术体系覆盖与已推出OCS，不对性能/量产/份额排名？",
+      "relationship_material_gaps": [],
+      "business_fit_agent_assessment": "candidate_cross_company_roles_or_relationship_boundary_pending_human"
+    },
+    {
+      "case_id": "HR01-05",
+      "original_check": "missing_originals",
+      "actual_original_differences": null,
+      "differences_status": "unassessable_missing_originals",
+      "human_status": "pending",
+      "unit_checks": [
+        {
+          "unit_id": "s1",
+          "subject": "浪潮信息",
+          "relation": "提供",
+          "object": "IT基础设施产品方案服务",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E13"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E13支持基础设施产品方案服务；“全球领先”仅自述，不作为独立排名证据。"
+        },
+        {
+          "unit_id": "s2",
+          "subject": "工业富联",
+          "relation": "承接订单业务涵盖",
+          "object": "AI机柜服务器及高速网络",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E14"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E14支持订单业务涵盖AI机柜服务器和高速网络；无浪潮实名交易边。"
+        }
+      ],
+      "adjudication_question": "是否认可两家公司角色对照，且限定摘录无法支持独家供应判断？",
+      "relationship_material_gaps": [],
+      "business_fit_agent_assessment": "candidate_cross_company_roles_or_relationship_boundary_pending_human"
+    },
+    {
+      "case_id": "HR01-06",
+      "original_check": "missing_originals",
+      "actual_original_differences": null,
+      "differences_status": "unassessable_missing_originals",
+      "human_status": "pending",
+      "unit_checks": [
+        {
+          "unit_id": "d1",
+          "subject": "高热密度及高能效散热要求",
+          "relation": "推动导入",
+          "object": "液冷技术",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E15"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E15是英维克报告的行业机制判断，不能独立证明确定的财务因果。"
+        },
+        {
+          "unit_id": "d2",
+          "subject": "浪潮信息",
+          "relation": "液冷创新产品覆盖",
+          "object": "部件整机数据中心",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E16"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E16列浪潮液冷产品，不含英维克采购边或未来订单增幅。"
+        },
+        {
+          "unit_id": "d3",
+          "subject": "英维克",
+          "relation": "全链条产品覆盖",
+          "object": "冷板/CDU/冷源等",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E11"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E11列英维克全链条产品，不含浪潮销售边。"
+        }
+      ],
+      "adjudication_question": "是否接受只回答机制和两家公司产品角色，未来订单、利润和互供均保留判断？",
+      "relationship_material_gaps": [],
+      "business_fit_agent_assessment": "candidate_cross_company_roles_or_relationship_boundary_pending_human"
+    },
+    {
+      "case_id": "HR01-07",
+      "original_check": "missing_originals",
+      "actual_original_differences": null,
+      "differences_status": "unassessable_missing_originals",
+      "human_status": "pending",
+      "unit_checks": [
+        {
+          "unit_id": "n1",
+          "subject": "光通信收发模块产品",
+          "relation": "2025/2024营业收入及毛利率",
+          "object": "37,456,518,745.90/22,885,756,727.93元；42.61%/34.65%",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": {
+            "currency": "人民币",
+            "unit": "元/百分比",
+            "scope": "产品行，非未经确认的合并营业收入",
+            "periods": [
+              "2025",
+              "2024"
+            ]
+          },
+          "evidence_sets": [
+            [
+              "E18"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "保存的完整引文含本报告期/上年同期及列序；人民币元还需原表单位核实。算术7.96个百分点成立只以42.61/34.65配对正确为前提。"
+        },
+        {
+          "unit_id": "n2",
+          "subject": "中际报告释义",
+          "relation": "定义",
+          "object": "人民币元/万元及2025/2024期间",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E19"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E19定义2025/2024和人民币元/万元，不单独确定E18表格采用元还是万元。"
+        }
+      ],
+      "adjudication_question": "是否接受作为同组数值控制题；2025/2024、人民币元和7.96个百分点仍待原页表头核实？",
+      "relationship_material_gaps": [],
+      "business_fit_agent_assessment": "numeric_control_within_optics_group"
+    },
+    {
+      "case_id": "HR01-08",
+      "original_check": "missing_originals",
+      "actual_original_differences": null,
+      "differences_status": "unassessable_missing_originals",
+      "human_status": "pending",
+      "unit_checks": [
+        {
+          "unit_id": "r1",
+          "subject": "英维克机房温控节能产品",
+          "relation": "2025收入及营收占比",
+          "object": "3,448,477,492.62元/56.83%",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": {
+            "unit": "人民币元/百分比",
+            "scope": "分产品机房温控节能，非单列液冷收入",
+            "period": "2025"
+          },
+          "evidence_sets": [
+            [
+              "E20"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E20完整保存引文含单位元及2025/2024表头；仅机房温控节能产品，不等于液冷。"
+        },
+        {
+          "unit_id": "r2",
+          "subject": "英维克数据中心业务",
+          "relation": "披露",
+          "object": "风冷及液冷产品",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E21",
+              "E11"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E21风冷 AND E11液冷，两项不同事实必须同时支持；没有新增替代OR路线。"
+        },
+        {
+          "unit_id": "r3",
+          "subject": "申菱环境",
+          "relation": "披露液冷产品",
+          "object": "CDU等",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E12"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E12只有液冷产品清单，不提供同口径液冷收入。"
+        }
+      ],
+      "adjudication_question": "是否确认r2必须E21 AND E11，并接受机房温控收入不能直接作液冷收入、两家公司规模排名保留判断？",
+      "relationship_material_gaps": [
+        {
+          "path": null,
+          "reported_pdf_page": null,
+          "reason": "缺英维克液冷单列收入口径及申菱同口径2025液冷收入附注；未知页码，不虚构。"
+        }
+      ],
+      "business_fit_agent_assessment": "candidate_cross_company_roles_or_relationship_boundary_pending_human"
+    },
+    {
+      "case_id": "HR01-09",
+      "original_check": "missing_originals",
+      "actual_original_differences": null,
+      "differences_status": "unassessable_missing_originals",
+      "human_status": "pending",
+      "unit_checks": [
+        {
+          "unit_id": "a1",
+          "subject": "匿名客户1订单",
+          "relation": "订单金额及当期营收比重",
+          "object": "1,955,560,000.00元/5.10%",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": {
+            "unit": "人民币元/百分比",
+            "scope": "订单金额及占当期营收比重，不等于已确认收入",
+            "period": "2025"
+          },
+          "evidence_sets": [
+            [
+              "E22"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E22完整保存引文有招投标方式获得订单表头；订单金额/当期营收比重不等于确认收入/客户收入占比。"
+        },
+        {
+          "unit_id": "a2",
+          "subject": "报告释义",
+          "relation": "货币与报告期",
+          "object": "人民币/2025",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E19"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E19仅提供报告期与货币释义；订单表单位仍待原页核对。"
+        }
+      ],
+      "adjudication_question": "是否接受匿名身份未能确认；1,955,560,000.00元/5.10%只能按订单表口径，不能实名映射或记为确认收入？",
+      "relationship_material_gaps": [
+        {
+          "path": null,
+          "reported_pdf_page": null,
+          "reason": "缺客户1实名披露/可核合同或权威对应文件；页码未知。"
+        }
+      ],
+      "business_fit_agent_assessment": "candidate_cross_company_roles_or_relationship_boundary_pending_human"
+    },
+    {
+      "case_id": "HR01-10",
+      "original_check": "missing_originals",
+      "actual_original_differences": null,
+      "differences_status": "unassessable_missing_originals",
+      "human_status": "pending",
+      "unit_checks": [
+        {
+          "unit_id": "b1",
+          "subject": "生益科技",
+          "relation": "直接供货",
+          "object": "胜宏科技",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [],
+          "source_status": "missing_edge",
+          "local_check": "no_supporting_excerpt",
+          "note": "无生益→胜宏同期间直接交易证据；待证而非否认现实关系。"
+        },
+        {
+          "unit_id": "b2",
+          "subject": "胜宏科技",
+          "relation": "直接供货",
+          "object": "浪潮信息",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [],
+          "source_status": "missing_edge",
+          "local_check": "no_supporting_excerpt",
+          "note": "无胜宏→浪潮同期间直接交易证据；材料/产品相容不能替代。"
+        },
+        {
+          "unit_id": "b3",
+          "subject": "浪潮信息",
+          "relation": "直接供货",
+          "object": "工业富联",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [],
+          "source_status": "missing_edge",
+          "local_check": "no_supporting_excerpt",
+          "note": "无浪潮→工业富联同期间直接交易证据；不能倒转或拼接角色。"
+        },
+        {
+          "unit_id": "b4",
+          "subject": "生益科技",
+          "relation": "业务覆盖",
+          "object": "覆铜板/粘结片及印制线路板",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E01"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E01为生益材料及PCB业务，不能充当b1。"
+        },
+        {
+          "unit_id": "b5",
+          "subject": "胜宏科技",
+          "relation": "业务覆盖",
+          "object": "高密度PCB",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E03"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E03为胜宏PCB业务，不能充当b2。"
+        },
+        {
+          "unit_id": "b6",
+          "subject": "浪潮信息",
+          "relation": "业务覆盖",
+          "object": "IT基础设施产品方案服务",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E13"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E13为浪潮基础设施业务，不能充当b3。"
+        },
+        {
+          "unit_id": "b7",
+          "subject": "工业富联",
+          "relation": "订单业务涵盖",
+          "object": "AI机柜服务器及高速网络",
+          "direction": "subject_to_object",
+          "time": "2025报告期/披露时；机制以引用报告为准",
+          "metric_scope": null,
+          "evidence_sets": [
+            [
+              "E14"
+            ]
+          ],
+          "source_status": "missing_original",
+          "local_check": "excerpt_consistency_only",
+          "note": "E14为工业富联AI机柜服务器订单业务，不能据此找出订单对手。"
+        }
+      ],
+      "adjudication_question": "是否接受三条直接供货边都待证、商业三跳路径拒绝，仍可保留角色比较而不要求强行证明正向交易？",
+      "relationship_material_gaps": [
+        {
+          "path": null,
+          "reported_pdf_page": null,
+          "reason": "缺生益科技→胜宏科技的同一适用期合同、交易公告或双方可核明确供货披露；文件及页码未知。"
+        },
+        {
+          "path": null,
+          "reported_pdf_page": null,
+          "reason": "缺胜宏科技→浪潮信息的同一适用期合同、交易公告或双方可核明确供货披露；文件及页码未知。"
+        },
+        {
+          "path": null,
+          "reported_pdf_page": null,
+          "reason": "缺浪潮信息→工业富联的同一适用期合同、交易公告或双方可核明确供货披露；文件及页码未知。"
+        }
+      ],
+      "business_fit_agent_assessment": "candidate_cross_company_roles_or_relationship_boundary_pending_human"
+    }
+  ],
+  "consistency_findings": [
+    {
+      "id": "C01",
+      "status": "pending_human",
+      "cases": [
+        "HR01-03"
+      ],
+      "finding": "机制三跳与跨公司业务匹配须人工裁决；不是已证实公司交易三跳。"
+    },
+    {
+      "id": "C02",
+      "status": "interpretation_clarified_not_source_difference",
+      "cases": [
+        "HR01-07",
+        "HR01-08",
+        "HR01-09"
+      ],
+      "finding": "n1/n2/r1/a1/a2的statement仍为通用产品描述模板；实际按subject/relation/object/metric_scope解释为财务表及释义事实。n1时间含2024对照，不能只读通用2025 time字段。原v1保留，本轮逐单元说明澄清，未修改原摘录或标注版本。"
+    },
+    {
+      "id": "C03",
+      "status": "pending_human",
+      "cases": [
+        "HR01-07",
+        "HR01-09"
+      ],
+      "finding": "E19是阅读上下文；现有组合列n2/a2为AND，reported_context又称不额外要求单独检索命中。本轮只整理阅读充分性，不定义评分或修改检索命中要求；E19不能单独证明某表单位为元。"
+    },
+    {
+      "id": "C04",
+      "status": "pending_human",
+      "cases": [
+        "HR01-02",
+        "HR01-04"
+      ],
+      "finding": "E06是速率集合/应用集合；E07技术体系与已推出OCS两种状态不可合成全部形态已量产。"
+    },
+    {
+      "id": "C05",
+      "status": "retained",
+      "cases": [
+        "HR01-06"
+      ],
+      "finding": "E17仅背景，不进入必要证据；下载日期晚于旧题入库截止，不能追认。"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "runtime-r02-tests",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_hybrid_runtime_r02.py",
+    "-v"
+  ],
+  "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+  "observed_at_utc": "2026-11-30T06:45:16.216535+00:00",
+  "exit_code": 0,
+  "expected_exit_code": 0,
+  "stdout": "",
+  "stderr": "test_graph_records_expansion_cap_flag (test_hybrid_runtime_r02.R02Tests) ... ok\ntest_h_failure_metadata_is_recorded_in_call (test_hybrid_runtime_r02.R02Tests) ... ok\ntest_h_success_usage_is_recorded_in_call (test_hybrid_runtime_r02.R02Tests) ... ok\ntest_runtime_code_hash_is_stable_and_in_trace (test_hybrid_runtime_r02.R02Tests) ... ok\ntest_trace_records_and_applies_effective_variant_cap (test_hybrid_runtime_r02.R02Tests) ... ok\ntest_variant_cap_table_matches_routes (test_hybrid_runtime_r02.R02Tests) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.025s\n\nOK\n"
+}

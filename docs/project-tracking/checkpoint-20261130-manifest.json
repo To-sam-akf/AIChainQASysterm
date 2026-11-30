@@ -1,0 +1,3409 @@
+{
+  "kind": "complete-current-worktree-checkpoint-not-release",
+  "date": "2026-11-30",
+  "branch": "checkpoint/rr01-offline-20261130",
+  "base_head": "0739f0b9bc837b52f6c4e6d6588bc82b8fb1ce1f",
+  "authorization": "user explicitly requested local commit of current work and P2 handoff",
+  "scope_note": "includes pre-existing business/configuration/curated-data changes; not all attributed to RR-01",
+  "exclusions": [
+    "actual .env/secrets",
+    "databases/indexes",
+    "dependencies",
+    "personal configuration",
+    "conversation/task/feedback runtime data"
+  ],
+  "verification": "existing engineering validation recorded separately; RR-01 remains in_progress, CE not started",
+  "paths": [
+    {
+      "path": ".env.example",
+      "action": "include",
+      "bytes": 1601,
+      "sha256": "0d35bb490089cf23d996daed1e54aadb9310c6424b3b6d10146b48417ace89e0"
+    },
+    {
+      "path": ".gitignore",
+      "action": "include",
+      "bytes": 2365,
+      "sha256": "d46598e1aab51155f3657a9425eb4a271899ef222f71e4bb94998f9b3d29f6d1"
+    },
+    {
+      "path": "README.md",
+      "action": "include",
+      "bytes": 8795,
+      "sha256": "d5f76c2817c9d83b173a712d8342d713d5976447e25c9c832f634e969f4e9544"
+    },
+    {
+      "path": "aika/agent_tools.py",
+      "action": "include",
+      "bytes": 26979,
+      "sha256": "213b5e8bf899e2995c24c754b6d5a850e34b9e827286f44e84568894184e70c8"
+    },
+    {
+      "path": "aika/agents/centralized.py",
+      "action": "include",
+      "bytes": 46894,
+      "sha256": "644df0c118866b8a36779f9789e22c57f2e50bdbc9d9f7766018a766c80ec686"
+    },
+    {
+      "path": "aika/agents/coverage.py",
+      "action": "include",
+      "bytes": 11878,
+      "sha256": "47b5a4bd4e8689353074f143d2a8c784f9da0a17a7536a925f383a15dc74a605"
+    },
+    {
+      "path": "aika/agents/planner.py",
+      "action": "include",
+      "bytes": 5514,
+      "sha256": "c236ba4d51bec509b02d7339c1f0c12d68ef40b90fe4d3521ad062fc2064a85a"
+    },
+    {
+      "path": "aika/agents/research_review.py",
+      "action": "include",
+      "bytes": 37621,
+      "sha256": "ab8540fd0f6a436c1c71d22ce222e747fe44c0d951f22298b3626a4d5de7ab03"
+    },
+    {
+      "path": "aika/agents/verification.py",
+      "action": "include",
+      "bytes": 36198,
+      "sha256": "3d5c27e9089c25090fae28e98e287ec7ac147618a96b224b181f7c4ea123d238"
+    },
+    {
+      "path": "aika/aika_core/__init__.py",
+      "action": "include",
+      "bytes": 2418,
+      "sha256": "16bb6905b68471d5f5b945c103b2b8331e2982dad08455f3ac1d94852688476a"
+    },
+    {
+      "path": "aika/aika_core/data_paths.py",
+      "action": "include",
+      "bytes": 1002,
+      "sha256": "a33a053954f1835ffac67a26751407d50ec22bde891e407137436f8405c2a4ba"
+    },
+    {
+      "path": "aika/api.py",
+      "action": "include",
+      "bytes": 35057,
+      "sha256": "a0a9e5cb84ce86da8a05a3d04ed408b51077bc33e2e04a6e6b6d26deb9988aba"
+    },
+    {
+      "path": "aika/curated_graph.py",
+      "action": "include",
+      "bytes": 4885,
+      "sha256": "0c17bf4c076e240ba58819448d5b0c162ac2a730be2b5996823467588def551c"
+    },
+    {
+      "path": "aika/eval/experiment_artifacts.py",
+      "action": "include",
+      "bytes": 5828,
+      "sha256": "c5509d1afff433ec5f76d938176739e028f85eb6b140379eefba3091da84dd59"
+    },
+    {
+      "path": "aika/frontend_data.py",
+      "action": "include",
+      "bytes": 21310,
+      "sha256": "642258800fce038735e620e6c099150a0a3db2f79652c0452ac464b2fdeca5dc"
+    },
+    {
+      "path": "aika/langgraph_runner.py",
+      "action": "include",
+      "bytes": 33712,
+      "sha256": "363ad27a8029e6f319d84abdb15787bad819cb3213f2a25fd8f17458ef43ae67"
+    },
+    {
+      "path": "aika/qa_engine.py",
+      "action": "include",
+      "bytes": 109751,
+      "sha256": "53be18f80837656762b871d6dd2edfdf489b28ca3cb2a295448e48b399aec13a"
+    },
+    {
+      "path": "aika/research_claims.py",
+      "action": "include",
+      "bytes": 57183,
+      "sha256": "fdb6bcc3755f332e49f94359a34e6dc75b887f16bfed66389d62855640b89d6a"
+    },
+    {
+      "path": "data/curated/claims.csv",
+      "action": "delete"
+    },
+    {
+      "path": "data/curated/entities.csv",
+      "action": "delete"
+    },
+    {
+      "path": "data/curated/evidence_spans.csv",
+      "action": "delete"
+    },
+    {
+      "path": "data/curated/relations.csv",
+      "action": "delete"
+    },
+    {
+      "path": "data/curated/segment_dossiers.jsonl",
+      "action": "delete"
+    },
+    {
+      "path": "data/curated_merged/claims.csv",
+      "action": "include",
+      "bytes": 387045,
+      "sha256": "7a5ac6ced0d7c9638c1a42ec2a312ed9be983746fc46563917fd82a2effc06ec"
+    },
+    {
+      "path": "data/curated_merged/entities.csv",
+      "action": "include",
+      "bytes": 1045588,
+      "sha256": "0c3e4cda10245cf923162702cccb0a4266c0dced095b5247e78b88648b5a5757"
+    },
+    {
+      "path": "data/curated_merged/evidence_spans.csv",
+      "action": "include",
+      "bytes": 175898,
+      "sha256": "b5357b4cee79eecdd419610c43f02b9b3a03eacb622498d302a23287d06e3007"
+    },
+    {
+      "path": "data/curated_merged/merge-report.json",
+      "action": "include",
+      "bytes": 6486,
+      "sha256": "573a7a8347481e57318e663b8550548c8c3ccaf80a0087460b4f7d26202c9965"
+    },
+    {
+      "path": "data/curated_merged/relations.csv",
+      "action": "include",
+      "bytes": 3069341,
+      "sha256": "2cbac6ffbe881b72a7f76c4d29df7ccfb77108c72e1eb69868b00fae748872c0"
+    },
+    {
+      "path": "data/curated_merged/segment_dossiers.jsonl",
+      "action": "include",
+      "bytes": 30016,
+      "sha256": "ead09d9396366332c13db91fe6f2e24515235922ec149d1b2d45dc903b6f4618"
+    },
+    {
+      "path": "data/curated_merged/source_graph/entities.csv",
+      "action": "include",
+      "bytes": 78790,
+      "sha256": "f292c637e7c8d5962e85e93bf522884211423b0020185d97a7a4275d9aab043a"
+    },
+    {
+      "path": "data/curated_merged/source_graph/relations.csv",
+      "action": "include",
+      "bytes": 75675,
+      "sha256": "d612bc7604989d243e7cf14d482226f5091eed82c3e7c4526d7ad2cf42b9691b"
+    },
+    {
+      "path": "docker-compose.yml",
+      "action": "include",
+      "bytes": 2994,
+      "sha256": "684b37c5367fd29a95072efa16ac513d9f99891985a8cca8ba62ce9aecfc1c9d"
+    },
+    {
+      "path": "docs/context-engineering-experiment-plan.md",
+      "action": "include",
+      "bytes": 26249,
+      "sha256": "718b9ab0c7e7ecbb88b328ff5d1c118d892590dbb3da57dada14d675d528fe88"
+    },
+    {
+      "path": "docs/eval-pilot/bad-case-20261128/answers.csv",
+      "action": "include",
+      "bytes": 49937,
+      "sha256": "c46a614a3d79a6234a6e1ae6c44fc9e1d4378f0b788f67230333a9d0537e3da4"
+    },
+    {
+      "path": "docs/eval-pilot/bad-case-20261128/contract.md",
+      "action": "include",
+      "bytes": 742,
+      "sha256": "27a545942d9ef7d5ecb8b99808b0bc02fe86f95513f6456f75b6642433bd4801"
+    },
+    {
+      "path": "docs/eval-pilot/bad-case-20261128/ef_pairs.csv",
+      "action": "include",
+      "bytes": 3904,
+      "sha256": "9d7f1baf2832849dab0ef25d8d6420de8f3361702b2036c05b56f38a2c4feb59"
+    },
+    {
+      "path": "docs/eval-pilot/bad-case-20261128/inventory.json",
+      "action": "include",
+      "bytes": 2194,
+      "sha256": "9ef3ec83522b0c9ec3cbe07891708e3229e15aa5b828068de76d56a98f6086ec"
+    },
+    {
+      "path": "docs/eval-pilot/bad-case-20261128/points.csv",
+      "action": "include",
+      "bytes": 108268,
+      "sha256": "2eb8d5b041ecfc0d5059a2da14961d1c76b89fdbfb44d17dfe91d2d772835037"
+    },
+    {
+      "path": "docs/eval-pilot/bad-case-20261128/report.md",
+      "action": "include",
+      "bytes": 12062,
+      "sha256": "10a4112047f61b09a9f3c20d951ce94582db7601bd04344a0a1f4f01ac4490d0"
+    },
+    {
+      "path": "docs/eval-pilot/bad-case-20261128/reviewer-design.md",
+      "action": "include",
+      "bytes": 6585,
+      "sha256": "176a772fb303e68601474b473d6601003178af51b8eef7e93d853b01d1cefd23"
+    },
+    {
+      "path": "docs/eval-pilot/bad-case-20261128/reviewer-implementation-contract.md",
+      "action": "include",
+      "bytes": 3587,
+      "sha256": "3801202d30d9915dd589fe4371654e1d1cd57f4f19c8f2744edd147ecc9691e3"
+    },
+    {
+      "path": "docs/project-tracking/CHECKPOINT-20261130.md",
+      "action": "include",
+      "bytes": 3083,
+      "sha256": "e3a1d75e212ebd27fc20c2aa5c901cbd279a673d06648e93d4d4fa7a4b63ec84"
+    },
+    {
+      "path": "docs/project-tracking/DECISIONS.md",
+      "action": "include",
+      "bytes": 11382,
+      "sha256": "75572d395919d9b9f3c06e5b99db8ab92c8e230da9440c1ebbabaf6f7643125d"
+    },
+    {
+      "path": "docs/project-tracking/HANDOFF.md",
+      "action": "include",
+      "bytes": 42664,
+      "sha256": "8bdc2257cc1c0275f5817e47e40b8b5d56365216550d4cdc0fd972c0f0405760"
+    },
+    {
+      "path": "docs/project-tracking/PROGRESS.md",
+      "action": "include",
+      "bytes": 34923,
+      "sha256": "a82c49f87677b1b7decacfe6b6d740a377e25182894be675b460c7e9b9888f40"
+    },
+    {
+      "path": "docs/project-tracking/RR-01-FIX-02.md",
+      "action": "include",
+      "bytes": 31586,
+      "sha256": "ddb339667acde29bd49bf61a5d3f753e5f8394d9ecd8377b5becd5ced8008586"
+    },
+    {
+      "path": "docs/project-tracking/RR-01-FIX.md",
+      "action": "include",
+      "bytes": 11126,
+      "sha256": "e3b8591216416050f02100ed981958215d08bcaee8ac98e78f281358fdf39803"
+    },
+    {
+      "path": "docs/project-tracking/RR-01-REVIEW-02.md",
+      "action": "include",
+      "bytes": 18537,
+      "sha256": "4c94a81832803dddc28ce2cade8f1add7fcf55d3b0502e6b0dcde9eb6d5ffabd"
+    },
+    {
+      "path": "docs/project-tracking/RR-01-REVIEW-03.md",
+      "action": "include",
+      "bytes": 13170,
+      "sha256": "83b3561734ad223780277abf55023b0b2de39ed13d8e220a742707bb3410bd0f"
+    },
+    {
+      "path": "docs/project-tracking/RR-01-REVIEW-04.md",
+      "action": "include",
+      "bytes": 10630,
+      "sha256": "340b901c69788ca75e9c8f42bcef6d991ae96a5499706c60d53d2c1751c7685c"
+    },
+    {
+      "path": "docs/project-tracking/RR-01-REVIEW-05.md",
+      "action": "include",
+      "bytes": 10748,
+      "sha256": "0fa4574fc88074de7657c807479cb67d67b67a76b7fef3bdc2ec74e53c65ec28"
+    },
+    {
+      "path": "docs/project-tracking/RR-01-REVIEW-06.md",
+      "action": "include",
+      "bytes": 10508,
+      "sha256": "abbd5891ac17245943394662af99b581aacbaab2279a99ebbdae414fffabb415"
+    },
+    {
+      "path": "docs/project-tracking/RR-01-REVIEW-07.md",
+      "action": "include",
+      "bytes": 11292,
+      "sha256": "444b5820bbb074f16daae8d8d38a13e78849c98458b8924794f0a5f6a43f7990"
+    },
+    {
+      "path": "docs/project-tracking/RR-01-REVIEW-08.md",
+      "action": "include",
+      "bytes": 10549,
+      "sha256": "b519d352154af6f69c9a618dbba1605fbe6859c102d70dbf6094dfdf0095182d"
+    },
+    {
+      "path": "docs/project-tracking/RR-01-REVIEW-09.md",
+      "action": "include",
+      "bytes": 4189,
+      "sha256": "0a12e7c974862a4ff361504411c91ec2e1fa87b3720aa081db3efb8e25542741"
+    },
+    {
+      "path": "docs/project-tracking/RR-01-REVIEW-10.md",
+      "action": "include",
+      "bytes": 10030,
+      "sha256": "e25a11408c4f06172d2cbaf2f611cec8752dbcea09152d41e80714517e3a83d0"
+    },
+    {
+      "path": "docs/project-tracking/RR-01-REVIEW.md",
+      "action": "include",
+      "bytes": 15920,
+      "sha256": "ba27c4d07f58ae6a83363eca4fe46244ff944cba8293b566c05836224eede44e"
+    },
+    {
+      "path": "docs/project-tracking/checkpoint-20261130-manifest.json",
+      "action": "include",
+      "integrity": "self-hash omitted; protected by committed Git tree"
+    },
+    {
+      "path": "docs/project-tracking/features.json",
+      "action": "include",
+      "bytes": 34916,
+      "sha256": "eb7c054e0cfee5142fee6c3fde730e3041e539c3493cadc151a213c58b77bd27"
+    },
+    {
+      "path": "docs/project-tracking/reviewer-completion-contract.md",
+      "action": "include",
+      "bytes": 20594,
+      "sha256": "1f9ba618ad79e4e010f97da75a1d9420c2b897a9b2a5696c616fca6d9022011e"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix-evidence/baseline-probes.log",
+      "action": "include",
+      "bytes": 3443,
+      "sha256": "479473d9b77e9235a81bacbde0dfe18e622a3c8f74a4d668eec6b5543340b74e"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix-evidence/commands.jsonl",
+      "action": "include",
+      "bytes": 8968,
+      "sha256": "9c94bc9460b635ce42a44c337c9b298533146566d6a41f33ba84d9455cc08914"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix-evidence/eval-smoke.log",
+      "action": "include",
+      "bytes": 67008,
+      "sha256": "212ee785a8af9eb4b51d5ea6b1d51e37f6880d44459fcd745cef39d9786d51c1"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix-evidence/full-test-final.log",
+      "action": "include",
+      "bytes": 858,
+      "sha256": "f1f2faceb738e95d0d8800d5bd7684b7084894b4b74d9283c393ca494fea9f4c"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix-evidence/full-test-v1.log",
+      "action": "include",
+      "bytes": 98868,
+      "sha256": "442b781bf91ef4207e866f27323e18f793464d60b9a2937ada79eb2eec034a91"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix-evidence/full-test-v2.log",
+      "action": "include",
+      "bytes": 858,
+      "sha256": "d23ef349f239ed8aae4e0978985ab1797635e7665a2cc97d6e9322e0832937ca"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix-evidence/initial-status.txt",
+      "action": "include",
+      "bytes": 1452,
+      "sha256": "f315b50d37ff4e72941c5375073fa26ec0d1226d9b9c783ff0282486b92737ed"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix-evidence/probes-delivery.log",
+      "action": "include",
+      "bytes": 2429,
+      "sha256": "1988a1e55a705b2304b315e99119cb1809fea89d162659d5ed7b0438abd363b8"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix-evidence/real-company-red.log",
+      "action": "include",
+      "bytes": 1388,
+      "sha256": "214eb7d0d35ae8be94de5b5977ccf15f3e323050c315037129780173e4f72fc3"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix-evidence/red-regressions.log",
+      "action": "include",
+      "bytes": 22664,
+      "sha256": "9046a05c3bfb5d68df26cd201e705819e2dc6f241e5f434387419e23d06976af"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix-evidence/repaired-probes-final.log",
+      "action": "include",
+      "bytes": 2429,
+      "sha256": "0b86c97bbdb604faae3d5b33be65d1ffe0b422a7e39a97757b70b4ce7e5dd813"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix-evidence/repaired-probes-v1.log",
+      "action": "include",
+      "bytes": 2429,
+      "sha256": "0b86c97bbdb604faae3d5b33be65d1ffe0b422a7e39a97757b70b4ce7e5dd813"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix-evidence/scope-check.json",
+      "action": "include",
+      "bytes": 717,
+      "sha256": "5b664bc574d615d190f15543c5c2bb79072c8788b5c151d154ba28cf1ba73c24"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix-evidence/source-hashes.json",
+      "action": "include",
+      "bytes": 1999,
+      "sha256": "49027bbc25835eb9d77160714da1354b45ed59178df49d1aebc91fd9b9ea626e"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix-evidence/targeted-final.log",
+      "action": "include",
+      "bytes": 179,
+      "sha256": "d6277fec598d3f8d4fe62540ce82f71d439e4d599b3ca0aa4393633ef7025782"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix-evidence/targeted-v1.log",
+      "action": "include",
+      "bytes": 3497,
+      "sha256": "d1bd168123241c2b9411866b7082bf0ad17a8eec3bf6fce160874b2bcdd58fbe"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix-evidence/targeted-v2.log",
+      "action": "include",
+      "bytes": 10419,
+      "sha256": "14e812fb03ae09c5aff7aa933a59074de74c9b1b0a3a9be7ac2ada3e4a97d6e0"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix-evidence/targeted-v3.log",
+      "action": "include",
+      "bytes": 179,
+      "sha256": "db5db52ca48d1e579191d34cb250a46249c7b138925076644aa08cc623e8654e"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix-evidence/targeted-v4.log",
+      "action": "include",
+      "bytes": 179,
+      "sha256": "def949152b401988be6bc15e83875a75d82a676e9f9a0b4b8bf07e223d95d200"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix-evidence/unified-check-final.log",
+      "action": "include",
+      "bytes": 1168,
+      "sha256": "323bc5f50156dd0dbfb5b12754af6f71dfd8d4ca96adc34c2537e96064539fa4"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix-evidence/unified-check-v1.log",
+      "action": "include",
+      "bytes": 1377,
+      "sha256": "03a8a07837885cf6e08543c7c0da154a7e17a809db6c3286f02a2bf2dbbb533e"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/additional-regressions-v2.log",
+      "action": "include",
+      "bytes": 99,
+      "sha256": "f776ab41a61f871cabcce25befb2bef407e9dccc584c3bc1d540179bf0a4baa7"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/additional-regressions.log",
+      "action": "include",
+      "bytes": 4328,
+      "sha256": "49e06070073473e6215274de8bbe647adc26bb86bbf2597a4dba23ff144c5059"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/after-integrated.log",
+      "action": "include",
+      "bytes": 429,
+      "sha256": "d1cb1ebe956b581b1f7058ed464e99bb99d33ec3f7de9d77d13156426e492266"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/after-regressions-v2.log",
+      "action": "include",
+      "bytes": 8464,
+      "sha256": "06555fd660c9ec6dac2686d2ad53f32e435c580103eb52317e2d7d9b613e521b"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/after-regressions-v3.log",
+      "action": "include",
+      "bytes": 99,
+      "sha256": "756aca22cb9fcbfc63c552230999eb261975807eb0d1f89f248b9a295c5089ac"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/after-regressions.log",
+      "action": "include",
+      "bytes": 2878,
+      "sha256": "3446870570708aeb250a4c38002f921cc2bc35684a159ddd58aed52c21262138"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/after-supplemental.log",
+      "action": "include",
+      "bytes": 6783,
+      "sha256": "8ae23b63b112f87a052c28f407aad599f9679b9ca32e283453f8ccf92aba4770"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/after-targeted.log",
+      "action": "include",
+      "bytes": 260,
+      "sha256": "a44a8d6ce1a33bea3afbc05fb78dc3533032257b853a1815378add070b7ef7bf"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/api.py.before",
+      "action": "include",
+      "bytes": 34514,
+      "sha256": "6cf47f3132af3394605e46b5a4f0b2609387ef55e1aae107893b70bfb4bd403e"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/api.py.implementation.diff",
+      "action": "include",
+      "bytes": 1959,
+      "sha256": "076189607f8713513067b539de0cf2c7cd52823f504baf3f956aad3cd69cbaa4"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/audit-smoke.py",
+      "action": "include",
+      "bytes": 1053,
+      "sha256": "81ae0ef23f4ff8621b1f1f974377c3cbd441e89161789ca5094b8f5780c4c149"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/before-integrated.log",
+      "action": "include",
+      "bytes": 746,
+      "sha256": "94355cb2b92c67d3274ba638461d124428f2a6a7701c54b0559f42c8e3c7b795"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/before-regressions.log",
+      "action": "include",
+      "bytes": 45748,
+      "sha256": "bc1f97f5560fa35b38b96f6d6fb347c96c6275132ab36fcc6ef9b5a3e06893ca"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/before-supplemental.log",
+      "action": "include",
+      "bytes": 7619,
+      "sha256": "93127c34892c1aca0e578d0f5734f10a89a018e61c6bb01c46e9d8b0a7ebdfb2"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/bootstrap-errors.json",
+      "action": "include",
+      "bytes": 805,
+      "sha256": "b83efff5f99eca1ed651037661c2da43582b21c3f34fdf4068aba192533630ff"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/check-final.log",
+      "action": "include",
+      "bytes": 1168,
+      "sha256": "16745ee8d8538dd4bedf4e8fb67b2cdfe78c2a6d28d2039bbbc31ec34664dd6e"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/commands.jsonl",
+      "action": "include",
+      "bytes": 14379,
+      "sha256": "54591736a28e1f69d4803b91160b4e33074dc4316826eb67980e8eeb9e9d3003"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/copy-manifest.json",
+      "action": "include",
+      "bytes": 223847,
+      "sha256": "9cd8d7b8b321620ee9b5158b70e8c011f31b3294d4eb4b4300bbba4f0a7a938c"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/debug-ratio.log",
+      "action": "include",
+      "bytes": 5752,
+      "sha256": "c308e98eb0f8a842796555c91a465c5fa9838e68ecf0774bf02f3489756d98fc"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/delivery-hashes.json",
+      "action": "include",
+      "bytes": 1180,
+      "sha256": "97344502d0d57484f1af2ae27ba828c80aa7192b81a1983b88c9f21fbc108a48"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/e2e-boundary.log",
+      "action": "include",
+      "bytes": 89,
+      "sha256": "f5958adcb4a07e55c487d547ecce928739856feb8f9eb2b8b58a52af58c9c079"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/eval-smoke.log",
+      "action": "include",
+      "bytes": 67010,
+      "sha256": "88a35618f7ba8a7651c83aa07a3b8026151231cae7c6f9547a7807713c9d21a9"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup/after-regressions03.log",
+      "action": "include",
+      "bytes": 99,
+      "sha256": "48d60a6e97cdcfcadd53d07f61b11e1c5bf93e3d13fa360dd0f6b34f2d4f62b5"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup/api.py.before",
+      "action": "include",
+      "bytes": 35219,
+      "sha256": "c8a721172ba9ce5489c5a126045b2ae0b8a72e7abbabfe3f0c45d145e5d0a50b"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup/api.py.implementation.diff",
+      "action": "include",
+      "bytes": 723,
+      "sha256": "14a4af92b7c8c918192e005fbf200d90ff736762088384e802722b789a5bf801"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup/before-independent03.log",
+      "action": "include",
+      "bytes": 29237,
+      "sha256": "f1fe184fa7b8a20182b11f2ea35de16a94d6bd20ec00b09a652b8a80c253fe83"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup/before-regressions03.log",
+      "action": "include",
+      "bytes": 33909,
+      "sha256": "89075c624626c2f2e41acb8ebfcfeceec6dde76d149efcc4a8ea58e7046b0ee1"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup/check.log",
+      "action": "include",
+      "bytes": 1377,
+      "sha256": "ae75d9db737032536080db2513769f358d3574e7ccba29ee99c9a11dfe59d5b3"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup/code-hashes.json",
+      "action": "include",
+      "bytes": 418,
+      "sha256": "27881f18c15e0ba3adfb1fe1e6f033b272e639fa0db9601a2c56d9848a52262b"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup/commands.jsonl",
+      "action": "include",
+      "bytes": 7445,
+      "sha256": "18b5b06246653577dc231807d9e104d1b161793a1fc44c63b3efc196628ebf59"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup/copy-manifest.json",
+      "action": "include",
+      "bytes": 228830,
+      "sha256": "edf592db3b8a412049ea68c391871be5ab4d1d9507a8ccb75202c801a528dd63"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup/eval-smoke.log",
+      "action": "include",
+      "bytes": 67020,
+      "sha256": "ac57e266c6c1e2a74abe25e024a5a14f4ac92c15152479e5b9d94b80e903ee47"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup/full-test.log",
+      "action": "include",
+      "bytes": 938,
+      "sha256": "ea3ab07939d5c9993eb361e909fcf9a45f294f9ad52a5d3a231203dd3fc51ee3"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup/independent03-after.log",
+      "action": "include",
+      "bytes": 29628,
+      "sha256": "fda86500a83905c95b02135cc35c1cd7d8a2add2e82aebd13619b4818b3e45d5"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup/integrated.log",
+      "action": "include",
+      "bytes": 429,
+      "sha256": "d1cb1ebe956b581b1f7058ed464e99bb99d33ec3f7de9d77d13156426e492266"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup/original-probes.log",
+      "action": "include",
+      "bytes": 2429,
+      "sha256": "0b86c97bbdb604faae3d5b33be65d1ffe0b422a7e39a97757b70b4ce7e5dd813"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup/research_review.py.before",
+      "action": "include",
+      "bytes": 32556,
+      "sha256": "0c1907cc1a1bebe2f0c49d08ba6553241f93fe8620403cd25d2eb93ae2f532de"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup/research_review.py.implementation.diff",
+      "action": "include",
+      "bytes": 3477,
+      "sha256": "fa9a28ebc220d74c1917a24cf23fbad3285d4c5a615bd1e2dc2e0e43efb9bbe7"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup/run.py",
+      "action": "include",
+      "bytes": 1088,
+      "sha256": "a668a5172fd7ab759373486bca434cb511bcb359c8a1f85821cc7d6bf3282525"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup/smoke-audit.log",
+      "action": "include",
+      "bytes": 976,
+      "sha256": "e420c3e1cdcf9e41f4012e0847e1dfb7f423dd8b553881b49b1cf9524e969927"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup/targeted.log",
+      "action": "include",
+      "bytes": 788,
+      "sha256": "4068846fa0f1971b6de253be9f237c986640426611a2d99f29e982231f1d0a73"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup/workspace.json",
+      "action": "include",
+      "bytes": 206,
+      "sha256": "81b42d886db0bb3006f884a9f0a495ae425288f0f46ee1933f872a9d51c91e7b"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup2/after-regressions04.log",
+      "action": "include",
+      "bytes": 180,
+      "sha256": "a6b1498e2b69ce85c98f4551f5e71b0907043d9f7ff57d6dd6b0c9483498a15a"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup2/api.py.before",
+      "action": "include",
+      "bytes": 35057,
+      "sha256": "a0a9e5cb84ce86da8a05a3d04ed408b51077bc33e2e04a6e6b6d26deb9988aba"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup2/api.py.implementation.diff",
+      "action": "include",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup2/before-independent04.log",
+      "action": "include",
+      "bytes": 35253,
+      "sha256": "b4b6d07fd4680a429e92a858ec4be05559d3163cbee1f95f56c51a2a7c0205bb"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup2/before-regressions04.log",
+      "action": "include",
+      "bytes": 37132,
+      "sha256": "3244def18ea300a19687ac25eab747971921b8ccc00b6c8a183d21cb2fb7ec78"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup2/check.log",
+      "action": "include",
+      "bytes": 1377,
+      "sha256": "6c38c883628afa02bc53e7492bc6a7b722cf7fadceade9ab11f27d0d78cd7cc0"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup2/code-hashes.json",
+      "action": "include",
+      "bytes": 531,
+      "sha256": "7bb89c0a0cc0224329d8777fda920fd9f9be2a27d4762ff3614eddf544d198c5"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup2/commands.jsonl",
+      "action": "include",
+      "bytes": 6892,
+      "sha256": "39acf6074ff914091f5c37a616c9570e3e4c26f818cb48ee47098a1e8982bb71"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup2/copy-manifest.json",
+      "action": "include",
+      "bytes": 232147,
+      "sha256": "9c36d45cf55af87dce8fbf9760733ae2ff9c1a46c8db4908c3593539bfbfffe2"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup2/eval-smoke.log",
+      "action": "include",
+      "bytes": 67018,
+      "sha256": "7a04b950cedea6bffcd5e68151f710e33fcf1fec408d134166a6fb0d5069f54c"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup2/full-test.log",
+      "action": "include",
+      "bytes": 938,
+      "sha256": "5817e0e980b32c3bccd210a421b8fe73fb562bb343209ea28440517b05343ec7"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup2/independent04-after.log",
+      "action": "include",
+      "bytes": 36238,
+      "sha256": "49e202a3f79ed723d0a9425db368ba1a7f3e6c5eda0fcc62b4f63475b70b03e4"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup2/integrated.log",
+      "action": "include",
+      "bytes": 429,
+      "sha256": "b2e34b2c4cc159c120d9b280f393edd3ceb59b25cda1083ccf96e3dd01eaaca8"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup2/research_review.py.before",
+      "action": "include",
+      "bytes": 33424,
+      "sha256": "31ba72616e7e3b973c2abaaa3a60f84f67585feb5817c4b59038ed56a8fb4957"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup2/research_review.py.implementation.diff",
+      "action": "include",
+      "bytes": 2892,
+      "sha256": "d1fd1ecdcbbd61bee57e88929e38e5d2bb288dcfa16555d520bbd054f7b0db8d"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup2/run.py",
+      "action": "include",
+      "bytes": 1088,
+      "sha256": "a668a5172fd7ab759373486bca434cb511bcb359c8a1f85821cc7d6bf3282525"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup2/smoke-audit.log",
+      "action": "include",
+      "bytes": 977,
+      "sha256": "38e31fb15e247c4480761fc4883ca09cf2910b2a943a2ffe53fddba6c31267ab"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup2/targeted.log",
+      "action": "include",
+      "bytes": 788,
+      "sha256": "b8317b3f82f689f19a54809727ed05bc11fe21823cd1d9027e1acf8425afd05e"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup2/workspace.json",
+      "action": "include",
+      "bytes": 200,
+      "sha256": "126e401c159faca9d988d3adc6a7cc4cf4aa76c2177472b189c81b754574d6ae"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup3/after-regressions05.log",
+      "action": "include",
+      "bytes": 180,
+      "sha256": "6c44c19f30f1f77772a5df1d44267f6a96ff1504d924e668b721380abf117bc3"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup3/api.py.before",
+      "action": "include",
+      "bytes": 35057,
+      "sha256": "a0a9e5cb84ce86da8a05a3d04ed408b51077bc33e2e04a6e6b6d26deb9988aba"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup3/api.py.implementation.diff",
+      "action": "include",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup3/before-independent05.log",
+      "action": "include",
+      "bytes": 16075,
+      "sha256": "f0644f9b198e1f2b2ad6275c107c3bf1a5c44bee71c0717459bf3a88b63ac59f"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup3/before-regressions05.log",
+      "action": "include",
+      "bytes": 19067,
+      "sha256": "b4c5695b1ea7a65833f7ceee431f61f38c91e24ce19dc56e3ecc9013962fd61d"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup3/check.log",
+      "action": "include",
+      "bytes": 1377,
+      "sha256": "75b1456c37d287d3bafbe18930ba97e1f1e09ddc241f0fe25ce38c150bb0f23e"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup3/code-hashes-before-extra-quantifier.json",
+      "action": "include",
+      "bytes": 644,
+      "sha256": "9bec03223c771419a7438dd4454e2f2e2a0b031d6fe74a51f02d0e904a98a535"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup3/code-hashes.json",
+      "action": "include",
+      "bytes": 644,
+      "sha256": "a3fa7571ac7674e129e31cec519e4fd59ec99d96217ffd1bcf4781a5193763b3"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup3/commands.jsonl",
+      "action": "include",
+      "bytes": 10993,
+      "sha256": "815341dcc634e1d037c1cd0b6618bf88b69072ad19afef3a34f852cbcc2a418b"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup3/copy-manifest.json",
+      "action": "include",
+      "bytes": 235613,
+      "sha256": "b6263480c2bb8cf705967d6ecd0e629e6f645b0bc058083ae717cbb56ef34010"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup3/eval-smoke-final.log",
+      "action": "include",
+      "bytes": 67016,
+      "sha256": "5b9545098e6b2b38ea0596efc5b33dc3cd0ee83c960731bee1e94779485ed3bd"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup3/eval-smoke.log",
+      "action": "include",
+      "bytes": 67016,
+      "sha256": "7275a47a764978ffe5d5b7b331a03c159d366ac87d08eec9d8bc33c906a24d60"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup3/extra-quantifier-before.log",
+      "action": "include",
+      "bytes": 485,
+      "sha256": "0b3ebecbe23e87d9791a7838967208c86bfc66ee244687a3114c3a7d4cb7c325"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup3/full-test-final.log",
+      "action": "include",
+      "bytes": 938,
+      "sha256": "29831c732d5fa711c44f5c79139d5775f9e9f123cd45fd9a1d43204073cc075d"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup3/full-test.log",
+      "action": "include",
+      "bytes": 938,
+      "sha256": "cde46155fefa0455edb770a0e34dbdc9813914d1bfd6c8b16851d5be8ed5600b"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup3/independent05-after.log",
+      "action": "include",
+      "bytes": 16659,
+      "sha256": "0d56211bcd3972f202ab46df911c9d48ea1ff197cfd8335c6a521484754aeb70"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup3/integrated.log",
+      "action": "include",
+      "bytes": 429,
+      "sha256": "b2e34b2c4cc159c120d9b280f393edd3ceb59b25cda1083ccf96e3dd01eaaca8"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup3/research_review.py.before",
+      "action": "include",
+      "bytes": 34271,
+      "sha256": "5a35c63356e85994d1a335bbe25c4ccc9734119d225a74f56ae9ab61360881e9"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup3/research_review.py.implementation.diff",
+      "action": "include",
+      "bytes": 3070,
+      "sha256": "85a39846194d048599c8a043a46e01529ca0d67c2dfbdb96372cc52a73836b41"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup3/run.py",
+      "action": "include",
+      "bytes": 1088,
+      "sha256": "a668a5172fd7ab759373486bca434cb511bcb359c8a1f85821cc7d6bf3282525"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup3/smoke-audit-final.log",
+      "action": "include",
+      "bytes": 983,
+      "sha256": "5a594a1d7302beee683478da13f5cbc38079f1379eecb12aed65ec71e8591fe0"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup3/smoke-audit.log",
+      "action": "include",
+      "bytes": 977,
+      "sha256": "c8fa1279a5ff74584bf55ba9a98cf91b4ad4740d3e2f34c633abac24f58f2fab"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup3/targeted-final.log",
+      "action": "include",
+      "bytes": 788,
+      "sha256": "76542e12964c347d54226d7ba3c49f7122530a1ff031a79908553f66b535e610"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup3/targeted.log",
+      "action": "include",
+      "bytes": 788,
+      "sha256": "827ca7d32991ef06e40b3247b9bc0fe9113c30160e2b39477e7d325649e559d7"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup3/workspace.json",
+      "action": "include",
+      "bytes": 202,
+      "sha256": "13efee14b8e9f778ea10c14228fcdcfa95e02395f9ef867891ac12705e74ce6a"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup4/after-regressions06.log",
+      "action": "include",
+      "bytes": 180,
+      "sha256": "5cd8032e074930ff82e1b4cbe046637b5cdbeabee926eda34077491be2b121a1"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup4/api.py.before",
+      "action": "include",
+      "bytes": 35057,
+      "sha256": "a0a9e5cb84ce86da8a05a3d04ed408b51077bc33e2e04a6e6b6d26deb9988aba"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup4/api.py.implementation.diff",
+      "action": "include",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup4/before-independent06.log",
+      "action": "include",
+      "bytes": 16205,
+      "sha256": "6dca3377561d86c42ef532326152e0e212fd513ce1ee7b91ceb242c3d68555b5"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup4/before-regressions06.log",
+      "action": "include",
+      "bytes": 17966,
+      "sha256": "ee6bf2d8d95a597f7101ea444e6032c0c4a2c43d9ca7d7e68b116d7d1d7ea02c"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup4/check.log",
+      "action": "include",
+      "bytes": 1377,
+      "sha256": "777a9aae2aed234abb176a02d4fdc54537b21dfc14349c78adca09c33c05a103"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup4/code-hashes-before-equipment-money.json",
+      "action": "include",
+      "bytes": 757,
+      "sha256": "9e9420ca133525bbf4c2d1b5a28119d9d386451474b9c14d0af159a5f2912aa6"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup4/code-hashes.json",
+      "action": "include",
+      "bytes": 757,
+      "sha256": "7ff2d159d0a42ecaee1247ce91cc2b80dfb015bbfd362c369dbac396e78c8f8f"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup4/commands.jsonl",
+      "action": "include",
+      "bytes": 10474,
+      "sha256": "d65ccfabbbc4968499a4e3aaa87c7bc55a36ca923a91de021ac90eef63de9a27"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup4/copy-manifest.json",
+      "action": "include",
+      "bytes": 239357,
+      "sha256": "f263e4f4acab10c9dcef9c29359411b922483718f38ce2cb6730bb125cce7b2f"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup4/equipment-money-before.log",
+      "action": "include",
+      "bytes": 531,
+      "sha256": "413b46436b0eda2083a921ed89bc106f14aeb01d312f079e40edfab37ee10812"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup4/eval-smoke-final.log",
+      "action": "include",
+      "bytes": 67017,
+      "sha256": "131e12b3160e75a7e5e6f34b6b3bca1ee634c1335a3290406f54410b84ae1f93"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup4/eval-smoke.log",
+      "action": "include",
+      "bytes": 67017,
+      "sha256": "9500f468c21ee9b91a8b48a1b3d120100c150e8b0026d1201ed5094b29f2f8ee"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup4/full-test-final.log",
+      "action": "include",
+      "bytes": 938,
+      "sha256": "d19b2cae2a3055b716da6ccaa58d6d4125caab94f3e6e2f715e167989dffe37e"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup4/full-test.log",
+      "action": "include",
+      "bytes": 938,
+      "sha256": "e76a1d075c935127548ecc3aab815d885241df1f0d545de24baa0e5bd2131eba"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup4/independent06-after.log",
+      "action": "include",
+      "bytes": 16798,
+      "sha256": "b80c6715789804592815791ab9b5c44931f76c12b52669a32c468d8a130d16c6"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup4/integrated.log",
+      "action": "include",
+      "bytes": 428,
+      "sha256": "cbe763d4046cdb385192f1ad74a4ae02f3ce6a9995aeb726f457f2f5e9d8e22a"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup4/research_review.py.before",
+      "action": "include",
+      "bytes": 34872,
+      "sha256": "af9b5452816c410764328b295b45827fbfe006cc9f1904e3bc1fe22185b89591"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup4/research_review.py.implementation.diff",
+      "action": "include",
+      "bytes": 2987,
+      "sha256": "8534eb20d4c51c18391f204b96ac77c0501fef6f036f7966f1535e0db73af4ae"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup4/run.py",
+      "action": "include",
+      "bytes": 1088,
+      "sha256": "a668a5172fd7ab759373486bca434cb511bcb359c8a1f85821cc7d6bf3282525"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup4/smoke-audit-final.log",
+      "action": "include",
+      "bytes": 983,
+      "sha256": "794f9f0991f5b39d27caebdff566943a91bd4e692844fce3378a57c4e6e1a83e"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup4/targeted-final.log",
+      "action": "include",
+      "bytes": 788,
+      "sha256": "e6cf56be5a1fdc10244bd20d5f122cedd69e789b6442a8d7d62db9ed4a11c233"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup4/targeted.log",
+      "action": "include",
+      "bytes": 788,
+      "sha256": "afe4a56efe0c6e7e1b9d824290aab8dce3b792a4a2156034797ee8dcc8fe9fde"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup4/workspace.json",
+      "action": "include",
+      "bytes": 202,
+      "sha256": "3591dbcd7b57add0e5e0aa7e57f0196d3edc2cba22338fab919ef70f8912bbfc"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup5/after-regressions07.log",
+      "action": "include",
+      "bytes": 260,
+      "sha256": "71a077a7f7642bb7f658ed9b04d99412a2ab64aabcde407c7c2fe607fe664e11"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup5/api.py.before",
+      "action": "include",
+      "bytes": 35057,
+      "sha256": "a0a9e5cb84ce86da8a05a3d04ed408b51077bc33e2e04a6e6b6d26deb9988aba"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup5/api.py.implementation.diff",
+      "action": "include",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup5/before-independent07.log",
+      "action": "include",
+      "bytes": 16018,
+      "sha256": "32013edcac1fb00c5d92e9227b37cacc66f04f7f65f49fa38d398bfa726e3a3f"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup5/before-regressions07.log",
+      "action": "include",
+      "bytes": 19290,
+      "sha256": "66afeb67eecb9de0f316f1a5c164a23ae5902afe1ef22b0a90bc3d139e0d3c54"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup5/check.log",
+      "action": "include",
+      "bytes": 1377,
+      "sha256": "61f3e5a492c088152afea9f3bd0599bab6ca9fa3b0d7054ef0598ae514b997a7"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup5/code-hashes.json",
+      "action": "include",
+      "bytes": 870,
+      "sha256": "6dbd3368de036c24c6901e3efb15bab456b224e64c9d0a882e545c76ffe20f07"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup5/commands.jsonl",
+      "action": "include",
+      "bytes": 7179,
+      "sha256": "af147e8e5f0c5ddc4e99c95b88a33d987ab8d51c44afc9915712f870c2da1bea"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup5/copy-manifest.json",
+      "action": "include",
+      "bytes": 243660,
+      "sha256": "4d4bf5bdbe8d0064efa9c3615edff0ad1b13db5cb2e7d252da038b4d1b2b0d9c"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup5/eval-smoke.log",
+      "action": "include",
+      "bytes": 67015,
+      "sha256": "f69a99f2763ec4c4edee115559518c2cb8362a23569afe25e23df47ec77f20cc"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup5/full-test.log",
+      "action": "include",
+      "bytes": 938,
+      "sha256": "8758dc50881b2ca567ab8ea2e3b239fbe313258b7101f1c432483b0b1082698c"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup5/implementation-verification.json",
+      "action": "include",
+      "bytes": 5209,
+      "sha256": "c33af51e67d6190bd449c329e0ea378ab6f6dbbc709f306727b962d341d5f67c"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup5/independent07-after.log",
+      "action": "include",
+      "bytes": 16354,
+      "sha256": "73c480901db84bfb75052dcfd099a92c9598bb5ac21276f359be0e2cb84c738d"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup5/integrated.log",
+      "action": "include",
+      "bytes": 428,
+      "sha256": "d4f463a0b471cd6702c84bd24767c0bdc311e813fd26523286a325f0ed30078b"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup5/research_review.py.before",
+      "action": "include",
+      "bytes": 35241,
+      "sha256": "36d626ebba5533ea8dc75c388c5427dea8aaf9b98665ec97c0d1390a39b7fa3d"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup5/research_review.py.implementation.diff",
+      "action": "include",
+      "bytes": 2267,
+      "sha256": "ac43d7f89c2f6b9799cc6c498796cd23fc48f5add399e6b6a19a173d09573fe5"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup5/run.py",
+      "action": "include",
+      "bytes": 1088,
+      "sha256": "a668a5172fd7ab759373486bca434cb511bcb359c8a1f85821cc7d6bf3282525"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup5/smoke-audit.log",
+      "action": "include",
+      "bytes": 977,
+      "sha256": "9c7bd19330c5db32f5046cb3ce6988a92f74f18112fc54d9d42d7dce6107cb78"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup5/targeted.log",
+      "action": "include",
+      "bytes": 788,
+      "sha256": "803c077952da466e1abe55aa7613562c49b3c10de635bf9a95681096246259da"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup5/workspace.json",
+      "action": "include",
+      "bytes": 202,
+      "sha256": "ac3d8105b2c02321424111fe83deceb85b13568be6c5e0c9bd6233018a26f0be"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/after-regressions08-v2.log",
+      "action": "include",
+      "bytes": 260,
+      "sha256": "e026cda432917f06069c532726dfad1af6b76afcc26fe16880fe5369696e04c6"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/after-regressions08.log",
+      "action": "include",
+      "bytes": 23502,
+      "sha256": "d064a1027e4572a1b9e2ab1ffc7a5cc2029f575ff6c0127a9abb6370b34d25f3"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/api.py.before",
+      "action": "include",
+      "bytes": 35057,
+      "sha256": "a0a9e5cb84ce86da8a05a3d04ed408b51077bc33e2e04a6e6b6d26deb9988aba"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/api.py.implementation.diff",
+      "action": "include",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/before-independent08.log",
+      "action": "include",
+      "bytes": 16847,
+      "sha256": "2cdaa0232e7d5954be72aa2213de48bf515cc74e8127af23ace6cf531c6e25a4"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/before-regressions08.log",
+      "action": "include",
+      "bytes": 24083,
+      "sha256": "d068ee2356a7502e7809dca22e4c8d6ca136674430e37e1a31684b149db88995"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/check.log",
+      "action": "include",
+      "bytes": 1377,
+      "sha256": "57532f58e5f20d3127350026f4047b64328cd5d2b9f386990d3e271f6dadcf97"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/code-hashes-before-spaced-count.json",
+      "action": "include",
+      "bytes": 983,
+      "sha256": "50e579e4765de884696054e094a3aea218cda987b02618947c0fb9aec69db270"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/code-hashes.json",
+      "action": "include",
+      "bytes": 983,
+      "sha256": "31976811ac9f28aaed5386190200b71cc5d7083d48e542b94cb2de6f92904005"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/commands.jsonl",
+      "action": "include",
+      "bytes": 17786,
+      "sha256": "38b289a7a94264c78b41d2af19c4977abf05c64db5d4095992e5fe1031ae1043"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/copy-manifest.json",
+      "action": "include",
+      "bytes": 247960,
+      "sha256": "723afd7297c78b2bd81c6531fd589450c335d103b2bcd39ab52c3329100b1581"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/eval-smoke.log",
+      "action": "include",
+      "bytes": 67012,
+      "sha256": "cef94b1c14ba62ca509aac277a74ba42bb09cdf4c770580cfea62d879e14b556"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/final-check.log",
+      "action": "include",
+      "bytes": 1168,
+      "sha256": "80b558c58ffbae38dbfcd8a810e21f7c5be56294f6fbc8f0fc2c06fcd7c38095"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/final-core.log",
+      "action": "include",
+      "bytes": 260,
+      "sha256": "b196f09655ee11559232a7d6f9404ca8d426a8ec51c279363c7e42b2b3a53bce"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/final-full-test.log",
+      "action": "include",
+      "bytes": 1018,
+      "sha256": "7032168d62e9b9a3550ffb380c63dbb2018e4ff98f4277555bf5d91552a53a2c"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/final-original07.log",
+      "action": "include",
+      "bytes": 16354,
+      "sha256": "73c480901db84bfb75052dcfd099a92c9598bb5ac21276f359be0e2cb84c738d"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/final-original08.log",
+      "action": "include",
+      "bytes": 16848,
+      "sha256": "cfa16c0658b52784da7eb1f0f5c0e35c810abcf5b15ec040dcc47f75f2317270"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/final-smoke-audit.log",
+      "action": "include",
+      "bytes": 978,
+      "sha256": "cd72fb0a6ffeba008fb6d02815db1a9aa271e345f7fad22efaa1d87efa15baca"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/final-smoke.log",
+      "action": "include",
+      "bytes": 67020,
+      "sha256": "5fc2bdfd64224149d17bd55b647e5a2c91fe268645ff3330da4b2f3ff5bf1676"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/final-targeted.log",
+      "action": "include",
+      "bytes": 788,
+      "sha256": "010858d7f511a9d35d64ff391c5d6a9c3a8498ff6a310bb96367077c6a543cd0"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/full-test-final.log",
+      "action": "include",
+      "bytes": 1018,
+      "sha256": "40f17ebb72fe0db3cbfabcf154fc805122b63f963cf3644bda048c6756fb9864"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/full-test.log",
+      "action": "include",
+      "bytes": 25297,
+      "sha256": "3dbee9a2cd25665b6bc2aa72b6d41ac30f7aa7a051cf535476d70ecdf14c3f3e"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/independent08-after.log",
+      "action": "include",
+      "bytes": 16847,
+      "sha256": "2cdaa0232e7d5954be72aa2213de48bf515cc74e8127af23ace6cf531c6e25a4"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/independent08-final.log",
+      "action": "include",
+      "bytes": 16848,
+      "sha256": "cfa16c0658b52784da7eb1f0f5c0e35c810abcf5b15ec040dcc47f75f2317270"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/integrated.log",
+      "action": "include",
+      "bytes": 429,
+      "sha256": "6d72ed51fdb60203e52ca944b72610851c6c7b12051c37c590bf24c0e989ba3c"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/research_review.py.before",
+      "action": "include",
+      "bytes": 35869,
+      "sha256": "140f054cdfceb2623c542dc23850dd6f23130cbd76f85e5d864be877292f3695"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/research_review.py.implementation.diff",
+      "action": "include",
+      "bytes": 3143,
+      "sha256": "2b1384e0f5c344860c534af0d303d5916c3f4691a765e0d0e1aaefb9229462ee"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/run.py",
+      "action": "include",
+      "bytes": 1088,
+      "sha256": "a668a5172fd7ab759373486bca434cb511bcb359c8a1f85821cc7d6bf3282525"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/smoke-audit.log",
+      "action": "include",
+      "bytes": 977,
+      "sha256": "38deba6adc25fdb61485918486dc11d9699258db1ef6c5e3c77c0f15e29f1181"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/spaced-count-before.log",
+      "action": "include",
+      "bytes": 566,
+      "sha256": "70f341e95c4bea02bd523a27783f86d8ce0d0d8a2ebcaeb43d926ec5e3d58f37"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/targeted-final.log",
+      "action": "include",
+      "bytes": 788,
+      "sha256": "6e5163815b532723a3345afd18e59277235ca30eb8ea880b62877949bb29be3c"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/targeted.log",
+      "action": "include",
+      "bytes": 24030,
+      "sha256": "d999f1f777f8727bd7e3f848ffe92a7b029fce3d49a727c89ce2d49290056b1b"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup6/workspace.json",
+      "action": "include",
+      "bytes": 202,
+      "sha256": "6d63ee5b13e86291edc81b0073f559ba2357f3a81fd539ddec92e2c2c2a91a48"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup7/api.py.before",
+      "action": "include",
+      "bytes": 35057,
+      "sha256": "a0a9e5cb84ce86da8a05a3d04ed408b51077bc33e2e04a6e6b6d26deb9988aba"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup7/api.py.implementation.diff",
+      "action": "include",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup7/before-matrix.log",
+      "action": "include",
+      "bytes": 28843,
+      "sha256": "dd064f75bdf210bb97adb5bbdfc4a3d7c2b102c36f64dc7ef0f3466aee985e83"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup7/before-original09.log",
+      "action": "include",
+      "bytes": 16252,
+      "sha256": "822288a17233167d00760e283204fe2b43ecaf6ba80bf60a56cd28f4cb94881d"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup7/check.log",
+      "action": "include",
+      "bytes": 1377,
+      "sha256": "c3c7a0cf3b22d4597854ff6631a4ec4679694e2fdc2299de8ffc029f3e227f1a"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup7/code-hashes.json",
+      "action": "include",
+      "bytes": 1096,
+      "sha256": "3fc650e59d991fe5b8c8c69e82f85a33fea3ab7a97a22641b5e084c39feb639e"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup7/commands.jsonl",
+      "action": "include",
+      "bytes": 8140,
+      "sha256": "5bf5e62770c4ac026bc1142cff9d9804b295be7e4a530ab9afacbd6d5db010f3"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup7/copy-manifest.json",
+      "action": "include",
+      "bytes": 250866,
+      "sha256": "cb69edc838a371867670ae64d757dcf81fb52f4a84e7edcce439e029a147ab27"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup7/eval-smoke.log",
+      "action": "include",
+      "bytes": 67022,
+      "sha256": "1fd7ceb2d209879997fcec1a6dcc74076418ceca24bd99323f85b1df140adcb1"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup7/final-delivery-hashes.json",
+      "action": "include",
+      "bytes": 2199,
+      "sha256": "30f86fe9f77a7581db4109bc0c4c4bea11a817096a0b053ad24ce23b321dbd96"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup7/final-document-gate.log",
+      "action": "include",
+      "bytes": 14,
+      "sha256": "24ba4e791adb3d4814c3c8b04c350723f963bb25fee7ba724b1e8858e93dab97"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup7/final-receipt.json",
+      "action": "include",
+      "bytes": 533,
+      "sha256": "d9122f2184abba9ea1a751c135a1a085733abcd60cedc69b3769814e6eb23605"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup7/full-test.log",
+      "action": "include",
+      "bytes": 1018,
+      "sha256": "0736e59a4593713416526c26a7c68f89b818751b206ee14050c135ecdc6b599e"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup7/integrated.log",
+      "action": "include",
+      "bytes": 429,
+      "sha256": "b2e34b2c4cc159c120d9b280f393edd3ceb59b25cda1083ccf96e3dd01eaaca8"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup7/matrix-and-core.log",
+      "action": "include",
+      "bytes": 260,
+      "sha256": "3a9be8167ecbe9a44ffee1eaa9980226b9a174b8a00c46bd2a17e3c43df3c4ec"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup7/original09.log",
+      "action": "include",
+      "bytes": 16691,
+      "sha256": "9388a9290818bf03fe974116be459f625e7a059e3c2dccdd869e3323e8e724c0"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup7/research_review.py.before",
+      "action": "include",
+      "bytes": 36098,
+      "sha256": "fd73a87f1af153c690b9b176334a8f6cac3d4c799a2dcfc848ec8ddea1c839c9"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup7/research_review.py.implementation.diff",
+      "action": "include",
+      "bytes": 5103,
+      "sha256": "1a56dffff5714e90033ef393bbcb9f10968a0c9391f17abc4d93178cb218c03c"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup7/run.py",
+      "action": "include",
+      "bytes": 1088,
+      "sha256": "a668a5172fd7ab759373486bca434cb511bcb359c8a1f85821cc7d6bf3282525"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup7/smoke-audit.log",
+      "action": "include",
+      "bytes": 977,
+      "sha256": "15c3b9f3d32d78000fac7e9ac0e294a305879ed9ec7b066ceeaf5fd28e95ea9b"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup7/targeted.log",
+      "action": "include",
+      "bytes": 788,
+      "sha256": "7f6d942d7e7b47b5bb31812c8131b502e155d36c5258449f0c80da5de246fd4f"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/followup7/workspace.json",
+      "action": "include",
+      "bytes": 214,
+      "sha256": "79c3e65b9375a6d5719bcf50c6c46e3cc0a4f8abb7cc212d03b2caaa8f6b9c57"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/full-test-final.log",
+      "action": "include",
+      "bytes": 938,
+      "sha256": "e005847ff61cb0f8613a9f565807759d87345181b0cfcb9ec292e8983f27ec49"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/full-test.log",
+      "action": "include",
+      "bytes": 938,
+      "sha256": "c4afc68ec93935645a662c2f7337fa4d6e093ffe2ae2c541bb23287ebc875593"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/historical-smoke-audit.json",
+      "action": "include",
+      "bytes": 1892,
+      "sha256": "de4726848289e402ea63fd7847a77049579c27dd2a9d7faa4369b7555d0c3ac4"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/independent-review-handoff.json",
+      "action": "include",
+      "bytes": 413,
+      "sha256": "e8b2f4850cea54582b533be1f2da2ed36cad0c88c99e55586bc5b1dea1ee5e79"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/initial-head.txt",
+      "action": "include",
+      "bytes": 41,
+      "sha256": "cc0aea3d516c7b2d441e8dccce6e1d1dd9490593ccb4a54a48873211bda15cd8"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/initial-index.txt",
+      "action": "include",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/initial-manifest.json",
+      "action": "include",
+      "bytes": 40095,
+      "sha256": "2f62a1ec30855de4ade4e79426523b9d813883424e576740981f07668955f062"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/initial-status.txt",
+      "action": "include",
+      "bytes": 1751,
+      "sha256": "d235b865c035099f75576226be96a23a435a4a3d8215d801c38598a9abe1e92a"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/original-probes.log",
+      "action": "include",
+      "bytes": 2429,
+      "sha256": "0b86c97bbdb604faae3d5b33be65d1ffe0b422a7e39a97757b70b4ce7e5dd813"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/prepare-followup.py",
+      "action": "include",
+      "bytes": 1871,
+      "sha256": "0cb507bf4120a25ba9d8a3399e6381342675731bd9a2fbf29cf3c67c05bb9a90"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/prepare-followup2.py",
+      "action": "include",
+      "bytes": 1869,
+      "sha256": "02033c6b3fc9952df6a73e3132a0d82b3219f3447b079f1b56beea572b100ef8"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/prepare-followup3.py",
+      "action": "include",
+      "bytes": 1870,
+      "sha256": "5c0efddb323e0615048d11aa5260648537528e099995a303468048fa9a9d221a"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/prepare-followup4.py",
+      "action": "include",
+      "bytes": 1870,
+      "sha256": "8a14db8ed06e716933525c62e2c0ea78d14c2d9c9fd15b76177c14ab78887993"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/prepare-followup5.py",
+      "action": "include",
+      "bytes": 1870,
+      "sha256": "55dbcd1c950b1a9a297bbf27f9d027ad74c9d3f30e08faf6929e70c0b3ff53e5"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/prepare-followup6.py",
+      "action": "include",
+      "bytes": 1870,
+      "sha256": "b5bb5b2bb6bca5ce1a3572e1cbf1f526c34efc64547e0d6f6c926e7919f1e8c1"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/prepare-followup7.py",
+      "action": "include",
+      "bytes": 1876,
+      "sha256": "b6d6c7d6251b05fcab6328004d8e81bcefcad97d88c12531f357129a25a140c1"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/prepare.py",
+      "action": "include",
+      "bytes": 1851,
+      "sha256": "acdad532f793d98546662f4e62bcff342d9e2800bacd8df072301f4ffd8eceaf"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/probe-display-only.diff",
+      "action": "include",
+      "bytes": 773,
+      "sha256": "3b5df5bcc34e29f55bbb76641344e03276c16423251b7c30026c5509650e3fa8"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/protected-history-check.json",
+      "action": "include",
+      "bytes": 882,
+      "sha256": "88b32200f3629b5e6ba9a935449795f4e0931e5fec7adeb6507cff423e8b3369"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/research_review.py.before",
+      "action": "include",
+      "bytes": 26251,
+      "sha256": "108bbd925badcb8a0c0dd0768d6e342aefa3a2fdb62b2dd16a82b408b45518c3"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/research_review.py.implementation.diff",
+      "action": "include",
+      "bytes": 9626,
+      "sha256": "8bc34a8836417dda30f4df7b97d4e0a7d64c78cf669d0ba09fcc6f4190010cfa"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/run.py",
+      "action": "include",
+      "bytes": 1088,
+      "sha256": "a668a5172fd7ab759373486bca434cb511bcb359c8a1f85821cc7d6bf3282525"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/scope-check.json",
+      "action": "include",
+      "bytes": 565,
+      "sha256": "1ebee1aaa6540b1162b07ea67b725cf0246d4a28cfbc083245e95c90a8c0cf94"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/scope-check.py",
+      "action": "include",
+      "bytes": 1553,
+      "sha256": "9fe6446fc58c3362e21cf347c35e5cf09575b201c01d30886343531ee4561ff2"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/smoke-audit.log",
+      "action": "include",
+      "bytes": 2856,
+      "sha256": "155336b30119d23d38bf86a3b86a8d0285ccd59fe893264af8dbfdb42aac83e2"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/supplemental-final.log",
+      "action": "include",
+      "bytes": 6783,
+      "sha256": "8ae23b63b112f87a052c28f407aad599f9679b9ca32e283453f8ccf92aba4770"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/supplemental-probes-display-compatible.py",
+      "action": "include",
+      "bytes": 13273,
+      "sha256": "1b3c51c396d22c1131decbcd11a2bc2323f5568ae0ae2ab5555fe2daeddee6f0"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/targeted-final.log",
+      "action": "include",
+      "bytes": 708,
+      "sha256": "3052aa36ad2639426934b52efcf11e7e44f20bf2562691f5a019cb8f47bda98d"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/unified-check.log",
+      "action": "include",
+      "bytes": 1377,
+      "sha256": "084a117d187043cd2432c148cc82ddc785ac30bb4f145c9e5136c2d9c6dc8680"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/workspace-diff-check.log",
+      "action": "include",
+      "bytes": 12,
+      "sha256": "bde294368bfed77c2cddf8cec271d398aee9cdbab3b26e1059281bd33adb0120"
+    },
+    {
+      "path": "docs/project-tracking/rr01-fix02-evidence/workspace.json",
+      "action": "include",
+      "bytes": 188,
+      "sha256": "a46508071384e8a61a7226ba31b8524fa9dd748b203d0fd1c44255ea0387612f"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review-probes.jsonl",
+      "action": "include",
+      "bytes": 3443,
+      "sha256": "1b0086b4e0a7d130d1608b3ba132e81a5866c86788dcaa19d037df7f80b1aaf4"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review-probes.py",
+      "action": "include",
+      "bytes": 10530,
+      "sha256": "882f821356f4789bb42a77b11a238601f396891c8f633c90b09784263077b1f2"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review02-evidence/commands.jsonl",
+      "action": "include",
+      "bytes": 7929,
+      "sha256": "0348083e8a59cf40847c3af86d96c5d27e0c4bff448f5521f31b13d5810965ef"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review02-evidence/e2e-boundary.log",
+      "action": "include",
+      "bytes": 89,
+      "sha256": "f5958adcb4a07e55c487d547ecce928739856feb8f9eb2b8b58a52af58c9c079"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review02-evidence/eval-smoke.log",
+      "action": "include",
+      "bytes": 67012,
+      "sha256": "8eb8b364fe948c1960053d80db5288944cbbea45442ccfe050e2b22014c3289a"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review02-evidence/final-checks.log",
+      "action": "include",
+      "bytes": 1078,
+      "sha256": "14bd5b4f2c06d52ca3253d75cde616f4579a924185a333a507c2f5cbd20404f0"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review02-evidence/final-status.txt",
+      "action": "include",
+      "bytes": 1751,
+      "sha256": "d235b865c035099f75576226be96a23a435a4a3d8215d801c38598a9abe1e92a"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review02-evidence/full-test.log",
+      "action": "include",
+      "bytes": 858,
+      "sha256": "dc7e56e0c6fe1ee699bee4c1bb01cf66fe276206c4441a97ea636f8c9d2d18b8"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review02-evidence/initial-head.txt",
+      "action": "include",
+      "bytes": 41,
+      "sha256": "cc0aea3d516c7b2d441e8dccce6e1d1dd9490593ccb4a54a48873211bda15cd8"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review02-evidence/initial-index.txt",
+      "action": "include",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review02-evidence/initial-status.txt",
+      "action": "include",
+      "bytes": 1702,
+      "sha256": "f02adeaf494071d72de29c824dd3665b9843afe983aa2337831983e58f25c9c0"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review02-evidence/integrated-redaction-probe.py",
+      "action": "include",
+      "bytes": 3433,
+      "sha256": "62668fec406dd2db38e1f9a44f062724eb2997fbe2a09ecd80ab9b8d045a1e35"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review02-evidence/integrated-redaction.log",
+      "action": "include",
+      "bytes": 746,
+      "sha256": "94355cb2b92c67d3274ba638461d124428f2a6a7701c54b0559f42c8e3c7b795"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review02-evidence/original-probes-before-fix.py",
+      "action": "include",
+      "bytes": 10263,
+      "sha256": "ebc8cc0044e9b7c53a9deec6d767c0a1518120f7f4af3a77060a128a28aef6d7"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review02-evidence/original-probes.log",
+      "action": "include",
+      "bytes": 2429,
+      "sha256": "1988a1e55a705b2304b315e99119cb1809fea89d162659d5ed7b0438abd363b8"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review02-evidence/run.py",
+      "action": "include",
+      "bytes": 916,
+      "sha256": "160cc9f94c066b8c9ac2d71f27c6a9fcbb001ba7b64a313c4973a9e2f4b4ccee"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review02-evidence/scope-check.json",
+      "action": "include",
+      "bytes": 482,
+      "sha256": "11e6956405a04e22c6b708fc9d55e5d6984797519d2b85711c490dcda5233821"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review02-evidence/skipped-reasons.log",
+      "action": "include",
+      "bytes": 546,
+      "sha256": "14d8ebe9dee1c1c8aa54efba2a632b912658a2ab4d1a1982eb4b3cb1e1f37a10"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review02-evidence/source-hashes.json",
+      "action": "include",
+      "bytes": 1591,
+      "sha256": "ece094b15d262dd8153030e0e6056ee3ddcb39f9fa83d98ffb961409aa78f2b3"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review02-evidence/source-manifest.json",
+      "action": "include",
+      "bytes": 222624,
+      "sha256": "365ce2cf5a31d48f40195bf03e0aa51922e2ac1cf19cc398cd3350421115960d"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review02-evidence/supplemental-probes-v2.log",
+      "action": "include",
+      "bytes": 7619,
+      "sha256": "93127c34892c1aca0e578d0f5734f10a89a018e61c6bb01c46e9d8b0a7ebdfb2"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review02-evidence/supplemental-probes.log",
+      "action": "include",
+      "bytes": 7837,
+      "sha256": "ddad20b49bf96332db4304c5545d19b894ee4e6726c15de7c8a44a391662077e"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review02-evidence/supplemental-probes.py",
+      "action": "include",
+      "bytes": 13240,
+      "sha256": "d1a75bf5f8afd8debcd9e51e661903c7185abc2452ad934d9a670ede2a4287df"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review02-evidence/targeted.log",
+      "action": "include",
+      "bytes": 260,
+      "sha256": "5436844199ccd6b2151f65aee3d99108a4ed9bc8c3fc40363589cb881d5c4c98"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review02-evidence/test-assertion-diff.log",
+      "action": "include",
+      "bytes": 6409,
+      "sha256": "8dcf650093daf961e1bb01e14a98e4c666051330d46a5ff74490a819bdd280df"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review02-evidence/unchanged-original-probes.log",
+      "action": "include",
+      "bytes": 3008,
+      "sha256": "2eff3d5f540cd116e59a11e802fe89271539ad150743357a24fa7dcba85c3e89"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review02-evidence/unified-check.log",
+      "action": "include",
+      "bytes": 1377,
+      "sha256": "658efc351cf7415f035d4d36605094d8a7556a8d22db0f29624c0525bb06c8a1"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/audit-final.log",
+      "action": "include",
+      "bytes": 2666,
+      "sha256": "ad44cf7e84995f123e0818795aa9187d8e0b2769a4b2b45638b0b2472609b5d5"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/audit-first-error.txt",
+      "action": "include",
+      "bytes": 901,
+      "sha256": "52d444e71bd3bb1eadfb47637583efc51f2daac04f7ee7c96f48ea043c7ab475"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/audit-initial-replay.log",
+      "action": "include",
+      "bytes": 689,
+      "sha256": "9eba82dddba4d452b631e9cdb5d10cd92deba094d3572e3c8e92948863d294f1"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/audit-initial-replay.py",
+      "action": "include",
+      "bytes": 2531,
+      "sha256": "cfce07c14a1116485bb05a7a541e1ea1fc02ed8730d2b7debc085ac2b222e17b"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/audit.log",
+      "action": "include",
+      "bytes": 2666,
+      "sha256": "ad44cf7e84995f123e0818795aa9187d8e0b2769a4b2b45638b0b2472609b5d5"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/audit.py",
+      "action": "include",
+      "bytes": 2492,
+      "sha256": "75c98be84ed06d43a6daba309729ccdda7ca83f3471be5bb59e7586ffd8c0d75"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/bootstrap-error.txt",
+      "action": "include",
+      "bytes": 168,
+      "sha256": "fb8dbab88b03ae32134ee264e96023c103fd55544af413d875a6bf4fa17e88c3"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/commands.jsonl",
+      "action": "include",
+      "bytes": 7007,
+      "sha256": "52f9f69e720886dacb6c799169be5709e0ad0d52a831270bcfe2dc1025041a1f"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/current-smoke-summary.json",
+      "action": "include",
+      "bytes": 434,
+      "sha256": "f0ea14e02f975b407e3fbf4a3889b6fb9c34583f83a4e8b318aac282c58bdad7"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/delivery-hash-audit.json",
+      "action": "include",
+      "bytes": 499,
+      "sha256": "d14047815d377b23088d677c19aeed3214b39605abad67964d6a7a6273f98a5d"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/display-diff.txt",
+      "action": "include",
+      "bytes": 747,
+      "sha256": "fc03e353b2ff7040212cb3562a4605113b92817289cec33197883d96b7ee0076"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/eval-smoke.log",
+      "action": "include",
+      "bytes": 67014,
+      "sha256": "1d16b2d788ef103cde92cefc762398a69771572dabbe04ac0199e4e3ce95af28"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/final-diff-check.log",
+      "action": "include",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/final-status.txt",
+      "action": "include",
+      "bytes": 1974,
+      "sha256": "caabe1fda760e1e97ebe7469f80163653f7b035bd796555637c6b5f0a88c44e0"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/full-test.log",
+      "action": "include",
+      "bytes": 938,
+      "sha256": "32d5e21a5cb45da909351c0fff9994e1e1a07e86e2cd322949970d47ef1488d3"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/independent-probes.log",
+      "action": "include",
+      "bytes": 29237,
+      "sha256": "f1fe184fa7b8a20182b11f2ea35de16a94d6bd20ec00b09a652b8a80c253fe83"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/independent-probes.py",
+      "action": "include",
+      "bytes": 7111,
+      "sha256": "6b938c7ab3322eff313d0093c7bc5a77ac5d952d3b9101cafe832e2a1117d1f4"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/independent-smoke-audit.json",
+      "action": "include",
+      "bytes": 2758,
+      "sha256": "f0c1616ce8b67152bc9ff16f41a54df2b9f486b320add5be44098bdef081048f"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/initial-index.txt",
+      "action": "include",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/initial-status.txt",
+      "action": "include",
+      "bytes": 1986,
+      "sha256": "64a92fa6a24c85cc240b0043a5d7fcc3d50a51a6d8a75132bab3dc0f3a62aee7"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/integrated.log",
+      "action": "include",
+      "bytes": 429,
+      "sha256": "d1cb1ebe956b581b1f7058ed464e99bb99d33ec3f7de9d77d13156426e492266"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/original-probes.log",
+      "action": "include",
+      "bytes": 2429,
+      "sha256": "0b86c97bbdb604faae3d5b33be65d1ffe0b422a7e39a97757b70b4ce7e5dd813"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/prepare-commands.jsonl",
+      "action": "include",
+      "bytes": 3587,
+      "sha256": "d153150dee32700e6c437cf345cc07df1333501451f8d39513c7af51ea5772c2"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/prepare.py",
+      "action": "include",
+      "bytes": 2354,
+      "sha256": "08d494ae691934dcf87aab44df6b2ee3b0346b5b88e7a0b0f985d40a1d8b1f78"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/run.py",
+      "action": "include",
+      "bytes": 1084,
+      "sha256": "84f2a1a9ae492f54e7a9e96d6cddbf584bf2c5fb01da0b01c684f5beaea22522"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/scope-check.json",
+      "action": "include",
+      "bytes": 312,
+      "sha256": "fd96acb40449abfb5969d9cc935ed508d8ca5de0dbe2cb662e666d496addb73f"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/source-commands.jsonl",
+      "action": "include",
+      "bytes": 612,
+      "sha256": "211252969fcee6e6454b071ac81c48f4bdce084299e6af1c9295890ec01ffdb6"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/source-manifest.json",
+      "action": "include",
+      "bytes": 230305,
+      "sha256": "3753c87e3262273e487c6fa590022d1ef79e21331180405f9615b066b20691df"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/status.log",
+      "action": "include",
+      "bytes": 2410,
+      "sha256": "262be860e1d55fe7a98362af8ed8a115daf6f60848510b1bd70bca35af2e20aa"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/supplemental-display.log",
+      "action": "include",
+      "bytes": 6783,
+      "sha256": "8ae23b63b112f87a052c28f407aad599f9679b9ca32e283453f8ccf92aba4770"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/targeted.log",
+      "action": "include",
+      "bytes": 708,
+      "sha256": "817a4aaca6b427f15c79f36e26c49d8546a7af7f4c060f9c4e7788eebf593ccb"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/unchanged-supplemental.log",
+      "action": "include",
+      "bytes": 663,
+      "sha256": "38c31dc1683b3c10a8765fbfb53f36a30c4cffa9f33b2df0241cc45985d1af92"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/unified-check.log",
+      "action": "include",
+      "bytes": 1377,
+      "sha256": "a055c33e2755e45e6b2c9ef417c623d061c12c791c92839bb8cdfd42c58b5f71"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review03-evidence/workspace.json",
+      "action": "include",
+      "bytes": 194,
+      "sha256": "735b8609de00df6b877a0918401fb36dc6c5c3e35f928d3e49b4b7b34eeb23dd"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review04-evidence/additional-probes.py",
+      "action": "include",
+      "bytes": 5884,
+      "sha256": "9ada842dd97f5b04363c6ce3f5956ea93cbc4771f51693e03834fdd2ab6051cd"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review04-evidence/additional.log",
+      "action": "include",
+      "bytes": 35253,
+      "sha256": "b4b6d07fd4680a429e92a858ec4be05559d3163cbee1f95f56c51a2a7c0205bb"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review04-evidence/audit.log",
+      "action": "include",
+      "bytes": 16996,
+      "sha256": "5b09c97a34b13e1007ed39a81b75039c80974df61e2568dda54aca285b9bb568"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review04-evidence/audit.py",
+      "action": "include",
+      "bytes": 2784,
+      "sha256": "b8f70212066b91b4e5d8c91c3b626c85d1c3f4a09f22bfbfeb2024679b832258"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review04-evidence/code-probe-hash-audit.json",
+      "action": "include",
+      "bytes": 1287,
+      "sha256": "c465664be28b7bce0b259e15866fcc33a3b74cc2e7c3c7e2c8908c8ecd38f961"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review04-evidence/commands.jsonl",
+      "action": "include",
+      "bytes": 5132,
+      "sha256": "33186099c5d9d4bbe901fbe3251484156f3b122c0915ceadf87157c5037eb978"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review04-evidence/copy-manifest.json",
+      "action": "include",
+      "bytes": 241568,
+      "sha256": "ebc316e67b9a88500c2d3e742954db9fbeb06da54462b8ca3d6ee5e43129613e"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review04-evidence/git-status-after.txt",
+      "action": "include",
+      "bytes": 2088,
+      "sha256": "aed83a7b2cc4e61dee6447978fb769085ee87c2f7e57c99ebb5c02ed64fe9439"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review04-evidence/git-status-before.txt",
+      "action": "include",
+      "bytes": 2088,
+      "sha256": "aed83a7b2cc4e61dee6447978fb769085ee87c2f7e57c99ebb5c02ed64fe9439"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review04-evidence/index-before.txt",
+      "action": "include",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review04-evidence/integrated.log",
+      "action": "include",
+      "bytes": 429,
+      "sha256": "d1cb1ebe956b581b1f7058ed464e99bb99d33ec3f7de9d77d13156426e492266"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review04-evidence/original23.log",
+      "action": "include",
+      "bytes": 29628,
+      "sha256": "fda86500a83905c95b02135cc35c1cd7d8a2add2e82aebd13619b4818b3e45d5"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review04-evidence/prepare-commands.jsonl",
+      "action": "include",
+      "bytes": 23541,
+      "sha256": "e372454376bf7709ccda82e9d87e33a083ce13d9708016c2f91100c67ffc0165"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review04-evidence/prepare.py",
+      "action": "include",
+      "bytes": 2530,
+      "sha256": "04f376b86e252d68a00fde87c0901471966aed6dcf3874e55b2e40443890e0a9"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review04-evidence/review04-sealed-hashes.json",
+      "action": "include",
+      "bytes": 3061,
+      "sha256": "296676816784a61b5ca75304641d120be560b8990bd4304fa070718d5825fc97"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review04-evidence/run.py",
+      "action": "include",
+      "bytes": 1158,
+      "sha256": "927a477ac6f76b6125979d9e6d39c4991476b56d72ba28d467a0a1ec1413326f"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review04-evidence/scope-check.json",
+      "action": "include",
+      "bytes": 331,
+      "sha256": "27c8087c0210682834b53ad3578511ce01267211a421aadb51654c35a989bd88"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review04-evidence/scope.py",
+      "action": "include",
+      "bytes": 1311,
+      "sha256": "d51046f23ab3d58eed141efd0d7c114bfcfe627324ddd34bc4ddc5750564035c"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review04-evidence/smoke-audit.json",
+      "action": "include",
+      "bytes": 4695,
+      "sha256": "afd48001ecb5e4244b2b8e0c342cdc11d423e77a2bf61a78c99e0e693c390665"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review04-evidence/source-before.json",
+      "action": "include",
+      "bytes": 54337,
+      "sha256": "40971cf76866754616ffe8bed3aada5db7944505e487e24e563a3d80a63c7258"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review04-evidence/status.log",
+      "action": "include",
+      "bytes": 2522,
+      "sha256": "bd93e1e7acb71e7401426ba70845430e4839e131c573fbe0fc638f06f7c4cc30"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review04-evidence/targeted.log",
+      "action": "include",
+      "bytes": 180,
+      "sha256": "6300163ac56fb46be3ced6bf74e354a974ee8f746d5314a566d939e1fbe032b9"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review04-evidence/workspace.json",
+      "action": "include",
+      "bytes": 158,
+      "sha256": "ac6c36c16b234f26cfcb44b7bd7d4c795a1c623e94f7d722f4f759369e01ae5c"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review05-evidence/additional-probes.py",
+      "action": "include",
+      "bytes": 3997,
+      "sha256": "7b5a2d51e7ff8f08a426733d26d8c2b59d35f4311f18467569806ec340a99293"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review05-evidence/additional.log",
+      "action": "include",
+      "bytes": 16075,
+      "sha256": "f0644f9b198e1f2b2ad6275c107c3bf1a5c44bee71c0717459bf3a88b63ac59f"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review05-evidence/audit.log",
+      "action": "include",
+      "bytes": 21700,
+      "sha256": "dbf835336cca5fc5e9cbe9cef6b1cb1639c0b9227939c0d6126d1e0294ab1b17"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review05-evidence/audit.py",
+      "action": "include",
+      "bytes": 3297,
+      "sha256": "dc7baccc0f9e853aeb00640729beb54e8192b8a322a195b08276f5f3f0d236e4"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review05-evidence/code-probe-hash-audit.json",
+      "action": "include",
+      "bytes": 1705,
+      "sha256": "1744e304ee1dca3152adebecb808c386b063b18727dcdd160a4592737dd00e36"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review05-evidence/commands.jsonl",
+      "action": "include",
+      "bytes": 5223,
+      "sha256": "86035fa711f659fd37fd3ff30c6069328bb5b2626e10ec9ac410df3aba3894d5"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review05-evidence/copy-manifest.json",
+      "action": "include",
+      "bytes": 247881,
+      "sha256": "ad8215d8a6afb6dfd60d189e31bbbcb237551c5b8a70898e499c9451c1851677"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review05-evidence/git-status-after.txt",
+      "action": "include",
+      "bytes": 2224,
+      "sha256": "af1f02e83c6dcd871939dabcf57133b66eb1e6aaeab7f7b6025930d8bb4be273"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review05-evidence/git-status-before.txt",
+      "action": "include",
+      "bytes": 2224,
+      "sha256": "af1f02e83c6dcd871939dabcf57133b66eb1e6aaeab7f7b6025930d8bb4be273"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review05-evidence/index-before.txt",
+      "action": "include",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review05-evidence/integrated.log",
+      "action": "include",
+      "bytes": 429,
+      "sha256": "ba52ac097d95a38b8868dd31c767e2b8e58cdf5d2642f90f926e04c327bb7633"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review05-evidence/original22.log",
+      "action": "include",
+      "bytes": 36238,
+      "sha256": "49e202a3f79ed723d0a9425db368ba1a7f3e6c5eda0fcc62b4f63475b70b03e4"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review05-evidence/original23.log",
+      "action": "include",
+      "bytes": 29628,
+      "sha256": "fda86500a83905c95b02135cc35c1cd7d8a2add2e82aebd13619b4818b3e45d5"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review05-evidence/prepare-commands.jsonl",
+      "action": "include",
+      "bytes": 26681,
+      "sha256": "a7a55027726389e9da0993726a68bb32d79493f0cc975385c1796f74b6ace3d0"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review05-evidence/prepare.py",
+      "action": "include",
+      "bytes": 2530,
+      "sha256": "e4313dea645c3ce26a00d0eca9ae9f837835aa0476a1fa554729457795da4715"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review05-evidence/review04-preservation.json",
+      "action": "include",
+      "bytes": 1634,
+      "sha256": "af402c0af016f555a0af4720928e17c3ba9f2c697ea709e37b38657be419260e"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review05-evidence/review05-sealed-hashes.json",
+      "action": "include",
+      "bytes": 3210,
+      "sha256": "5f45ddd4a658ce980c974aa6ce0a1d6d38fb0ac6aadcfcf662a82ba3fc9eca98"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review05-evidence/run.py",
+      "action": "include",
+      "bytes": 1158,
+      "sha256": "927a477ac6f76b6125979d9e6d39c4991476b56d72ba28d467a0a1ec1413326f"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review05-evidence/scope-check.json",
+      "action": "include",
+      "bytes": 331,
+      "sha256": "8b07128ddf26baafdf77a0076efaa3beafdf47aea5be76603f4a8417f0d20dc9"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review05-evidence/scope.py",
+      "action": "include",
+      "bytes": 1311,
+      "sha256": "27e8ff723806afc58c43ebd67ea30fd671037b00a70a209e068f87e82e46c8be"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review05-evidence/smoke-audit.json",
+      "action": "include",
+      "bytes": 5641,
+      "sha256": "a297d2c727425942d19a435f45a9a8bf3998f4c507155fbaf95bda5a5e3176a6"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review05-evidence/source-before.json",
+      "action": "include",
+      "bytes": 60525,
+      "sha256": "0498c7c56100fe5f3770a0f7b2bcb97d9e9300f177a6a8e88a97e8772cbfcf2d"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review05-evidence/targeted.log",
+      "action": "include",
+      "bytes": 180,
+      "sha256": "21200ac3184e1034f8f59ebd528a100a24ba5bd69e2e18b8a4e93c327e76ed0d"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review05-evidence/workspace.json",
+      "action": "include",
+      "bytes": 158,
+      "sha256": "f648c389fccca12199a69a96eaa1073f165fee0feaf9f2c6ce782fa265ec7391"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review06-evidence/additional-probes.py",
+      "action": "include",
+      "bytes": 3941,
+      "sha256": "8daead59dcf83114e378bcf77b132ec74bc139223035910c3d5be7e6ef480955"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review06-evidence/additional.log",
+      "action": "include",
+      "bytes": 16205,
+      "sha256": "6dca3377561d86c42ef532326152e0e212fd513ce1ee7b91ceb242c3d68555b5"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review06-evidence/audit.log",
+      "action": "include",
+      "bytes": 27932,
+      "sha256": "e7ca9f174d4179432d96529545be44ce1319d38628c8d7a5ad250296a250f640"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review06-evidence/audit.py",
+      "action": "include",
+      "bytes": 3896,
+      "sha256": "b9a73ee6c6e12125407243f93f9cb6b1020576d9dcd6140f953252333ea59229"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review06-evidence/code-probe-hash-audit.json",
+      "action": "include",
+      "bytes": 2123,
+      "sha256": "4cd77a2c242b1ebad27009d305d3181b142e0bd78f07f5bad3e8ef09c67932b3"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review06-evidence/commands.jsonl",
+      "action": "include",
+      "bytes": 6112,
+      "sha256": "93b2a889608e1da06b60b1babaeeac5147c39ed32349c393cc4fe9659e487de5"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review06-evidence/copy-manifest.json",
+      "action": "include",
+      "bytes": 255119,
+      "sha256": "e26dd85c8efa815ad573355c4a7f7931031a7c519cc80d2ec5890e8a69bdb8a0"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review06-evidence/git-status-after.txt",
+      "action": "include",
+      "bytes": 2360,
+      "sha256": "2cf1522cb7769db71db0a7006c8cb05186ccdda5cf6bbb7d331e19061937879f"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review06-evidence/git-status-before.txt",
+      "action": "include",
+      "bytes": 2360,
+      "sha256": "2cf1522cb7769db71db0a7006c8cb05186ccdda5cf6bbb7d331e19061937879f"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review06-evidence/index-before.txt",
+      "action": "include",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review06-evidence/integrated.log",
+      "action": "include",
+      "bytes": 429,
+      "sha256": "d1cb1ebe956b581b1f7058ed464e99bb99d33ec3f7de9d77d13156426e492266"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review06-evidence/original10.log",
+      "action": "include",
+      "bytes": 16659,
+      "sha256": "0d56211bcd3972f202ab46df911c9d48ea1ff197cfd8335c6a521484754aeb70"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review06-evidence/original22.log",
+      "action": "include",
+      "bytes": 36238,
+      "sha256": "49e202a3f79ed723d0a9425db368ba1a7f3e6c5eda0fcc62b4f63475b70b03e4"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review06-evidence/original23.log",
+      "action": "include",
+      "bytes": 29628,
+      "sha256": "fda86500a83905c95b02135cc35c1cd7d8a2add2e82aebd13619b4818b3e45d5"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review06-evidence/prepare-commands.jsonl",
+      "action": "include",
+      "bytes": 30314,
+      "sha256": "07d23d18aed08cc03b89b8ae9f4d690e85e229f3190a0f4fb6126c7cda156978"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review06-evidence/prepare.py",
+      "action": "include",
+      "bytes": 2530,
+      "sha256": "6cea62e25450e5e7c7a97f5e6d2ec9fc150dfba3367fe2ae147fc0656cd5b716"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review06-evidence/review04-preservation.json",
+      "action": "include",
+      "bytes": 1634,
+      "sha256": "af402c0af016f555a0af4720928e17c3ba9f2c697ea709e37b38657be419260e"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review06-evidence/review05-preservation.json",
+      "action": "include",
+      "bytes": 1721,
+      "sha256": "1c49da4a79bc04d3ce3662c7a0a9d8a300240f323f1d99abb1c96b34ea58bef2"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review06-evidence/review06-sealed-hashes.json",
+      "action": "include",
+      "bytes": 3488,
+      "sha256": "a7f31d442c2fa404c3d5701dcb1db7dacdba481170bd9c5c79335381e929b9a2"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review06-evidence/run.py",
+      "action": "include",
+      "bytes": 1158,
+      "sha256": "927a477ac6f76b6125979d9e6d39c4991476b56d72ba28d467a0a1ec1413326f"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review06-evidence/scope-check.json",
+      "action": "include",
+      "bytes": 331,
+      "sha256": "3debc59512209331ebd9a08ef58e0e31417e83273a73755e496406525c4c889e"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review06-evidence/scope.py",
+      "action": "include",
+      "bytes": 1311,
+      "sha256": "8c3488a39ad396fb09ee6b73f5ccbf11c41276b94aa34d46ddd6b8570a774d9d"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review06-evidence/smoke-audit.json",
+      "action": "include",
+      "bytes": 7539,
+      "sha256": "0d00a4b7edf4a265314189100dca2666bcfe1fe319e049fe7d6ad15ba523d96d"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review06-evidence/source-before.json",
+      "action": "include",
+      "bytes": 67763,
+      "sha256": "7f6428b1418d880b2c317e103b595328dae55a7c06b73871970f1d5a72de4cd7"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review06-evidence/targeted.log",
+      "action": "include",
+      "bytes": 180,
+      "sha256": "fe36746bf0221d79762248299da93512e1ad844e28ff5593069f63c1889ac9d5"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review06-evidence/workspace.json",
+      "action": "include",
+      "bytes": 158,
+      "sha256": "6023a1726928e715f72971849f95299d826322c09c32f5e0424ef048f8198e26"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/additional-probes.py",
+      "action": "include",
+      "bytes": 4006,
+      "sha256": "e8923a98ef19d0d0953984867ba4d3e1f362429afa07ee52364666cca8acbfc6"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/additional.log",
+      "action": "include",
+      "bytes": 16018,
+      "sha256": "32013edcac1fb00c5d92e9227b37cacc66f04f7f65f49fa38d398bfa726e3a3f"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/audit.log",
+      "action": "include",
+      "bytes": 33823,
+      "sha256": "5adda4d17b3785787bb9bf74417473e62a7e985ea1aa8147cd6becc0b0e06377"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/audit.py",
+      "action": "include",
+      "bytes": 4495,
+      "sha256": "18358098ad81f0b243d14527b4344d006205912d403a6927cc9908def08a35d1"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/code-probe-hash-audit.json",
+      "action": "include",
+      "bytes": 2541,
+      "sha256": "86915978ac5ae689538575a4457005e33ff0aa1ea431f949591e3cddddb01a35"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/commands.jsonl",
+      "action": "include",
+      "bytes": 7865,
+      "sha256": "91309dae863c8fe6db081b9040e514956105de459d1822ce52c6b940ef9472a8"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/control-diagnostic.log",
+      "action": "include",
+      "bytes": 1474,
+      "sha256": "fcf77468b5887189f758897e1b6d342f2516e45082e81f82c5374d640ab021e6"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/control-diagnostic.py",
+      "action": "include",
+      "bytes": 584,
+      "sha256": "46bb770c12fe690cfa039e3beb14d16f5fad4a8d94e1e55a23745449d91194fb"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/copy-manifest.json",
+      "action": "include",
+      "bytes": 262492,
+      "sha256": "db99a05f6cbb3dd91e97c86214273441191956040e7066424989a30ebc10a46d"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/git-status-after.txt",
+      "action": "include",
+      "bytes": 2496,
+      "sha256": "71584e80ba26958c708f0a540e0c1566ae48c0caa6e3e4493322c7d51464f3b0"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/git-status-before.txt",
+      "action": "include",
+      "bytes": 2496,
+      "sha256": "71584e80ba26958c708f0a540e0c1566ae48c0caa6e3e4493322c7d51464f3b0"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/index-before.txt",
+      "action": "include",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/integrated.log",
+      "action": "include",
+      "bytes": 429,
+      "sha256": "b2e34b2c4cc159c120d9b280f393edd3ceb59b25cda1083ccf96e3dd01eaaca8"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/original03.log",
+      "action": "include",
+      "bytes": 29628,
+      "sha256": "fda86500a83905c95b02135cc35c1cd7d8a2add2e82aebd13619b4818b3e45d5"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/original04.log",
+      "action": "include",
+      "bytes": 36238,
+      "sha256": "49e202a3f79ed723d0a9425db368ba1a7f3e6c5eda0fcc62b4f63475b70b03e4"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/original05.log",
+      "action": "include",
+      "bytes": 16659,
+      "sha256": "0d56211bcd3972f202ab46df911c9d48ea1ff197cfd8335c6a521484754aeb70"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/original06.log",
+      "action": "include",
+      "bytes": 16798,
+      "sha256": "b80c6715789804592815791ab9b5c44931f76c12b52669a32c468d8a130d16c6"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/prepare-commands.jsonl",
+      "action": "include",
+      "bytes": 34010,
+      "sha256": "5cbdebb5ea78a6931d1dc98b774935029644a8784719165d605e37dd48c18478"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/prepare.py",
+      "action": "include",
+      "bytes": 2530,
+      "sha256": "97b85a6502722893f854ccb68af91b4692783446bfc3003197cd68f9067cf771"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/review04-preservation.json",
+      "action": "include",
+      "bytes": 1634,
+      "sha256": "af402c0af016f555a0af4720928e17c3ba9f2c697ea709e37b38657be419260e"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/review05-preservation.json",
+      "action": "include",
+      "bytes": 1721,
+      "sha256": "1c49da4a79bc04d3ce3662c7a0a9d8a300240f323f1d99abb1c96b34ea58bef2"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/review06-preservation.json",
+      "action": "include",
+      "bytes": 1875,
+      "sha256": "7bed49065f3c738933f1b58562f3061b1bfa307337363439c32713ac11b691ab"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/review07-sealed-hashes.json",
+      "action": "include",
+      "bytes": 4047,
+      "sha256": "e5e3e4fd8c48092d7806a2c01e0930c98612a23aba65c22a3e4fd95801ea76e7"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/run.py",
+      "action": "include",
+      "bytes": 1158,
+      "sha256": "927a477ac6f76b6125979d9e6d39c4991476b56d72ba28d467a0a1ec1413326f"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/scope-check.json",
+      "action": "include",
+      "bytes": 331,
+      "sha256": "5dc8666aba5b07a9c4de1f2567d92e4e5d9ce8fdd0bb5631c0fd9a0b2a3fd4b6"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/scope.py",
+      "action": "include",
+      "bytes": 1311,
+      "sha256": "50ab6d254588f00699eac4d16e85f3e45ba2e80ce2d47c61a85f2a92aab846b6"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/smoke-audit.json",
+      "action": "include",
+      "bytes": 9437,
+      "sha256": "f209e3549528ab1559877b93586384d80244c19b39c879ab03cfa03f3946aadc"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/source-before.json",
+      "action": "include",
+      "bytes": 75136,
+      "sha256": "06ee4f034502fd41e09fbc7bb5aae05f7d52d485d4cf33fd0891a535bc66dee7"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/targeted.log",
+      "action": "include",
+      "bytes": 180,
+      "sha256": "970789e7a7251fac15dce7c8ad2f93549e9a788bc5040b9f269971dcb2f9e1b4"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review07-evidence/workspace.json",
+      "action": "include",
+      "bytes": 158,
+      "sha256": "699ae79cc23afd52c5d7a5afc5192cd0b50eaf6205fefcf021a3d165606242ea"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/additional-probes.py",
+      "action": "include",
+      "bytes": 4239,
+      "sha256": "5cf9ce546becc53343525cf0a65b5c5dd361a674010c986aef7f80cd8480e134"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/additional.log",
+      "action": "include",
+      "bytes": 16847,
+      "sha256": "2cdaa0232e7d5954be72aa2213de48bf515cc74e8127af23ace6cf531c6e25a4"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/audit.log",
+      "action": "include",
+      "bytes": 39311,
+      "sha256": "cc723244e4481993065cbc4a3113136dc6981e4a3e2afbf8f4e46624ff66d0ea"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/audit.py",
+      "action": "include",
+      "bytes": 5019,
+      "sha256": "463da1e20b70f01ea13061d2e0719218377bfb4dcf83c780b807f578ece33e25"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/code-probe-hash-audit.json",
+      "action": "include",
+      "bytes": 2959,
+      "sha256": "658a440f19c6c1b1eca08efb0cff26035b1f27c0b2b798540153268d29a49526"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/commands.jsonl",
+      "action": "include",
+      "bytes": 7889,
+      "sha256": "cad93651f347da41581208af1835847206e5b9dd267c936b04c4089b50184c66"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/copy-manifest.json",
+      "action": "include",
+      "bytes": 269666,
+      "sha256": "d6bdc5d284a6f002907a877b2faf43ef9c4a115a1f5660a5b8efbed3b3feae07"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/git-status-after.txt",
+      "action": "include",
+      "bytes": 2632,
+      "sha256": "87cbbc3376556faa608e352d760288505bbfd66621b75dc1ba175c09a44870ab"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/git-status-before.txt",
+      "action": "include",
+      "bytes": 2632,
+      "sha256": "87cbbc3376556faa608e352d760288505bbfd66621b75dc1ba175c09a44870ab"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/index-before.txt",
+      "action": "include",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/integrated.log",
+      "action": "include",
+      "bytes": 429,
+      "sha256": "162bba1702e18785b68f30a2fc1e63333512c1e5106877701d9f219fe8d237ed"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/original03.log",
+      "action": "include",
+      "bytes": 29628,
+      "sha256": "fda86500a83905c95b02135cc35c1cd7d8a2add2e82aebd13619b4818b3e45d5"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/original04.log",
+      "action": "include",
+      "bytes": 36238,
+      "sha256": "49e202a3f79ed723d0a9425db368ba1a7f3e6c5eda0fcc62b4f63475b70b03e4"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/original05.log",
+      "action": "include",
+      "bytes": 16659,
+      "sha256": "0d56211bcd3972f202ab46df911c9d48ea1ff197cfd8335c6a521484754aeb70"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/original06.log",
+      "action": "include",
+      "bytes": 16798,
+      "sha256": "b80c6715789804592815791ab9b5c44931f76c12b52669a32c468d8a130d16c6"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/original07.log",
+      "action": "include",
+      "bytes": 16354,
+      "sha256": "73c480901db84bfb75052dcfd099a92c9598bb5ac21276f359be0e2cb84c738d"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/prepare-commands.jsonl",
+      "action": "include",
+      "bytes": 37579,
+      "sha256": "b29a8c4c82ed93d7aa6ba2408873b0e408c794286dbfbd2e50d2b052dd26c5b1"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/prepare.py",
+      "action": "include",
+      "bytes": 2530,
+      "sha256": "0a5c0b4ce9eda600c54db7b88748985987065a0f227b3530f3c47aa6b9a8d3e0"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/review04-preservation.json",
+      "action": "include",
+      "bytes": 1634,
+      "sha256": "af402c0af016f555a0af4720928e17c3ba9f2c697ea709e37b38657be419260e"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/review05-preservation.json",
+      "action": "include",
+      "bytes": 1721,
+      "sha256": "1c49da4a79bc04d3ce3662c7a0a9d8a300240f323f1d99abb1c96b34ea58bef2"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/review06-preservation.json",
+      "action": "include",
+      "bytes": 1875,
+      "sha256": "7bed49065f3c738933f1b58562f3061b1bfa307337363439c32713ac11b691ab"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/review07-preservation.json",
+      "action": "include",
+      "bytes": 2186,
+      "sha256": "4020ea7abe586fa1ffdd43386dc85d1145defbd9ef9930167e2be8e420c43584"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/review08-sealed-hashes.json",
+      "action": "include",
+      "bytes": 4044,
+      "sha256": "9bd808380b22342cb11fdac095711dec7b091601f1acdc2578b83b5344b68325"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/run.py",
+      "action": "include",
+      "bytes": 1158,
+      "sha256": "927a477ac6f76b6125979d9e6d39c4991476b56d72ba28d467a0a1ec1413326f"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/scope-check.json",
+      "action": "include",
+      "bytes": 331,
+      "sha256": "7cead7a997bdc2648be88d239a97c9b9070fd85855819aa38c4ce7f7479f92e9"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/scope.py",
+      "action": "include",
+      "bytes": 1311,
+      "sha256": "7800f1ddcce835dcf68a1cba89b4e83f4f73ec808d83623e39df697bfd986f38"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/smoke-audit.json",
+      "action": "include",
+      "bytes": 10383,
+      "sha256": "f28ca1ba6f9d2d9d994aa0a063fe2f86ca5f60cc97081c254ff87f6fc86d72d0"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/source-before.json",
+      "action": "include",
+      "bytes": 82310,
+      "sha256": "cdd12ead0fed47b6865327a711d641a19a2751a0f921cf8e792d877397522e1a"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/targeted.log",
+      "action": "include",
+      "bytes": 260,
+      "sha256": "0c10b6d52a51bc88c32abc9c539aa028e2af5cf9947dc177c15789d24d4703ac"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review08-evidence/workspace.json",
+      "action": "include",
+      "bytes": 158,
+      "sha256": "ec72bde95823ae305a4f50712cbb2876bdf4477807fd62feecb358ca1e96c0a4"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review09-evidence/additional-probes.py",
+      "action": "include",
+      "bytes": 3927,
+      "sha256": "27c41d1b0fea2b3f62de3797849cc3af159b5da143a30f3dbf7a4bdf705fc808"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review09-evidence/additional.log",
+      "action": "include",
+      "bytes": 16252,
+      "sha256": "822288a17233167d00760e283204fe2b43ecaf6ba80bf60a56cd28f4cb94881d"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review09-evidence/commands.jsonl",
+      "action": "include",
+      "bytes": 7952,
+      "sha256": "675c70baddc42588522d58454c7d779d0dca28b307842389e7cd1525c510bd79"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review09-evidence/copy-manifest.json",
+      "action": "include",
+      "bytes": 279046,
+      "sha256": "7e39eb4fcd1ea5c76d37f804fa13290cf606a955119098968f5d7057007f4352"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review09-evidence/git-status-before.txt",
+      "action": "include",
+      "bytes": 2768,
+      "sha256": "c03f6f0d84465a55b1a3a3be4597443c7b4b2e27f04a128982dc535811022ab7"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review09-evidence/index-before.txt",
+      "action": "include",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review09-evidence/integrated.log",
+      "action": "include",
+      "bytes": 429,
+      "sha256": "d1cb1ebe956b581b1f7058ed464e99bb99d33ec3f7de9d77d13156426e492266"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review09-evidence/numeric-audit.py",
+      "action": "include",
+      "bytes": 836,
+      "sha256": "ff8ae40b137af2666e0c54c097843e86673bd5f9e29bdfb0040477baab1b4f0c"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review09-evidence/original03.log",
+      "action": "include",
+      "bytes": 29628,
+      "sha256": "fda86500a83905c95b02135cc35c1cd7d8a2add2e82aebd13619b4818b3e45d5"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review09-evidence/original04.log",
+      "action": "include",
+      "bytes": 36238,
+      "sha256": "49e202a3f79ed723d0a9425db368ba1a7f3e6c5eda0fcc62b4f63475b70b03e4"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review09-evidence/original05.log",
+      "action": "include",
+      "bytes": 16659,
+      "sha256": "0d56211bcd3972f202ab46df911c9d48ea1ff197cfd8335c6a521484754aeb70"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review09-evidence/original06.log",
+      "action": "include",
+      "bytes": 16798,
+      "sha256": "b80c6715789804592815791ab9b5c44931f76c12b52669a32c468d8a130d16c6"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review09-evidence/original07.log",
+      "action": "include",
+      "bytes": 16354,
+      "sha256": "73c480901db84bfb75052dcfd099a92c9598bb5ac21276f359be0e2cb84c738d"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review09-evidence/original08.log",
+      "action": "include",
+      "bytes": 16848,
+      "sha256": "cfa16c0658b52784da7eb1f0f5c0e35c810abcf5b15ec040dcc47f75f2317270"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review09-evidence/prepare-commands.jsonl",
+      "action": "include",
+      "bytes": 42274,
+      "sha256": "2722e2787afea232ec37a09ed73d13ea0fc9f69b99ee9381c66bcc93564c1407"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review09-evidence/prepare.py",
+      "action": "include",
+      "bytes": 2530,
+      "sha256": "2133bd275bd74bb5394fea355bba61ddb34691232390ed977bf37d0d56d77cc5"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review09-evidence/run.py",
+      "action": "include",
+      "bytes": 1158,
+      "sha256": "927a477ac6f76b6125979d9e6d39c4991476b56d72ba28d467a0a1ec1413326f"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review09-evidence/source-before.json",
+      "action": "include",
+      "bytes": 91690,
+      "sha256": "4c5be1dfac0c3717f48d09c1666c388df2a07b48c794b22d682fb41b1b3db06b"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review09-evidence/targeted.log",
+      "action": "include",
+      "bytes": 260,
+      "sha256": "7fc739670ab2231332eccc4b5349213f6e99dbab5a735eb8b7ffbe8526aab2ea"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review09-evidence/workspace.json",
+      "action": "include",
+      "bytes": 158,
+      "sha256": "76573c5e7adf7b065c04c08d3ab2ffb15f8e42ff4a8573df38e13c7562b4396e"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/additional-probes.py",
+      "action": "include",
+      "bytes": 2795,
+      "sha256": "5dd6a6ef88e2be34293ae56ee85d243b821b12523b901386ad4ccf66fd6f6fca"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/additional.log",
+      "action": "include",
+      "bytes": 71706,
+      "sha256": "8aa96d4a40756236a14a79fc21a9c7f884f0d49e328d89364a704959b79ef8ba"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/audit.log",
+      "action": "include",
+      "bytes": 236,
+      "sha256": "78a67a25f7731e251e985d3a68d61f04c2275f77717e6a6bb595286446ac91ad"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/audit.py",
+      "action": "include",
+      "bytes": 3442,
+      "sha256": "2a91149532ac7d74144613fa05c72b1313a44baab968375908903330e8e478d6"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/bootstrap-error.json",
+      "action": "include",
+      "bytes": 141,
+      "sha256": "169634dc628c4586ac606fc58fc2ad9e926c13db1d03e01e94405c22d41522f4"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/commands.jsonl",
+      "action": "include",
+      "bytes": 9762,
+      "sha256": "3d93250143287d68cda6461aed8b93f0860f00fe2fe97a4cdb6c56636d6dc962"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/copy-manifest.json",
+      "action": "include",
+      "bytes": 284804,
+      "sha256": "a9af6575670622e097574ba3059d8713e8ae5f85e23e3e30bfe7218ed4529f6e"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/frozen-code-and-probe-audit.json",
+      "action": "include",
+      "bytes": 4236,
+      "sha256": "6054eec33b4b5d26e71a67b6485fe55fe0e8b54be7fe2bb7d76fa87607f554f7"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/git-status-after.txt",
+      "action": "include",
+      "bytes": 2916,
+      "sha256": "e119849874dff535bd99f62d1c977894b1bab9861979ed02ac82984d1d7a489f"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/git-status-before.txt",
+      "action": "include",
+      "bytes": 2904,
+      "sha256": "ec3442a2b840d8a906e92356e93ba6cc03838e87ff87072c818df0657795459f"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/historical-summary-preservation.json",
+      "action": "include",
+      "bytes": 572,
+      "sha256": "b75589aa2e32227fc76fdcfaba71074084c5863529ad5c6fe33af6a9ce04927f"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/historical09-replay.log",
+      "action": "include",
+      "bytes": 16252,
+      "sha256": "822288a17233167d00760e283204fe2b43ecaf6ba80bf60a56cd28f4cb94881d"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/history09-audit.json",
+      "action": "include",
+      "bytes": 5664,
+      "sha256": "bf37564b25228a73ff97895e93fd1099b30ba66e45091f8360c488d370d0b265"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/history09-audit.log",
+      "action": "include",
+      "bytes": 4761,
+      "sha256": "c81dbcd566714d14b50a2cff42061182bd40a04861a8983cf3795b5ceadc7302"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/history09-audit.py",
+      "action": "include",
+      "bytes": 3385,
+      "sha256": "4bd2f53f134e5110d0f24e915628d198d77563d9463c38e2892e706c324b71c8"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/index-before.txt",
+      "action": "include",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/integrated.log",
+      "action": "include",
+      "bytes": 429,
+      "sha256": "162bba1702e18785b68f30a2fc1e63333512c1e5106877701d9f219fe8d237ed"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/old-sealed-preservation.json",
+      "action": "include",
+      "bytes": 35862,
+      "sha256": "21e151f9570dc95c92ac2998936b715877ad7e9951075c95e20ed0970baf507c"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/original07.log",
+      "action": "include",
+      "bytes": 16354,
+      "sha256": "73c480901db84bfb75052dcfd099a92c9598bb5ac21276f359be0e2cb84c738d"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/original08.log",
+      "action": "include",
+      "bytes": 16848,
+      "sha256": "cfa16c0658b52784da7eb1f0f5c0e35c810abcf5b15ec040dcc47f75f2317270"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/original09.log",
+      "action": "include",
+      "bytes": 16691,
+      "sha256": "9388a9290818bf03fe974116be459f625e7a059e3c2dccdd869e3323e8e724c0"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/prepare-commands.jsonl",
+      "action": "include",
+      "bytes": 45147,
+      "sha256": "30dc33cee4d8846c5f2e9caebfc871625c7bc8a49dd182e4e3928d0bbd8f3e54"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/prepare.py",
+      "action": "include",
+      "bytes": 2530,
+      "sha256": "634fe3007bc9a4ab5f2d50bc3289290ce39559d42cba8b79fff5df40a130bf89"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/reading-list.md",
+      "action": "include",
+      "bytes": 1902,
+      "sha256": "fdda1f8c1f3af2b17c6b3f39f6d6a9f6d7cc22a118514fb34205e41659e7ba51"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/review09-original-artifacts-sealed.json",
+      "action": "include",
+      "bytes": 2795,
+      "sha256": "95dfca6fd9b7da899ea74f8873982963246a0b2fe74cffc2b550083ef3c708a8"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/review10-sealed-hashes.json",
+      "action": "include",
+      "bytes": 4734,
+      "sha256": "62823e6013aca59ecf96ea2105c1cd56494ad53eb837cdceadd3eebed5629c0e"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/run.py",
+      "action": "include",
+      "bytes": 1158,
+      "sha256": "927a477ac6f76b6125979d9e6d39c4991476b56d72ba28d467a0a1ec1413326f"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/scope-check.json",
+      "action": "include",
+      "bytes": 4190,
+      "sha256": "f1ba05e846a0869cf428d5dff0578e790ae556b28f101af1a9df337d2029eecf"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/scope.log",
+      "action": "include",
+      "bytes": 3845,
+      "sha256": "797167f78e0b655dcf9435d2fb8bd511d490a3a37254d50d6a4428bda1f085ad"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/scope.py",
+      "action": "include",
+      "bytes": 2606,
+      "sha256": "693c3d92a53bf1a178dc93333e2c377bae6b735b0ed55ef76faf0ee15ee97083"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/smoke-audit.json",
+      "action": "include",
+      "bytes": 12374,
+      "sha256": "4c60d228dd077a71f031d0eafd3a0f774b004b1e7c8f4dc2a98e3a2fbef183d7"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/source-before.json",
+      "action": "include",
+      "bytes": 97309,
+      "sha256": "8df827b93d92d4626727cb93487bce302e1c21750ec6bef7124b4d642190df00"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/targeted.log",
+      "action": "include",
+      "bytes": 260,
+      "sha256": "b1fad7ff8be05292ccb3ed16e203cf01bb740390a3f9c0a90c7d70f236ba25e7"
+    },
+    {
+      "path": "docs/project-tracking/rr01-review10-evidence/workspace.json",
+      "action": "include",
+      "bytes": 158,
+      "sha256": "fee4f570e6e3d1fa4d2d43878188942327f8807d5110204f97b5b1088001c9ce"
+    },
+    {
+      "path": "goldfish_review_report.md",
+      "action": "include",
+      "bytes": 25624,
+      "sha256": "84ccde017dc7704aef8c1f215e0e457cc33c42704e4752cc56d9851c65748930"
+    },
+    {
+      "path": "scripts/build_curated_graph.py",
+      "action": "include",
+      "bytes": 1975,
+      "sha256": "b36de2c0e12884c0de10035b37102794698bfbe1280dffac5b8537a472dc525d"
+    },
+    {
+      "path": "scripts/build_research_artifacts.py",
+      "action": "include",
+      "bytes": 1786,
+      "sha256": "154da2122c118add58c9e3367b6871d9bff31f52f80d147c86c6142e92183eef"
+    },
+    {
+      "path": "scripts/build_sample_pack.py",
+      "action": "include",
+      "bytes": 17887,
+      "sha256": "144d945f65c98c7d81764bc33ba5280c7cc43696ca0b0c39d936453183fb6f71"
+    },
+    {
+      "path": "tests/test_agent_runner.py",
+      "action": "include",
+      "bytes": 14247,
+      "sha256": "34ade4e8c55e14b0f72d51acd7792b48322bf5e94f4ed3845c2ffad21d6e6053"
+    },
+    {
+      "path": "tests/test_agent_verification.py",
+      "action": "include",
+      "bytes": 6374,
+      "sha256": "4dc431321191669d20ee928260b2967ea3b9e0ff0796da1b0b057fbfa2faed01"
+    },
+    {
+      "path": "tests/test_api.py",
+      "action": "include",
+      "bytes": 13657,
+      "sha256": "8be9e8092abf4cd70dbbc6227e9a915a76b20944d9ab51fe7ab649d43d8f5fbd"
+    },
+    {
+      "path": "tests/test_curated_data_paths.py",
+      "action": "include",
+      "bytes": 1252,
+      "sha256": "b4409999616b2b0b8c31c884444962cd046ab869e3a92b2f639f8f5058ba64ba"
+    },
+    {
+      "path": "tests/test_investment_risk_retrieval.py",
+      "action": "include",
+      "bytes": 2112,
+      "sha256": "a1df71cd68b071d1a3770b4931d51a14944704cc453aba04f8d43d59cc503fdd"
+    },
+    {
+      "path": "tests/test_professional_qa.py",
+      "action": "include",
+      "bytes": 25672,
+      "sha256": "020ebd971159c53e516b7d3840362390de58be7fb1d46fe9717f2f1b6abf273c"
+    },
+    {
+      "path": "tests/test_rag_qa.py",
+      "action": "include",
+      "bytes": 9870,
+      "sha256": "582e80b68f61c9fe1a6b7291ab2645b100d7f4cada932e2bb357cba37bfa3588"
+    },
+    {
+      "path": "tests/test_research_review.py",
+      "action": "include",
+      "bytes": 18886,
+      "sha256": "52c371b18c41535670da028d60a0d8ab7929213dee0a69e4be75bdf81ed6a03a"
+    },
+    {
+      "path": "tests/test_reviewed_stream.py",
+      "action": "include",
+      "bytes": 3544,
+      "sha256": "897b4244297ee7fa885790e75dbdf665450a96c1b8755dbaaf9c907b13e4a7e2"
+    },
+    {
+      "path": "tests/test_rr01_review02_regressions.py",
+      "action": "include",
+      "bytes": 9216,
+      "sha256": "579fbbfa6eda005d72722a79bc161b7703d7460cb37a22f4c6809150231c1ff1"
+    },
+    {
+      "path": "tests/test_rr01_review03_regressions.py",
+      "action": "include",
+      "bytes": 2074,
+      "sha256": "a637247265fcc8755be999a3dd158121e49d33838d3bf9193d77cf4f48ad5c06"
+    },
+    {
+      "path": "tests/test_rr01_review04_regressions.py",
+      "action": "include",
+      "bytes": 1056,
+      "sha256": "0cc8ef7621bf1a2c3fc02aea7d9e1ac6486f8571024ec96f3ab473efd7337b47"
+    },
+    {
+      "path": "tests/test_rr01_review05_regressions.py",
+      "action": "include",
+      "bytes": 2125,
+      "sha256": "6bd1c3ee97cb9e45149a2092f24f6f4fa141a8a5027023cefeb70413a980a953"
+    },
+    {
+      "path": "tests/test_rr01_review06_regressions.py",
+      "action": "include",
+      "bytes": 2707,
+      "sha256": "934e6459d003bf4e6d19480af09978cf364c912a4cb1aa1e0af2df9b98ec4c76"
+    },
+    {
+      "path": "tests/test_rr01_review07_regressions.py",
+      "action": "include",
+      "bytes": 2720,
+      "sha256": "d08dcb921a3041304afd8a3bd3e5aaa374a11b0e7b098893a7d4850804bfe000"
+    },
+    {
+      "path": "tests/test_rr01_review08_regressions.py",
+      "action": "include",
+      "bytes": 2017,
+      "sha256": "5d3da0718cf21ce03dcb71fe360a61ef556a3e50ef25d3069469c15869614171"
+    },
+    {
+      "path": "tests/test_rr01_review09_regressions.py",
+      "action": "include",
+      "bytes": 3492,
+      "sha256": "6be433dd0b421a5e70930171bed942335ade8e2fee296b93762493c971d7d4a5"
+    },
+    {
+      "path": "tests/test_rr01_review_regressions.py",
+      "action": "include",
+      "bytes": 11668,
+      "sha256": "b0ba14554a979f2b54249df441926f645b4de5b634303b5a789b1dc9c0ca5394"
+    }
+  ]
+}

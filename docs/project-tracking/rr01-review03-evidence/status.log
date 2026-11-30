@@ -1,0 +1,70 @@
+## review03
+ D .codex/config.toml
+ D .codex/skills/aika-research/SKILL.md
+ D .codex/skills/aika-research/agents/openai.yaml
+ D .env.example
+ M .gitignore
+ M README.md
+ M aika/agent_tools.py
+ M aika/agents/centralized.py
+ M aika/agents/coverage.py
+ M aika/agents/planner.py
+ M aika/agents/verification.py
+ M aika/aika_core/__init__.py
+ M aika/aika_core/data_paths.py
+ M aika/api.py
+ M aika/curated_graph.py
+ M aika/eval/experiment_artifacts.py
+ M aika/frontend_data.py
+ M aika/langgraph_runner.py
+ M aika/qa_engine.py
+ M aika/research_claims.py
+ D data/agent_tasks/.gitkeep
+ D data/curated/claims.csv
+ D data/curated/entities.csv
+ D data/curated/evidence_spans.csv
+ D data/curated/relations.csv
+ D data/curated/segment_dossiers.jsonl
+ D data/feedback/.gitkeep
+ M docker-compose.yml
+ M docs/project-tracking/DECISIONS.md
+ M docs/project-tracking/HANDOFF.md
+ M docs/project-tracking/PROGRESS.md
+ M docs/project-tracking/features.json
+ M scripts/build_curated_graph.py
+ M scripts/build_research_artifacts.py
+ M scripts/build_sample_pack.py
+ M tests/test_agent_runner.py
+ M tests/test_agent_verification.py
+ M tests/test_api.py
+ M tests/test_professional_qa.py
+ M tests/test_rag_qa.py
+?? aika/agents/research_review.py
+?? data/curated_merged/
+?? docs/context-engineering-experiment-plan.md
+?? docs/eval-pilot/bad-case-20261128/
+?? docs/project-tracking/RR-01-FIX-02.md
+?? docs/project-tracking/RR-01-FIX.md
+?? docs/project-tracking/RR-01-REVIEW-02.md
+?? docs/project-tracking/RR-01-REVIEW-03.md
+?? docs/project-tracking/RR-01-REVIEW.md
+?? docs/project-tracking/independent-review03-probes.py
+?? docs/project-tracking/reviewer-completion-contract.md
+?? docs/project-tracking/rr01-fix-evidence/
+?? docs/project-tracking/rr01-fix02-evidence/
+?? docs/project-tracking/rr01-review-probes.jsonl
+?? docs/project-tracking/rr01-review-probes.py
+?? docs/project-tracking/rr01-review02-evidence/
+?? goldfish_review_report.md
+?? tests/test_curated_data_paths.py
+?? tests/test_investment_risk_retrieval.py
+?? tests/test_research_review.py
+?? tests/test_reviewed_stream.py
+?? tests/test_rr01_review02_regressions.py
+?? tests/test_rr01_review_regressions.py
+?? web/node_modules
+0739f0b Merge remote-tracking branch 'origin/main' into harness-v1-sync-20261128
+c74e85b feat(harness): establish AIKA development harness v1.0
+3521ae5 readmechange
+Python 3.11.15
+上下文：AGENTS.md；当前状态：docs/project-tracking/HANDOFF.md

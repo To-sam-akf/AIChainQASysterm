@@ -1,0 +1,257 @@
+{
+  "seed": 20261130,
+  "jobs": [
+    {
+      "job_id": "A-task_4f856613d1779890384fa3d4-HR_B",
+      "batch": "A",
+      "request_id": "task_4f856613d1779890384fa3d4",
+      "variant": "HR_B"
+    },
+    {
+      "job_id": "A-task_4f856613d1779890384fa3d4-HR_V",
+      "batch": "A",
+      "request_id": "task_4f856613d1779890384fa3d4",
+      "variant": "HR_V"
+    },
+    {
+      "job_id": "A-task_4f856613d1779890384fa3d4-HR_BV",
+      "batch": "A",
+      "request_id": "task_4f856613d1779890384fa3d4",
+      "variant": "HR_BV"
+    },
+    {
+      "job_id": "A-task_e3cd1b2ccb063255e50fb248-HR_V",
+      "batch": "A",
+      "request_id": "task_e3cd1b2ccb063255e50fb248",
+      "variant": "HR_V"
+    },
+    {
+      "job_id": "A-task_e3cd1b2ccb063255e50fb248-HR_BV",
+      "batch": "A",
+      "request_id": "task_e3cd1b2ccb063255e50fb248",
+      "variant": "HR_BV"
+    },
+    {
+      "job_id": "A-task_e3cd1b2ccb063255e50fb248-HR_B",
+      "batch": "A",
+      "request_id": "task_e3cd1b2ccb063255e50fb248",
+      "variant": "HR_B"
+    },
+    {
+      "job_id": "A-task_339c1509b32c44870c8c1365-HR_BV",
+      "batch": "A",
+      "request_id": "task_339c1509b32c44870c8c1365",
+      "variant": "HR_BV"
+    },
+    {
+      "job_id": "A-task_339c1509b32c44870c8c1365-HR_B",
+      "batch": "A",
+      "request_id": "task_339c1509b32c44870c8c1365",
+      "variant": "HR_B"
+    },
+    {
+      "job_id": "A-task_339c1509b32c44870c8c1365-HR_V",
+      "batch": "A",
+      "request_id": "task_339c1509b32c44870c8c1365",
+      "variant": "HR_V"
+    },
+    {
+      "job_id": "A-task_d10bdf523687c48ed378fd52-HR_B",
+      "batch": "A",
+      "request_id": "task_d10bdf523687c48ed378fd52",
+      "variant": "HR_B"
+    },
+    {
+      "job_id": "A-task_d10bdf523687c48ed378fd52-HR_V",
+      "batch": "A",
+      "request_id": "task_d10bdf523687c48ed378fd52",
+      "variant": "HR_V"
+    },
+    {
+      "job_id": "A-task_d10bdf523687c48ed378fd52-HR_BV",
+      "batch": "A",
+      "request_id": "task_d10bdf523687c48ed378fd52",
+      "variant": "HR_BV"
+    },
+    {
+      "job_id": "A-task_2d87e25ebd798870c625bff0-HR_V",
+      "batch": "A",
+      "request_id": "task_2d87e25ebd798870c625bff0",
+      "variant": "HR_V"
+    },
+    {
+      "job_id": "A-task_2d87e25ebd798870c625bff0-HR_BV",
+      "batch": "A",
+      "request_id": "task_2d87e25ebd798870c625bff0",
+      "variant": "HR_BV"
+    },
+    {
+      "job_id": "A-task_2d87e25ebd798870c625bff0-HR_B",
+      "batch": "A",
+      "request_id": "task_2d87e25ebd798870c625bff0",
+      "variant": "HR_B"
+    },
+    {
+      "job_id": "A-task_3113fe59734c47c0205de765-HR_BV",
+      "batch": "A",
+      "request_id": "task_3113fe59734c47c0205de765",
+      "variant": "HR_BV"
+    },
+    {
+      "job_id": "A-task_3113fe59734c47c0205de765-HR_B",
+      "batch": "A",
+      "request_id": "task_3113fe59734c47c0205de765",
+      "variant": "HR_B"
+    },
+    {
+      "job_id": "A-task_3113fe59734c47c0205de765-HR_V",
+      "batch": "A",
+      "request_id": "task_3113fe59734c47c0205de765",
+      "variant": "HR_V"
+    },
+    {
+      "job_id": "A-task_5003158d608aab019f12d2f3-HR_B",
+      "batch": "A",
+      "request_id": "task_5003158d608aab019f12d2f3",
+      "variant": "HR_B"
+    },
+    {
+      "job_id": "A-task_5003158d608aab019f12d2f3-HR_V",
+      "batch": "A",
+      "request_id": "task_5003158d608aab019f12d2f3",
+      "variant": "HR_V"
+    },
+    {
+      "job_id": "A-task_5003158d608aab019f12d2f3-HR_BV",
+      "batch": "A",
+      "request_id": "task_5003158d608aab019f12d2f3",
+      "variant": "HR_BV"
+    },
+    {
+      "job_id": "A-task_06ff696a63fa463274693e9c-HR_V",
+      "batch": "A",
+      "request_id": "task_06ff696a63fa463274693e9c",
+      "variant": "HR_V"
+    },
+    {
+      "job_id": "A-task_06ff696a63fa463274693e9c-HR_BV",
+      "batch": "A",
+      "request_id": "task_06ff696a63fa463274693e9c",
+      "variant": "HR_BV"
+    },
+    {
+      "job_id": "A-task_06ff696a63fa463274693e9c-HR_B",
+      "batch": "A",
+      "request_id": "task_06ff696a63fa463274693e9c",
+      "variant": "HR_B"
+    },
+    {
+      "job_id": "A-task_e1f3353536d77434669a4804-HR_BV",
+      "batch": "A",
+      "request_id": "task_e1f3353536d77434669a4804",
+      "variant": "HR_BV"
+    },
+    {
+      "job_id": "A-task_e1f3353536d77434669a4804-HR_B",
+      "batch": "A",
+      "request_id": "task_e1f3353536d77434669a4804",
+      "variant": "HR_B"
+    },
+    {
+      "job_id": "A-task_e1f3353536d77434669a4804-HR_V",
+      "batch": "A",
+      "request_id": "task_e1f3353536d77434669a4804",
+      "variant": "HR_V"
+    },
+    {
+      "job_id": "A-task_d3bc6daeebe0c49139c1d1d8-HR_B",
+      "batch": "A",
+      "request_id": "task_d3bc6daeebe0c49139c1d1d8",
+      "variant": "HR_B"
+    },
+    {
+      "job_id": "A-task_d3bc6daeebe0c49139c1d1d8-HR_V",
+      "batch": "A",
+      "request_id": "task_d3bc6daeebe0c49139c1d1d8",
+      "variant": "HR_V"
+    },
+    {
+      "job_id": "A-task_d3bc6daeebe0c49139c1d1d8-HR_BV",
+      "batch": "A",
+      "request_id": "task_d3bc6daeebe0c49139c1d1d8",
+      "variant": "HR_BV"
+    },
+    {
+      "job_id": "B-task_5003158d608aab019f12d2f3-HR_BVH",
+      "batch": "B",
+      "request_id": "task_5003158d608aab019f12d2f3",
+      "variant": "HR_BVH"
+    },
+    {
+      "job_id": "B-task_5003158d608aab019f12d2f3-HR_BVG",
+      "batch": "B",
+      "request_id": "task_5003158d608aab019f12d2f3",
+      "variant": "HR_BVG"
+    },
+    {
+      "job_id": "B-task_5003158d608aab019f12d2f3-HR_FULL",
+      "batch": "B",
+      "request_id": "task_5003158d608aab019f12d2f3",
+      "variant": "HR_FULL"
+    },
+    {
+      "job_id": "B-task_e3cd1b2ccb063255e50fb248-HR_BVG",
+      "batch": "B",
+      "request_id": "task_e3cd1b2ccb063255e50fb248",
+      "variant": "HR_BVG"
+    },
+    {
+      "job_id": "B-task_e3cd1b2ccb063255e50fb248-HR_FULL",
+      "batch": "B",
+      "request_id": "task_e3cd1b2ccb063255e50fb248",
+      "variant": "HR_FULL"
+    },
+    {
+      "job_id": "B-task_e3cd1b2ccb063255e50fb248-HR_BVH",
+      "batch": "B",
+      "request_id": "task_e3cd1b2ccb063255e50fb248",
+      "variant": "HR_BVH"
+    },
+    {
+      "job_id": "B-task_d10bdf523687c48ed378fd52-HR_FULL",
+      "batch": "B",
+      "request_id": "task_d10bdf523687c48ed378fd52",
+      "variant": "HR_FULL"
+    },
+    {
+      "job_id": "B-task_d10bdf523687c48ed378fd52-HR_BVH",
+      "batch": "B",
+      "request_id": "task_d10bdf523687c48ed378fd52",
+      "variant": "HR_BVH"
+    },
+    {
+      "job_id": "B-task_d10bdf523687c48ed378fd52-HR_BVG",
+      "batch": "B",
+      "request_id": "task_d10bdf523687c48ed378fd52",
+      "variant": "HR_BVG"
+    },
+    {
+      "job_id": "B-task_d3bc6daeebe0c49139c1d1d8-HR_BVH",
+      "batch": "B",
+      "request_id": "task_d3bc6daeebe0c49139c1d1d8",
+      "variant": "HR_BVH"
+    },
+    {
+      "job_id": "B-task_d3bc6daeebe0c49139c1d1d8-HR_BVG",
+      "batch": "B",
+      "request_id": "task_d3bc6daeebe0c49139c1d1d8",
+      "variant": "HR_BVG"
+    },
+    {
+      "job_id": "B-task_d3bc6daeebe0c49139c1d1d8-HR_FULL",
+      "batch": "B",
+      "request_id": "task_d3bc6daeebe0c49139c1d1d8",
+      "variant": "HR_FULL"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "case_id": "HR01-02",
+  "judgment_basis": "model_assisted_unconfirmed",
+  "input_sha256": "99720e8a719c212627bb675a6dd45a71945b25057d2229a798157b3f35612a8a",
+  "private_page_map": {
+    "p01": "hr03_page_81b311e019bf3bf1861daa1854b7f6d124832402352b73d2bc9899141be2d34e",
+    "p02": "hr03_page_c7e88fe1ab8084f50af7d214eb88dc93c1f036e9695dcda4fa8a837817d6224d",
+    "p03": "hr03_page_e7239834c649f977c4b901b6b67f8421f2e4e3df8322f44b6a9c64fcee6a8f82",
+    "p04": "hr03_page_320f530927abdedd27466ce040630b4d90b497553391906d29cb7c47b7f83d23",
+    "p05": "hr03_page_f53d17222b8262999ae59846a4deff60ca40af0a29aae5efb368f113ff3e1dbf",
+    "p06": "hr03_page_476f5263a71e64afd38b38eb06d2bf37801c7f315b742de15104b3dbe1635f70",
+    "p07": "hr03_page_c8d948188825c197b76f0c1208822efe7dea294c18c2d5a8d1028abfa9501448",
+    "p08": "hr03_page_b7b902565266c24823f987415a9f5107489ac9a3b29c478a3f699d5d0fe963a6",
+    "p09": "hr03_page_e9a43bf458f2573c29aa1d6c14a58b11a70e686d6581f3165993494a41cdbc3b",
+    "p10": "hr03_page_afd8c02e46d721423ac177a45b2cf96fb234f5f669f160db6a553c656a6f7e6b",
+    "p11": "hr03_page_221a2fe2d4fb62637b8a5fc97191704a95cf72f29cb42ff54e9c3a0909c17220"
+  },
+  "raw_content": "{\n  \"judgments\": [\n    {\n      \"id\": \"p01\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"未提及1.6T产品应用或上下游关系\"\n    },\n    {\n      \"id\": \"p02\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"仅讨论LPO技术，未涉及1.6T应用\"\n    },\n    {\n      \"id\": \"p03\",\n      \"grade\": 2,\n      \"matches\": [\n        {\n          \"anchor_id\": \"E24\",\n          \"quotes\": [\n            \"1.6T OSFP                                             据 中 心 、 1.6T 以 太 网\\n                         支持 DR8、DR8-2、2xFR4 和 DR4 传输接\\n                                                      等\\n                         口，结构外形支持 IHS 和 RHS。\"\n          ]\n        }\n      ],\n      \"contradiction\": false,\n      \"reason\": \"直接支持E24锚点\"\n    },\n    {\n      \"id\": \"p04\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"未提及1.6T产品应用\"\n    },\n    {\n      \"id\": \"p05\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"仅提及1.6T投入，未涉及应用\"\n    },\n    {\n      \"id\": \"p06\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"未提及1.6T产品应用\"\n    },\n    {\n      \"id\": \"p07\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"未提及1.6T产品应用\"\n    },\n    {\n      \"id\": \"p08\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"未提及1.6T产品应用\"\n    },\n    {\n      \"id\": \"p09\",\n      \"grade\": 2,\n      \"matches\": [\n        {\n          \"anchor_id\": \"E05\",\n          \"quotes\": [\n            \"拥 有 全 面 的 1.6T OSFP224 DR8 以 及\\n                          2xFR4 等系列光模块产品；并在业界率\\n                          先推出 1.6T-DR8 OSFP224 LPO。该系列 主 要 应 用 于 1.6T 以 太\\n1.6T OSFP                 产品光口采用 8x200G 设计。1.6T 产品 网 、 数 据 中 心 和 云 网\\n                          继承双平台设计方案：EML 平台以及硅 络。\\n                          光平台。该系列产品符合 IEE802.3df 和\\n                          OSFP1600 MSA 标准，支持 CMIS5.x。\"\n          ]\n        }\n      ],\n      \"contradiction\": false,\n      \"reason\": \"直接支持E05锚点\"\n    },\n    {\n      \"id\": \"p10\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"未提及1.6T产品应用\"\n    },\n    {\n      \"id\": \"p11\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"未提及1.6T产品应用\"\n    }\n  ]\n}",
+  "metadata": {
+    "requested_model": "deepseek-v4-pro",
+    "actual_billed_usd": null,
+    "usage": {
+      "prompt_tokens": 9142,
+      "completion_tokens": 811,
+      "total_tokens": 9953,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 9142
+    },
+    "returned_model": "deepseek-v4-pro",
+    "finish_reason": "stop",
+    "status": "completed",
+    "estimated_usd": 0.015279
+  }
+}

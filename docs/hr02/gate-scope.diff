@@ -1,0 +1,38 @@
+--- session-start/tests/test_task_gate.py
++++ current/tests/test_task_gate.py
+@@ -138,24 +138,30 @@
+     assert gate.validate(d) == []
+ 
+ 
+-def test_real_inventory_allows_only_rr01_and_hr01_parallel():
++def test_real_inventory_allows_only_rr01_and_authorized_hr02_parallel():
+     inventory = Path(gate.__file__).with_name('features.json')
+     d = json.loads(inventory.read_text(encoding='utf-8'))
+     assert gate.validate(d) == []
+-    # Exercise the registered pair without depending on the live task lifecycle.
++    # HR-02 is now explicitly authorized; HR-01 remains its true prerequisite.
+     for item in d['tasks']:
+         item.update(status='planned', history=['planned'])
+     rr = next(t for t in d['tasks'] if t['id'] == 'RR-01')
+     rr.update(status='in_progress', history=['planned', 'in_progress'])
+-    task = next(t for t in d['tasks'] if t['id'] == 'HR-01')
+-    assert task['dependencies'] == []
++    completed = next(t for t in d['tasks'] if t['id'] == 'HR-01')
++    completed.update(status='done', history=['planned', 'in_progress', 'done'])
++    task = next(t for t in d['tasks'] if t['id'] == 'HR-02')
++    assert task['dependencies'] == ['HR-01']
+     task.update(status='in_progress', history=['planned', 'in_progress'])
+     assert gate.validate(d) == []
+     unauthorized = deepcopy(d)
+-    next_task = next(t for t in unauthorized['tasks'] if t['id'] == 'HR-02')
++    next_task = next(t for t in unauthorized['tasks'] if t['id'] == 'HR-03')
+     next_task.update(status='in_progress', history=['planned', 'in_progress'])
+     assert any('without parallel authorization' in e for e in gate.validate(unauthorized))
+     assert any('unfinished dependency' in e for e in gate.validate(unauthorized))
++    unfinished = deepcopy(d)
++    next(t for t in unfinished['tasks'] if t['id'] == 'HR-01').update(
++        status='planned', history=['planned'])
++    assert any('unfinished dependency HR-01' in e for e in gate.validate(unfinished))
+ 
+ 
+ def test_gate_cli_against_actual_inventory():

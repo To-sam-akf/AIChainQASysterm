@@ -1,0 +1,14 @@
+{
+  "name": "auth-diagnosis-check",
+  "argv": [
+    "python3",
+    "-B",
+    "docs/hr03/rounds/r02/diagnose_deepseek_auth.py"
+  ],
+  "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+  "observed_at_utc": "2026-11-30T06:45:16.934396+00:00",
+  "exit_code": 0,
+  "expected_exit_code": 0,
+  "stdout": "{\n  \"mode\": \"local_only\",\n  \"key_present\": false,\n  \"key_length_bucket\": \"absent\",\n  \"key_prefix_category\": \"absent\",\n  \"base_url_present\": false,\n  \"base_url\": \"\",\n  \"base_url_normalized\": \"\",\n  \"base_url_supported\": false,\n  \"model\": \"\",\n  \"model_supported\": false,\n  \"secret_values_persisted\": false,\n  \"conclusions\": [\n    \"no API key visible in this process environment; recorded 401 cannot be re-tested here\"\n  ]\n}\n",
+  "stderr": ""
+}

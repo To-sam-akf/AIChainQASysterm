@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "baseline_existing_files": 840,
+  "unchanged_existing_files": 836,
+  "changed_existing_files": [
+    "docs/project-tracking/HANDOFF.md",
+    "docs/project-tracking/HYBRID-RETRIEVAL-HANDOFF.md",
+    "docs/project-tracking/PROGRESS.md",
+    "docs/project-tracking/features.json"
+  ],
+  "allowed_new_files": [
+    "docs/hr01/cases.jsonl",
+    "docs/hr01/draft.md",
+    "docs/hr01/evidence.json",
+    "docs/hr01/inventory.json",
+    "docs/hr01/inventory.md",
+    "docs/hr01/preservation.json",
+    "docs/hr01/review-checklist.md",
+    "docs/hr01/template.md",
+    "docs/hr01/validate.py",
+    "docs/hr01/verification.json",
+    "docs/project-tracking/HR-01-contract.md"
+  ],
+  "all_other_tasks_unchanged": true,
+  "RR01_canonical_before_sha256": "260a950086dd464239a8f62f5f6f0db08b12e83027028da0d8bc05528d9228d5",
+  "RR01_canonical_after_sha256": "260a950086dd464239a8f62f5f6f0db08b12e83027028da0d8bc05528d9228d5",
+  "old_handoff_progress_text_retained": true,
+  "initial_baseline_location": "/tmp/aika-hr01-hg1yrwrg/before-hashes.json",
+  "limits": "本工作区前后文件内容核对；不读取受保护工作区或证明其运行进度"
+}

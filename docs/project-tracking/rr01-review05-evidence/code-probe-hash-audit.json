@@ -1,0 +1,39 @@
+{
+  "aika/api.py": {
+    "expected": "a0a9e5cb84ce86da8a05a3d04ed408b51077bc33e2e04a6e6b6d26deb9988aba",
+    "actual": "a0a9e5cb84ce86da8a05a3d04ed408b51077bc33e2e04a6e6b6d26deb9988aba",
+    "matches": true
+  },
+  "aika/agents/research_review.py": {
+    "expected": "5a35c63356e85994d1a335bbe25c4ccc9734119d225a74f56ae9ab61360881e9",
+    "actual": "5a35c63356e85994d1a335bbe25c4ccc9734119d225a74f56ae9ab61360881e9",
+    "matches": true
+  },
+  "tests/test_rr01_review02_regressions.py": {
+    "expected": "579fbbfa6eda005d72722a79bc161b7703d7460cb37a22f4c6809150231c1ff1",
+    "actual": "579fbbfa6eda005d72722a79bc161b7703d7460cb37a22f4c6809150231c1ff1",
+    "matches": true
+  },
+  "tests/test_rr01_review03_regressions.py": {
+    "expected": "a637247265fcc8755be999a3dd158121e49d33838d3bf9193d77cf4f48ad5c06",
+    "actual": "a637247265fcc8755be999a3dd158121e49d33838d3bf9193d77cf4f48ad5c06",
+    "matches": true
+  },
+  "tests/test_rr01_review04_regressions.py": {
+    "expected": "0cc8ef7621bf1a2c3fc02aea7d9e1ac6486f8571024ec96f3ab473efd7337b47",
+    "actual": "0cc8ef7621bf1a2c3fc02aea7d9e1ac6486f8571024ec96f3ab473efd7337b47",
+    "matches": true
+  },
+  "docs/project-tracking/rr01-review03-evidence/independent-probes.py": {
+    "matches": true,
+    "actual": "6b938c7ab3322eff313d0093c7bc5a77ac5d952d3b9101cafe832e2a1117d1f4"
+  },
+  "docs/project-tracking/rr01-review02-evidence/integrated-redaction-probe.py": {
+    "matches": true,
+    "actual": "62668fec406dd2db38e1f9a44f062724eb2997fbe2a09ecd80ab9b8d045a1e35"
+  },
+  "docs/project-tracking/rr01-review04-evidence/additional-probes.py": {
+    "matches": true,
+    "actual": "9ada842dd97f5b04363c6ce3f5956ea93cbc4771f51693e03834fdd2ab6051cd"
+  }
+}

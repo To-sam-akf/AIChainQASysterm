@@ -508,7 +508,7 @@ class LangGraphAgentRunner(AgentRunner):
                 args={"answer_type": state["plan"].answer_type, "evidence_cards": len(evidence_cards), "refused": True},
                 result_count=1,
             )
-            if state.get("streaming"):
+            if state.get("streaming") and not self.verify_final_answer:
                 self._emit_answer(state, answer)
         elif state.get("streaming"):
             for event in self.engine._generate_answer_stream(
@@ -525,7 +525,7 @@ class LangGraphAgentRunner(AgentRunner):
                 generation_diagnostics=generation_diagnostics,
             ):
                 event_type = event.get("type")
-                if event_type in {"answer_delta", "progress"}:
+                if event_type == "progress" or (event_type == "answer_delta" and not self.verify_final_answer):
                     self._callback(state, event)
                 elif event_type == "answer_complete":
                     answer = str(event.get("answer") or "")
@@ -556,6 +556,7 @@ class LangGraphAgentRunner(AgentRunner):
 
     def _verify_answer_node(self, state: LangGraphAgentState) -> dict[str, Any]:
         from aika.agents.verification import build_evidence_limited_answer
+        from aika.agents.research_review import requires_research_review, review_research_answer
 
         answer_tools = AgentTools(
             self.engine, errors=state["errors"], llm_options=state["llm_options"],
@@ -569,12 +570,26 @@ class LangGraphAgentRunner(AgentRunner):
         refused_metric = state["refused_metric"]
         verification = {"status": "skipped", "reason": "final_answer_check_disabled"}
         verify_call = None
+        review_audit = None
+        review_calls = []
 
         if self.verify_final_answer:
             verification, verify_call = answer_tools.verify_answer_support(
                 answer, state["plan"], evidence_cards, raw_cards,
                 str(state.get("contextual_question") or ""),
             )
+            if not isinstance(verification, dict):
+                raise RuntimeError("答案核验失败，未生成最终回答")
+            question = str(state.get("contextual_question") or state.get("question") or "")
+            if not refused_metric and requires_research_review(question, state["plan"]):
+                answer, evidence_cards, verification, review_audit, review_calls = review_research_answer(
+                    question=question, plan=state["plan"], answer=answer,
+                    evidence_cards=evidence_cards, raw_cards=raw_cards, verification=verification,
+                    tools=answer_tools, client=state["llm_budget"].client("answer_reviewer"),
+                    coverage=coverage,
+                )
+                if review_audit["edits"]:
+                    reasoning_content = ""
         tool_calls = [
             AgentToolCall(
                 tool="summarize_evidence",
@@ -586,7 +601,8 @@ class LangGraphAgentRunner(AgentRunner):
         ]
         if verify_call is not None:
             tool_calls.append(verify_call)
-        if verification.get("status") == "fail" and not refused_metric:
+        tool_calls.extend(review_calls)
+        if verification.get("status") == "fail" and not refused_metric and review_audit is None:
             answer = build_evidence_limited_answer(state["plan"], evidence_cards, verification, coverage, answer=answer)
             reasoning_content = ""
             verification, second_verify_call = answer_tools.verify_answer_support(
@@ -596,11 +612,21 @@ class LangGraphAgentRunner(AgentRunner):
                 raw_cards,
                 str(state.get("contextual_question") or ""),
             )
+            if not isinstance(verification, dict):
+                raise RuntimeError("修订后的答案核验失败，未生成最终回答")
             tool_calls.append(AgentToolCall(
                 tool="build_evidence_limited_answer", args={"reason": "verification_failed"},
                 result_count=1 if answer else 0,
             ))
             tool_calls.append(second_verify_call)
+
+        if self.verify_final_answer and verification.get("status") == "fail":
+            answer += "\n\n核验状态：最终回答未通过证据核验，不能视为已核实。"
+        if review_audit is not None:
+            # Keep the saved final artifact exactly equal to the visible answer.
+            import hashlib
+            review_audit["final"] = answer
+            review_audit["final_sha256"] = hashlib.sha256(answer.encode()).hexdigest()
 
         trace = list(state.get("trace") or [])
         trace.append(
@@ -638,6 +664,8 @@ class LangGraphAgentRunner(AgentRunner):
             history_memory=state.get("history_memory") or {},
         )
         diagnostics = result.setdefault("diagnostics", {})
+        if review_audit is not None:
+            diagnostics["research_review"] = review_audit
         diagnostics["answer_generation"] = state.get("generation_diagnostics") or []
         diagnostics["agent_runner"] = "langgraph"
         diagnostics["langgraph_enabled"] = True
@@ -658,6 +686,8 @@ class LangGraphAgentRunner(AgentRunner):
                 "generation_context": state.get("generation_context") or {},
                 "refused_metric": refused_metric,
             }
+        if state.get("streaming") and self.verify_final_answer:
+            self._emit_answer(state, str(result.get("answer") or ""))
         return {"result": result, "trace": trace}
 
     def _progress(self, state: LangGraphAgentState, stage: str, message: str) -> None:

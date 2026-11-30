@@ -1,0 +1,14 @@
+{
+  "name": "task-gate",
+  "argv": [
+    "python3",
+    "-B",
+    "docs/project-tracking/task_gate.py"
+  ],
+  "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+  "observed_at_utc": "2026-11-30T06:45:16.675434+00:00",
+  "exit_code": 0,
+  "expected_exit_code": 0,
+  "stdout": "Task gate: OK\n",
+  "stderr": ""
+}

@@ -1,0 +1,19 @@
+{
+  "initial_files": 380,
+  "changed_initial_files": [
+    "aika/agents/research_review.py",
+    "docs/project-tracking/RR-01-FIX.md",
+    "docs/project-tracking/reviewer-completion-contract.md",
+    "goldfish_review_report.md",
+    "aika/api.py",
+    "docs/project-tracking/DECISIONS.md",
+    "docs/project-tracking/HANDOFF.md",
+    "docs/project-tracking/PROGRESS.md",
+    "docs/project-tracking/features.json"
+  ],
+  "unexpected_changes": [],
+  "missing_initial_files": [],
+  "unchanged_initial_files": 371,
+  "head_unchanged": true,
+  "index_unchanged": true
+}

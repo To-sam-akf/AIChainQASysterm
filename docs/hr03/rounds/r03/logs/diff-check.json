@@ -1,0 +1,16 @@
+{
+  "name": "diff-check",
+  "argv": [
+    "git",
+    "diff",
+    "--check"
+  ],
+  "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+  "observed_at_utc": "2026-11-30T08:13:12.260649+00:00",
+  "exit_code": 2,
+  "expected_exit_code": 0,
+  "stdout": "AGENTS.md:8: new blank line at EOF.\n",
+  "stderr": "",
+  "expected_failure_text": null,
+  "matches_expectation": false
+}

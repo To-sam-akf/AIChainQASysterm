@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+AssertionError
+{'id': 'Q1', 'requirement': '公司甲总资产和净利润分别几元？', 'quantity_constraints': [{'metric': '净利润', 'dimension': 'money'}], 'status': 'covered', 'answer_spans': [{'id': 'S1', 'quote': '公司甲净利润12元[E1]。', 'start': 0, 'end': 14, 'evidence': [{'id': 'E1', 'quote': '公司甲净利润12元。', 'source_start': 0, 'source_end': 10}]}], 'reason': '已作答'}

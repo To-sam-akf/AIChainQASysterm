@@ -1,0 +1,1381 @@
+{
+  "runtime_version": "hr03_v2",
+  "runtime_code_sha256": "78e8230d5c23f94effa42afa184820aba0767b12588eade5ecf03d35b38da93b",
+  "variant_max_calls": 2,
+  "effective_max_calls": 2,
+  "run_id": "b77d03bd-9fde-4796-b42a-74e9919dab8c",
+  "request_id": "task_4f856613d1779890384fa3d4",
+  "started_at_utc": "2026-11-30T08:46:21.524747+00:00",
+  "question": "依据截至2026-05-15发表的指定资料，标注来源并区分事实、推理和缺口。英维克2025年机房温控节能产品收入及占比是多少？结合其风冷与液冷业务说明，能否把该收入全部当作液冷收入，再与申菱环境作液冷规模排名？",
+  "variant": "HR_BV",
+  "enabled": [
+    "B",
+    "V"
+  ],
+  "budget": {
+    "final_k": 6,
+    "candidate_depth": 20,
+    "context_bytes": 32000,
+    "query_bytes": 4096,
+    "wall_seconds": 120,
+    "max_calls": 5,
+    "rrf_constant": 60
+  },
+  "status": "ok",
+  "calls": [
+    {
+      "channel": "B",
+      "query": "依据截至2026-05-15发表的指定资料，标注来源并区分事实、推理和缺口。英维克2025年机房温控节能产品收入及占比是多少？结合其风冷与液冷业务说明，能否把该收入全部当作液冷收入，再与申菱环境作液冷规模排名？",
+      "query_sha256": "a46a37b2c90c27196a73e0bf14567ccec3dc68c08f9b331ebed72a331d47f4bb",
+      "status": "completed",
+      "provider": {
+        "class": "BM25"
+      },
+      "usage": null,
+      "raw_candidate_count": 20,
+      "candidates": [
+        {
+          "chunk_id": "hr03_page_19f22e9064a76bf594e7ae0879a3b0aff0dc47571c88c2033d45475ba5569e22",
+          "score": 162.39477717472622
+        },
+        {
+          "chunk_id": "hr03_page_c82df105720e2c91b228d82c82649ac752f9185fc149a6499703bdab92325e78",
+          "score": 140.35013120034222
+        },
+        {
+          "chunk_id": "hr03_page_d98525089d5f10db3931e3155f061415b3f20af9716b764c422ffcbfbabe2fa9",
+          "score": 135.56457341104684
+        },
+        {
+          "chunk_id": "hr03_page_e1d7693083dbde32b3fcfd6955f264275e72aeebd0b0e57ff510fe9689d3ac78",
+          "score": 135.1489527316514
+        },
+        {
+          "chunk_id": "hr03_page_62af97c2590e2af1adac5b8c7df5e0f4c4f64a2019fcfa5257b26dbd6f6985d9",
+          "score": 133.02977738399613
+        },
+        {
+          "chunk_id": "hr03_page_3fc76cfea35c85ad8c37cac0e953ace23b3043011296466c7fb5b33e6db97679",
+          "score": 132.81938255972744
+        },
+        {
+          "chunk_id": "hr03_page_84c6138336eb4ea859a739da8b94fbc72c4784ac7e729328388b3beb9b19cf73",
+          "score": 129.81538305752866
+        },
+        {
+          "chunk_id": "hr03_page_210ca10e554792781f8295a8252cf7a90b951f1d6a5774e1f9261b38acdd0bc0",
+          "score": 127.89553618013626
+        },
+        {
+          "chunk_id": "hr03_page_7830152da8200beaa58581d7e3e318a71a814c5dcfbc675a319e767cabc28213",
+          "score": 120.79196308155585
+        },
+        {
+          "chunk_id": "hr03_page_2157c24d443bdb99ce52f56964640a2c4a6beb40f0f64245f9fbe85a2fafcd5f",
+          "score": 118.23535384258254
+        },
+        {
+          "chunk_id": "hr03_page_2436a2503bcdc5d42f043a45d6576c910923b7e65668b7d8b256d684b5ce7309",
+          "score": 117.56307608876826
+        },
+        {
+          "chunk_id": "hr03_page_f7f3dd21413ba98237e38776d78a7331079dd87236122851806b234c7d373ca3",
+          "score": 113.5593334167887
+        },
+        {
+          "chunk_id": "hr03_page_76861941017d83c2d805313bdbba0b686247aca9d0465e2344b38a6dc9833ee3",
+          "score": 112.5452088082684
+        },
+        {
+          "chunk_id": "hr03_page_e6d3b1e4c2b80f23af2362515c46b06b408b247153b266ffd76f75ab4a33af8e",
+          "score": 111.3103463937128
+        },
+        {
+          "chunk_id": "hr03_page_ec56a4e4569c921c184749db3a9c5c2d562e118bce1079ade0a113fd6a63f449",
+          "score": 110.96822795350337
+        },
+        {
+          "chunk_id": "hr03_page_a6ee8da8f0a7cfa9f18472a567ca1bbc6ff9103a9511b4dfc3f360638d69addc",
+          "score": 110.81017565102171
+        },
+        {
+          "chunk_id": "hr03_page_fc330198fed686e577f171de2ceca32d586dc7121ac6fcfa5739a451b7cba067",
+          "score": 109.99527225157078
+        },
+        {
+          "chunk_id": "hr03_page_c1bb6307d95d8e6e6d3fecc872b3c30ceb3dcaed22e519a630d13c938e2e1d0f",
+          "score": 109.3319296561037
+        },
+        {
+          "chunk_id": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+          "score": 108.98120690718956
+        },
+        {
+          "chunk_id": "hr03_page_3fd8772eb5f35be226b55b73eb6aec54eb377d08fb89e00de3f6fc597475dc5a",
+          "score": 106.35199680644843
+        }
+      ],
+      "elapsed_seconds": 0.14457125599983556
+    },
+    {
+      "channel": "V",
+      "query": "依据截至2026-05-15发表的指定资料，标注来源并区分事实、推理和缺口。英维克2025年机房温控节能产品收入及占比是多少？结合其风冷与液冷业务说明，能否把该收入全部当作液冷收入，再与申菱环境作液冷规模排名？",
+      "query_sha256": "a46a37b2c90c27196a73e0bf14567ccec3dc68c08f9b331ebed72a331d47f4bb",
+      "status": "completed",
+      "provider": {
+        "class": "VectorSearch"
+      },
+      "usage": null,
+      "raw_candidate_count": 20,
+      "candidates": [
+        {
+          "chunk_id": "hr03_page_19f22e9064a76bf594e7ae0879a3b0aff0dc47571c88c2033d45475ba5569e22",
+          "score": 0.812305748462677,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_e6d3b1e4c2b80f23af2362515c46b06b408b247153b266ffd76f75ab4a33af8e",
+          "score": 0.8074350357055664,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_c82df105720e2c91b228d82c82649ac752f9185fc149a6499703bdab92325e78",
+          "score": 0.7688969373703003,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_d98525089d5f10db3931e3155f061415b3f20af9716b764c422ffcbfbabe2fa9",
+          "score": 0.7677057981491089,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_2d45eb3ba14253966242355468826eb141d4ebc4c153fb31d15150a6066fff61",
+          "score": 0.7635079622268677,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_3fc76cfea35c85ad8c37cac0e953ace23b3043011296466c7fb5b33e6db97679",
+          "score": 0.7602565884590149,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_84c6138336eb4ea859a739da8b94fbc72c4784ac7e729328388b3beb9b19cf73",
+          "score": 0.7595285177230835,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_2436a2503bcdc5d42f043a45d6576c910923b7e65668b7d8b256d684b5ce7309",
+          "score": 0.7591283321380615,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_1777e69c3bf70e77441546f4f73ddfbf1c5be01d21930ac2099a3b93e18b7d79",
+          "score": 0.7563300132751465,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_e1d7693083dbde32b3fcfd6955f264275e72aeebd0b0e57ff510fe9689d3ac78",
+          "score": 0.7559590935707092,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_62af97c2590e2af1adac5b8c7df5e0f4c4f64a2019fcfa5257b26dbd6f6985d9",
+          "score": 0.7453454732894897,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_fc330198fed686e577f171de2ceca32d586dc7121ac6fcfa5739a451b7cba067",
+          "score": 0.7274267673492432,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_2157c24d443bdb99ce52f56964640a2c4a6beb40f0f64245f9fbe85a2fafcd5f",
+          "score": 0.7238713502883911,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_e1f9d8a4cf10e0bf6da50e1790b24fbf7171627206df3f11dda972a7b3a412bd",
+          "score": 0.7211374044418335,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_4bf2ca0ac40a8004a1b9c148113c5b2bce58650523aeecd136332881c46e0ff3",
+          "score": 0.7204785346984863,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_ec56a4e4569c921c184749db3a9c5c2d562e118bce1079ade0a113fd6a63f449",
+          "score": 0.7146784067153931,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_5a22ded0dbbcfb1a94f8301482f2170177301660fa9e1c5e7cc69b79f671f2b9",
+          "score": 0.7070152759552002,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_210ca10e554792781f8295a8252cf7a90b951f1d6a5774e1f9261b38acdd0bc0",
+          "score": 0.7055386304855347,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_eb7e20475b6df409554aa6fb1287f3c87f4910e3b9a87110aa4c34c62ed275e8",
+          "score": 0.7045761346817017,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_1139970a102947146e60ece26550a88c14f907b5dc4e23e812c7051c58d78b64",
+          "score": 0.6876664161682129,
+          "query_embedding_segments": 1
+        }
+      ],
+      "elapsed_seconds": 0.01725749900106166
+    }
+  ],
+  "channel_candidates": {
+    "B": [
+      {
+        "chunk_id": "hr03_page_19f22e9064a76bf594e7ae0879a3b0aff0dc47571c88c2033d45475ba5569e22",
+        "score": 162.39477717472622
+      },
+      {
+        "chunk_id": "hr03_page_c82df105720e2c91b228d82c82649ac752f9185fc149a6499703bdab92325e78",
+        "score": 140.35013120034222
+      },
+      {
+        "chunk_id": "hr03_page_d98525089d5f10db3931e3155f061415b3f20af9716b764c422ffcbfbabe2fa9",
+        "score": 135.56457341104684
+      },
+      {
+        "chunk_id": "hr03_page_e1d7693083dbde32b3fcfd6955f264275e72aeebd0b0e57ff510fe9689d3ac78",
+        "score": 135.1489527316514
+      },
+      {
+        "chunk_id": "hr03_page_62af97c2590e2af1adac5b8c7df5e0f4c4f64a2019fcfa5257b26dbd6f6985d9",
+        "score": 133.02977738399613
+      },
+      {
+        "chunk_id": "hr03_page_3fc76cfea35c85ad8c37cac0e953ace23b3043011296466c7fb5b33e6db97679",
+        "score": 132.81938255972744
+      },
+      {
+        "chunk_id": "hr03_page_84c6138336eb4ea859a739da8b94fbc72c4784ac7e729328388b3beb9b19cf73",
+        "score": 129.81538305752866
+      },
+      {
+        "chunk_id": "hr03_page_210ca10e554792781f8295a8252cf7a90b951f1d6a5774e1f9261b38acdd0bc0",
+        "score": 127.89553618013626
+      },
+      {
+        "chunk_id": "hr03_page_7830152da8200beaa58581d7e3e318a71a814c5dcfbc675a319e767cabc28213",
+        "score": 120.79196308155585
+      },
+      {
+        "chunk_id": "hr03_page_2157c24d443bdb99ce52f56964640a2c4a6beb40f0f64245f9fbe85a2fafcd5f",
+        "score": 118.23535384258254
+      },
+      {
+        "chunk_id": "hr03_page_2436a2503bcdc5d42f043a45d6576c910923b7e65668b7d8b256d684b5ce7309",
+        "score": 117.56307608876826
+      },
+      {
+        "chunk_id": "hr03_page_f7f3dd21413ba98237e38776d78a7331079dd87236122851806b234c7d373ca3",
+        "score": 113.5593334167887
+      },
+      {
+        "chunk_id": "hr03_page_76861941017d83c2d805313bdbba0b686247aca9d0465e2344b38a6dc9833ee3",
+        "score": 112.5452088082684
+      },
+      {
+        "chunk_id": "hr03_page_e6d3b1e4c2b80f23af2362515c46b06b408b247153b266ffd76f75ab4a33af8e",
+        "score": 111.3103463937128
+      },
+      {
+        "chunk_id": "hr03_page_ec56a4e4569c921c184749db3a9c5c2d562e118bce1079ade0a113fd6a63f449",
+        "score": 110.96822795350337
+      },
+      {
+        "chunk_id": "hr03_page_a6ee8da8f0a7cfa9f18472a567ca1bbc6ff9103a9511b4dfc3f360638d69addc",
+        "score": 110.81017565102171
+      },
+      {
+        "chunk_id": "hr03_page_fc330198fed686e577f171de2ceca32d586dc7121ac6fcfa5739a451b7cba067",
+        "score": 109.99527225157078
+      },
+      {
+        "chunk_id": "hr03_page_c1bb6307d95d8e6e6d3fecc872b3c30ceb3dcaed22e519a630d13c938e2e1d0f",
+        "score": 109.3319296561037
+      },
+      {
+        "chunk_id": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+        "score": 108.98120690718956
+      },
+      {
+        "chunk_id": "hr03_page_3fd8772eb5f35be226b55b73eb6aec54eb377d08fb89e00de3f6fc597475dc5a",
+        "score": 106.35199680644843
+      }
+    ],
+    "V": [
+      {
+        "chunk_id": "hr03_page_19f22e9064a76bf594e7ae0879a3b0aff0dc47571c88c2033d45475ba5569e22",
+        "score": 0.01639344262295082,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_e6d3b1e4c2b80f23af2362515c46b06b408b247153b266ffd76f75ab4a33af8e",
+        "score": 0.016129032258064516,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 2
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_c82df105720e2c91b228d82c82649ac752f9185fc149a6499703bdab92325e78",
+        "score": 0.015873015873015872,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_d98525089d5f10db3931e3155f061415b3f20af9716b764c422ffcbfbabe2fa9",
+        "score": 0.015625,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 4
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_2d45eb3ba14253966242355468826eb141d4ebc4c153fb31d15150a6066fff61",
+        "score": 0.015384615384615385,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 5
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_3fc76cfea35c85ad8c37cac0e953ace23b3043011296466c7fb5b33e6db97679",
+        "score": 0.015151515151515152,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 6
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_84c6138336eb4ea859a739da8b94fbc72c4784ac7e729328388b3beb9b19cf73",
+        "score": 0.014925373134328358,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 7
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_2436a2503bcdc5d42f043a45d6576c910923b7e65668b7d8b256d684b5ce7309",
+        "score": 0.014705882352941176,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 8
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_1777e69c3bf70e77441546f4f73ddfbf1c5be01d21930ac2099a3b93e18b7d79",
+        "score": 0.014492753623188406,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 9
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_e1d7693083dbde32b3fcfd6955f264275e72aeebd0b0e57ff510fe9689d3ac78",
+        "score": 0.014285714285714285,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 10
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_62af97c2590e2af1adac5b8c7df5e0f4c4f64a2019fcfa5257b26dbd6f6985d9",
+        "score": 0.014084507042253521,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 11
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_fc330198fed686e577f171de2ceca32d586dc7121ac6fcfa5739a451b7cba067",
+        "score": 0.013888888888888888,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 12
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_2157c24d443bdb99ce52f56964640a2c4a6beb40f0f64245f9fbe85a2fafcd5f",
+        "score": 0.0136986301369863,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 13
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_e1f9d8a4cf10e0bf6da50e1790b24fbf7171627206df3f11dda972a7b3a412bd",
+        "score": 0.013513513513513514,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 14
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_4bf2ca0ac40a8004a1b9c148113c5b2bce58650523aeecd136332881c46e0ff3",
+        "score": 0.013333333333333334,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 15
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_ec56a4e4569c921c184749db3a9c5c2d562e118bce1079ade0a113fd6a63f449",
+        "score": 0.013157894736842105,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 16
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_5a22ded0dbbcfb1a94f8301482f2170177301660fa9e1c5e7cc69b79f671f2b9",
+        "score": 0.012987012987012988,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 17
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_210ca10e554792781f8295a8252cf7a90b951f1d6a5774e1f9261b38acdd0bc0",
+        "score": 0.01282051282051282,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 18
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_eb7e20475b6df409554aa6fb1287f3c87f4910e3b9a87110aa4c34c62ed275e8",
+        "score": 0.012658227848101266,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 19
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_1139970a102947146e60ece26550a88c14f907b5dc4e23e812c7051c58d78b64",
+        "score": 0.0125,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 20
+          }
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "chunk_id": "hr03_page_19f22e9064a76bf594e7ae0879a3b0aff0dc47571c88c2033d45475ba5569e22",
+      "report_id": "annual_002837_2025",
+      "pdf_path": "data/raw_pdfs/annual/英维克_2025年报.pdf",
+      "pdf_sha256": "2cbfc5dc8a60b01212b68d930fb06d0a25bd74563cd1942bd87161246c3a1472",
+      "physical_page": 9,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_002837_2025.layout.txt",
+      "text": "                                            深圳市英维克科技股份有限公司 2025 年年度报告全文\n\n\n\n\n                         第三节 管理层讨论与分析\n\n一、报告期内公司从事的主要业务\n\n   英维克是业内领先的精密温控节能解决方案和产品提供商，致力于为数据中心/智算中心、算力设备、电化学储能\n系统、通信网络、电力电网、电动汽车充电桩、工业自动化、电源转换等领域提供设备散热解决方案及精密环境控制解\n决方案，为地铁、多种电动商用车等领域提供相关车用的空调、冷机等产品及服务，并为人居健康空气环境推出系列的\n空气环境机等产品。具体情况如下：\n   （一）机房温控节能产品\n   公司的机房温控节能产品主要针对数据中心/智算中心、算力设备、通信机房、高精度实验室等领域的房间级专用\n温控节能解决方案，用于对设备机房、制造工艺及测试装备、实验室空间等场景的设备散热以及精密温湿度和洁净度的\n控制调节。\n   数据中心的风冷解决方案包括 CyberMate 机房专用空调＆实验室专用空调、iFreecooling 多联式泵循环自然冷却\n机组、XRow 列间空调、XFlex 模块化间接蒸发冷却机组、XStorm 直接蒸发式高效风墙冷却系统、XSpace 微模块数据中心、\n                     3\nXRack 微模块机柜解决方案、XEC 高效复合蒸发冷却冷水系统、XMint 高效蒸发复合多联空调系统、XSource 蒸发冷集成\n冷站方案、XFreeCooling 气动热管、XRow 4.0 列间空调、XSpace 微模块液冷、XStorm3.0 风墙、XFlex5.0 无水运行式\n间接蒸发冷等产品与解决方案，在 2025 年公司发布了 XStorm 薄型风墙等新产品与解决方案。\n   在算力设备以及数据中心机房的高热密度趋势和高能效散热要求的双重推动下，液冷技术加速导入。液冷作为高热\n密度数据中心散热优化的重要技术，已经开始进入规模应用阶段。随着 AI 算力时代的到来，高功率算力芯片对服务器的\n热设计理念带来的新变化，也带来一系列新的挑战。作为全链条液冷的开创者，英维克率先推出高可靠 Coolinside 全链\n条液冷解决方案。从冷板、快速接头、Manifold、CDU、机柜，到 SoluKing 长效液冷工质、管路、冷源等“端到端”的\n产品覆盖；英维克还推出了五合一及六合一集成液冷服务器测试设备、XSpace 6S 液冷算力仓、全预制化撬块数据中心、\n泵驱两相冷板式液冷系统等产品，实现了从服务器制造工厂，到数据中心运行现场的“厂到场”交付场景覆盖；英维克\n全链条液冷的产品和服务不断延伸，通过自主研发、自主生产、自主交付、自主服务，全面保障液冷系统的零风险运行。\n2025 年 OCP 全球峰会期间，公司展出了为 Google 定制开发的 Deschutes 5 的 CDU 产品。“端到端、全链条”的平台化\n布局以及“系统性思维、全链条规划、端到端产品、厂到场交付”的系统方法论已成为公司在液冷业务领域的重要核心\n竞争优势。\n   公司的产品直接或通过系统集成商提供给数据中心业主、IDC 运营商、大型互联网公司、通信运营商，历年来公司\n已为字节跳动、腾讯、阿里巴巴、秦淮数据、万国数据、数据港、中国移动、中国电信等用户的大型数据中心提供了大\n量高效节能的制冷产品及系统。在一些数据中心建设项目中，公司在向客户提供温控节能系统的同时，还可能根据项目\n情况提供模块化数据中心系统、数据中心基础设施等整体方案和集成总包服务。\n   报告期内公司的机房温控节能营业收入同比快速增长，下半年的增速较上半年有所放缓。2025 年下半年的机房温\n控业务的海外收入显著提高，2025 年下半年以及报告期内的毛利率与上年度同期相比显著上升。\n   （二）机柜温控节能产品\n   公司的机柜温控节能产品主要针对无线通信基站、储能电站、智能电网各级输配电设备柜、电动汽车充电桩、无人\n机机场等户外机柜或集装箱的应用场合提供温控解决方案，以及用于智能制造设备的机柜温控产品。公司的该等产品主\n要为下游客户提供设备散热功能，根据采用的散热技术和设备散热需求的差异，可选用的产品包括：交流供电压缩机空\n调、直流供电压缩机空调、压缩机空调与热管一体机、热管换热器、水冷机组、激光器直冷系统、FlatCool 无人机机场\n空调等。\n  公司是最早涉足电化学储能系统温控的厂商，在储能温控行业处于领导地位，也是众多储能系统提供商重要的温控\n产品供应商。随着“双碳”目标的展开，储能电站的建设需求已迎来持续高速增长。在原有风冷系列机柜空调基础上，\n公司在 2020 年推出系列的水冷机组并开始批量应用于国内外各种储能应用场景；2022 年 11 月公司发布的 BattCool 储\n能全链条液冷解决方案 2.0 从整体方案、全链条、全方位、全场景、多维度升级了系统性能和运维效率，进一步丰富了\n\n                                                                                9\n",
+      "text_sha256": "d58c17b3cf0f68662e63f67c68900f8753c35b0b19f5c0289178d667f983c63a",
+      "char_start": 0,
+      "char_end": 2170,
+      "company": "英维克",
+      "title": "2025年年度报告",
+      "published_at": "2026-04-21",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_c82df105720e2c91b228d82c82649ac752f9185fc149a6499703bdab92325e78",
+      "report_id": "annual_301018_2025",
+      "pdf_path": "data/raw_pdfs/annual/申菱环境_2025年报.pdf",
+      "pdf_sha256": "9f3e0616759471fab100a768b8cb67c7a6188d0287a5a5ab4c932596ac663e81",
+      "physical_page": 10,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_301018_2025.layout.txt",
+      "text": "                                       广东申菱环境系统股份有限公司 2025 年年度报告全文\n\n\n\n\n                    第三节 管理层讨论与分析\n\n一、报告期内公司从事的主要业务\n\n  公司主营业务围绕专业特种空调和温控设备为代表的人工环境调节设备开展，集研发设计、生产制造、营销服务、\n集成实施、运营维护于一体，致力于为数据服务产业环境、工业工艺产研环境、专业特种应用环境、公共建筑及商用环\n境等应用场景提供专业特种空调和温控设备、数字化的能源及人工环境整体解决方案。\n  结合产业发展趋势，公司业务更多聚焦于数字与算力，电力与能源这两大应用领域，以专业特种空调和温控设备为\n核心，结合客户实际使用场景，以更好解决客户需求为目标，大力拓展垂直一体化的智慧能源与环境解决方案。\n  2025 年度，公司实现营业收入 420,919.88 万元，同比增长 39.55%；实现归属于上市公司股东的净利润 21,677.72\n万元，同比增长 87.59%。具体分行业板块情况如下：\n  （一）数据服务板块\n  数据服务产品主要应用于云数据中心、算力中心、通信基建、计算机技术服务、精密电子仪器生产等领域，用于对\n温度、湿度、洁净度、气流分布等各项指标进行高精度、高可靠度调控，实现数据设备的稳定、高效、持续化运行。主\n要产品包括液冷系列、风冷系列、相变系列、主机系列等。\n  其中液冷系列产品主要有 CDU、Manifold、一体化冷源、干冷器、预制化一二次侧管网、液冷门、冷源模块、水力\n模块、整装式液冷模块、快速接头、冷板等；风冷系列产品主要有机房空调、列间空调、直接蒸发冷却空调、间接蒸发\n冷却空调、风冷算力柜等；相变系列产品主要有热管背板、DPC 相变冷却系统、氟泵自然冷却机组、氟泵双循环机组\n等；主机系列产品主要有预制化集成冷站、蒸发冷却冷水机组、自然冷却冷水机组等。\n  历年来公司数据服务产品已广泛服务于中国移动、电信、联通、华为、字节跳动、腾讯、阿里巴巴、百度、美团、\n快手、京东、中金数据、秦淮数据、中兴、世纪互联、中联云港、润泽科技、浪潮、普洛斯、万国数据、国防科大、超\n聚变、曙光等众多知名客户。\n  报告期内公司数据服务板块营收同比增长 51.42%。营收的增长主要来自于符合未来发展趋势的高能效创新产品，更\n为重要的是，基于对公司技术创新能力、质量保障能力、快速交付能力的认可，与 H 公司、字节、腾讯、阿里以及主要\nCOLO 商等重要头部客户的合作粘性进一步强化。\n  报告期内公司数据服务板块新增订单同比增长约 72%，作为重要新增长点的海外业务和液冷都取得较好进展。随着\n订单陆续交付落地，预期未来相关业务将实现可持续的良性增长。\n  公司自 2011 年开始研究数据中心液冷散热技术，参与了中国移动南方基地的“数据中心液/气双通道精准高效致冷\n系统关键技术及应用”科研项目，在南方基地的主导下，与浪潮信息、新创意、华南理工等合作完成了定制液冷服务器\n及液冷散热系统的开发，搭建了国内较早的商用液冷微模块数据中心，并实现了长期稳定运行。相关项目成果于 2016 年\n11 月被工业和信息化部鉴定为“国际领先水平”。\n  公司在数据中心液冷领域拥有专利 72 项，其中发明专利 34 项，公司液冷产品被国家专利保护协会认定为“专利密\n集型产品”。公司主编或参编的液冷标准规范主要有《液/气双通道散热数据中心机房设计规范》、《液气双通道散热系\n统通用技术规范》、《单相浸没式直接液冷数据中心设计规范》、《喷淋式直接液冷数据中心设计规范》、《数据中心\n液冷系统技术规程》、《数据中心冷板式液冷测试验证技术白皮书》等。\n  根据赛迪顾问发布的《2024-2025 中国液冷数据中心市场研究年度报告》，公司在 2024 年中国液冷数据中心市场\nCDU 厂商排名第一，在 2024 年中国智算行业液冷数据中心市场厂商排名第一。\n  报告期内，公司位于广东顺德的新基建领域智能温控产品智造基地正式投产。液冷测试中心、液冷长运平台、净化\n车间、智能化产线等全新设施将大幅提高公司在液冷产品上的研发测试和加工制造能力，大幅提升交付产能和质量保障\n能力，更好的满足头部客户对于液冷产品的可靠性和高质量要求，构建更强大的竞争力，为液冷业务规模快速增长提供\n强有力的保障。\n  （二）工业板块\n\n\n\n                                                                         10\n",
+      "text_sha256": "46cde67d7e00fff5eb9dc14c015dd69fc660a21da985432510f57f6f21d09a50",
+      "char_start": 0,
+      "char_end": 1909,
+      "company": "申菱环境",
+      "title": "2025年年度报告",
+      "published_at": "2026-04-27",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_d98525089d5f10db3931e3155f061415b3f20af9716b764c422ffcbfbabe2fa9",
+      "report_id": "annual_002837_2025",
+      "pdf_path": "data/raw_pdfs/annual/英维克_2025年报.pdf",
+      "pdf_sha256": "2cbfc5dc8a60b01212b68d930fb06d0a25bd74563cd1942bd87161246c3a1472",
+      "physical_page": 15,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_002837_2025.layout.txt",
+      "text": "                                             深圳市英维克科技股份有限公司 2025 年年度报告全文\n\n\n  “科泰”是国内最早专注于轨道交通空调的品牌，在巩固上海地铁、苏州地铁的传统优势市场同时，陆续拓展了郑\n州地铁、无锡地铁、深圳地铁等新市场。在地铁空调的架修业务上已形成标准化、规模化，累计维修量和维护时间亦居\n国内前列。\n  公司进入电子散热领域后，凭借从热源到冷源全链条的深刻理解和技术储备，尤其是液冷全链条的产品和系统解决\n方案能力，赢得了通信、算力、电力电子等设备行业主力客户迅速认可。以液冷算力领域为例，公司同时与算力芯片、\n算力设备、机房公司、云厂商这样一个完整的行业全链条主流客户展开深入合作，为全链条客户和合作伙伴赋能，快速\n拓展了公司在电子散热新业务。\n   2018 年至今，公司先后被评为“深圳品牌百强企业”、“龙华区总部企业”、“深圳知名品牌”、“湾区知名品\n牌”“龙华区工业百强企业”、“龙华区服务百强企业”、“深圳 500 强企业”、“广东省‘守合同重信用’企业”、\n“深圳市民营领军骨干企业”、“深圳市质量强市骨干企业”、“首批《广东省重点商标保护名录》”、“广东省职业\n技能等级认定评定规范参与起草单位”、“龙华区绿色通道企业”、“工业产品绿色设计示范企业（第四批）”、“第\n一批深圳市制造业单项冠军企业（产品）”、广东省制造业单项冠军企业（产品）、2023 年广东省制造业企业 500 强、\n2024-2025 年被认定为“深圳市总部企业”、2025 年广东省制造业企业 500 强。\n\n\n四、主营业务分析\n\n1、概述\n\n   报告期内，数据中心的需求快速增长，液冷技术应用持续推进。储能行业需求恢复增长但行业的竞争持续。报告期\n内公司继续加大全链条算力液冷的推广，同时积极开展海外业务拓展和全球供应链平台的建设，持续进行组织优化和管\n理改进、坚持技术创新、致力改善运营效率，充分发挥多领域布局与平台协同优势，总体经营业绩再创历史新高，延续\n了 10 余年的收入利润双增长记录。报告期内，公司实现营业收入 606,775.91 万元，较上年同期增长 32.23%；实现归属\n于上市公司股东的净利润 52,191.48 万元，较上年同期增长 15.30%。受公司 2022 年及 2024 年股权激励计划实施的影响，\n报告期内公司股份支付费用为 1,374.28 万元，对归属于上市公司股东的净利润影响为 1,168.14 万元（已考虑相关所得\n税费用的影响）。\n\n\n2、收入与成本\n\n（1） 营业收入构成\n\n                                                                                单位：元\n                              2025 年                        2024 年\n                                       占营业收入                         占营业收入      同比增减\n                        金额                            金额\n                                        比重                             比重\n营业收入合计              6,067,759,091.55       100%   4,588,819,487.27       100%    32.23%\n分行业\n精密温控节能产品            6,067,759,091.55    100.00%   4,588,819,487.27    100.00%    32.23%\n分产品\n机房温控节能产品            3,448,477,492.62     56.83%   2,440,951,426.94     53.19%    41.28%\n机柜温控节能产品            1,977,423,139.19     32.59%   1,715,024,191.79     37.37%    15.30%\n客车空调                  90,266,641.17      1.49%      111,244,702.98     2.43%    -18.86%\n轨道交通列车空调及服务           44,912,639.85      0.74%      74,660,406.29      1.63%    -39.84%\n其他                    506,679,178.72     8.35%      246,938,759.27     5.38%    105.18%\n分地区\n\n                                                                                       15\n",
+      "text_sha256": "28f55bd57359fb53742ebe7f7c2aafc6a86c7e933c729b723f7a3ed7c64fda5e",
+      "char_start": 0,
+      "char_end": 2183,
+      "company": "英维克",
+      "title": "2025年年度报告",
+      "published_at": "2026-04-21",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_3fc76cfea35c85ad8c37cac0e953ace23b3043011296466c7fb5b33e6db97679",
+      "report_id": "annual_301018_2025",
+      "pdf_path": "data/raw_pdfs/annual/申菱环境_2025年报.pdf",
+      "pdf_sha256": "9f3e0616759471fab100a768b8cb67c7a6188d0287a5a5ab4c932596ac663e81",
+      "physical_page": 19,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_301018_2025.layout.txt",
+      "text": "                                          广东申菱环境系统股份有限公司 2025 年年度报告全文\n\n\n发项目      存在的关键技术难题。             低负荷回油控制、高精度低出水温度控制等核       术瓶颈，从而全面提升产\n                                心技术，成功解决了核电厂核级隔振型水冷冷       品在安全性、可靠性和能\n                                水机组在宽温域冷却水温运行系统可靠性难        效方面的竞争优势，助力\n                                题，保证水冷冷水机组克服冷却水低温/高温持      公司抢占核电领域高端市\n                                续制冷，进一步提升核电站核岛设备的安全        场份额。\n                                性、可靠性与稳定性。\n                                                           三门核电 5、6 号机组采\n                                                           用华龙一号第三代核电技\n         本项目开发应用于浙江三门核\n                                通过与设计院的联合深度定制，实现华龙一号       术，其建设标志着中国核\n反应堆厂     电 5、6 号机组，为优化反应堆   已\n                                反应堆厂房限定空间内特殊结构冷源设备、异       电行业迈向了一个新的里\n房空调开     厂房布置和大幅度减少安全壳      完\n                                形风道和关键区域复杂环境条件的关键设备研       程碑。本研发项目的实\n发项目      内径和高度尺寸,配套开发的反     成\n                                发。                         施，为公司在同类特殊结\n         应堆厂房特殊结构空调机组。\n                                                           构反应堆厂房空调领域的\n                                                           领先地位奠定基础。\n                                本项目开发采用变频压缩机的无级容量调节技\n         本项目针对解决储能大电芯，\n                                术、液冷管路自适应流量控制策略、散热系统\n60kW 储   能量密度及发热量进一步提升\n                            已   的多参数耦合优化模型关键技术；应用变频压       提升公司在储能温控领域\n能温控液     需求，为储能集装箱开发一种\n                            完   缩机与泵送流体板式换热器协同的液冷系统架       的竞争力，快速抢占储能\n冷产品研     高效、大冷量的热管理解决方\n                            成   构，通过基于制冷负荷及环境温度的动态控制       行业市场份额。\n发项目      案，解决锂电池在充放电过程\n                                算法，实现系统联控优化。实现液冷温控精准\n         中面临的关键热问题。\n                                控制，降低系统能耗。\n         本项目基于数据中心市场应用\n数据中心\n         场景及节能趋势，设计引入高      已   本项目旨在利用模块化设计，实现多冷量段覆       提升我司在数据中心领域\n组合式高\n         水温、大温差、大颗粒度设计      完   盖，满足不同场景应用需求，采用高水温、大       的产品竞争力，创新带动\n温风墙研\n         理念，为精密设备创造一个可      成   温差设计提升系统能效比，降低 PUE 值。      产业发展。\n发项目\n         靠安全的运行环境。\n                                本项目采用传统精密空调产品与自然冷源高效\n                                利用技术相融合，通过多模式协同控制与气流\n                                组织优化，实现制冷效率与环境参数的自适应\n                                匹配。系统创新性整合机械制冷、自然冷源及\n双盘管水     通过开发新产品，解决数据中      已                              提升公司在 ICT 空调领域\n                                混合制冷三种模式，采用风墙矩阵送风技术，\n冷风墙研     心采用的传统风冷方案和冷冻      完                              的竞争力，为后续风液融\n                                实现服务器的精准控温目的，消除局部热点。\n发项目      水高能耗问题。            成                              合做准备。\n                                推出双盘管工厂预制化解决方案，工程现场安\n                                装便利，通过工厂标准化预制与模块化设计，\n                                实现高效节能、实现数据机房 PUE≤1.25 目\n                                标。\n                                本项目打破传统冷塔用水局限性，适配北方缺\n         开发新产品，解决数据中心大\n                                水地区，降低 WUE。产品具有部署周期短，数\n         模型、大算力需求；开启风液                                     本项目扩展风液融合产品\n一体化冷                        已   据业务上线快，预制化和工厂预调试，交付周\n         融合模式，高弹性调节机房风                                     的多元化应用场景，将显\n源技术研                        完   期短的优势。通过构建风液融合大数据中心，\n         液比例，打破传统冷却塔的用                                     著提升公司在大数据中心\n发项目                         成   为冷板式液冷及水冷双盘管风墙提供集中式冷\n         水局限性，兼容用水量弹性，                                     领域的核心技术竞争力。\n                                源，做到风液同源，弹性调节风液比例，极致\n         适配缺水地区。\n                                降低 PUE。\n                                                           本研发项目在对现有产品\n                                本产品搭配更多的节能及先进技术，如高效机\n                                                           升级的同时，可将当前装\n                                房、大温差水蓄能、AI 节能自控、无人值守\n         预制化是未来工程的发展趋                                      配式能源站产品业务由数\n                                等，进一步丰富装配式能源站工程集成产品的\n高效装配     势，本项目开发的高效智慧装                                     据中心拓宽至更多领域，\n                            在   含义，逐步往更高效、更节能、更节费的目标\n式冷冻站     配式能源站工程集成产品，是                                     如新能源、海上风电、电\n                            研   发展。同时，以“开源节流、降本增效”的目\n研发项目     对行业内常规装配式能源站产                                     子芯片、制药等，可提升\n                                标，从系统设计、管路设计、结构设计、装配\n         品的升级和优化。                                          公司在集成业务领域的竞\n                                方式等多维度出发，提高产品质量的同时降低\n                                                           争力，并为海外工程业务\n                                制造成本。\n                                                           的开拓储备技术。\n核电库房     开发一种新型节能控湿产品，          本项目旨在开发一款全工况集制冷、制冷再        本项目可推广至军工库\n用全新风     针对核电库房梅雨季节高湿、          热、制热、通风功能于一体，取消电加热作为       房、地下综合管廊、变电\n                            在\n调温空调     温升不足导致相对湿度超标且          再热热源，解决梅雨季节原因或房间温升不足       站、制药及食品仓储等需\n                            研\n机组研发     除湿能耗大的痛点，同时大幅          以提升相对湿度问题的核电库房用全新风调温       严格控湿场景。抢占核电\n项目       降低运行能耗，保障库房环境          空调机组。机组具有制冷、制冷再热、制热、       及特殊环境温控细分市\n\n\n                                                                      19\n",
+      "text_sha256": "242542c5ce453485fdb066bdd3b9007739d3a99491ac7a74353674906ece244f",
+      "char_start": 0,
+      "char_end": 4924,
+      "company": "申菱环境",
+      "title": "2025年年度报告",
+      "published_at": "2026-04-27",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_210ca10e554792781f8295a8252cf7a90b951f1d6a5774e1f9261b38acdd0bc0",
+      "report_id": "annual_002837_2025",
+      "pdf_path": "data/raw_pdfs/annual/英维克_2025年报.pdf",
+      "pdf_sha256": "2cbfc5dc8a60b01212b68d930fb06d0a25bd74563cd1942bd87161246c3a1472",
+      "physical_page": 16,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_002837_2025.layout.txt",
+      "text": "                                                      深圳市英维克科技股份有限公司 2025 年年度报告全文\n\n\n境内                    5,218,569,309.69         86.00%          3,929,015,604.36           85.62%    32.82%\n境外                      849,189,781.86         14.00%            659,803,882.91           14.38%    28.70%\n分销售模式\n直销                    5,900,958,450.73         97.25%          4,345,997,955.75           94.71%    35.78%\n分销                      166,800,640.82             2.75%         242,821,531.52            5.29%   -31.31%\n\n\n（2） 占公司营业收入或营业利润 10%以上的行业、产品、地区、销售模式的情况\n\n\n适用 □不适用\n                                                                                                   单位：元\n                                                                                   营业成本比           毛利率比\n                                                                 营业收入比上\n                营业收入               营业成本              毛利率                           上年同期增           上年同期\n                                                                 年同期增减\n                                                                                     减              增减\n分行业\n精密温控节能设备     6,067,759,091.55   4,377,125,780.98      27.86%            32.23%            33.87%    -0.89%\n分产品\n机房温控节能产品     3,448,477,492.62   2,470,650,226.09      28.36%            41.28%            38.59%    1.39%\n机柜温控节能产品     1,977,423,139.19   1,438,783,613.25      27.24%            15.30%            22.44%    -4.24%\n分地区\n境内           5,218,569,309.69   3,974,962,655.45      23.83%            32.82%            35.38%    -1.44%\n境外             849,189,781.86     402,163,125.53      52.64%            28.70%            20.63%    3.17%\n分销售模式\n直销           5,900,958,450.73   4,280,121,035.23      27.47%            35.78%            37.96%    -1.14%\n\n公司主营业务数据统计口径在报告期发生调整的情况下，公司最近 1 年按报告期末口径调整后的主营业务数据\n□适用 不适用\n\n\n（3） 公司实物销售收入是否大于劳务收入\n\n\n是 □否\n\n  行业分类          项目               单位                  2025 年              2024 年                同比增减\n               销售量                台                        324,058           257,932                25.64%\n 精密温控节能设\n               生产量                台                        321,275           264,622                21.41%\n    备\n               库存量                台                         26,365               29,148             -9.55%\n\n相关数据同比发生变动 30%以上的原因说明\n□适用 不适用\n\n\n（4） 公司已签订的重大销售合同、重大采购合同截至本报告期的履行情况\n\n\n□适用 不适用\n\n\n（5） 营业成本构成\n\n\n产品分类\n\n\n                                                                                                          16\n",
+      "text_sha256": "9f9700f9dc9ea0b3dd31e797c1e193ea3beec0df70e4f6ba65a028360710dbda",
+      "char_start": 0,
+      "char_end": 2527,
+      "company": "英维克",
+      "title": "2025年年度报告",
+      "published_at": "2026-04-21",
+      "time_key": "annual:2025"
+    }
+  ],
+  "context_bytes": 30145,
+  "skipped": [
+    {
+      "chunk_id": "hr03_page_e1d7693083dbde32b3fcfd6955f264275e72aeebd0b0e57ff510fe9689d3ac78",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 32978
+    },
+    {
+      "chunk_id": "hr03_page_84c6138336eb4ea859a739da8b94fbc72c4784ac7e729328388b3beb9b19cf73",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 36433
+    },
+    {
+      "chunk_id": "hr03_page_e6d3b1e4c2b80f23af2362515c46b06b408b247153b266ffd76f75ab4a33af8e",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 32601
+    },
+    {
+      "chunk_id": "hr03_page_62af97c2590e2af1adac5b8c7df5e0f4c4f64a2019fcfa5257b26dbd6f6985d9",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 32668
+    },
+    {
+      "chunk_id": "hr03_page_2436a2503bcdc5d42f043a45d6576c910923b7e65668b7d8b256d684b5ce7309",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 33069
+    },
+    {
+      "chunk_id": "hr03_page_2157c24d443bdb99ce52f56964640a2c4a6beb40f0f64245f9fbe85a2fafcd5f",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 32915
+    },
+    {
+      "chunk_id": "hr03_page_fc330198fed686e577f171de2ceca32d586dc7121ac6fcfa5739a451b7cba067",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 36310
+    },
+    {
+      "chunk_id": "hr03_page_ec56a4e4569c921c184749db3a9c5c2d562e118bce1079ade0a113fd6a63f449",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 35740
+    },
+    {
+      "chunk_id": "hr03_page_2d45eb3ba14253966242355468826eb141d4ebc4c153fb31d15150a6066fff61",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 37918
+    },
+    {
+      "chunk_id": "hr03_page_1777e69c3bf70e77441546f4f73ddfbf1c5be01d21930ac2099a3b93e18b7d79",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 37935
+    },
+    {
+      "chunk_id": "hr03_page_7830152da8200beaa58581d7e3e318a71a814c5dcfbc675a319e767cabc28213",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 34644
+    },
+    {
+      "chunk_id": "hr03_page_f7f3dd21413ba98237e38776d78a7331079dd87236122851806b234c7d373ca3",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 35565
+    },
+    {
+      "chunk_id": "hr03_page_76861941017d83c2d805313bdbba0b686247aca9d0465e2344b38a6dc9833ee3",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 35994
+    },
+    {
+      "chunk_id": "hr03_page_e1f9d8a4cf10e0bf6da50e1790b24fbf7171627206df3f11dda972a7b3a412bd",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 36374
+    },
+    {
+      "chunk_id": "hr03_page_4bf2ca0ac40a8004a1b9c148113c5b2bce58650523aeecd136332881c46e0ff3",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 38524
+    },
+    {
+      "chunk_id": "hr03_page_a6ee8da8f0a7cfa9f18472a567ca1bbc6ff9103a9511b4dfc3f360638d69addc",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 37258
+    },
+    {
+      "chunk_id": "hr03_page_5a22ded0dbbcfb1a94f8301482f2170177301660fa9e1c5e7cc69b79f671f2b9",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 34607
+    },
+    {
+      "chunk_id": "hr03_page_c1bb6307d95d8e6e6d3fecc872b3c30ceb3dcaed22e519a630d13c938e2e1d0f",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 34990
+    },
+    {
+      "chunk_id": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 35004
+    },
+    {
+      "chunk_id": "hr03_page_eb7e20475b6df409554aa6fb1287f3c87f4910e3b9a87110aa4c34c62ed275e8",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 36175
+    },
+    {
+      "chunk_id": "hr03_page_1139970a102947146e60ece26550a88c14f907b5dc4e23e812c7051c58d78b64",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 35737
+    },
+    {
+      "chunk_id": "hr03_page_3fd8772eb5f35be226b55b73eb6aec54eb377d08fb89e00de3f6fc597475dc5a",
+      "reason": "whole_page_over_context_budget",
+      "prospective_bytes": 34409
+    }
+  ],
+  "deadline_type": "soft wall check; HTTP separately bounded",
+  "cache_policy": "no persistent query/result/HyDE cache",
+  "retry_count": 0,
+  "context_budget_unit": "UTF-8 serialized source records, not generator tokens",
+  "vector_fusion": {
+    "inputs": {
+      "original": [
+        {
+          "chunk_id": "hr03_page_19f22e9064a76bf594e7ae0879a3b0aff0dc47571c88c2033d45475ba5569e22",
+          "score": 0.812305748462677,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_e6d3b1e4c2b80f23af2362515c46b06b408b247153b266ffd76f75ab4a33af8e",
+          "score": 0.8074350357055664,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_c82df105720e2c91b228d82c82649ac752f9185fc149a6499703bdab92325e78",
+          "score": 0.7688969373703003,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_d98525089d5f10db3931e3155f061415b3f20af9716b764c422ffcbfbabe2fa9",
+          "score": 0.7677057981491089,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_2d45eb3ba14253966242355468826eb141d4ebc4c153fb31d15150a6066fff61",
+          "score": 0.7635079622268677,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_3fc76cfea35c85ad8c37cac0e953ace23b3043011296466c7fb5b33e6db97679",
+          "score": 0.7602565884590149,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_84c6138336eb4ea859a739da8b94fbc72c4784ac7e729328388b3beb9b19cf73",
+          "score": 0.7595285177230835,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_2436a2503bcdc5d42f043a45d6576c910923b7e65668b7d8b256d684b5ce7309",
+          "score": 0.7591283321380615,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_1777e69c3bf70e77441546f4f73ddfbf1c5be01d21930ac2099a3b93e18b7d79",
+          "score": 0.7563300132751465,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_e1d7693083dbde32b3fcfd6955f264275e72aeebd0b0e57ff510fe9689d3ac78",
+          "score": 0.7559590935707092,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_62af97c2590e2af1adac5b8c7df5e0f4c4f64a2019fcfa5257b26dbd6f6985d9",
+          "score": 0.7453454732894897,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_fc330198fed686e577f171de2ceca32d586dc7121ac6fcfa5739a451b7cba067",
+          "score": 0.7274267673492432,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_2157c24d443bdb99ce52f56964640a2c4a6beb40f0f64245f9fbe85a2fafcd5f",
+          "score": 0.7238713502883911,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_e1f9d8a4cf10e0bf6da50e1790b24fbf7171627206df3f11dda972a7b3a412bd",
+          "score": 0.7211374044418335,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_4bf2ca0ac40a8004a1b9c148113c5b2bce58650523aeecd136332881c46e0ff3",
+          "score": 0.7204785346984863,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_ec56a4e4569c921c184749db3a9c5c2d562e118bce1079ade0a113fd6a63f449",
+          "score": 0.7146784067153931,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_5a22ded0dbbcfb1a94f8301482f2170177301660fa9e1c5e7cc69b79f671f2b9",
+          "score": 0.7070152759552002,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_210ca10e554792781f8295a8252cf7a90b951f1d6a5774e1f9261b38acdd0bc0",
+          "score": 0.7055386304855347,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_eb7e20475b6df409554aa6fb1287f3c87f4910e3b9a87110aa4c34c62ed275e8",
+          "score": 0.7045761346817017,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_1139970a102947146e60ece26550a88c14f907b5dc4e23e812c7051c58d78b64",
+          "score": 0.6876664161682129,
+          "query_embedding_segments": 1
+        }
+      ]
+    },
+    "output": [
+      {
+        "chunk_id": "hr03_page_19f22e9064a76bf594e7ae0879a3b0aff0dc47571c88c2033d45475ba5569e22",
+        "score": 0.01639344262295082,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_e6d3b1e4c2b80f23af2362515c46b06b408b247153b266ffd76f75ab4a33af8e",
+        "score": 0.016129032258064516,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 2
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_c82df105720e2c91b228d82c82649ac752f9185fc149a6499703bdab92325e78",
+        "score": 0.015873015873015872,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_d98525089d5f10db3931e3155f061415b3f20af9716b764c422ffcbfbabe2fa9",
+        "score": 0.015625,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 4
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_2d45eb3ba14253966242355468826eb141d4ebc4c153fb31d15150a6066fff61",
+        "score": 0.015384615384615385,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 5
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_3fc76cfea35c85ad8c37cac0e953ace23b3043011296466c7fb5b33e6db97679",
+        "score": 0.015151515151515152,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 6
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_84c6138336eb4ea859a739da8b94fbc72c4784ac7e729328388b3beb9b19cf73",
+        "score": 0.014925373134328358,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 7
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_2436a2503bcdc5d42f043a45d6576c910923b7e65668b7d8b256d684b5ce7309",
+        "score": 0.014705882352941176,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 8
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_1777e69c3bf70e77441546f4f73ddfbf1c5be01d21930ac2099a3b93e18b7d79",
+        "score": 0.014492753623188406,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 9
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_e1d7693083dbde32b3fcfd6955f264275e72aeebd0b0e57ff510fe9689d3ac78",
+        "score": 0.014285714285714285,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 10
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_62af97c2590e2af1adac5b8c7df5e0f4c4f64a2019fcfa5257b26dbd6f6985d9",
+        "score": 0.014084507042253521,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 11
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_fc330198fed686e577f171de2ceca32d586dc7121ac6fcfa5739a451b7cba067",
+        "score": 0.013888888888888888,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 12
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_2157c24d443bdb99ce52f56964640a2c4a6beb40f0f64245f9fbe85a2fafcd5f",
+        "score": 0.0136986301369863,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 13
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_e1f9d8a4cf10e0bf6da50e1790b24fbf7171627206df3f11dda972a7b3a412bd",
+        "score": 0.013513513513513514,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 14
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_4bf2ca0ac40a8004a1b9c148113c5b2bce58650523aeecd136332881c46e0ff3",
+        "score": 0.013333333333333334,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 15
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_ec56a4e4569c921c184749db3a9c5c2d562e118bce1079ade0a113fd6a63f449",
+        "score": 0.013157894736842105,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 16
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_5a22ded0dbbcfb1a94f8301482f2170177301660fa9e1c5e7cc69b79f671f2b9",
+        "score": 0.012987012987012988,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 17
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_210ca10e554792781f8295a8252cf7a90b951f1d6a5774e1f9261b38acdd0bc0",
+        "score": 0.01282051282051282,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 18
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_eb7e20475b6df409554aa6fb1287f3c87f4910e3b9a87110aa4c34c62ed275e8",
+        "score": 0.012658227848101266,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 19
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_1139970a102947146e60ece26550a88c14f907b5dc4e23e812c7051c58d78b64",
+        "score": 0.0125,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 20
+          }
+        ]
+      }
+    ]
+  },
+  "fusion": [
+    {
+      "chunk_id": "hr03_page_19f22e9064a76bf594e7ae0879a3b0aff0dc47571c88c2033d45475ba5569e22",
+      "score": 0.03278688524590164,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 1
+        },
+        {
+          "channel": "V",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_c82df105720e2c91b228d82c82649ac752f9185fc149a6499703bdab92325e78",
+      "score": 0.03200204813108039,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 2
+        },
+        {
+          "channel": "V",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_d98525089d5f10db3931e3155f061415b3f20af9716b764c422ffcbfbabe2fa9",
+      "score": 0.03149801587301587,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 3
+        },
+        {
+          "channel": "V",
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_3fc76cfea35c85ad8c37cac0e953ace23b3043011296466c7fb5b33e6db97679",
+      "score": 0.030303030303030304,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 6
+        },
+        {
+          "channel": "V",
+          "rank": 6
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_e1d7693083dbde32b3fcfd6955f264275e72aeebd0b0e57ff510fe9689d3ac78",
+      "score": 0.029910714285714284,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 4
+        },
+        {
+          "channel": "V",
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_84c6138336eb4ea859a739da8b94fbc72c4784ac7e729328388b3beb9b19cf73",
+      "score": 0.029850746268656716,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 7
+        },
+        {
+          "channel": "V",
+          "rank": 7
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_e6d3b1e4c2b80f23af2362515c46b06b408b247153b266ffd76f75ab4a33af8e",
+      "score": 0.02964254577157803,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 14
+        },
+        {
+          "channel": "V",
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_62af97c2590e2af1adac5b8c7df5e0f4c4f64a2019fcfa5257b26dbd6f6985d9",
+      "score": 0.02946912242686891,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 5
+        },
+        {
+          "channel": "V",
+          "rank": 11
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_2436a2503bcdc5d42f043a45d6576c910923b7e65668b7d8b256d684b5ce7309",
+      "score": 0.028790389395194696,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 11
+        },
+        {
+          "channel": "V",
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_2157c24d443bdb99ce52f56964640a2c4a6beb40f0f64245f9fbe85a2fafcd5f",
+      "score": 0.027984344422700584,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 10
+        },
+        {
+          "channel": "V",
+          "rank": 13
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_210ca10e554792781f8295a8252cf7a90b951f1d6a5774e1f9261b38acdd0bc0",
+      "score": 0.027526395173453996,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 8
+        },
+        {
+          "channel": "V",
+          "rank": 18
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_fc330198fed686e577f171de2ceca32d586dc7121ac6fcfa5739a451b7cba067",
+      "score": 0.026875901875901876,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 17
+        },
+        {
+          "channel": "V",
+          "rank": 12
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_ec56a4e4569c921c184749db3a9c5c2d562e118bce1079ade0a113fd6a63f449",
+      "score": 0.02649122807017544,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 15
+        },
+        {
+          "channel": "V",
+          "rank": 16
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_2d45eb3ba14253966242355468826eb141d4ebc4c153fb31d15150a6066fff61",
+      "score": 0.015384615384615385,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_1777e69c3bf70e77441546f4f73ddfbf1c5be01d21930ac2099a3b93e18b7d79",
+      "score": 0.014492753623188406,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 9
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_7830152da8200beaa58581d7e3e318a71a814c5dcfbc675a319e767cabc28213",
+      "score": 0.014492753623188406,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 9
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_f7f3dd21413ba98237e38776d78a7331079dd87236122851806b234c7d373ca3",
+      "score": 0.013888888888888888,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 12
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_76861941017d83c2d805313bdbba0b686247aca9d0465e2344b38a6dc9833ee3",
+      "score": 0.0136986301369863,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 13
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_e1f9d8a4cf10e0bf6da50e1790b24fbf7171627206df3f11dda972a7b3a412bd",
+      "score": 0.013513513513513514,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 14
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_4bf2ca0ac40a8004a1b9c148113c5b2bce58650523aeecd136332881c46e0ff3",
+      "score": 0.013333333333333334,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 15
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_a6ee8da8f0a7cfa9f18472a567ca1bbc6ff9103a9511b4dfc3f360638d69addc",
+      "score": 0.013157894736842105,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 16
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_5a22ded0dbbcfb1a94f8301482f2170177301660fa9e1c5e7cc69b79f671f2b9",
+      "score": 0.012987012987012988,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 17
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_c1bb6307d95d8e6e6d3fecc872b3c30ceb3dcaed22e519a630d13c938e2e1d0f",
+      "score": 0.01282051282051282,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 18
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+      "score": 0.012658227848101266,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 19
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_eb7e20475b6df409554aa6fb1287f3c87f4910e3b9a87110aa4c34c62ed275e8",
+      "score": 0.012658227848101266,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 19
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_1139970a102947146e60ece26550a88c14f907b5dc4e23e812c7051c58d78b64",
+      "score": 0.0125,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 20
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_3fd8772eb5f35be226b55b73eb6aec54eb377d08fb89e00de3f6fc597475dc5a",
+      "score": 0.0125,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 20
+        }
+      ]
+    }
+  ],
+  "elapsed_seconds": 0.1677395750011783,
+  "total_calls": 2,
+  "provider_initializations": [],
+  "context_tokens_offline": 6685,
+  "context_tokenizer_sha256": "89085f12ef79460ac5f66d1119325ddfc694b4ab209d80bbd81d35f081dc9614",
+  "provenance": {
+    "runtime_code_sha256": "78e8230d5c23f94effa42afa184820aba0767b12588eade5ecf03d35b38da93b",
+    "config_sha256": "98ccd868ea0749ebce1342fe1684e606186c98f3afe0652ce7066e2064044a9c",
+    "public_tasks_sha256": "daf7c6c8dc263d8cb545ae14a1fbcf5b2bfb659fc37e6d9a68a52b058d0a4317",
+    "corpus_sha256": "55d07285625597e35372bc4123c7f2ab53e75a2342ef6a66631b381e054ee852",
+    "graph_sha256": "50caa4948470f882080a0b56b62947f479e7c9f882b6599cbf5cd2a21ff4beb8",
+    "vectors_sha256": "f9de344d129a4ba28e47440aef36c104a4b1e883dbcf8ab885b0f5a49a755b96"
+  },
+  "job": {
+    "job_id": "A-task_4f856613d1779890384fa3d4-HR_BV",
+    "batch": "A",
+    "request_id": "task_4f856613d1779890384fa3d4",
+    "variant": "HR_BV"
+  }
+}

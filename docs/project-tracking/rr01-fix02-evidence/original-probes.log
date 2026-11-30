@@ -1,0 +1,9 @@
+{"probe": "compound_fact_loss", "contract": "PASS", "initial": "fail", "final": "公司甲研发投入10亿元且收入99亿元[E1]。\n\n审核边界：部分陈述或投资推理尚未核实，不能视为已证实结论。（陈述 S1，按正文顺序编号）", "final_status": "fail", "audit_status": "warn", "edits": [], "correct_fact_lost": false}
+{"probe": "table_fallback_row_deletion", "contract": "PASS", "initial": "fail", "final": "| 公司 | 研发投入 |\n| --- | --- |\n| 公司甲 | 10亿元[E1] |\n| 公司甲 | 99亿元[E1] |\n\n审核边界：部分陈述或投资推理尚未核实，不能视为已证实结论。", "final_status": "fail", "limitations": ["review_model_unavailable"], "before_rows": 4, "after_table_rows": 4, "edits": []}
+{"probe": "fallback_compound_deletion", "contract": "PASS", "initial": "fail", "final": "公司甲研发投入10亿元，收入99亿元[E1]。公司甲开展研发[E1]。\n\n审核边界：部分陈述或投资推理尚未核实，不能视为已证实结论。", "correct_number_lost": false, "edits": []}
+{"probe": "stale_deterministic_verification", "contract": "PASS", "initial": "pass", "final_status": "warn", "audit_status": "warn", "rechecks": 1, "independent_fresh_status": "warn", "fresh_conflicts": ["technical_route_conflict"], "counter_searches": [{"query": "公司甲 公司甲未来产品前景？ 风险 反证 不及预期 替代 约束", "company": "公司甲", "status": "completed", "hits": 1, "elapsed_ms": 0.03}]}
+{"probe": "deleted_source_outside_pool", "contract": "PASS", "pool_contains_document": true, "limitations": ["evidence_review_budget_exhausted", "review_model_unavailable"], "original_card_scrubbed": true, "audit_draft": "[来源已删除]", "audit_final": "[来源已删除]", "audit_source_deleted": true}
+{"probe": "partial_quote_replacement", "contract": "PASS", "final": "公司甲研发投入99亿元[E1]。\n\n审核边界：部分陈述或投资推理尚未核实，不能视为已证实结论。", "final_status": "fail", "audit_status": "warn", "edits": []}
+{"probe": "invalid_payload_safe", "contract": "PASS", "status": "warn", "limitations": ["review_error:TypeError"]}
+{"probe": "numeric_whitespace_quote", "contract": "PASS", "quote": "公司甲研发投入10亿元。", "actual_source": "公司甲研发投入1 0亿元。", "exact_substring": false, "round_status": "rejected"}
+{"summary": {"PASS": 8, "FAIL": 0}}

@@ -1,0 +1,5729 @@
+{
+  "created_at_utc": "2026-11-30T08:47:45.647482+00:00",
+  "scope": "10 dev questions/4 fact groups; H/G subset 4; existing HR01 anchors only; all quality remains provisional",
+  "variants": {
+    "HR_B": {
+      "quality": {
+        "cases": 10,
+        "independent_fact_groups": 4,
+        "failed_cases": 0,
+        "invalid_cases": 0,
+        "provisional_cases": 10,
+        "metrics": {
+          "answerable_part_complete_evidence": {
+            "mean": null,
+            "lower": 0.4,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 2,
+            "provisional_cases": 5
+          },
+          "answerable_part_evidence_recall": {
+            "mean": null,
+            "lower": 0.6833333333333333,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 2,
+            "provisional_cases": 5
+          },
+          "broad_precision": {
+            "mean": null,
+            "lower": 0.25,
+            "upper": 0.9666666666666668,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "complete_evidence": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 0,
+            "provisional_cases": 5
+          },
+          "direct_precision": {
+            "mean": null,
+            "lower": 0.25,
+            "upper": 0.9666666666666668,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "evidence_recall": {
+            "mean": null,
+            "lower": 0.55,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 0,
+            "provisional_cases": 5
+          },
+          "fact_duplicate_rate": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 0.7166666666666667,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "hit": {
+            "mean": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 10,
+            "provisional_cases": 10
+          },
+          "mrr": {
+            "mean": null,
+            "lower": 0.6333333333333333,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 4,
+            "provisional_cases": 10
+          },
+          "ndcg": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "unjudged_rate": {
+            "mean": 0.7166666666666667,
+            "lower": 0.7166666666666667,
+            "upper": 0.7166666666666667,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 10,
+            "provisional_cases": 0
+          },
+          "valid_path_hit": {
+            "mean": null,
+            "lower": 0.6666666666666666,
+            "upper": 1.0,
+            "applicable_cases": 3,
+            "not_applicable_cases": 7,
+            "determined_cases": 2,
+            "provisional_cases": 3
+          }
+        }
+      },
+      "by_category": {
+        "company_comparison": {
+          "cases": 2,
+          "independent_fact_groups": 2,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 2,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 2,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 2,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": 0.5,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 2,
+              "provisional_cases": 2
+            },
+            "mrr": {
+              "mean": null,
+              "lower": 0.41666666666666663,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "unjudged_rate": {
+              "mean": 0.8333333333333334,
+              "lower": 0.8333333333333334,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 2,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 2,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            }
+          }
+        },
+        "demand_transmission": {
+          "cases": 1,
+          "independent_fact_groups": 1,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 1,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": 0.6666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.6666666666666666,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "mrr": {
+              "mean": null,
+              "lower": 0.5,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "unjudged_rate": {
+              "mean": 0.6666666666666666,
+              "lower": 0.6666666666666666,
+              "upper": 0.6666666666666666,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            }
+          }
+        },
+        "insufficient_or_conflicting": {
+          "cases": 3,
+          "independent_fact_groups": 3,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 3,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": 0.3333333333333333,
+              "upper": 1.0,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 3
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": 0.5833333333333334,
+              "upper": 1.0,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 3
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.27777777777777773,
+              "upper": 0.9444444444444445,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 3
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 3,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.27777777777777773,
+              "upper": 0.9444444444444445,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 3
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 3,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.6666666666666666,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 3
+            },
+            "hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 3,
+              "provisional_cases": 3
+            },
+            "mrr": {
+              "mean": null,
+              "lower": 0.75,
+              "upper": 1.0,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 2,
+              "provisional_cases": 3
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 3
+            },
+            "unjudged_rate": {
+              "mean": 0.6666666666666666,
+              "lower": 0.6666666666666666,
+              "upper": 0.6666666666666666,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 3,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 3,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            }
+          }
+        },
+        "simple_numeric": {
+          "cases": 1,
+          "independent_fact_groups": 1,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 1,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.3333333333333333,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.3333333333333333,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": 0.6666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.6666666666666666,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "mrr": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "unjudged_rate": {
+              "mean": 0.6666666666666666,
+              "lower": 0.6666666666666666,
+              "upper": 0.6666666666666666,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            }
+          }
+        },
+        "three_hop": {
+          "cases": 1,
+          "independent_fact_groups": 1,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 1,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "answerable_part_evidence_recall": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.5,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.5,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.5,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "mrr": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "unjudged_rate": {
+              "mean": 0.5,
+              "lower": 0.5,
+              "upper": 0.5,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            }
+          }
+        },
+        "two_hop": {
+          "cases": 2,
+          "independent_fact_groups": 2,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 2,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 2,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 2,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": 0.5416666666666666,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 2,
+              "provisional_cases": 2
+            },
+            "mrr": {
+              "mean": null,
+              "lower": 0.375,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "unjudged_rate": {
+              "mean": 0.8333333333333334,
+              "lower": 0.8333333333333334,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 2,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": null,
+              "lower": 0.5,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 2
+            }
+          }
+        }
+      },
+      "candidate_quality_at20": {
+        "cases": 10,
+        "independent_fact_groups": 4,
+        "failed_cases": 0,
+        "invalid_cases": 0,
+        "provisional_cases": 10,
+        "metrics": {
+          "answerable_part_complete_evidence": {
+            "mean": null,
+            "lower": 0.6,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 3,
+            "provisional_cases": 5
+          },
+          "answerable_part_evidence_recall": {
+            "mean": null,
+            "lower": 0.75,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 3,
+            "provisional_cases": 5
+          },
+          "broad_precision": {
+            "mean": null,
+            "lower": 0.1,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "complete_evidence": {
+            "mean": null,
+            "lower": 0.8,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 4,
+            "provisional_cases": 5
+          },
+          "direct_precision": {
+            "mean": null,
+            "lower": 0.1,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "evidence_recall": {
+            "mean": null,
+            "lower": 0.9333333333333332,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 4,
+            "provisional_cases": 5
+          },
+          "fact_duplicate_rate": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 0.9,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "hit": {
+            "mean": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 10,
+            "provisional_cases": 10
+          },
+          "mrr": {
+            "mean": null,
+            "lower": 0.6333333333333333,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 4,
+            "provisional_cases": 10
+          },
+          "ndcg": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "unjudged_rate": {
+            "mean": 0.9,
+            "lower": 0.9,
+            "upper": 0.9,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 10,
+            "provisional_cases": 0
+          },
+          "valid_path_hit": {
+            "mean": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "applicable_cases": 3,
+            "not_applicable_cases": 7,
+            "determined_cases": 3,
+            "provisional_cases": 3
+          }
+        }
+      },
+      "derived_quality_at3": {
+        "cases": 10,
+        "independent_fact_groups": 4,
+        "failed_cases": 0,
+        "invalid_cases": 0,
+        "provisional_cases": 10,
+        "metrics": {
+          "answerable_part_complete_evidence": {
+            "mean": null,
+            "lower": 0.2,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 1,
+            "provisional_cases": 5
+          },
+          "answerable_part_evidence_recall": {
+            "mean": null,
+            "lower": 0.5533333333333333,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 1,
+            "provisional_cases": 5
+          },
+          "broad_precision": {
+            "mean": null,
+            "lower": 0.3666666666666667,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 1,
+            "provisional_cases": 10
+          },
+          "complete_evidence": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 0,
+            "provisional_cases": 5
+          },
+          "direct_precision": {
+            "mean": null,
+            "lower": 0.3666666666666667,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 1,
+            "provisional_cases": 10
+          },
+          "evidence_recall": {
+            "mean": null,
+            "lower": 0.4833333333333333,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 0,
+            "provisional_cases": 5
+          },
+          "fact_duplicate_rate": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 0.6333333333333334,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 1,
+            "provisional_cases": 10
+          },
+          "hit": {
+            "mean": null,
+            "lower": 0.8,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 8,
+            "provisional_cases": 10
+          },
+          "mrr": {
+            "mean": null,
+            "lower": 0.5833333333333333,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 4,
+            "provisional_cases": 10
+          },
+          "ndcg": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "unjudged_rate": {
+            "mean": 0.6333333333333334,
+            "lower": 0.6333333333333334,
+            "upper": 0.6333333333333334,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 10,
+            "provisional_cases": 0
+          },
+          "valid_path_hit": {
+            "mean": null,
+            "lower": 0.6666666666666666,
+            "upper": 1.0,
+            "applicable_cases": 3,
+            "not_applicable_cases": 7,
+            "determined_cases": 2,
+            "provisional_cases": 3
+          }
+        }
+      },
+      "resources": {
+        "median_retrieval_seconds": 0.1389654975000667,
+        "p95_retrieval_seconds": 0.15937055894974037,
+        "latency_samples": 10,
+        "p95_method": "linear interpolation; exploratory small sample",
+        "mean_context_bytes": 28174.9,
+        "mean_context_tokens_offline": 6549.6,
+        "H_truncations": 0,
+        "G_caps": 0
+      }
+    },
+    "HR_BV": {
+      "quality": {
+        "cases": 10,
+        "independent_fact_groups": 4,
+        "failed_cases": 0,
+        "invalid_cases": 0,
+        "provisional_cases": 10,
+        "metrics": {
+          "answerable_part_complete_evidence": {
+            "mean": null,
+            "lower": 0.2,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 1,
+            "provisional_cases": 5
+          },
+          "answerable_part_evidence_recall": {
+            "mean": null,
+            "lower": 0.5933333333333334,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 1,
+            "provisional_cases": 5
+          },
+          "broad_precision": {
+            "mean": null,
+            "lower": 0.21666666666666665,
+            "upper": 0.9666666666666668,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "complete_evidence": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 0,
+            "provisional_cases": 5
+          },
+          "direct_precision": {
+            "mean": null,
+            "lower": 0.21666666666666665,
+            "upper": 0.9666666666666668,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "evidence_recall": {
+            "mean": null,
+            "lower": 0.6166666666666666,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 0,
+            "provisional_cases": 5
+          },
+          "fact_duplicate_rate": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 0.7500000000000001,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "hit": {
+            "mean": null,
+            "lower": 0.9,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 9,
+            "provisional_cases": 10
+          },
+          "mrr": {
+            "mean": null,
+            "lower": 0.5900000000000001,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 5,
+            "provisional_cases": 10
+          },
+          "ndcg": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "unjudged_rate": {
+            "mean": 0.7500000000000001,
+            "lower": 0.7500000000000001,
+            "upper": 0.7500000000000001,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 10,
+            "provisional_cases": 0
+          },
+          "valid_path_hit": {
+            "mean": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "applicable_cases": 3,
+            "not_applicable_cases": 7,
+            "determined_cases": 3,
+            "provisional_cases": 3
+          }
+        }
+      },
+      "by_category": {
+        "company_comparison": {
+          "cases": 2,
+          "independent_fact_groups": 2,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 2,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 2,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 2,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": 0.5,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 2,
+              "provisional_cases": 2
+            },
+            "mrr": {
+              "mean": null,
+              "lower": 0.225,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "unjudged_rate": {
+              "mean": 0.8333333333333334,
+              "lower": 0.8333333333333334,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 2,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 2,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            }
+          }
+        },
+        "demand_transmission": {
+          "cases": 1,
+          "independent_fact_groups": 1,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 1,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": 0.6666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.6666666666666666,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "mrr": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "unjudged_rate": {
+              "mean": 0.6666666666666666,
+              "lower": 0.6666666666666666,
+              "upper": 0.6666666666666666,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            }
+          }
+        },
+        "insufficient_or_conflicting": {
+          "cases": 3,
+          "independent_fact_groups": 3,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 3,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": 0.3333333333333333,
+              "upper": 1.0,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 3
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": 0.5,
+              "upper": 1.0,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 3
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.2222222222222222,
+              "upper": 0.9444444444444445,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 3
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 3,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.2222222222222222,
+              "upper": 0.9444444444444445,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 3
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 3,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.7222222222222223,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 3
+            },
+            "hit": {
+              "mean": null,
+              "lower": 0.6666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 2,
+              "provisional_cases": 3
+            },
+            "mrr": {
+              "mean": null,
+              "lower": 0.6666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 2,
+              "provisional_cases": 3
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 3
+            },
+            "unjudged_rate": {
+              "mean": 0.7222222222222223,
+              "lower": 0.7222222222222223,
+              "upper": 0.7222222222222223,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 3,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 3,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            }
+          }
+        },
+        "simple_numeric": {
+          "cases": 1,
+          "independent_fact_groups": 1,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 1,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.3333333333333333,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.3333333333333333,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": 0.6666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.6666666666666666,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "mrr": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "unjudged_rate": {
+              "mean": 0.6666666666666666,
+              "lower": 0.6666666666666666,
+              "upper": 0.6666666666666666,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            }
+          }
+        },
+        "three_hop": {
+          "cases": 1,
+          "independent_fact_groups": 1,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 1,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": 0.8,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.3333333333333333,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.3333333333333333,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.6666666666666666,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "mrr": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "unjudged_rate": {
+              "mean": 0.6666666666666666,
+              "lower": 0.6666666666666666,
+              "upper": 0.6666666666666666,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            }
+          }
+        },
+        "two_hop": {
+          "cases": 2,
+          "independent_fact_groups": 2,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 2,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 2,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 2,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": 0.7083333333333333,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 2,
+              "provisional_cases": 2
+            },
+            "mrr": {
+              "mean": null,
+              "lower": 0.225,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "unjudged_rate": {
+              "mean": 0.8333333333333334,
+              "lower": 0.8333333333333334,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 2,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 2,
+              "provisional_cases": 2
+            }
+          }
+        }
+      },
+      "candidate_quality_at20": {
+        "cases": 10,
+        "independent_fact_groups": 4,
+        "failed_cases": 0,
+        "invalid_cases": 0,
+        "provisional_cases": 10,
+        "metrics": {
+          "answerable_part_complete_evidence": {
+            "mean": null,
+            "lower": 0.6,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 3,
+            "provisional_cases": 5
+          },
+          "answerable_part_evidence_recall": {
+            "mean": null,
+            "lower": 0.75,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 3,
+            "provisional_cases": 5
+          },
+          "broad_precision": {
+            "mean": null,
+            "lower": 0.1,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "complete_evidence": {
+            "mean": null,
+            "lower": 0.8,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 4,
+            "provisional_cases": 5
+          },
+          "direct_precision": {
+            "mean": null,
+            "lower": 0.1,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "evidence_recall": {
+            "mean": null,
+            "lower": 0.9333333333333332,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 4,
+            "provisional_cases": 5
+          },
+          "fact_duplicate_rate": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 0.9,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "hit": {
+            "mean": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 10,
+            "provisional_cases": 10
+          },
+          "mrr": {
+            "mean": null,
+            "lower": 0.6025,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 5,
+            "provisional_cases": 10
+          },
+          "ndcg": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "unjudged_rate": {
+            "mean": 0.9,
+            "lower": 0.9,
+            "upper": 0.9,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 10,
+            "provisional_cases": 0
+          },
+          "valid_path_hit": {
+            "mean": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "applicable_cases": 3,
+            "not_applicable_cases": 7,
+            "determined_cases": 3,
+            "provisional_cases": 3
+          }
+        }
+      },
+      "derived_quality_at3": {
+        "cases": 10,
+        "independent_fact_groups": 4,
+        "failed_cases": 0,
+        "invalid_cases": 0,
+        "provisional_cases": 10,
+        "metrics": {
+          "answerable_part_complete_evidence": {
+            "mean": null,
+            "lower": 0.2,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 1,
+            "provisional_cases": 5
+          },
+          "answerable_part_evidence_recall": {
+            "mean": null,
+            "lower": 0.5533333333333333,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 1,
+            "provisional_cases": 5
+          },
+          "broad_precision": {
+            "mean": null,
+            "lower": 0.2666666666666667,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 1,
+            "provisional_cases": 10
+          },
+          "complete_evidence": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 0,
+            "provisional_cases": 5
+          },
+          "direct_precision": {
+            "mean": null,
+            "lower": 0.2666666666666667,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 1,
+            "provisional_cases": 10
+          },
+          "evidence_recall": {
+            "mean": null,
+            "lower": 0.13333333333333333,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 0,
+            "provisional_cases": 5
+          },
+          "fact_duplicate_rate": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 0.7333333333333334,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 1,
+            "provisional_cases": 10
+          },
+          "hit": {
+            "mean": null,
+            "lower": 0.5,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 5,
+            "provisional_cases": 10
+          },
+          "mrr": {
+            "mean": null,
+            "lower": 0.5,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 5,
+            "provisional_cases": 10
+          },
+          "ndcg": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "unjudged_rate": {
+            "mean": 0.7333333333333334,
+            "lower": 0.7333333333333334,
+            "upper": 0.7333333333333334,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 10,
+            "provisional_cases": 0
+          },
+          "valid_path_hit": {
+            "mean": null,
+            "lower": 0.3333333333333333,
+            "upper": 1.0,
+            "applicable_cases": 3,
+            "not_applicable_cases": 7,
+            "determined_cases": 1,
+            "provisional_cases": 3
+          }
+        }
+      },
+      "resources": {
+        "median_retrieval_seconds": 0.16481504950024828,
+        "p95_retrieval_seconds": 0.1850350802500543,
+        "latency_samples": 10,
+        "p95_method": "linear interpolation; exploratory small sample",
+        "mean_context_bytes": 27774.3,
+        "mean_context_tokens_offline": 6328.8,
+        "H_truncations": 0,
+        "G_caps": 0
+      }
+    },
+    "HR_BVG": {
+      "quality": {
+        "cases": 4,
+        "independent_fact_groups": 4,
+        "failed_cases": 0,
+        "invalid_cases": 0,
+        "provisional_cases": 4,
+        "metrics": {
+          "answerable_part_complete_evidence": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 0,
+            "provisional_cases": 2
+          },
+          "answerable_part_evidence_recall": {
+            "mean": null,
+            "lower": 0.425,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 0,
+            "provisional_cases": 2
+          },
+          "broad_precision": {
+            "mean": null,
+            "lower": 0.125,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "complete_evidence": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 0,
+            "provisional_cases": 2
+          },
+          "direct_precision": {
+            "mean": null,
+            "lower": 0.125,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "evidence_recall": {
+            "mean": null,
+            "lower": 0.3333333333333333,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 0,
+            "provisional_cases": 2
+          },
+          "fact_duplicate_rate": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 0.8750000000000001,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "hit": {
+            "mean": null,
+            "lower": 0.75,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 3,
+            "provisional_cases": 4
+          },
+          "mrr": {
+            "mean": null,
+            "lower": 0.15000000000000002,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "ndcg": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "unjudged_rate": {
+            "mean": 0.8750000000000001,
+            "lower": 0.8750000000000001,
+            "upper": 0.8750000000000001,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 4,
+            "provisional_cases": 0
+          },
+          "valid_path_hit": {
+            "mean": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 2,
+            "provisional_cases": 2
+          }
+        }
+      },
+      "by_category": {
+        "company_comparison": {
+          "cases": 1,
+          "independent_fact_groups": 1,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 1,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "hit": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "mrr": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "unjudged_rate": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            }
+          }
+        },
+        "insufficient_or_conflicting": {
+          "cases": 1,
+          "independent_fact_groups": 1,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 1,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": 0.25,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "mrr": {
+              "mean": null,
+              "lower": 0.2,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "unjudged_rate": {
+              "mean": 0.8333333333333334,
+              "lower": 0.8333333333333334,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            }
+          }
+        },
+        "three_hop": {
+          "cases": 1,
+          "independent_fact_groups": 1,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 1,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": 0.6,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "mrr": {
+              "mean": null,
+              "lower": 0.2,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "unjudged_rate": {
+              "mean": 0.8333333333333334,
+              "lower": 0.8333333333333334,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            }
+          }
+        },
+        "two_hop": {
+          "cases": 1,
+          "independent_fact_groups": 1,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 1,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": 0.6666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "mrr": {
+              "mean": null,
+              "lower": 0.2,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "unjudged_rate": {
+              "mean": 0.8333333333333334,
+              "lower": 0.8333333333333334,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            }
+          }
+        }
+      },
+      "candidate_quality_at20": {
+        "cases": 4,
+        "independent_fact_groups": 4,
+        "failed_cases": 0,
+        "invalid_cases": 0,
+        "provisional_cases": 4,
+        "metrics": {
+          "answerable_part_complete_evidence": {
+            "mean": null,
+            "lower": 0.5,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 1,
+            "provisional_cases": 2
+          },
+          "answerable_part_evidence_recall": {
+            "mean": null,
+            "lower": 0.75,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 1,
+            "provisional_cases": 2
+          },
+          "broad_precision": {
+            "mean": null,
+            "lower": 0.11250000000000002,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "complete_evidence": {
+            "mean": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 2,
+            "provisional_cases": 2
+          },
+          "direct_precision": {
+            "mean": null,
+            "lower": 0.11250000000000002,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "evidence_recall": {
+            "mean": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 2,
+            "provisional_cases": 2
+          },
+          "fact_duplicate_rate": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 0.8875000000000001,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "hit": {
+            "mean": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 4,
+            "provisional_cases": 4
+          },
+          "mrr": {
+            "mean": null,
+            "lower": 0.1643939393939394,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "ndcg": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "unjudged_rate": {
+            "mean": 0.8875000000000001,
+            "lower": 0.8875000000000001,
+            "upper": 0.8875000000000001,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 4,
+            "provisional_cases": 0
+          },
+          "valid_path_hit": {
+            "mean": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 2,
+            "provisional_cases": 2
+          }
+        }
+      },
+      "derived_quality_at3": {
+        "cases": 4,
+        "independent_fact_groups": 4,
+        "failed_cases": 0,
+        "invalid_cases": 0,
+        "provisional_cases": 4,
+        "metrics": {
+          "answerable_part_complete_evidence": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 0,
+            "provisional_cases": 2
+          },
+          "answerable_part_evidence_recall": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 0,
+            "provisional_cases": 2
+          },
+          "broad_precision": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "complete_evidence": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 0,
+            "provisional_cases": 2
+          },
+          "direct_precision": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "evidence_recall": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 0,
+            "provisional_cases": 2
+          },
+          "fact_duplicate_rate": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "hit": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "mrr": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "ndcg": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "unjudged_rate": {
+            "mean": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 4,
+            "provisional_cases": 0
+          },
+          "valid_path_hit": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 0,
+            "provisional_cases": 2
+          }
+        }
+      },
+      "resources": {
+        "median_retrieval_seconds": 0.2160859445002643,
+        "p95_retrieval_seconds": 0.24022685124973578,
+        "latency_samples": 4,
+        "p95_method": "linear interpolation; exploratory small sample",
+        "mean_context_bytes": 26294.5,
+        "mean_context_tokens_offline": 6240.75,
+        "H_truncations": 0,
+        "G_caps": 2
+      }
+    },
+    "HR_BVH": {
+      "quality": {
+        "cases": 4,
+        "independent_fact_groups": 4,
+        "failed_cases": 0,
+        "invalid_cases": 0,
+        "provisional_cases": 4,
+        "metrics": {
+          "answerable_part_complete_evidence": {
+            "mean": null,
+            "lower": 0.5,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 1,
+            "provisional_cases": 2
+          },
+          "answerable_part_evidence_recall": {
+            "mean": null,
+            "lower": 0.5,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 1,
+            "provisional_cases": 2
+          },
+          "broad_precision": {
+            "mean": null,
+            "lower": 0.25,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "complete_evidence": {
+            "mean": null,
+            "lower": 0.5,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 1,
+            "provisional_cases": 2
+          },
+          "direct_precision": {
+            "mean": null,
+            "lower": 0.25,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "evidence_recall": {
+            "mean": null,
+            "lower": 0.8333333333333333,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 1,
+            "provisional_cases": 2
+          },
+          "fact_duplicate_rate": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 0.75,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "hit": {
+            "mean": null,
+            "lower": 0.75,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 3,
+            "provisional_cases": 4
+          },
+          "mrr": {
+            "mean": null,
+            "lower": 0.35,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 1,
+            "provisional_cases": 4
+          },
+          "ndcg": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "unjudged_rate": {
+            "mean": 0.75,
+            "lower": 0.75,
+            "upper": 0.75,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 4,
+            "provisional_cases": 0
+          },
+          "valid_path_hit": {
+            "mean": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 2,
+            "provisional_cases": 2
+          }
+        }
+      },
+      "by_category": {
+        "company_comparison": {
+          "cases": 1,
+          "independent_fact_groups": 1,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 1,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.3333333333333333,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "complete_evidence": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.3333333333333333,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "evidence_recall": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.6666666666666666,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "mrr": {
+              "mean": null,
+              "lower": 0.2,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "unjudged_rate": {
+              "mean": 0.6666666666666666,
+              "lower": 0.6666666666666666,
+              "upper": 0.6666666666666666,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            }
+          }
+        },
+        "insufficient_or_conflicting": {
+          "cases": 1,
+          "independent_fact_groups": 1,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 1,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "hit": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "mrr": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "unjudged_rate": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            }
+          }
+        },
+        "three_hop": {
+          "cases": 1,
+          "independent_fact_groups": 1,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 1,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "answerable_part_evidence_recall": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.5,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.5,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.5,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "mrr": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "unjudged_rate": {
+              "mean": 0.5,
+              "lower": 0.5,
+              "upper": 0.5,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            }
+          }
+        },
+        "two_hop": {
+          "cases": 1,
+          "independent_fact_groups": 1,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 1,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": 0.6666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "mrr": {
+              "mean": null,
+              "lower": 0.2,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "unjudged_rate": {
+              "mean": 0.8333333333333334,
+              "lower": 0.8333333333333334,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            }
+          }
+        }
+      },
+      "candidate_quality_at20": {
+        "cases": 4,
+        "independent_fact_groups": 4,
+        "failed_cases": 0,
+        "invalid_cases": 0,
+        "provisional_cases": 4,
+        "metrics": {
+          "answerable_part_complete_evidence": {
+            "mean": null,
+            "lower": 0.5,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 1,
+            "provisional_cases": 2
+          },
+          "answerable_part_evidence_recall": {
+            "mean": null,
+            "lower": 0.625,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 1,
+            "provisional_cases": 2
+          },
+          "broad_precision": {
+            "mean": null,
+            "lower": 0.1,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "complete_evidence": {
+            "mean": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 2,
+            "provisional_cases": 2
+          },
+          "direct_precision": {
+            "mean": null,
+            "lower": 0.1,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "evidence_recall": {
+            "mean": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 2,
+            "provisional_cases": 2
+          },
+          "fact_duplicate_rate": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 0.9,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "hit": {
+            "mean": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 4,
+            "provisional_cases": 4
+          },
+          "mrr": {
+            "mean": null,
+            "lower": 0.38125,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 1,
+            "provisional_cases": 4
+          },
+          "ndcg": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "unjudged_rate": {
+            "mean": 0.9,
+            "lower": 0.9,
+            "upper": 0.9,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 4,
+            "provisional_cases": 0
+          },
+          "valid_path_hit": {
+            "mean": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 2,
+            "provisional_cases": 2
+          }
+        }
+      },
+      "derived_quality_at3": {
+        "cases": 4,
+        "independent_fact_groups": 4,
+        "failed_cases": 0,
+        "invalid_cases": 0,
+        "provisional_cases": 4,
+        "metrics": {
+          "answerable_part_complete_evidence": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 0,
+            "provisional_cases": 2
+          },
+          "answerable_part_evidence_recall": {
+            "mean": null,
+            "lower": 0.4,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 0,
+            "provisional_cases": 2
+          },
+          "broad_precision": {
+            "mean": null,
+            "lower": 0.16666666666666666,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "complete_evidence": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 0,
+            "provisional_cases": 2
+          },
+          "direct_precision": {
+            "mean": null,
+            "lower": 0.16666666666666666,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "evidence_recall": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 0,
+            "provisional_cases": 2
+          },
+          "fact_duplicate_rate": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 0.8333333333333334,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "hit": {
+            "mean": null,
+            "lower": 0.25,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 1,
+            "provisional_cases": 4
+          },
+          "mrr": {
+            "mean": null,
+            "lower": 0.25,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 1,
+            "provisional_cases": 4
+          },
+          "ndcg": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "unjudged_rate": {
+            "mean": 0.8333333333333334,
+            "lower": 0.8333333333333334,
+            "upper": 0.8333333333333334,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 4,
+            "provisional_cases": 0
+          },
+          "valid_path_hit": {
+            "mean": null,
+            "lower": 0.5,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 1,
+            "provisional_cases": 2
+          }
+        }
+      },
+      "resources": {
+        "median_retrieval_seconds": 6.7820012329993915,
+        "p95_retrieval_seconds": 11.076590191748892,
+        "latency_samples": 4,
+        "p95_method": "linear interpolation; exploratory small sample",
+        "mean_context_bytes": 27929.5,
+        "mean_context_tokens_offline": 6506,
+        "H_truncations": 0,
+        "G_caps": 0
+      }
+    },
+    "HR_FULL": {
+      "quality": {
+        "cases": 4,
+        "independent_fact_groups": 4,
+        "failed_cases": 0,
+        "invalid_cases": 0,
+        "provisional_cases": 4,
+        "metrics": {
+          "answerable_part_complete_evidence": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 0,
+            "provisional_cases": 2
+          },
+          "answerable_part_evidence_recall": {
+            "mean": null,
+            "lower": 0.425,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 0,
+            "provisional_cases": 2
+          },
+          "broad_precision": {
+            "mean": null,
+            "lower": 0.125,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "complete_evidence": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 0,
+            "provisional_cases": 2
+          },
+          "direct_precision": {
+            "mean": null,
+            "lower": 0.125,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "evidence_recall": {
+            "mean": null,
+            "lower": 0.3333333333333333,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 0,
+            "provisional_cases": 2
+          },
+          "fact_duplicate_rate": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 0.8750000000000001,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "hit": {
+            "mean": null,
+            "lower": 0.75,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 3,
+            "provisional_cases": 4
+          },
+          "mrr": {
+            "mean": null,
+            "lower": 0.175,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "ndcg": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "unjudged_rate": {
+            "mean": 0.8750000000000001,
+            "lower": 0.8750000000000001,
+            "upper": 0.8750000000000001,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 4,
+            "provisional_cases": 0
+          },
+          "valid_path_hit": {
+            "mean": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 2,
+            "provisional_cases": 2
+          }
+        }
+      },
+      "by_category": {
+        "company_comparison": {
+          "cases": 1,
+          "independent_fact_groups": 1,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 1,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "hit": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "mrr": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "unjudged_rate": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            }
+          }
+        },
+        "insufficient_or_conflicting": {
+          "cases": 1,
+          "independent_fact_groups": 1,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 1,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": 0.25,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "mrr": {
+              "mean": null,
+              "lower": 0.3333333333333333,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "unjudged_rate": {
+              "mean": 0.8333333333333334,
+              "lower": 0.8333333333333334,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            }
+          }
+        },
+        "three_hop": {
+          "cases": 1,
+          "independent_fact_groups": 1,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 1,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": 0.6,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "mrr": {
+              "mean": null,
+              "lower": 0.2,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "unjudged_rate": {
+              "mean": 0.8333333333333334,
+              "lower": 0.8333333333333334,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            }
+          }
+        },
+        "two_hop": {
+          "cases": 1,
+          "independent_fact_groups": 1,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 1,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": 0.6666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "mrr": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "unjudged_rate": {
+              "mean": 0.8333333333333334,
+              "lower": 0.8333333333333334,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            }
+          }
+        }
+      },
+      "candidate_quality_at20": {
+        "cases": 4,
+        "independent_fact_groups": 4,
+        "failed_cases": 0,
+        "invalid_cases": 0,
+        "provisional_cases": 4,
+        "metrics": {
+          "answerable_part_complete_evidence": {
+            "mean": null,
+            "lower": 0.5,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 1,
+            "provisional_cases": 2
+          },
+          "answerable_part_evidence_recall": {
+            "mean": null,
+            "lower": 0.75,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 1,
+            "provisional_cases": 2
+          },
+          "broad_precision": {
+            "mean": null,
+            "lower": 0.11250000000000002,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "complete_evidence": {
+            "mean": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 2,
+            "provisional_cases": 2
+          },
+          "direct_precision": {
+            "mean": null,
+            "lower": 0.11250000000000002,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "evidence_recall": {
+            "mean": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 2,
+            "provisional_cases": 2
+          },
+          "fact_duplicate_rate": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 0.8875000000000001,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "hit": {
+            "mean": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 4,
+            "provisional_cases": 4
+          },
+          "mrr": {
+            "mean": null,
+            "lower": 0.2,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "ndcg": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "unjudged_rate": {
+            "mean": 0.8875000000000001,
+            "lower": 0.8875000000000001,
+            "upper": 0.8875000000000001,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 4,
+            "provisional_cases": 0
+          },
+          "valid_path_hit": {
+            "mean": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 2,
+            "provisional_cases": 2
+          }
+        }
+      },
+      "derived_quality_at3": {
+        "cases": 4,
+        "independent_fact_groups": 4,
+        "failed_cases": 0,
+        "invalid_cases": 0,
+        "provisional_cases": 4,
+        "metrics": {
+          "answerable_part_complete_evidence": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 0,
+            "provisional_cases": 2
+          },
+          "answerable_part_evidence_recall": {
+            "mean": null,
+            "lower": 0.125,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 0,
+            "provisional_cases": 2
+          },
+          "broad_precision": {
+            "mean": null,
+            "lower": 0.08333333333333333,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "complete_evidence": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 0,
+            "provisional_cases": 2
+          },
+          "direct_precision": {
+            "mean": null,
+            "lower": 0.08333333333333333,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "evidence_recall": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 0,
+            "provisional_cases": 2
+          },
+          "fact_duplicate_rate": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 0.9166666666666666,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "hit": {
+            "mean": null,
+            "lower": 0.25,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 1,
+            "provisional_cases": 4
+          },
+          "mrr": {
+            "mean": null,
+            "lower": 0.08333333333333333,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "ndcg": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 4
+          },
+          "unjudged_rate": {
+            "mean": 0.9166666666666666,
+            "lower": 0.9166666666666666,
+            "upper": 0.9166666666666666,
+            "applicable_cases": 4,
+            "not_applicable_cases": 0,
+            "determined_cases": 4,
+            "provisional_cases": 0
+          },
+          "valid_path_hit": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 2,
+            "not_applicable_cases": 2,
+            "determined_cases": 0,
+            "provisional_cases": 2
+          }
+        }
+      },
+      "resources": {
+        "median_retrieval_seconds": 4.8612073285003135,
+        "p95_retrieval_seconds": 8.045882639000228,
+        "latency_samples": 4,
+        "p95_method": "linear interpolation; exploratory small sample",
+        "mean_context_bytes": 26776,
+        "mean_context_tokens_offline": 6378.25,
+        "H_truncations": 0,
+        "G_caps": 2
+      }
+    },
+    "HR_V": {
+      "quality": {
+        "cases": 10,
+        "independent_fact_groups": 4,
+        "failed_cases": 0,
+        "invalid_cases": 0,
+        "provisional_cases": 10,
+        "metrics": {
+          "answerable_part_complete_evidence": {
+            "mean": null,
+            "lower": 0.2,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 1,
+            "provisional_cases": 5
+          },
+          "answerable_part_evidence_recall": {
+            "mean": null,
+            "lower": 0.5933333333333334,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 1,
+            "provisional_cases": 5
+          },
+          "broad_precision": {
+            "mean": null,
+            "lower": 0.18333333333333332,
+            "upper": 0.9666666666666668,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "complete_evidence": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 0,
+            "provisional_cases": 5
+          },
+          "direct_precision": {
+            "mean": null,
+            "lower": 0.18333333333333332,
+            "upper": 0.9666666666666668,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "evidence_recall": {
+            "mean": null,
+            "lower": 0.3666666666666666,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 0,
+            "provisional_cases": 5
+          },
+          "fact_duplicate_rate": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 0.7833333333333334,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "hit": {
+            "mean": null,
+            "lower": 0.7,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 7,
+            "provisional_cases": 10
+          },
+          "mrr": {
+            "mean": null,
+            "lower": 0.4366666666666667,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 3,
+            "provisional_cases": 10
+          },
+          "ndcg": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "unjudged_rate": {
+            "mean": 0.7833333333333334,
+            "lower": 0.7833333333333334,
+            "upper": 0.7833333333333334,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 10,
+            "provisional_cases": 0
+          },
+          "valid_path_hit": {
+            "mean": null,
+            "lower": 0.6666666666666666,
+            "upper": 1.0,
+            "applicable_cases": 3,
+            "not_applicable_cases": 7,
+            "determined_cases": 2,
+            "provisional_cases": 3
+          }
+        }
+      },
+      "by_category": {
+        "company_comparison": {
+          "cases": 2,
+          "independent_fact_groups": 2,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 2,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 2,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 2,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.08333333333333333,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.08333333333333333,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": 0.25,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.9166666666666667,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "hit": {
+              "mean": null,
+              "lower": 0.5,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 2
+            },
+            "mrr": {
+              "mean": null,
+              "lower": 0.08333333333333333,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "unjudged_rate": {
+              "mean": 0.9166666666666667,
+              "lower": 0.9166666666666667,
+              "upper": 0.9166666666666667,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 2,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 2,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            }
+          }
+        },
+        "demand_transmission": {
+          "cases": 1,
+          "independent_fact_groups": 1,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 1,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": 0.6666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.16666666666666666,
+              "upper": 0.8333333333333334,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.6666666666666666,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "mrr": {
+              "mean": null,
+              "lower": 0.5,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "unjudged_rate": {
+              "mean": 0.6666666666666666,
+              "lower": 0.6666666666666666,
+              "upper": 0.6666666666666666,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            }
+          }
+        },
+        "insufficient_or_conflicting": {
+          "cases": 3,
+          "independent_fact_groups": 3,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 3,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": 0.3333333333333333,
+              "upper": 1.0,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 3
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": 0.5,
+              "upper": 1.0,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 3
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.2222222222222222,
+              "upper": 0.9444444444444445,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 3
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 3,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.2222222222222222,
+              "upper": 0.9444444444444445,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 3
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 3,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.7222222222222223,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 3
+            },
+            "hit": {
+              "mean": null,
+              "lower": 0.6666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 2,
+              "provisional_cases": 3
+            },
+            "mrr": {
+              "mean": null,
+              "lower": 0.5,
+              "upper": 1.0,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 3
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 3
+            },
+            "unjudged_rate": {
+              "mean": 0.7222222222222223,
+              "lower": 0.7222222222222223,
+              "upper": 0.7222222222222223,
+              "applicable_cases": 3,
+              "not_applicable_cases": 0,
+              "determined_cases": 3,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 3,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            }
+          }
+        },
+        "simple_numeric": {
+          "cases": 1,
+          "independent_fact_groups": 1,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 1,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.3333333333333333,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.3333333333333333,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": 0.6666666666666666,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.6666666666666666,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "mrr": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "unjudged_rate": {
+              "mean": 0.6666666666666666,
+              "lower": 0.6666666666666666,
+              "upper": 0.6666666666666666,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            }
+          }
+        },
+        "three_hop": {
+          "cases": 1,
+          "independent_fact_groups": 1,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 1,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": 0.8,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.3333333333333333,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.3333333333333333,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 1,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.6666666666666666,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "mrr": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 1
+            },
+            "unjudged_rate": {
+              "mean": 0.6666666666666666,
+              "lower": 0.6666666666666666,
+              "upper": 0.6666666666666666,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "applicable_cases": 1,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 1
+            }
+          }
+        },
+        "two_hop": {
+          "cases": 2,
+          "independent_fact_groups": 2,
+          "failed_cases": 0,
+          "invalid_cases": 0,
+          "provisional_cases": 2,
+          "metrics": {
+            "answerable_part_complete_evidence": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 2,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "answerable_part_evidence_recall": {
+              "mean": null,
+              "lower": null,
+              "upper": null,
+              "applicable_cases": 0,
+              "not_applicable_cases": 2,
+              "determined_cases": 0,
+              "provisional_cases": 0
+            },
+            "broad_precision": {
+              "mean": null,
+              "lower": 0.08333333333333333,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "complete_evidence": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "direct_precision": {
+              "mean": null,
+              "lower": 0.08333333333333333,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "evidence_recall": {
+              "mean": null,
+              "lower": 0.3333333333333333,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "fact_duplicate_rate": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 0.9166666666666667,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "hit": {
+              "mean": null,
+              "lower": 0.5,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 2
+            },
+            "mrr": {
+              "mean": null,
+              "lower": 0.1,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "ndcg": {
+              "mean": null,
+              "lower": 0.0,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 0,
+              "provisional_cases": 2
+            },
+            "unjudged_rate": {
+              "mean": 0.9166666666666667,
+              "lower": 0.9166666666666667,
+              "upper": 0.9166666666666667,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 2,
+              "provisional_cases": 0
+            },
+            "valid_path_hit": {
+              "mean": null,
+              "lower": 0.5,
+              "upper": 1.0,
+              "applicable_cases": 2,
+              "not_applicable_cases": 0,
+              "determined_cases": 1,
+              "provisional_cases": 2
+            }
+          }
+        }
+      },
+      "candidate_quality_at20": {
+        "cases": 10,
+        "independent_fact_groups": 4,
+        "failed_cases": 0,
+        "invalid_cases": 0,
+        "provisional_cases": 10,
+        "metrics": {
+          "answerable_part_complete_evidence": {
+            "mean": null,
+            "lower": 0.6,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 3,
+            "provisional_cases": 5
+          },
+          "answerable_part_evidence_recall": {
+            "mean": null,
+            "lower": 0.7,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 3,
+            "provisional_cases": 5
+          },
+          "broad_precision": {
+            "mean": null,
+            "lower": 0.08499999999999999,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "complete_evidence": {
+            "mean": null,
+            "lower": 0.4,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 2,
+            "provisional_cases": 5
+          },
+          "direct_precision": {
+            "mean": null,
+            "lower": 0.08499999999999999,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "evidence_recall": {
+            "mean": null,
+            "lower": 0.7333333333333333,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 2,
+            "provisional_cases": 5
+          },
+          "fact_duplicate_rate": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 0.915,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "hit": {
+            "mean": null,
+            "lower": 0.9,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 9,
+            "provisional_cases": 10
+          },
+          "mrr": {
+            "mean": null,
+            "lower": 0.45055555555555565,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 3,
+            "provisional_cases": 10
+          },
+          "ndcg": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "unjudged_rate": {
+            "mean": 0.915,
+            "lower": 0.915,
+            "upper": 0.915,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 10,
+            "provisional_cases": 0
+          },
+          "valid_path_hit": {
+            "mean": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "applicable_cases": 3,
+            "not_applicable_cases": 7,
+            "determined_cases": 3,
+            "provisional_cases": 3
+          }
+        }
+      },
+      "derived_quality_at3": {
+        "cases": 10,
+        "independent_fact_groups": 4,
+        "failed_cases": 0,
+        "invalid_cases": 0,
+        "provisional_cases": 10,
+        "metrics": {
+          "answerable_part_complete_evidence": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 0,
+            "provisional_cases": 5
+          },
+          "answerable_part_evidence_recall": {
+            "mean": null,
+            "lower": 0.48666666666666664,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 0,
+            "provisional_cases": 5
+          },
+          "broad_precision": {
+            "mean": null,
+            "lower": 0.19999999999999998,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "complete_evidence": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 0,
+            "provisional_cases": 5
+          },
+          "direct_precision": {
+            "mean": null,
+            "lower": 0.19999999999999998,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "evidence_recall": {
+            "mean": null,
+            "lower": 0.06666666666666667,
+            "upper": 1.0,
+            "applicable_cases": 5,
+            "not_applicable_cases": 5,
+            "determined_cases": 0,
+            "provisional_cases": 5
+          },
+          "fact_duplicate_rate": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 0.8,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "hit": {
+            "mean": null,
+            "lower": 0.5,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 5,
+            "provisional_cases": 10
+          },
+          "mrr": {
+            "mean": null,
+            "lower": 0.4,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 3,
+            "provisional_cases": 10
+          },
+          "ndcg": {
+            "mean": null,
+            "lower": 0.0,
+            "upper": 1.0,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 0,
+            "provisional_cases": 10
+          },
+          "unjudged_rate": {
+            "mean": 0.8,
+            "lower": 0.8,
+            "upper": 0.8,
+            "applicable_cases": 10,
+            "not_applicable_cases": 0,
+            "determined_cases": 10,
+            "provisional_cases": 0
+          },
+          "valid_path_hit": {
+            "mean": null,
+            "lower": 0.3333333333333333,
+            "upper": 1.0,
+            "applicable_cases": 3,
+            "not_applicable_cases": 7,
+            "determined_cases": 1,
+            "provisional_cases": 3
+          }
+        }
+      },
+      "resources": {
+        "median_retrieval_seconds": 0.023699084999861952,
+        "p95_retrieval_seconds": 0.8913603420989586,
+        "latency_samples": 10,
+        "p95_method": "linear interpolation; exploratory small sample",
+        "mean_context_bytes": 26661.5,
+        "mean_context_tokens_offline": 6043.9,
+        "H_truncations": 0,
+        "G_caps": 0
+      }
+    }
+  },
+  "cost": {
+    "chat_attempts": 8,
+    "finished_attempts": 8,
+    "usage_prompt_tokens": 862,
+    "usage_completion_tokens": 1884,
+    "estimated_peak_uncached_usd": 0.00859848,
+    "conservative_reserved_usd": 0.03287856,
+    "actual_billed_usd": null,
+    "usage_missing_attempts": 0,
+    "stage_cap_usd": 1.0,
+    "report_threshold_usd": 0.1
+  },
+  "scheduled_tasks": 42,
+  "status_counts": {
+    "ok": 42
+  },
+  "review_queue": {
+    "final_k_unknown_query_page_pairs": 93,
+    "all_candidate_unknown_query_page_pairs": 348,
+    "human_new_reviews": 0
+  },
+  "formal_test": false,
+  "answer_generation": false
+}

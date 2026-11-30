@@ -30,6 +30,15 @@ from aika.professional_qa import EvidenceCard
 from aika.question_planner import heuristic_plan_question
 
 
+def test_answer_without_citations_cannot_receive_full_verification():
+    plan = heuristic_plan_question("英维克有哪些液冷产品？")
+    evidence = [EvidenceCard("E1", "rag", "原文", "英维克提供液冷产品。", company="英维克")]
+    verification = verify_answer_support("英维克提供液冷产品。", plan, evidence, evidence, question=plan.question)
+    assert verification["status"] != "pass"
+    assert verification["checks"]["citation_validity"]["no_citations"]
+    assert any("未标注证据引用" in gap["gap"] for gap in verification["evidence_gaps"])
+
+
 def card(
     citation_id: str,
     *,
