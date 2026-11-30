@@ -1,0 +1,38 @@
+{
+  "case_id": "HR01-07",
+  "judgment_basis": "model_assisted_unconfirmed",
+  "input_sha256": "010f1f5c2699e6910fe979630d82a7940992095473e4cfc36937100174e01656",
+  "private_page_map": {
+    "p01": "hr03_page_f53d17222b8262999ae59846a4deff60ca40af0a29aae5efb368f113ff3e1dbf",
+    "p02": "hr03_page_43ef60cf10e1225210bcd6ab51f33070f1c3a175580f6c319bd9694a86ddcde7",
+    "p03": "hr03_page_3d06702cbdb320ac407385ad30818991c66951de9ab8c3981cfd6b31754693e9",
+    "p04": "hr03_page_37a6a25d832cf5a3e9b18f8003c2d98b8a2b9efecb0f0c432531e237b12beeb7",
+    "p05": "hr03_page_e0798d89ba22b562719be9b9eac36d90b215f02db182f0af23f540a1178f2105",
+    "p06": "hr03_page_f62b90cdf2ddac48cd93cec706f842e111fd298aa89af05715258816233cfbc5",
+    "p07": "hr03_page_395b8908f665d1b2fcc16d5be6fe1e98f851a3f7b8fa1d6283084ee3b835296c",
+    "p08": "hr03_page_5e799c6c5a9ed3e4fa99e211eb8f636ab6f1d7dfd99b7eeeb4d1294ca13351bc",
+    "p09": "hr03_page_afd8c02e46d721423ac177a45b2cf96fb234f5f669f160db6a553c656a6f7e6b",
+    "p10": "hr03_page_72e0957721a41f9728423148df1620837c230ce694fe421d5b9a4b999138e66b",
+    "p11": "hr03_page_c8d948188825c197b76f0c1208822efe7dea294c18c2d5a8d1028abfa9501448",
+    "p12": "hr03_page_81b311e019bf3bf1861daa1854b7f6d124832402352b73d2bc9899141be2d34e"
+  },
+  "raw_content": "{\n  \"judgments\": [\n    {\n      \"id\": \"p01\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无光通信收发模块营收毛利率数据\"\n    },\n    {\n      \"id\": \"p02\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"仅释义，无相关财务数据\"\n    },\n    {\n      \"id\": \"p03\",\n      \"grade\": 2,\n      \"matches\": [\n        {\n          \"anchor_id\": \"E18\",\n          \"quotes\": [\n            \"光通信收发模\\n            37,456,518,745.90   21,497,622,345.11            42.61%            63.67%          43.74%        7.96%\"\n          ]\n        }\n      ],\n      \"contradiction\": false,\n      \"reason\": \"直接支持E18锚点\"\n    },\n    {\n      \"id\": \"p04\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无光通信收发模块营收毛利率数据\"\n    },\n    {\n      \"id\": \"p05\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无光通信收发模块营收毛利率数据\"\n    },\n    {\n      \"id\": \"p06\",\n      \"grade\": 2,\n      \"matches\": [\n        {\n          \"anchor_id\": \"E18\",\n          \"quotes\": [\n            \"光通\\n信收      2,806   2,376   2,109                                     2,088    1,536    1,459\\n                                37,456,518,745.90   42.61%                                  22,885,756,727.93   34.65%\\n发模      万只      万只      万只                                        万只       万只       万只\\n块\"\n          ]\n        }\n      ],\n      \"contradiction\": false,\n      \"reason\": \"直接支持E18锚点\"\n    },\n    {\n      \"id\": \"p07\",\n      \"grade\": 2,\n      \"matches\": [\n        {\n          \"anchor_id\": \"E23\",\n          \"quotes\": [\n            \"光通信收发模块     37,456,518,745.90          97.95%    22,885,756,727.93            95.91%           63.67%\"\n          ]\n        }\n      ],\n      \"contradiction\": false,\n      \"reason\": \"直接支持E23锚点\"\n    },\n    {\n      \"id\": \"p08\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无光通信收发模块营收毛利率数据\"\n    },\n    {\n      \"id\": \"p09\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无光通信收发模块营收毛利率数据\"\n    },\n    {\n      \"id\": \"p10\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"主体为新易盛，非中际旭创\"\n    },\n    {\n      \"id\": \"p11\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"无光通信收发模块营收毛利率数据\"\n    },\n    {\n      \"id\": \"p12\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"主体为新易盛，非中际旭创\"\n    }\n  ]\n}",
+  "metadata": {
+    "requested_model": "deepseek-v4-pro",
+    "actual_billed_usd": null,
+    "usage": {
+      "prompt_tokens": 9865,
+      "completion_tokens": 804,
+      "total_tokens": 10669,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 9609
+    },
+    "returned_model": "deepseek-v4-pro",
+    "finish_reason": "stop",
+    "status": "completed",
+    "estimated_usd": 0.01620564
+  }
+}

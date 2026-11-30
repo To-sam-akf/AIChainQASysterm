@@ -1,0 +1,39 @@
+{
+  "protocol_version": "hr02_v1",
+  "case_schema_validator": "aika/hybrid_eval/schema.py:validate_case",
+  "retrieval_scorer": "aika/hybrid_eval/scoring.py:score_retrieval",
+  "answer_scorer": "aika/hybrid_eval/scoring.py:score_answer",
+  "public_exporter": "aika/hybrid_eval/exports.py:public_tasks",
+  "review_exporter": "aika/hybrid_eval/exports.py:blind_review",
+  "formula_source": "docs/hybrid-retrieval-experiment-plan.md section 8",
+  "scope_values": [
+    "full",
+    "answerable_part",
+    "boundary_only"
+  ],
+  "metric_status_values": [
+    "scored",
+    "provisional",
+    "not_applicable"
+  ],
+  "mapping_status_values": [
+    "unbound",
+    "bound",
+    "fixture"
+  ],
+  "set_logic": {
+    "evidence_sets": "OR of AND anchor sets",
+    "sufficient_sets": "OR of AND unit sets",
+    "common_unit_ids": "must occur in every sufficient set"
+  },
+  "known_vs_unjudged": "grade0 known negative; absent judgment unknown, never zero",
+  "legacy_unchanged": [
+    "aika/eval/rag_dataset.py",
+    "aika/eval/rag_metrics.py",
+    "aika/eval/rag_runner.py"
+  ],
+  "human_assumption_policy": "HR01-09 CNY default excluded from original source unit credit",
+  "runtime_readiness": "source anchors available; actual historical/runtime chunk mappings unbound",
+  "primary_k": "not frozen in HR02",
+  "formal_experiment": "not run"
+}

@@ -1,0 +1,13 @@
+{
+  "endpoint": "https://api.deepseek.com/models",
+  "remote_http_requests": 1,
+  "model_tokens": 0,
+  "key_var": "LLM_API_KEY",
+  "key_persisted": false,
+  "http_status": 200,
+  "models": [
+    "deepseek-flash",
+    "deepseek-v4-pro"
+  ],
+  "status": "OK"
+}

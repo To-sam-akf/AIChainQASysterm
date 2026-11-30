@@ -1,0 +1,263 @@
+[
+  {
+    "report_id": "annual_000977_2025",
+    "path": "data/raw_pdfs/annual/浪潮信息_2025年报.pdf",
+    "actual_sha256": "a292147237341c5918930d25497ec4db92af13b3991b71ecddea2740886931b0",
+    "historical_sha256": "a292147237341c5918930d25497ec4db92af13b3991b71ecddea2740886931b0",
+    "pdfinfo": {
+      "argv": [
+        "pdfinfo",
+        "data/raw_pdfs/annual/浪潮信息_2025年报.pdf"
+      ],
+      "exit_code": 0,
+      "stdout": "Author:          Posty Jia (贾伟毅)\nCreator:         Microsoft® Word LTSC\nProducer:        Microsoft® Word LTSC\nCreationDate:    Fri Apr 10 19:32:18 2026 CST\nModDate:         Fri Apr 10 19:32:18 2026 CST\nCustom Metadata: no\nMetadata Stream: yes\nTagged:          yes\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           186\nEncrypted:       no\nPage size:       595.2 x 842.04 pts (A4)\nPage rot:        0\nFile size:       8440116 bytes\nOptimized:       no\nPDF version:     1.7\n",
+      "stderr": ""
+    },
+    "pdftotext": {
+      "argv": [
+        "pdftotext",
+        "-layout",
+        "-enc",
+        "UTF-8",
+        "data/raw_pdfs/annual/浪潮信息_2025年报.pdf",
+        "docs/hr01/rounds/r04/extracted/annual_000977_2025.layout.txt"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    "extracted_path": "docs/hr01/rounds/r04/extracted/annual_000977_2025.layout.txt",
+    "extracted_sha256": "39784bee12ada9fcff70153a9ea7935965f3aad700dda4760f3475dd2fe56fee"
+  },
+  {
+    "report_id": "annual_002837_2025",
+    "path": "data/raw_pdfs/annual/英维克_2025年报.pdf",
+    "actual_sha256": "2cbfc5dc8a60b01212b68d930fb06d0a25bd74563cd1942bd87161246c3a1472",
+    "historical_sha256": "2cbfc5dc8a60b01212b68d930fb06d0a25bd74563cd1942bd87161246c3a1472",
+    "pdfinfo": {
+      "argv": [
+        "pdfinfo",
+        "data/raw_pdfs/annual/英维克_2025年报.pdf"
+      ],
+      "exit_code": 0,
+      "stdout": "Author:          11040376\nCreator:         Microsoft® Word 2010\nProducer:        Microsoft® Word 2010\nCreationDate:    Mon Apr 20 15:45:23 2026 CST\nModDate:         Mon Apr 20 15:45:23 2026 CST\nCustom Metadata: no\nMetadata Stream: no\nTagged:          yes\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           196\nEncrypted:       no\nPage size:       595.2 x 842.04 pts (A4)\nPage rot:        0\nFile size:       5170591 bytes\nOptimized:       no\nPDF version:     1.5\n",
+      "stderr": ""
+    },
+    "pdftotext": {
+      "argv": [
+        "pdftotext",
+        "-layout",
+        "-enc",
+        "UTF-8",
+        "data/raw_pdfs/annual/英维克_2025年报.pdf",
+        "docs/hr01/rounds/r04/extracted/annual_002837_2025.layout.txt"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    "extracted_path": "docs/hr01/rounds/r04/extracted/annual_002837_2025.layout.txt",
+    "extracted_sha256": "6867931b90ad9b7f8b64faba4fd6f6b0a79d90738c1d345a809119d91cf6c488"
+  },
+  {
+    "report_id": "annual_300308_2025",
+    "path": "data/raw_pdfs/annual/中际旭创_2025年报.pdf",
+    "actual_sha256": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+    "historical_sha256": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+    "pdfinfo": {
+      "argv": [
+        "pdfinfo",
+        "data/raw_pdfs/annual/中际旭创_2025年报.pdf"
+      ],
+      "exit_code": 0,
+      "stdout": "Author:          WANGSH\nCreator:         Microsoft® Word 2016\nProducer:        Microsoft® Word 2016\nCreationDate:    Mon Mar 30 18:02:04 2026 CST\nModDate:         Mon Mar 30 18:02:04 2026 CST\nCustom Metadata: no\nMetadata Stream: no\nTagged:          yes\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           229\nEncrypted:       no\nPage size:       595.2 x 842.04 pts (A4)\nPage rot:        0\nFile size:       6150814 bytes\nOptimized:       no\nPDF version:     1.5\n",
+      "stderr": ""
+    },
+    "pdftotext": {
+      "argv": [
+        "pdftotext",
+        "-layout",
+        "-enc",
+        "UTF-8",
+        "data/raw_pdfs/annual/中际旭创_2025年报.pdf",
+        "docs/hr01/rounds/r04/extracted/annual_300308_2025.layout.txt"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    "extracted_path": "docs/hr01/rounds/r04/extracted/annual_300308_2025.layout.txt",
+    "extracted_sha256": "c1312fa6a16797210698c597fcef5f599bf552ac2803c2d5f96939efd2a19e6d"
+  },
+  {
+    "report_id": "annual_300476_2025",
+    "path": "data/raw_pdfs/annual/胜宏科技_2025年报.pdf",
+    "actual_sha256": "2d13d1746e8a6fda8960201f8d5dc759de19f650d2b5db4a5c8082d5df197099",
+    "historical_sha256": "2d13d1746e8a6fda8960201f8d5dc759de19f650d2b5db4a5c8082d5df197099",
+    "pdfinfo": {
+      "argv": [
+        "pdfinfo",
+        "data/raw_pdfs/annual/胜宏科技_2025年报.pdf"
+      ],
+      "exit_code": 0,
+      "stdout": "Title:           \nSubject:         \nKeywords:        \nAuthor:          ba35194\nCreator:         WPS 文字\nProducer:        \nCreationDate:    Thu Mar 12 19:18:24 2026 CST\nModDate:         Thu Mar 12 20:03:39 2026 CST\nCustom Metadata: yes\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           230\nEncrypted:       no\nPage size:       595.25 x 842 pts (A4)\nPage rot:        0\nFile size:       1841498 bytes\nOptimized:       no\nPDF version:     1.7\n",
+      "stderr": ""
+    },
+    "pdftotext": {
+      "argv": [
+        "pdftotext",
+        "-layout",
+        "-enc",
+        "UTF-8",
+        "data/raw_pdfs/annual/胜宏科技_2025年报.pdf",
+        "docs/hr01/rounds/r04/extracted/annual_300476_2025.layout.txt"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    "extracted_path": "docs/hr01/rounds/r04/extracted/annual_300476_2025.layout.txt",
+    "extracted_sha256": "861250476a41cb216109d53245f2701384c59ab18be1d771d3b449192ce8b533"
+  },
+  {
+    "report_id": "annual_300502_2025",
+    "path": "data/raw_pdfs/annual/新易盛_2025年报.pdf",
+    "actual_sha256": "3432905a431a8254c2274c2188269e94cfc5a69e92c7d34332a5a3a7da8b15b6",
+    "historical_sha256": "3432905a431a8254c2274c2188269e94cfc5a69e92c7d34332a5a3a7da8b15b6",
+    "pdfinfo": {
+      "argv": [
+        "pdfinfo",
+        "data/raw_pdfs/annual/新易盛_2025年报.pdf"
+      ],
+      "exit_code": 0,
+      "stdout": "Author:          mailer.zhou\nCreator:         Microsoft® Word 2016\nProducer:        Microsoft® Word 2016\nCreationDate:    Thu Apr 23 18:35:34 2026 CST\nModDate:         Thu Apr 23 18:35:34 2026 CST\nCustom Metadata: no\nMetadata Stream: no\nTagged:          yes\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           170\nEncrypted:       no\nPage size:       595.2 x 842.04 pts (A4)\nPage rot:        0\nFile size:       2902416 bytes\nOptimized:       no\nPDF version:     1.5\n",
+      "stderr": ""
+    },
+    "pdftotext": {
+      "argv": [
+        "pdftotext",
+        "-layout",
+        "-enc",
+        "UTF-8",
+        "data/raw_pdfs/annual/新易盛_2025年报.pdf",
+        "docs/hr01/rounds/r04/extracted/annual_300502_2025.layout.txt"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    "extracted_path": "docs/hr01/rounds/r04/extracted/annual_300502_2025.layout.txt",
+    "extracted_sha256": "24f542a7f66231b752a36c0c9414ee1c076d318eb953d441c0ec91d3fa5dfb81"
+  },
+  {
+    "report_id": "annual_301018_2025",
+    "path": "data/raw_pdfs/annual/申菱环境_2025年报.pdf",
+    "actual_sha256": "9f3e0616759471fab100a768b8cb67c7a6188d0287a5a5ab4c932596ac663e81",
+    "historical_sha256": "9f3e0616759471fab100a768b8cb67c7a6188d0287a5a5ab4c932596ac663e81",
+    "pdfinfo": {
+      "argv": [
+        "pdfinfo",
+        "data/raw_pdfs/annual/申菱环境_2025年报.pdf"
+      ],
+      "exit_code": 0,
+      "stdout": "Title:           \nSubject:         \nKeywords:        \nAuthor:          cw01\nCreator:         WPS Office\nProducer:        \nCreationDate:    Fri Apr 24 16:00:52 2026 CST\nModDate:         Fri Apr 24 16:00:52 2026 CST\nCustom Metadata: yes\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           175\nEncrypted:       no\nPage size:       595.25 x 842 pts (A4)\nPage rot:        0\nFile size:       1113271 bytes\nOptimized:       no\nPDF version:     1.7\n",
+      "stderr": ""
+    },
+    "pdftotext": {
+      "argv": [
+        "pdftotext",
+        "-layout",
+        "-enc",
+        "UTF-8",
+        "data/raw_pdfs/annual/申菱环境_2025年报.pdf",
+        "docs/hr01/rounds/r04/extracted/annual_301018_2025.layout.txt"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    "extracted_path": "docs/hr01/rounds/r04/extracted/annual_301018_2025.layout.txt",
+    "extracted_sha256": "0e4eab6339a830299c430ebf9dead7629553a65174f652fc6d534547ccefb8fb"
+  },
+  {
+    "report_id": "annual_600183_2025",
+    "path": "data/raw_pdfs/annual/生益科技_2025年报.pdf",
+    "actual_sha256": "cf39d9c7014358ef47ff0e38d3ae91cb9827c22432309b501165eafa95f00435",
+    "historical_sha256": "cf39d9c7014358ef47ff0e38d3ae91cb9827c22432309b501165eafa95f00435",
+    "pdfinfo": {
+      "argv": [
+        "pdfinfo",
+        "data/raw_pdfs/annual/生益科技_2025年报.pdf"
+      ],
+      "exit_code": 0,
+      "stdout": "Title:           广东生益科技股份有限公司2025年年度报告\nSubject:         \nKeywords:        \nAuthor:          \nCreator:         WPS Office WWO_wpscloud_20260116152007-ff62b28dcd\nProducer:        \nCreationDate:    Fri Apr 24 21:15:28 2026 CST\nModDate:         Fri Apr 24 21:15:28 2026 CST\nCustom Metadata: yes\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           235\nEncrypted:       no\nPage size:       595.3 x 841.9 pts (A4)\nPage rot:        0\nFile size:       1799800 bytes\nOptimized:       no\nPDF version:     1.7\n",
+      "stderr": ""
+    },
+    "pdftotext": {
+      "argv": [
+        "pdftotext",
+        "-layout",
+        "-enc",
+        "UTF-8",
+        "data/raw_pdfs/annual/生益科技_2025年报.pdf",
+        "docs/hr01/rounds/r04/extracted/annual_600183_2025.layout.txt"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    "extracted_path": "docs/hr01/rounds/r04/extracted/annual_600183_2025.layout.txt",
+    "extracted_sha256": "ac89a5c81461b6dcce8b895f3898646e248f28a85b0c5104b9fe8d9d908c79f3"
+  },
+  {
+    "report_id": "annual_601138_2025",
+    "path": "data/raw_pdfs/annual/工业富联_2025年报.pdf",
+    "actual_sha256": "21939eda6d98778d2e5bf54cccf82f86d5dd7a127c2a86706bc78d075b19b567",
+    "historical_sha256": "21939eda6d98778d2e5bf54cccf82f86d5dd7a127c2a86706bc78d075b19b567",
+    "pdfinfo": {
+      "argv": [
+        "pdfinfo",
+        "data/raw_pdfs/annual/工业富联_2025年报.pdf"
+      ],
+      "exit_code": 0,
+      "stdout": "Title:           富士康工业互联网股份有限公司2025年年度报告\nSubject:         \nKeywords:        \nAuthor:          龍凱\nCreator:         WPS Office WWO_wpscloud_20251021145006-a76f7e5ab8\nProducer:        \nCreationDate:    Tue Mar 10 20:57:13 2026 CST\nModDate:         Tue Mar 10 20:57:13 2026 CST\nCustom Metadata: yes\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           270\nEncrypted:       no\nPage size:       595.3 x 841.9 pts (A4)\nPage rot:        0\nFile size:       1623666 bytes\nOptimized:       no\nPDF version:     1.7\n",
+      "stderr": ""
+    },
+    "pdftotext": {
+      "argv": [
+        "pdftotext",
+        "-layout",
+        "-enc",
+        "UTF-8",
+        "data/raw_pdfs/annual/工业富联_2025年报.pdf",
+        "docs/hr01/rounds/r04/extracted/annual_601138_2025.layout.txt"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    "extracted_path": "docs/hr01/rounds/r04/extracted/annual_601138_2025.layout.txt",
+    "extracted_sha256": "ef00ca1ec36f6403b0c38b0913347ed0d1c06dcf4c412d0829f41c2c4851a36d"
+  },
+  {
+    "report_id": "research_AP202605101822123797",
+    "path": "data/raw_pdfs/research/AI算力产业链研报_03_开源证券_20260510_北交所化工专题报告：AI算力散热革命-关注北交所液冷产业链，三祥科技_利.pdf",
+    "actual_sha256": "7ea5f3c5690041193bf1b46da7c5ad8b25457d3dd9cd1e639170e89b0c32ba35",
+    "historical_sha256": "7ea5f3c5690041193bf1b46da7c5ad8b25457d3dd9cd1e639170e89b0c32ba35",
+    "pdfinfo": {
+      "argv": [
+        "pdfinfo",
+        "data/raw_pdfs/research/AI算力产业链研报_03_开源证券_20260510_北交所化工专题报告：AI算力散热革命-关注北交所液冷产业链，三祥科技_利.pdf"
+      ],
+      "exit_code": 0,
+      "stdout": "Title:           开源证券-北交所化工专题报告：AI算力散热革命~关注北交所液冷产业链，三祥科技／利通科技／科隆新材等软管标的-260510.pdf\nSubject:         \nKeywords:        \nAuthor:          \nCreator:         \nProducer:        Aspose.PDF for .NET 19.1; modified using iTextSharp 5.2.1 (c) 1T3XT BVBA\nCreationDate:    \nModDate:         Sun May 10 15:43:30 2026 CST\nCustom Metadata: yes\nMetadata Stream: yes\nTagged:          yes\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           20\nEncrypted:       no\nPage size:       595.32 x 841.92 pts (A4)\nPage rot:        0\nFile size:       2318225 bytes\nOptimized:       no\nPDF version:     1.5\n",
+      "stderr": ""
+    },
+    "pdftotext": {
+      "argv": [
+        "pdftotext",
+        "-layout",
+        "-enc",
+        "UTF-8",
+        "data/raw_pdfs/research/AI算力产业链研报_03_开源证券_20260510_北交所化工专题报告：AI算力散热革命-关注北交所液冷产业链，三祥科技_利.pdf",
+        "docs/hr01/rounds/r04/extracted/research_AP202605101822123797.layout.txt"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    "extracted_path": "docs/hr01/rounds/r04/extracted/research_AP202605101822123797.layout.txt",
+    "extracted_sha256": "9be8c345d01cb37494abd4215376e672ebb6aa26da29fc17a8ec22542e5d249b"
+  }
+]

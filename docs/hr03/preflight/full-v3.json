@@ -1,0 +1,261 @@
+{
+  "runtime_version": "hr03_v1",
+  "run_id": "50c4ab06-d6fe-414b-86d1-f50539c8d722",
+  "request_id": "task_e1f3353536d77434669a4804",
+  "started_at_utc": "2026-11-30T05:30:59.304083+00:00",
+  "question": "依据截至2026-05-15发表的指定资料，标注来源并区分事实、推理和缺口。生益科技的覆铜板/粘结片如何连接到线路板环节？结合胜宏科技的业务说明，比较材料与PCB制造角色，并指出不能确认的公司间关系。",
+  "variant": "HR_FULL",
+  "enabled": [
+    "B",
+    "V",
+    "H",
+    "G"
+  ],
+  "budget": {
+    "final_k": 3,
+    "candidate_depth": 20,
+    "context_bytes": 12000,
+    "query_bytes": 4096,
+    "wall_seconds": 120,
+    "max_calls": 5,
+    "rrf_constant": 60
+  },
+  "status": "failed",
+  "calls": [
+    {
+      "channel": "B",
+      "query": "依据截至2026-05-15发表的指定资料，标注来源并区分事实、推理和缺口。生益科技的覆铜板/粘结片如何连接到线路板环节？结合胜宏科技的业务说明，比较材料与PCB制造角色，并指出不能确认的公司间关系。",
+      "query_sha256": "4d6ab9158179c95189b5e57d48c3abfc9300f5588b3960eccbd78fef5f6aaa74",
+      "status": "completed",
+      "provider": {
+        "class": "BM25"
+      },
+      "usage": null,
+      "raw_candidate_count": 20,
+      "candidates": [
+        {
+          "chunk_id": "hr03_page_9dd5f79cc79d731c43f00f0bd708912f22ef59565b906feb35a06dbbb7f6cdfb",
+          "score": 146.28615037858015
+        },
+        {
+          "chunk_id": "hr03_page_2ea751bfce0c4d18fdd711e040576691c40795774ef7d2098cb533f3b8587a52",
+          "score": 128.68784221148348
+        },
+        {
+          "chunk_id": "hr03_page_3ab40d03af2f9ff1a37e45ae5c5eb1943bd94e3bc0678153b23f7b9d880f745a",
+          "score": 124.42920420286819
+        },
+        {
+          "chunk_id": "hr03_page_f6cffc36026eb2904208e2b1db1bdbbb79b3650256ed6c4cd3833c30f968b29e",
+          "score": 123.9713557018863
+        },
+        {
+          "chunk_id": "hr03_page_b68c4586398665e6cd08619dffb0250a67d4cffedc65efb4498a5ad52cf82ea4",
+          "score": 119.93288503498283
+        },
+        {
+          "chunk_id": "hr03_page_a082b5c14157a780f00dd4f8c363f966a67b18e9d7aa8c7dea3987ea1c41e2e4",
+          "score": 118.05917302155929
+        },
+        {
+          "chunk_id": "hr03_page_979dda2bcf5f03d019bf0a2be344c1e90559de8b634b4938441cb1f9e5c34569",
+          "score": 117.2249160772976
+        },
+        {
+          "chunk_id": "hr03_page_ec9028aa9724981a345cce41013490ec251de4a89323eadc94706d87abac0a0d",
+          "score": 115.5709853695087
+        },
+        {
+          "chunk_id": "hr03_page_9faa6fbd0a86940235ca6db1b8efcd34f4ea36563c8d5afa0a5cad5984808a88",
+          "score": 111.79753611092048
+        },
+        {
+          "chunk_id": "hr03_page_569c3faf0bcece7aeb24fa54ac385b755a38f3e315a308c6dda1279ac280ff0d",
+          "score": 108.86723057118158
+        },
+        {
+          "chunk_id": "hr03_page_9c75135a0c7ea917db3e2a6715aeafa6158d8b8ba44664f106b1f49dc6cf9346",
+          "score": 103.25257897559658
+        },
+        {
+          "chunk_id": "hr03_page_31f829457d8d782cb973a27857a60193607cbd384d30921141c176a2ff0b0507",
+          "score": 102.68086371706244
+        },
+        {
+          "chunk_id": "hr03_page_8e89db9f2cfe116260c3ffa016c63ad833f1570b394108dad16e033589d3dae7",
+          "score": 100.71401672263138
+        },
+        {
+          "chunk_id": "hr03_page_05c80bd6fdacc991bd38fdbc25d2d3447b5898ae3c3aae1d812fdf6c1d5aa53d",
+          "score": 100.3229765727976
+        },
+        {
+          "chunk_id": "hr03_page_81b311e019bf3bf1861daa1854b7f6d124832402352b73d2bc9899141be2d34e",
+          "score": 100.30978796713984
+        },
+        {
+          "chunk_id": "hr03_page_b858c9ef240ffefd523bd8c9208de1fb570396e86965117ec476cdb4d5948c9c",
+          "score": 95.44681683073009
+        },
+        {
+          "chunk_id": "hr03_page_07b1d2d0b7c8bedc21a410b7fc682fc87a9d05b84fec445082220747260c08cf",
+          "score": 93.2516377576294
+        },
+        {
+          "chunk_id": "hr03_page_48d1d9bf24dc3759181c57bb8f739c9d7129ddd5c83667eebd29f7cb8c7fc27e",
+          "score": 92.33975972843113
+        },
+        {
+          "chunk_id": "hr03_page_4ac169b37a5534a30105dd4f0e1677d415b0ac6abb8e5b38e47908c8f9e71977",
+          "score": 91.11447947792111
+        },
+        {
+          "chunk_id": "hr03_page_f91237c56dcf927255a37dcfe3ce36bc5c1ebb3ee2b6f2f5f863e0d6f2b2507e",
+          "score": 91.05370000871494
+        }
+      ],
+      "elapsed_seconds": 0.10976239699994039
+    },
+    {
+      "channel": "V",
+      "query": "依据截至2026-05-15发表的指定资料，标注来源并区分事实、推理和缺口。生益科技的覆铜板/粘结片如何连接到线路板环节？结合胜宏科技的业务说明，比较材料与PCB制造角色，并指出不能确认的公司间关系。",
+      "query_sha256": "4d6ab9158179c95189b5e57d48c3abfc9300f5588b3960eccbd78fef5f6aaa74",
+      "status": "completed",
+      "provider": {
+        "class": "VectorSearch"
+      },
+      "usage": null,
+      "raw_candidate_count": 20,
+      "candidates": [
+        {
+          "chunk_id": "hr03_page_979dda2bcf5f03d019bf0a2be344c1e90559de8b634b4938441cb1f9e5c34569",
+          "score": 0.7352439165115356,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_9dd5f79cc79d731c43f00f0bd708912f22ef59565b906feb35a06dbbb7f6cdfb",
+          "score": 0.7105468511581421,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_390fb6f96df7d6a7cc7691497f835677ab04b78c8bf7e5505090bc73e9dae8fd",
+          "score": 0.7101764678955078,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_9306fca9ddc1e97df28e97d98592567022ed4d19b25d744d3bd8fd7d63839c0a",
+          "score": 0.7055996060371399,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_72d7292cddac7c717efae8a0ce70c0d90b150adcd5460d4ccb574977e9c7a72e",
+          "score": 0.7053900957107544,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_8e89db9f2cfe116260c3ffa016c63ad833f1570b394108dad16e033589d3dae7",
+          "score": 0.698067307472229,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_b68c4586398665e6cd08619dffb0250a67d4cffedc65efb4498a5ad52cf82ea4",
+          "score": 0.6916998624801636,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_33c2e14102315edf6bd52ec213315a9bf5d4d98a6ca8ff51de86093a14e51db3",
+          "score": 0.6817663908004761,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_9faa6fbd0a86940235ca6db1b8efcd34f4ea36563c8d5afa0a5cad5984808a88",
+          "score": 0.6813485026359558,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_daa6601ac13085f42abf445558f2dd2b8caabd8e6923fd5cf5015c5c0f8087d5",
+          "score": 0.680979311466217,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_38c314efa5d0fbccee5993e866552374badc925ce3402079ee62306155fe728a",
+          "score": 0.6786060333251953,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_2ea751bfce0c4d18fdd711e040576691c40795774ef7d2098cb533f3b8587a52",
+          "score": 0.6763042211532593,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_4803fab19e4efd03e1f764738c0e4c19611fb1e6dc6abc740c4904e2b11f785f",
+          "score": 0.6719715595245361,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_b858c9ef240ffefd523bd8c9208de1fb570396e86965117ec476cdb4d5948c9c",
+          "score": 0.6701078414916992,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_05c80bd6fdacc991bd38fdbc25d2d3447b5898ae3c3aae1d812fdf6c1d5aa53d",
+          "score": 0.667568027973175,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_4d528cb466175d35f4623f54bffb9a1650fe47d083658e283a1a6a5a56fb67ec",
+          "score": 0.6642774343490601,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_2c10611363a1cad49d80b50c548aa4ebfc44735dfc441fb29069672f8b21c5d6",
+          "score": 0.6623452305793762,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_f07b3e8b8dbc396da49aa5f98a36b648b41397c8c7bbb65219497b3245f1c646",
+          "score": 0.6620476245880127,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_cf2af8550e7cc0f876214a7bb2026a4684037c6aa82eb609cc24407061b674d5",
+          "score": 0.660671055316925,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_9c75135a0c7ea917db3e2a6715aeafa6158d8b8ba44664f106b1f49dc6cf9346",
+          "score": 0.6589512228965759,
+          "query_embedding_segments": 1
+        }
+      ],
+      "elapsed_seconds": 0.845559860000094
+    },
+    {
+      "channel": "H",
+      "query": "依据截至2026-05-15发表的指定资料，标注来源并区分事实、推理和缺口。生益科技的覆铜板/粘结片如何连接到线路板环节？结合胜宏科技的业务说明，比较材料与PCB制造角色，并指出不能确认的公司间关系。",
+      "query_sha256": "4d6ab9158179c95189b5e57d48c3abfc9300f5588b3960eccbd78fef5f6aaa74",
+      "status": "failed",
+      "provider": {
+        "class": "HyDE"
+      },
+      "error_type": "HTTPError",
+      "elapsed_seconds": 0.9796037609999075
+    }
+  ],
+  "channel_candidates": {},
+  "evidence": [],
+  "context_bytes": 0,
+  "skipped": [],
+  "deadline_type": "soft wall check; HTTP separately bounded",
+  "cache_policy": "no persistent query/result/HyDE cache",
+  "retry_count": 0,
+  "context_budget_unit": "UTF-8 serialized source records, not generator tokens",
+  "error_type": "HTTPError",
+  "elapsed_seconds": 1.9351909450001585,
+  "total_calls": 3,
+  "provenance": {
+    "corpus_sha256": "55d07285625597e35372bc4123c7f2ab53e75a2342ef6a66631b381e054ee852",
+    "task_file_sha256": "daf7c6c8dc263d8cb545ae14a1fbcf5b2bfb659fc37e6d9a68a52b058d0a4317",
+    "role": "few-query real preflight only; no accuracy or scheme-benefit comparison"
+  }
+}

@@ -1,0 +1,10 @@
+{"case_id": "fixture_alternative_complete", "ranked_chunk_ids": ["fixture_role", "fixture_alt"], "run_status": "ok"}
+{"case_id": "fixture_path_without_common", "ranked_chunk_ids": ["fixture_a", "fixture_b"], "run_status": "ok"}
+{"case_id": "fixture_and_missing", "ranked_chunk_ids": ["fixture_role", "fixture_a", "fixture_b"], "run_status": "ok"}
+{"case_id": "fixture_and_complete", "ranked_chunk_ids": ["fixture_role", "fixture_a", "fixture_equivalent_a", "fixture_b"], "run_status": "ok"}
+{"case_id": "fixture_duplicate_facts", "ranked_chunk_ids": ["fixture_a", "fixture_a", "fixture_equivalent_a"], "run_status": "ok"}
+{"case_id": "fixture_unjudged", "ranked_chunk_ids": ["unjudged_new_chunk", "fixture_a"], "run_status": "ok"}
+{"case_id": "fixture_partial_scope", "ranked_chunk_ids": ["fixture_role", "fixture_alt"], "run_status": "ok"}
+{"case_id": "fixture_no_positive_evidence", "ranked_chunk_ids": ["fixture_negative"], "run_status": "ok"}
+{"case_id": "fixture_timeout", "ranked_chunk_ids": [], "run_status": "timeout"}
+{"case_id": "fixture_invalid_config", "ranked_chunk_ids": [], "run_status": "invalid_config"}

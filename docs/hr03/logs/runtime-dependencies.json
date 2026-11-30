@@ -1,0 +1,15 @@
+{
+  "name": "runtime-dependencies",
+  "argv": [
+    "/tmp/aika-hr03-runtime-venv/bin/python",
+    "-B",
+    "-c",
+    "import sys,json,importlib.metadata as m;print(json.dumps({'python':sys.version,'packages':{d.metadata['Name']:d.version for d in m.distributions()}},indent=2))"
+  ],
+  "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+  "observed_at_utc": "2026-11-30T05:38:24.855554+00:00",
+  "exit_code": 0,
+  "expected_exit_code": 0,
+  "stdout": "{\n  \"python\": \"3.11.15 (main, Apr 14 2026, 14:28:36) [Clang 22.1.3 ]\",\n  \"packages\": {\n    \"httpx\": \"0.29.0\",\n    \"certifi\": \"2026.11.20\",\n    \"loguru\": \"0.7.3\",\n    \"fsspec\": \"2026.9.0\",\n    \"tqdm\": \"4.70.1\",\n    \"numpy\": \"2.4.6\",\n    \"charset-normalizer\": \"3.5.3\",\n    \"protobuf\": \"7.36.2\",\n    \"PyYAML\": \"6.0.4\",\n    \"pillow\": \"13.0.0\",\n    \"requests\": \"2.34.2\",\n    \"packaging\": \"26.4\",\n    \"tokenizers\": \"0.23.3\",\n    \"hf-xet\": \"1.8.0\",\n    \"urllib3\": \"2.8.0\",\n    \"fastembed\": \"0.9.1\",\n    \"py_rust_stemmers\": \"0.1.8\",\n    \"click\": \"8.5.1\",\n    \"filelock\": \"4.3.2\",\n    \"huggingface_hub\": \"1.33.0\",\n    \"typing_extensions\": \"4.16.0\",\n    \"onnxruntime\": \"1.32.0\",\n    \"flatbuffers\": \"25.12.19\",\n    \"h11\": \"0.16.0\",\n    \"httpcore\": \"1.0.9\",\n    \"idna\": \"3.20\",\n    \"mmh3\": \"5.3.1\",\n    \"anyio\": \"4.16.0\"\n  }\n}\n",
+  "stderr": ""
+}

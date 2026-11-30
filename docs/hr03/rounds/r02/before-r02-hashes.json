@@ -1,0 +1,19 @@
+{
+  "note": "hashes captured before r02 shared-doc/appends; old files must stay unchanged",
+  "files": {
+    "docs/project-tracking/AGENTS.md": "9cf00e84cd1d64c5d2fe057c53035d38d90494eb465816ce05faf0ebf3dded7f",
+    "docs/project-tracking/DECISIONS.md": "514c9d6cdfc5b9f639f7f0e76ab0ee3b946437dacb7d6b78465713e8b2ace045",
+    "docs/project-tracking/HANDOFF.md": "fdf405604f3332a66b60ecac6acf56e8134888bc7f5e4aecf694743d4a0b34d3",
+    "docs/project-tracking/HYBRID-RETRIEVAL-HANDOFF.md": "3a517298423433949796a982b6fa9798c50c1a2062577601318a098e0c2aa792",
+    "docs/project-tracking/PROGRESS.md": "b88bb381768ec0573c3ef01f0893e1179967f44d2116885abadf1b4cddf97a58",
+    "docs/project-tracking/features.json": "3ad1dc21613d5d625908f01d43ef774deb32caef3364705b7b5f1eb07dbdda1b",
+    "docs/hr03/README.md": "5c3464af91706d090ec8cf289b009dab60d55ade5e443db9e621090d52105fe8",
+    "docs/hr03/ROUTES.md": "7e87128628ef4e161ba127af968f8c3c5a8cffdc0e14758c80f97a0e7578c761",
+    "docs/hr03/current.json": "cbc0f78fe228ce7e9ff493019d30a369379049ef15861fac7e5fcc777a379284",
+    "docs/hr03/artifact-manifest.json": "b0133042b17dc349a92282f33cd78ad3689d95f2ff7bb2a3873e239baea754e0",
+    "docs/hr03/verification.json": "eff5acca8b18f409028856f3266cfb2709ccb740c5240f0f3adddbb5877aa52f",
+    "docs/hr03/resource-usage.json": "2a0c29d0b9b41ad79917eafd7ea75f66c3818ea15e157e1c9c9fc43e2ab7038f",
+    "docs/hr03/preservation.json": "c49add4de1fdfeb735d6bbf3de7c98b6304c5110273312ca69466601b50fedd9",
+    "docs/hr03/independent-review-r01.md": "fd2e63e4cf53c13aa653781f74c86203508cd95c25e5cb81fe2bea2ca3b00d26"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "record_version": "hr01_user_review_r03_v1",
+  "reviewer": {
+    "identity": "当前对话用户",
+    "real_name": null,
+    "identity_basis": "本对话实际用户消息；未提供实名，不另造姓名"
+  },
+  "source_message": {
+    "role": "user",
+    "text": "目前我只需要审核 HR01 到 HR10 这十道题目，对吧？\n这十道题目我已经审核完了，我认可并接受每一道题目给的回答的裁决事项。",
+    "message_id": null,
+    "note": "工具未提供消息ID，保存实际明确批准原话作为依据"
+  },
+  "reviewed_at": null,
+  "reviewed_at_basis": "用户称已经审核完毕，未提供实际完成时间；不能用Agent观察时间代替",
+  "approval_observed_at_utc": "2026-11-30T04:03:28Z",
+  "observation_time_basis": "收到批准后clock.curr_time实际返回2026-11-30 04:03:28 UTC；仅为记录观察时间",
+  "review_version": "r02_review_v1",
+  "bound_scope_manifest": "docs/hr01/rounds/r02/review-scope.json",
+  "bound_scope_sha256": "b8158281568a34242277c6f0fb287f1675b1bbb0a3944dbb22a9b8ab8850c59d",
+  "content_binding_basis": "当前明确接受紧邻上一轮交付的十题回答裁决；Agent核对R02清单全部内容哈希未变，关联该版本",
+  "user_explicitly_repeated_hash": false,
+  "accepted_case_count": 10,
+  "scope": "HR01-01至HR01-10题目给出的回答与逐题裁决事项；接受限定回答及资料不足时保留判断",
+  "original_pdf_verification_approved": false,
+  "original_verified_cases": 0,
+  "records": [
+    {
+      "case_id": "HR01-01",
+      "human_status": "accepted_in_declared_scope",
+      "decision": "accept_answer_and_adjudication_items",
+      "accepted_adjudication_item": "是否认可材料用途与公司角色比较符合业务场景，并接受m2“产品”指代留待原页核实、暂不认定生益→胜宏供货？",
+      "case_canonical_sha256": "d55f507699f242ba1f664ba07501d55b0015af80832398e653ba8bcef9c9da05",
+      "source_verification_status": "pending_original_report_check",
+      "review_required_if_evidence_or_answer_changes": true
+    },
+    {
+      "case_id": "HR01-02",
+      "human_status": "accepted_in_declared_scope",
+      "decision": "accept_answer_and_adjudication_items",
+      "accepted_adjudication_item": "是否认可这是一条产品应用两跳，而非公司交易两跳；新易盛的集合应用表述是否需要进一步缩窄？",
+      "case_canonical_sha256": "79cb7a8baaca1be87a7d13db30ed30b1838c0fac7ba51b3a1c628d1541f1f6a7",
+      "source_verification_status": "pending_original_report_check",
+      "review_required_if_evidence_or_answer_changes": true
+    },
+    {
+      "case_id": "HR01-03",
+      "human_status": "accepted_in_declared_scope",
+      "decision": "accept_answer_and_adjudication_items",
+      "accepted_adjudication_item": "是否保留为“热量机制三跳”开发题，并与公司交易三跳分开理解；是否接受具体公司部署保持未证？",
+      "case_canonical_sha256": "e3108571a0543c0a1d2d8968f11c5f04a0b3256182e2812a29c00527ef255704",
+      "source_verification_status": "pending_original_report_check",
+      "review_required_if_evidence_or_answer_changes": true
+    },
+    {
+      "case_id": "HR01-04",
+      "human_status": "accepted_in_declared_scope",
+      "decision": "accept_answer_and_adjudication_items",
+      "accepted_adjudication_item": "是否接受只比较技术披露侧重点；明确区分技术体系覆盖与已推出OCS，不对性能/量产/份额排名？",
+      "case_canonical_sha256": "95d8c7deaede37c1172521f9a77765e4280c294c850cad5171e54e0f682f4a3c",
+      "source_verification_status": "pending_original_report_check",
+      "review_required_if_evidence_or_answer_changes": true
+    },
+    {
+      "case_id": "HR01-05",
+      "human_status": "accepted_in_declared_scope",
+      "decision": "accept_answer_and_adjudication_items",
+      "accepted_adjudication_item": "是否认可两家公司角色对照，且限定摘录无法支持独家供应判断？",
+      "case_canonical_sha256": "69ef8ceb2c3935a77d314e53c2366fcf11a3f3ed9d63ac53ee70e2e2e7dfe97c",
+      "source_verification_status": "pending_original_report_check",
+      "review_required_if_evidence_or_answer_changes": true
+    },
+    {
+      "case_id": "HR01-06",
+      "human_status": "accepted_in_declared_scope",
+      "decision": "accept_answer_and_adjudication_items",
+      "accepted_adjudication_item": "是否接受只回答机制和两家公司产品角色，未来订单、利润和互供均保留判断？",
+      "case_canonical_sha256": "42f748b92ddd68cbc87748907a0408b7f0ee78133d1dfc07248cd19e20b2e7a9",
+      "source_verification_status": "pending_original_report_check",
+      "review_required_if_evidence_or_answer_changes": true
+    },
+    {
+      "case_id": "HR01-07",
+      "human_status": "accepted_in_declared_scope",
+      "decision": "accept_answer_and_adjudication_items",
+      "accepted_adjudication_item": "是否接受作为同组数值控制题；2025/2024、人民币元和7.96个百分点仍待原页表头核实？",
+      "case_canonical_sha256": "f19ec6b213903b4d96ae3f393dcab786ef5359a8dc1875b2a5e3982a36beb803",
+      "source_verification_status": "pending_original_report_check",
+      "review_required_if_evidence_or_answer_changes": true
+    },
+    {
+      "case_id": "HR01-08",
+      "human_status": "accepted_in_declared_scope",
+      "decision": "accept_answer_and_adjudication_items",
+      "accepted_adjudication_item": "是否确认r2必须E21 AND E11，并接受机房温控收入不能直接作液冷收入、两家公司规模排名保留判断？",
+      "case_canonical_sha256": "18d7d7f2aac4af8186148675be3eee6774886d425bab087580442ca520584f8b",
+      "source_verification_status": "pending_original_report_check",
+      "review_required_if_evidence_or_answer_changes": true
+    },
+    {
+      "case_id": "HR01-09",
+      "human_status": "accepted_in_declared_scope",
+      "decision": "accept_answer_and_adjudication_items",
+      "accepted_adjudication_item": "是否接受匿名身份未能确认；1,955,560,000.00元/5.10%只能按订单表口径，不能实名映射或记为确认收入？",
+      "case_canonical_sha256": "660a1fc8995b662e7a7519f790616990aa3c581b882fb0ccff44aa470bbd9475",
+      "source_verification_status": "pending_original_report_check",
+      "review_required_if_evidence_or_answer_changes": true
+    },
+    {
+      "case_id": "HR01-10",
+      "human_status": "accepted_in_declared_scope",
+      "decision": "accept_answer_and_adjudication_items",
+      "accepted_adjudication_item": "是否接受三条直接供货边都待证、商业三跳路径拒绝，仍可保留角色比较而不要求强行证明正向交易？",
+      "case_canonical_sha256": "11d9370a2c7f40d18acd67ef8c101c8794a6e29072ec09737194bf54e5cc7f3f",
+      "source_verification_status": "pending_original_report_check",
+      "review_required_if_evidence_or_answer_changes": true
+    }
+  ],
+  "limits": [
+    "没有声称用户核实未取得的原PDF、页码、哈希或完整chunk",
+    "不改变dev属性，不启动HR-02或实验；HR-01完整验收仍待原始来源核查",
+    "R02空白人审表和v1题目review字段是当时快照，当前已发生的意见以本追加记录为准"
+  ]
+}

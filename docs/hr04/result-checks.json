@@ -1,0 +1,19 @@
+{
+  "status": "PASS_REAL_HR04_BATCH_INTEGRITY",
+  "tasks": 42,
+  "backend_calls": {
+    "B": 32,
+    "V": 40,
+    "H": 8,
+    "G": 8
+  },
+  "context_bytes_recomputed": 42,
+  "source_pages_equal_originals": 246,
+  "H_not_evidence": true,
+  "code_hash_per_trace_matches_manifest": true,
+  "protected_existing_experiment_files_unchanged": 264,
+  "other_tasks_unchanged": true,
+  "credentials_not_in_new_text_files": 64,
+  "actual_billed_usd": null,
+  "limits": "No new human review; quality remains provisional; no answer generation/scoring, shared DB, formal test or Git commit."
+}

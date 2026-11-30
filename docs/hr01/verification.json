@@ -1,0 +1,159 @@
+{
+  "date": "2026-11-30",
+  "timezone": "Asia/Shanghai",
+  "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+  "records": [
+    {
+      "label": "first aggregate-check attempt",
+      "exit_code": 1,
+      "reason": "Relative link check ran before verification.json/preservation.json were written; HANDOFF ../hr01/verification.json target not yet present. Core data/gate/direct-function checks had passed. Corrected artifact creation order; no annotation failure was hidden."
+    },
+    {
+      "label": "actual task inventory gate",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/project-tracking/task_gate.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Task gate: OK\n",
+      "stderr": "",
+      "expected_exit_code": 0
+    },
+    {
+      "label": "draft data and excerpt provenance",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/hr01/validate.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS_LOCAL_DRAFT_CHECKS_ONLY\",\n  \"case_count\": 10,\n  \"evidence_count\": 22,\n  \"local_excerpt_locations_checked\": 33,\n  \"group_members\": {\n    \"materials\": [\n      \"HR01-01\",\n      \"HR01-10\"\n    ],\n    \"optics\": [\n      \"HR01-02\",\n      \"HR01-04\",\n      \"HR01-07\",\n      \"HR01-09\"\n    ],\n    \"cooling\": [\n      \"HR01-03\",\n      \"HR01-06\",\n      \"HR01-08\"\n    ],\n    \"servers\": [\n      \"HR01-05\"\n    ]\n  },\n  \"links_checked\": 13,\n  \"original_verified_cases\": 0,\n  \"human_approved_cases\": 0,\n  \"limits\": [\n    \"未验证PDF真伪/页码/完整chunk/语义蕴含\",\n    \"未执行检索实验、指标评分、真实服务或独立审查\"\n  ]\n}\n",
+      "stderr": "",
+      "expected_exit_code": 0
+    },
+    {
+      "label": "15 gate functions directly invoked; not pytest",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import runpy; ns=runpy.run_path('tests/test_task_gate.py'); tests=sorted((n,f) for n,f in ns.items() if n.startswith('test_') and callable(f)); [(f(),print('PASS',n)) for n,f in tests]; print(str(len(tests))+' tests passed via direct Python invocation; not pytest')"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS test_authorization_does_not_waive_lifecycle_or_evidence\nPASS test_authorization_does_not_waive_real_dependencies\nPASS test_authorized_parallel_inventory\nPASS test_default_still_rejects_parallel_inventory\nPASS test_duplicate_unknown_and_cycle\nPASS test_each_workstream_has_one_wip\nPASS test_gate_cli_against_actual_inventory\nPASS test_malformed_parallel_configuration_fails_even_when_idle\nPASS test_parallel_fields_and_membership_are_validated\nPASS test_real_inventory_allows_only_rr01_and_hr01_parallel\nPASS test_single_task_can_still_run_serially_without_parallel_registration\nPASS test_unregistered_third_task_cannot_join_parallel_work\nPASS test_valid_inventory\nPASS test_wip_transition_contract_evidence_blocker_and_dependencies\nPASS test_worktree_overlap_is_rejected\n15 tests passed via direct Python invocation; not pytest\n",
+      "stderr": "",
+      "expected_exit_code": 0
+    },
+    {
+      "label": "pytest availability probe; no tests run",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "pytest",
+        "--version"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "/usr/bin/python3: No module named pytest\n",
+      "expected_exit_code": 1
+    },
+    {
+      "label": "status at delivery",
+      "argv": [
+        "./docs/project-tracking/init.sh",
+        "status"
+      ],
+      "exit_code": 0,
+      "stdout": "## docs/hybrid-retrieval-plan-20261130\n M AGENTS.md\n M docs/QUALITY.md\n M docs/project-tracking/AGENTS.md\n M docs/project-tracking/DECISIONS.md\n M docs/project-tracking/HANDOFF.md\n M docs/project-tracking/PROGRESS.md\n M docs/project-tracking/features.json\n M docs/project-tracking/task_gate.py\n M tests/test_task_gate.py\n?? docs/hr01/\n?? docs/hybrid-retrieval-experiment-plan.md\n?? docs/project-tracking/HR-01-contract.md\n?? docs/project-tracking/HYBRID-RETRIEVAL-HANDOFF.md\n?? docs/project-tracking/hybrid-retrieval-plan-contract.md\n?? docs/project-tracking/parallel-wip-contract.md\nf0758d3 chore(checkpoint): preserve current RR-01 offline work state\n0739f0b Merge remote-tracking branch 'origin/main' into harness-v1-sync-20261128\nc74e85b feat(harness): establish AIKA development harness v1.0\n上下文：AGENTS.md；当前状态：docs/project-tracking/HANDOFF.md\n",
+      "stderr": "",
+      "expected_exit_code": 0
+    },
+    {
+      "label": "tracked whitespace diff",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "expected_exit_code": 0
+    },
+    {
+      "label": "git status at delivery",
+      "argv": [
+        "git",
+        "status",
+        "--short",
+        "--branch"
+      ],
+      "exit_code": 0,
+      "stdout": "## docs/hybrid-retrieval-plan-20261130\n M AGENTS.md\n M docs/QUALITY.md\n M docs/project-tracking/AGENTS.md\n M docs/project-tracking/DECISIONS.md\n M docs/project-tracking/HANDOFF.md\n M docs/project-tracking/PROGRESS.md\n M docs/project-tracking/features.json\n M docs/project-tracking/task_gate.py\n M tests/test_task_gate.py\n?? docs/hr01/\n?? docs/hybrid-retrieval-experiment-plan.md\n?? docs/project-tracking/HR-01-contract.md\n?? docs/project-tracking/HYBRID-RETRIEVAL-HANDOFF.md\n?? docs/project-tracking/hybrid-retrieval-plan-contract.md\n?? docs/project-tracking/parallel-wip-contract.md\n",
+      "stderr": "",
+      "expected_exit_code": 0
+    },
+    {
+      "label": "HEAD at delivery",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "f0758d3a042dde9eb7f32229df44a16b229d9565\n",
+      "stderr": "",
+      "expected_exit_code": 0
+    },
+    {
+      "label": "changed handoff relative links and all HR-01 text whitespace/Python syntax",
+      "exit_code": 0,
+      "links_checked": 102
+    },
+    {
+      "label": "pre-existing files/tasks/scope preservation",
+      "exit_code": 0,
+      "details": {
+        "status": "PASS",
+        "baseline_existing_files": 840,
+        "unchanged_existing_files": 836,
+        "changed_existing_files": [
+          "docs/project-tracking/HANDOFF.md",
+          "docs/project-tracking/HYBRID-RETRIEVAL-HANDOFF.md",
+          "docs/project-tracking/PROGRESS.md",
+          "docs/project-tracking/features.json"
+        ],
+        "allowed_new_files": [
+          "docs/hr01/cases.jsonl",
+          "docs/hr01/draft.md",
+          "docs/hr01/evidence.json",
+          "docs/hr01/inventory.json",
+          "docs/hr01/inventory.md",
+          "docs/hr01/preservation.json",
+          "docs/hr01/review-checklist.md",
+          "docs/hr01/template.md",
+          "docs/hr01/validate.py",
+          "docs/hr01/verification.json",
+          "docs/project-tracking/HR-01-contract.md"
+        ],
+        "all_other_tasks_unchanged": true,
+        "RR01_canonical_before_sha256": "260a950086dd464239a8f62f5f6f0db08b12e83027028da0d8bc05528d9228d5",
+        "RR01_canonical_after_sha256": "260a950086dd464239a8f62f5f6f0db08b12e83027028da0d8bc05528d9228d5",
+        "old_handoff_progress_text_retained": true,
+        "initial_baseline_location": "/tmp/aika-hr01-hg1yrwrg/before-hashes.json",
+        "limits": "本工作区前后文件内容核对；不读取受保护工作区或证明其运行进度"
+      }
+    }
+  ],
+  "original_verified_cases": 0,
+  "human_reviewed_cases": 0,
+  "not_run": [
+    "pytest tests (module absent)",
+    "full business tests/check/verify-task",
+    "LLM/embedding/graph build/retrieval variants",
+    "formal database/real service integration",
+    "independent review or human approval"
+  ]
+}

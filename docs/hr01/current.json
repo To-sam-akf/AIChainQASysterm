@@ -1,0 +1,12 @@
+{
+  "dataset_version": "hr01_dev_adjudicated_20261130_r05",
+  "cases": "docs/hr01/rounds/r05/cases.jsonl",
+  "evidence": "docs/hr01/rounds/r04/evidence.json",
+  "checks": "docs/hr01/rounds/r04/original-checks.json",
+  "validator": "docs/hr01/rounds/r05/validate.py",
+  "human_review": "docs/hr01/rounds/r03/user-approval.json",
+  "pending_delta": null,
+  "history_note": "root cases/evidence/draft and R02/R03 preserved as approved historical content",
+  "unit_adjudication": "docs/hr01/rounds/r05/user-adjudication.json",
+  "acceptance": "docs/hr01/rounds/r05/acceptance.json"
+}

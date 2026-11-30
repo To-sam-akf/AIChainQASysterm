@@ -1,0 +1,21 @@
+{
+  "name": "runtime-tests",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_hybrid_runtime.py",
+    "-v"
+  ],
+  "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+  "observed_at_utc": "2026-11-30T06:45:15.947466+00:00",
+  "exit_code": 0,
+  "expected_exit_code": 0,
+  "stdout": "",
+  "stderr": "test_all_six_routes_use_exact_enabled_ports (test_hybrid_runtime.RuntimeTests) ... ok\ntest_calls_reserved_and_stopped_at_cap (test_hybrid_runtime.RuntimeTests) ... ok\ntest_candidate_depth_enforced (test_hybrid_runtime.RuntimeTests) ... ok\ntest_disabled_ports_are_not_even_looked_up (test_hybrid_runtime.RuntimeTests) ... ok\ntest_duplicate_candidates_cannot_gain_credit (test_hybrid_runtime.RuntimeTests) ... ok\ntest_empty_backend_results (test_hybrid_runtime.RuntimeTests) ... ok\ntest_failure_not_empty_success (test_hybrid_runtime.RuntimeTests) ... ok\ntest_hyde_changes_only_vector_queries (test_hybrid_runtime.RuntimeTests) ... ok\ntest_invalid_backend_score_fails_explicitly (test_hybrid_runtime.RuntimeTests) ... ok\ntest_invalid_budget_rejected_before_factory (test_hybrid_runtime.RuntimeTests) ... ok\ntest_nested_rrf_uses_ranks_not_raw_score_scales (test_hybrid_runtime.RuntimeTests) ... ok\ntest_oversize_hyde_stops_before_second_vector_call (test_hybrid_runtime.RuntimeTests) ... ok\ntest_per_case_instruction_injection_rejected (test_hybrid_runtime.RuntimeTests) ... ok\ntest_private_fields_and_filters_are_rejected_before_services (test_hybrid_runtime.RuntimeTests) ... ok\ntest_query_budget_rejected_before_factory (test_hybrid_runtime.RuntimeTests) ... ok\ntest_soft_wall_timeout_is_explicit (test_hybrid_runtime.RuntimeTests) ... ok\ntest_tampered_source_fails (test_hybrid_runtime.RuntimeTests) ... ok\ntest_two_requests_do_not_reuse_hyde_or_query_cache (test_hybrid_runtime.RuntimeTests) ... ok\ntest_unknown_chunk_fails_source_expansion (test_hybrid_runtime.RuntimeTests) ... ok\ntest_unknown_variant_rejected_before_factory (test_hybrid_runtime.RuntimeTests) ... ok\ntest_whole_page_budget_skip_does_not_truncate_or_stop_search (test_hybrid_runtime.RuntimeTests) ... ok\ntest_actual_bm25_lexical_match_and_no_match (test_hybrid_runtime.SourceTests) ... ok\ntest_global_hyde_cap_survives_new_provider_and_never_calls_http (test_hybrid_runtime.SourceTests) ... ok\ntest_graph_no_seed_returns_no_evidence (test_hybrid_runtime.SourceTests) ... ok\ntest_graph_two_hops_do_not_cross_time_and_preserve_source_direction (test_hybrid_runtime.SourceTests) ... ok\ntest_hyde_http_failure_is_reserved_once_and_not_retried (test_hybrid_runtime.SourceTests) ... ok\ntest_no_gold_imports_in_retrieval_or_builders (test_hybrid_runtime.SourceTests) ... ok\ntest_official_anthropic_origin_maps_to_openai_protocol_without_secret_output (test_hybrid_runtime.SourceTests) ... ok\ntest_source_identity_tampering_rejected (test_hybrid_runtime.SourceTests) ... ok\ntest_source_store_checks_content_address_and_is_readonly (test_hybrid_runtime.SourceTests) ... ok\ntest_vector_wrong_model_and_dimension_refuse_before_backend (test_hybrid_runtime.SourceTests) ... ok\n\n----------------------------------------------------------------------\nRan 31 tests in 0.194s\n\nOK\n"
+}

@@ -1,0 +1,30 @@
+{
+  "fastembed": "0.9.1",
+  "tokenizers": "0.23.3",
+  "onnxruntime": "1.32.0",
+  "numpy": "2.4.6",
+  "model": "BAAI/bge-small-zh-v1.5",
+  "dimension_manifest": 512,
+  "tokenizers_manifest": "0.23.3",
+  "vector_source_manifest_match": true,
+  "vector_index_hash_match": true,
+  "corpus_hash_match": true,
+  "model_file_hash_mismatches": [],
+  "pages": 1711,
+  "reports": 9,
+  "graph_edges": 918,
+  "vector_shape": [
+    1711,
+    512
+  ],
+  "segments": 14897,
+  "max_segments": 31,
+  "norm_min": 0.9999999403953552,
+  "norm_max": 1.0,
+  "new_paths": {
+    "hyde-ledger-r02": false,
+    "full-r02-v1": false
+  },
+  "remote_calls_made": 0,
+  "status": "LOCAL_INTEGRITY_OK"
+}

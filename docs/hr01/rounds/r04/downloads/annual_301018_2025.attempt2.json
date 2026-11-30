@@ -1,0 +1,33 @@
+{
+  "report_id": "annual_301018_2025",
+  "argv": [
+    "curl",
+    "--fail",
+    "--location",
+    "--connect-timeout",
+    "15",
+    "--max-time",
+    "90",
+    "--user-agent",
+    "AIKA-HR01-source-verification/1.0",
+    "--dump-header",
+    "/home/sanmu/AIQASYS-hybrid-retrieval-plan/docs/hr01/rounds/r04/downloads/annual_301018_2025.attempt2.headers.txt",
+    "--output",
+    "/home/sanmu/AIQASYS-hybrid-retrieval-plan/docs/hr01/rounds/r04/downloads/annual_301018_2025.attempt2.part",
+    "--write-out",
+    "%{http_code}\n%{url_effective}\n%{content_type}\n%{size_download}\n",
+    "https://static.cninfo.com.cn/finalpage/2026-04-27/1225181199.PDF"
+  ],
+  "started_at_utc": "2026-11-30T04:13:31.477853+00:00",
+  "completed_at_utc": "2026-11-30T04:13:31.858759+00:00",
+  "exit_code": 0,
+  "stdout": "200\nhttps://static.cninfo.com.cn/finalpage/2026-04-27/1225181199.PDF\napplication/pdf\n1113271\n",
+  "stderr": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\n  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\n  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\n100 1087k  100 1087k    0     0  2897k      0 --:--:-- --:--:-- --:--:-- 2891k\n",
+  "historical_sha256": "9f3e0616759471fab100a768b8cb67c7a6188d0287a5a5ab4c932596ac663e81",
+  "url": "https://static.cninfo.com.cn/finalpage/2026-04-27/1225181199.PDF",
+  "path": "data/raw_pdfs/annual/申菱环境_2025年报.pdf",
+  "status": "downloaded_pdf",
+  "actual_sha256": "9f3e0616759471fab100a768b8cb67c7a6188d0287a5a5ab4c932596ac663e81",
+  "bytes": 1113271,
+  "historical_hash_matches": true
+}

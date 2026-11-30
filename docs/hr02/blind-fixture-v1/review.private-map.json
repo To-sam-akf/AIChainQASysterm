@@ -1,0 +1,12 @@
+{
+  "review_a32e88c395ae953a854f9ef5": {
+    "case_id": "fixture_alternative_complete",
+    "variant": "fixture_method_left",
+    "replicate": 0
+  },
+  "review_5a33a1548db2512c65ee17c3": {
+    "case_id": "fixture_alternative_complete",
+    "variant": "fixture_method_right",
+    "replicate": 0
+  }
+}

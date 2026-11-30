@@ -1,0 +1,13 @@
+{
+  "name": "init-status",
+  "argv": [
+    "./docs/project-tracking/init.sh",
+    "status"
+  ],
+  "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+  "observed_at_utc": "2026-11-30T06:45:15.939057+00:00",
+  "exit_code": 0,
+  "expected_exit_code": 0,
+  "stdout": "## docs/hybrid-retrieval-plan-20261130\n M AGENTS.md\n M docs/QUALITY.md\n M docs/project-tracking/AGENTS.md\n M docs/project-tracking/DECISIONS.md\n M docs/project-tracking/HANDOFF.md\n M docs/project-tracking/PROGRESS.md\n M docs/project-tracking/features.json\n M docs/project-tracking/task_gate.py\n M tests/test_task_gate.py\n?? aika/hybrid_eval/\n?? aika/hybrid_runtime/\n?? docs/hr01/\n?? docs/hr02/\n?? docs/hr03/\n?? docs/hybrid-retrieval-experiment-plan.md\n?? docs/project-tracking/HR-01-contract.md\n?? docs/project-tracking/HR-02-contract.md\n?? docs/project-tracking/HR-03-contract.md\n?? docs/project-tracking/HYBRID-RETRIEVAL-HANDOFF.md\n?? docs/project-tracking/hybrid-retrieval-plan-contract.md\n?? docs/project-tracking/parallel-wip-contract.md\n?? tests/test_hybrid_eval.py\n?? tests/test_hybrid_runtime.py\n?? tests/test_hybrid_runtime_r02.py\nf0758d3 chore(checkpoint): preserve current RR-01 offline work state\n0739f0b Merge remote-tracking branch 'origin/main' into harness-v1-sync-20261128\nc74e85b feat(harness): establish AIKA development harness v1.0\n上下文：AGENTS.md；当前状态：docs/project-tracking/HANDOFF.md\n",
+  "stderr": ""
+}

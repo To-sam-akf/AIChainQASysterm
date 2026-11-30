@@ -1,0 +1,395 @@
+{
+  "stage": "HR-02",
+  "status": "PASS_HR02_CONTRACT_IMPLEMENTATION_AND_LOCAL_ACCEPTANCE",
+  "records": [
+    {
+      "label": "prepare actual HR01 source anchors; no retrieval",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "aika.hybrid_eval",
+        "prepare-hr01",
+        "--root",
+        ".",
+        "--output",
+        "docs/hr02/prepared-v1"
+      ],
+      "started_at_utc": "2026-11-30T04:47:46.934201+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\n  \"protocol_version\": \"hr02_v1\",\n  \"role\": \"HR02 development contract preparation, not retrieval results\",\n  \"cases\": 10,\n  \"source_anchor_count\": 23,\n  \"unit_count\": 36,\n  \"original_pdfs_checked\": 9,\n  \"bound_runtime_chunks\": 0,\n  \"ready_for_retrieval_scoring\": false,\n  \"input_hashes\": {\n    \"docs/hr01/current.json\": \"44ee5dd53fa650c2e32aff77a08095c52e1aac2b5a866cd566b636e010522454\",\n    \"docs/hr01/rounds/r03/user-approval.json\": \"cfc27a16f33b610ef7bc396d14bf2ee1231efb12b0709f22222a344b2fde95c6\",\n    \"docs/hr01/rounds/r04/evidence.json\": \"81ef103db18a54d1c6363215b1d6a37193eaa92c4e7a4e0984b8edbea1fbd8f4\",\n    \"docs/hr01/rounds/r05/cases.jsonl\": \"81dd388d5424058bd2a33a280882e0a7fa27476485cb1716ead1577c93d7e749\",\n    \"docs/hr01/rounds/r05/user-adjudication.json\": \"319a36ce6234b435486408d2a8c2783f77506f3a21f2099ac1f0b4627d30595f\"\n  },\n  \"original_pdf_hashes\": {\n    \"data/raw_pdfs/annual/生益科技_2025年报.pdf\": \"cf39d9c7014358ef47ff0e38d3ae91cb9827c22432309b501165eafa95f00435\",\n    \"data/raw_pdfs/annual/胜宏科技_2025年报.pdf\": \"2d13d1746e8a6fda8960201f8d5dc759de19f650d2b5db4a5c8082d5df197099\",\n    \"data/raw_pdfs/annual/中际旭创_2025年报.pdf\": \"0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e\",\n    \"data/raw_pdfs/annual/新易盛_2025年报.pdf\": \"3432905a431a8254c2274c2188269e94cfc5a69e92c7d34332a5a3a7da8b15b6\",\n    \"data/raw_pdfs/research/AI算力产业链研报_03_开源证券_20260510_北交所化工专题报告：AI算力散热革命-关注北交所液冷产业链，三祥科技_利.pdf\": \"7ea5f3c5690041193bf1b46da7c5ad8b25457d3dd9cd1e639170e89b0c32ba35\",\n    \"data/raw_pdfs/annual/英维克_2025年报.pdf\": \"2cbfc5dc8a60b01212b68d930fb06d0a25bd74563cd1942bd87161246c3a1472\",\n    \"data/raw_pdfs/annual/申菱环境_2025年报.pdf\": \"9f3e0616759471fab100a768b8cb67c7a6188d0287a5a5ab4c932596ac663e81\",\n    \"data/raw_pdfs/annual/浪潮信息_2025年报.pdf\": \"a292147237341c5918930d25497ec4db92af13b3991b71ecddea2740886931b0\",\n    \"data/raw_pdfs/annual/工业富联_2025年报.pdf\": \"21939eda6d98778d2e5bf54cccf82f86d5dd7a127c2a86706bc78d075b19b567\"\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "score synthetic contract fixtures only",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "aika.hybrid_eval",
+        "score",
+        "--cases",
+        "docs/hr02/fixtures/cases.jsonl",
+        "--runs",
+        "docs/hr02/fixtures/runs.jsonl",
+        "--k",
+        "4",
+        "--output",
+        "docs/hr02/fixture-scores-v1"
+      ],
+      "started_at_utc": "2026-11-30T04:47:46.983968+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\n  \"cases\": 10,\n  \"independent_fact_groups\": 1,\n  \"failed_cases\": 1,\n  \"invalid_cases\": 1,\n  \"provisional_cases\": 1,\n  \"metrics\": {\n    \"answerable_part_complete_evidence\": {\n      \"mean\": 1.0,\n      \"lower\": 1.0,\n      \"upper\": 1.0,\n      \"applicable_cases\": 1,\n      \"not_applicable_cases\": 9,\n      \"determined_cases\": 1,\n      \"provisional_cases\": 0\n    },\n    \"answerable_part_evidence_recall\": {\n      \"mean\": 1.0,\n      \"lower\": 1.0,\n      \"upper\": 1.0,\n      \"applicable_cases\": 1,\n      \"not_applicable_cases\": 9,\n      \"determined_cases\": 1,\n      \"provisional_cases\": 0\n    },\n    \"broad_precision\": {\n      \"mean\": null,\n      \"lower\": 0.4444444444444444,\n      \"upper\": 0.4722222222222222,\n      \"applicable_cases\": 9,\n      \"not_applicable_cases\": 1,\n      \"determined_cases\": 8,\n      \"provisional_cases\": 1\n    },\n    \"complete_evidence\": {\n      \"mean\": null,\n      \"lower\": 0.2857142857142857,\n      \"upper\": 0.42857142857142855,\n      \"applicable_cases\": 7,\n      \"not_applicable_cases\": 3,\n      \"determined_cases\": 6,\n      \"provisional_cases\": 1\n    },\n    \"direct_precision\": {\n      \"mean\": null,\n      \"lower\": 0.4444444444444444,\n      \"upper\": 0.4722222222222222,\n      \"applicable_cases\": 9,\n      \"not_applicable_cases\": 1,\n      \"determined_cases\": 8,\n      \"provisional_cases\": 1\n    },\n    \"evidence_recall\": {\n      \"mean\": null,\n      \"lower\": 0.5714285714285714,\n      \"upper\": 0.6666666666666666,\n      \"applicable_cases\": 7,\n      \"not_applicable_cases\": 3,\n      \"determined_cases\": 6,\n      \"provisional_cases\": 1\n    },\n    \"fact_duplicate_rate\": {\n      \"mean\": null,\n      \"lower\": 0.027777777777777776,\n      \"upper\": 0.05555555555555555,\n      \"applicable_cases\": 9,\n      \"not_applicable_cases\": 1,\n      \"determined_cases\": 8,\n      \"provisional_cases\": 1\n    },\n    \"hit\": {\n      \"mean\": 0.875,\n      \"lower\": 0.875,\n      \"upper\": 0.875,\n      \"applicable_cases\": 8,\n      \"not_applicable_cases\": 2,\n      \"determined_cases\": 8,\n      \"provisional_cases\": 1\n    },\n    \"mrr\": {\n      \"mean\": null,\n      \"lower\": 0.8125,\n      \"upper\": 0.875,\n      \"applicable_cases\": 8,\n      \"not_applicable_cases\": 2,\n      \"determined_cases\": 7,\n      \"provisional_cases\": 1\n    },\n    \"ndcg\": {\n      \"mean\": null,\n      \"lower\": 0.5473252773325261,\n      \"upper\": 0.6723252773325261,\n      \"applicable_cases\": 8,\n      \"not_applicable_cases\": 2,\n      \"determined_cases\": 7,\n      \"provisional_cases\": 1\n    },\n    \"unjudged_rate\": {\n      \"mean\": 0.027777777777777776,\n      \"lower\": 0.027777777777777776,\n      \"upper\": 0.027777777777777776,\n      \"applicable_cases\": 9,\n      \"not_applicable_cases\": 1,\n      \"determined_cases\": 9,\n      \"provisional_cases\": 0\n    },\n    \"valid_path_hit\": {\n      \"mean\": null,\n      \"lower\": 0.5,\n      \"upper\": 0.625,\n      \"applicable_cases\": 8,\n      \"not_applicable_cases\": 2,\n      \"determined_cases\": 7,\n      \"provisional_cases\": 1\n    }\n  },\n  \"by_category\": {\n    \"two_hop\": {\n      \"cases\": 10,\n      \"independent_fact_groups\": 1,\n      \"failed_cases\": 1,\n      \"invalid_cases\": 1,\n      \"provisional_cases\": 1,\n      \"metrics\": {\n        \"answerable_part_complete_evidence\": {\n          \"mean\": 1.0,\n          \"lower\": 1.0,\n          \"upper\": 1.0,\n          \"applicable_cases\": 1,\n          \"not_applicable_cases\": 9,\n          \"determined_cases\": 1,\n          \"provisional_cases\": 0\n        },\n        \"answerable_part_evidence_recall\": {\n          \"mean\": 1.0,\n          \"lower\": 1.0,\n          \"upper\": 1.0,\n          \"applicable_cases\": 1,\n          \"not_applicable_cases\": 9,\n          \"determined_cases\": 1,\n          \"provisional_cases\": 0\n        },\n        \"broad_precision\": {\n          \"mean\": null,\n          \"lower\": 0.4444444444444444,\n          \"upper\": 0.4722222222222222,\n          \"applicable_cases\": 9,\n          \"not_applicable_cases\": 1,\n          \"determined_cases\": 8,\n          \"provisional_cases\": 1\n        },\n        \"complete_evidence\": {\n          \"mean\": null,\n          \"lower\": 0.2857142857142857,\n          \"upper\": 0.42857142857142855,\n          \"applicable_cases\": 7,\n          \"not_applicable_cases\": 3,\n          \"determined_cases\": 6,\n          \"provisional_cases\": 1\n        },\n        \"direct_precision\": {\n          \"mean\": null,\n          \"lower\": 0.4444444444444444,\n          \"upper\": 0.4722222222222222,\n          \"applicable_cases\": 9,\n          \"not_applicable_cases\": 1,\n          \"determined_cases\": 8,\n          \"provisional_cases\": 1\n        },\n        \"evidence_recall\": {\n          \"mean\": null,\n          \"lower\": 0.5714285714285714,\n          \"upper\": 0.6666666666666666,\n          \"applicable_cases\": 7,\n          \"not_applicable_cases\": 3,\n          \"determined_cases\": 6,\n          \"provisional_cases\": 1\n        },\n        \"fact_duplicate_rate\": {\n          \"mean\": null,\n          \"lower\": 0.027777777777777776,\n          \"upper\": 0.05555555555555555,\n          \"applicable_cases\": 9,\n          \"not_applicable_cases\": 1,\n          \"determined_cases\": 8,\n          \"provisional_cases\": 1\n        },\n        \"hit\": {\n          \"mean\": 0.875,\n          \"lower\": 0.875,\n          \"upper\": 0.875,\n          \"applicable_cases\": 8,\n          \"not_applicable_cases\": 2,\n          \"determined_cases\": 8,\n          \"provisional_cases\": 1\n        },\n        \"mrr\": {\n          \"mean\": null,\n          \"lower\": 0.8125,\n          \"upper\": 0.875,\n          \"applicable_cases\": 8,\n          \"not_applicable_cases\": 2,\n          \"determined_cases\": 7,\n          \"provisional_cases\": 1\n        },\n        \"ndcg\": {\n          \"mean\": null,\n          \"lower\": 0.5473252773325261,\n          \"upper\": 0.6723252773325261,\n          \"applicable_cases\": 8,\n          \"not_applicable_cases\": 2,\n          \"determined_cases\": 7,\n          \"provisional_cases\": 1\n        },\n        \"unjudged_rate\": {\n          \"mean\": 0.027777777777777776,\n          \"lower\": 0.027777777777777776,\n          \"upper\": 0.027777777777777776,\n          \"applicable_cases\": 9,\n          \"not_applicable_cases\": 1,\n          \"determined_cases\": 9,\n          \"provisional_cases\": 0\n        },\n        \"valid_path_hit\": {\n          \"mean\": null,\n          \"lower\": 0.5,\n          \"upper\": 0.625,\n          \"applicable_cases\": 8,\n          \"not_applicable_cases\": 2,\n          \"determined_cases\": 7,\n          \"provisional_cases\": 1\n        }\n      }\n    }\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "export synthetic blind-review example only",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "aika.hybrid_eval",
+        "blind-review",
+        "--records",
+        "docs/hr02/fixtures/review-records.jsonl",
+        "--seed",
+        "20261130",
+        "--output",
+        "docs/hr02/blind-fixture-v1"
+      ],
+      "started_at_utc": "2026-11-30T04:47:47.023766+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"review_packets\": 2, \"variant_labels\": \"private crosswalk only\"}\n",
+      "stderr": ""
+    },
+    {
+      "label": "refuse unbound real-source cases; expected exit 2",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "aika.hybrid_eval",
+        "score",
+        "--cases",
+        "docs/hr02/prepared-v1/cases.private.jsonl",
+        "--runs",
+        "docs/hr02/fixtures/unbound-run.jsonl",
+        "--k",
+        "4",
+        "--output",
+        "docs/hr02/invalid-unbound-output"
+      ],
+      "started_at_utc": "2026-11-30T04:47:47.063150+00:00",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "stdout": "",
+      "stderr": "Contract error: actual chunk-to-anchor mapping is unbound; no retrieval score\n"
+    },
+    {
+      "label": "prepared-v2: avoid hidden reviewer-default requirements in answer grading; preserve v1",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "aika.hybrid_eval",
+        "prepare-hr01",
+        "--root",
+        ".",
+        "--output",
+        "docs/hr02/prepared-v2"
+      ],
+      "observed_at_utc": "2026-11-30T04:50:46.328048+00:00",
+      "exit_code": 0,
+      "stdout": "{\n  \"protocol_version\": \"hr02_v1\",\n  \"role\": \"HR02 development contract preparation, not retrieval results\",\n  \"cases\": 10,\n  \"source_anchor_count\": 23,\n  \"unit_count\": 36,\n  \"original_pdfs_checked\": 9,\n  \"bound_runtime_chunks\": 0,\n  \"ready_for_retrieval_scoring\": false,\n  \"input_hashes\": {\n    \"docs/hr01/current.json\": \"44ee5dd53fa650c2e32aff77a08095c52e1aac2b5a866cd566b636e010522454\",\n    \"docs/hr01/rounds/r03/user-approval.json\": \"cfc27a16f33b610ef7bc396d14bf2ee1231efb12b0709f22222a344b2fde95c6\",\n    \"docs/hr01/rounds/r04/evidence.json\": \"81ef103db18a54d1c6363215b1d6a37193eaa92c4e7a4e0984b8edbea1fbd8f4\",\n    \"docs/hr01/rounds/r05/cases.jsonl\": \"81dd388d5424058bd2a33a280882e0a7fa27476485cb1716ead1577c93d7e749\",\n    \"docs/hr01/rounds/r05/user-adjudication.json\": \"319a36ce6234b435486408d2a8c2783f77506f3a21f2099ac1f0b4627d30595f\"\n  },\n  \"original_pdf_hashes\": {\n    \"data/raw_pdfs/annual/生益科技_2025年报.pdf\": \"cf39d9c7014358ef47ff0e38d3ae91cb9827c22432309b501165eafa95f00435\",\n    \"data/raw_pdfs/annual/胜宏科技_2025年报.pdf\": \"2d13d1746e8a6fda8960201f8d5dc759de19f650d2b5db4a5c8082d5df197099\",\n    \"data/raw_pdfs/annual/中际旭创_2025年报.pdf\": \"0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e\",\n    \"data/raw_pdfs/annual/新易盛_2025年报.pdf\": \"3432905a431a8254c2274c2188269e94cfc5a69e92c7d34332a5a3a7da8b15b6\",\n    \"data/raw_pdfs/research/AI算力产业链研报_03_开源证券_20260510_北交所化工专题报告：AI算力散热革命-关注北交所液冷产业链，三祥科技_利.pdf\": \"7ea5f3c5690041193bf1b46da7c5ad8b25457d3dd9cd1e639170e89b0c32ba35\",\n    \"data/raw_pdfs/annual/英维克_2025年报.pdf\": \"2cbfc5dc8a60b01212b68d930fb06d0a25bd74563cd1942bd87161246c3a1472\",\n    \"data/raw_pdfs/annual/申菱环境_2025年报.pdf\": \"9f3e0616759471fab100a768b8cb67c7a6188d0287a5a5ab4c932596ac663e81\",\n    \"data/raw_pdfs/annual/浪潮信息_2025年报.pdf\": \"a292147237341c5918930d25497ec4db92af13b3991b71ecddea2740886931b0\",\n    \"data/raw_pdfs/annual/工业富联_2025年报.pdf\": \"21939eda6d98778d2e5bf54cccf82f86d5dd7a127c2a86706bc78d075b19b567\"\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "46 current HR02 deterministic contract tests",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_hybrid_eval.py",
+        "-v"
+      ],
+      "observed_at_utc": "2026-11-30T04:52:57.607516+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": "test_blind_export_discards_variant_and_gold_metadata (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_cli_prepare_and_validate_roundtrip_uses_actual_source_files (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_cli_score_writes_fixture_results_but_rejects_reuse (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_complete_supported_answer_passes (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_empty_exports_are_not_successful_review_runs (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_human_judgment_requires_traceable_identity_and_review_content (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_missing_required_refusal_counts_zero_in_its_applicable_denominator (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_model_assisted_judgment_is_not_human_approved_truth (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_no_citations_is_na_and_explicitly_counted (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_public_task_allowlist_excludes_all_gold_and_filters (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_public_task_rejects_label_or_filter_injection (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_refusal_boundary_violation_and_correct_refusal (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_severe_unsupported_relation_overrides_path_hit (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_short_answer_cannot_hide_missing_points (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_timeout_or_no_output_cannot_be_success (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_unconfirmed_model_failure_also_cannot_become_adjudicated_failure (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_unresolved_semantics_not_determined_only_denominator (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_assumed_currency_never_becomes_explicit_source_unit (test_hybrid_eval.DatasetContractTests) ... ok\ntest_boolean_grade_and_unknown_anchor_rejected (test_hybrid_eval.DatasetContractTests) ... ok\ntest_common_fact_cannot_be_omitted_from_short_alternative (test_hybrid_eval.DatasetContractTests) ... ok\ntest_complete_pool_cannot_hide_unmapped_required_source (test_hybrid_eval.DatasetContractTests) ... ok\ntest_default_currency_credit_injection_rejected (test_hybrid_eval.DatasetContractTests) ... ok\ntest_legacy_metrics_and_filters_not_imported_by_new_package (test_hybrid_eval.DatasetContractTests) ... ok\ntest_load_validates_entire_jsonl_and_unique_ids (test_hybrid_eval.DatasetContractTests) ... ok\ntest_missing_edge_cannot_be_used_in_allowed_path_or_combination (test_hybrid_eval.DatasetContractTests) ... ok\ntest_reject_vacuous_or_duplicate_sufficient_sets (test_hybrid_eval.DatasetContractTests) ... ok\ntest_reversed_discontinuous_or_cross_time_path_rejected (test_hybrid_eval.DatasetContractTests) ... ok\ntest_unbound_cannot_fabricate_chunk_judgments (test_hybrid_eval.DatasetContractTests) ... ok\ntest_valid_fixture_and_real_source_adapter (test_hybrid_eval.DatasetContractTests) ... ok\ntest_aggregate_includes_unresolved_and_na_denominators (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_aggregate_rejects_mixed_k_or_repeated_case_as_independent (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_alternative_route_does_not_require_all_other_route_edges (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_and_requires_both_parts_and_is_not_a_duplicate (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_boolean_or_nonpositive_k_rejected (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_broad_and_direct_precision_are_separate_and_use_requested_k (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_different_chunks_repeating_fact_do_not_increase_coverage (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_equivalent_anchor_or_counts_once (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_exact_duplicate_chunks_removed_before_k (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_known_zero_contradiction_is_not_unjudged (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_ndcg_uses_graded_gain_and_log_discount (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_no_evidence_or_accepted_path_is_na_not_zero (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_ordinary_failure_counts_zero_but_invalid_config_separate (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_partial_coverage_does_not_become_full_answer_coverage (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_path_hit_without_shared_role_does_not_complete_task (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_real_cases_not_scored_before_actual_chunk_binding (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_unknown_is_not_negative_and_has_bounds (test_hybrid_eval.RetrievalScoringTests) ... ok\n\n----------------------------------------------------------------------\nRan 46 tests in 0.358s\n\nOK\n"
+    },
+    {
+      "label": "saved contract artifacts and source/privacy boundaries",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/hr02/verify.py"
+      ],
+      "observed_at_utc": "2026-11-30T04:52:57.704098+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS_HR02_SAVED_CONTRACT_ARTIFACTS\",\n  \"actual_source_cases\": 10,\n  \"fact_groups\": 4,\n  \"full_cases\": 5,\n  \"partial_cases\": 5,\n  \"bound_runtime_chunks\": 0,\n  \"source_anchors\": 23,\n  \"units\": 36,\n  \"public_tasks\": 10,\n  \"synthetic_fixture_cases\": 10,\n  \"synthetic_blind_packets\": 2,\n  \"relative_links_checked\": 12,\n  \"limits\": \"No real retrieval/model/DB experiment; fixtures validate the contract only\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "actual HR01 original-source/adjudication regression",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/hr01/validate.py"
+      ],
+      "observed_at_utc": "2026-11-30T04:52:57.875089+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS_HR01_DEV_SOURCE_CHECKS_AND_HUMAN_ADJUDICATION\",\n  \"case_count\": 10,\n  \"accepted_dev_cases\": 10,\n  \"pending_review_items\": 0,\n  \"required_pdfs_hash_matched\": 9,\n  \"original_source_checks\": 23,\n  \"unit_count\": 36,\n  \"human_unit_defaults\": [\n    {\n      \"case_id\": \"HR01-09\",\n      \"unit\": \"人民币元\",\n      \"source_unit_explicit\": false\n    }\n  ],\n  \"other_nine_cases_unchanged\": true,\n  \"prior_source_and_approval_versions_preserved\": true,\n  \"relative_links_checked\": 214,\n  \"limits\": [\n    \"HR01-09人民币元为人审默认，不是原表披露；不能计作原文明确单位证据\",\n    \"仅10题dev；无正式实验、独立测试/代码/索引/模型基线冻结\",\n    \"历史chunk未恢复，非当前入库证明\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "15 gate tests directly invoked; not pytest",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import runpy; ns=runpy.run_path('tests/test_task_gate.py'); ts=sorted((n,f) for n,f in ns.items() if n.startswith('test_') and callable(f)); [(f(),print('PASS',n)) for n,f in ts]; print(str(len(ts))+' tests passed by direct Python invocation; not pytest')"
+      ],
+      "observed_at_utc": "2026-11-30T04:52:57.957301+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "PASS test_authorization_does_not_waive_lifecycle_or_evidence\nPASS test_authorization_does_not_waive_real_dependencies\nPASS test_authorized_parallel_inventory\nPASS test_default_still_rejects_parallel_inventory\nPASS test_duplicate_unknown_and_cycle\nPASS test_each_workstream_has_one_wip\nPASS test_gate_cli_against_actual_inventory\nPASS test_malformed_parallel_configuration_fails_even_when_idle\nPASS test_parallel_fields_and_membership_are_validated\nPASS test_real_inventory_allows_only_rr01_and_authorized_hr02_parallel\nPASS test_single_task_can_still_run_serially_without_parallel_registration\nPASS test_unregistered_third_task_cannot_join_parallel_work\nPASS test_valid_inventory\nPASS test_wip_transition_contract_evidence_blocker_and_dependencies\nPASS test_worktree_overlap_is_rejected\n15 tests passed by direct Python invocation; not pytest\n",
+      "stderr": ""
+    },
+    {
+      "label": "actual task inventory",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/project-tracking/task_gate.py"
+      ],
+      "observed_at_utc": "2026-11-30T04:52:57.984496+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Task gate: OK\n",
+      "stderr": ""
+    },
+    {
+      "label": "current real-source cases validate but remain unbound",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "aika.hybrid_eval",
+        "validate",
+        "docs/hr02/prepared-v2/cases.private.jsonl"
+      ],
+      "observed_at_utc": "2026-11-30T04:52:58.032884+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"valid_cases\": 10, \"unbound_cases\": 10}\n",
+      "stderr": ""
+    },
+    {
+      "label": "tracked whitespace",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "observed_at_utc": "2026-11-30T04:52:58.043425+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "final completed HR02 task gate",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/project-tracking/task_gate.py"
+      ],
+      "observed_at_utc": "2026-11-30T04:56:22.073063+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "Task gate: OK\n",
+      "stderr": ""
+    },
+    {
+      "label": "final artifact/source/hash/privacy validation",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/hr02/verify.py"
+      ],
+      "observed_at_utc": "2026-11-30T04:56:22.167593+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS_HR02_SAVED_CONTRACT_ARTIFACTS\",\n  \"actual_source_cases\": 10,\n  \"fact_groups\": 4,\n  \"full_cases\": 5,\n  \"partial_cases\": 5,\n  \"bound_runtime_chunks\": 0,\n  \"source_anchors\": 23,\n  \"units\": 36,\n  \"public_tasks\": 10,\n  \"synthetic_fixture_cases\": 10,\n  \"synthetic_blind_packets\": 2,\n  \"relative_links_checked\": 12,\n  \"limits\": \"No real retrieval/model/DB experiment; fixtures validate the contract only\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "HR01 still accepted; original bytes and files unchanged",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/hr01/validate.py"
+      ],
+      "observed_at_utc": "2026-11-30T04:56:22.320891+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS_HR01_DEV_SOURCE_CHECKS_AND_HUMAN_ADJUDICATION\",\n  \"case_count\": 10,\n  \"accepted_dev_cases\": 10,\n  \"pending_review_items\": 0,\n  \"required_pdfs_hash_matched\": 9,\n  \"original_source_checks\": 23,\n  \"unit_count\": 36,\n  \"human_unit_defaults\": [\n    {\n      \"case_id\": \"HR01-09\",\n      \"unit\": \"人民币元\",\n      \"source_unit_explicit\": false\n    }\n  ],\n  \"other_nine_cases_unchanged\": true,\n  \"prior_source_and_approval_versions_preserved\": true,\n  \"relative_links_checked\": 236,\n  \"limits\": [\n    \"HR01-09人民币元为人审默认，不是原表披露；不能计作原文明确单位证据\",\n    \"仅10题dev；无正式实验、独立测试/代码/索引/模型基线冻结\",\n    \"历史chunk未恢复，非当前入库证明\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "15 gate functions after HR02 completion",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import runpy; ns=runpy.run_path('tests/test_task_gate.py'); ts=sorted((n,f) for n,f in ns.items() if n.startswith('test_') and callable(f)); [(f(),print('PASS',n)) for n,f in ts]; print(str(len(ts))+' tests passed by direct Python invocation; not pytest')"
+      ],
+      "observed_at_utc": "2026-11-30T04:56:22.387956+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "PASS test_authorization_does_not_waive_lifecycle_or_evidence\nPASS test_authorization_does_not_waive_real_dependencies\nPASS test_authorized_parallel_inventory\nPASS test_default_still_rejects_parallel_inventory\nPASS test_duplicate_unknown_and_cycle\nPASS test_each_workstream_has_one_wip\nPASS test_gate_cli_against_actual_inventory\nPASS test_malformed_parallel_configuration_fails_even_when_idle\nPASS test_parallel_fields_and_membership_are_validated\nPASS test_real_inventory_allows_only_rr01_and_authorized_hr02_parallel\nPASS test_single_task_can_still_run_serially_without_parallel_registration\nPASS test_unregistered_third_task_cannot_join_parallel_work\nPASS test_valid_inventory\nPASS test_wip_transition_contract_evidence_blocker_and_dependencies\nPASS test_worktree_overlap_is_rejected\n15 tests passed by direct Python invocation; not pytest\n",
+      "stderr": ""
+    },
+    {
+      "label": "current tracking/plan/quality links and whitespace",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "from pathlib import Path\nimport re\nroot=Path.cwd();paths=[Path(n) for n in ['docs/project-tracking/HANDOFF.md','docs/project-tracking/PROGRESS.md','docs/project-tracking/DECISIONS.md','docs/project-tracking/AGENTS.md','docs/project-tracking/HYBRID-RETRIEVAL-HANDOFF.md','docs/hybrid-retrieval-experiment-plan.md','docs/QUALITY.md']];count=0\nfor p in paths:\n text=p.read_text();assert text.endswith('\\n') and all(s==s.rstrip() for s in text.splitlines()),str(p)\n for dest in re.findall(r'\\[[^\\]]+\\]\\(([^)]+)\\)',text):\n  if '://' in dest or dest.startswith('#'):continue\n  q=(p.parent/dest.split('#')[0]).resolve();assert q.is_relative_to(root) and q.exists(),(p,dest);count+=1\nprint(str(count)+' current tracking/plan/quality relative links checked')\n"
+      ],
+      "observed_at_utc": "2026-11-30T04:56:22.421829+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "219 current tracking/plan/quality relative links checked\n",
+      "stderr": ""
+    },
+    {
+      "label": "tracked whitespace",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "observed_at_utc": "2026-11-30T04:56:22.427758+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "final preservation",
+      "argv": [
+        "python3",
+        "-B",
+        "/tmp/hr02_preserve.py"
+      ],
+      "observed_at_utc": "2026-11-30T04:56:22.573600+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS_HR02_SCOPE_ONLY\",\n  \"baseline\": \"/tmp/aika-hr02-uirrn1ul/before-hashes.json\",\n  \"baseline_existing_files\": 958,\n  \"unchanged_existing_files\": 949,\n  \"changed_existing_files\": [\n    \"docs/QUALITY.md\",\n    \"docs/hybrid-retrieval-experiment-plan.md\",\n    \"docs/project-tracking/AGENTS.md\",\n    \"docs/project-tracking/DECISIONS.md\",\n    \"docs/project-tracking/HANDOFF.md\",\n    \"docs/project-tracking/HYBRID-RETRIEVAL-HANDOFF.md\",\n    \"docs/project-tracking/PROGRESS.md\",\n    \"docs/project-tracking/features.json\",\n    \"tests/test_task_gate.py\"\n  ],\n  \"all_HR01_files_unchanged\": true,\n  \"RR01_before_canonical_sha256\": \"791ac8d63ed5ed585cc5434b6661b0e82b8a83ad43041b544bb60397b77c2764\",\n  \"RR01_after_canonical_sha256\": \"791ac8d63ed5ed585cc5434b6661b0e82b8a83ad43041b544bb60397b77c2764\",\n  \"all_other_tasks_and_feature_objects_unchanged\": true,\n  \"white_list_only_added_explicit_HR02\": true,\n  \"legacy_rag_evaluators_and_business_code_unchanged\": true,\n  \"task_gate_implementation_unchanged\": true,\n  \"gate_tests_changed_only_authorized_inventory_function\": true,\n  \"prior_handoff_progress_decisions_and_plan_text_retained\": true,\n  \"branch\": \"docs/hybrid-retrieval-plan-20261130\",\n  \"head\": \"f0758d3a042dde9eb7f32229df44a16b229d9565\",\n  \"limits\": \"Only current worktree content comparison; no protected-worktree files or live-status inference\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "unified status",
+      "argv": [
+        "./docs/project-tracking/init.sh",
+        "status"
+      ],
+      "observed_at_utc": "2026-11-30T04:56:22.588781+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "## docs/hybrid-retrieval-plan-20261130\n M AGENTS.md\n M docs/QUALITY.md\n M docs/project-tracking/AGENTS.md\n M docs/project-tracking/DECISIONS.md\n M docs/project-tracking/HANDOFF.md\n M docs/project-tracking/PROGRESS.md\n M docs/project-tracking/features.json\n M docs/project-tracking/task_gate.py\n M tests/test_task_gate.py\n?? aika/hybrid_eval/\n?? docs/hr01/\n?? docs/hr02/\n?? docs/hybrid-retrieval-experiment-plan.md\n?? docs/project-tracking/HR-01-contract.md\n?? docs/project-tracking/HR-02-contract.md\n?? docs/project-tracking/HYBRID-RETRIEVAL-HANDOFF.md\n?? docs/project-tracking/hybrid-retrieval-plan-contract.md\n?? docs/project-tracking/parallel-wip-contract.md\n?? tests/test_hybrid_eval.py\nf0758d3 chore(checkpoint): preserve current RR-01 offline work state\n0739f0b Merge remote-tracking branch 'origin/main' into harness-v1-sync-20261128\nc74e85b feat(harness): establish AIKA development harness v1.0\n上下文：AGENTS.md；当前状态：docs/project-tracking/HANDOFF.md\n",
+      "stderr": ""
+    },
+    {
+      "label": "final HEAD",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "observed_at_utc": "2026-11-30T04:56:22.591892+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "f0758d3a042dde9eb7f32229df44a16b229d9565\n",
+      "stderr": ""
+    }
+  ],
+  "earlier_actual_checks": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_hybrid_eval.py",
+        "-v"
+      ],
+      "tests": 41,
+      "exit_code": 0,
+      "scope": "first implementation, before additional guard tests"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_hybrid_eval.py",
+        "-v"
+      ],
+      "tests": 44,
+      "exit_code": 0,
+      "scope": "after explicit human judgment/citation/refusal guards"
+    },
+    {
+      "label": "15 task gate functions directly invoked; not pytest",
+      "tests": 15,
+      "exit_code": 0
+    }
+  ],
+  "preclosure_status": "PASS",
+  "not_run": [
+    "pytest or full business suite/check/verify-task (no change to old implementations)",
+    "real retrieval variants or formal experiment",
+    "actual LLM/embedding/DB calls (authorized but unnecessary for deterministic contract)",
+    "independent review or human approval of newly generated model outputs (no such outputs)"
+  ],
+  "failed_final_checks": [],
+  "summary": {
+    "unit_tests": 46,
+    "direct_gate_tests": 15,
+    "prepared_real_dev_cases": 10,
+    "original_pdfs_hash_checked": 9,
+    "source_anchors": 23,
+    "units": 36,
+    "bound_runtime_chunks": 0,
+    "synthetic_contract_fixtures": 10,
+    "synthetic_blind_examples": 2,
+    "actual_model_calls": 0,
+    "actual_embedding_calls": 0,
+    "actual_database_connections": 0,
+    "HR02_status": "done",
+    "HR03_status": "planned"
+  }
+}

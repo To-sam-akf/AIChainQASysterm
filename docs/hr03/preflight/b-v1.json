@@ -1,0 +1,471 @@
+{
+  "runtime_version": "hr03_v1",
+  "run_id": "a7aa09d8-97b9-4923-890c-c173922bac5e",
+  "request_id": "task_e1f3353536d77434669a4804",
+  "question": "依据截至2026-05-15发表的指定资料，标注来源并区分事实、推理和缺口。生益科技的覆铜板/粘结片如何连接到线路板环节？结合胜宏科技的业务说明，比较材料与PCB制造角色，并指出不能确认的公司间关系。",
+  "variant": "HR_B",
+  "enabled": [
+    "B"
+  ],
+  "budget": {
+    "final_k": 3,
+    "candidate_depth": 20,
+    "context_bytes": 12000,
+    "query_bytes": 4096,
+    "wall_seconds": 120,
+    "max_calls": 5,
+    "rrf_constant": 60
+  },
+  "status": "ok",
+  "calls": [
+    {
+      "channel": "B",
+      "query": "依据截至2026-05-15发表的指定资料，标注来源并区分事实、推理和缺口。生益科技的覆铜板/粘结片如何连接到线路板环节？结合胜宏科技的业务说明，比较材料与PCB制造角色，并指出不能确认的公司间关系。",
+      "query_sha256": "4d6ab9158179c95189b5e57d48c3abfc9300f5588b3960eccbd78fef5f6aaa74",
+      "status": "completed",
+      "provider": {
+        "class": "BM25"
+      },
+      "usage": null,
+      "raw_candidate_count": 20,
+      "candidates": [
+        {
+          "chunk_id": "hr03_page_9dd5f79cc79d731c43f00f0bd708912f22ef59565b906feb35a06dbbb7f6cdfb",
+          "score": 146.28615037858015
+        },
+        {
+          "chunk_id": "hr03_page_2ea751bfce0c4d18fdd711e040576691c40795774ef7d2098cb533f3b8587a52",
+          "score": 128.68784221148348
+        },
+        {
+          "chunk_id": "hr03_page_3ab40d03af2f9ff1a37e45ae5c5eb1943bd94e3bc0678153b23f7b9d880f745a",
+          "score": 124.42920420286819
+        },
+        {
+          "chunk_id": "hr03_page_f6cffc36026eb2904208e2b1db1bdbbb79b3650256ed6c4cd3833c30f968b29e",
+          "score": 123.9713557018863
+        },
+        {
+          "chunk_id": "hr03_page_b68c4586398665e6cd08619dffb0250a67d4cffedc65efb4498a5ad52cf82ea4",
+          "score": 119.93288503498283
+        },
+        {
+          "chunk_id": "hr03_page_a082b5c14157a780f00dd4f8c363f966a67b18e9d7aa8c7dea3987ea1c41e2e4",
+          "score": 118.05917302155929
+        },
+        {
+          "chunk_id": "hr03_page_979dda2bcf5f03d019bf0a2be344c1e90559de8b634b4938441cb1f9e5c34569",
+          "score": 117.2249160772976
+        },
+        {
+          "chunk_id": "hr03_page_ec9028aa9724981a345cce41013490ec251de4a89323eadc94706d87abac0a0d",
+          "score": 115.5709853695087
+        },
+        {
+          "chunk_id": "hr03_page_9faa6fbd0a86940235ca6db1b8efcd34f4ea36563c8d5afa0a5cad5984808a88",
+          "score": 111.79753611092048
+        },
+        {
+          "chunk_id": "hr03_page_569c3faf0bcece7aeb24fa54ac385b755a38f3e315a308c6dda1279ac280ff0d",
+          "score": 108.86723057118158
+        },
+        {
+          "chunk_id": "hr03_page_9c75135a0c7ea917db3e2a6715aeafa6158d8b8ba44664f106b1f49dc6cf9346",
+          "score": 103.25257897559658
+        },
+        {
+          "chunk_id": "hr03_page_31f829457d8d782cb973a27857a60193607cbd384d30921141c176a2ff0b0507",
+          "score": 102.68086371706244
+        },
+        {
+          "chunk_id": "hr03_page_8e89db9f2cfe116260c3ffa016c63ad833f1570b394108dad16e033589d3dae7",
+          "score": 100.71401672263138
+        },
+        {
+          "chunk_id": "hr03_page_05c80bd6fdacc991bd38fdbc25d2d3447b5898ae3c3aae1d812fdf6c1d5aa53d",
+          "score": 100.3229765727976
+        },
+        {
+          "chunk_id": "hr03_page_81b311e019bf3bf1861daa1854b7f6d124832402352b73d2bc9899141be2d34e",
+          "score": 100.30978796713984
+        },
+        {
+          "chunk_id": "hr03_page_b858c9ef240ffefd523bd8c9208de1fb570396e86965117ec476cdb4d5948c9c",
+          "score": 95.44681683073009
+        },
+        {
+          "chunk_id": "hr03_page_07b1d2d0b7c8bedc21a410b7fc682fc87a9d05b84fec445082220747260c08cf",
+          "score": 93.2516377576294
+        },
+        {
+          "chunk_id": "hr03_page_48d1d9bf24dc3759181c57bb8f739c9d7129ddd5c83667eebd29f7cb8c7fc27e",
+          "score": 92.33975972843113
+        },
+        {
+          "chunk_id": "hr03_page_4ac169b37a5534a30105dd4f0e1677d415b0ac6abb8e5b38e47908c8f9e71977",
+          "score": 91.11447947792111
+        },
+        {
+          "chunk_id": "hr03_page_f91237c56dcf927255a37dcfe3ce36bc5c1ebb3ee2b6f2f5f863e0d6f2b2507e",
+          "score": 91.05370000871494
+        }
+      ],
+      "elapsed_seconds": 0.11750007599994206
+    }
+  ],
+  "channel_candidates": {
+    "B": [
+      {
+        "chunk_id": "hr03_page_9dd5f79cc79d731c43f00f0bd708912f22ef59565b906feb35a06dbbb7f6cdfb",
+        "score": 146.28615037858015
+      },
+      {
+        "chunk_id": "hr03_page_2ea751bfce0c4d18fdd711e040576691c40795774ef7d2098cb533f3b8587a52",
+        "score": 128.68784221148348
+      },
+      {
+        "chunk_id": "hr03_page_3ab40d03af2f9ff1a37e45ae5c5eb1943bd94e3bc0678153b23f7b9d880f745a",
+        "score": 124.42920420286819
+      },
+      {
+        "chunk_id": "hr03_page_f6cffc36026eb2904208e2b1db1bdbbb79b3650256ed6c4cd3833c30f968b29e",
+        "score": 123.9713557018863
+      },
+      {
+        "chunk_id": "hr03_page_b68c4586398665e6cd08619dffb0250a67d4cffedc65efb4498a5ad52cf82ea4",
+        "score": 119.93288503498283
+      },
+      {
+        "chunk_id": "hr03_page_a082b5c14157a780f00dd4f8c363f966a67b18e9d7aa8c7dea3987ea1c41e2e4",
+        "score": 118.05917302155929
+      },
+      {
+        "chunk_id": "hr03_page_979dda2bcf5f03d019bf0a2be344c1e90559de8b634b4938441cb1f9e5c34569",
+        "score": 117.2249160772976
+      },
+      {
+        "chunk_id": "hr03_page_ec9028aa9724981a345cce41013490ec251de4a89323eadc94706d87abac0a0d",
+        "score": 115.5709853695087
+      },
+      {
+        "chunk_id": "hr03_page_9faa6fbd0a86940235ca6db1b8efcd34f4ea36563c8d5afa0a5cad5984808a88",
+        "score": 111.79753611092048
+      },
+      {
+        "chunk_id": "hr03_page_569c3faf0bcece7aeb24fa54ac385b755a38f3e315a308c6dda1279ac280ff0d",
+        "score": 108.86723057118158
+      },
+      {
+        "chunk_id": "hr03_page_9c75135a0c7ea917db3e2a6715aeafa6158d8b8ba44664f106b1f49dc6cf9346",
+        "score": 103.25257897559658
+      },
+      {
+        "chunk_id": "hr03_page_31f829457d8d782cb973a27857a60193607cbd384d30921141c176a2ff0b0507",
+        "score": 102.68086371706244
+      },
+      {
+        "chunk_id": "hr03_page_8e89db9f2cfe116260c3ffa016c63ad833f1570b394108dad16e033589d3dae7",
+        "score": 100.71401672263138
+      },
+      {
+        "chunk_id": "hr03_page_05c80bd6fdacc991bd38fdbc25d2d3447b5898ae3c3aae1d812fdf6c1d5aa53d",
+        "score": 100.3229765727976
+      },
+      {
+        "chunk_id": "hr03_page_81b311e019bf3bf1861daa1854b7f6d124832402352b73d2bc9899141be2d34e",
+        "score": 100.30978796713984
+      },
+      {
+        "chunk_id": "hr03_page_b858c9ef240ffefd523bd8c9208de1fb570396e86965117ec476cdb4d5948c9c",
+        "score": 95.44681683073009
+      },
+      {
+        "chunk_id": "hr03_page_07b1d2d0b7c8bedc21a410b7fc682fc87a9d05b84fec445082220747260c08cf",
+        "score": 93.2516377576294
+      },
+      {
+        "chunk_id": "hr03_page_48d1d9bf24dc3759181c57bb8f739c9d7129ddd5c83667eebd29f7cb8c7fc27e",
+        "score": 92.33975972843113
+      },
+      {
+        "chunk_id": "hr03_page_4ac169b37a5534a30105dd4f0e1677d415b0ac6abb8e5b38e47908c8f9e71977",
+        "score": 91.11447947792111
+      },
+      {
+        "chunk_id": "hr03_page_f91237c56dcf927255a37dcfe3ce36bc5c1ebb3ee2b6f2f5f863e0d6f2b2507e",
+        "score": 91.05370000871494
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "chunk_id": "hr03_page_9dd5f79cc79d731c43f00f0bd708912f22ef59565b906feb35a06dbbb7f6cdfb",
+      "report_id": "annual_600183_2025",
+      "pdf_path": "data/raw_pdfs/annual/生益科技_2025年报.pdf",
+      "pdf_sha256": "cf39d9c7014358ef47ff0e38d3ae91cb9827c22432309b501165eafa95f00435",
+      "physical_page": 16,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_600183_2025.layout.txt",
+      "text": "                  广东生益科技股份有限公司2025 年年度报告\n\n\n覆铜板和   直接材\n             11,828,155,228.79   87.46      9,993,953,477.58   86.10    18.35\n粘结 片   料\n覆铜板和   直接人\n               612,591,948.23      4.53      530,900,820.29    4.57     15.39\n粘结片    工\n覆铜板和   制造费\n             1,082,858,369.23      8.01     1,082,747,275.20   9.33     0.01\n粘结片    用\n印制线路   直接材\n             4,789,675,666.26    73.37      2,297,681,015.59   63.60   108.46\n板      料\n印制线路   直接人\n               556,847,941.03      8.53      366,689,658.93    10.15    51.86\n板      工\n印制线路   制造费\n             1,181,588,245.32    18.10       948,335,324.83    26.25    24.60\n板      用\n废弃资源   直接材\n               613,483,967.20    84.29       542,538,749.01    83.26    13.08\n综合利用   料\n废弃资源   直接人\n                 8,078,861.12      1.11         6,746,519.80   1.04     19.75\n综合利用   工\n废弃资源   制造费\n               106,262,497.58    14.60       102,325,451.11    15.70    3.85\n综合利用   用\n       房地产\n       开发及\n房地产              92,283,707.55   100.00               不适用      不适用     不适用\n       物业服\n       务\n\n\n成本分析其他情况说明\n分行业及分产品分为覆铜板和粘结片、印制线路板、房地产、废弃资源综合利用。\n\n(5). 报告期主要子公司股权变动导致合并范围变化\n□适用 √不适用\n\n(6). 公司报告期内业务、产品或服务发生重大变化或调整有关情况\n□适用 √不适用\n\n(7). 主要销售客户及主要供应商情况\n属于同一控制人控制的客户或供应商视为同一客户或供应商合并列示，受同一国有资产管理机构\n实际控制的除外。\n下列客户及供应商信息按照同一控制口径合并计算列示的情况说明\n无\n\nA.公司主要销售客户及主要供应商情况\n√适用 □不适用\n前五名客户销售额828,049.37万元，占年度销售总额29.71%；其中前五名客户销售额中关联方销\n售额0万元，占年度销售总额0 。\n\n前五名供应商采购额508,841.63万元，占年度采购总额27.45%；其中前五名供应商采购额中关联\n方采购额0万元，占年度采购总额0。\n\n\n\n                                 16 / 235\n",
+      "text_sha256": "399273002923282dc5fe8e7bd0b80178acce67ef28d189b6bc8bf747b77c9600",
+      "char_start": 0,
+      "char_end": 1486,
+      "company": "生益科技",
+      "title": "生益科技2025年年度报告",
+      "published_at": "2026-04-25",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_2ea751bfce0c4d18fdd711e040576691c40795774ef7d2098cb533f3b8587a52",
+      "report_id": "annual_600183_2025",
+      "pdf_path": "data/raw_pdfs/annual/生益科技_2025年报.pdf",
+      "pdf_sha256": "cf39d9c7014358ef47ff0e38d3ae91cb9827c22432309b501165eafa95f00435",
+      "physical_page": 9,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_600183_2025.layout.txt",
+      "text": "                  广东生益科技股份有限公司2025 年年度报告\n\n\n对公司将《公开发行证券的公司信息披露解释性公告第 1 号——非经常性损益》未列举的项目认定\n为非经常性损益项目且金额重大的，以及将《公开发行证券的公司信息披露解释性公告第 1 号——\n非经常性损益》中列举的非经常性损益项目界定为经常性损益的项目，应说明原因。\n□适用 √不适用\n\n十一、 存在股权激励、员工持股计划的公司可选择披露扣除股份支付影响后的净利润\n□适用 √不适用\n\n十二、 采用公允价值计量的项目\n√适用 □不适用\n                                                       单位：元      币种：人民币\n                                                                 对当期利润的影\n 项目名称         期初余额               期末余额               当期变动\n                                                                     响金额\n交易性金融资产      130,421,012.74     748,000,567.15    617,579,554.41  11,122,346.79\n应收款项融资     1,632,555,065.17   1,303,159,704.40   -329,395,360.77\n其他非流动金融\n              11,385,281.00     10,000,000.00     -1,385,281.00   -1,135,321.41\n资产\n   合计      1,774,361,358.91   2,061,160,271.55   286,798,912.64    9,987,025.38\n\n十三、 其他\n□适用 √不适用\n\n\n                  第三节         管理层讨论与分析\n一、报告期内公司从事的业务情况\n（一）主要业务\n   公司从事的主要业务为：设计、生产和销售覆铜板和粘结片、印制线路板。生益科技立足于\n终端功能需求的解决者，始终坚持高标准、高品质、高性能，高可靠性，自主生产覆铜板、半固\n化片、绝缘层压板、金属基覆铜箔板、涂树脂铜箔、覆盖膜类等高端电子材料。产品主要供制作\n单、双面线路板及高多层线路板，广泛应用于高算力、AI 服务器、5G 天线、新一代通讯基站、\n大型计算机、高端服务器、航空航天工业、芯片封装、汽车电子、智能家居、工控医疗设备、家\n电、消费类终端以及各种中高档电子产品中。\n（二）经营模式\n   生益科技一直秉承“及时提供满足客户要求的产品和服务并持续改进”的经营管理理念，从\n质量控制、新品创新、技术进步、成本管控、流程完善、快准交付等几方面来确保给客户及时提\n供所需的产品和服务，以此回馈客户对我们的长期支持。同时，我们倡导与供应商及客户建立“双\n赢(win to win)”的战略合作关系，构建互助共同体，创造供应价值链。\n   通过执行严格的质量标准，采取系统的质量控制体系，我们不断提升产品质量，高度关注产\n品的一致性和稳定性并为全球客户提供绿色的、安全的产品及优质的售前售后服务。通过与客户\n间的互访沟通、产品推介、技术交流等多种渠道，广泛征集客户意见，了解客户需求和感受，以\n雄厚的技术力量和先进的生产硬件为基础，为客户提供优秀的产品和服务，协助他们解决交付和\n品质问题，增强客户黏性。生益科技提倡以顾客的需求和期望来驱动内部的经营管理，并主动创\n新和优化，经三十多年的不断提炼和改善，极大地满足了顾客的需求和期望，生益科技的品牌已\n深深扎根于客户的心中。\n   多年来，生益科技紧跟市场发展的技术要求，与市场上的先进终端客户进行技术合作，前瞻\n性地做好产品的技术规划。生益科技自主研发的多个种类的产品取得了先进终端客户的认证，产\n品被广泛地应用于高算力、AI 服务器、5G 天线、通讯骨干网络、新一代通讯基站、大型计算机、\n\n                                9 / 235\n",
+      "text_sha256": "4d2f2d663a34ea15d20e84e359fa2641e14d0416676b142624e1f69f8cad2dbe",
+      "char_start": 0,
+      "char_end": 1794,
+      "company": "生益科技",
+      "title": "生益科技2025年年度报告",
+      "published_at": "2026-04-25",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_3ab40d03af2f9ff1a37e45ae5c5eb1943bd94e3bc0678153b23f7b9d880f745a",
+      "report_id": "annual_600183_2025",
+      "pdf_path": "data/raw_pdfs/annual/生益科技_2025年报.pdf",
+      "pdf_sha256": "cf39d9c7014358ef47ff0e38d3ae91cb9827c22432309b501165eafa95f00435",
+      "physical_page": 31,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_600183_2025.layout.txt",
+      "text": "                                            广东生益科技股份有限公司2025 年年度报告\n\n\n\n\n       子公司   覆铜板、绝缘板、粘结片\n陕西生益         的研制、销售、技术咨询 135,488.35 万元 2,980,753,065.68 2,004,854,428.80 3,536,486,461.61   161,329,382.31   134,848,451.91\n             及服务。\n生益香港 子公司     进出口贸易         30,318 万港币    390,464,042.86   349,811,057.17   929,428,204.02    29,849,986.68    25,095,370.38\n     子公司     生产和销售新型电子元\n生益电子         器件（新型机电元件；多 83,182.12 万元 11,221,399,612.73 5,728,527,610.00 9,493,763,839.18 1,658,856,879.50 1,474,694,636.27\n             层印刷电路板）\n生益资本 子公司     股权投资            39,570 万元 1,105,710,424.10   649,474,001.79   866,037,493.53   166,118,934.23   131,019,140.96\n     子公司     设计研发、生产和销售覆\n             铜板、铜箔产品（以上均\n江苏生益         不含电镀）并提供售后服     50,000 万元   930,325,713.49   614,250,145.39   944,062,180.15    82,619,414.80    70,006,072.94\n             务；研发和销售粘结片等\n             材料并提供售后服务。\n       子公司   设计、生产和销售覆铜板\n江西生益                        140,000 万元 2,634,528,898.11 1,323,432,885.66 1,896,199,639.05   176,718,282.18   154,006,410.14\n             和粘结片\n       子公司   房地产开发与经营、物业\n生益地产                        218,300 万元 2,332,752,739.45 1,965,384,082.57   105,713,510.93   -64,501,699.98   -77,682,719.36\n             管理和自有房屋租赁\n生益科技 子公司\n             控股投资。                 10 万元港币      395,582,680.95     371,662,824.51                -1,528,147.97   -1,543,461.22\n（国际）\n     子公司     化工产品销售、货物进出\n益安贸易         口、国内贸易代理、环保             1000 万元      1,949,433.97      1,377,759.04    897,779.12   -1,331,765.03   -1,124,351.38\n             咨询服务、信息咨询服务\n\n 报告期内取得和处置子公司的情况\n □适用 √不适用\n 其他说明\n □适用 √不适用\n\n (八) 公司控制的结构化主体情况\n □适用    √不适用\n\n                                                        31 / 235\n",
+      "text_sha256": "95e835f3ca4b1a9dba56017db5deeede02dc50fb82215d858bf304d2c54e1d6f",
+      "char_start": 0,
+      "char_end": 1677,
+      "company": "生益科技",
+      "title": "生益科技2025年年度报告",
+      "published_at": "2026-04-25",
+      "time_key": "annual:2025"
+    }
+  ],
+  "context_bytes": 10931,
+  "skipped": [],
+  "deadline_type": "soft wall check; HTTP separately bounded",
+  "cache_policy": "no persistent query/result/HyDE cache",
+  "retry_count": 0,
+  "context_budget_unit": "UTF-8 serialized source records, not generator tokens",
+  "fusion": [
+    {
+      "chunk_id": "hr03_page_9dd5f79cc79d731c43f00f0bd708912f22ef59565b906feb35a06dbbb7f6cdfb",
+      "score": 0.01639344262295082,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_2ea751bfce0c4d18fdd711e040576691c40795774ef7d2098cb533f3b8587a52",
+      "score": 0.016129032258064516,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_3ab40d03af2f9ff1a37e45ae5c5eb1943bd94e3bc0678153b23f7b9d880f745a",
+      "score": 0.015873015873015872,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_f6cffc36026eb2904208e2b1db1bdbbb79b3650256ed6c4cd3833c30f968b29e",
+      "score": 0.015625,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_b68c4586398665e6cd08619dffb0250a67d4cffedc65efb4498a5ad52cf82ea4",
+      "score": 0.015384615384615385,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_a082b5c14157a780f00dd4f8c363f966a67b18e9d7aa8c7dea3987ea1c41e2e4",
+      "score": 0.015151515151515152,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 6
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_979dda2bcf5f03d019bf0a2be344c1e90559de8b634b4938441cb1f9e5c34569",
+      "score": 0.014925373134328358,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 7
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_ec9028aa9724981a345cce41013490ec251de4a89323eadc94706d87abac0a0d",
+      "score": 0.014705882352941176,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_9faa6fbd0a86940235ca6db1b8efcd34f4ea36563c8d5afa0a5cad5984808a88",
+      "score": 0.014492753623188406,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 9
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_569c3faf0bcece7aeb24fa54ac385b755a38f3e315a308c6dda1279ac280ff0d",
+      "score": 0.014285714285714285,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_9c75135a0c7ea917db3e2a6715aeafa6158d8b8ba44664f106b1f49dc6cf9346",
+      "score": 0.014084507042253521,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 11
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_31f829457d8d782cb973a27857a60193607cbd384d30921141c176a2ff0b0507",
+      "score": 0.013888888888888888,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 12
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_8e89db9f2cfe116260c3ffa016c63ad833f1570b394108dad16e033589d3dae7",
+      "score": 0.0136986301369863,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 13
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_05c80bd6fdacc991bd38fdbc25d2d3447b5898ae3c3aae1d812fdf6c1d5aa53d",
+      "score": 0.013513513513513514,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 14
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_81b311e019bf3bf1861daa1854b7f6d124832402352b73d2bc9899141be2d34e",
+      "score": 0.013333333333333334,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 15
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_b858c9ef240ffefd523bd8c9208de1fb570396e86965117ec476cdb4d5948c9c",
+      "score": 0.013157894736842105,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 16
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_07b1d2d0b7c8bedc21a410b7fc682fc87a9d05b84fec445082220747260c08cf",
+      "score": 0.012987012987012988,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 17
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_48d1d9bf24dc3759181c57bb8f739c9d7129ddd5c83667eebd29f7cb8c7fc27e",
+      "score": 0.01282051282051282,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 18
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_4ac169b37a5534a30105dd4f0e1677d415b0ac6abb8e5b38e47908c8f9e71977",
+      "score": 0.012658227848101266,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 19
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_f91237c56dcf927255a37dcfe3ce36bc5c1ebb3ee2b6f2f5f863e0d6f2b2507e",
+      "score": 0.0125,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 20
+        }
+      ]
+    }
+  ],
+  "elapsed_seconds": 0.11806005399989772,
+  "total_calls": 1,
+  "provenance": {
+    "corpus_sha256": "55d07285625597e35372bc4123c7f2ab53e75a2342ef6a66631b381e054ee852",
+    "task_file_sha256": "daf7c6c8dc263d8cb545ae14a1fbcf5b2bfb659fc37e6d9a68a52b058d0a4317",
+    "role": "few-query real preflight only; no accuracy or scheme-benefit comparison"
+  }
+}

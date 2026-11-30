@@ -1,20 +1,54 @@
 # 质量与验证边界
 
-基线日期 2026-11-28；验证对象为含用户未提交修改的本地工作树副本，而非干净提交。测试命令与结果见 `project-tracking/HANDOFF.md`。CI (`.github/workflows/ci.yml`) 覆盖 Python pytest、离线 demo、QA/Agent smoke、前端 build 和 Compose config；前端 lint 已有脚本，但 CI 未调用。测试目录涵盖检索、Agent、证据、API、动态知识库、MCP、评测、报告及浏览器；pytest 通过数量不是代码覆盖率，目前没有测量的覆盖率数据。
+Harness V2.0 根据任务风险选择验证，默认目标级授权。模式用于指导工作，不新增状态机或审批系统。
 
-已观察问题：离线 QA 5 题 smoke 有 2 个告警；它是探索性程序评分，不是独立准确率。前端 build 报图谱 chunk 大于 500 kB。安装器 dry-run 测试使用临时项目目录、用户配置目录和 skill 来源，不应改动用户配置。没有 Git 元数据的副本会使实验快照测试失败。
+| 原约束 | Lightweight Harness |
+| --- | --- |
+| 阶段合同、阶段重新授权、任务白名单 | 用户授权覆盖完整目标及必要子任务；仅超范围或超预算时补授权 |
+| 全局/每流 WIP=1、排期当依赖 | 去掉 WIP 门槛；保留真实依赖及工作区/资源隔离 |
+| 普通任务独立合同、复审、成套封存 | 简短目标与完成证据；仅任务确有需要时增加文档 |
+| 固定 check + smoke 或全量回归 | 按改动定向验证；高风险或关键链路才扩大 |
+| 接手读取历史进度/决策及审查记录 | 默认只读根 AGENTS 和最新 HANDOFF，其他按需 |
+| 状态文档反复追加每轮日志 | HANDOFF 最新状态、PROGRESS 里程碑、DECISIONS 长期决策；详细历史归档 |
 
-真实 PostgreSQL 动态资料完整生命周期、外部 LLM/embedding、Neo4j、真实浏览器到后端端到端及生产部署本次未验证。浏览器测试依赖单独启动的 Vite、Chrome/Chromium，并拦截 API，不是完整后端集成。模型评测可能收费；`eval-full` 只运行无模型的完整 QA/Agent 集合，正式 A/B/E/F 及真实服务需要明确授权、冻结配置和数据后按量化评估指南执行。
+## 三种模式
 
-## 命令
+- **Explore**：实验、评测、消融、原型。优先产生真实可分析数据，明确输入、配置、评分、实际耗时、Token 与费用。开发集不能当独立测试集；正式对照须保持数据/配置/评分可比，标签不进入检索或生成。离线 fixture、预检、连通性不等于效果提升。
+- **Standard**：普通功能与 Bug 修复（默认）。执行与修改直接相关的测试，关键链路按需补集成；无强制全量回归或独立复审。
+- **Strict**：高风险安全、数据迁移、核心架构。按实际风险扩大验证，必要时准备回退和独立审查。用户明确要求的审查仍应执行；不为每个步骤重复审批。
 
-`init.sh setup` 明确安装锁定 Python 和前端依赖；`doctor` 只查看本机工具，不查密钥。`check` 是定向回归、lint/build 和 diff 检查；`test` 是 pytest 全量（外部集成依测试自身条件跳过）；`e2e` 要求 `AIKA_WEB_TEST_URL` 和浏览器；`eval-smoke` 为 CI 同等离线 demo/QA/Agent；`eval-full` 为不设 limit 的离线 QA/Agent；`verify-task` 串行执行 check 和 smoke，不能替代任务专属验收、独立审查或真实集成。输出写临时目录；这些命令不迁移数据库。测试和构建仍可能生成缓存/构建产物，建议在隔离副本执行。`setup` 需要网络并修改依赖环境。
+只修复当前目标的阻断缺陷，其他技术债务简记待办，不自动开启无限循环。验证结果写到已有交接或任务结果中即可；实验可以直接保存在运行输出与汇总表中，无需拆成多份报告。
 
-## Harness 修复后的约束
+## 命令及门禁
 
-`init.sh` 离线命令将 `TEST_DATABASE_URL` 与 `DATABASE_URL` 明确设为空，防止 `.env` 恢复；直接运行 pytest 时，未显式启用破坏性测试也会清空数据库地址并禁用 PostgreSQL。破坏性 PostgreSQL 测试默认跳过；仅显式传 `--allow-destructive-postgres` 且启动 pytest 前设置 `TEST_DATABASE_URL` 为本机、无 URL 参数、库名 `aika_test_*` 时才运行，并要求启动时显式设置可解析、无 URL 参数且数据库名不同的 `DATABASE_URL`；普通目标未知或库名相同时拒绝，即使主机名或端口不同。名称和本机检查不能证明库无重要数据，执行者仍必须确保库是专用临时库；实际数据库本轮未测。
+入口为 `docs/project-tracking/init.sh`：
 
-QA CLI `--mode diagnostic` 检查报告完整性，不将 fail 或 warn 当作程序运行失败；`regression` 要求无 fail 且原有总体分至少 0.35，可保留 warn；`acceptance` 还要求无 warn、完整题集（无 limit）和可读取的持久报告。空、缺失、不一致或未识别结果均失败；其他套件目前仅支持诊断模式。现有 smoke/full 是诊断，退出 0 不表示质量验收。`init.sh task-gate` 验证清单的 ID、依赖、任务转换、WIP、合同和证据；`check` 和 `verify-task` 包含此检查。原独立审查报告保留，待新独立审查。
+| 命令 | 实际范围 |
+| --- | --- |
+| `status` / `doctor` | 查看 Git/依赖；不连接服务、不读取密钥 |
+| `task-gate` | 标准库清单检查；支持无 `.venv` 的系统 Python 3 |
+| `check tests/test_x.py [pytest 参数]` | 门禁 + 指定离线定向测试；`verify-task` 同义 |
+| `check` / `verify-task`（无参数） | 仅门禁，明确提示未执行任务测试，不代表任务验收 |
+| `frontend-check` | 前端 lint/build，按前端改动需要执行 |
+| `regression` | 保留原综合检查：门禁、角色/会话/API/动态知识库定向回归、前端 lint/build 和 diff 检查 |
+| `test` / `e2e` | 显式全量 pytest / 需 URL 和浏览器的可选测试 |
+| `eval-smoke` / `eval-full` | 无付费模型的离线诊断，不代表真实质量验收 |
+| `setup` | 显式联网安装锁定依赖，修改依赖环境 |
 
+门禁保留唯一 ID、依赖存在/无环、活动与完成任务的真实依赖、合法状态/可选模式、done 的简短证据、blocked 的原因及已声明工作区不重叠。`history` 可省略，已有 history 仅检查状态合法与末项一致；不强制阶段转换。`acceptance_contract`、独立审查、命令字段、WIP、工作流授权文本及成员白名单不作为普通任务前置。门禁不能证明填写内容真实或代替运行时费用限制与用户授权。
 
-2026-11-28 Harness V1.0 收尾：CI 直接执行实际清单的 task-gate；该门禁只能检查清单自述一致性，不能证明手工填写的转换历史和证据真实，仍依赖人工复核。QA 报告校验题集身份、逐题评分和汇总；历史 QA 告警及前端包体积问题保留为技术债务。真实集成仍未验证。
+CI 保留现有 pytest、门禁、离线诊断、前端构建及 Compose 检查；本地普通任务无需重复执行整套 CI。
+
+## 必须保留的安全约束
+
+不得伪造测试/实验/审查结果，不得泄漏密钥、破坏已有改动、覆盖历史实验。不经授权不提交推送、不写共享数据库、不迁移、不执行超预算远程调用；模式选择不豁免这些限制。
+
+离线命令仍清空 `TEST_DATABASE_URL` / `DATABASE_URL`，防止 dotenv 恢复连接，禁用 PostgreSQL 并使用 CSV 图。直接 pytest 默认也清空数据库变量。破坏性 PostgreSQL 测试默认跳过，必须显式 `--allow-destructive-postgres`、本地无 URL 参数的 `aika_test_*` 专用库，以及显式可解析且库名不同的普通 `DATABASE_URL`；目标未知、同库（含本机地址别名）连接前拒绝。库名检查不能证明数据可丢弃，仍需确认专用临时库。
+
+QA `diagnostic` 只检查完整性；`regression` 还要求无 fail 且分数至少 0.35；`acceptance` 还要求无 warn、完整题集及可读持久报告。空、缺失或统计不一致均拒绝。其他套件目前只有诊断模式，退出 0 不能冒充验收。
+
+## 已知验证边界与历史
+
+历史离线 QA 有 warn，前端图谱有大包告警；它们不自动阻塞无关任务。真实模型、embedding、PostgreSQL、Neo4j、浏览器到后端及部署的验收范围，必须以对应任务真实记录为准，不从 pytest 数量推断。浏览器拦截 API 的测试不代表完整集成。
+
+旧详细交接、进度、决策及修改前规则保存在 [V1 原路径快照](project-tracking/archive/pre-lightweight-20261130.tar.gz)，阅读方法见[归档说明](project-tracking/archive/README.md)。原审查、实验输出及哈希清单留在原目录；活动规则演进导致旧清单涉及的文件哈希变化时，保留历史差异，不改清单制造通过。

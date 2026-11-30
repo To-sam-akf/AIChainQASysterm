@@ -1,0 +1,135 @@
+{
+  "checked_on": "2026-11-30",
+  "worktree": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+  "input_files": {
+    "data/metadata/reports_manifest.csv": {
+      "sha256": "bd4bc93412e76fd328024cc9a450fae1a5a604af4ba928c7c3bada8e5b7fc696",
+      "count": 64,
+      "count_unit": "records",
+      "role": "historical_excerpt_or_metadata_not_original_gold"
+    },
+    "data/curated_merged/evidence_spans.csv": {
+      "sha256": "b5357b4cee79eecdd419610c43f02b9b3a03eacb622498d302a23287d06e3007",
+      "count": 568,
+      "count_unit": "records",
+      "role": "historical_excerpt_or_metadata_not_original_gold"
+    },
+    "data/curated_merged/claims.csv": {
+      "sha256": "7a5ac6ced0d7c9638c1a42ec2a312ed9be983746fc46563917fd82a2effc06ec",
+      "count": 568,
+      "count_unit": "records",
+      "role": "historical_excerpt_or_metadata_not_original_gold"
+    },
+    "data/curated_merged/relations.csv": {
+      "sha256": "2cbac6ffbe881b72a7f76c4d29df7ccfb77108c72e1eb69868b00fae748872c0",
+      "count": 10539,
+      "count_unit": "records",
+      "role": "historical_excerpt_or_metadata_not_original_gold"
+    },
+    "data/curated_merged/entities.csv": {
+      "sha256": "0c3e4cda10245cf923162702cccb0a4266c0dced095b5247e78b88648b5a5757",
+      "count": 6968,
+      "count_unit": "records",
+      "role": "historical_excerpt_or_metadata_not_original_gold"
+    },
+    "data/curated_merged/segment_dossiers.jsonl": {
+      "sha256": "ead09d9396366332c13db91fe6f2e24515235922ec149d1b2d45dc903b6f4618",
+      "count": 9,
+      "count_unit": "records",
+      "role": "historical_excerpt_or_metadata_not_original_gold"
+    },
+    "data/verified/relations.csv": {
+      "sha256": "06a868840367e25dddfad7df553f03795b69b87cfb43149e2e487f8ddb65d207",
+      "count": 1219,
+      "count_unit": "records",
+      "role": "historical_excerpt_or_metadata_not_original_gold"
+    },
+    "data/verified/entities.csv": {
+      "sha256": "9354ea3cf33926d86e8b7d6322e6e11bc6ca646e375426f6179418fea7186b46",
+      "count": 768,
+      "count_unit": "records",
+      "role": "historical_excerpt_or_metadata_not_original_gold"
+    },
+    "data/eval/benchmark_v2_dev.jsonl": {
+      "sha256": "462be860368d5dd77440e5e8228f2828ae9841d0b749d39954243dc902e5d38a",
+      "count": 20,
+      "count_unit": "records",
+      "role": "historical_excerpt_or_metadata_not_original_gold"
+    },
+    "data/eval/benchmark_v2_review.md": {
+      "sha256": "cdb412d8c9fcb7a744efda78fa4692b2ab7d0414cb1ba14daf143eedcd5f4f79",
+      "count": 1306,
+      "count_unit": "lines",
+      "role": "historical_excerpt_or_metadata_not_original_gold"
+    },
+    "data/eval/benchmark_v2_reviews.jsonl": {
+      "sha256": "59f28faaa5261ba2b1aa8b99aa18540a717321222596806fbf7b9d1913867336",
+      "count": 25,
+      "count_unit": "records",
+      "role": "historical_excerpt_or_metadata_not_original_gold"
+    },
+    "data/eval/benchmark_v2_snapshot_dev.jsonl": {
+      "sha256": "128adf1b70231e5f41c744da9cf5bda48a2c89ae5d24c06e7d50d5a9da679103",
+      "count": 20,
+      "count_unit": "records",
+      "role": "historical_excerpt_or_metadata_not_original_gold"
+    },
+    "data/eval/experiment_protocol_v1.md": {
+      "sha256": "a62358b551d1b90df505918a8f05ef1460bda5394834c18fc578a877b1559295",
+      "count": 177,
+      "count_unit": "lines",
+      "role": "historical_excerpt_or_metadata_not_original_gold"
+    },
+    "data/eval/qa_benchmark_v1.jsonl": {
+      "sha256": "ee226280154a973be4f87b3427252a141065070d4051e1af397ec1f94a910e89",
+      "count": 50,
+      "count_unit": "records",
+      "role": "historical_excerpt_or_metadata_not_original_gold"
+    },
+    "data/eval/rag_retrieval_v1.jsonl": {
+      "sha256": "c9269508426e749283dc15d94f1d736d35e839ffd5c858c6e3e8a8000dad69e9",
+      "count": 50,
+      "count_unit": "records",
+      "role": "historical_excerpt_or_metadata_not_original_gold"
+    },
+    "data/eval/rag_retrieval_v2.jsonl": {
+      "sha256": "dc9599bf4c7692a13b1acd65b7a5e24cbc488f61093764303fcb314973d0e77f",
+      "count": 50,
+      "count_unit": "records",
+      "role": "historical_excerpt_or_metadata_not_original_gold"
+    }
+  },
+  "manifest_records": 64,
+  "manifest_statuses": {
+    "downloaded": 61,
+    "manual_reference": 3
+  },
+  "original_directories": {
+    "raw_pdfs": [],
+    "parsed_text": [],
+    "chunks": [],
+    "rag": [],
+    "extracted": []
+  },
+  "manifest_existing_local_files": [],
+  "available_chunk_count": 0,
+  "notes": [
+    "未读正式数据库或外部网页；不从受保护工作区寻找资料。",
+    "50题v1/v2相同case_id；20题dev/snapshot/review是同一题族，不按文件累计。",
+    "报告/块SHA在旧文件中存在不代表当前可读取对应原文。",
+    "curated/verified为图派生整理，只可作线索，不作逐边标准真值。"
+  ],
+  "rechecks": [
+    {
+      "round_id": "r02",
+      "checked_at_utc": "2026-11-30T03:43:45.865556+00:00",
+      "audit_path": "docs/hr01/rounds/r02/audit.json",
+      "required_originals": 9,
+      "required_originals_available": 0,
+      "new_originals": 0,
+      "available_chunks": 0,
+      "manifest_records": 64,
+      "manifest_existing_local_files": 0
+    }
+  ]
+}

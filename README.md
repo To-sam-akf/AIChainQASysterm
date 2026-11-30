@@ -148,7 +148,8 @@ npm run dev
 
 ## 项目跟进记录
 
-- [进度与验收边界](docs/project-tracking/PROGRESS.md)：当前完成情况、验证记录和下一步。
+- [最新交接](docs/project-tracking/HANDOFF.md)：新会话默认与根 AGENTS.md 一起阅读；当前目标、完成项、下一步及真实阻断。
+- [里程碑](docs/project-tracking/PROGRESS.md)：重要交付及验证边界，详细历史按需查归档。
 - [设计决策](docs/project-tracking/DECISIONS.md)：关键选择、原因、代价和未决事项。
 - [接手与恢复流程](docs/project-tracking/AGENTS.md)：如何继续工作、保存与查看检查点。
-- `./docs/project-tracking/init.sh status` 查看状态；`./docs/project-tracking/init.sh check` 执行相关回归和前端构建。实现检查点为 `f466506`，可用 `git show --stat f466506` 查看修改范围。
+- `./docs/project-tracking/init.sh status` 查看状态；`init.sh check tests/test_x.py` 执行指定定向测试；无参数只检查清单。前端按需用 `frontend-check`，原综合检查用 `regression`。模式及安全约束见 [QUALITY.md](docs/QUALITY.md)。历史实现检查点为 `f466506`。

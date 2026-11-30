@@ -1,0 +1,69 @@
+{
+  "scope": "HR03 isolated preflight only",
+  "authorization": "user explicitly started HR03; retains models/embedding/related DB authorization from HR02",
+  "shared_databases": {
+    "postgres": "read-only metadata/aggregate transactions; PostgreSQL17.10,6189chunks,61reports,Qwen/Qwen3-Embedding-8B,2048d",
+    "neo4j": "read-only metadata/source snapshot;5.26.28,1219edges all annual_000938_2025,outside nine-report scope",
+    "writes": 0,
+    "recorded_queries": [
+      "docs/hr03/discover_services.py",
+      "docs/hr03/export_services.py"
+    ],
+    "source_snapshot": "docs/hr03/runtime/neo4j-snapshot.json"
+  },
+  "local_embedding": {
+    "fastembed": "0.9.1",
+    "model": "BAAI/bge-small-zh-v1.5",
+    "dimension": 512,
+    "provider": "CPUExecutionProvider",
+    "own_interpreter": "/tmp/aika-hr03-runtime-venv/bin/python",
+    "pages": 1711,
+    "passage_segments": 14897,
+    "maximum_segments_per_page": 31,
+    "build_elapsed_seconds": 211.74860712199984,
+    "actual_query_embeddings_in_saved_runs": 4,
+    "additional_model_probe_query": 1,
+    "remote_embedding_requests": 0,
+    "manifest": "docs/hr03/vector-current-manifest.json",
+    "cpu_time_billing": "not measured; no hosted embedding API"
+  },
+  "remote_chat": {
+    "provider": "DeepSeek official OpenAI endpoint; exact official /anthropic env path normalized",
+    "requested_model": "deepseek-v4-pro",
+    "credential_source": "process environment only; values never printed/persisted",
+    "http_attempts_reserved": 2,
+    "maximum_attempts_this_round": 2,
+    "max_tokens_per_request": 192,
+    "maximum_prompt_utf8_bytes": 4096,
+    "thinking": false,
+    "automatic_retries": 0,
+    "timeout_seconds": 45,
+    "results": [
+      {
+        "reservation": 1,
+        "result": "URLError",
+        "usage": null
+      },
+      {
+        "reservation": 2,
+        "result": "HTTP401",
+        "usage": null
+      }
+    ],
+    "actual_billed_usd": null,
+    "cost_status": "unknown; failed requests do not prove a zero bill",
+    "conservative_peak_cap_usd_less_than": 0.02,
+    "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "ledger": "docs/hr03/runtime/hyde-ledger.jsonl",
+    "remaining_requests_this_round": 0
+  },
+  "not_run": [
+    "answer generation/scoring",
+    "10x6 experiment",
+    "six-scheme accuracy/benefit comparison",
+    "database writes/migrations",
+    "production Qwen2048 retrieval",
+    "independent review",
+    "HR04"
+  ]
+}

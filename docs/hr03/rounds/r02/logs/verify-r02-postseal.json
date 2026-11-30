@@ -1,0 +1,14 @@
+{
+  "name": "r02-verifier-postseal",
+  "argv": [
+    "python3",
+    "-B",
+    "docs/hr03/rounds/r02/verify_r02.py"
+  ],
+  "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+  "observed_at_utc": "2026-11-30T06:46:11.046657+00:00",
+  "exit_code": 0,
+  "expected_exit_code": 0,
+  "stdout": "{\n  \"status\": \"PASS_R02_OFFLINE_REPAIR_SEAL\",\n  \"runtime_version\": \"hr03_v2\",\n  \"runtime_code_sha256\": \"082badb4f696e0385508e013bacac58d4dd14cce3044174b0c0231b05330628c\",\n  \"artifact_files\": 29,\n  \"evidence_files\": 99,\n  \"runtime_assets\": 34,\n  \"old_seals\": 6,\n  \"relative_links_checked\": 176,\n  \"tokenizers\": \"0.23.3\",\n  \"hr03_status\": \"in_progress\",\n  \"limits\": \"offline seal verification only; no model/DB/real FULL; HR-03 remains in_progress\"\n}\n",
+  "stderr": ""
+}

@@ -1,0 +1,15 @@
+{
+  "name": "old-r01-verifier",
+  "argv": [
+    "python3",
+    "-B",
+    "docs/hr03/verify.py"
+  ],
+  "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+  "observed_at_utc": "2026-11-30T06:45:36.305309+00:00",
+  "exit_code": 1,
+  "expected_exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/home/sanmu/AIQASYS-hybrid-retrieval-plan/docs/hr03/verify.py\", line 148, in <module>\n    main()\n  File \"/home/sanmu/AIQASYS-hybrid-retrieval-plan/docs/hr03/verify.py\", line 138, in main\n    assert digest((ROOT/name).read_bytes())==sha,name\nAssertionError: aika/hybrid_runtime/__init__.py\n",
+  "interpretation": "expected historical failure: r02 code changes no longer match the preserved r01 artifact-manifest; old manifest not rewritten"
+}

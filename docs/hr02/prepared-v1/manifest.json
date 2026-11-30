@@ -1,0 +1,28 @@
+{
+  "protocol_version": "hr02_v1",
+  "role": "HR02 development contract preparation, not retrieval results",
+  "cases": 10,
+  "source_anchor_count": 23,
+  "unit_count": 36,
+  "original_pdfs_checked": 9,
+  "bound_runtime_chunks": 0,
+  "ready_for_retrieval_scoring": false,
+  "input_hashes": {
+    "docs/hr01/current.json": "44ee5dd53fa650c2e32aff77a08095c52e1aac2b5a866cd566b636e010522454",
+    "docs/hr01/rounds/r03/user-approval.json": "cfc27a16f33b610ef7bc396d14bf2ee1231efb12b0709f22222a344b2fde95c6",
+    "docs/hr01/rounds/r04/evidence.json": "81ef103db18a54d1c6363215b1d6a37193eaa92c4e7a4e0984b8edbea1fbd8f4",
+    "docs/hr01/rounds/r05/cases.jsonl": "81dd388d5424058bd2a33a280882e0a7fa27476485cb1716ead1577c93d7e749",
+    "docs/hr01/rounds/r05/user-adjudication.json": "319a36ce6234b435486408d2a8c2783f77506f3a21f2099ac1f0b4627d30595f"
+  },
+  "original_pdf_hashes": {
+    "data/raw_pdfs/annual/生益科技_2025年报.pdf": "cf39d9c7014358ef47ff0e38d3ae91cb9827c22432309b501165eafa95f00435",
+    "data/raw_pdfs/annual/胜宏科技_2025年报.pdf": "2d13d1746e8a6fda8960201f8d5dc759de19f650d2b5db4a5c8082d5df197099",
+    "data/raw_pdfs/annual/中际旭创_2025年报.pdf": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+    "data/raw_pdfs/annual/新易盛_2025年报.pdf": "3432905a431a8254c2274c2188269e94cfc5a69e92c7d34332a5a3a7da8b15b6",
+    "data/raw_pdfs/research/AI算力产业链研报_03_开源证券_20260510_北交所化工专题报告：AI算力散热革命-关注北交所液冷产业链，三祥科技_利.pdf": "7ea5f3c5690041193bf1b46da7c5ad8b25457d3dd9cd1e639170e89b0c32ba35",
+    "data/raw_pdfs/annual/英维克_2025年报.pdf": "2cbfc5dc8a60b01212b68d930fb06d0a25bd74563cd1942bd87161246c3a1472",
+    "data/raw_pdfs/annual/申菱环境_2025年报.pdf": "9f3e0616759471fab100a768b8cb67c7a6188d0287a5a5ab4c932596ac663e81",
+    "data/raw_pdfs/annual/浪潮信息_2025年报.pdf": "a292147237341c5918930d25497ec4db92af13b3991b71ecddea2740886931b0",
+    "data/raw_pdfs/annual/工业富联_2025年报.pdf": "21939eda6d98778d2e5bf54cccf82f86d5dd7a127c2a86706bc78d075b19b567"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "model": "BAAI/bge-small-zh-v1.5",
+  "dimension": 512,
+  "fastembed": "0.9.1",
+  "provider": "CPUExecutionProvider",
+  "numpy": "2.4.6",
+  "onnxruntime": "1.32.0",
+  "corpus_sha256": "55d07285625597e35372bc4123c7f2ab53e75a2342ef6a66631b381e054ee852",
+  "index_sha256": "f9de344d129a4ba28e47440aef36c104a4b1e883dbcf8ab885b0f5a49a755b96",
+  "pages": 1711,
+  "segments": 14897,
+  "maximum_segments_per_page": 31,
+  "segmentation": "240 character initial slices, actual untruncated tokenizer <=500 tokens; repeated metadata prefix <=100 chars",
+  "pooling": "character-weighted mean of all segment embeddings, L2 normalized",
+  "model_file_hashes": {
+    "CACHEDIR.TAG": "f6572428f6d5e1575e73a1502895a8731f10757dfbb634909c6e154b849af91d",
+    "blobs/.huggingface-shared-blobs": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "blobs/9e/9eedf0673c9aa300264fe51ef8df7c22e09538e5512f8132f3c2b65ef8143076": "1294ea4b6331115a353d81f96b85e8c8d7fdcc284453d5b2fab5b016230aad38",
+    "blobs/9e/9eedf0673c9aa300264fe51ef8df7c22e09538e5512f8132f3c2b65ef8143076.refs": "61161acf77351ab087a39c1bc51fb339b95b17f4decad0687a09818c9f2421ea",
+    "models--Qdrant--bge-small-zh-v1.5/blobs/1294ea4b6331115a353d81f96b85e8c8d7fdcc284453d5b2fab5b016230aad38": "1294ea4b6331115a353d81f96b85e8c8d7fdcc284453d5b2fab5b016230aad38",
+    "models--Qdrant--bge-small-zh-v1.5/blobs/3a59388f0fd1bd22dec2ce7902c1be8e1fb84107": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a",
+    "models--Qdrant--bge-small-zh-v1.5/blobs/60938626ad1097a0c1a14be4f8340e32c714a056": "9088751d39abbf86ec3d19ffca92ad62ad19075f7e59712e6c71217fa125d1d3",
+    "models--Qdrant--bge-small-zh-v1.5/blobs/a8b3208c2884c4efb86e49300fdd3dc877220cdf": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+    "models--Qdrant--bge-small-zh-v1.5/blobs/cdb3043fc938fc918c06e66cf704c2ba58f88747": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+    "models--Qdrant--bge-small-zh-v1.5/files_metadata.json": "fd935dcebdb64019e9e1d3b73210cc4d783a81b5e0a26ff867cfd6a7ab7a9e5b",
+    "models--Qdrant--bge-small-zh-v1.5/snapshots/46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59/config.json": "9088751d39abbf86ec3d19ffca92ad62ad19075f7e59712e6c71217fa125d1d3",
+    "models--Qdrant--bge-small-zh-v1.5/snapshots/46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59/model_optimized.onnx": "1294ea4b6331115a353d81f96b85e8c8d7fdcc284453d5b2fab5b016230aad38",
+    "models--Qdrant--bge-small-zh-v1.5/snapshots/46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59/special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+    "models--Qdrant--bge-small-zh-v1.5/snapshots/46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59/tokenizer.json": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+    "models--Qdrant--bge-small-zh-v1.5/snapshots/46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59/tokenizer_config.json": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a",
+    "models--Qdrant--bge-small-zh-v1.5/trees/46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59.json": "c8fdaa22239c10b54c8766db68edf254f02a85a93c601a123a8d857d6071b51e"
+  },
+  "elapsed_seconds": 211.74860712199984,
+  "embedding_origin_corpus_sha256": "c8e37a76574916a4278ad199f314da5f56715c4233dd58f70f3b453f1e1aeb3d",
+  "alignment": {
+    "reason": "split graph into a separate file so G-disabled routes cannot read graph data",
+    "all_original_and_current_page_objects_identical": true,
+    "pages_compared": 1711,
+    "vector_bytes_unchanged": true,
+    "model_and_pooling_unchanged": true
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "created_at_utc": "2026-11-30T06:47:05.357961+00:00",
+  "artifact_manifest_r02_sha256": "4ab47351e617a8d5d98fa9a27cc9250bbbfef45f2adeb69c0e0fb2ca6436c4a4",
+  "evidence_manifest_r02_sha256": "ecf9ac577bfbe348a568604c4b48aace4dc01060fc2fe9aac3509663a6f9ac69",
+  "vector_manifest_r02_sha256": "c66426aaf218575a8c2fb59bebe621e8969311264e83872b5f3fe1979b2a794d",
+  "review_r01_sha256": "fd2e63e4cf53c13aa653781f74c86203508cd95c25e5cb81fe2bea2ca3b00d26",
+  "old_artifact_r01_sha256": "b0133042b17dc349a92282f33cd78ad3689d95f2ff7bb2a3873e239baea754e0",
+  "new_verifier": {
+    "exit_code": 0,
+    "status": "PASS_R02_OFFLINE_REPAIR_SEAL"
+  },
+  "old_verifier": {
+    "exit_code": 1,
+    "error": "AssertionError: aika/hybrid_runtime/__init__.py",
+    "reason": "r02 code changes intentionally diverge from preserved r01 artifact manifest"
+  },
+  "private_task_reject": {
+    "exit_code": 2,
+    "trace_created": false,
+    "error": "public task rejected: public task contains private/unexpected fields"
+  },
+  "git_head": "f0758d3a042dde9eb7f32229df44a16b229d9565",
+  "branch": "docs/hybrid-retrieval-plan-20261130",
+  "model_calls": 0,
+  "shared_db_calls": 0,
+  "remote_http_requests": 0,
+  "hr03_status": "in_progress",
+  "next_stage_started": false,
+  "limits": "offline repair/seal only; real H/FULL and independent re-review pending"
+}

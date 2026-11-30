@@ -1,0 +1,16 @@
+{
+  "name": "hr01-regression",
+  "argv": [
+    "python3",
+    "-B",
+    "docs/hr01/validate.py"
+  ],
+  "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+  "observed_at_utc": "2026-11-30T08:13:12.258861+00:00",
+  "exit_code": 1,
+  "expected_exit_code": 0,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/home/sanmu/AIQASYS-hybrid-retrieval-plan/docs/hr01/validate.py\", line 163, in <module>\n    main()\n  File \"/home/sanmu/AIQASYS-hybrid-retrieval-plan/docs/hr01/validate.py\", line 34, in main\n    runpy.run_path(str(validator))[\"main\"]()\n  File \"/home/sanmu/AIQASYS-hybrid-retrieval-plan/docs/hr01/rounds/r05/validate.py\", line 21, in main\n    runpy.run_path(str(OUT.parent/'r04/validate.py'))['main']()\n  File \"/home/sanmu/AIQASYS-hybrid-retrieval-plan/docs/hr01/rounds/r04/validate.py\", line 76, in main\n    assert not local(e['reported_pdf_path']).exists()\nAssertionError\n",
+  "expected_failure_text": null,
+  "matches_expectation": false
+}

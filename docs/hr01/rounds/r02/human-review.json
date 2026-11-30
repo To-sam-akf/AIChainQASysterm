@@ -1,0 +1,127 @@
+{
+  "review_version": "r02_review_v1",
+  "proposed_scope_manifest": "docs/hr01/rounds/r02/review-scope.json",
+  "proposed_scope_sha256": "b8158281568a34242277c6f0fb287f1675b1bbb0a3944dbb22a9b8ab8850c59d",
+  "records": [
+    {
+      "case_id": "HR01-01",
+      "human_status": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "time_basis": null,
+      "decision": null,
+      "reviewed_scope": null,
+      "confirmed_content_sha256": null,
+      "source_message": null,
+      "comments": null
+    },
+    {
+      "case_id": "HR01-02",
+      "human_status": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "time_basis": null,
+      "decision": null,
+      "reviewed_scope": null,
+      "confirmed_content_sha256": null,
+      "source_message": null,
+      "comments": null
+    },
+    {
+      "case_id": "HR01-03",
+      "human_status": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "time_basis": null,
+      "decision": null,
+      "reviewed_scope": null,
+      "confirmed_content_sha256": null,
+      "source_message": null,
+      "comments": null
+    },
+    {
+      "case_id": "HR01-04",
+      "human_status": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "time_basis": null,
+      "decision": null,
+      "reviewed_scope": null,
+      "confirmed_content_sha256": null,
+      "source_message": null,
+      "comments": null
+    },
+    {
+      "case_id": "HR01-05",
+      "human_status": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "time_basis": null,
+      "decision": null,
+      "reviewed_scope": null,
+      "confirmed_content_sha256": null,
+      "source_message": null,
+      "comments": null
+    },
+    {
+      "case_id": "HR01-06",
+      "human_status": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "time_basis": null,
+      "decision": null,
+      "reviewed_scope": null,
+      "confirmed_content_sha256": null,
+      "source_message": null,
+      "comments": null
+    },
+    {
+      "case_id": "HR01-07",
+      "human_status": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "time_basis": null,
+      "decision": null,
+      "reviewed_scope": null,
+      "confirmed_content_sha256": null,
+      "source_message": null,
+      "comments": null
+    },
+    {
+      "case_id": "HR01-08",
+      "human_status": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "time_basis": null,
+      "decision": null,
+      "reviewed_scope": null,
+      "confirmed_content_sha256": null,
+      "source_message": null,
+      "comments": null
+    },
+    {
+      "case_id": "HR01-09",
+      "human_status": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "time_basis": null,
+      "decision": null,
+      "reviewed_scope": null,
+      "confirmed_content_sha256": null,
+      "source_message": null,
+      "comments": null
+    },
+    {
+      "case_id": "HR01-10",
+      "human_status": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "time_basis": null,
+      "decision": null,
+      "reviewed_scope": null,
+      "confirmed_content_sha256": null,
+      "source_message": null,
+      "comments": null
+    }
+  ]
+}

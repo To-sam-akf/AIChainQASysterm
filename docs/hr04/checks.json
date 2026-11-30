@@ -1,0 +1,82 @@
+{
+  "records": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_hybrid*.py",
+        "-v"
+      ],
+      "at_utc": "2026-11-30T08:42:57.111029+00:00",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_budget_survives_reopen_and_forbids_retry_and_extra_call (test_hybrid_development.DevelopmentTests) ... ok\ntest_cost_and_report_threshold_refuse_before_http (test_hybrid_development.DevelopmentTests) ... ok\ntest_explicit_env_mapping_normalizes_only_official_origins (test_hybrid_development.DevelopmentTests) ... ok\ntest_graph_cap_is_configurable_without_changing_default (test_hybrid_development.DevelopmentTests) ... ok\ntest_success_records_real_usage_and_bounded_payload (test_hybrid_development.DevelopmentTests) ... ok\ntest_unknown_usage_retains_attempt_and_does_not_echo_exception (test_hybrid_development.DevelopmentTests) ... ok\ntest_blind_export_discards_variant_and_gold_metadata (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_cli_prepare_and_validate_roundtrip_uses_actual_source_files (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_cli_score_writes_fixture_results_but_rejects_reuse (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_complete_supported_answer_passes (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_empty_exports_are_not_successful_review_runs (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_human_judgment_requires_traceable_identity_and_review_content (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_missing_required_refusal_counts_zero_in_its_applicable_denominator (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_model_assisted_judgment_is_not_human_approved_truth (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_no_citations_is_na_and_explicitly_counted (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_public_task_allowlist_excludes_all_gold_and_filters (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_public_task_rejects_label_or_filter_injection (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_refusal_boundary_violation_and_correct_refusal (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_severe_unsupported_relation_overrides_path_hit (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_short_answer_cannot_hide_missing_points (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_timeout_or_no_output_cannot_be_success (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_unconfirmed_model_failure_also_cannot_become_adjudicated_failure (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_unresolved_semantics_not_determined_only_denominator (test_hybrid_eval.AnswerAndExportTests) ... ok\ntest_assumed_currency_never_becomes_explicit_source_unit (test_hybrid_eval.DatasetContractTests) ... ok\ntest_boolean_grade_and_unknown_anchor_rejected (test_hybrid_eval.DatasetContractTests) ... ok\ntest_common_fact_cannot_be_omitted_from_short_alternative (test_hybrid_eval.DatasetContractTests) ... ok\ntest_complete_pool_cannot_hide_unmapped_required_source (test_hybrid_eval.DatasetContractTests) ... ok\ntest_default_currency_credit_injection_rejected (test_hybrid_eval.DatasetContractTests) ... ok\ntest_legacy_metrics_and_filters_not_imported_by_new_package (test_hybrid_eval.DatasetContractTests) ... ok\ntest_load_validates_entire_jsonl_and_unique_ids (test_hybrid_eval.DatasetContractTests) ... ok\ntest_missing_edge_cannot_be_used_in_allowed_path_or_combination (test_hybrid_eval.DatasetContractTests) ... ok\ntest_reject_vacuous_or_duplicate_sufficient_sets (test_hybrid_eval.DatasetContractTests) ... ok\ntest_reversed_discontinuous_or_cross_time_path_rejected (test_hybrid_eval.DatasetContractTests) ... ok\ntest_unbound_cannot_fabricate_chunk_judgments (test_hybrid_eval.DatasetContractTests) ... ok\ntest_valid_fixture_and_real_source_adapter (test_hybrid_eval.DatasetContractTests) ... ok\ntest_aggregate_includes_unresolved_and_na_denominators (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_aggregate_rejects_mixed_k_or_repeated_case_as_independent (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_alternative_route_does_not_require_all_other_route_edges (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_and_requires_both_parts_and_is_not_a_duplicate (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_boolean_or_nonpositive_k_rejected (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_broad_and_direct_precision_are_separate_and_use_requested_k (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_different_chunks_repeating_fact_do_not_increase_coverage (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_equivalent_anchor_or_counts_once (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_exact_duplicate_chunks_removed_before_k (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_known_zero_contradiction_is_not_unjudged (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_ndcg_uses_graded_gain_and_log_discount (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_no_evidence_or_accepted_path_is_na_not_zero (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_ordinary_failure_counts_zero_but_invalid_config_separate (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_partial_coverage_does_not_become_full_answer_coverage (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_path_hit_without_shared_role_does_not_complete_task (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_real_cases_not_scored_before_actual_chunk_binding (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_unknown_is_not_negative_and_has_bounds (test_hybrid_eval.RetrievalScoringTests) ... ok\ntest_all_six_routes_use_exact_enabled_ports (test_hybrid_runtime.RuntimeTests) ... ok\ntest_calls_reserved_and_stopped_at_cap (test_hybrid_runtime.RuntimeTests) ... ok\ntest_candidate_depth_enforced (test_hybrid_runtime.RuntimeTests) ... ok\ntest_disabled_ports_are_not_even_looked_up (test_hybrid_runtime.RuntimeTests) ... ok\ntest_duplicate_candidates_cannot_gain_credit (test_hybrid_runtime.RuntimeTests) ... ok\ntest_empty_backend_results (test_hybrid_runtime.RuntimeTests) ... ok\ntest_failure_not_empty_success (test_hybrid_runtime.RuntimeTests) ... ok\ntest_hyde_changes_only_vector_queries (test_hybrid_runtime.RuntimeTests) ... ok\ntest_invalid_backend_score_fails_explicitly (test_hybrid_runtime.RuntimeTests) ... ok\ntest_invalid_budget_rejected_before_factory (test_hybrid_runtime.RuntimeTests) ... ok\ntest_nested_rrf_uses_ranks_not_raw_score_scales (test_hybrid_runtime.RuntimeTests) ... ok\ntest_oversize_hyde_stops_before_second_vector_call (test_hybrid_runtime.RuntimeTests) ... ok\ntest_per_case_instruction_injection_rejected (test_hybrid_runtime.RuntimeTests) ... ok\ntest_private_fields_and_filters_are_rejected_before_services (test_hybrid_runtime.RuntimeTests) ... ok\ntest_query_budget_rejected_before_factory (test_hybrid_runtime.RuntimeTests) ... ok\ntest_soft_wall_timeout_is_explicit (test_hybrid_runtime.RuntimeTests) ... ok\ntest_tampered_source_fails (test_hybrid_runtime.RuntimeTests) ... ok\ntest_two_requests_do_not_reuse_hyde_or_query_cache (test_hybrid_runtime.RuntimeTests) ... ok\ntest_unknown_chunk_fails_source_expansion (test_hybrid_runtime.RuntimeTests) ... ok\ntest_unknown_variant_rejected_before_factory (test_hybrid_runtime.RuntimeTests) ... ok\ntest_whole_page_budget_skip_does_not_truncate_or_stop_search (test_hybrid_runtime.RuntimeTests) ... ok\ntest_actual_bm25_lexical_match_and_no_match (test_hybrid_runtime.SourceTests) ... ok\ntest_global_hyde_cap_survives_new_provider_and_never_calls_http (test_hybrid_runtime.SourceTests) ... ok\ntest_graph_no_seed_returns_no_evidence (test_hybrid_runtime.SourceTests) ... ok\ntest_graph_two_hops_do_not_cross_time_and_preserve_source_direction (test_hybrid_runtime.SourceTests) ... ok\ntest_hyde_http_failure_is_reserved_once_and_not_retried (test_hybrid_runtime.SourceTests) ... ok\ntest_no_gold_imports_in_retrieval_or_builders (test_hybrid_runtime.SourceTests) ... ok\ntest_official_anthropic_origin_maps_to_openai_protocol_without_secret_output (test_hybrid_runtime.SourceTests) ... ok\ntest_source_identity_tampering_rejected (test_hybrid_runtime.SourceTests) ... ok\ntest_source_store_checks_content_address_and_is_readonly (test_hybrid_runtime.SourceTests) ... ok\ntest_vector_wrong_model_and_dimension_refuse_before_backend (test_hybrid_runtime.SourceTests) ... ok\ntest_graph_records_expansion_cap_flag (test_hybrid_runtime_r02.R02Tests) ... ok\ntest_h_failure_metadata_is_recorded_in_call (test_hybrid_runtime_r02.R02Tests) ... ok\ntest_h_success_usage_is_recorded_in_call (test_hybrid_runtime_r02.R02Tests) ... ok\ntest_runtime_code_hash_is_stable_and_in_trace (test_hybrid_runtime_r02.R02Tests) ... ok\ntest_trace_records_and_applies_effective_variant_cap (test_hybrid_runtime_r02.R02Tests) ... ok\ntest_variant_cap_table_matches_routes (test_hybrid_runtime_r02.R02Tests) ... ok\n\n----------------------------------------------------------------------\nRan 89 tests in 0.596s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "./docs/project-tracking/init.sh",
+        "task-gate"
+      ],
+      "at_utc": "2026-11-30T08:42:57.133017+00:00",
+      "exit_code": 0,
+      "stdout": "Task gate: OK\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "at_utc": "2026-11-30T08:42:57.138385+00:00",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "./docs/project-tracking/init.sh",
+        "task-gate"
+      ],
+      "at_utc": "2026-11-30T08:52:17.148978+00:00",
+      "exit_code": 0,
+      "stdout": "Task gate: OK\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "at_utc": "2026-11-30T08:52:17.167449+00:00",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "model_calls": 0,
+  "embedding_inference_calls": 0,
+  "shared_database_calls": 0,
+  "scoring_provenance": {
+    "docs/hr04/analyze.py": "ee02e2c0baccc480b10ae424fa770c78d85622e1b9e1b8deeee65e1c756d5516",
+    "aika/hybrid_eval/scoring.py": "d0a89f08ae1230adfbd35d359ff4863a66cb8a86ff5ff346f401d6b9347dae65",
+    "aika/hybrid_eval/schema.py": "fd8f0ffe5804ec1860f6dd0b6648208cd5d65391e11f48768ed8dabd4389bfc7",
+    "docs/hr03/bound-v2/cases.private.jsonl": "9df5f3dc882688a12f2b9762aa8af9396f23bb63755e3d9674cf667d80df573c",
+    "docs/hr02/prepared-v2/tasks.private-map.json": "f02c56e614a3d71af2fa589ba08edbb2fd13dbd17d7808ba3b9c513b1a2eb890"
+  },
+  "final_document_check": {
+    "local_links": 39,
+    "new_sources_compile": true,
+    "current_runtime_code_matches_execution": true,
+    "git_diff_check_exit": 0,
+    "task_gate_exit": 0,
+    "note": "89 hybrid unittests already passed; unchanged implementation not retested redundantly after documentation updates."
+  }
+}

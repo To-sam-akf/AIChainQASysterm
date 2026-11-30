@@ -1,0 +1,31 @@
+{
+  "status": "PASS_COMPLETED_DEV_MATRIX_INTEGRITY",
+  "retrieval_tasks": 60,
+  "queries": 10,
+  "strategies": 6,
+  "all_retrieval_status_ok": true,
+  "backend_calls": {
+    "B": 50,
+    "V": 70,
+    "H": 20,
+    "G": 20
+  },
+  "source_evidence_slots_verified": 348,
+  "H_finish_reasons": {
+    "stop": 20
+  },
+  "G_cap_reached": 6,
+  "judged_query_page_pairs": 128,
+  "AI_numeric_corrections": 2,
+  "known_grade_agreements": 24,
+  "known_pairs": 25,
+  "original_known_labels_retained": true,
+  "selected_unjudged_after_AI_review": 0,
+  "new_human_reviews": 0,
+  "protected_old_experiment_files": 264,
+  "cost_estimated_usd": 0.20989980000000003,
+  "actual_billed_usd": null,
+  "reported_before_threshold": true,
+  "formal_independent_test": false,
+  "answer_generation": false
+}

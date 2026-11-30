@@ -1,0 +1,255 @@
+{
+  "round": "HR03-r03",
+  "scope": "Offline acceptance/state/document checks only; no retrieval, model, embedding, HTTP or shared DB calls.",
+  "records": [
+    {
+      "name": "task-gate",
+      "argv": [
+        "./docs/project-tracking/init.sh",
+        "task-gate"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T08:13:12.258056+00:00",
+      "exit_code": 1,
+      "expected_exit_code": 0,
+      "expected_failure_text": null,
+      "matches_expectation": false,
+      "raw_log": "docs/hr03/rounds/r03/logs/task-gate.json",
+      "output_tail": "缺少 Python 环境：执行 init.sh setup 或参照 README。\n"
+    },
+    {
+      "name": "hr01-regression",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/hr01/validate.py"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T08:13:12.258861+00:00",
+      "exit_code": 1,
+      "expected_exit_code": 0,
+      "expected_failure_text": null,
+      "matches_expectation": false,
+      "raw_log": "docs/hr03/rounds/r03/logs/hr01-regression.json",
+      "output_tail": "))[\"main\"]()\n  File \"/home/sanmu/AIQASYS-hybrid-retrieval-plan/docs/hr01/rounds/r05/validate.py\", line 21, in main\n    runpy.run_path(str(OUT.parent/'r04/validate.py'))['main']()\n  File \"/home/sanmu/AIQASYS-hybrid-retrieval-plan/docs/hr01/rounds/r04/validate.py\", line 76, in main\n    assert not local(e['reported_pdf_path']).exists()\nAssertionError\n"
+    },
+    {
+      "name": "hr02-historical-seal",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/hr02/verify.py"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T08:13:12.259243+00:00",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "expected_failure_text": "AssertionError: tests/test_task_gate.py",
+      "matches_expectation": true,
+      "raw_log": "docs/hr03/rounds/r03/logs/hr02-historical-seal.json",
+      "output_tail": "Traceback (most recent call last):\n  File \"/home/sanmu/AIQASYS-hybrid-retrieval-plan/docs/hr02/verify.py\", line 109, in <module>\n    main()\n  File \"/home/sanmu/AIQASYS-hybrid-retrieval-plan/docs/hr02/verify.py\", line 100, in main\n    assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == h, name\nAssertionError: tests/test_task_gate.py\n"
+    },
+    {
+      "name": "r02-historical-verifier",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/hr03/rounds/r02/verify_r02.py"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T08:13:12.260441+00:00",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "expected_failure_text": "hash mismatch: docs/hr03/current.json",
+      "matches_expectation": true,
+      "raw_log": "docs/hr03/rounds/r03/logs/r02-historical-verifier.json",
+      "output_tail": "main()\n  File \"/home/sanmu/AIQASYS-hybrid-retrieval-plan/docs/hr03/rounds/r02/verify_r02.py\", line 32, in main\n    check_hash(name, sha)\n  File \"/home/sanmu/AIQASYS-hybrid-retrieval-plan/docs/hr03/rounds/r02/verify_r02.py\", line 18, in check_hash\n    raise AssertionError('hash mismatch: '+name)\nAssertionError: hash mismatch: docs/hr03/current.json\n"
+    },
+    {
+      "name": "diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T08:13:12.260649+00:00",
+      "exit_code": 2,
+      "expected_exit_code": 0,
+      "expected_failure_text": null,
+      "matches_expectation": false,
+      "raw_log": "docs/hr03/rounds/r03/logs/diff-check.json",
+      "output_tail": "AGENTS.md:8: new blank line at EOF.\n"
+    },
+    {
+      "name": "gate-functions",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import runpy; ns=runpy.run_path('tests/test_task_gate.py'); fs=sorted((n,f) for n,f in ns.items() if n.startswith('test_') and callable(f)); [(f(),print('PASS',n)) for n,f in fs]; print('plain gate functions:',len(fs),'(not pytest)')"
+      ],
+      "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+      "observed_at_utc": "2026-11-30T08:13:12.262233+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_failure_text": null,
+      "matches_expectation": true,
+      "raw_log": "docs/hr03/rounds/r03/logs/gate-functions.json",
+      "output_tail": "lows_only_rr01_and_authorized_hr03_parallel\nPASS test_single_task_can_still_run_serially_without_parallel_registration\nPASS test_unregistered_third_task_cannot_join_parallel_work\nPASS test_valid_inventory\nPASS test_wip_transition_contract_evidence_blocker_and_dependencies\nPASS test_worktree_overlap_is_rejected\nplain gate functions: 15 (not pytest)\n"
+    },
+    {
+      "name": "task-gate-system-python",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/project-tracking/task_gate.py"
+      ],
+      "observed_at_utc": "2026-11-30T08:13:56.531810+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/rounds/r03/logs/task-gate-system-python.json"
+    },
+    {
+      "name": "authorized-diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "docs/hr03/current.json",
+        "docs/project-tracking/features.json",
+        "docs/project-tracking/HANDOFF.md",
+        "docs/project-tracking/PROGRESS.md",
+        "docs/project-tracking/DECISIONS.md"
+      ],
+      "observed_at_utc": "2026-11-30T08:13:56.535941+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/rounds/r03/logs/authorized-diff-check.json"
+    },
+    {
+      "name": "r03-limited-acceptance-audit",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/hr03/rounds/r03/verify_acceptance.py"
+      ],
+      "observed_at_utc": "2026-11-30T08:14:52.988976+00:00",
+      "exit_code": 1,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/rounds/r03/logs/r03-audit.json"
+    },
+    {
+      "name": "r03-limited-acceptance-audit-v2",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/hr03/rounds/r03/verify_acceptance.py"
+      ],
+      "observed_at_utc": "2026-11-30T08:15:06.153407+00:00",
+      "exit_code": 1,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/rounds/r03/logs/r03-audit-v2.json"
+    },
+    {
+      "name": "r03-limited-acceptance-audit-v3",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/hr03/rounds/r03/verify_acceptance.py"
+      ],
+      "observed_at_utc": "2026-11-30T08:16:01.354327+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/rounds/r03/logs/r03-audit-v3.json"
+    },
+    {
+      "name": "final-authorized-diff",
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "docs/hr03/current.json",
+        "docs/project-tracking/features.json",
+        "docs/project-tracking/HANDOFF.md",
+        "docs/project-tracking/PROGRESS.md",
+        "docs/project-tracking/DECISIONS.md"
+      ],
+      "observed_at_utc": "2026-11-30T08:16:27.054777+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/rounds/r03/logs/final-authorized-diff.json"
+    },
+    {
+      "name": "final-r03-audit",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/hr03/rounds/r03/verify_acceptance.py"
+      ],
+      "observed_at_utc": "2026-11-30T08:16:27.961194+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "raw_log": "docs/hr03/rounds/r03/logs/final-r03-audit.json"
+    }
+  ],
+  "pre_close_r02_verifier": {
+    "raw_log": "docs/hr03/rounds/r03/r02-before-close.json",
+    "exit_code": 0
+  },
+  "all_exit_codes_and_reasons_match_expectations": false,
+  "historical_failure_explanation": {
+    "r02": "First actual failure is sealed current.json hash mismatch. State/history in_progress assertions later in the unchanged verifier are also obsolete, but were not reached. No old seal was edited.",
+    "hr02": "Existing shared tests/test_task_gate.py differs from old HR02 seal; HR02 source bytes remain unchanged in this round."
+  },
+  "not_run": [
+    "second FULL",
+    "10x6",
+    "retrieval effect scoring",
+    "answer generation/scoring",
+    "model or embedding inference",
+    "remote HTTP",
+    "shared database",
+    "HR-04",
+    "HR-05",
+    "full application regression"
+  ],
+  "resource_usage_this_round": {
+    "remote_http_requests": 0,
+    "model_calls": 0,
+    "embedding_calls": 0,
+    "shared_database_connections": 0
+  },
+  "preservation": "docs/hr03/rounds/r03/preservation.json",
+  "unexpected_failures": [
+    {
+      "check": "task-gate",
+      "actual_exit_code": 1,
+      "reason": "init.sh requires this workspace .venv/bin/python; absent. No installation performed.",
+      "fallback": "task-gate-system-python passed (0); does not make unified entry pass."
+    },
+    {
+      "check": "hr01-regression",
+      "actual_exit_code": 1,
+      "reason": "Immutable R04 validator line 76 asserts optional E17 PDF absent; file now exists. Failure retained, original validator and annotations unchanged.",
+      "optional_pdf_path": "data/raw_pdfs/industry/AI算力行业知识_2025_绿色算力发展研究报告（2025年）.pdf",
+      "optional_pdf_size": 2754559,
+      "optional_pdf_mtime_observation": "2026-05-16T08:01:14.271477+00:00",
+      "supplemental_scope": "Source hashes/23 anchors/R05 adjudication checked separately; not full HR01 regression PASS or acceptance of E17."
+    },
+    {
+      "check": "diff-check",
+      "actual_exit_code": 2,
+      "reason": "AGENTS.md:8: new blank line at EOF; same bytes as opening baseline. Protected existing change left intact.",
+      "opening_sha256": "f03c3772f2627fe717faf3a873138b13879fce6752ffe70ab165924b1f73c607",
+      "current_sha256": "f03c3772f2627fe717faf3a873138b13879fce6752ffe70ab165924b1f73c607",
+      "supplemental_check": "authorized-diff-check passed (0), plus new file whitespace check"
+    }
+  ],
+  "status": "OFFLINE_CHECKS_RECORDED_WITH_THREE_UNEXPECTED_EXISTING_STATE_FAILURES; historical expected failures retained",
+  "supplemental_audit_note": "Attempt 1 incorrectly used spaced JSON rather than the runner compact separators for context bytes; corrected. Attempt 2 ran before preservation.json existed; source/trace checks passed up to local link check. Both draft failures retained. Attempt 3 is the final supplemental audit, separate from original failed HR01 regression.",
+  "final_supplemental_audit_exit_code": 0,
+  "finished_at_utc": "2026-11-30T08:16:27.961413+00:00"
+}

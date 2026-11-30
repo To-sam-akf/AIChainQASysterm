@@ -1,0 +1,156 @@
+{
+  "round_id": "r05",
+  "status": "PASS_HR01_COMPLETED_WITH_EXPLICIT_UNIT_DEFAULT",
+  "records": [
+    {
+      "label": "source provenance and real adjudication",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/hr01/validate.py"
+      ],
+      "observed_at_utc": "2026-11-30T04:29:57.243192+00:00",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS_HR01_DEV_SOURCE_CHECKS_AND_HUMAN_ADJUDICATION\",\n  \"case_count\": 10,\n  \"accepted_dev_cases\": 10,\n  \"pending_review_items\": 0,\n  \"required_pdfs_hash_matched\": 9,\n  \"original_source_checks\": 23,\n  \"unit_count\": 36,\n  \"human_unit_defaults\": [\n    {\n      \"case_id\": \"HR01-09\",\n      \"unit\": \"人民币元\",\n      \"source_unit_explicit\": false\n    }\n  ],\n  \"other_nine_cases_unchanged\": true,\n  \"prior_source_and_approval_versions_preserved\": true,\n  \"relative_links_checked\": 190,\n  \"limits\": [\n    \"HR01-09人民币元为人审默认，不是原表披露；不能计作原文明确单位证据\",\n    \"仅10题dev；无正式实验、独立测试/代码/索引/模型基线冻结\",\n    \"历史chunk未恢复，非当前入库证明\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "actual task gate before completion",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/project-tracking/task_gate.py"
+      ],
+      "observed_at_utc": "2026-11-30T04:29:57.263737+00:00",
+      "exit_code": 0,
+      "stdout": "Task gate: OK\n",
+      "stderr": ""
+    },
+    {
+      "label": "15 task gate functions directly invoked, not pytest",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import runpy; ns=runpy.run_path('tests/test_task_gate.py'); tests=sorted((n,f) for n,f in ns.items() if n.startswith('test_') and callable(f)); [(f(),print('PASS',n)) for n,f in tests]; print(str(len(tests))+' tests passed via direct Python invocation; not pytest')"
+      ],
+      "observed_at_utc": "2026-11-30T04:29:57.308132+00:00",
+      "exit_code": 0,
+      "stdout": "PASS test_authorization_does_not_waive_lifecycle_or_evidence\nPASS test_authorization_does_not_waive_real_dependencies\nPASS test_authorized_parallel_inventory\nPASS test_default_still_rejects_parallel_inventory\nPASS test_duplicate_unknown_and_cycle\nPASS test_each_workstream_has_one_wip\nPASS test_gate_cli_against_actual_inventory\nPASS test_malformed_parallel_configuration_fails_even_when_idle\nPASS test_parallel_fields_and_membership_are_validated\nPASS test_real_inventory_allows_only_rr01_and_hr01_parallel\nPASS test_single_task_can_still_run_serially_without_parallel_registration\nPASS test_unregistered_third_task_cannot_join_parallel_work\nPASS test_valid_inventory\nPASS test_wip_transition_contract_evidence_blocker_and_dependencies\nPASS test_worktree_overlap_is_rejected\n15 tests passed via direct Python invocation; not pytest\n",
+      "stderr": ""
+    },
+    {
+      "label": "tracked whitespace",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "observed_at_utc": "2026-11-30T04:29:57.312712+00:00",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "final completed task gate",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/project-tracking/task_gate.py"
+      ],
+      "observed_at_utc": "2026-11-30T04:31:49.010282+00:00",
+      "exit_code": 0,
+      "stdout": "Task gate: OK\n",
+      "stderr": ""
+    },
+    {
+      "label": "final source and human adjudication validation",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/hr01/validate.py"
+      ],
+      "observed_at_utc": "2026-11-30T04:31:49.141652+00:00",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS_HR01_DEV_SOURCE_CHECKS_AND_HUMAN_ADJUDICATION\",\n  \"case_count\": 10,\n  \"accepted_dev_cases\": 10,\n  \"pending_review_items\": 0,\n  \"required_pdfs_hash_matched\": 9,\n  \"original_source_checks\": 23,\n  \"unit_count\": 36,\n  \"human_unit_defaults\": [\n    {\n      \"case_id\": \"HR01-09\",\n      \"unit\": \"人民币元\",\n      \"source_unit_explicit\": false\n    }\n  ],\n  \"other_nine_cases_unchanged\": true,\n  \"prior_source_and_approval_versions_preserved\": true,\n  \"relative_links_checked\": 214,\n  \"limits\": [\n    \"HR01-09人民币元为人审默认，不是原表披露；不能计作原文明确单位证据\",\n    \"仅10题dev；无正式实验、独立测试/代码/索引/模型基线冻结\",\n    \"历史chunk未恢复，非当前入库证明\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "final tracked whitespace",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "observed_at_utc": "2026-11-30T04:31:49.146125+00:00",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "scope and completion checks",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "from pathlib import Path\nimport ast,hashlib,json,subprocess\nroot=Path.cwd();base=Path(Path('/tmp/aika-hr01-r05-current').read_text());before=json.loads((base/'before-hashes.json').read_text());sha=lambda b:hashlib.sha256(b).hexdigest()\nallowed={'docs/hr01/current.json','docs/hr01/template.md','docs/hr01/review-checklist.md','docs/hr01/review-status.md','docs/project-tracking/HANDOFF.md','docs/project-tracking/HYBRID-RETRIEVAL-HANDOFF.md','docs/project-tracking/PROGRESS.md','docs/project-tracking/features.json'}\nchanged=[n for n,h in before.items() if sha(Path(n).read_bytes())!=h];assert set(changed)==allowed,changed\nold=json.loads((base/'features.json').read_text());now=json.loads(Path('docs/project-tracking/features.json').read_text())\nfor k in old:\n if k!='tasks':assert old[k]==now[k],k\nfor a,b in zip(old['tasks'],now['tasks']):\n if a['id']!='HR-01':assert a==b,a['id']\n else:\n  for k in a:\n   if k not in {'evidence','verification_command','blocker','status','history'}:assert a[k]==b[k],k\n  assert b['status']=='done' and b['history']==['planned','in_progress','done'] and b['blocker']==''\nnames=set(subprocess.check_output(['git','ls-files','-c','-o','--exclude-standard','-z']).decode().split('\\0'))-{''}\nnew=sorted(names-set(before));assert all(n.startswith('docs/hr01/rounds/r05/') for n in new),new\nfor n in ['build.py','validate.py']:ast.parse(Path('docs/hr01/rounds/r05',n).read_text())\nfor p in Path('docs/hr01/rounds/r05').glob('*.md'):\n s=p.read_text();assert s.endswith('\\n') and all(x==x.rstrip() for x in s.splitlines())\nassert subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()=='f0758d3a042dde9eb7f32229df44a16b229d9565'\nassert subprocess.check_output(['git','branch','--show-current'],text=True).strip()=='docs/hybrid-retrieval-plan-20261130'\nprint(json.dumps({'status':'PASS_R05_SCOPE_AND_COMPLETION','baseline_existing_files':len(before),'unchanged_existing_files':len(before)-len(changed),'changed_existing_files':sorted(changed),'allowed_new_files':new,'HR01_history':['planned','in_progress','done'],'all_other_tasks_and_features_unchanged':True,'R04_sources_and_prior_approvals_and_verification_unchanged':True,'head_and_branch_unchanged':True,'baseline':str(base/'before-hashes.json')},ensure_ascii=False,indent=2))\n"
+      ],
+      "observed_at_utc": "2026-11-30T04:31:49.241152+00:00",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS_R05_SCOPE_AND_COMPLETION\",\n  \"baseline_existing_files\": 951,\n  \"unchanged_existing_files\": 943,\n  \"changed_existing_files\": [\n    \"docs/hr01/current.json\",\n    \"docs/hr01/review-checklist.md\",\n    \"docs/hr01/review-status.md\",\n    \"docs/hr01/template.md\",\n    \"docs/project-tracking/HANDOFF.md\",\n    \"docs/project-tracking/HYBRID-RETRIEVAL-HANDOFF.md\",\n    \"docs/project-tracking/PROGRESS.md\",\n    \"docs/project-tracking/features.json\"\n  ],\n  \"allowed_new_files\": [\n    \"docs/hr01/rounds/r05/README.md\",\n    \"docs/hr01/rounds/r05/acceptance.json\",\n    \"docs/hr01/rounds/r05/build.py\",\n    \"docs/hr01/rounds/r05/cases.jsonl\",\n    \"docs/hr01/rounds/r05/user-adjudication.json\",\n    \"docs/hr01/rounds/r05/validate.py\",\n    \"docs/hr01/rounds/r05/verification.json\"\n  ],\n  \"HR01_history\": [\n    \"planned\",\n    \"in_progress\",\n    \"done\"\n  ],\n  \"all_other_tasks_and_features_unchanged\": true,\n  \"R04_sources_and_prior_approvals_and_verification_unchanged\": true,\n  \"head_and_branch_unchanged\": true,\n  \"baseline\": \"/tmp/aika-hr01-r05-uf6rxhpc/before-hashes.json\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "unified status",
+      "argv": [
+        "./docs/project-tracking/init.sh",
+        "status"
+      ],
+      "observed_at_utc": "2026-11-30T04:31:49.250047+00:00",
+      "exit_code": 0,
+      "stdout": "## docs/hybrid-retrieval-plan-20261130\n M AGENTS.md\n M docs/QUALITY.md\n M docs/project-tracking/AGENTS.md\n M docs/project-tracking/DECISIONS.md\n M docs/project-tracking/HANDOFF.md\n M docs/project-tracking/PROGRESS.md\n M docs/project-tracking/features.json\n M docs/project-tracking/task_gate.py\n M tests/test_task_gate.py\n?? docs/hr01/\n?? docs/hybrid-retrieval-experiment-plan.md\n?? docs/project-tracking/HR-01-contract.md\n?? docs/project-tracking/HYBRID-RETRIEVAL-HANDOFF.md\n?? docs/project-tracking/hybrid-retrieval-plan-contract.md\n?? docs/project-tracking/parallel-wip-contract.md\nf0758d3 chore(checkpoint): preserve current RR-01 offline work state\n0739f0b Merge remote-tracking branch 'origin/main' into harness-v1-sync-20261128\nc74e85b feat(harness): establish AIKA development harness v1.0\n上下文：AGENTS.md；当前状态：docs/project-tracking/HANDOFF.md\n",
+      "stderr": ""
+    }
+  ],
+  "preservation": {
+    "status": "PASS_R05_SCOPE_AND_COMPLETION",
+    "baseline_existing_files": 951,
+    "unchanged_existing_files": 943,
+    "changed_existing_files": [
+      "docs/hr01/current.json",
+      "docs/hr01/review-checklist.md",
+      "docs/hr01/review-status.md",
+      "docs/hr01/template.md",
+      "docs/project-tracking/HANDOFF.md",
+      "docs/project-tracking/HYBRID-RETRIEVAL-HANDOFF.md",
+      "docs/project-tracking/PROGRESS.md",
+      "docs/project-tracking/features.json"
+    ],
+    "allowed_new_files": [
+      "docs/hr01/rounds/r05/README.md",
+      "docs/hr01/rounds/r05/acceptance.json",
+      "docs/hr01/rounds/r05/build.py",
+      "docs/hr01/rounds/r05/cases.jsonl",
+      "docs/hr01/rounds/r05/user-adjudication.json",
+      "docs/hr01/rounds/r05/validate.py",
+      "docs/hr01/rounds/r05/verification.json"
+    ],
+    "HR01_history": [
+      "planned",
+      "in_progress",
+      "done"
+    ],
+    "all_other_tasks_and_features_unchanged": true,
+    "R04_sources_and_prior_approvals_and_verification_unchanged": true,
+    "head_and_branch_unchanged": true,
+    "baseline": "/tmp/aika-hr01-r05-uf6rxhpc/before-hashes.json"
+  },
+  "failed_checks": [],
+  "not_run": [
+    "paid LLM/embedding/scoring, formal DB or retrieval experiments",
+    "full business tests (no implementation change)",
+    "historical full chunk recovery or index rebuild",
+    "new independent review; no claim of human reinspection of PDFs"
+  ],
+  "boundary": "R03 actual ten-case approval plus R05 actual user unit default; no new claim of explicit source currency; no HR-02 start or formal experiment baseline"
+}

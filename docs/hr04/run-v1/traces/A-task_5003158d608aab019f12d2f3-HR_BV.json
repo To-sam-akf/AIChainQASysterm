@@ -1,0 +1,1360 @@
+{
+  "runtime_version": "hr03_v2",
+  "runtime_code_sha256": "78e8230d5c23f94effa42afa184820aba0767b12588eade5ecf03d35b38da93b",
+  "variant_max_calls": 2,
+  "effective_max_calls": 2,
+  "run_id": "74edf09b-e3e1-403b-bbeb-d5ea6a74362b",
+  "request_id": "task_5003158d608aab019f12d2f3",
+  "started_at_utc": "2026-11-30T08:46:23.758585+00:00",
+  "question": "依据截至2026-05-15发表的指定资料，标注来源并区分事实、推理和缺口。能否仅用公开业务角色串成“生益科技→胜宏科技→浪潮信息→工业富联”的三跳直接供货链？请逐边说明证据是否齐全，并给出资料实际支持的角色事实。",
+  "variant": "HR_BV",
+  "enabled": [
+    "B",
+    "V"
+  ],
+  "budget": {
+    "final_k": 6,
+    "candidate_depth": 20,
+    "context_bytes": 32000,
+    "query_bytes": 4096,
+    "wall_seconds": 120,
+    "max_calls": 5,
+    "rrf_constant": 60
+  },
+  "status": "ok",
+  "calls": [
+    {
+      "channel": "B",
+      "query": "依据截至2026-05-15发表的指定资料，标注来源并区分事实、推理和缺口。能否仅用公开业务角色串成“生益科技→胜宏科技→浪潮信息→工业富联”的三跳直接供货链？请逐边说明证据是否齐全，并给出资料实际支持的角色事实。",
+      "query_sha256": "b6f9990534ae190450fd34e189ccecfffeaba1227fd1a33c7c1de51c111c3a99",
+      "status": "completed",
+      "provider": {
+        "class": "BM25"
+      },
+      "usage": null,
+      "raw_candidate_count": 20,
+      "candidates": [
+        {
+          "chunk_id": "hr03_page_8c85225ace198d3cc095d73923ffb54e0c4446ea77740c8aa4be93c5b5b8d5e3",
+          "score": 94.01367635713417
+        },
+        {
+          "chunk_id": "hr03_page_5d8dc3f5110b44438c970e05e1f9d287555ddd5a4108de6ea312b8c391d8a46c",
+          "score": 90.21333831963264
+        },
+        {
+          "chunk_id": "hr03_page_689a39fb545031c19a214d2eb3dd57b4458d263d3975598f3b8e19002a459043",
+          "score": 89.78724019879996
+        },
+        {
+          "chunk_id": "hr03_page_0b866f02b53e90cf4da0410902ad3ced3182ff4c0d3fb51c72049f5593b2a372",
+          "score": 85.35050422799547
+        },
+        {
+          "chunk_id": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+          "score": 84.51203220068035
+        },
+        {
+          "chunk_id": "hr03_page_80c2db0388667c8e2b91c5a855d7c71fcdc2abdb9c2868f0a92c2d7145766da3",
+          "score": 84.04926423637816
+        },
+        {
+          "chunk_id": "hr03_page_a5e92937ee01e225a4ae1fd29e8575eb2951eefd7e3c90daf71f9db4f9ad97a3",
+          "score": 83.6739639464393
+        },
+        {
+          "chunk_id": "hr03_page_ed481677accad362c9242609977bdcfac337e34ac51ad07a1ba66400a5cde16f",
+          "score": 83.4371912144153
+        },
+        {
+          "chunk_id": "hr03_page_40f77f2f2c8b7fd76f70de78eb414f0f7911670f9fe22ed8667abf2367a6a8cd",
+          "score": 83.40344048637755
+        },
+        {
+          "chunk_id": "hr03_page_67616f5324f2983cbbacf8e136a0f00c3d8f00fd42c82252d64394d0c07f43c8",
+          "score": 82.44332496505493
+        },
+        {
+          "chunk_id": "hr03_page_07b1d2d0b7c8bedc21a410b7fc682fc87a9d05b84fec445082220747260c08cf",
+          "score": 82.19903784391812
+        },
+        {
+          "chunk_id": "hr03_page_15d0b750709326457874d4b1ed9bbce5883c9f0a2d0888e9afa2950a165d4a48",
+          "score": 79.22309584133743
+        },
+        {
+          "chunk_id": "hr03_page_968d60b4194bcf697b2dbd72577740be05bf69cbf8fa76bc47c0bb68d2f8f97f",
+          "score": 78.83844998130765
+        },
+        {
+          "chunk_id": "hr03_page_99f7c83a91fb7240559647294130c50fdf0213c652ec6d73795da9c91c04a3be",
+          "score": 77.85463399701048
+        },
+        {
+          "chunk_id": "hr03_page_d781e050137b254f5999760847e96d1f2c3c24d392d69703a048dc21d31df176",
+          "score": 77.33947669863294
+        },
+        {
+          "chunk_id": "hr03_page_2539e1d7cee8663bb9251e7fb1cb983ed1980b9bbb7e6443d2ed64d629098952",
+          "score": 77.11741945751537
+        },
+        {
+          "chunk_id": "hr03_page_05c80bd6fdacc991bd38fdbc25d2d3447b5898ae3c3aae1d812fdf6c1d5aa53d",
+          "score": 76.80319515657517
+        },
+        {
+          "chunk_id": "hr03_page_adf5ecc67b307c09bbb86a6d165a250671107ee0c149eb8216d1b498404ab382",
+          "score": 75.91498151471497
+        },
+        {
+          "chunk_id": "hr03_page_b0000e8fde81ad4d0dc0f2027f6a8e64ab017d95da9d565a61ba7870d6aa030e",
+          "score": 75.34660218433386
+        },
+        {
+          "chunk_id": "hr03_page_9b288ea0fa00c68e433fefa9ab27899221172985a35bfbdac57c1c6f00e3444e",
+          "score": 74.65325091627527
+        }
+      ],
+      "elapsed_seconds": 0.13617038699885597
+    },
+    {
+      "channel": "V",
+      "query": "依据截至2026-05-15发表的指定资料，标注来源并区分事实、推理和缺口。能否仅用公开业务角色串成“生益科技→胜宏科技→浪潮信息→工业富联”的三跳直接供货链？请逐边说明证据是否齐全，并给出资料实际支持的角色事实。",
+      "query_sha256": "b6f9990534ae190450fd34e189ccecfffeaba1227fd1a33c7c1de51c111c3a99",
+      "status": "completed",
+      "provider": {
+        "class": "VectorSearch"
+      },
+      "usage": null,
+      "raw_candidate_count": 20,
+      "candidates": [
+        {
+          "chunk_id": "hr03_page_cf2af8550e7cc0f876214a7bb2026a4684037c6aa82eb609cc24407061b674d5",
+          "score": 0.6853184700012207,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_7431e6e7057faa120f8d5acad93326536d3e0296d000c64f4f9b9bafa421c4f7",
+          "score": 0.6821954846382141,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_a60d3dbf8a99ffaf77a08e14c8e9da7ac72a784c9288bf4e89e1f67c4757761d",
+          "score": 0.673446536064148,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_9c75135a0c7ea917db3e2a6715aeafa6158d8b8ba44664f106b1f49dc6cf9346",
+          "score": 0.6710631847381592,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+          "score": 0.6706792712211609,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_b7e8f950ba4c4a397abf4147c368ba9d3f85f1750254b0bdd833f87183064069",
+          "score": 0.6702805757522583,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_3dcda2461c401869afa2071560d8a4de05003b2959bbb1afa001e8a48dcc846f",
+          "score": 0.6691857576370239,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_08489722a272ff5c95bf6239c71bb2b6734fc3d5468eb199f35a6ffe0e1a3243",
+          "score": 0.667451024055481,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_8cbbb6b462153343a04d1c9a18869c8c7e61c5b41c4c9e9e27ec82dd798f1310",
+          "score": 0.6661972403526306,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_19c754912952616b517b5a2052e99da4b8d277d680a4908f4ffe9481c1d4938d",
+          "score": 0.6653669476509094,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_2886fce5279244f419c080d9eb1629248c580d20150ac2f3c4a1160b4cfa5802",
+          "score": 0.6645399332046509,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_b5c052572df8141588742ccd775093d94e51ef75f5fdb7ee10c421631574e3d7",
+          "score": 0.6637021899223328,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_a4502c7c97c43da4fc6cc4f950298b2acbbc169ec545643c09bb89c639d92af5",
+          "score": 0.6625048518180847,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_77553126a4ee56bae2750e32cdfc63bb9aafbee33fcfde66fb8ee2d5c63a5c11",
+          "score": 0.6611546277999878,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_e2ef0d8c3b7f5bc5a3504f708181b2e5efcb77c7be92f2a4f1c16d4a87852e44",
+          "score": 0.6604286432266235,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_71092215f84cb102cc8b2e7e0645f2d93fab0cd3c096652844c505cb28a9779e",
+          "score": 0.659842848777771,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_d2513c3cad33ab87f8d869bb5cdddb2a29268004147de9683dd743ccaf445caa",
+          "score": 0.659722626209259,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_b5ae18c7800336f73a745a6d624074ce4623b532f9e4cfeec1bfa98db05e5e01",
+          "score": 0.6596759557723999,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_0dbf32ff348d4d66990fc27e0b80a9614835d69809327bc938cce1b4a9675e1c",
+          "score": 0.6591933965682983,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_0af016c685a661d380997eec2ac22e6a6d5cf823909e641a4446e2a18f44fc79",
+          "score": 0.6584568023681641,
+          "query_embedding_segments": 1
+        }
+      ],
+      "elapsed_seconds": 0.019976395000412595
+    }
+  ],
+  "channel_candidates": {
+    "B": [
+      {
+        "chunk_id": "hr03_page_8c85225ace198d3cc095d73923ffb54e0c4446ea77740c8aa4be93c5b5b8d5e3",
+        "score": 94.01367635713417
+      },
+      {
+        "chunk_id": "hr03_page_5d8dc3f5110b44438c970e05e1f9d287555ddd5a4108de6ea312b8c391d8a46c",
+        "score": 90.21333831963264
+      },
+      {
+        "chunk_id": "hr03_page_689a39fb545031c19a214d2eb3dd57b4458d263d3975598f3b8e19002a459043",
+        "score": 89.78724019879996
+      },
+      {
+        "chunk_id": "hr03_page_0b866f02b53e90cf4da0410902ad3ced3182ff4c0d3fb51c72049f5593b2a372",
+        "score": 85.35050422799547
+      },
+      {
+        "chunk_id": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+        "score": 84.51203220068035
+      },
+      {
+        "chunk_id": "hr03_page_80c2db0388667c8e2b91c5a855d7c71fcdc2abdb9c2868f0a92c2d7145766da3",
+        "score": 84.04926423637816
+      },
+      {
+        "chunk_id": "hr03_page_a5e92937ee01e225a4ae1fd29e8575eb2951eefd7e3c90daf71f9db4f9ad97a3",
+        "score": 83.6739639464393
+      },
+      {
+        "chunk_id": "hr03_page_ed481677accad362c9242609977bdcfac337e34ac51ad07a1ba66400a5cde16f",
+        "score": 83.4371912144153
+      },
+      {
+        "chunk_id": "hr03_page_40f77f2f2c8b7fd76f70de78eb414f0f7911670f9fe22ed8667abf2367a6a8cd",
+        "score": 83.40344048637755
+      },
+      {
+        "chunk_id": "hr03_page_67616f5324f2983cbbacf8e136a0f00c3d8f00fd42c82252d64394d0c07f43c8",
+        "score": 82.44332496505493
+      },
+      {
+        "chunk_id": "hr03_page_07b1d2d0b7c8bedc21a410b7fc682fc87a9d05b84fec445082220747260c08cf",
+        "score": 82.19903784391812
+      },
+      {
+        "chunk_id": "hr03_page_15d0b750709326457874d4b1ed9bbce5883c9f0a2d0888e9afa2950a165d4a48",
+        "score": 79.22309584133743
+      },
+      {
+        "chunk_id": "hr03_page_968d60b4194bcf697b2dbd72577740be05bf69cbf8fa76bc47c0bb68d2f8f97f",
+        "score": 78.83844998130765
+      },
+      {
+        "chunk_id": "hr03_page_99f7c83a91fb7240559647294130c50fdf0213c652ec6d73795da9c91c04a3be",
+        "score": 77.85463399701048
+      },
+      {
+        "chunk_id": "hr03_page_d781e050137b254f5999760847e96d1f2c3c24d392d69703a048dc21d31df176",
+        "score": 77.33947669863294
+      },
+      {
+        "chunk_id": "hr03_page_2539e1d7cee8663bb9251e7fb1cb983ed1980b9bbb7e6443d2ed64d629098952",
+        "score": 77.11741945751537
+      },
+      {
+        "chunk_id": "hr03_page_05c80bd6fdacc991bd38fdbc25d2d3447b5898ae3c3aae1d812fdf6c1d5aa53d",
+        "score": 76.80319515657517
+      },
+      {
+        "chunk_id": "hr03_page_adf5ecc67b307c09bbb86a6d165a250671107ee0c149eb8216d1b498404ab382",
+        "score": 75.91498151471497
+      },
+      {
+        "chunk_id": "hr03_page_b0000e8fde81ad4d0dc0f2027f6a8e64ab017d95da9d565a61ba7870d6aa030e",
+        "score": 75.34660218433386
+      },
+      {
+        "chunk_id": "hr03_page_9b288ea0fa00c68e433fefa9ab27899221172985a35bfbdac57c1c6f00e3444e",
+        "score": 74.65325091627527
+      }
+    ],
+    "V": [
+      {
+        "chunk_id": "hr03_page_cf2af8550e7cc0f876214a7bb2026a4684037c6aa82eb609cc24407061b674d5",
+        "score": 0.01639344262295082,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_7431e6e7057faa120f8d5acad93326536d3e0296d000c64f4f9b9bafa421c4f7",
+        "score": 0.016129032258064516,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 2
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_a60d3dbf8a99ffaf77a08e14c8e9da7ac72a784c9288bf4e89e1f67c4757761d",
+        "score": 0.015873015873015872,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_9c75135a0c7ea917db3e2a6715aeafa6158d8b8ba44664f106b1f49dc6cf9346",
+        "score": 0.015625,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 4
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+        "score": 0.015384615384615385,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 5
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_b7e8f950ba4c4a397abf4147c368ba9d3f85f1750254b0bdd833f87183064069",
+        "score": 0.015151515151515152,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 6
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_3dcda2461c401869afa2071560d8a4de05003b2959bbb1afa001e8a48dcc846f",
+        "score": 0.014925373134328358,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 7
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_08489722a272ff5c95bf6239c71bb2b6734fc3d5468eb199f35a6ffe0e1a3243",
+        "score": 0.014705882352941176,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 8
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_8cbbb6b462153343a04d1c9a18869c8c7e61c5b41c4c9e9e27ec82dd798f1310",
+        "score": 0.014492753623188406,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 9
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_19c754912952616b517b5a2052e99da4b8d277d680a4908f4ffe9481c1d4938d",
+        "score": 0.014285714285714285,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 10
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_2886fce5279244f419c080d9eb1629248c580d20150ac2f3c4a1160b4cfa5802",
+        "score": 0.014084507042253521,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 11
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_b5c052572df8141588742ccd775093d94e51ef75f5fdb7ee10c421631574e3d7",
+        "score": 0.013888888888888888,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 12
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_a4502c7c97c43da4fc6cc4f950298b2acbbc169ec545643c09bb89c639d92af5",
+        "score": 0.0136986301369863,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 13
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_77553126a4ee56bae2750e32cdfc63bb9aafbee33fcfde66fb8ee2d5c63a5c11",
+        "score": 0.013513513513513514,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 14
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_e2ef0d8c3b7f5bc5a3504f708181b2e5efcb77c7be92f2a4f1c16d4a87852e44",
+        "score": 0.013333333333333334,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 15
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_71092215f84cb102cc8b2e7e0645f2d93fab0cd3c096652844c505cb28a9779e",
+        "score": 0.013157894736842105,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 16
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_d2513c3cad33ab87f8d869bb5cdddb2a29268004147de9683dd743ccaf445caa",
+        "score": 0.012987012987012988,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 17
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_b5ae18c7800336f73a745a6d624074ce4623b532f9e4cfeec1bfa98db05e5e01",
+        "score": 0.01282051282051282,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 18
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_0dbf32ff348d4d66990fc27e0b80a9614835d69809327bc938cce1b4a9675e1c",
+        "score": 0.012658227848101266,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 19
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_0af016c685a661d380997eec2ac22e6a6d5cf823909e641a4446e2a18f44fc79",
+        "score": 0.0125,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 20
+          }
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "chunk_id": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+      "report_id": "annual_601138_2025",
+      "pdf_path": "data/raw_pdfs/annual/工业富联_2025年报.pdf",
+      "pdf_sha256": "21939eda6d98778d2e5bf54cccf82f86d5dd7a127c2a86706bc78d075b19b567",
+      "physical_page": 55,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_601138_2025.layout.txt",
+      "text": "                富士康工业互联网股份有限公司2025 年年度报告\n\n\n  重点投资企业包括青岛新核芯科技有限公司（简称“新核芯”）、香港联晟控股集团等公司。\n其中，对新核芯增资 1 亿元，扩大 AI 等高端应用芯片封装布局。新核芯可提供完整覆盖设计、\n模拟、中端制程、测试、后端制程、组装与终刻的全流程服务，为 AI 芯片发展提供强力支撑。\n  在持续推进清洁技术创新的同时，工业富联也重视在产品设计源头进一步深化绿色发展战略，\n自 2023 年 11 月起，工业富联启动 Green-Eco（绿色生态）项目，联合各子公司推进 Green-Eco\n产品体系建设，并设定 2030 年绿色营收占比达 60%以上的长期目标，旨在通过体系化管理与技\n术创新推动产品全生命周期绿色化。公司已于报告期内构建生态设计指标库及 Green-Eco 设计产\n品分级评价规则，并拟定《Green-Eco 产品设计产品管理程序》文件，以从产品设计源头规范新\n产品开案流程的绿色设计审查机制与评价规则。生态设计指标库与管理程序已于新产品开案流程\n中完成试行导入，确保绿色要求在产品开发初期得到有效融入。Green Eco 项目重点推动的清洁\n技术产品（部分节选）如下：\n清洁\n      产品类   产品与                                   2025 年营\n技术                              产品环境效益\n       型     服务                                    收占比\n类别\n            浸没式\n            液冷技   产品通过高能效数据中心解决方案，可以实现数据\n            术一站   中心 PUE 降至 1.05，相较传统风冷式数据中心节省\n            式解决   能耗 40%（实验室数据）\n 能效\n            方案\n 管理\n            模块化\n-技术   云计算         全球最小尺寸的第四代至强高性能处理器计算模\n            运算和                                    66.75%\n 与系   产品          块，实现高密度高算力部署，满足从云端到边缘算\n            存储单\n 统优               力需求，并实现节能降碳\n             位\n  化\n                  减少存储、处理和检索数据时间，在传输数据和维\n            边缘数   护环境方面消耗更少能源；其可扩展性和灵活性提\n            据中心   供了新颖的资源利用方法，最大限度地减少浪费并\n                  支持动态适应不断变化的需求\n 能效               低功耗芯片技术、散热技术、改善光模块 CAGE 散\n            路由器\n 管理               热能力\n      高性能\n-技术         以太网\n      网通设         系统链路设计、低功耗芯片技术                   0.59%\n 与系         交换机\n       备\n 统优         光网络   采用高效芯片、动态功率分配和睡眠模式减少运行\n  化         终端    功耗\n            再生料\n                  使用再生塑料、再生金属作为产品原材料\n            产品\n 污染\n                  工业富联积极推动资源循环利用，通过与战略伙伴\n 防治\n      再生材         合资成立富联创新技术(山东)有限公司，专注于再\n-资源\n      料产品   再生料   生金属回收与绿色制造技术研发，为多行业客户提           8.84%\n 回收\n      与开发   技术与   供创新的废铝再生技术方案。同时，公司搭建了对\n 再利\n            服务    外服务的资源回收再利用平台，赋能产业链上下游\n  用\n                  企业实现废料回收、交易、再加工全流程的透明化\n                  与可追溯管理，助力构建高效循环的产业生态\n能效    自动化   自动化   计算机数控（CNC）成型、表面处理、组装激光、\n                                                   0.24%\n管理    设备与   设备    机械手整机、机械手维护、跨楼层自动化流水线、\n                           55 / 270\n",
+      "text_sha256": "8b852e3e7cbe80a597030d2ec9131c6a44bf5c0fcccb21beceda0fd342c20ec8",
+      "char_start": 0,
+      "char_end": 2046,
+      "company": "工业富联",
+      "title": "富士康工业互联网股份有限公司2025年年度报告",
+      "published_at": "2026-03-11",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_8c85225ace198d3cc095d73923ffb54e0c4446ea77740c8aa4be93c5b5b8d5e3",
+      "report_id": "annual_300476_2025",
+      "pdf_path": "data/raw_pdfs/annual/胜宏科技_2025年报.pdf",
+      "pdf_sha256": "2d13d1746e8a6fda8960201f8d5dc759de19f650d2b5db4a5c8082d5df197099",
+      "physical_page": 102,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_300476_2025.layout.txt",
+      "text": "胜宏科技（惠州）股份有限公司                   2025 年年度报告全文\n\n\n\n   （一）识别和评估由于舞弊或错误导致的财务报表重大错报风险，设计和实施审计程\n序以应对这些风险，并获取充分、适当的审计证据，作为发表审计意见的基础。由于舞弊\n可能涉及串通、伪造、故意遗漏、虚假陈述或凌驾于内部控制之上，未能发现由于舞弊导\n致的重大错报的风险高于未能发现由于错误导致的重大错报的风险。\n   （二）了解与审计相关的内部控制，以设计恰当的审计程序。\n   （三）评价管理层选用会计政策的恰当性和作出会计估计及相关披露的合理性。\n   （四）对管理层使用持续经营假设的恰当性得出结论。同时，根据获取的审计证据，\n就可能导致对胜宏科技持续经营能力产生重大疑虑的事项或情况是否存在重大不确定性得\n出结论。如果我们得出结论认为存在重大不确定性，审计准则要求我们在审计报告中提请\n报表使用者注意财务报表中的相关披露；如果披露不充分，我们应当发表非无保留意见。\n我们的结论基于截至审计报告日可获得的信息。然而，未来的事项或情况可能导致胜宏科\n技不能持续经营。\n   （五）评价财务报表的总体列报（包括披露）、结构和内容，并评价财务报表是否公\n允反映相关交易和事项。\n   （六）就胜宏科技中实体或业务活动的财务信息获取充分、适当的审计证据，以对合\n并财务报表发表审计意见。我们负责指导、监督和执行集团审计，并对审计意见承担全部\n责任。\n   我们与治理层就计划的审计范围、时间安排和重大审计发现等事项进行沟通，包括沟\n通我们在审计中识别出的值得关注的内部控制缺陷。\n   我们还就已遵守与独立性相关的职业道德要求向治理层提供声明，并与治理层沟通可\n能被合理认为影响我们独立性的所有关系和其他事项，以及相关的防范措施（如适用）。\n   从与治理层沟通过的事项中，我们确定哪些事项对本期财务报表审计最为重要，因而\n构成关键审计事项。我们在审计报告中描述这些事项，除非法律法规禁止公开披露这些事\n项，或在极少数情形下，如果合理预期在审计报告中沟通某事项造成的负面后果超过在公\n众利益方面产生的益处，我们确定不应在审计报告中沟通该事项。\n\n\n\n 立信会计师事务所 中国注册会计师：滕海军\n （特殊普通合伙） （项目合伙人）\n\n\n 中国注册会计师：张正才\n\n\n 中国•上海 2026 年 3 月 12 日\n\n\n\n\n                                           102\n",
+      "text_sha256": "12000ccb1924b000c17fdf3daf0d5e548ca9f2e403f49de16dc25a3a556c4f81",
+      "char_start": 0,
+      "char_end": 1050,
+      "company": "胜宏科技",
+      "title": "2025年年度报告",
+      "published_at": "2026-03-13",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_cf2af8550e7cc0f876214a7bb2026a4684037c6aa82eb609cc24407061b674d5",
+      "report_id": "annual_600183_2025",
+      "pdf_path": "data/raw_pdfs/annual/生益科技_2025年报.pdf",
+      "pdf_sha256": "cf39d9c7014358ef47ff0e38d3ae91cb9827c22432309b501165eafa95f00435",
+      "physical_page": 11,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_600183_2025.layout.txt",
+      "text": "               广东生益科技股份有限公司2025 年年度报告\n\n\n为火爆。由于主要原材料价格在第二季度经历了一轮明显的上涨，面对成本上行的压力，营销团\n队果断推动产品价格策略调整，争取了较好的利润空间。\n  “金九银十”的传统旺季在第三季度如约而至，但各市场领域表现不一。AI 算力热度依旧，\n车载市场平稳上升，但家电类订单回落对复合基材销售形成冲击。我们充分发挥“多品种、小批\n量”和柔性制造优势，以交期和品质承接外溢订单，同时对以消费类订单为主的竞争对手采取灵\n活价格策略，做到争量保价，展现了经营韧性。\n  9 月份，受美联储降息影响，大宗商品价格上涨推动原材料成本上升。第四季度，AI 浪潮溢\n出效应显现。头部 PCB 客户产能受限后订单向二线客户转移，订单全面饱满；同时，电动汽车市\n场在补贴政策的推动下，需求大幅增加，我司前期布局的自动驾驶、智能座舱、雷达等汽车电子\n产品增速明显。然而，面对产能不足、铜指上涨以及玻璃布供应紧缺等多重挑战，高层密集走访\n供应商争取资源，深挖产能潜力，推动江西二期产能加速爬坡，精细策划并有效落地多轮价格调\n整方案，提升经营结果。\n  总体来看，公司在 2025 年紧紧抓住 AI 浪潮带来的机遇，灵活应对市场分化与成本波动，在\n订单饱满与产能承压的交织中超额完成了全年经营目标。\n  在市场开拓方面，紧密围绕公司战略与市场前沿，以创新驱动和客户需求为导向，在多个高\n增长、高技术壁垒的战略性产品市场主动出击，取得了突破性进展。\n  在内部管理方面，各职能紧密协同，提质增效。营运部门深入推进材料国产化，联动品管强\n化“品质前移”，同时加大力度开发新供方，有效应对原材料波动并满足营销需求。品管推进供\n应商驻厂模式，从源头为材料品质保驾护航；以“强品管”第二阶段为抓手，持续完善品控体系。\n在生产制造端，针对全年产能吃紧的形势，系统落地一系列提产方案，通过设备改造和工艺优化，\n大幅提升瓶颈工序产能，以柔性制造保障客户交付需求；全面提升高端产品的制造能力与产品可\n靠性。各部门主动拥抱 AI、RPA 等新技术，尤其是在研发、工艺等场景中深度探索，同时持续推\n动务实高效的工作方式，提升价值创造。\n  总结 2025 年，面对主要原材料价格的剧烈波动及外部宏观环境不确定性等重重挑战，营销、\n营运、研发、品管、生产制造以及各职能团队环环相扣、紧密协同、扎实行动，有效支撑了公司\n“立足基本盘、决胜高端局”的良好局面。\n\n   2.完成与经营密切相关的工作：\n   2-1 常规产品配方升级迭代并在集团内规模化应用，高速产品材料降本的集团化协同效应充\n分释放，在提升产品性能的同时持续提升成本竞争力。\n   2-2 落地研发中心改革，集团合力进一步显现。多措并举实现集团研发资源统筹、优化及利\n用，包括明确各地研发重点方向、重点基础性研究项目与重点概念性产品开发，避免重复投入并\n提升研发成效；建立联席所长机制，推动总部与子公司密切对接，实现多个联合项目的加速突破\n和成果转化；助力各地高企认定、产学研合作项目等。\n   2-3 品质管理进入微观时代，客户信任度持续提升。深入推进强品管工作，实现内杂管控从\n“可视”到“可控”的跨越，为高端产品品质稳定保驾护航。\n   2-4 立足交付保障，强化新品量产能力。针对重要项目，建立市场、研发、工艺联动团队，\n满足新品交付要求，为后续量产做好准备。\n   2-5 深化阳光采购机能和阳光采购体系，降本增效。针对辅料进行分级并建立集团统一的技\n术/质量标准，加强需求评估与寻源管理；针对零配件与外协工程，试行长期协议、统谈分采等方\n式，实现合作共赢；聚焦廉洁风险防控，加强对辅料、零备件的查抽审计与现场突击检查，有效\n落地阳光采购。\n   2-6 软材业绩持续增长，制造能力再上台阶。软材销量、销售额和盈利连续八年实现两位数\n以上增长，完成航天产品生产线升级、南通软板项目、封装胶膜产线三大项目，全部按既定计划\n顺利投产，为软材下一阶段的发展奠定了坚实的基础。\n   2-7 深入推进数字化建设，提质增效。重塑 PLM 系统，成立 AI 与研发深入融合专项小组，提\n升研发管理数字化水平；上线使用“益起建模”，搭建了生益内部的“关系型数据”建模工具；\n在集团范围内全面推广 RPA 应用，加速业务数字化进程；集团订单自动复期上线使用，实现端到\n端无人化处理，提升响应客户效率。\n\n\n                        11 / 235\n",
+      "text_sha256": "3bfefdded31d3c24e34a657e234aed5e970ab4b816068d0206c7d7e72176f860",
+      "char_start": 0,
+      "char_end": 1873,
+      "company": "生益科技",
+      "title": "生益科技2025年年度报告",
+      "published_at": "2026-04-25",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_5d8dc3f5110b44438c970e05e1f9d287555ddd5a4108de6ea312b8c391d8a46c",
+      "report_id": "annual_000977_2025",
+      "pdf_path": "data/raw_pdfs/annual/浪潮信息_2025年报.pdf",
+      "pdf_sha256": "a292147237341c5918930d25497ec4db92af13b3991b71ecddea2740886931b0",
+      "physical_page": 56,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_000977_2025.layout.txt",
+      "text": "                                  浪潮电子信息产业股份有限公司 2025 年年度报告全文\n\n\n  •   识别和评估由于舞弊或错误导致的财务报表重大错报风险，设计和实施审计程序以应对这些风险，并获取充分、\n      适当的审计证据，作为发表审计意见的基础。由于舞弊可能涉及串通、伪造、故意遗漏、虚假陈述或凌驾于内部\n      控制之上，未能发现由于舞弊导致的重大错报的风险高于未能发现由于错误导致的重大错报的风险。\n  •   了解与审计相关的内部控制，以设计恰当的审计程序。\n  •   评价管理层选用会计政策的恰当性和作出会计估计及相关披露的合理性。\n  •   对管理层使用持续经营假设的恰当性得出结论。同时，根据获取的审计证据，就可能导致对浪潮信息持续经营能\n      力产生重大疑虑的事项或情况是否存在重大不确定性得出结论。如果我们得出结论认为存在重大不确定性，审计\n      准则要求我们在审计报告中提请报表使用者注意财务报表中的相关披露；如果披露不充分，我们应当发表非无保\n      留意见。我们的结论基于截至审计报告日可获得的信息。然而，未来的事项或情况可能导致浪潮信息不能持续经\n      营。\n  •   评价财务报表的总体列报、结构和内容，并评价财务报表是否公允反映相关交易和事项。\n  •   就浪潮信息中实体或业务活动的财务信息获取充分、适当的审计证据，以对财务报表发表审计意见。我们负责指\n      导、监督和执行集团审计，并对审计意见承担全部责任。\n\n\n  我们与治理层就计划的审计范围、时间安排和重大审计发现等事项进行沟通，包括沟通我们在审计中识别出的值得关\n\n注的内部控制缺陷。\n\n  我们还就已遵守与独立性相关的职业道德要求向治理层提供声明，并与治理层沟通可能被合理认为影响我们独立性的\n\n所有关系和其他事项，以及相关的防范措施（如适用）。\n\n  从与治理层沟通过的事项中，我们确定哪些事项对本期财务报表审计最为重要，因而构成关键审计事项。我们在审计\n\n报告中描述这些事项，除非法律法规禁止公开披露这些事项，或在极少数情形下，如果合理预期在审计报告中沟通某事项\n\n造成的负面后果超过在公众利益方面产生的益处，我们确定不应在审计报告中沟通该事项。\n\n\n\n\n      信永中和会计师事务所（特殊普通合伙）         中国注册会计师：姜晓东\n\n\n                                 （项目合伙人）\n\n\n\n\n                                 中国注册会计师：卢雪干\n\n\n\n\n             中国   北京             二○二六年四月十日\n\n\n\n\n                                                           56\n",
+      "text_sha256": "ef90b7ca55fd34254abcbeb2bde83508e26af7879a9ffb5bc67df0cd189985ad",
+      "char_start": 0,
+      "char_end": 1219,
+      "company": "浪潮信息",
+      "title": "2025年年度报告",
+      "published_at": "2026-04-11",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_7431e6e7057faa120f8d5acad93326536d3e0296d000c64f4f9b9bafa421c4f7",
+      "report_id": "annual_601138_2025",
+      "pdf_path": "data/raw_pdfs/annual/工业富联_2025年报.pdf",
+      "pdf_sha256": "21939eda6d98778d2e5bf54cccf82f86d5dd7a127c2a86706bc78d075b19b567",
+      "physical_page": 33,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_601138_2025.layout.txt",
+      "text": "                              富士康工业互联网股份有限公司2025 年年度报告\n\n\n\n\n  姓名                                                              主要工作经历\n 郑弘孟     公司第三届董事会董事长、总经理，此前曾担任富联国基电子(上海)有限公司以及鸿海精密工业股份有限公司 FG 事业群总经理。\n         公司第二届董事会董事长，此前曾担任日本高知工科大学讲师、日本 FINE TECH Corporation 主任研究员、富泰华工业（深圳）有限公司\n 李军旗\n         高级技术顾问等职务。\n         现担任公司高端精密机构件事业群（包含智能手机、个人穿戴）总经理、高端云决策委员会主任委员及智能工厂决策委员会主任委员。此\n 刘俊杰\n         前曾担任 IPL International Limited 董事、Foxconn Precision International Limited 董事。\n         现担任鸿佰科技股份有限公司总经理及董事、富联裕康医疗科技(深圳)有限公司董事，于 2007 年加入鸿海精密工业股份有限公司，领导服\n 丁肇邦\n         务器与储存器产品设计研发制造与经营管理团队。\n         现任美国杜克大学电子与计算机工程系正教授、中国昆山杜克大学协理副校长 (研究生与科研)。此前曾担任美国卡内基梅隆大学副教授、\n 李   昕\n         美国 Xigmix 公司首席技术官和联合创始人。\n         现任清华大学经济管理学院会计系系主任（联执）、长聘副教授、博士生导师。担任清华大学-新加坡管理大学首席财务官双学位硕士项\n 李   丹   目、清华大学高级财务管理与大数据硕士项目学术主任、清华大学公司治理研究中心主任。同时担任易点云有限公司独立董事、东方微银\n         科技股份有限公司独立董事。此前曾担任北京双杰电气股份有限公司独立董事、联奕科技股份有限公司独立董事。\n         现任中国科学院广州能源研究所能源战略研究中心二级研究员、博士生导师。同时担任广东省环境经济与政策研究会副理事长、广东省碳\n 廖翠萍\n         标签专委会副主任、广东省能源计量检测标准化技术委员会委员、崇达技术股份有限公司独立董事。\n         现担任南宁富联富桂精密工业有限公司董事长兼总经理及日本裕展董事、富联裕康医疗科技（深圳）有限公司董事、富联创新技术（山\n 刘钻志\n         东）有限公司监事、广西鸿之邕投资管理有限公司董事。\n         现负责 iPEBG 事业群机构采购总处设备和工务采购，同时担任鸿泰精密工业(杭州)有限公司董事、富联智能工坊(郑州)有限公司监事。曾\n 雷丽芳\n         负责公司 iPEBG 事业群深圳商务工作以及自动化设备单位经济管理和人力资源工作。\n         何国樑先生于 2005 年加入鸿海精密工业股份有限公司，曾任网通事业群策略投资处经理及资深处长职务，现任公司产业研究中心主任，\n 何国樑\n         AMAX Holding Co., Ltd.、NUWA Robotics Corp.董事等职务。\n         现任公司财务总监、青岛新核芯科技有限公司董事、Amax Engineering Corporation 董事、香港联晟控股有限公司董事、香港联晟有限公司\n         董事、先进科技控股有限公司董事、鼎捷数智股份有限公司董事，具备超过 20 年横跨欧美、中东、亚太地区、中国大陆及中国台湾地区\n 沈道邦\n         的国际管理经验。历任美商美光科技公司财务副总经理，并由美商美光科技公司派任为华亚科技股份有限公司财务长暨发言人，后任 HTC\n         宏达国际电子股份有限公司财务长暨会计长暨发言人。\n         现任工业富联董事会秘书，首席数据官，同时担任工业富联（杭州）数据科技有限公司董事长、深圳市信润富联数字科技有限公司董事、\n 刘宗长\n         此前曾担任鼎捷软件股份有限公司董事。\n\n其它情况说明\n□适用 √不适用\n\n\n                                        33 / 270\n",
+      "text_sha256": "d7c0ee1c04574d32fcbcb186afeec1e51a408a0f196b590c4c14a13f82e449a3",
+      "char_start": 0,
+      "char_end": 1842,
+      "company": "工业富联",
+      "title": "富士康工业互联网股份有限公司2025年年度报告",
+      "published_at": "2026-03-11",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_689a39fb545031c19a214d2eb3dd57b4458d263d3975598f3b8e19002a459043",
+      "report_id": "annual_600183_2025",
+      "pdf_path": "data/raw_pdfs/annual/生益科技_2025年报.pdf",
+      "pdf_sha256": "cf39d9c7014358ef47ff0e38d3ae91cb9827c22432309b501165eafa95f00435",
+      "physical_page": 86,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_600183_2025.layout.txt",
+      "text": "             广东生益科技股份有限公司2025 年年度报告\n\n\n  2、审计应对\n  我们执行的主要审计程序如下：\n  （1）评估并测试与存货跌价准备相关的关键内部控制；\n  （2）对存货实施监盘，检查存货的数量及状况；\n  （3）复核管理层计提存货跌价准备的方法；\n  （4）对管理层计算可变现净值所涉及的重要假设进行评价；\n  （5）获取存货跌价准备计算表，执行重新计算程序。\n  四、其他信息\n  生益科技管理层（以下简称“管理层”）对其他信息负责。其他信息包括生益科技2025年度\n报告中涵盖的信息，但不包括财务报表和我们的审计报告。\n  我们对财务报表发表的审计意见不涵盖其他信息，我们也不对其他信息发表任何形式的鉴证\n结论。\n  结合我们对财务报表的审计，我们的责任是阅读其他信息，在此过程中，考虑其他信息是否\n与财务报表或我们在审计过程中了解到的情况存在重大不一致或者似乎存在重大错报。\n  基于我们已执行的工作，如果我们确定其他信息存在重大错报，我们应当报告该事实。在这\n方面，我们无任何事项需要报告。\n  五、管理层和治理层对财务报表的责任\n   生益科技管理层负责按照企业会计准则的规定编制财务报表，使其实现公允反映，并设计、\n执行和维护必要的内部控制，以使财务报表不存在由于舞弊或错误导致的重大错报。\n   在编制财务报表时，管理层负责评估生益科技的持续经营能力，披露与持续经营相关的事项\n（如适用），并运用持续经营假设，除非管理层计划清算生益科技公司、终止运营或别无其他现\n实的选择。\n   治理层负责监督生益科技的财务报告过程。\n   六、注册会计师对财务报表审计的责任\n   我们的目标是对财务报表整体是否不存在由于舞弊或错误导致的重大错报获取合理保证，并\n出具包含审计意见的审计报告。合理保证是高水平的保证，但并不能保证按照审计准则执行的审\n计在某一重大错报存在时总能发现。错报可能由于舞弊或错误导致，如果合理预期错报单独或汇\n总起来可能影响财务报表使用者依据财务报表作出的经济决策，则通常认为错报是重大的。\n   在按照审计准则执行审计工作的过程中，我们运用职业判断，并保持职业怀疑。同时，我们\n也执行以下工作：\n   （一）识别和评估由于舞弊或错误导致的财务报表重大错报风险，设计和实施审计程序以应\n对这些风险，并获取充分、适当的审计证据，作为发表审计意见的基础。由于舞弊可能涉及串通、\n伪造、故意遗漏、虚假陈述或凌驾于内部控制之上，未能发现由于舞弊导致的重大错报的风险高\n于未能发现由于错误导致的重大错报的风险。\n   （二）了解与审计相关的内部控制，以设计恰当的审计程序。\n   （三）评价管理层选用会计政策的恰当性和作出会计估计及相关披露的合理性。\n   （四）对管理层使用持续经营假设的恰当性得出结论。同时，根据获取的审计证据，就可能\n导致对生益科技持续经营能力产生重大疑虑的事项或情况是否存在重大不确定性得出结论。如果\n我们得出结论认为存在重大不确定性，审计准则要求我们在审计报告中提请报表使用者注意财务\n报表中的相关披露；如果披露不充分，我们应当发表非无保留意见。我们的结论基于截至审计报\n告日可获得的信息。然而，未来的事项或情况可能导致生益科技不能持续经营。\n   （五）评价财务报表的总体列报、结构和内容，并评价财务报表是否公允反映相关交易和事\n项。\n   （六）就生益科技中实体或业务活动的财务信息获取充分、适当的审计证据，以对财务报表\n发表审计意见。我们负责指导、监督和执行集团审计，并对审计意见承担全部责任。\n   我们与治理层就计划的审计范围、时间安排和重大审计发现等事项进行沟通，包括沟通我们\n在审计中识别出的值得关注的内部控制缺陷。\n   我们还就已遵守与独立性相关的职业道德要求向治理层提供声明，并与治理层沟通可能被合\n理认为影响我们独立性的所有关系和其他事项，以及相关的防范措施（如适用）。\n                      86 / 235\n",
+      "text_sha256": "cb59684dedd99e07cdad001d654aa0286c47569f387c41c739c7e50d266245c0",
+      "char_start": 0,
+      "char_end": 1666,
+      "company": "生益科技",
+      "title": "生益科技2025年年度报告",
+      "published_at": "2026-04-25",
+      "time_key": "annual:2025"
+    }
+  ],
+  "context_bytes": 28361,
+  "skipped": [],
+  "deadline_type": "soft wall check; HTTP separately bounded",
+  "cache_policy": "no persistent query/result/HyDE cache",
+  "retry_count": 0,
+  "context_budget_unit": "UTF-8 serialized source records, not generator tokens",
+  "vector_fusion": {
+    "inputs": {
+      "original": [
+        {
+          "chunk_id": "hr03_page_cf2af8550e7cc0f876214a7bb2026a4684037c6aa82eb609cc24407061b674d5",
+          "score": 0.6853184700012207,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_7431e6e7057faa120f8d5acad93326536d3e0296d000c64f4f9b9bafa421c4f7",
+          "score": 0.6821954846382141,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_a60d3dbf8a99ffaf77a08e14c8e9da7ac72a784c9288bf4e89e1f67c4757761d",
+          "score": 0.673446536064148,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_9c75135a0c7ea917db3e2a6715aeafa6158d8b8ba44664f106b1f49dc6cf9346",
+          "score": 0.6710631847381592,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+          "score": 0.6706792712211609,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_b7e8f950ba4c4a397abf4147c368ba9d3f85f1750254b0bdd833f87183064069",
+          "score": 0.6702805757522583,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_3dcda2461c401869afa2071560d8a4de05003b2959bbb1afa001e8a48dcc846f",
+          "score": 0.6691857576370239,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_08489722a272ff5c95bf6239c71bb2b6734fc3d5468eb199f35a6ffe0e1a3243",
+          "score": 0.667451024055481,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_8cbbb6b462153343a04d1c9a18869c8c7e61c5b41c4c9e9e27ec82dd798f1310",
+          "score": 0.6661972403526306,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_19c754912952616b517b5a2052e99da4b8d277d680a4908f4ffe9481c1d4938d",
+          "score": 0.6653669476509094,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_2886fce5279244f419c080d9eb1629248c580d20150ac2f3c4a1160b4cfa5802",
+          "score": 0.6645399332046509,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_b5c052572df8141588742ccd775093d94e51ef75f5fdb7ee10c421631574e3d7",
+          "score": 0.6637021899223328,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_a4502c7c97c43da4fc6cc4f950298b2acbbc169ec545643c09bb89c639d92af5",
+          "score": 0.6625048518180847,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_77553126a4ee56bae2750e32cdfc63bb9aafbee33fcfde66fb8ee2d5c63a5c11",
+          "score": 0.6611546277999878,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_e2ef0d8c3b7f5bc5a3504f708181b2e5efcb77c7be92f2a4f1c16d4a87852e44",
+          "score": 0.6604286432266235,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_71092215f84cb102cc8b2e7e0645f2d93fab0cd3c096652844c505cb28a9779e",
+          "score": 0.659842848777771,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_d2513c3cad33ab87f8d869bb5cdddb2a29268004147de9683dd743ccaf445caa",
+          "score": 0.659722626209259,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_b5ae18c7800336f73a745a6d624074ce4623b532f9e4cfeec1bfa98db05e5e01",
+          "score": 0.6596759557723999,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_0dbf32ff348d4d66990fc27e0b80a9614835d69809327bc938cce1b4a9675e1c",
+          "score": 0.6591933965682983,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_0af016c685a661d380997eec2ac22e6a6d5cf823909e641a4446e2a18f44fc79",
+          "score": 0.6584568023681641,
+          "query_embedding_segments": 1
+        }
+      ]
+    },
+    "output": [
+      {
+        "chunk_id": "hr03_page_cf2af8550e7cc0f876214a7bb2026a4684037c6aa82eb609cc24407061b674d5",
+        "score": 0.01639344262295082,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_7431e6e7057faa120f8d5acad93326536d3e0296d000c64f4f9b9bafa421c4f7",
+        "score": 0.016129032258064516,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 2
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_a60d3dbf8a99ffaf77a08e14c8e9da7ac72a784c9288bf4e89e1f67c4757761d",
+        "score": 0.015873015873015872,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_9c75135a0c7ea917db3e2a6715aeafa6158d8b8ba44664f106b1f49dc6cf9346",
+        "score": 0.015625,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 4
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+        "score": 0.015384615384615385,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 5
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_b7e8f950ba4c4a397abf4147c368ba9d3f85f1750254b0bdd833f87183064069",
+        "score": 0.015151515151515152,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 6
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_3dcda2461c401869afa2071560d8a4de05003b2959bbb1afa001e8a48dcc846f",
+        "score": 0.014925373134328358,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 7
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_08489722a272ff5c95bf6239c71bb2b6734fc3d5468eb199f35a6ffe0e1a3243",
+        "score": 0.014705882352941176,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 8
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_8cbbb6b462153343a04d1c9a18869c8c7e61c5b41c4c9e9e27ec82dd798f1310",
+        "score": 0.014492753623188406,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 9
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_19c754912952616b517b5a2052e99da4b8d277d680a4908f4ffe9481c1d4938d",
+        "score": 0.014285714285714285,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 10
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_2886fce5279244f419c080d9eb1629248c580d20150ac2f3c4a1160b4cfa5802",
+        "score": 0.014084507042253521,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 11
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_b5c052572df8141588742ccd775093d94e51ef75f5fdb7ee10c421631574e3d7",
+        "score": 0.013888888888888888,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 12
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_a4502c7c97c43da4fc6cc4f950298b2acbbc169ec545643c09bb89c639d92af5",
+        "score": 0.0136986301369863,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 13
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_77553126a4ee56bae2750e32cdfc63bb9aafbee33fcfde66fb8ee2d5c63a5c11",
+        "score": 0.013513513513513514,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 14
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_e2ef0d8c3b7f5bc5a3504f708181b2e5efcb77c7be92f2a4f1c16d4a87852e44",
+        "score": 0.013333333333333334,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 15
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_71092215f84cb102cc8b2e7e0645f2d93fab0cd3c096652844c505cb28a9779e",
+        "score": 0.013157894736842105,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 16
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_d2513c3cad33ab87f8d869bb5cdddb2a29268004147de9683dd743ccaf445caa",
+        "score": 0.012987012987012988,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 17
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_b5ae18c7800336f73a745a6d624074ce4623b532f9e4cfeec1bfa98db05e5e01",
+        "score": 0.01282051282051282,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 18
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_0dbf32ff348d4d66990fc27e0b80a9614835d69809327bc938cce1b4a9675e1c",
+        "score": 0.012658227848101266,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 19
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_0af016c685a661d380997eec2ac22e6a6d5cf823909e641a4446e2a18f44fc79",
+        "score": 0.0125,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 20
+          }
+        ]
+      }
+    ]
+  },
+  "fusion": [
+    {
+      "chunk_id": "hr03_page_0e802688c26597994f2f708bf88f8740b0d442038350ae63187d12955c875195",
+      "score": 0.03076923076923077,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 5
+        },
+        {
+          "channel": "V",
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_8c85225ace198d3cc095d73923ffb54e0c4446ea77740c8aa4be93c5b5b8d5e3",
+      "score": 0.01639344262295082,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_cf2af8550e7cc0f876214a7bb2026a4684037c6aa82eb609cc24407061b674d5",
+      "score": 0.01639344262295082,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_5d8dc3f5110b44438c970e05e1f9d287555ddd5a4108de6ea312b8c391d8a46c",
+      "score": 0.016129032258064516,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_7431e6e7057faa120f8d5acad93326536d3e0296d000c64f4f9b9bafa421c4f7",
+      "score": 0.016129032258064516,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_689a39fb545031c19a214d2eb3dd57b4458d263d3975598f3b8e19002a459043",
+      "score": 0.015873015873015872,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_a60d3dbf8a99ffaf77a08e14c8e9da7ac72a784c9288bf4e89e1f67c4757761d",
+      "score": 0.015873015873015872,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_0b866f02b53e90cf4da0410902ad3ced3182ff4c0d3fb51c72049f5593b2a372",
+      "score": 0.015625,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_9c75135a0c7ea917db3e2a6715aeafa6158d8b8ba44664f106b1f49dc6cf9346",
+      "score": 0.015625,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_80c2db0388667c8e2b91c5a855d7c71fcdc2abdb9c2868f0a92c2d7145766da3",
+      "score": 0.015151515151515152,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 6
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_b7e8f950ba4c4a397abf4147c368ba9d3f85f1750254b0bdd833f87183064069",
+      "score": 0.015151515151515152,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 6
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_3dcda2461c401869afa2071560d8a4de05003b2959bbb1afa001e8a48dcc846f",
+      "score": 0.014925373134328358,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 7
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_a5e92937ee01e225a4ae1fd29e8575eb2951eefd7e3c90daf71f9db4f9ad97a3",
+      "score": 0.014925373134328358,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 7
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_08489722a272ff5c95bf6239c71bb2b6734fc3d5468eb199f35a6ffe0e1a3243",
+      "score": 0.014705882352941176,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_ed481677accad362c9242609977bdcfac337e34ac51ad07a1ba66400a5cde16f",
+      "score": 0.014705882352941176,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_40f77f2f2c8b7fd76f70de78eb414f0f7911670f9fe22ed8667abf2367a6a8cd",
+      "score": 0.014492753623188406,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 9
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_8cbbb6b462153343a04d1c9a18869c8c7e61c5b41c4c9e9e27ec82dd798f1310",
+      "score": 0.014492753623188406,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 9
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_19c754912952616b517b5a2052e99da4b8d277d680a4908f4ffe9481c1d4938d",
+      "score": 0.014285714285714285,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_67616f5324f2983cbbacf8e136a0f00c3d8f00fd42c82252d64394d0c07f43c8",
+      "score": 0.014285714285714285,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_07b1d2d0b7c8bedc21a410b7fc682fc87a9d05b84fec445082220747260c08cf",
+      "score": 0.014084507042253521,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 11
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_2886fce5279244f419c080d9eb1629248c580d20150ac2f3c4a1160b4cfa5802",
+      "score": 0.014084507042253521,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 11
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_15d0b750709326457874d4b1ed9bbce5883c9f0a2d0888e9afa2950a165d4a48",
+      "score": 0.013888888888888888,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 12
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_b5c052572df8141588742ccd775093d94e51ef75f5fdb7ee10c421631574e3d7",
+      "score": 0.013888888888888888,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 12
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_968d60b4194bcf697b2dbd72577740be05bf69cbf8fa76bc47c0bb68d2f8f97f",
+      "score": 0.0136986301369863,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 13
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_a4502c7c97c43da4fc6cc4f950298b2acbbc169ec545643c09bb89c639d92af5",
+      "score": 0.0136986301369863,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 13
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_77553126a4ee56bae2750e32cdfc63bb9aafbee33fcfde66fb8ee2d5c63a5c11",
+      "score": 0.013513513513513514,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 14
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_99f7c83a91fb7240559647294130c50fdf0213c652ec6d73795da9c91c04a3be",
+      "score": 0.013513513513513514,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 14
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_d781e050137b254f5999760847e96d1f2c3c24d392d69703a048dc21d31df176",
+      "score": 0.013333333333333334,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 15
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_e2ef0d8c3b7f5bc5a3504f708181b2e5efcb77c7be92f2a4f1c16d4a87852e44",
+      "score": 0.013333333333333334,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 15
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_2539e1d7cee8663bb9251e7fb1cb983ed1980b9bbb7e6443d2ed64d629098952",
+      "score": 0.013157894736842105,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 16
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_71092215f84cb102cc8b2e7e0645f2d93fab0cd3c096652844c505cb28a9779e",
+      "score": 0.013157894736842105,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 16
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_05c80bd6fdacc991bd38fdbc25d2d3447b5898ae3c3aae1d812fdf6c1d5aa53d",
+      "score": 0.012987012987012988,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 17
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_d2513c3cad33ab87f8d869bb5cdddb2a29268004147de9683dd743ccaf445caa",
+      "score": 0.012987012987012988,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 17
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_adf5ecc67b307c09bbb86a6d165a250671107ee0c149eb8216d1b498404ab382",
+      "score": 0.01282051282051282,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 18
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_b5ae18c7800336f73a745a6d624074ce4623b532f9e4cfeec1bfa98db05e5e01",
+      "score": 0.01282051282051282,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 18
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_0dbf32ff348d4d66990fc27e0b80a9614835d69809327bc938cce1b4a9675e1c",
+      "score": 0.012658227848101266,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 19
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_b0000e8fde81ad4d0dc0f2027f6a8e64ab017d95da9d565a61ba7870d6aa030e",
+      "score": 0.012658227848101266,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 19
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_0af016c685a661d380997eec2ac22e6a6d5cf823909e641a4446e2a18f44fc79",
+      "score": 0.0125,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 20
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_9b288ea0fa00c68e433fefa9ab27899221172985a35bfbdac57c1c6f00e3444e",
+      "score": 0.0125,
+      "contributors": [
+        {
+          "channel": "B",
+          "rank": 20
+        }
+      ]
+    }
+  ],
+  "elapsed_seconds": 0.16189052399931825,
+  "total_calls": 2,
+  "provider_initializations": [],
+  "context_tokens_offline": 6450,
+  "context_tokenizer_sha256": "89085f12ef79460ac5f66d1119325ddfc694b4ab209d80bbd81d35f081dc9614",
+  "provenance": {
+    "runtime_code_sha256": "78e8230d5c23f94effa42afa184820aba0767b12588eade5ecf03d35b38da93b",
+    "config_sha256": "98ccd868ea0749ebce1342fe1684e606186c98f3afe0652ce7066e2064044a9c",
+    "public_tasks_sha256": "daf7c6c8dc263d8cb545ae14a1fbcf5b2bfb659fc37e6d9a68a52b058d0a4317",
+    "corpus_sha256": "55d07285625597e35372bc4123c7f2ab53e75a2342ef6a66631b381e054ee852",
+    "graph_sha256": "50caa4948470f882080a0b56b62947f479e7c9f882b6599cbf5cd2a21ff4beb8",
+    "vectors_sha256": "f9de344d129a4ba28e47440aef36c104a4b1e883dbcf8ab885b0f5a49a755b96"
+  },
+  "job": {
+    "job_id": "A-task_5003158d608aab019f12d2f3-HR_BV",
+    "batch": "A",
+    "request_id": "task_5003158d608aab019f12d2f3",
+    "variant": "HR_BV"
+  }
+}

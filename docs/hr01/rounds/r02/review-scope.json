@@ -1,0 +1,28 @@
+{
+  "review_version": "r02_review_v1",
+  "dataset_version": "hr01_dev_draft_20261130_v1",
+  "note": "Review content identity only; no formal code/data/index/model baseline frozen",
+  "hash_algorithm": "SHA-256; files raw bytes, cases canonical JSON sort_keys=True ensure_ascii=False separators=(comma,colon)",
+  "files": {
+    "docs/hr01/cases.jsonl": "9f8c25e899cbaafbf8f67de645d53b9451d76f72a4fd204520a41e1dfb98d07a",
+    "docs/hr01/evidence.json": "af2ed50667b3b9bd87599bfd55a6f2604675ff8809b9c721a041f80730780d6a",
+    "docs/hr01/draft.md": "3b66a313dcb96a16736b49e753f6ab3f1936108a2af211744cdfbaa810b42294",
+    "docs/hr01/review-packet.md": "42df46f583a96fa6a24022f32648fd2d35506c3c5eb265e0c3c5182d5c24acae",
+    "docs/hr01/rounds/r02/audit.json": "b84e9fbdfa6042063418b80f7672799b940ddc448a6de4db7902977f321e8e3a",
+    "docs/hr01/rounds/r02/source-requests.json": "4bc0a9671b3048f2d25d6a68ec55a16a203156a516661d45fecb8f1e492484ce",
+    "docs/hr01/rounds/r02/source-requests.md": "9ea915668f4191bedcc820b6c81f9ffa33b8a134278783b297e946e4c8b81969",
+    "docs/hr01/rounds/r02/saved-context.md": "79ad4e166a5496828496daefb766e8a763dc0e717954d7831ec2855cc6a5516b"
+  },
+  "cases": {
+    "HR01-01": "d55f507699f242ba1f664ba07501d55b0015af80832398e653ba8bcef9c9da05",
+    "HR01-02": "79cb7a8baaca1be87a7d13db30ed30b1838c0fac7ba51b3a1c628d1541f1f6a7",
+    "HR01-03": "e3108571a0543c0a1d2d8968f11c5f04a0b3256182e2812a29c00527ef255704",
+    "HR01-04": "95d8c7deaede37c1172521f9a77765e4280c294c850cad5171e54e0f682f4a3c",
+    "HR01-05": "69ef8ceb2c3935a77d314e53c2366fcf11a3f3ed9d63ac53ee70e2e2e7dfe97c",
+    "HR01-06": "42f748b92ddd68cbc87748907a0408b7f0ee78133d1dfc07248cd19e20b2e7a9",
+    "HR01-07": "f19ec6b213903b4d96ae3f393dcab786ef5359a8dc1875b2a5e3982a36beb803",
+    "HR01-08": "18d7d7f2aac4af8186148675be3eee6774886d425bab087580442ca520584f8b",
+    "HR01-09": "660a1fc8995b662e7a7519f790616990aa3c581b882fb0ccff44aa470bbd9475",
+    "HR01-10": "11d9370a2c7f40d18acd67ef8c101c8794a6e29072ec09737194bf54e5cc7f3f"
+  }
+}

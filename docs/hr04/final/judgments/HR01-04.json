@@ -1,0 +1,39 @@
+{
+  "case_id": "HR01-04",
+  "judgment_basis": "model_assisted_unconfirmed",
+  "input_sha256": "dc4e03da2c4f7a17e57e78883893895e5b9749c84549d086714bc470ea900f76",
+  "private_page_map": {
+    "p01": "hr03_page_e9a43bf458f2573c29aa1d6c14a58b11a70e686d6581f3165993494a41cdbc3b",
+    "p02": "hr03_page_81b311e019bf3bf1861daa1854b7f6d124832402352b73d2bc9899141be2d34e",
+    "p03": "hr03_page_476f5263a71e64afd38b38eb06d2bf37801c7f315b742de15104b3dbe1635f70",
+    "p04": "hr03_page_afd8c02e46d721423ac177a45b2cf96fb234f5f669f160db6a553c656a6f7e6b",
+    "p05": "hr03_page_7038f79b24875ac2ec76371d2d31e3bdc56acec5189d69c7a8fbe64de56de087",
+    "p06": "hr03_page_e7239834c649f977c4b901b6b67f8421f2e4e3df8322f44b6a9c64fcee6a8f82",
+    "p07": "hr03_page_c8d948188825c197b76f0c1208822efe7dea294c18c2d5a8d1028abfa9501448",
+    "p08": "hr03_page_e0798d89ba22b562719be9b9eac36d90b215f02db182f0af23f540a1178f2105",
+    "p09": "hr03_page_221a2fe2d4fb62637b8a5fc97191704a95cf72f29cb42ff54e9c3a0909c17220",
+    "p10": "hr03_page_15f0912824d3f43b935fc410aec5351c85fbe75edf683288a6bf13de08f8b922",
+    "p11": "hr03_page_b7b902565266c24823f987415a9f5107489ac9a3b29c478a3f699d5d0fe963a6",
+    "p12": "hr03_page_c7e88fe1ab8084f50af7d214eb88dc93c1f036e9695dcda4fa8a837817d6224d",
+    "p13": "hr03_page_f53d17222b8262999ae59846a4deff60ca40af0a29aae5efb368f113ff3e1dbf"
+  },
+  "raw_content": "{\n  \"judgments\": [\n    {\n      \"id\": \"p01\",\n      \"grade\": 2,\n      \"matches\": [\n        {\n          \"anchor_id\": \"E04\",\n          \"quotes\": [\n            \"公司主营业务为高端光通信收发模块的研发、生产及销售，产品服务于云计算数据中心、数据通信、\\n5G 无线网络、电信传输和固网接入等领域的国内外客户。\"\n          ]\n        },\n        {\n          \"anchor_id\": \"E05\",\n          \"quotes\": [\n            \"拥 有 全 面 的 1.6T OSFP224 DR8 以 及\\n                          2xFR4 等系列光模块产品；并在业界率\\n                          先推出 1.6T-DR8 OSFP224 LPO。该系列 主 要 应 用 于 1.6T 以 太\\n1.6T OSFP                 产品光口采用 8x200G 设计。1.6T 产品 网 、 数 据 中 心 和 云 网\\n                          继承双平台设计方案：EML 平台以及硅 络。\\n                          光平台。该系列产品符合 IEE802.3df 和\\n                          OSFP1600 MSA 标准，支持 CMIS5.x。\"\n          ]\n        }\n      ],\n      \"contradiction\": false,\n      \"reason\": \"直接支持E04和E05锚点\"\n    },\n    {\n      \"id\": \"p02\",\n      \"grade\": 1,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"仅背景相关，未直接支持锚点\"\n    },\n    {\n      \"id\": \"p03\",\n      \"grade\": 1,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"仅背景相关，未直接支持锚点\"\n    },\n    {\n      \"id\": \"p04\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"内容与锚点无关\"\n    },\n    {\n      \"id\": \"p05\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"内容与锚点无关\"\n    },\n    {\n      \"id\": \"p06\",\n      \"grade\": 2,\n      \"matches\": [\n        {\n          \"anchor_id\": \"E06\",\n          \"quotes\": [\n            \"400G、\\n800G、1.6T 以及更高速率的光互联产品作为公司核心产品与业绩增长引擎，已广泛应用于人工智能算力集群、云数据中\\n心和电信网络升级等领域及场景；\"\n          ]\n        },\n        {\n          \"anchor_id\": \"E07\",\n          \"quotes\": [\n            \"公司已构建起覆盖传统可插拔光模块、LPO/LRO、XPO、NPO 及 CPO 等多种互联形态的技术体系，并推出了搭载\\n自研 MEMS 芯片的光路交换机（OCS）产品\"\n          ]\n        }\n      ],\n      \"contradiction\": false,\n      \"reason\": \"直接支持E06和E07锚点\"\n    },\n    {\n      \"id\": \"p07\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"内容与锚点无关\"\n    },\n    {\n      \"id\": \"p08\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"内容与锚点无关\"\n    },\n    {\n      \"id\": \"p09\",\n      \"grade\": 1,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"仅背景相关，未直接支持锚点\"\n    },\n    {\n      \"id\": \"p10\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"内容与锚点无关\"\n    },\n    {\n      \"id\": \"p11\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"内容与锚点无关\"\n    },\n    {\n      \"id\": \"p12\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"内容与锚点无关\"\n    },\n    {\n      \"id\": \"p13\",\n      \"grade\": 0,\n      \"matches\": [],\n      \"contradiction\": false,\n      \"reason\": \"内容与锚点无关\"\n    }\n  ]\n}",
+  "metadata": {
+    "requested_model": "deepseek-v4-pro",
+    "actual_billed_usd": null,
+    "usage": {
+      "prompt_tokens": 10536,
+      "completion_tokens": 1002,
+      "total_tokens": 11538,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 10280
+    },
+    "returned_model": "deepseek-v4-pro",
+    "finish_reason": "stop",
+    "status": "completed",
+    "estimated_usd": 0.017875440000000003
+  }
+}

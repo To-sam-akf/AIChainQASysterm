@@ -1,0 +1,989 @@
+{
+  "runtime_version": "hr03_v2",
+  "runtime_code_sha256": "78e8230d5c23f94effa42afa184820aba0767b12588eade5ecf03d35b38da93b",
+  "variant_max_calls": 1,
+  "effective_max_calls": 1,
+  "run_id": "374757a1-7b42-4a8d-b4a8-8cae4f729c44",
+  "request_id": "task_d10bdf523687c48ed378fd52",
+  "started_at_utc": "2026-11-30T08:46:22.577096+00:00",
+  "question": "依据截至2026-05-15发表的指定资料，标注来源并区分事实、推理和缺口。按中际旭创披露构建“公司→1.6T光模块→数据中心应用”两跳路径；新易盛是否也覆盖相同速率和应用，能否认定二者互为上下游？",
+  "variant": "HR_V",
+  "enabled": [
+    "V"
+  ],
+  "budget": {
+    "final_k": 6,
+    "candidate_depth": 20,
+    "context_bytes": 32000,
+    "query_bytes": 4096,
+    "wall_seconds": 120,
+    "max_calls": 5,
+    "rrf_constant": 60
+  },
+  "status": "ok",
+  "calls": [
+    {
+      "channel": "V",
+      "query": "依据截至2026-05-15发表的指定资料，标注来源并区分事实、推理和缺口。按中际旭创披露构建“公司→1.6T光模块→数据中心应用”两跳路径；新易盛是否也覆盖相同速率和应用，能否认定二者互为上下游？",
+      "query_sha256": "c3898ce5e001ea1c3ddda6187d623caa6d30a1a94c1f1d47482c8d795386e2c7",
+      "status": "completed",
+      "provider": {
+        "class": "VectorSearch"
+      },
+      "usage": null,
+      "raw_candidate_count": 20,
+      "candidates": [
+        {
+          "chunk_id": "hr03_page_c7e88fe1ab8084f50af7d214eb88dc93c1f036e9695dcda4fa8a837817d6224d",
+          "score": 0.7847384214401245,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_afd8c02e46d721423ac177a45b2cf96fb234f5f669f160db6a553c656a6f7e6b",
+          "score": 0.7738771438598633,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_320f530927abdedd27466ce040630b4d90b497553391906d29cb7c47b7f83d23",
+          "score": 0.7711888551712036,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_b7b902565266c24823f987415a9f5107489ac9a3b29c478a3f699d5d0fe963a6",
+          "score": 0.7594666481018066,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_e9a43bf458f2573c29aa1d6c14a58b11a70e686d6581f3165993494a41cdbc3b",
+          "score": 0.7589534521102905,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_476f5263a71e64afd38b38eb06d2bf37801c7f315b742de15104b3dbe1635f70",
+          "score": 0.7578606009483337,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_81b311e019bf3bf1861daa1854b7f6d124832402352b73d2bc9899141be2d34e",
+          "score": 0.7535896301269531,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_9db531cd9b8f99b30cc5efca3885399f7af2d0d22f567a40ec188be39a7f740d",
+          "score": 0.7504144310951233,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_f53d17222b8262999ae59846a4deff60ca40af0a29aae5efb368f113ff3e1dbf",
+          "score": 0.7492421865463257,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_e2d5b1bd4a63d07259a9d7f0d7a3a1b33192c4b46eba655ea482b31bcc0b7547",
+          "score": 0.7381155490875244,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_c8d948188825c197b76f0c1208822efe7dea294c18c2d5a8d1028abfa9501448",
+          "score": 0.7359682321548462,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_a8ef71d117ecab0c70516dd80745ecb614aae8b183d0e4e323b74d94dd6e3869",
+          "score": 0.7306687831878662,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_a047a03d353a4e8dbc6f0ea85e0ce660ea5a6fcdb327d3d99e3a9aab7d65573f",
+          "score": 0.7305180430412292,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_221a2fe2d4fb62637b8a5fc97191704a95cf72f29cb42ff54e9c3a0909c17220",
+          "score": 0.7233494520187378,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_42e0f4b28ff909f33184425fcb2befa53947fb0c5b90ec0cedd89fd2b236658a",
+          "score": 0.7228435277938843,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_7038f79b24875ac2ec76371d2d31e3bdc56acec5189d69c7a8fbe64de56de087",
+          "score": 0.7214459180831909,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_e0798d89ba22b562719be9b9eac36d90b215f02db182f0af23f540a1178f2105",
+          "score": 0.7185468077659607,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_37a6a25d832cf5a3e9b18f8003c2d98b8a2b9efecb0f0c432531e237b12beeb7",
+          "score": 0.7165922522544861,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_e7239834c649f977c4b901b6b67f8421f2e4e3df8322f44b6a9c64fcee6a8f82",
+          "score": 0.7122938632965088,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_d5662816034389653109608676b33a0175f5130500dcb22507cce5527078538b",
+          "score": 0.7090095281600952,
+          "query_embedding_segments": 1
+        }
+      ],
+      "elapsed_seconds": 0.021705355999074527
+    }
+  ],
+  "channel_candidates": {
+    "V": [
+      {
+        "chunk_id": "hr03_page_c7e88fe1ab8084f50af7d214eb88dc93c1f036e9695dcda4fa8a837817d6224d",
+        "score": 0.01639344262295082,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_afd8c02e46d721423ac177a45b2cf96fb234f5f669f160db6a553c656a6f7e6b",
+        "score": 0.016129032258064516,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 2
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_320f530927abdedd27466ce040630b4d90b497553391906d29cb7c47b7f83d23",
+        "score": 0.015873015873015872,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_b7b902565266c24823f987415a9f5107489ac9a3b29c478a3f699d5d0fe963a6",
+        "score": 0.015625,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 4
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_e9a43bf458f2573c29aa1d6c14a58b11a70e686d6581f3165993494a41cdbc3b",
+        "score": 0.015384615384615385,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 5
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_476f5263a71e64afd38b38eb06d2bf37801c7f315b742de15104b3dbe1635f70",
+        "score": 0.015151515151515152,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 6
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_81b311e019bf3bf1861daa1854b7f6d124832402352b73d2bc9899141be2d34e",
+        "score": 0.014925373134328358,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 7
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_9db531cd9b8f99b30cc5efca3885399f7af2d0d22f567a40ec188be39a7f740d",
+        "score": 0.014705882352941176,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 8
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_f53d17222b8262999ae59846a4deff60ca40af0a29aae5efb368f113ff3e1dbf",
+        "score": 0.014492753623188406,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 9
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_e2d5b1bd4a63d07259a9d7f0d7a3a1b33192c4b46eba655ea482b31bcc0b7547",
+        "score": 0.014285714285714285,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 10
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_c8d948188825c197b76f0c1208822efe7dea294c18c2d5a8d1028abfa9501448",
+        "score": 0.014084507042253521,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 11
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_a8ef71d117ecab0c70516dd80745ecb614aae8b183d0e4e323b74d94dd6e3869",
+        "score": 0.013888888888888888,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 12
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_a047a03d353a4e8dbc6f0ea85e0ce660ea5a6fcdb327d3d99e3a9aab7d65573f",
+        "score": 0.0136986301369863,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 13
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_221a2fe2d4fb62637b8a5fc97191704a95cf72f29cb42ff54e9c3a0909c17220",
+        "score": 0.013513513513513514,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 14
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_42e0f4b28ff909f33184425fcb2befa53947fb0c5b90ec0cedd89fd2b236658a",
+        "score": 0.013333333333333334,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 15
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_7038f79b24875ac2ec76371d2d31e3bdc56acec5189d69c7a8fbe64de56de087",
+        "score": 0.013157894736842105,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 16
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_e0798d89ba22b562719be9b9eac36d90b215f02db182f0af23f540a1178f2105",
+        "score": 0.012987012987012988,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 17
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_37a6a25d832cf5a3e9b18f8003c2d98b8a2b9efecb0f0c432531e237b12beeb7",
+        "score": 0.01282051282051282,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 18
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_e7239834c649f977c4b901b6b67f8421f2e4e3df8322f44b6a9c64fcee6a8f82",
+        "score": 0.012658227848101266,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 19
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_d5662816034389653109608676b33a0175f5130500dcb22507cce5527078538b",
+        "score": 0.0125,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 20
+          }
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "chunk_id": "hr03_page_c7e88fe1ab8084f50af7d214eb88dc93c1f036e9695dcda4fa8a837817d6224d",
+      "report_id": "annual_300308_2025",
+      "pdf_path": "data/raw_pdfs/annual/中际旭创_2025年报.pdf",
+      "pdf_sha256": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+      "physical_page": 18,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_300308_2025.layout.txt",
+      "text": "                                                     中际旭创股份有限公司 2025 年年度报告全文\n\n                                      图 6：硅光模块结构\n\n\n\n\n                                                                           资料来源：Intel\n\n   根据 Lightcounting 预测，硅光子技术拥有低功耗、低延迟、高带宽、高集成度等方面的优势，未\n\n来有望逐步替代基于 GaAs 和磷化铟（InP）的传统光模块。\n\n\n\n   （2）相干技术\n\n   数据中心光互联方案可根据其传输距离来选择两种支撑技术，一种是直接探测技术，另一种是相干\n\n探测技术。相干探测凭借着高容量、高信噪比等优势在城域网内的长距离 DCI 互联中得到广泛应用，\n\n而直接探测的应用场景更适合相对短距离互联。随着单通道传输速率的提高，现代光通信领域越来越多\n\n的应用场景开始用到相干光传输技术，相干技术也从过去的骨干网下沉到城域甚至边缘接入网。\n\n   数据中心之间为实现数据直连通道，提高网络传输质量，需要用 400G、800G 等相干光模块来解决\n\n数据中心之间的 DCI 互联应用场景。\n\n\n\n   （3）线性驱动可插拔光模块（LPO）\n\n   线性驱动可插拨光模块（linear drive pluggable optics）\n                                           ，是指采用了线性直驱技术，去除传统的 DSP\n\n（数字信号处理）/CDR（时钟数据恢复）芯片，光模块中，只留下具有高线性度的 Driver（驱动芯片）\n\n和 TIA （ Trans-Impedance Amplifier ， 跨 阻 放 大 器 ）， 并 分 别 集 成 CTLE （ Continuous Time Linear\n\nEqualization，连续时间线性均衡）和 EQ（Equalization，均衡）功能，实现系统降功耗、降延迟的优势，\n\n但系统误码率和传输距离有所牺牲。根据 Macom 的数据，具有 DSP 功能的 800G 多模光模块的功耗可\n\n超过 13W，而利用 MACOM PURE DRIVE 技术的 800G 多模光模块功耗低于 4W。行业普遍认为，LPO\n\n可以适用于特定的短距离应用场景。例如，数据中心机柜内服务器到交换机的连接，以及数据中心机柜\n\n间的连接等。\n\n\n                                          - 18 -\n",
+      "text_sha256": "ffd6dd47c9a0b526f6aa7a54c91d7d9a62114160de88c61aaba8343a3ed6287d",
+      "char_start": 0,
+      "char_end": 1149,
+      "company": "中际旭创",
+      "title": "2025年年度报告",
+      "published_at": "2026-03-31",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_afd8c02e46d721423ac177a45b2cf96fb234f5f669f160db6a553c656a6f7e6b",
+      "report_id": "annual_300308_2025",
+      "pdf_path": "data/raw_pdfs/annual/中际旭创_2025年报.pdf",
+      "pdf_sha256": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+      "physical_page": 12,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_300308_2025.layout.txt",
+      "text": "                                  中际旭创股份有限公司 2025 年年度报告全文\n\n\n                       该系列的产品符合 IEEE 802.3bm，\n100G QSFP28            IEEE 802.3cd 和 QSFP28 MSA 标准，   主要应用于 100G 以\nSingle Lambda          具有小型化、低功耗和高速率的特                 太网。\n                       点。\n\n                       包 括 SR4, SR4 CPRI, AOC, AOC\n                       100G-4×25G, CWDM4, eCWDM4,\n                       eCWDM4 ET PSM4, PSM4 pigtail,   主要应用于 100G 数\n                       LR4 Ethernet 和 ER4 Lite 系列，该系   据中心内部网络、数\n100G QSFP28            列产品采用 LC 或 MPO 光口，兼容            据中心互联、城域网\n                       IEEE802.3bm, SFF-8636 等标准；具     络等环境，也可应用\n                       有功耗低、体积小、速率高等特性，                于 5G 无线网络。\n                       有利于数据中心增加容量、提高端口\n                       密度和降低功耗。\n\n     （二）经营模式\n\n     1、采购模式\n\n    公司生产的高速光通信模块产品所需原材料主要包括光器件、集成电路芯片以及结构件等，高速光\n模块产品生产的能源消耗主要为电力。为保证生产光通信模块的质量，公司在原材料采购环节制定了严\n格的供应商选择及采购控制程序。具体来说，供应商的选择包括新供应商遴选、合格供应商的管理两个\n方面，采购控制程序主要包括采购计划、采购跟踪以及验收入库等主要流程。\n\n    2、生产模式\n\n    光通信模块作为非终端产品，主要为下游客户提供零件，产品具有一定的标准性，可以进行批量生\n产。对于下游客户的某些定制化要求，公司也能提供个性化的产品设计及制造。在生产模式上，公司主\n要是采取“以销定产”的生产模式，公司的生产会根据下游客户的订单由计划部门做出安排，主要的生\n产流程包括生产计划编制、生产计划执行调整及追踪、物料追踪等。\n\n    3、销售模式\n\n    高速光通信模块产品技术集成度较高，作为下游产品的核心零部件，对下游产品的性能起到至关重\n要的作用，因而，下游客户往往倾向于与上游厂商建立直接、稳定的合作关系。销售模式包括直接销售\n和代理销售，但以直接销售模式为主，即直接面向下游客户进行技术和产品推介、签订合同并交付、提\n供售后技术支持与服务。在客户开拓上，作为供应商公司通常需要通过客户的供应商认证和产品代码认\n证程序，即公司满足相应的资质认证、客户的实地考察等程序，成为下游客户的合格供应商，并在此基\n础上，使公司的相应产品获得客户的产品代码认证。公司的光模块产品以技术优良、性能稳定、供应可\n靠等特性获得了下游客户的认可，与全球领先的云数据中心客户和国内外主流通信设备厂商形成了长期\n稳定的合作关系。\n\n    4、研发模式\n\n    公司设有光电技术部、产品开发部、项目运营部和综合管理部，每个部门又下设若干研究组/工作\n室，共同构建了完善的技术平台和产品线，为公司提供了较强的自主创新能力。公司研发部门以良好的\n待遇和优质的条件吸引人才进行新技术的共同研发，并通过参加委外培训、学历教育等培训工作，提升\n了公司的管理、销售、工艺技术及产品研发人员的管理水平和知识素养。在公司爱才、培才、用才的用\n\n\n                       - 12 -\n",
+      "text_sha256": "e70bada83e4af2beaca9feab39bc2d7f5abd910b414db7dbe1568173335777b8",
+      "char_start": 0,
+      "char_end": 1726,
+      "company": "中际旭创",
+      "title": "2025年年度报告",
+      "published_at": "2026-03-31",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_320f530927abdedd27466ce040630b4d90b497553391906d29cb7c47b7f83d23",
+      "report_id": "annual_300308_2025",
+      "pdf_path": "data/raw_pdfs/annual/中际旭创_2025年报.pdf",
+      "pdf_sha256": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+      "physical_page": 20,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_300308_2025.layout.txt",
+      "text": "                                   中际旭创股份有限公司 2025 年年度报告全文\n\n\n之间的距离，以帮助电信号在芯片和引擎之间更快地传输，由此降低功耗、减少尺寸并提高效率。目前\n\nCPO 正在经历技术突破到早期商业化，其行业标准形成预计还要一定时间，但 CPO 的成熟应用或许会\n\n带来光模块产业链生态的重大变化。\n\n\n  （三）行业上下游及发展情况\n\n  光模块行业的上游主要是光芯片、有源光器件和无源光器件等。下游环节主要分为数通市场、电信\n\n市场和新兴市场，包括互联网和云计算企业、电信运营商等最终用户。\n\n  1、上游行业概况及发展趋势\n\n  光模块行业的上游主要包括光芯片、电芯片、有源光器件和无源光器件。光芯片在光模块成本中占\n\n比较高。简单来看，光模块主要由光发射组件 TOSA、光接收组件 ROSA、电路板 PCBA、光纤收发接\n\n口所构成，其中 TOSA 和 ROSA 是光模块成本中的主要部分。TOSA 的主体为激光器芯片（VCSEL、\n\nDFB、EML 等），ROSA 的主体为探测器芯片（APD/PIN 等）。光芯片中高端芯片目前具备量产能力的\n\n供应商主要在海外；10G 及以下速率的 DFB、PIN、VCSEL、FP、APD 国内已有成熟供应链能力，\n\n200G 及以上速率的 EML 激光器目前仍需进口；100G 及以下速率的 EML 激光器，目前国内已有部分厂\n\n商可实现批量供应。电芯片包括 DSP 芯片、激光驱动器（LDD）、跨阻放大器（TIA）、时钟数据恢复\n\n芯片（CDR）等，其中 200G 及以上速率的供应商主要在海外，100G 及以下速率国内已有供应商具备\n\n量产能力。PCBA 电路板方面，高速光模块对 PCBA 的阻抗线宽和公差要求较高，目前已有部分国内供\n\n应商具备供应能力。\n\n  2、下游行业概况及发展趋势\n\n  光模块目前主要应用于数通市场、电信市场和新兴市场。基于 AI 数据中心的快速发展，当前数通\n\n市场已成为光模块产业增长的核心驱动力，增速显著超越传统电信市场。电信市场是光模块最早应用的\n\n领域，在电信服务商对运营网络的迭代升级需求下，电信市场有望保持增长。新兴市场包括消费电子和\n\n工业自动化等领域，具有巨大的发展潜力。光模块的下游应用广泛分布在数据中心、5G 基站和承载网、\n\n光纤接入及新兴产业等领域。未来随着 AI 应用渗透率提升，云服务厂商持续进行算力投资，以及光互\n\n连技术应用在数据中心网络中的推广，这些因素将共同推动光模块作为 AI 算力基础设施的持续发展，\n\n带动高速率光模块需求的显著增长。同时，也只有不断提高光通信转换模块产品的速率、积极研发出更\n\n高规格的模块，才能满足下游产业迅速发展的要求。\n\n\n\n\n                          - 20 -\n",
+      "text_sha256": "62bf5e50e63152a9ff334d8574b2c2c2f41c622556254d530d49906424d2c57b",
+      "char_start": 0,
+      "char_end": 1199,
+      "company": "中际旭创",
+      "title": "2025年年度报告",
+      "published_at": "2026-03-31",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_b7b902565266c24823f987415a9f5107489ac9a3b29c478a3f699d5d0fe963a6",
+      "report_id": "annual_300308_2025",
+      "pdf_path": "data/raw_pdfs/annual/中际旭创_2025年报.pdf",
+      "pdf_sha256": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+      "physical_page": 19,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_300308_2025.layout.txt",
+      "text": "                                              中际旭创股份有限公司 2025 年年度报告全文\n\n                           图 7：传统方案和 LPO 的区别\n\n\n\n\n                                                        资料来源：思科官网、西南证券\n\n\n\n  （4）半重定时线性链接（LRO）\n\n  Linear Receive Optics 或称“HALO” (半重定时线性光连接 Half-retimed Linear Optics) 架构进行优\n\n化。在 LRO 收发器或有源光缆(AOC)中，只需在从电口输入到光口输出的传输路径上放置一个用于信\n\n号重定时和均衡的 DSP，接收端采用线性设计。该方案在满足互操作性及标准的同时，使整体功耗大\n\n幅降低。其优势和弊端是介于传统方案和 LPO 方案之间，总体来看，LRO 被定义为 DSP 和 LPO 光模\n\n块的过渡技术。\n                              图 8：LRO 内部结构\n\n\n\n\n                                                                 资料来源：Credo\n\n\n\n  （5）光电共封装技术（CPO）\n\n  光电共封装（CPO）指的是交换 ASIC 芯片和硅光引擎（光学器件）在同一高速主板上协同封装，\n\n从而降低信号衰减、降低系统功耗、降低成本和实现高度集成。CPO 技术可以缩短交换芯片和光引擎\n\n\n\n                                    - 19 -\n",
+      "text_sha256": "8a179fb51fbc8d323fb7cb786174c375dd3d571b009f51303627d06d0fcd8942",
+      "char_start": 0,
+      "char_end": 745,
+      "company": "中际旭创",
+      "title": "2025年年度报告",
+      "published_at": "2026-03-31",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_e9a43bf458f2573c29aa1d6c14a58b11a70e686d6581f3165993494a41cdbc3b",
+      "report_id": "annual_300308_2025",
+      "pdf_path": "data/raw_pdfs/annual/中际旭创_2025年报.pdf",
+      "pdf_sha256": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+      "physical_page": 11,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_300308_2025.layout.txt",
+      "text": "                                      中际旭创股份有限公司 2025 年年度报告全文\n\n\n\n\n                 第三节 管理层讨论与分析\n\n一、报告期内公司从事的主要业务\n\n公司需遵守《深圳证券交易所上市公司自律监管指引第 4 号——创业板行业信息披露》中的“通信相关业务”的披露要\n求\n\n    公司主营业务为高端光通信收发模块的研发、生产及销售，产品服务于云计算数据中心、数据通信、\n5G 无线网络、电信传输和固网接入等领域的国内外客户。公司注重技术研发，并推动产品向高速率、\n小型化、低功耗、低成本方向发展，为云数据中心客户提供 100G、200G、400G、800G 和 1.6T 的高速\n光模块，为电信设备商客户提供 5G 前传、中传和回传光模块，应用于城域网、骨干网和核心网传输光\n模块以及应用于固网 FTTX 光纤接入的光器件等高端整体解决方案，在行业内保持了出货量和市场份额\n的领先优势。\n\n    （一）主要产品\n\n    产品系列       产品外观                  产品特性                    应用场景\n                          拥 有 全 面 的 1.6T OSFP224 DR8 以 及\n                          2xFR4 等系列光模块产品；并在业界率\n                          先推出 1.6T-DR8 OSFP224 LPO。该系列 主 要 应 用 于 1.6T 以 太\n1.6T OSFP                 产品光口采用 8x200G 设计。1.6T 产品 网 、 数 据 中 心 和 云 网\n                          继承双平台设计方案：EML 平台以及硅 络。\n                          光平台。该系列产品符合 IEE802.3df 和\n                          OSFP1600 MSA 标准，支持 CMIS5.x。\n\n                          拥有全面的 800G OSFP 光模块产品组\n                          合，包括 8x100G 和 4x200G 两种架构方\n                                                     主 要 应 用 于 800G 以 太\n                          案，除了传统的 EML 设计，还采取了以\n800G OSFP                                            网、数据中心和云网\n                          硅光为基础的方案来满足 10km 以内的传\n                                                     络。\n                          输需求。该系列的产品符合 IEE802.3ck\n                          和 OSFP MSA 标准，并支持 CMIS5.x。\n\n\n                          拥有全面的 800G QSFP112-DD 光模块产\n                          品组合，除了传统的 EML 设计，还采取\n                                                         主 要 应 用 于 800G 以 太\n                          了以硅光为基础的方案来满足 10km 以内\n800G QSFP-DD                                             网、数据中心和云网\n                          的传输需求。该系列的产品符合\n                                                         络。\n                          IEE802.3ck 和 QSFP-DD 800 MSA 标\n                          准，并支持 CMIS5.x。\n\n\n                           拥有全面的 400G QSFP56-DD 光模块      主要应用于 400G 以\n400G QSFP-DD               产品组合，该系列的产品符合 IEEE            太网、数据中心和云\n                           802.3bs 和 QSFP-DD MSA 标准。     网络。\n\n\n                           拥有全面的 400G OSFP 光通信模块\n                                                         主要应用于 400G 以\n                           产品组合，包括 8x50G 和 4x100G 两\n400G OSFP                                                太网、数据中心和云\n                           种架构方案。该系列的产品符合\n                                                         网络。\n                           IEEE 802.3bs 和 OSFP MSA 标准。\n\n\n\n\n                           - 11 -\n",
+      "text_sha256": "7d6745d56e904d3c70b1c9f2abc9b7a72d8d0ead1ebf1119709ca93671b318af",
+      "char_start": 0,
+      "char_end": 2531,
+      "company": "中际旭创",
+      "title": "2025年年度报告",
+      "published_at": "2026-03-31",
+      "time_key": "annual:2025"
+    },
+    {
+      "chunk_id": "hr03_page_476f5263a71e64afd38b38eb06d2bf37801c7f315b742de15104b3dbe1635f70",
+      "report_id": "annual_300502_2025",
+      "pdf_path": "data/raw_pdfs/annual/新易盛_2025年报.pdf",
+      "pdf_sha256": "3432905a431a8254c2274c2188269e94cfc5a69e92c7d34332a5a3a7da8b15b6",
+      "physical_page": 19,
+      "printed_page": null,
+      "printed_page_note": "not inferred for uninspected pages",
+      "extracted_path": "docs/hr01/rounds/r04/extracted/annual_300502_2025.layout.txt",
+      "text": "成都新易盛通信技术股份有限公司 2025 年年度报告全文\n\n                                                                 地。\n                  采用先进相干光通信\n                  技术，开发面向下一\n                  代骨干网、城域网和\n                                                                 抢占承载网和超算中\n                  数据中心互联                        掌握高速相干光模块\n                                    完成项目设计及样品                    心等高端光模块市\n高速相干技术光模块         （DCI）的高速光模                    的核心技术，为 1.6T\n                                    验证、进入小批量生                    场，提升公司在电信\n研发                块，突破传统强度调                     及更高速率相干产品\n                                    产阶段。                         级产品领域的竞争\n                  制技术的传输距离与                     研发奠定基础。\n                                                                 力。\n                  容量限制，实现超长\n                  距、大带宽的光信号\n                  传输。\n                  开发基于先进液冷散\n                  热技术的光模块产                      掌握液冷光模块的核        满足超算中心和 AI 集\n                                    完成项目设计及样品\n                  品，解决高密度、大                     心技术，为下一代液        群对高密度、低 PUE\n液冷技术光模块研发                           验证、进入小批量生\n                  功耗光模块的散热难                     冷散热数据中心解决        光模块的需求，开拓\n                                    产阶段。\n                  题，提升光通信系统                     方案提供更多选择。        新的业务增长点。\n                  的可靠性和能效比。\n                                                                 OCS 系列将丰富公司\n                  OCS 产品将直接服务                                    产品业务场景，可对\n                  于国内外数据中心内                                      传统交换机形成补\n                                                通过自主研发基于静\n                  部光互连、高性能 AI                                    充，并在部分场景实\n                                                电型 MEMS 技术的\n                  计算集群通信等场                                       现替代。在技术和产\n                                    完成项目前期样品测   OCS 产品，突破关键\nOCS 平台开发          景，为用户提供低延                                      业层面，可掌握高密\n                                    试及评估。       核心技术，形成自主\n                  迟、透明传输、高效                                      度 MEMS 微镜阵列设\n                                                知识产权，突破国外\n                  能、高可扩展性的光                                      计制造、高密多通道\n                                                的技术垄断。\n                  路直接切换解决方                                       光封装、多通道精密\n                  案。                                             并行控制等全套技术\n                                                                 及其产业化能力。\n                                                                 PIC 相关技术的自主\n                                                沉淀自主知识产权平\n                                                                 研发及产业化，能实\n                  推出完全自主研发的                     台，驱动技术辐射与\n                                                                 现从“采购组装”到“核\n                  PIC 技术相关产品，       完成项目设计及样品   产品衍生，基于 PIC\n硅光 PIC 技术产业化                                                     心自研”的跃迁；将显\n                  并实现产业化，未来         验证、进入小批量生   技术研发所建立的技\n研究                                                               著降低对上游芯片供\n                  将大量应用在高速光         产阶段。        术平台，可以像“技术\n                                                                 应商的依赖，将产业\n                  模块当中。                         母舰”一样，快速孵化\n                                                                 链的核心价值环节掌\n                                                出硅光系列产品。\n                                                                 握在自己手中。\n                                                本项目研制具有线缆\n                  为 AI 算力集群、数据\n                                                直径小，重量轻，传        抢抓 AI 与算力基础设\n                  中心等场景，提供中\n                                                输距离远等特点的         施升级机遇，填补短\n                  短距、高带宽互联方\n                                                1.6T AEC 系列产品。   距高速互联方案空\n1.6T AEC 电缆模块研    案，满足 200G/lane    完成项目前期样品测\n                                                目标产品即可以做点        白。\n发                 演进下的 1.6Tbps 传    试及评估。\n                                                对点直通电缆，也可        提升产品竞争力，支\n                  输需求，平衡带宽、\n                                                以一点对多点，还可        撑客户架构升级与运\n                  功耗、成本与部署灵\n                                                以做四点交叉，适应        维降本。\n                  活性。\n                                                更广的应用场景。\n                                                                 1.6T 的成熟为后续\n                                                                 3.2T 甚至更高速率的\n                                                研发一款速率\n                  项目旨在研发基于硅                                      光互联技术积累了经\n                                                （1.6T）、高密度、\n                  光的 1.6T LPO 技术光                                验，是光通信向“太比\n                                                低延时和低功耗产\n                  模块。解决传统的高                                      特时代”迈进的重要里\n                                    完成项目前期样品测   品。为 AI 大模型训\n1.6T LPO 光模块研发    速光模块依赖 DSP 芯                                   程碑。\n                                    试及评估。       练，高性能计算等需\n                  片对电信号进行复杂                                      当前 1.6T 可插拔模块\n                                                要海量数据实时传输\n                  处理带来的高功耗和                                      的实践，为未来需要\n                                                的场景提供更优解决\n                  高延迟等痛点。                                        更高集成度，更低功\n                                                方案。\n                                                                 耗的 CPO 技术规模化\n                                                                 商用铺平了道路。\n1.6T 4xDR4 系列光模   为了满足数据中心和         完成项目前期样品测   基于 OSFP 封装的      该系列产品满足头部\n\n\n19\n",
+      "text_sha256": "23889e26da033f49eefecaf9f5ab91fccc83b4a791187a4bd2e1926e4d7be6ee",
+      "char_start": 0,
+      "char_end": 5794,
+      "company": "新易盛",
+      "title": "2025年年度报告",
+      "published_at": "2026-04-24",
+      "time_key": "annual:2025"
+    }
+  ],
+  "context_bytes": 26917,
+  "skipped": [],
+  "deadline_type": "soft wall check; HTTP separately bounded",
+  "cache_policy": "no persistent query/result/HyDE cache",
+  "retry_count": 0,
+  "context_budget_unit": "UTF-8 serialized source records, not generator tokens",
+  "vector_fusion": {
+    "inputs": {
+      "original": [
+        {
+          "chunk_id": "hr03_page_c7e88fe1ab8084f50af7d214eb88dc93c1f036e9695dcda4fa8a837817d6224d",
+          "score": 0.7847384214401245,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_afd8c02e46d721423ac177a45b2cf96fb234f5f669f160db6a553c656a6f7e6b",
+          "score": 0.7738771438598633,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_320f530927abdedd27466ce040630b4d90b497553391906d29cb7c47b7f83d23",
+          "score": 0.7711888551712036,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_b7b902565266c24823f987415a9f5107489ac9a3b29c478a3f699d5d0fe963a6",
+          "score": 0.7594666481018066,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_e9a43bf458f2573c29aa1d6c14a58b11a70e686d6581f3165993494a41cdbc3b",
+          "score": 0.7589534521102905,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_476f5263a71e64afd38b38eb06d2bf37801c7f315b742de15104b3dbe1635f70",
+          "score": 0.7578606009483337,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_81b311e019bf3bf1861daa1854b7f6d124832402352b73d2bc9899141be2d34e",
+          "score": 0.7535896301269531,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_9db531cd9b8f99b30cc5efca3885399f7af2d0d22f567a40ec188be39a7f740d",
+          "score": 0.7504144310951233,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_f53d17222b8262999ae59846a4deff60ca40af0a29aae5efb368f113ff3e1dbf",
+          "score": 0.7492421865463257,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_e2d5b1bd4a63d07259a9d7f0d7a3a1b33192c4b46eba655ea482b31bcc0b7547",
+          "score": 0.7381155490875244,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_c8d948188825c197b76f0c1208822efe7dea294c18c2d5a8d1028abfa9501448",
+          "score": 0.7359682321548462,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_a8ef71d117ecab0c70516dd80745ecb614aae8b183d0e4e323b74d94dd6e3869",
+          "score": 0.7306687831878662,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_a047a03d353a4e8dbc6f0ea85e0ce660ea5a6fcdb327d3d99e3a9aab7d65573f",
+          "score": 0.7305180430412292,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_221a2fe2d4fb62637b8a5fc97191704a95cf72f29cb42ff54e9c3a0909c17220",
+          "score": 0.7233494520187378,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_42e0f4b28ff909f33184425fcb2befa53947fb0c5b90ec0cedd89fd2b236658a",
+          "score": 0.7228435277938843,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_7038f79b24875ac2ec76371d2d31e3bdc56acec5189d69c7a8fbe64de56de087",
+          "score": 0.7214459180831909,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_e0798d89ba22b562719be9b9eac36d90b215f02db182f0af23f540a1178f2105",
+          "score": 0.7185468077659607,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_37a6a25d832cf5a3e9b18f8003c2d98b8a2b9efecb0f0c432531e237b12beeb7",
+          "score": 0.7165922522544861,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_e7239834c649f977c4b901b6b67f8421f2e4e3df8322f44b6a9c64fcee6a8f82",
+          "score": 0.7122938632965088,
+          "query_embedding_segments": 1
+        },
+        {
+          "chunk_id": "hr03_page_d5662816034389653109608676b33a0175f5130500dcb22507cce5527078538b",
+          "score": 0.7090095281600952,
+          "query_embedding_segments": 1
+        }
+      ]
+    },
+    "output": [
+      {
+        "chunk_id": "hr03_page_c7e88fe1ab8084f50af7d214eb88dc93c1f036e9695dcda4fa8a837817d6224d",
+        "score": 0.01639344262295082,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 1
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_afd8c02e46d721423ac177a45b2cf96fb234f5f669f160db6a553c656a6f7e6b",
+        "score": 0.016129032258064516,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 2
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_320f530927abdedd27466ce040630b4d90b497553391906d29cb7c47b7f83d23",
+        "score": 0.015873015873015872,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_b7b902565266c24823f987415a9f5107489ac9a3b29c478a3f699d5d0fe963a6",
+        "score": 0.015625,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 4
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_e9a43bf458f2573c29aa1d6c14a58b11a70e686d6581f3165993494a41cdbc3b",
+        "score": 0.015384615384615385,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 5
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_476f5263a71e64afd38b38eb06d2bf37801c7f315b742de15104b3dbe1635f70",
+        "score": 0.015151515151515152,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 6
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_81b311e019bf3bf1861daa1854b7f6d124832402352b73d2bc9899141be2d34e",
+        "score": 0.014925373134328358,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 7
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_9db531cd9b8f99b30cc5efca3885399f7af2d0d22f567a40ec188be39a7f740d",
+        "score": 0.014705882352941176,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 8
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_f53d17222b8262999ae59846a4deff60ca40af0a29aae5efb368f113ff3e1dbf",
+        "score": 0.014492753623188406,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 9
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_e2d5b1bd4a63d07259a9d7f0d7a3a1b33192c4b46eba655ea482b31bcc0b7547",
+        "score": 0.014285714285714285,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 10
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_c8d948188825c197b76f0c1208822efe7dea294c18c2d5a8d1028abfa9501448",
+        "score": 0.014084507042253521,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 11
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_a8ef71d117ecab0c70516dd80745ecb614aae8b183d0e4e323b74d94dd6e3869",
+        "score": 0.013888888888888888,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 12
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_a047a03d353a4e8dbc6f0ea85e0ce660ea5a6fcdb327d3d99e3a9aab7d65573f",
+        "score": 0.0136986301369863,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 13
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_221a2fe2d4fb62637b8a5fc97191704a95cf72f29cb42ff54e9c3a0909c17220",
+        "score": 0.013513513513513514,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 14
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_42e0f4b28ff909f33184425fcb2befa53947fb0c5b90ec0cedd89fd2b236658a",
+        "score": 0.013333333333333334,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 15
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_7038f79b24875ac2ec76371d2d31e3bdc56acec5189d69c7a8fbe64de56de087",
+        "score": 0.013157894736842105,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 16
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_e0798d89ba22b562719be9b9eac36d90b215f02db182f0af23f540a1178f2105",
+        "score": 0.012987012987012988,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 17
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_37a6a25d832cf5a3e9b18f8003c2d98b8a2b9efecb0f0c432531e237b12beeb7",
+        "score": 0.01282051282051282,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 18
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_e7239834c649f977c4b901b6b67f8421f2e4e3df8322f44b6a9c64fcee6a8f82",
+        "score": 0.012658227848101266,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 19
+          }
+        ]
+      },
+      {
+        "chunk_id": "hr03_page_d5662816034389653109608676b33a0175f5130500dcb22507cce5527078538b",
+        "score": 0.0125,
+        "contributors": [
+          {
+            "channel": "original",
+            "rank": 20
+          }
+        ]
+      }
+    ]
+  },
+  "fusion": [
+    {
+      "chunk_id": "hr03_page_c7e88fe1ab8084f50af7d214eb88dc93c1f036e9695dcda4fa8a837817d6224d",
+      "score": 0.01639344262295082,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_afd8c02e46d721423ac177a45b2cf96fb234f5f669f160db6a553c656a6f7e6b",
+      "score": 0.016129032258064516,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_320f530927abdedd27466ce040630b4d90b497553391906d29cb7c47b7f83d23",
+      "score": 0.015873015873015872,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_b7b902565266c24823f987415a9f5107489ac9a3b29c478a3f699d5d0fe963a6",
+      "score": 0.015625,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_e9a43bf458f2573c29aa1d6c14a58b11a70e686d6581f3165993494a41cdbc3b",
+      "score": 0.015384615384615385,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_476f5263a71e64afd38b38eb06d2bf37801c7f315b742de15104b3dbe1635f70",
+      "score": 0.015151515151515152,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 6
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_81b311e019bf3bf1861daa1854b7f6d124832402352b73d2bc9899141be2d34e",
+      "score": 0.014925373134328358,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 7
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_9db531cd9b8f99b30cc5efca3885399f7af2d0d22f567a40ec188be39a7f740d",
+      "score": 0.014705882352941176,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_f53d17222b8262999ae59846a4deff60ca40af0a29aae5efb368f113ff3e1dbf",
+      "score": 0.014492753623188406,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 9
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_e2d5b1bd4a63d07259a9d7f0d7a3a1b33192c4b46eba655ea482b31bcc0b7547",
+      "score": 0.014285714285714285,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_c8d948188825c197b76f0c1208822efe7dea294c18c2d5a8d1028abfa9501448",
+      "score": 0.014084507042253521,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 11
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_a8ef71d117ecab0c70516dd80745ecb614aae8b183d0e4e323b74d94dd6e3869",
+      "score": 0.013888888888888888,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 12
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_a047a03d353a4e8dbc6f0ea85e0ce660ea5a6fcdb327d3d99e3a9aab7d65573f",
+      "score": 0.0136986301369863,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 13
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_221a2fe2d4fb62637b8a5fc97191704a95cf72f29cb42ff54e9c3a0909c17220",
+      "score": 0.013513513513513514,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 14
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_42e0f4b28ff909f33184425fcb2befa53947fb0c5b90ec0cedd89fd2b236658a",
+      "score": 0.013333333333333334,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 15
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_7038f79b24875ac2ec76371d2d31e3bdc56acec5189d69c7a8fbe64de56de087",
+      "score": 0.013157894736842105,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 16
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_e0798d89ba22b562719be9b9eac36d90b215f02db182f0af23f540a1178f2105",
+      "score": 0.012987012987012988,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 17
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_37a6a25d832cf5a3e9b18f8003c2d98b8a2b9efecb0f0c432531e237b12beeb7",
+      "score": 0.01282051282051282,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 18
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_e7239834c649f977c4b901b6b67f8421f2e4e3df8322f44b6a9c64fcee6a8f82",
+      "score": 0.012658227848101266,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 19
+        }
+      ]
+    },
+    {
+      "chunk_id": "hr03_page_d5662816034389653109608676b33a0175f5130500dcb22507cce5527078538b",
+      "score": 0.0125,
+      "contributors": [
+        {
+          "channel": "V",
+          "rank": 20
+        }
+      ]
+    }
+  ],
+  "elapsed_seconds": 0.022935066999707487,
+  "total_calls": 1,
+  "provider_initializations": [],
+  "context_tokens_offline": 5921,
+  "context_tokenizer_sha256": "89085f12ef79460ac5f66d1119325ddfc694b4ab209d80bbd81d35f081dc9614",
+  "provenance": {
+    "runtime_code_sha256": "78e8230d5c23f94effa42afa184820aba0767b12588eade5ecf03d35b38da93b",
+    "config_sha256": "98ccd868ea0749ebce1342fe1684e606186c98f3afe0652ce7066e2064044a9c",
+    "public_tasks_sha256": "daf7c6c8dc263d8cb545ae14a1fbcf5b2bfb659fc37e6d9a68a52b058d0a4317",
+    "corpus_sha256": "55d07285625597e35372bc4123c7f2ab53e75a2342ef6a66631b381e054ee852",
+    "graph_sha256": "50caa4948470f882080a0b56b62947f479e7c9f882b6599cbf5cd2a21ff4beb8",
+    "vectors_sha256": "f9de344d129a4ba28e47440aef36c104a4b1e883dbcf8ab885b0f5a49a755b96"
+  },
+  "job": {
+    "job_id": "A-task_d10bdf523687c48ed378fd52-HR_V",
+    "batch": "A",
+    "request_id": "task_d10bdf523687c48ed378fd52",
+    "variant": "HR_V"
+  }
+}

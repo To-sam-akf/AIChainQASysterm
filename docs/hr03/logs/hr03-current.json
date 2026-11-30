@@ -1,0 +1,14 @@
+{
+  "name": "hr03-current",
+  "argv": [
+    "python3",
+    "-B",
+    "docs/hr03/verify.py"
+  ],
+  "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+  "observed_at_utc": "2026-11-30T05:38:23.981732+00:00",
+  "exit_code": 0,
+  "expected_exit_code": 0,
+  "stdout": "{\n  \"status\": \"PASS_HR03_SOURCE_AND_TRACE_CONSISTENCY\",\n  \"pages\": 1711,\n  \"reports\": 9,\n  \"located_graph_edges\": 918,\n  \"embedding_segments\": 14897,\n  \"bound_cases\": 10,\n  \"source_anchors\": 23,\n  \"bound_pages\": 14,\n  \"graph_quote_audit_sha256\": \"3d2e978a08ad33f023e945c40b97c4a502409c114fc58730662478f69641bc6d\",\n  \"preflight_B\": \"ok\",\n  \"preflight_BVG\": \"ok\",\n  \"real_HyDE_preflight\": \"failed_http_401\",\n  \"independent_review\": \"pending\",\n  \"historical_HR02_seal_difference\": [\n    \"tests/test_task_gate.py\"\n  ],\n  \"relative_links_checked\": 27,\n  \"limits\": \"consistency only; no effect comparison, formal baseline or HR03 acceptance\"\n}\n",
+  "stderr": ""
+}

@@ -1,0 +1,15 @@
+{
+  "version": "hr01_original_checked_20261130_r04",
+  "scope": "HR01-09金额单位限定改动；其他九题回答不变",
+  "files": {
+    "docs/hr01/rounds/r04/cases.jsonl": "d79a654755e52cae94a311049d4499219dd93dfbcab4b7f16777fbc9ea70acea",
+    "docs/hr01/rounds/r04/evidence.json": "81ef103db18a54d1c6363215b1d6a37193eaa92c4e7a4e0984b8edbea1fbd8f4",
+    "docs/hr01/rounds/r04/original-checks.json": "1828114d358407ca4d11ccbd36420ef3b12b8b45dabfe17cb8c3c26f573b480d",
+    "docs/hr01/rounds/r04/review-delta.md": "c1e9294e585f3e9efc51de22fb4073e4222d6eede943f441bf11e71ac9df988d"
+  },
+  "HR01-09_canonical_sha256": "9c62acc05f64cf71f48c8abbeded57ce9d5fedabe13bf3add61db90c091068a2",
+  "human_status": "pending",
+  "human_reviewer": null,
+  "human_reviewed_at": null,
+  "human_decision": null
+}

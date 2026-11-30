@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "docs/hr04/runtime/venv/bin/python",
+    "-B",
+    "-m",
+    "aika.hybrid_runtime.explore",
+    "--config",
+    "docs/hr04/config.json"
+  ],
+  "started_at_utc": "2026-11-30T08:46:19.303227+00:00",
+  "finished_at_utc": "2026-11-30T08:47:17.473136+00:00",
+  "exit_code": 0,
+  "log": "docs/hr04/execution.log"
+}

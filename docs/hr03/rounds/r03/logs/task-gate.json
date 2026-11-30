@@ -1,0 +1,15 @@
+{
+  "name": "task-gate",
+  "argv": [
+    "./docs/project-tracking/init.sh",
+    "task-gate"
+  ],
+  "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+  "observed_at_utc": "2026-11-30T08:13:12.258056+00:00",
+  "exit_code": 1,
+  "expected_exit_code": 0,
+  "stdout": "",
+  "stderr": "缺少 Python 环境：执行 init.sh setup 或参照 README。\n",
+  "expected_failure_text": null,
+  "matches_expectation": false
+}

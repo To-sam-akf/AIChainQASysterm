@@ -1,0 +1,19 @@
+{
+  "name": "final-authorized-diff",
+  "argv": [
+    "git",
+    "diff",
+    "--check",
+    "--",
+    "docs/hr03/current.json",
+    "docs/project-tracking/features.json",
+    "docs/project-tracking/HANDOFF.md",
+    "docs/project-tracking/PROGRESS.md",
+    "docs/project-tracking/DECISIONS.md"
+  ],
+  "observed_at_utc": "2026-11-30T08:16:27.054777+00:00",
+  "exit_code": 0,
+  "expected_exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

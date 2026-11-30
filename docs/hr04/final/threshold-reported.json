@@ -1,0 +1,8 @@
+{
+  "reported_at_utc": "2026-11-30T09:03:00.536060+00:00",
+  "channel": "assistant commentary to current user",
+  "reported_estimated_retrieval_usd": 0.02122824,
+  "next_projected_usd": 0.10468128,
+  "hard_cap_usd": 1,
+  "basis": "Reporting requirement satisfied before crossing $0.10; continuing existing goal within already-authorized $1, no new budget authorization inferred."
+}

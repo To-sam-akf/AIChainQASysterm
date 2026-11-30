@@ -1,0 +1,12 @@
+{
+  "role": "scoring-side source binding; not experiment gold freeze",
+  "cases": 10,
+  "distinct_anchors": 23,
+  "distinct_pages": 14,
+  "corpus_sha256": "c8e37a76574916a4278ad199f314da5f56715c4233dd58f70f3b453f1e1aeb3d",
+  "input_cases_sha256": "00625256f5ae5fe5134a44ff03a2cde1c6a97833a3caf1908584bb77af3b3bc9",
+  "bound_cases_sha256": "9df5f3dc882688a12f2b9762aa8af9396f23bb63755e3d9674cf667d80df573c",
+  "judgment_pool_status": "pending",
+  "other_pages": "unjudged, not negative",
+  "human_review": "existing HR01 scope only; new retrieval outputs not human reviewed"
+}

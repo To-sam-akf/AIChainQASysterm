@@ -1,0 +1,33 @@
+{
+  "report_id": "annual_600183_2025",
+  "argv": [
+    "curl",
+    "--fail",
+    "--location",
+    "--connect-timeout",
+    "15",
+    "--max-time",
+    "90",
+    "--user-agent",
+    "AIKA-HR01-source-verification/1.0",
+    "--dump-header",
+    "/home/sanmu/AIQASYS-hybrid-retrieval-plan/docs/hr01/rounds/r04/downloads/annual_600183_2025.attempt2.headers.txt",
+    "--output",
+    "/home/sanmu/AIQASYS-hybrid-retrieval-plan/docs/hr01/rounds/r04/downloads/annual_600183_2025.attempt2.part",
+    "--write-out",
+    "%{http_code}\n%{url_effective}\n%{content_type}\n%{size_download}\n",
+    "https://static.cninfo.com.cn/finalpage/2026-04-25/1225195409.PDF"
+  ],
+  "started_at_utc": "2026-11-30T04:13:31.592753+00:00",
+  "completed_at_utc": "2026-11-30T04:13:32.085461+00:00",
+  "exit_code": 0,
+  "stdout": "200\nhttps://static.cninfo.com.cn/finalpage/2026-04-25/1225195409.PDF\napplication/pdf\n1799800\n",
+  "stderr": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\n  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\n100 1757k  100 1757k    0     0  3606k      0 --:--:-- --:--:-- --:--:-- 3609k\n",
+  "historical_sha256": "cf39d9c7014358ef47ff0e38d3ae91cb9827c22432309b501165eafa95f00435",
+  "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225195409.PDF",
+  "path": "data/raw_pdfs/annual/生益科技_2025年报.pdf",
+  "status": "downloaded_pdf",
+  "actual_sha256": "cf39d9c7014358ef47ff0e38d3ae91cb9827c22432309b501165eafa95f00435",
+  "bytes": 1799800,
+  "historical_hash_matches": true
+}

@@ -1,0 +1,14 @@
+{
+  "name": "hr01-current",
+  "argv": [
+    "python3",
+    "-B",
+    "docs/hr01/validate.py"
+  ],
+  "cwd": "/home/sanmu/AIQASYS-hybrid-retrieval-plan",
+  "observed_at_utc": "2026-11-30T05:38:23.752015+00:00",
+  "exit_code": 0,
+  "expected_exit_code": 0,
+  "stdout": "{\n  \"status\": \"PASS_HR01_DEV_SOURCE_CHECKS_AND_HUMAN_ADJUDICATION\",\n  \"case_count\": 10,\n  \"accepted_dev_cases\": 10,\n  \"pending_review_items\": 0,\n  \"required_pdfs_hash_matched\": 9,\n  \"original_source_checks\": 23,\n  \"unit_count\": 36,\n  \"human_unit_defaults\": [\n    {\n      \"case_id\": \"HR01-09\",\n      \"unit\": \"人民币元\",\n      \"source_unit_explicit\": false\n    }\n  ],\n  \"other_nine_cases_unchanged\": true,\n  \"prior_source_and_approval_versions_preserved\": true,\n  \"relative_links_checked\": 252,\n  \"limits\": [\n    \"HR01-09人民币元为人审默认，不是原表披露；不能计作原文明确单位证据\",\n    \"仅10题dev；无正式实验、独立测试/代码/索引/模型基线冻结\",\n    \"历史chunk未恢复，非当前入库证明\"\n  ]\n}\n",
+  "stderr": ""
+}

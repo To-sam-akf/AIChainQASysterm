@@ -1,0 +1,13 @@
+{
+  "stage": "HR-02",
+  "authorization": "用户明确允许使用模型、embedding及相关数据库；仅用于实际阶段需要，不自动开展其他HR阶段。",
+  "model_requests": [],
+  "embedding_requests": [],
+  "database_connections": [],
+  "actual_model_call_count": 0,
+  "actual_embedding_call_count": 0,
+  "actual_database_connection_count": 0,
+  "actual_model_and_embedding_spend": 0,
+  "reason": "确定性评分规则、真实本地报告锚点适配和固定样例即可验证本阶段条件；未为使用资源而发起额外调用。",
+  "limits": "不表示真实模型/DB/embedding链路已验收，后续需按用途实测；未读取密钥或操作受保护工作区。"
+}

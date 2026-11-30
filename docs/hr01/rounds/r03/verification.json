@@ -1,0 +1,58 @@
+{
+  "round_id": "r03",
+  "scope": "actual user approval registration, no original source verification",
+  "records": [
+    {
+      "label": "actual task gate",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/project-tracking/task_gate.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Task gate: OK\n",
+      "stderr": ""
+    },
+    {
+      "label": "preserved R02 pre-approval snapshot and content identity",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/hr01/validate_round02.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS_R02_LOCAL_LEDGER_AND_REVIEW_SCOPE_ONLY\",\n  \"case_count\": 10,\n  \"unit_checks\": 35,\n  \"source_requests\": 9,\n  \"required_sources_available\": 0,\n  \"original_verified_cases\": 0,\n  \"original_differences\": \"unassessable\",\n  \"human_reviewed_cases\": 0,\n  \"shared_evidence_pairs\": [\n    [\n      \"HR01-01\",\n      \"HR01-10\",\n      [\n        \"E01\",\n        \"E03\"\n      ]\n    ],\n    [\n      \"HR01-02\",\n      \"HR01-04\",\n      [\n        \"E05\",\n        \"E06\"\n      ]\n    ],\n    [\n      \"HR01-03\",\n      \"HR01-06\",\n      [\n        \"E11\"\n      ]\n    ],\n    [\n      \"HR01-03\",\n      \"HR01-08\",\n      [\n        \"E11\",\n        \"E12\"\n      ]\n    ],\n    [\n      \"HR01-05\",\n      \"HR01-10\",\n      [\n        \"E13\",\n        \"E14\"\n      ]\n    ],\n    [\n      \"HR01-06\",\n      \"HR01-08\",\n      [\n        \"E11\"\n      ]\n    ],\n    [\n      \"HR01-07\",\n      \"HR01-09\",\n      [\n        \"E19\"\n      ]\n    ]\n  ],\n  \"near_pairs_bigram_jaccard_ge_030\": [],\n  \"near_duplicate_limit\": \"Heuristic + explicit groups only; no semantic independence certification\",\n  \"relative_links_checked\": 176\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "real approval and scope checks",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "from pathlib import Path\nimport json,hashlib,re,subprocess\nroot=Path.cwd();base=Path(Path('/tmp/aika-hr01-approval-current').read_text());before=json.loads((base/'hashes.json').read_text())\nallowed={'docs/hr01/review-checklist.md','docs/project-tracking/HANDOFF.md','docs/project-tracking/HYBRID-RETRIEVAL-HANDOFF.md','docs/project-tracking/PROGRESS.md','docs/project-tracking/features.json'}\nchanged=[n for n,h in before.items() if hashlib.sha256(Path(n).read_bytes()).hexdigest()!=h]\nassert set(changed)==allowed,changed\nold=json.loads((base/'features.json').read_text());new=json.loads(Path('docs/project-tracking/features.json').read_text())\nfor k in old:\n if k!='tasks': assert old[k]==new[k],k\nfor a,b in zip(old['tasks'],new['tasks']):\n if a['id']!='HR-01': assert a==b,a['id']\n else:\n  for k in a:\n   if k not in {'evidence','blocker'}: assert a[k]==b[k],k\n  assert b['status']=='in_progress' and b['history']==['planned','in_progress']\nr=json.loads(Path('docs/hr01/rounds/r03/user-approval.json').read_text());s=json.loads(Path(r['bound_scope_manifest']).read_text())\nassert r['accepted_case_count']==len(r['records'])==10\nassert {x['case_id'] for x in r['records']}==set(s['cases'])\nassert r['reviewed_at'] is None and r['reviewer']['real_name'] is None\nassert r['original_verified_cases']==0 and not r['original_pdf_verification_approved']\nassert hashlib.sha256(Path(r['bound_scope_manifest']).read_bytes()).hexdigest()==r['bound_scope_sha256']\nfor x in r['records']:\n assert x['human_status']=='accepted_in_declared_scope'\n assert x['case_canonical_sha256']==s['cases'][x['case_id']]\n assert x['source_verification_status']=='pending_original_report_check'\nfor n,h in s['files'].items(): assert hashlib.sha256(Path(n).read_bytes()).hexdigest()==h,n\nlinks=0\nfor n in list(allowed-{'docs/project-tracking/features.json'})+['docs/hr01/review-status.md']:\n p=Path(n);t=p.read_text();assert t.endswith('\\n') and all(x==x.rstrip() for x in t.splitlines())\n for target in re.findall(r'\\[[^\\]]+\\]\\(([^)]+)\\)',t):\n  if '://' in target or target.startswith('#'):continue\n  d=(p.parent/target.split('#')[0]).resolve();assert d.is_relative_to(root) and d.exists(),(n,target);links+=1\nprint(json.dumps({'status':'PASS_USER_APPROVAL_AND_SCOPE','accepted_decision_cases':10,'original_verified_cases':0,'changed_existing_files':sorted(changed),'all_other_objects_and_R02_content_unchanged':True,'links_checked':links},ensure_ascii=False))\n"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"PASS_USER_APPROVAL_AND_SCOPE\", \"accepted_decision_cases\": 10, \"original_verified_cases\": 0, \"changed_existing_files\": [\"docs/hr01/review-checklist.md\", \"docs/project-tracking/HANDOFF.md\", \"docs/project-tracking/HYBRID-RETRIEVAL-HANDOFF.md\", \"docs/project-tracking/PROGRESS.md\", \"docs/project-tracking/features.json\"], \"all_other_objects_and_R02_content_unchanged\": true, \"links_checked\": 143}\n",
+      "stderr": ""
+    },
+    {
+      "label": "whitespace",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "status": "PASS",
+  "limits": [
+    "10/10 accepted only in user-declared answer/adjudication scope",
+    "PDF verification unchanged 0/10",
+    "R02 pending statuses are immutable pre-approval snapshots",
+    "No tests of business implementation or original-report truth"
+  ]
+}

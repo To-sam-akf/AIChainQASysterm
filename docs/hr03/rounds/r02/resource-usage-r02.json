@@ -1,0 +1,94 @@
+{
+  "round": "r02",
+  "created_at_utc": "2026-11-30T06:37:54Z",
+  "scope": "HR-03 r02 offline repair and planning; no remote model, no hosted embedding, no shared database access or writes",
+  "authorization": "user asked to continue HR-03 repairs; explicit new authorization for paid FULL preflight is still pending",
+  "r02_offline": {
+    "model_calls": 0,
+    "embedding_calls": 0,
+    "shared_database_connections": 0,
+    "shared_database_writes": 0,
+    "remote_http_requests": 0,
+    "local_cpu_work": "unit tests, file hashing, npz/corpus inspection, CLI HR_B smoke (local BM25)"
+  },
+  "r01_historical_remote_chat": {
+    "note": "preserved history; not re-run in r02",
+    "http_attempts_reserved": 2,
+    "results": [
+      {"reservation": 1, "result": "URLError", "usage": null, "elapsed_seconds": 10.006274861000065},
+      {"reservation": 2, "result": "HTTP401", "usage": null, "http_status": 401, "elapsed_seconds": 0.9673320259998945}
+    ],
+    "actual_billed_usd": null,
+    "cost_status": "unknown; failed requests do not prove a zero bill"
+  },
+  "diagnostic_http_requests": [
+    {
+      "kind": "official origin HEAD diagnostic",
+      "source": "docs/hr03/operation-ledger.json",
+      "http_status": 401,
+      "auth_tokens_sent": 0,
+      "model_tokens": 0,
+      "usage": null,
+      "billed_usd": null,
+      "counted_in_hyde_chat_quota": false,
+      "note": "non-chat reachability diagnostic; exact observed time was not saved in r01; not a substitute for a FULL preflight"
+    },
+    {
+      "kind": "local DeepSeek auth diagnosis",
+      "source": "docs/hr03/rounds/r02/logs/auth-diagnosis.json",
+      "remote_http_requests": 0,
+      "key_present_in_review_shell": false,
+      "note": "local-only; no key printed or persisted"
+    }
+  ],
+  "local_embedding_historical": {
+    "fastembed": "0.9.1",
+    "model": "BAAI/bge-small-zh-v1.5",
+    "dimension": 512,
+    "pages": 1711,
+    "segments": 14897,
+    "maximum_segments_per_page": 31,
+    "build_elapsed_seconds": 211.74860712199984,
+    "tokenizers": "0.23.3",
+    "r02_note": "vector bytes/model/pooling unchanged; tokenizer identity now also in vector-manifest-r02.json"
+  },
+  "authorization_plan": {
+    "default_full_attempts": 1,
+    "maximum_full_attempts_if_separately_authorized": 2,
+    "calls_per_full": {
+      "backend_total": 5,
+      "B": 1,
+      "V_original": 1,
+      "H_remote_chat": 1,
+      "V_hypothetical": 1,
+      "G": 1,
+      "local_query_embeddings": 2,
+      "graph_queries": 1
+    },
+    "maximum_remote_chat": 2,
+    "maximum_backend_calls": 10,
+    "maximum_query_embeddings": 4,
+    "maximum_graph_queries": 2,
+    "per_chat_input_token_ceiling": 4096,
+    "per_chat_output_token_ceiling": 192,
+    "pricing_input_usd_per_million": 1.32,
+    "pricing_output_usd_per_million": 3.96,
+    "per_chat_conservative_cap_usd": 0.00616704,
+    "two_chat_conservative_cap_usd": 0.01233408,
+    "plan_hard_cap_usd": 0.02,
+    "ledger": "docs/hr03/runtime/hyde-ledger-r02.jsonl",
+    "trace": "docs/hr03/preflight/full-r02-v1.json",
+    "automatic_retry": false,
+    "note": "actual cost unknown until success usage/bill; failures keep usage null"
+  },
+  "not_run": [
+    "real HyDE",
+    "real FULL/H→V→fusion",
+    "hosted embedding",
+    "shared PostgreSQL/Neo4j query",
+    "10x6 experiment",
+    "answer generation/scoring",
+    "formal baseline freeze",
+    "HR-04"
+  ]
+}

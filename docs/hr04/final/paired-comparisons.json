@@ -1,0 +1,368 @@
+[
+  {
+    "treatment": "HR_BV",
+    "control": "HR_B",
+    "pairs": [
+      {
+        "case_id": "HR01-01",
+        "scope": "full",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-02",
+        "scope": "full",
+        "recall_difference": 0.3333333333333333
+      },
+      {
+        "case_id": "HR01-03",
+        "scope": "answerable_part",
+        "recall_difference": -0.19999999999999996
+      },
+      {
+        "case_id": "HR01-04",
+        "scope": "full",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-05",
+        "scope": "full",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-06",
+        "scope": "answerable_part",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-07",
+        "scope": "full",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-08",
+        "scope": "answerable_part",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-09",
+        "scope": "answerable_part",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-10",
+        "scope": "answerable_part",
+        "recall_difference": -0.25
+      }
+    ],
+    "mean_answerable_evidence_recall_difference": -0.011666666666666664,
+    "improved": 1,
+    "tied": 7,
+    "regressed": 2,
+    "unresolved_pairs": 0
+  },
+  {
+    "treatment": "HR_BV",
+    "control": "HR_V",
+    "pairs": [
+      {
+        "case_id": "HR01-01",
+        "scope": "full",
+        "recall_difference": 0.75
+      },
+      {
+        "case_id": "HR01-02",
+        "scope": "full",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-03",
+        "scope": "answerable_part",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-04",
+        "scope": "full",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-05",
+        "scope": "full",
+        "recall_difference": 0.5
+      },
+      {
+        "case_id": "HR01-06",
+        "scope": "answerable_part",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-07",
+        "scope": "full",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-08",
+        "scope": "answerable_part",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-09",
+        "scope": "answerable_part",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-10",
+        "scope": "answerable_part",
+        "recall_difference": 0.0
+      }
+    ],
+    "mean_answerable_evidence_recall_difference": 0.125,
+    "improved": 2,
+    "tied": 8,
+    "regressed": 0,
+    "unresolved_pairs": 0
+  },
+  {
+    "treatment": "HR_BVH",
+    "control": "HR_BV",
+    "pairs": [
+      {
+        "case_id": "HR01-01",
+        "scope": "full",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-02",
+        "scope": "full",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-03",
+        "scope": "answerable_part",
+        "recall_difference": 0.19999999999999996
+      },
+      {
+        "case_id": "HR01-04",
+        "scope": "full",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-05",
+        "scope": "full",
+        "recall_difference": 0.5
+      },
+      {
+        "case_id": "HR01-06",
+        "scope": "answerable_part",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-07",
+        "scope": "full",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-08",
+        "scope": "answerable_part",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-09",
+        "scope": "answerable_part",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-10",
+        "scope": "answerable_part",
+        "recall_difference": 0.0
+      }
+    ],
+    "mean_answerable_evidence_recall_difference": 0.06999999999999999,
+    "improved": 2,
+    "tied": 8,
+    "regressed": 0,
+    "unresolved_pairs": 0
+  },
+  {
+    "treatment": "HR_BVG",
+    "control": "HR_BV",
+    "pairs": [
+      {
+        "case_id": "HR01-01",
+        "scope": "full",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-02",
+        "scope": "full",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-03",
+        "scope": "answerable_part",
+        "recall_difference": -0.20000000000000007
+      },
+      {
+        "case_id": "HR01-04",
+        "scope": "full",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-05",
+        "scope": "full",
+        "recall_difference": -0.5
+      },
+      {
+        "case_id": "HR01-06",
+        "scope": "answerable_part",
+        "recall_difference": -0.3333333333333333
+      },
+      {
+        "case_id": "HR01-07",
+        "scope": "full",
+        "recall_difference": -0.3333333333333333
+      },
+      {
+        "case_id": "HR01-08",
+        "scope": "answerable_part",
+        "recall_difference": -0.6666666666666667
+      },
+      {
+        "case_id": "HR01-09",
+        "scope": "answerable_part",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-10",
+        "scope": "answerable_part",
+        "recall_difference": 0.25
+      }
+    ],
+    "mean_answerable_evidence_recall_difference": -0.17833333333333334,
+    "improved": 1,
+    "tied": 4,
+    "regressed": 5,
+    "unresolved_pairs": 0
+  },
+  {
+    "treatment": "HR_FULL",
+    "control": "HR_BVH",
+    "pairs": [
+      {
+        "case_id": "HR01-01",
+        "scope": "full",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-02",
+        "scope": "full",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-03",
+        "scope": "answerable_part",
+        "recall_difference": -0.4
+      },
+      {
+        "case_id": "HR01-04",
+        "scope": "full",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-05",
+        "scope": "full",
+        "recall_difference": -1.0
+      },
+      {
+        "case_id": "HR01-06",
+        "scope": "answerable_part",
+        "recall_difference": 0.33333333333333337
+      },
+      {
+        "case_id": "HR01-07",
+        "scope": "full",
+        "recall_difference": -0.3333333333333333
+      },
+      {
+        "case_id": "HR01-08",
+        "scope": "answerable_part",
+        "recall_difference": -0.6666666666666667
+      },
+      {
+        "case_id": "HR01-09",
+        "scope": "answerable_part",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-10",
+        "scope": "answerable_part",
+        "recall_difference": 0.25
+      }
+    ],
+    "mean_answerable_evidence_recall_difference": -0.18166666666666667,
+    "improved": 2,
+    "tied": 4,
+    "regressed": 4,
+    "unresolved_pairs": 0
+  },
+  {
+    "treatment": "HR_FULL",
+    "control": "HR_BVG",
+    "pairs": [
+      {
+        "case_id": "HR01-01",
+        "scope": "full",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-02",
+        "scope": "full",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-03",
+        "scope": "answerable_part",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-04",
+        "scope": "full",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-05",
+        "scope": "full",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-06",
+        "scope": "answerable_part",
+        "recall_difference": 0.6666666666666667
+      },
+      {
+        "case_id": "HR01-07",
+        "scope": "full",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-08",
+        "scope": "answerable_part",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-09",
+        "scope": "answerable_part",
+        "recall_difference": 0.0
+      },
+      {
+        "case_id": "HR01-10",
+        "scope": "answerable_part",
+        "recall_difference": 0.0
+      }
+    ],
+    "mean_answerable_evidence_recall_difference": 0.06666666666666668,
+    "improved": 1,
+    "tied": 9,
+    "regressed": 0,
+    "unresolved_pairs": 0
+  }
+]

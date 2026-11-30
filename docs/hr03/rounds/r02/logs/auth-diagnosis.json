@@ -1,0 +1,16 @@
+{
+  "mode": "local_only",
+  "key_present": false,
+  "key_length_bucket": "absent",
+  "key_prefix_category": "absent",
+  "base_url_present": false,
+  "base_url": "",
+  "base_url_normalized": "",
+  "base_url_supported": false,
+  "model": "",
+  "model_supported": false,
+  "secret_values_persisted": false,
+  "conclusions": [
+    "no API key visible in this process environment; recorded 401 cannot be re-tested here"
+  ]
+}

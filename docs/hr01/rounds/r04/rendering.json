@@ -1,0 +1,282 @@
+[
+  {
+    "report_id": "annual_000977_2025",
+    "physical_page": 10,
+    "image": "docs/hr01/rounds/r04/pages/annual_000977_2025.p010.png",
+    "argv": [
+      "pdftoppm",
+      "-f",
+      "10",
+      "-l",
+      "10",
+      "-singlefile",
+      "-scale-to",
+      "1600",
+      "-png",
+      "data/raw_pdfs/annual/浪潮信息_2025年报.pdf",
+      "docs/hr01/rounds/r04/pages/annual_000977_2025.p010"
+    ],
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "report_id": "annual_000977_2025",
+    "physical_page": 11,
+    "image": "docs/hr01/rounds/r04/pages/annual_000977_2025.p011.png",
+    "argv": [
+      "pdftoppm",
+      "-f",
+      "11",
+      "-l",
+      "11",
+      "-singlefile",
+      "-scale-to",
+      "1600",
+      "-png",
+      "data/raw_pdfs/annual/浪潮信息_2025年报.pdf",
+      "docs/hr01/rounds/r04/pages/annual_000977_2025.p011"
+    ],
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "report_id": "annual_002837_2025",
+    "physical_page": 9,
+    "image": "docs/hr01/rounds/r04/pages/annual_002837_2025.p009.png",
+    "argv": [
+      "pdftoppm",
+      "-f",
+      "9",
+      "-l",
+      "9",
+      "-singlefile",
+      "-scale-to",
+      "1600",
+      "-png",
+      "data/raw_pdfs/annual/英维克_2025年报.pdf",
+      "docs/hr01/rounds/r04/pages/annual_002837_2025.p009"
+    ],
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "report_id": "annual_002837_2025",
+    "physical_page": 15,
+    "image": "docs/hr01/rounds/r04/pages/annual_002837_2025.p015.png",
+    "argv": [
+      "pdftoppm",
+      "-f",
+      "15",
+      "-l",
+      "15",
+      "-singlefile",
+      "-scale-to",
+      "1600",
+      "-png",
+      "data/raw_pdfs/annual/英维克_2025年报.pdf",
+      "docs/hr01/rounds/r04/pages/annual_002837_2025.p015"
+    ],
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "report_id": "annual_300308_2025",
+    "physical_page": 5,
+    "image": "docs/hr01/rounds/r04/pages/annual_300308_2025.p005.png",
+    "argv": [
+      "pdftoppm",
+      "-f",
+      "5",
+      "-l",
+      "5",
+      "-singlefile",
+      "-scale-to",
+      "1600",
+      "-png",
+      "data/raw_pdfs/annual/中际旭创_2025年报.pdf",
+      "docs/hr01/rounds/r04/pages/annual_300308_2025.p005"
+    ],
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "report_id": "annual_300308_2025",
+    "physical_page": 11,
+    "image": "docs/hr01/rounds/r04/pages/annual_300308_2025.p011.png",
+    "argv": [
+      "pdftoppm",
+      "-f",
+      "11",
+      "-l",
+      "11",
+      "-singlefile",
+      "-scale-to",
+      "1600",
+      "-png",
+      "data/raw_pdfs/annual/中际旭创_2025年报.pdf",
+      "docs/hr01/rounds/r04/pages/annual_300308_2025.p011"
+    ],
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "report_id": "annual_300308_2025",
+    "physical_page": 13,
+    "image": "docs/hr01/rounds/r04/pages/annual_300308_2025.p013.png",
+    "argv": [
+      "pdftoppm",
+      "-f",
+      "13",
+      "-l",
+      "13",
+      "-singlefile",
+      "-scale-to",
+      "1600",
+      "-png",
+      "data/raw_pdfs/annual/中际旭创_2025年报.pdf",
+      "docs/hr01/rounds/r04/pages/annual_300308_2025.p013"
+    ],
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "report_id": "annual_300308_2025",
+    "physical_page": 24,
+    "image": "docs/hr01/rounds/r04/pages/annual_300308_2025.p024.png",
+    "argv": [
+      "pdftoppm",
+      "-f",
+      "24",
+      "-l",
+      "24",
+      "-singlefile",
+      "-scale-to",
+      "1600",
+      "-png",
+      "data/raw_pdfs/annual/中际旭创_2025年报.pdf",
+      "docs/hr01/rounds/r04/pages/annual_300308_2025.p024"
+    ],
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "report_id": "annual_300476_2025",
+    "physical_page": 10,
+    "image": "docs/hr01/rounds/r04/pages/annual_300476_2025.p010.png",
+    "argv": [
+      "pdftoppm",
+      "-f",
+      "10",
+      "-l",
+      "10",
+      "-singlefile",
+      "-scale-to",
+      "1600",
+      "-png",
+      "data/raw_pdfs/annual/胜宏科技_2025年报.pdf",
+      "docs/hr01/rounds/r04/pages/annual_300476_2025.p010"
+    ],
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "report_id": "annual_300502_2025",
+    "physical_page": 10,
+    "image": "docs/hr01/rounds/r04/pages/annual_300502_2025.p010.png",
+    "argv": [
+      "pdftoppm",
+      "-f",
+      "10",
+      "-l",
+      "10",
+      "-singlefile",
+      "-scale-to",
+      "1600",
+      "-png",
+      "data/raw_pdfs/annual/新易盛_2025年报.pdf",
+      "docs/hr01/rounds/r04/pages/annual_300502_2025.p010"
+    ],
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "report_id": "annual_301018_2025",
+    "physical_page": 10,
+    "image": "docs/hr01/rounds/r04/pages/annual_301018_2025.p010.png",
+    "argv": [
+      "pdftoppm",
+      "-f",
+      "10",
+      "-l",
+      "10",
+      "-singlefile",
+      "-scale-to",
+      "1600",
+      "-png",
+      "data/raw_pdfs/annual/申菱环境_2025年报.pdf",
+      "docs/hr01/rounds/r04/pages/annual_301018_2025.p010"
+    ],
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "report_id": "annual_600183_2025",
+    "physical_page": 9,
+    "image": "docs/hr01/rounds/r04/pages/annual_600183_2025.p009.png",
+    "argv": [
+      "pdftoppm",
+      "-f",
+      "9",
+      "-l",
+      "9",
+      "-singlefile",
+      "-scale-to",
+      "1600",
+      "-png",
+      "data/raw_pdfs/annual/生益科技_2025年报.pdf",
+      "docs/hr01/rounds/r04/pages/annual_600183_2025.p009"
+    ],
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "report_id": "annual_601138_2025",
+    "physical_page": 2,
+    "image": "docs/hr01/rounds/r04/pages/annual_601138_2025.p002.png",
+    "argv": [
+      "pdftoppm",
+      "-f",
+      "2",
+      "-l",
+      "2",
+      "-singlefile",
+      "-scale-to",
+      "1600",
+      "-png",
+      "data/raw_pdfs/annual/工业富联_2025年报.pdf",
+      "docs/hr01/rounds/r04/pages/annual_601138_2025.p002"
+    ],
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "report_id": "research_AP202605101822123797",
+    "physical_page": 6,
+    "image": "docs/hr01/rounds/r04/pages/research_AP202605101822123797.p006.png",
+    "argv": [
+      "pdftoppm",
+      "-f",
+      "6",
+      "-l",
+      "6",
+      "-singlefile",
+      "-scale-to",
+      "1600",
+      "-png",
+      "data/raw_pdfs/research/AI算力产业链研报_03_开源证券_20260510_北交所化工专题报告：AI算力散热革命-关注北交所液冷产业链，三祥科技_利.pdf",
+      "docs/hr01/rounds/r04/pages/research_AP202605101822123797.p006"
+    ],
+    "exit_code": 0,
+    "stderr": ""
+  }
+]

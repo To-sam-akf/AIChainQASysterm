@@ -1,0 +1,32 @@
+{
+  "record_version": "hr01_user_adjudication_r05_v1",
+  "reviewer": {
+    "identity": "当前对话用户",
+    "real_name": null,
+    "basis": "本对话实际用户消息"
+  },
+  "source_message": {
+    "role": "user",
+    "text": "默认为人民币元，因为这是一个中国公司，他们的结算单位绝对是人民币元。",
+    "message_id": null
+  },
+  "reviewed_at": null,
+  "time_basis": "用户未提供实际审核完成时间；不以记录观察时间代替",
+  "approval_observed_at_utc": "2026-11-30T04:27:17Z",
+  "observation_time_basis": "收到本次消息后clock.curr_time真实返回2026-11-30 04:27:17 UTC",
+  "reviewed_proposal": "docs/hr01/rounds/r04/delta-review-scope.json",
+  "reviewed_proposal_sha256": "ee720b6a3aac68c1b1ff2bc68df58f5d230d0525c503e3f9995cb2a87e009146",
+  "case_id": "HR01-09",
+  "decision": "use_CNY_yuan_as_human_adjudicated_case_default",
+  "accepted_amount_unit": "人民币元",
+  "scope": "只裁决HR01-09默认呈现金额口径，不将单位认定为原表明确披露",
+  "source_unit_explicit": false,
+  "source_unit_status": "not_explicit_in_order_table",
+  "source_inspection_record": "docs/hr01/rounds/r04/original-checks.json",
+  "epistemic_note": "保留用户原话及理由；中国公司身份本身不能证明每笔结算币种，此处按用户指定默认口径标注，不把一般断言写成来源事实。",
+  "supersedes_pending_delta": "HR01-09金额单位限定修订待人审",
+  "earlier_10_case_approval": "docs/hr01/rounds/r03/user-approval.json",
+  "result_case_canonical_sha256": "603a87a75e5871bd73d2e8ee2009286e2910e77e3c6f77318f9464edf2b0cb89",
+  "result_cases_file_sha256": "81dd388d5424058bd2a33a280882e0a7fa27476485cb1716ead1577c93d7e749",
+  "result_dataset_version": "hr01_dev_adjudicated_20261130_r05"
+}
