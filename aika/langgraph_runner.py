@@ -31,6 +31,7 @@ from aika.agents.roles import role_step, lead_question, lead_role
 from aika.agents.coverage import CoverageReport, EvidenceGap
 from aika.langchain_tools import build_langchain_tools
 from aika.professional_qa import EvidenceCard
+from aika.research_plan import ResearchPlanSession
 
 
 ProgressCallback = Callable[[dict[str, Any]], None]
@@ -81,6 +82,10 @@ class LangGraphAgentState(TypedDict, total=False):
     generation_context: dict[str, Any]
     retrieval_outputs: list[dict[str, Any]]
     result: dict[str, Any]
+    research_session: ResearchPlanSession
+    planned_assignments: list[AgentAssignment]
+    entry_node: str
+    research_runtime: Any
 
 
 class LangGraphAgentRunner(AgentRunner):
@@ -90,8 +95,10 @@ class LangGraphAgentRunner(AgentRunner):
         self, engine: Any, *, max_steps: int = 4,
         verify_final_answer: bool = True,
         answer_generator: Callable[[LangGraphAgentState], dict[str, Any]] | None = None,
+        research_runtime: Any | None = None,
     ) -> None:
         super().__init__(engine, max_steps=max_steps)
+        self.research_runtime = research_runtime
         self.verify_final_answer = verify_final_answer
         self.answer_generator = answer_generator
         self._graph = self._build_graph()
@@ -134,17 +141,32 @@ class LangGraphAgentRunner(AgentRunner):
                     streaming=True,
                     progress_callback=events.put,
                 )
+                if self.research_runtime:
+                    self.research_runtime.require_active(allow_completed=True)
                 events.put({"type": "final", "result": dict(final_state.get("result") or {})})
             except Exception as exc:  # pragma: no cover - defensive streaming boundary.
-                events.put({"type": "_runner_error", "error": str(exc)})
+                events.put({"type": "_runner_error", "error": exc})
 
-        thread = threading.Thread(target=copy_context().run, args=(worker,), name="qa-centralized-stream", daemon=True)
-        thread.start()
+        from aika.task_lifecycle import current_lifecycle
+        thread = threading.Thread(target=copy_context().run, args=(worker,), name="qa-centralized-stream", daemon=False)
+        lifecycle = current_lifecycle.get()
+        if lifecycle:
+            lifecycle.start_thread(thread)
+        else:
+            thread.start()
         while True:
             event = events.get()
             if event.get("type") == "_runner_error":
                 thread.join()
-                raise RuntimeError(str(event.get("error") or "centralized runner failed"))
+                raise event["error"]
+            if self.research_runtime and event.get("type") != "final":
+                try:
+                    self.research_runtime.require_active()
+                except Exception:
+                    if self.research_runtime.state().status == "completed":
+                        continue
+                    thread.join()
+                    raise
             yield event
             if event.get("type") == "final":
                 thread.join()
@@ -162,14 +184,35 @@ class LangGraphAgentRunner(AgentRunner):
     ) -> LangGraphAgentState:
         from aika.qa_engine import build_llm_options
 
+        runtime = self.research_runtime
+        restored = runtime.resume_graph_state() if runtime else None
+        if runtime:
+            runtime.require_active()
+            frozen = runtime.state().effective_config
+            if self.answer_generator is not None or self.verify_final_answer != frozen.get("verify_final_answer", True):
+                from aika.research_operations import OperationBlocked
+                raise OperationBlocked("config_incompatible", "检查点不支持自定义生成回调或变更核验配置")
+            thinking_enabled = frozen.get("thinking_enabled", thinking_enabled)
+            reasoning_effort = frozen.get("reasoning_effort", reasoning_effort) or None
         errors: list[str] = []
         llm_options = build_llm_options(
             thinking_enabled=thinking_enabled,
             reasoning_effort=reasoning_effort,
         )
+        model_client = self.engine.llm_client
+        if self.research_runtime and model_client is not None:
+            from aika.llm_client import OpenAICompatibleClient
+            if isinstance(model_client, OpenAICompatibleClient):
+                from copy import copy
+                model_client = copy(model_client)
+                model_client.max_retries = 1
+                model_client.request_attempt_limit = 1
         llm_budget = CentralLLMBudget(
-            self.engine.llm_client,
+            model_client,
             max_calls=int(getattr(self.engine, "multi_agent_max_llm_calls", 12)),
+            context_budget=self.research_runtime.budget if self.research_runtime else getattr(self.engine, "research_context_budget", None),
+            research_runtime=self.research_runtime,
+            token_counter=self.research_runtime.counter if self.research_runtime else None,
         )
         planning_client = llm_budget.client("planning")
         tools = AgentTools(
@@ -204,21 +247,38 @@ class LangGraphAgentRunner(AgentRunner):
             "round_index": 0,
             "candidate_entries": [],
             "all_tool_calls": [],
+            "entry_node": "plan",
+            "research_runtime": runtime,
         }
+        if runtime:
+            if restored is not None:
+                # The codec returns persistent fields only; dependencies are freshly built.
+                initial_state.update(restored)
+                if runtime.state().plan.items:
+                    initial_state["research_session"] = runtime.restore_session(initial_state)
+                initial_state["total_start"] = time.perf_counter() - float(initial_state.get("timings_ms", {}).get("total", 0)) / 1000
+            else:
+                runtime.ensure_initial_checkpoint(initial_state)
+            # Dependencies share the exact restored collections, not discarded defaults.
+            tools.errors = initial_state["errors"]
+            tools.executor.errors = initial_state["errors"]
+            initial_state["entry_node"] = runtime.state().next_node
         return self._graph.invoke(initial_state)
 
     def _build_graph(self) -> Any:
         builder = StateGraph(LangGraphAgentState)
-        builder.add_node("plan", self._role_node(self._plan_node, "chief", "制定研究计划"))
-        builder.add_node("dispatch", self._role_node(self._dispatch_node, "chief", "安排检索分工"))
-        builder.add_node("query_wave", self._query_wave_node)
-        builder.add_node("graphrag_join", self._graphrag_join_node)
-        builder.add_node("review", self._role_node(self._review_node, "reviewer", "检查证据覆盖、冲突和资料缺口"))
-        builder.add_node("summarize", self._role_node(self._summarize_node, "chief", "整理可追溯证据"))
-        builder.add_node("generate_answer", self._role_node(self._generate_answer_node, "lead", "生成研究回答"))
-        builder.add_node("verify_answer", self._role_node(self._verify_answer_node, "reviewer", "核查最终回答与引用"))
+        builder.add_node("plan", self._stage_node("plan", self._role_node(self._plan_node, "chief", "制定研究计划")))
+        builder.add_node("dispatch", self._stage_node("dispatch", self._role_node(self._dispatch_node, "chief", "安排检索分工")))
+        builder.add_node("query_wave", self._stage_node("query_wave", self._query_wave_node))
+        builder.add_node("graphrag_join", self._stage_node("graphrag_join", self._graphrag_join_node))
+        builder.add_node("review", self._stage_node("review", self._role_node(self._review_node, "reviewer", "检查证据覆盖、冲突和资料缺口")))
+        builder.add_node("summarize", self._stage_node("summarize", self._role_node(self._summarize_node, "chief", "整理可追溯证据")))
+        builder.add_node("generate_answer", self._stage_node("generate_answer", self._role_node(self._generate_answer_node, "lead", "生成研究回答")))
+        builder.add_node("verify_answer", self._stage_node("verify_answer", self._role_node(self._verify_answer_node, "reviewer", "核查最终回答与引用")))
 
-        builder.add_edge(START, "plan")
+        builder.add_node("publish", self._publish_node)
+        builder.add_conditional_edges(START, self._route_entry,
+            {node: node for node in ("plan", "dispatch", "query_wave", "graphrag_join", "review", "summarize", "generate_answer", "verify_answer", "publish")})
         builder.add_edge("plan", "dispatch")
         builder.add_edge("dispatch", "query_wave")
         builder.add_edge("query_wave", "graphrag_join")
@@ -230,8 +290,40 @@ class LangGraphAgentRunner(AgentRunner):
         )
         builder.add_edge("summarize", "generate_answer")
         builder.add_edge("generate_answer", "verify_answer")
-        builder.add_edge("verify_answer", END)
+        builder.add_edge("verify_answer", "publish")
+        builder.add_edge("publish", END)
         return builder.compile()
+
+    @staticmethod
+    def _route_entry(state):
+        node = state.get("entry_node", "plan")
+        if node not in {"plan", "dispatch", "query_wave", "graphrag_join", "review", "summarize", "generate_answer", "verify_answer", "publish"}:
+            raise ValueError("checkpoint_invalid: 无效的图恢复入口")
+        return node
+
+    def _publish_node(self, state):
+        if self.research_runtime is None:
+            return {}
+        runtime = self.research_runtime
+        runtime.require_active()
+        result = runtime.publish(state["result"])
+        return {"result": result if isinstance(result, dict) else state["result"]}
+
+
+    def _stage_node(self, stage, node):
+        def execute(state):
+            runtime = self.research_runtime
+            if runtime is None:
+                return node(state)
+            with runtime.using(stage):
+                runtime.require_active()
+                runtime.begin_stage(stage, state)
+                updates = runtime.prepare_generation(state) if stage == "generate_answer" else None
+                if updates is None:
+                    updates = node(state)
+                runtime.finish_stage(stage, {**state, **updates})
+                return updates
+        return execute
 
     def _role_node(self, node, role_id: str, label: str):
         def execute(state):
@@ -276,7 +368,13 @@ class LangGraphAgentRunner(AgentRunner):
             state["tools"],
             state["timings_ms"],
         )
+        task_plan = replace(task_plan, budgets=replace(task_plan.budgets, max_llm_calls=state["llm_budget"].max_calls))
+        session = (self.research_runtime.attach(plan, task_plan) if self.research_runtime
+                   else ResearchPlanSession(plan, task_plan))
         return {
+            "research_session": session,
+            **({"candidate_entries": [(card, "import") for card in self.research_runtime.imported_cards]}
+               if self.research_runtime else {}),
             "history": history,
             "history_memory": history_memory,
             "contextual_question": contextual_question,
@@ -296,13 +394,13 @@ class LangGraphAgentRunner(AgentRunner):
         question = str(state.get("contextual_question") or "")
         if gaps:
             question = build_supplemental_question(question, gaps[0].to_dict())
-        assignments = state["coordinator"].dispatch(
-            question=question,
-            plan=state["plan"],
-            task_plan=state["task_plan"],
-            round_index=round_index,
-            gaps=gaps,
-        )
+        session = state["research_session"]
+        if round_index > 0:
+            assignments = list(state.get("planned_assignments") or [])
+        else:
+            assignments = session.bind(state["coordinator"].dispatch(
+                question=question, plan=state["plan"], task_plan=state["task_plan"],
+                round_index=round_index, gaps=gaps))
         self._progress(
             state,
             "agent_dispatch",
@@ -313,11 +411,19 @@ class LangGraphAgentRunner(AgentRunner):
     def _query_wave_node(self, state: LangGraphAgentState) -> dict[str, Any]:
         round_index = int(state.get("round_index") or 0)
         started_at = time.perf_counter()
+        starts = queue.SimpleQueue()
         results = state["coordinator"].execute_wave(
             list(state.get("assignments") or []),
             plan=state["plan"],
             hyde_query=state.get("hyde_query"),
+            on_started=starts.put,
         )
+        started = []
+        while not starts.empty():
+            started.append(starts.get())
+        session = state["research_session"]
+        session.started(sorted(started, key=lambda a: a.assignment_id))
+        session.results(results)
         self._record_timing(state["timings_ms"], f"query_wave_{round_index}", started_at)
         completed = sum(1 for result in results if result.status == "completed")
         self._progress(
@@ -335,6 +441,8 @@ class LangGraphAgentRunner(AgentRunner):
             existing_entries=list(state.get("candidate_entries") or []),
         )
         state["errors"].extend(errors)
+        if self.research_runtime:
+            entries = self.research_runtime.canonical_entries(entries)
         self._progress(
             state,
             "agent_join",
@@ -359,10 +467,26 @@ class LangGraphAgentRunner(AgentRunner):
         }
 
     def _review_node(self, state: LangGraphAgentState) -> dict[str, Any]:
+        session = state["research_session"]
         candidates = state["coordinator"].build_candidates(
             list(state.get("candidate_entries") or []),
             plan=state["plan"],
         )
+        candidates = [candidate for candidate in candidates if session.candidate_in_scope(candidate.card)]
+        if self.research_runtime:
+            if state["plan"].companies:
+                candidates = [candidate for candidate in candidates if not candidate.card.company
+                              or candidate.card.company in state["plan"].companies]
+            for item in session.plan.items:
+                if item.kind in {"company", "research"}:
+                    selected = [replace(candidate.card, candidate_ids=[candidate.candidate_id]) for candidate in candidates
+                                if item.company is None or candidate.card.company == item.company]
+                    self.research_runtime.original_cards(selected, [item.id])
+            generic = [replace(candidate.card, candidate_ids=[candidate.candidate_id]) for candidate in candidates
+                       if not candidate.card.company]
+            if generic:
+                owner = next(item.id for item in session.plan.items if item.kind == "comparison")
+                self.research_runtime.original_cards(generic, [owner])
         round_index = int(state.get("round_index") or 0)
         report = state["coordinator"].review(
             question=str(state.get("contextual_question") or ""),
@@ -372,15 +496,48 @@ class LangGraphAgentRunner(AgentRunner):
             candidates=candidates,
             round_index=round_index,
         )
+        session = state["research_session"]
+        if self.research_runtime:
+            self.research_runtime.record_conflicts(report.conflicts, candidates)
+        accepted = [replace(c.card, candidate_ids=[c.candidate_id]) for c in candidates if c.candidate_id in report.accepted_ids]
+        scoped_gaps = session.review(accepted, conflicts=report.conflicts)
+        # The per-company matrix can add gaps; an aggregate pass cannot erase them.
+        missing = list(dict.fromkeys([*report.coverage.missing, *(g.coverage for g in scoped_gaps)]))
+        report = replace(report, coverage=replace(report.coverage, missing=missing,
+            satisfied=[v for v in report.coverage.satisfied if v not in missing],
+            gaps=[*scoped_gaps, *(g for g in report.coverage.gaps if g.coverage not in {x.coverage for x in scoped_gaps})],
+            status="warn" if missing else "pass", stop_reason="needs_supplement" if missing else "evidence_sufficient"))
         coordinator = state["coordinator"]
         available = coordinator.available_agents()
-        query_agents = min(len(available), coordinator.max_workers)
-        extra_calls = int("graph" in available and bool(getattr(self.engine, "enable_llm_cypher", False)))
-        if report.coverage.should_continue and not state["llm_budget"].can_start_retrieval_round(query_agents, extra_calls=extra_calls):
-            report = replace(report, coverage=replace(
-                report.coverage, stop_reason="llm_budget_insufficient",
-                status="fail" if "metric_evidence" in report.coverage.missing else "warn",
-            ))
+        planned = []
+        if missing:
+            total_rounds = min(state["task_plan"].budgets.max_steps,
+                               state["task_plan"].budgets.max_retrieval_rounds + 1)
+            if round_index + 1 >= total_rounds:
+                reason = ("max_retrieval_rounds_reached" if round_index >= state["task_plan"].budgets.max_retrieval_rounds
+                          else "max_steps_reached")
+            elif any(r.timed_out for r in state.get("wave_results") or []):
+                reason = "query_timeout"
+            else:
+                preferred = next((agent for agent in ("rag", "research", "semantic", "graph", "graphrag")
+                                  if agent in available), None)
+                extra = int(preferred == "graph" and bool(getattr(self.engine, "enable_llm_cypher", False)))
+                # A full wave may not fit while a smaller targeted wave does.
+                # Decide before reserving plan inputs, retaining the same final
+                # answer/review allowance and durable cumulative call limit.
+                wave_limit = next((size for size in range(coordinator.max_workers, 0, -1)
+                    if state["llm_budget"].can_start_retrieval_round(size, extra_calls=extra)), 0)
+                planned = session.supplement_assignments(available, round_index=round_index + 1,
+                    max_workers=wave_limit) if wave_limit else []
+                extra_calls = int(any(a.agent_type == "graph" for a in planned)
+                                  and bool(getattr(self.engine, "enable_llm_cypher", False)))
+                if not wave_limit or (planned and not state["llm_budget"].can_start_retrieval_round(len(planned), extra_calls=extra_calls)):
+                    reason, planned = "llm_budget_insufficient", []
+                else:
+                    reason = "needs_supplement" if planned else session.plan.stop_reason or "no_new_evidence"
+            if not planned:
+                session.stop(reason)
+            report = replace(report, coverage=replace(report.coverage, stop_reason=reason))
         state["retrieval_state"].coverage_report = report.coverage
         missing = "、".join(report.coverage.missing) or "无"
         self._progress(
@@ -389,6 +546,7 @@ class LangGraphAgentRunner(AgentRunner):
             f"审核完成：接受 {len(report.accepted_ids)} 条候选，证据缺口 {missing}",
         )
         updates: dict[str, Any] = {
+            "planned_assignments": planned,
             "candidates": candidates,
             "review_report": report,
             "coverage_report": report.coverage,
@@ -429,6 +587,15 @@ class LangGraphAgentRunner(AgentRunner):
                 gaps=[*report.coverage.gaps, EvidenceGap(coverage='rd_evidence',
                     reason='最终采用证据缺少精确研发费用表或其他研发原文', query_suffix='研发费用 费用表 单位 万元 研发投入 资本化')])
             report = replace(report, coverage=coverage)
+        from aika.research_plan import supports_cell
+        session = state["research_session"]
+        selected_gaps = [session._gap(item, cell) for item in session.plan.items if item.kind in {"company", "research"}
+            for cell in item.coverage_cells if not any(supports_cell(card, cell, state["plan"], session.cutoff) for card in evidence_cards)]
+        if selected_gaps:
+            missing = list(dict.fromkeys([*report.coverage.missing, *(g.coverage for g in selected_gaps)]))
+            report = replace(report, coverage=replace(report.coverage, missing=missing,
+                satisfied=[c for c in report.coverage.satisfied if c not in missing], status="warn",
+                gaps=selected_gaps, stop_reason=report.coverage.stop_reason if report.coverage.missing else "selected_evidence_incomplete"))
         self._record_timing(state["timings_ms"], "evidence", started_at)
         state["retrieval_state"].reranker = dict(metadata)
         trace = list(state.get("trace") or [])
@@ -469,6 +636,8 @@ class LangGraphAgentRunner(AgentRunner):
             "agent_summarize",
             f"归纳 Agent 已生成 {len(evidence_cards)} 张可追溯证据卡",
         )
+        if self.research_runtime:
+            self.research_runtime.summarize(evidence_cards)
         return {
             "raw_cards": raw_cards,
             "evidence_cards": evidence_cards,
@@ -496,7 +665,8 @@ class LangGraphAgentRunner(AgentRunner):
         evidence_cards = list(state.get("evidence_cards") or [])
         raw_cards = list(state.get("raw_cards") or [])
         coverage = state["coverage_report"]
-        refused_metric = should_refuse_metric_answer(coverage)
+        refused_metric = should_refuse_metric_answer(coverage) and not (
+            len(state["plan"].companies) > 1 and state["plan"].needs_comparison and bool(evidence_cards))
         started_at = time.perf_counter()
         answer = ""
         reasoning_content = ""
@@ -516,7 +686,7 @@ class LangGraphAgentRunner(AgentRunner):
                 lead_question(str(state.get("contextual_question") or "")),
                 state.get("history") or [],
                 state["plan"],
-                state["retrieval_state"].graph_records,
+                ([] if self.research_runtime else state["retrieval_state"].graph_records),
                 evidence_cards,
                 state["errors"],
                 state["llm_options"],
@@ -542,7 +712,7 @@ class LangGraphAgentRunner(AgentRunner):
                 lead_question(str(state.get("contextual_question") or "")),
                 state.get("history") or [],
                 state["plan"],
-                state["retrieval_state"].graph_records,
+                ([] if self.research_runtime else state["retrieval_state"].graph_records),
                 evidence_cards,
                 generation_diagnostics,
             )
@@ -563,10 +733,24 @@ class LangGraphAgentRunner(AgentRunner):
         )
         evidence_cards = list(state.get("evidence_cards") or [])
         raw_cards = list(state.get("raw_cards") or [])
+        if self.research_runtime:
+            raw_cards = self.research_runtime.rehydrate(evidence_cards)
         coverage = state["coverage_report"]
         answer = state["answer"]
         reasoning_content = state["reasoning_content"]
         refused_metric = state["refused_metric"]
+        session = state["research_session"]
+        limitations = session.progress()["unresolved_gaps"]
+        reasons = []
+        for gap in coverage.gaps:
+            citations = [card.citation_id for card in evidence_cards if card.citation_id
+                         and (not gap.companies or card.company in gap.companies)]
+            scope = "（已核对资料范围：" + " ".join(f"[{cid}]" for cid in citations) + "）" if citations else ""
+            reasons.append(gap.reason + scope)
+        reasons = list(dict.fromkeys(reasons))
+        if reasons:
+            answer += "\n\n研究资料缺口（不将未披露解释为不存在）：\n" + "\n".join(
+                "- " + reason for reason in reasons)
         verification = {"status": "skipped", "reason": "final_answer_check_disabled"}
         verify_call = None
 
@@ -638,6 +822,18 @@ class LangGraphAgentRunner(AgentRunner):
             history_memory=state.get("history_memory") or {},
         )
         diagnostics = result.setdefault("diagnostics", {})
+        fact_checks = verification.get("checks", {})
+        safe_partial = bool(self.research_runtime and evidence_cards and all(
+            fact_checks.get(key, {}).get("status") == "pass" for key in
+            ("citation_validity", "numeric_support", "accounting_consistency", "semantic_support", "temporal_consistency",
+             "metric_support", "exposure_support", "risk_support")))
+        session.finalize(answer, evidence_cards,
+                         verified=verification.get("status") in {"pass", "warn"} or safe_partial)
+        diagnostics["research_plan"] = session.plan.model_dump(mode="json")
+        if self.research_runtime:
+            diagnostics["research_context"] = list(self.research_runtime.context_reads)
+            diagnostics["citation_registry"] = self.research_runtime.state().citation_registry
+        diagnostics["research_progress"] = session.progress()
         diagnostics["answer_generation"] = state.get("generation_diagnostics") or []
         diagnostics["agent_runner"] = "langgraph"
         diagnostics["langgraph_enabled"] = True
@@ -667,6 +863,9 @@ class LangGraphAgentRunner(AgentRunner):
 
     @staticmethod
     def _callback(state: LangGraphAgentState, event: dict[str, Any]) -> None:
+        runtime = state.get("research_runtime")
+        if runtime:
+            runtime.require_active()
         callback = state.get("progress_callback")
         if callback is not None:
             callback(event)

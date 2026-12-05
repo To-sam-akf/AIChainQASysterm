@@ -1,4 +1,6 @@
 import { RoleWorkspace } from "./RoleWorkspace";
+import { ResearchSummary, ResearchWorkspace, researchStatusLabels } from "./ResearchWorkspace";
+import { applyTaskEvent, mergeResearchSnapshot } from "./researchEvents";
 import { ContextMenu } from "./workspace/ContextMenu";
 import { Inspector } from "./workspace/Inspector";
 import { useWorkspaceLayout } from "./workspace/useWorkspaceLayout";
@@ -43,7 +45,7 @@ import {
   getExamples,
   getStatus,
   listResearchRoles,
-  resumeTask,
+  followResearchTask, getResearchSnapshot, continueResearchTask, ApiError,
   listConversations,
   reviewClaim,
   streamMessage,
@@ -53,7 +55,7 @@ import {
 } from "./api";
 import type {
   ResearchRole,
-  MessageStreamEvent,
+  ResearchSnapshot, ArtifactSelection, ResumeRequest,
   ApiStatus,
   ConflictGroup,
   Conversation,
@@ -193,20 +195,6 @@ function updateTurnClaimReview(
   };
 }
 
-function applyTaskEvent(turn: ConversationTurn, event: MessageStreamEvent): ConversationTurn {
-  if (event.type === "final") return event.turn;
-  const seq = "seq" in event ? event.seq : undefined;
-  if (seq && turn.events?.some(item => "seq" in item && item.seq === seq)) return turn;
-  const next = { ...turn, events: [...(turn.events || []), event] };
-  if (event.type === "task") return { ...next, task_id: event.task_id, lead_role_id: event.lead_role_id, status: "running" };
-  if (event.type === "answer_delta") {
-    const answer = turn.answer + event.content;
-    return { ...next, answer, result: { ...turn.result, answer } };
-  }
-  if (event.type === "error") return { ...next, error: event.message };
-  return next;
-}
-
 function App() {
   const [view, setView] = useState<View>(() => new URLSearchParams(window.location.search).has("knowledge_document") ? "knowledge" : new URLSearchParams(window.location.search).has("graph_view") ? "graph" : "chat");
   const [knowledgeVisited, setKnowledgeVisited] = useState(view === "knowledge");
@@ -220,9 +208,18 @@ function App() {
   const [input, setInput] = useState("");
   const [researchRoles, setResearchRoles] = useState<ResearchRole[]>([]);
   const currentIdRef = useRef<string | undefined>();
+  const navigationEpoch = useRef(0);
   currentIdRef.current = current?.id;
   const submissionAbort = useRef<AbortController | null>(null);
   const activeTask = current?.turns.find(turn => turn.status === "pending" || turn.status === "running");
+  const [followingTask, setFollowingTask] = useState<{ cid: string; tid: string }>();
+  useEffect(() => {
+    if (followingTask?.cid !== current?.id) {
+      setFollowingTask(current?.id && activeTask?.task_id ? { cid: current.id, tid: activeTask.task_id } : undefined);
+    } else if (activeTask?.task_id && activeTask.task_id !== followingTask?.tid) {
+      setFollowingTask({ cid: current!.id, tid: activeTask.task_id });
+    }
+  }, [current?.id, activeTask?.task_id, followingTask?.cid, followingTask?.tid]);
   const [thinkingEnabled, setThinkingEnabled] = useState(false);
   const [reasoningEffort, setReasoningEffort] = useState("low");
   const [sending, setSending] = useState(false);
@@ -230,6 +227,10 @@ function App() {
   const [streamingProgress, setStreamingProgress] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [toast, setToast] = useState("");
+  const [artifactSelection, setArtifactSelection] = useState<ArtifactSelection>();
+  const [resuming, setResuming] = useState<Record<string, boolean>>({});
+  const resumePending = useRef(new Set<string>());
+  const resumeRequests = useRef<Record<string, ResumeRequest>>({});
   const [selectedTurn, setSelectedTurn] = useState<ConversationTurn | null>(null);
   const [detailTab, setDetailTab] = useState<DetailTab>("research");
   const [selectedCitation, setSelectedCitation] = useState("");
@@ -261,6 +262,7 @@ function App() {
   }
 
   async function loadInitial() {
+    const epoch = navigationEpoch.current;
     setLoading(true);
     try {
       const [statusPayload, examplePayload, conversationPayload] = await Promise.all([
@@ -273,9 +275,9 @@ function App() {
       setConversations(conversationPayload);
       setThinkingEnabled(statusPayload.settings.thinking_enabled);
       setReasoningEffort(statusPayload.settings.reasoning_effort);
-      if (conversationPayload.length > 0) {
+      if (conversationPayload.length > 0 && epoch === navigationEpoch.current) {
         const latest = await getConversation(conversationPayload[0].id);
-        setCurrent(latest);
+        if (epoch === navigationEpoch.current) setCurrent(latest);
       }
     } catch (error) {
       setToast(error instanceof Error ? error.message : "加载系统状态失败");
@@ -290,30 +292,27 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const conversationId = current?.id;
-    const taskId = activeTask?.task_id;
+    const conversationId = followingTask?.cid;
+    const taskId = followingTask?.tid;
     if (!conversationId || !taskId) return;
     const controller = new AbortController();
     let stopped = false;
-    let cursor = Math.max(0, ...(activeTask.events || []).map(event => "seq" in event ? event.seq || 0 : 0));
     async function follow() {
       while (!stopped) {
         try {
-          await resumeTask(conversationId!, taskId!, cursor, event => {
+          await followResearchTask(conversationId!, taskId!, event => {
             if (stopped) return;
-            if ("seq" in event && event.seq) cursor = Math.max(cursor, event.seq);
+            setCurrent(previous => previous && previous.id === conversationId ? { ...previous,
+              turns: previous.turns.map(turn => turn.task_id === taskId ? applyTaskEvent(turn, event) : turn) } : previous);
             if (event.type === "final") {
-              setCurrent(previous => previous?.id === conversationId ? event.conversation : previous);
+              setFollowingTask(value => value?.cid === conversationId && value?.tid === taskId ? undefined : value);
               void refreshConversations();
-            } else {
-              setCurrent(previous => previous && previous.id === conversationId ? { ...previous,
-                turns: previous.turns.map(turn => turn.task_id === taskId ? applyTaskEvent(turn, event) : turn) } : previous);
             }
           }, controller.signal);
           return;
         } catch {
           if (stopped) return;
-          setToast("连接中断，任务仍在后台执行，正在恢复连接…");
+          setToast("连接中断，正在读取任务状态并重新订阅…");
           await new Promise(resolve => window.setTimeout(resolve, 2000));
         }
       }
@@ -321,15 +320,67 @@ function App() {
     void follow();
     return () => { stopped = true; controller.abort(); };
     // Event updates keep the same task ID and must not restart subscriptions.
-  }, [current?.id, activeTask?.task_id]);
+  }, [followingTask?.cid, followingTask?.tid]);
 
   useEffect(() => () => { submissionAbort.current?.abort(); }, []);
 
+  function applySnapshot(conversationId: string, snapshot: ResearchSnapshot) {
+    setCurrent(previous => previous?.id === conversationId ? { ...previous,
+      turns: previous.turns.map(turn => turn.task_id === snapshot.task_id ? mergeResearchSnapshot(turn, snapshot) : turn) } : previous);
+  }
+
+  async function refreshResearch(taskId: string) {
+    const cid = current?.id;
+    if (!cid) return;
+    try { applySnapshot(cid, await getResearchSnapshot(cid, taskId)); }
+    catch (error) { if (currentIdRef.current === cid) setToast(error instanceof Error ? error.message : "读取研究状态失败"); }
+  }
+
+  async function handleContinue(turn: ConversationTurn) {
+    const cid = current?.id, tid = turn.task_id;
+    if (!cid || !tid || activeTask || resumePending.current.has(`${cid}/${tid}`)) return;
+    const key = `${cid}/${tid}`, storageKey = `aika.resume.${key}`;
+    resumePending.current.add(key); setResuming(value => ({ ...value, [tid]: true }));
+    try {
+      const snapshot = await getResearchSnapshot(cid, tid);
+      applySnapshot(cid, snapshot);
+      if (!snapshot.checkpoint_id || snapshot.revision === null || snapshot.status === "completed") return;
+      if (!snapshot.recovery.can_resume) { setToast(snapshot.recovery.public_message); return; }
+      let pending: ResumeRequest | null = resumeRequests.current[key] || null;
+      try { pending = pending || JSON.parse(sessionStorage.getItem(storageKey) || "null"); } catch { /* storage unavailable */ }
+      if (!pending) pending = { request_id: crypto.randomUUID(), expected_checkpoint_id: snapshot.checkpoint_id, expected_revision: snapshot.revision };
+      resumeRequests.current[key] = pending;
+      try { sessionStorage.setItem(storageKey, JSON.stringify(pending)); } catch { /* memory operation remains explicit */ }
+      const response = await continueResearchTask(cid, tid, pending);
+      applySnapshot(cid, response.snapshot);
+      delete resumeRequests.current[key];
+      try { sessionStorage.removeItem(storageKey); } catch { /* storage unavailable */ }
+      if (response.failure && currentIdRef.current === cid) setToast(response.failure.public_message);
+      const saved = await getConversation(cid);
+      if (currentIdRef.current === cid) setCurrent(previous => previous?.id === cid ? { ...saved, turns: saved.turns.map(next => {
+        const existing = previous.turns.find(item => item.task_id === next.task_id);
+        return existing ? applyTaskEvent(existing, { type: "final", turn: next, conversation: saved }) : next;
+      }) } : previous);
+      await refreshConversations();
+    } catch (error) {
+      if (error instanceof ApiError) {
+        delete resumeRequests.current[key];
+        const detail = error.detail as { snapshot?: ResearchSnapshot };
+        if (detail?.snapshot) applySnapshot(cid, detail.snapshot);
+        try { sessionStorage.removeItem(storageKey); } catch { /* storage unavailable */ }
+      }
+      if (currentIdRef.current === cid) setToast(error instanceof ApiError ? error.message : "继续请求结果尚未确认；点击继续将使用同一请求 ID 核对。");
+    } finally { resumePending.current.delete(key); setResuming(value => ({ ...value, [tid]: false })); }
+  }
+
   async function handleNewConversation() {
+    const epoch = ++navigationEpoch.current;
+    setArtifactSelection(undefined);
     submissionAbort.current?.abort();
     setSending(false);
     try {
       const conversation = await createConversation();
+      if (epoch !== navigationEpoch.current) return;
       setCurrent(conversation);
       setSelectedTurn(null);
       setInput("");
@@ -344,10 +395,14 @@ function App() {
   }
 
   async function handleLoadConversation(id: string) {
+    const epoch = ++navigationEpoch.current;
+    setArtifactSelection(undefined);
+    currentIdRef.current = id;
     submissionAbort.current?.abort();
     setSending(false);
     try {
       const conversation = await getConversation(id);
+      if (epoch !== navigationEpoch.current) return;
       setCurrent(conversation);
       setSelectedTurn(null);
       setStreamingTurn(null);
@@ -355,7 +410,7 @@ function App() {
       setView("chat");
       setSidebarOpen(false);
     } catch (error) {
-      setToast(error instanceof Error ? error.message : "读取对话失败");
+      if (epoch === navigationEpoch.current) setToast(error instanceof Error ? error.message : "读取对话失败");
     }
   }
 
@@ -394,8 +449,9 @@ function App() {
   }
 
   async function handleSubmit(question = input) {
+    const epoch = navigationEpoch.current;
     const trimmed = question.trim();
-    if (!trimmed || sending || activeTask) return;
+    if (!trimmed || sending || activeTask || followingTask?.cid === current?.id && followingTask) return;
     setSending(true);
     setToast("");
     const controller = new AbortController();
@@ -405,6 +461,7 @@ function App() {
       let conversation = current;
       if (!conversation) {
         conversation = await createConversation();
+        if (epoch !== navigationEpoch.current) return;
         setCurrent(conversation);
         currentIdRef.current = conversation.id;
       }
@@ -418,7 +475,7 @@ function App() {
       setView("chat");
       const updated = await streamMessage(conversationId, trimmed, thinkingEnabled,
         thinkingEnabled ? reasoningEffort : "", event => {
-          if (currentIdRef.current !== conversationId) return;
+          if (currentIdRef.current !== conversationId || epoch !== navigationEpoch.current) return;
           if (event.type === "final") {
             setCurrent(event.conversation);
             setStreamingTurn(null);
@@ -428,22 +485,23 @@ function App() {
             if (event.type === "progress") setStreamingProgress(items => nextProgressItems(items, event.message));
             if (event.type === "error") setToast(event.message);
           }
-        }, requestId, controller.signal);
-      if (currentIdRef.current === conversationId) {
+        }, requestId, controller.signal, artifactSelection);
+      if (currentIdRef.current === conversationId && epoch === navigationEpoch.current) {
+        setArtifactSelection(undefined);
         setCurrent(updated);
         setStreamingTurn(null);
         setStreamingProgress([]);
       }
       await refreshConversations();
     } catch (error) {
-      if (!controller.signal.aborted && currentIdRef.current === conversationId) {
+      if (!controller.signal.aborted && currentIdRef.current === conversationId && epoch === navigationEpoch.current) {
         setToast(error instanceof Error ? error.message : "连接中断，正在恢复任务状态");
         // Reload the persisted turn; its active task triggers event resubscription.
         if (conversationId) {
-          while (!controller.signal.aborted && currentIdRef.current === conversationId) {
+          while (!controller.signal.aborted && currentIdRef.current === conversationId && epoch === navigationEpoch.current) {
             try {
               const saved = await getConversation(conversationId);
-              if (currentIdRef.current === conversationId) setCurrent(saved);
+              if (currentIdRef.current === conversationId && epoch === navigationEpoch.current) setCurrent(saved);
               break;
             } catch {
               setToast("暂时无法连接，任务状态将在网络恢复后更新…");
@@ -557,11 +615,15 @@ function App() {
         )}
         {view === "chat" && (
           <ChatView
+            selection={artifactSelection}
+            onSelection={setArtifactSelection}
+            onContinue={handleContinue}
+            resuming={resuming}
             loading={loading}
             conversation={current}
             examples={examples}
             input={input}
-            sending={sending || Boolean(activeTask)}
+            sending={sending || Boolean(activeTask) || followingTask?.cid === current?.id && Boolean(followingTask)}
             roles={researchRoles}
             streamingTurn={streamingTurn}
             streamingProgress={streamingProgress}
@@ -575,7 +637,7 @@ function App() {
             onOpenDetails={(turn, citation, tab) => {
               setSelectedCitation(citation || "");
               setSelectedTurn(turn);
-              setDetailTab(tab || "evidence");
+              setDetailTab(tab || (citation && turn.research_snapshot?.citation_registry[citation] ? "research" : "evidence"));
             }}
             onFeedback={handleFeedback}
             onExample={(example) => setInput(example)}
@@ -587,12 +649,17 @@ function App() {
       </main>
       {commandOpen && <div className="command-backdrop" onMouseDown={() => { setCommandOpen(false); commandTrigger.current?.focus(); }}><div className="command-dialog" role="dialog" aria-modal="true" aria-label="命令面板" onMouseDown={event => event.stopPropagation()}><input autoFocus placeholder="搜索页面或操作…" value={commandQuery} onChange={event => { setCommandQuery(event.target.value); setCommandIndex(0); }} onKeyDown={event => { if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); setCommandIndex(index => Math.max(0, Math.min(filteredCommands.length - 1, index + (event.key === "ArrowDown" ? 1 : -1)))); } else if (event.key === "Enter") { event.preventDefault(); executeCommand(commandIndex); } }} />{filteredCommands.map((command, index) => <button key={command.label} className={index === commandIndex ? "selected" : ""} type="button" onMouseEnter={() => setCommandIndex(index)} onClick={() => executeCommand(index)}>{command.label}<span>{command.category}</span></button>)}{!filteredCommands.length && <p>没有匹配的命令</p>}</div></div>}
       <DetailDrawer
+        conversationId={current?.id || ""}
+        selection={artifactSelection}
+        onSelection={setArtifactSelection}
+        onRefresh={refreshResearch}
+        researchDisabled={Boolean(activeTask) || sending}
         citation={selectedCitation}
         width={layout.inspectorWidth}
         onWidth={layout.setInspectorWidth}
         roles={researchRoles}
         onRetry={handleSubmit}
-        turn={selectedTurn}
+        turn={current?.turns.find(turn => turn.task_id && turn.task_id === selectedTurn?.task_id) || (selectedTurn?.request_id === streamingTurn?.request_id ? streamingTurn : selectedTurn)}
         open={Boolean(selectedTurn) && view === "chat"}
         tab={detailTab}
         onTab={setDetailTab}
@@ -692,6 +759,7 @@ function Sidebar(props: {
                 <button className="history-open" title={item.title} type="button" onClick={() => props.onLoadConversation(item.id)}>
                   <strong>{item.pinned ? "📌 " : ""}{item.title}</strong>
                   <span>{item.preview}</span>
+                  {item.unfinished_tasks?.map(task => <small key={task.task_id}>{researchStatusLabels[task.status]}：{task.public_message}</small>)}
                 </button>
               )}
               </ContextMenu><div className="history-actions">
@@ -713,6 +781,10 @@ function Sidebar(props: {
 }
 
 function ChatView(props: {
+  selection?: ArtifactSelection;
+  onSelection: (selection?: ArtifactSelection) => void;
+  onContinue: (turn: ConversationTurn) => void;
+  resuming: Record<string, boolean>;
   roles: ResearchRole[];
   loading: boolean;
   conversation: Conversation | null;
@@ -788,6 +860,9 @@ function ChatView(props: {
                 turn={turn}
                 roles={props.roles}
                 onRetry={props.onSubmit}
+                onContinue={() => props.onContinue(turn)}
+                resumeBusy={props.resuming[turn.task_id || ""]}
+                resumeConflict={Boolean(props.conversation?.turns.some(other => other.task_id !== turn.task_id && ["pending", "running"].includes(other.status || "")))}
                 isStreaming={turn.status === "pending" || turn.status === "running"}
                 conversationId={props.conversation?.id ?? ""}
                 onOpenDetails={props.onOpenDetails}
@@ -814,6 +889,13 @@ function ChatView(props: {
               </div>
             )}
           </div>
+          {props.selection && <div className="research-selection" role="status"><strong>基于选中成果创建新研究</strong>
+            <span>来源任务：{props.selection.source_task_id}</span>
+            {props.selection.artifact_ids.map(id => <button type="button" key={id} aria-label={`移除成果 ${id}`} onClick={() => {
+              const ids = props.selection!.artifact_ids.filter(key => key !== id);
+              props.onSelection(ids.length ? { ...props.selection!, artifact_ids: ids } : undefined);
+            }}>{id} ×</button>)}
+            <button type="button" onClick={() => props.onSelection(undefined)}>取消成果引用</button></div>}
           <Composer
             compact
             value={props.input}
@@ -821,7 +903,7 @@ function ChatView(props: {
             thinkingEnabled={props.thinkingEnabled}
             reasoningEffort={props.reasoningEffort}
             reasoningEfforts={props.reasoningEfforts}
-            placeholder="继续追问，系统会自动携带当前对话上下文..."
+            placeholder={props.selection ? "输入新的研究问题，将引用选中成果并重新核验…" : "输入追问；部分成果可在工作区显式选择引用…"}
             onChange={props.onInput}
             onSubmit={props.onSubmit}
             onThinkingChange={props.onThinkingChange}
@@ -957,6 +1039,9 @@ function ExampleRail(props: { examples: string[]; onPick: (value: string) => voi
 }
 
 function MessagePair(props: {
+  onContinue?: () => void;
+  resumeBusy?: boolean;
+  resumeConflict?: boolean;
   roles: ResearchRole[];
   onRetry: (question: string) => void;
   index: number;
@@ -975,6 +1060,8 @@ function MessagePair(props: {
         </div>
       </div>
       <RoleWorkspace turn={props.turn} roles={props.roles} onEvidence={props.onOpenDetails} onCollaboration={() => props.onOpenDetails(props.turn, "", "collaboration")} onRetry={props.onRetry} />
+      <ResearchSummary turn={props.turn} onOpen={() => props.onOpenDetails(props.turn, "", "research")}
+        onResume={props.onContinue} busy={props.resumeBusy} conflict={props.resumeConflict} />
       <div className="message assistant-message">
         <div className="avatar">
           <Bot size={18} />
@@ -983,7 +1070,7 @@ function MessagePair(props: {
           <div className="answer-meta">
             <span>第 {props.index + 1} 轮</span>
             <span>{props.turn.thinking_enabled ? `思考 ${props.turn.reasoning_effort}` : "快速回答"}</span>
-            {props.isStreaming ? <span>草稿，待核查</span> : <span>{props.turn.status === "failed" ? "任务失败，以下为未完成内容" : "最终回答"}</span>}
+            {props.isStreaming ? <span>草稿，待核查</span> : <span>{props.turn.status && props.turn.status !== "completed" ? `${researchStatusLabels[props.turn.status]}，以下为未完成内容` : props.turn.outcome === "partial" ? "部分研究报告，存在覆盖缺口" : "最终回答"}</span>}
           </div>
           {props.turn.thinking_enabled && Boolean(props.progressItems?.length) && (
             <ThoughtProgress items={props.progressItems ?? []} />
@@ -1003,7 +1090,7 @@ function MessagePair(props: {
               <div className="stream-placeholder">本轮未生成答案，请重试；可在证据与诊断中查看详情。</div>
             )}
           </div>
-          {!props.isStreaming && props.turn.status !== "failed" && (
+          {!props.isStreaming && (
             <>
               <div className="answer-action-row">
                 <button className="details-button" type="button" onClick={() => props.onOpenDetails(props.turn)}>
@@ -1144,6 +1231,11 @@ function ThoughtProgress(props: { items: string[] }) {
 }
 
 function DetailDrawer(props: {
+  conversationId: string;
+  selection?: ArtifactSelection;
+  onSelection: (selection?: ArtifactSelection) => void;
+  onRefresh: (taskId: string) => void;
+  researchDisabled: boolean;
   turn: ConversationTurn | null;
   citation: string;
   roles: ResearchRole[];
@@ -1194,7 +1286,11 @@ function DetailDrawer(props: {
       </div>
       <div className="drawer-body">
         {props.tab === "collaboration" && <RoleWorkspace turn={props.turn} roles={props.roles} onEvidence={() => props.onTab("evidence")} onRetry={props.onRetry} defaultExpanded />}
-        {props.tab === "research" && <ResearchOutputsView outputs={result.research_outputs} />}
+        {props.tab === "research" && <>{props.turn.research_snapshot && <ResearchWorkspace key={props.turn.task_id}
+          snapshot={props.turn.research_snapshot} conversationId={props.conversationId} citation={props.citation}
+          selection={props.selection} onSelection={props.onSelection} disabled={props.researchDisabled}
+          onRefresh={() => props.onRefresh(props.turn!.task_id!)} />}
+          <ResearchOutputsView outputs={result.research_outputs} /></>}
         {props.tab === "verification" && <VerificationPanel verification={verification} />}
         {props.tab === "evidence" && (
           <EvidenceCards rows={evidence} empty="当前没有证据卡片" onClaimReview={props.onClaimReview} />

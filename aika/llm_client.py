@@ -264,6 +264,8 @@ class OpenAICompatibleClient:
                 if not allow_thinking:
                     request_payload.pop("thinking", None)
                     request_payload.pop("reasoning_effort", None)
+                from aika.task_lifecycle import require_execution_active
+                require_execution_active()
                 response = requests.post(self.chat_url, headers=headers, json=request_payload, timeout=self.timeout)
                 status_code = response.status_code
                 if response.status_code == 400 and allow_response_format:
@@ -305,6 +307,8 @@ class OpenAICompatibleClient:
                 if not allow_thinking:
                     request_payload.pop("thinking", None)
                     request_payload.pop("reasoning_effort", None)
+                from aika.task_lifecycle import require_execution_active
+                require_execution_active()
                 with requests.post(
                     self.chat_url,
                     headers=headers,

@@ -9,8 +9,16 @@ import type {
   GraphSubgraph,
   GraphSummary,
   MessageStreamEvent,
-  ResearchRole
+  ResearchRole, ResearchSnapshot, ResumeRequest, ResumeResponse, ArtifactContent, ArtifactSelection, ConversationTurn
 } from "./types";
+import { applyTaskEvent, mergeResearchSnapshot, ResearchResyncRequired } from "./researchEvents";
+
+export class ApiError extends Error {
+  constructor(public status: number, public detail: unknown) {
+    const info = detail as { public_message?: string; failure?: { public_message?: string } };
+    super(typeof detail === "string" ? detail : info?.public_message || info?.failure?.public_message || `请求失败（${status}）`);
+  }
+}
 
 async function request<T>(url: string, options: RequestInit = {}): Promise<T> {
   const response = await fetch(url, {
@@ -21,14 +29,14 @@ async function request<T>(url: string, options: RequestInit = {}): Promise<T> {
     ...options
   });
   if (!response.ok) {
-    let message = `${response.status} ${response.statusText}`;
+    let detail: unknown = `${response.status} ${response.statusText}`;
     try {
       const payload = await response.json();
-      message = payload.detail || message;
+      detail = payload.detail || detail;
     } catch {
       // Keep the HTTP status message when the response is not JSON.
     }
-    throw new Error(message);
+    throw new ApiError(response.status, detail);
   }
   if (response.status === 204) {
     return undefined as T;
@@ -118,21 +126,52 @@ export async function streamMessage(
   reasoningEffort: string,
   onEvent: (event: MessageStreamEvent) => void,
   requestId = crypto.randomUUID(),
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  selection?: ArtifactSelection
 ): Promise<Conversation> {
   const response = await fetch(`/api/conversations/${encodeURIComponent(id)}/messages/stream`, {
     method: "POST", signal,
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ question, thinking_enabled: thinkingEnabled, reasoning_effort: reasoningEffort,
-      request_id: requestId })
+      request_id: requestId, ...selection })
   });
   return consumeMessageStream(response, onEvent);
 }
 
-export async function resumeTask(id: string, taskId: string, afterSeq: number,
+export async function subscribeTaskEvents(id: string, taskId: string, afterSeq: number,
   onEvent: (event: MessageStreamEvent) => void, signal?: AbortSignal): Promise<Conversation> {
   const response = await fetch(`/api/conversations/${encodeURIComponent(id)}/tasks/${encodeURIComponent(taskId)}/events?after_seq=${afterSeq}`, { signal });
   return consumeMessageStream(response, onEvent);
+}
+
+const taskUrl = (id: string, taskId: string) => `/api/conversations/${encodeURIComponent(id)}/tasks/${encodeURIComponent(taskId)}`;
+export function getResearchSnapshot(id: string, taskId: string, signal?: AbortSignal): Promise<ResearchSnapshot> {
+  return request(`${taskUrl(id, taskId)}/research`, { signal });
+}
+export function getResearchArtifact(id: string, taskId: string, artifactId: string, signal?: AbortSignal): Promise<ArtifactContent> {
+  return request(`${taskUrl(id, taskId)}/artifacts/${encodeURIComponent(artifactId)}`, { signal });
+}
+export function continueResearchTask(id: string, taskId: string, payload: ResumeRequest): Promise<ResumeResponse> {
+  return request(`${taskUrl(id, taskId)}/resume`, { method: "POST", body: JSON.stringify(payload), signal: AbortSignal.timeout(30000) });
+}
+
+export async function followResearchTask(id: string, taskId: string, onEvent: (event: MessageStreamEvent) => void, signal?: AbortSignal): Promise<Conversation> {
+  while (!signal?.aborted) {
+    const snapshot = await getResearchSnapshot(id, taskId, signal);
+    let observed = mergeResearchSnapshot({ task_id: taskId, answer: "", events: [], result: {} } as unknown as ConversationTurn, snapshot);
+    onEvent({ type: "research_snapshot", snapshot });
+    try {
+      return await subscribeTaskEvents(id, taskId, snapshot.last_seq, event => {
+        observed = applyTaskEvent(observed, event, true);
+        onEvent(event);
+      }, signal);
+    } catch (error) {
+      if (!(error instanceof ResearchResyncRequired)) throw error;
+      // Saved events are the buffer. A fresh atomic snapshot covers every delta
+      // through its last_seq; resubscribe only after that cursor.
+    }
+  }
+  throw new DOMException("订阅已取消", "AbortError");
 }
 
 async function consumeMessageStream(response: Response, onEvent: (event: MessageStreamEvent) => void): Promise<Conversation> {
@@ -178,7 +217,7 @@ async function consumeMessageStream(response: Response, onEvent: (event: Message
     }
   }
 
-  while (true) {
+  try { while (true) {
     const { done, value } = await reader.read();
     buffer += decoder.decode(value, { stream: !done });
     buffer = buffer.replace(/\r\n/g, "\n");
@@ -193,6 +232,7 @@ async function consumeMessageStream(response: Response, onEvent: (event: Message
   }
   const tail = buffer.trim();
   if (tail) dispatchBlock(tail);
+  } finally { await reader.cancel().catch(() => undefined); reader.releaseLock(); }
   if (!finalConversation && streamError) throw streamError;
   if (!finalConversation) throw new Error("流式响应未返回最终结果");
   return finalConversation;

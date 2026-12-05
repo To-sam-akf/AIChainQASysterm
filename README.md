@@ -141,10 +141,12 @@ npm run dev
 
 可通过“牵头角色”下拉框或消息开头的 `@研报分析师` 等名称指定角色；下拉框的显式选择优先，其他角色仍可协助。“了解角色”展示职责及可用能力。职责不适用时会给出建议，不执行不适用的操作。资料收录和重新处理会跟踪实际索引状态；失败后可按原资料 ID 重试，不另建资料。
 
-任务和事件随会话保存在 `data/conversations`。刷新、断线或切换会话不会终止后台任务；返回会话后自动恢复事件及最终结果。服务停止或重启导致的中断显示失败，需主动重新提交；同一会话同时执行一个任务，执行期间不能删除会话。当前运行方式为本地单用户、单后端进程，不支持多个进程同时写入同一会话目录。
+任务和事件随会话保存在 `data/conversations`，可通过 `CONVERSATION_DATA_DIR` 指定隔离目录。刷新、断线或切换会话不会终止后台任务；返回会话后自动读取事件及最终结果。默认 LangGraph 的新研究任务还保存计划、稳定引用和工作区；服务启动仅扫描本地检查点并标记 interrupted，不自动研究或连接外部服务。已提供 `POST /api/conversations/{cid}/tasks/{tid}/resume`，显式继续已保存阶段；`QA_RESEARCH_RESUME_ENABLED` 默认关闭，开启并重启服务后才允许新恢复执行，关闭时仍可查看和导出成果；恢复请求含 `request_id`、`expected_checkpoint_id`、`expected_revision`，重复请求不会启动第二个 worker。关闭时先保存中断，再等待在途线程退出。Web 按轮展示研究计划摘要，在详情侧栏按需查看计划、成果与原文；可恢复任务提供“继续研究”，旧任务提供创建新任务的“重新提交”。选中同会话成果会附到输入框，提交新问题时显式引用并重新核验（`source_task_id` + 非空 `artifact_ids`）。旧格式任务仍显示失败并需重新提交。同一会话同时执行一个任务，执行期间不能删除会话；当前为本地单用户、单后端进程，不支持多个进程同时写入同一会话目录。工作区配置、来源失效与兼容边界见[研究状态说明](docs/research-state.md)。
 
-消息接口支持可选的 `role_id`、`request_id`；重复提交相同请求 ID 会返回原任务。`GET /api/agent/roles` 提供角色资料，`GET /api/conversations/{conversation_id}/tasks/{task_id}/events?after_seq=…` 支持已保存事件重放及后续 SSE 订阅。新增字段兼容已有会话记录，Markdown/JSON 导出包含角色执行记录。
+消息接口支持可选的 `role_id`、`request_id`；重复提交相同请求 ID 会返回原任务。`GET /api/agent/roles` 提供角色资料，`GET /api/conversations/{conversation_id}/tasks/{task_id}/events?after_seq=…` 支持已保存事件重放及后续 SSE 订阅，GET 不触发执行。`GET …/tasks/{task_id}/research` 提供原子公开快照，`GET …/tasks/{task_id}/artifacts/{artifact_id}` 按 manifest 延迟读取并校验来源；final 代表本次流结束，任务 status/outcome 决定完成与覆盖情况。新增字段兼容已有会话记录，Markdown/JSON 导出包含脱敏计划、引用、角色、失败原因及恢复记录。
 
+
+恢复发布与回滚操作见 [P12 验收及回滚交接](plan/p0/p12真实验收与回滚交接.md)。关闭恢复前先优雅停止服务，等待任务完成或中断落盘，再以关闭配置重启；回退代码前备份整个会话目录，新格式保留兼容读取，不交给旧执行器。真实浏览器三公司研究已覆盖查询与完整草稿中断恢复、专用服务故障、原文回查及完成幂等，最终报告为 **warn / partial**。补验在另授累计60/24额度后完成最终报告后的成果追问，累计54次模型、3次embedding。正常调度的真实语义结果在同一子任务经共享原文去重、审核至最终引用；流式过慢后人工中断，通过既有显式恢复路径完成，研究质量仍warn/partial。本次约定的P0核心行为闭环已验收；动态资料完整写入、Neo4j、生产部署未验收。详见 [补验结果](plan/p0/p12最终报告后追问补验.md)。
 
 ## 项目跟进记录
 

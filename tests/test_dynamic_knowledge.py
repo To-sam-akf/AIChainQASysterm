@@ -49,7 +49,7 @@ def test_deleted_evidence_is_hidden_from_history(monkeypatch):
     @contextmanager
     def connection():
         yield Connection()
-    monkeypatch.setattr(api, 'knowledge_base', lambda: SimpleNamespace(store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
+    monkeypatch.setattr(api, 'source_reader', lambda: SimpleNamespace(store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
     original = {'turns': [{'answer': '原文是秘密内容', 'result': {'answer': '原文是秘密内容', 'evidence_cards': [{'semantic_ref_id': f'knowledge:{doc_id}:1:0', 'evidence': '秘密内容'}]}}]}
     redacted = api.redact_deleted_sources(original)
     assert '秘密内容' not in str(redacted)

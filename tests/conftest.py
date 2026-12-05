@@ -5,6 +5,12 @@ from urllib.parse import urlsplit, unquote
 import pytest
 
 
+@pytest.fixture
+def enabled_research_resume(monkeypatch):
+    """Explicit opt-in for pre-existing recovery mechanism tests, not a global default."""
+    monkeypatch.setenv("QA_RESEARCH_RESUME_ENABLED", "true")
+
+
 def pytest_addoption(parser):
     parser.addoption('--allow-destructive-postgres', action='store_true', default=False,
                      help='Enable destructive tests against an isolated local test database')

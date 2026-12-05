@@ -101,6 +101,8 @@ class OpenAICompatibleEmbeddingClient:
             error = ""
             status_code = None
             try:
+                from aika.task_lifecycle import require_execution_active
+                require_execution_active()
                 response = requests.post(
                     self.embeddings_url,
                     headers=headers,
@@ -112,6 +114,8 @@ class OpenAICompatibleEmbeddingClient:
                 data = response.json()
                 return self._parse_embeddings(data, expected_count=len(texts))
             except Exception as exc:  # pragma: no cover - retry timing is environment-sensitive.
+                from aika.task_lifecycle import require_execution_active
+                require_execution_active()
                 error = str(exc)
                 last_error = exc
                 if attempt >= self.max_retries:

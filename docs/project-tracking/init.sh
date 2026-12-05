@@ -5,10 +5,12 @@ TASK_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$TASK_ROOT"
 python_ready() { [[ -x .venv/bin/python ]] || { echo '缺少 Python 环境：执行 init.sh setup 或参照 README。' >&2; exit 1; }; }
 frontend_ready() { [[ -d web/node_modules ]] || { echo '缺少前端依赖：执行 init.sh setup 或参照 README。' >&2; exit 1; }; }
-offline() { env TEST_DATABASE_URL='' DATABASE_URL='' LLM_API_KEY='' EMBEDDING_MODEL='' QA_DISABLE_POSTGRES=true QA_GRAPH_BACKEND=csv "$@"; }
+offline() { env TEST_DATABASE_URL='' DATABASE_URL='' LLM_API_KEY='' EMBEDDING_API_KEY='' EMBEDDING_MODEL='' QA_DISABLE_POSTGRES=true QA_GRAPH_BACKEND=csv "$@"; }
 directed_tests() {
-  offline .venv/bin/python -m pytest -q tests/test_conversation_roles.py tests/test_conversation_store.py \
-    tests/test_api.py tests/test_centralized_multi_agent.py tests/test_dynamic_knowledge.py
+  offline .venv/bin/python -m pytest -q tests/test_research_protocol.py tests/test_service_recovery.py tests/test_service_recovery_process.py tests/test_research_graph_state.py tests/test_research_resume.py tests/test_research_resume_integration.py tests/test_research_resume_process.py tests/test_research_invalidation.py tests/test_research_budget.py tests/test_research_query_reuse.py tests/test_research_management.py tests/test_research_runtime.py tests/test_research_context.py tests/test_research_plan.py tests/test_research_workspace.py tests/test_research_state.py tests/test_p0_baseline.py tests/test_conversation_roles.py tests/test_conversation_store.py \
+    tests/test_research_resume_http_process.py tests/test_research_fault_matrix.py tests/test_research_release.py tests/test_p12_tools.py tests/test_source_metadata.py tests/test_research_acceptance_regressions.py \
+    tests/test_api.py tests/test_centralized_multi_agent.py tests/test_dynamic_knowledge.py \
+    tests/test_agent_phase3.py tests/test_agent_verification.py tests/test_research_agent.py tests/test_agent_tasks.py
 }
 web_changed() {
   [[ -n "$(git status --porcelain -- web)" ]]
@@ -58,7 +60,7 @@ case "${1:-status}" in
     python_ready
     [[ -n "${AIKA_WEB_TEST_URL:-}" ]] || { echo '需先启动本地 Vite 服务并设置 AIKA_WEB_TEST_URL；浏览器测试拦截 API。' >&2; exit 2; }
     command -v google-chrome >/dev/null || command -v chromium >/dev/null || { echo '缺少 Chrome/Chromium。' >&2; exit 2; }
-    offline .venv/bin/python -m pytest -q tests/test_workspace_browser.py
+    offline .venv/bin/python -m pytest -q tests/test_workspace_browser.py tests/test_research_browser.py
     ;;
   eval-smoke) smoke ;;
   eval-full)

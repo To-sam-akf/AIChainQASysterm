@@ -736,7 +736,9 @@ def build_supplemental_question(contextual_question: str, gap: dict[str, Any]) -
 def should_refuse_metric_answer(report: CoverageReport | None) -> bool:
     if report is None:
         return False
-    return "metric_evidence" in report.missing and report.stop_reason in {"max_retrieval_rounds_reached", "llm_budget_insufficient"}
+    return "metric_evidence" in report.missing and report.stop_reason in {
+        "max_retrieval_rounds_reached", "llm_budget_insufficient", "max_steps_reached",
+        "no_new_evidence", "no_query_agent", "plan_item_limit_reached", "query_timeout", "selected_evidence_incomplete"}
 
 
 def merge_graph_records(existing: list[dict[str, Any]], additions: list[dict[str, Any]]) -> list[dict[str, Any]]:

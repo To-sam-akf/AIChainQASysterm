@@ -19,6 +19,11 @@ class EvidenceGap:
     query_suffix: str
     companies: list[str] = field(default_factory=list)
     priority: str = "high"
+    period: str | None = None
+    dimension: str | None = None
+    condition: str | None = None
+    gap_key: str | None = None
+    plan_item_ids: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -54,7 +59,8 @@ class CoverageReport:
     @property
     def should_continue(self) -> bool:
         return (bool(self.missing) and self.retrieval_round < self.max_retrieval_rounds
-                and self.stop_reason != "llm_budget_insufficient")
+                and self.stop_reason not in {"llm_budget_insufficient", "max_steps_reached",
+                    "no_new_evidence", "plan_item_limit_reached", "no_query_agent", "query_timeout"})
 
 
 class EvidenceCoverageChecker:

@@ -1,0 +1,56 @@
+{
+  "fixture_version": "p0-three-company-v1",
+  "synthetic": true,
+  "cutoff": "2026-05-15",
+  "period": "2025",
+  "question": "仅依据截至2026-05-15可获得的资料，比较A公司、B公司、C公司在AI算力产业链中的位置、主营业务、2025年度合并营业收入及风险，形成带引用和资料缺口的报告；不得将未披露解释为没有风险。",
+  "companies": [
+    {
+      "company": "A公司",
+      "segment": "服务器整机"
+    },
+    {
+      "company": "B公司",
+      "segment": "光模块"
+    },
+    {
+      "company": "C公司",
+      "segment": "液冷设备"
+    }
+  ],
+  "model": {
+    "id": "p0-scripted-v1",
+    "effective_temperature": 0,
+    "sampling": false,
+    "review_policy": "accept_actual_candidates_without_injected_gaps"
+  },
+  "request": {
+    "thinking_enabled": false,
+    "reasoning_effort": "",
+    "conversation_history": []
+  },
+  "engine": {
+    "agent_runner": "langgraph",
+    "enable_agent": true,
+    "agent_max_steps": 4,
+    "enable_hyde": false,
+    "enable_llm_planner": false,
+    "enable_llm_cypher": false,
+    "contextualizer_mode": "heuristic",
+    "rerank_mode": "heuristic",
+    "rag_top_k": 24,
+    "semantic_top_k": 24,
+    "evidence_top_n": 24,
+    "rerank_top_n": 24,
+    "graph_limit": 50,
+    "multi_agent_max_workers": 3,
+    "multi_agent_max_llm_calls": 24,
+    "multi_agent_task_timeout_seconds": 5.0,
+    "history_max_turns": 3,
+    "history_max_chars": 4000,
+    "history_summary_max_chars": 1600
+  },
+  "retrieval_round_limit": 3,
+  "retrieval_round_numbering": "zero_based_initial_0_supplements_1_to_3",
+  "targeted_metric_query": "B公司 2025年度合并营业收入 指标"
+}

@@ -98,6 +98,7 @@ def quantities(text, *, citation='', company='', source_year=''):
     current_year = source_year
     current_company = company
     headers = []
+    sparse_headers = False
     result = []
     lines = text.splitlines()
     for index, line in enumerate(lines):
@@ -116,6 +117,7 @@ def quantities(text, *, citation='', company='', source_year=''):
             cells = line.strip().strip('|').split('|')
             row_label = next((c.strip() for c in cells if c.strip()), '')
             if any(YEAR.search(cell) or re.fullmatch(r'(?:本期|上期|本年度|上年度)(?:发生额|金额|数)?', cell.strip()) for cell in cells):
+                sparse_headers = any(not cell.strip() for cell in cells)
                 nonempty = [c.strip() for c in cells if c.strip()]
                 # In sparse PDF tables the first non-empty cell can itself be
                 # a year, not a label. Keep it when every header is a year.
@@ -139,14 +141,20 @@ def quantities(text, *, citation='', company='', source_year=''):
             label_unit = re.search(rf'[（(]\s*({UNIT})\s*[）)]', row_label)
             if '项目' in row_label and label_unit:
                 default_unit = label_unit[1]
-            numeric_column = 0
+            label_column = next((col for col, cell in enumerate(cells) if cell.strip()), 0)
+            occupied = [col for col in range(label_column + 1, len(cells))
+                        if CELL.fullmatch(cells[col].strip()) or QUANTITY.search(cells[col])
+                        or re.fullmatch(r'[-—–]+|N/?A|不适用|未披露|无', cells[col].strip(), re.I)]
             for col, cell in enumerate(cells):
                 match = CELL.fullmatch(cell.strip())
                 matches = [match] if match else list(QUANTITY.finditer(cell))
                 if not matches:
                     continue
-                header = headers[numeric_column] if numeric_column < len(headers) else ''
-                numeric_column += 1
+                # Missing values still occupy their year column. Counting only numeric
+                # cells shifts a prior-year amount into the requested current year.
+                header_column = (occupied.index(col) if col in occupied and len(occupied) >= len(headers) else -1
+                                 ) if sparse_headers else col - label_column - 1
+                header = headers[header_column] if 0 <= header_column < len(headers) else ''
                 year_match = YEAR.search(header)
                 year = year_match[1] if year_match else current_year if ('本期' in header or '本年度' in header) else str(int(source_year)-1) if ('上期' in header or '上年度' in header) and source_year else ''
                 if not year and not source_year and not citation:
@@ -161,6 +169,7 @@ def quantities(text, *, citation='', company='', source_year=''):
                         match['value'] + unit, label, year, current_company, citation, index, approximate))
         else:
             headers = []
+            sparse_headers = False
             for match in QUANTITY.finditer(line):
                 prefix = line[:match.start()]
                 local_years = YEAR.findall(prefix)

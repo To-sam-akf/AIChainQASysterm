@@ -32,7 +32,11 @@ class QAAgent(BaseAgent):
         conversation_history: list[dict[str, str]] | None = None,
         thinking_enabled: bool | None = None,
         reasoning_effort: str | None = None,
+        research_runtime: Any | None = None,
     ) -> dict[str, Any]:
+        if research_runtime is not None and (not self._can_use_agent_runner() or self._agent_runner_name() != "langgraph"):
+            from aika.research_operations import OperationBlocked
+            raise OperationBlocked("config_incompatible", "检查点恢复只支持原 LangGraph 执行器")
         if self._can_use_agent_runner():
             if self._agent_runner_name() == "legacy":
                 from aika.agent_runner import AgentRunner
@@ -47,7 +51,7 @@ class QAAgent(BaseAgent):
                 return result
             from aika.langgraph_runner import LangGraphAgentRunner
 
-            return LangGraphAgentRunner(self.engine, max_steps=self._agent_max_steps()).run(
+            return LangGraphAgentRunner(self.engine, max_steps=self._agent_max_steps(), research_runtime=research_runtime).run(
                 question,
                 conversation_history=conversation_history,
                 thinking_enabled=thinking_enabled,
@@ -67,7 +71,11 @@ class QAAgent(BaseAgent):
         conversation_history: list[dict[str, str]] | None = None,
         thinking_enabled: bool | None = None,
         reasoning_effort: str | None = None,
+        research_runtime: Any | None = None,
     ) -> Iterator[dict[str, Any]]:
+        if research_runtime is not None and (not self._can_use_agent_runner() or self._agent_runner_name() != "langgraph"):
+            from aika.research_operations import OperationBlocked
+            raise OperationBlocked("config_incompatible", "检查点恢复只支持原 LangGraph 执行器")
         if self._can_use_agent_runner():
             if self._agent_runner_name() == "legacy":
                 from aika.agent_runner import AgentRunner
@@ -84,7 +92,7 @@ class QAAgent(BaseAgent):
                 return
             from aika.langgraph_runner import LangGraphAgentRunner
 
-            yield from LangGraphAgentRunner(self.engine, max_steps=self._agent_max_steps()).run_stream(
+            yield from LangGraphAgentRunner(self.engine, max_steps=self._agent_max_steps(), research_runtime=research_runtime).run_stream(
                 question,
                 conversation_history=conversation_history,
                 thinking_enabled=thinking_enabled,

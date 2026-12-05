@@ -822,7 +822,7 @@ class PostgresRagIndex:
         with self.store.pool.connection() as connection:
             rows = connection.execute(
                 f"""
-                SELECT chunk_id, report_id, source_title, source_tier, source_type,
+                SELECT chunk_id, report_id, source_title, source_url, source_tier, source_type,
                        page, section, content_type, table_id, company, text,
                        pdb.score(id) AS bm25_score
                 FROM rag_chunks
@@ -868,6 +868,9 @@ class PostgresRagIndex:
         }:
             score += 0.9
         text = str(row.get("text") or "")
+        from aika.source_metadata import source_metadata
+        metadata = source_metadata(report_id=str(row.get("report_id") or ""),
+            company=str(row.get("company") or ""), source_url=str(row.get("source_url") or ""))
         return RagHit(
             chunk_id=str(row.get("chunk_id") or ""),
             report_id=str(row.get("report_id") or ""),
@@ -882,6 +885,9 @@ class PostgresRagIndex:
             text=text,
             snippet=make_snippet(text, tokens),
             score=round(score, 6),
+            source_url=str(row.get("source_url") or ""),
+            published_at=metadata.get("published_at", ""),
+            period=metadata.get("period", ""),
         )
 
     def chunk_ids(self) -> set[str]:

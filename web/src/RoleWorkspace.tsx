@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { ConversationTurn, ResearchRole, RoleEvent } from "./types";
 
 export const statusLabels: Record<string, string> = {
-  pending: "等待", running: "执行中", completed: "已完成", failed: "失败", skipped: "跳过", degraded: "降级"
+  pending: "等待", running: "执行中", interrupted: "已中断", blocked: "受阻", completed: "已完成", failed: "失败", skipped: "跳过", degraded: "降级"
 };
 
 export function RoleWorkspace({ turn, roles, onEvidence, onRetry, onCollaboration, defaultExpanded = false }: {
@@ -14,7 +14,7 @@ export function RoleWorkspace({ turn, roles, onEvidence, onRetry, onCollaboratio
   if (!events.length && !turn.task_id) return null;
   const latest = new Map<string, RoleEvent>();
   for (const event of events) latest.set(event.step_id, event);
-  const active = [...latest.values()].filter(e => e.status === "running" || e.status === "pending");
+  const active = ["pending", "running"].includes(turn.status || "") ? [...latest.values()].filter(e => e.status === "running" || e.status === "pending") : [];
   const failed = [...latest.values()].filter(e => e.status === "failed");
   const retryDocument = [...events].reverse().find(event => event.document?.document_id)?.document;
   const rolesById = new Map(roles.map(role => [role.id, role]));
@@ -62,7 +62,7 @@ export function RoleWorkspace({ turn, roles, onEvidence, onRetry, onCollaboratio
         </div>
       </li>;
     })}</ol>}
-    {turn.status === "failed" && <div className="role-task-error" role="alert"><p>{turn.error || "任务中断，请重试"}</p>
-      <button type="button" onClick={() => onRetry(retryDocument ? `重新处理知识库资料 ${retryDocument.document_id}` : turn.question)}>{retryDocument ? "重新处理资料" : "重新提交任务"}</button></div>}
+    {["failed", "blocked", "interrupted"].includes(turn.status || "") && !turn.research_snapshot?.recovery.can_resume && <div className="role-task-error" role="alert"><p>{turn.error || turn.research_snapshot?.recovery.public_message || "任务未完成"}</p>
+      {turn.research_snapshot?.recovery.reason_code !== "resume_disabled" && <button type="button" onClick={() => onRetry(retryDocument ? `重新处理知识库资料 ${retryDocument.document_id}` : turn.question)}>{retryDocument ? "重新处理资料" : "重新提交任务"}</button>}</div>}
   </section>;
 }

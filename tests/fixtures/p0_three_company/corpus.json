@@ -1,0 +1,123 @@
+[
+  {
+    "source_id": "a-annual-2025",
+    "version": "1",
+    "synthetic": true,
+    "company": "A公司",
+    "period": "2025",
+    "published_at": "2026-04-01",
+    "page": "1",
+    "section": "公司业务与经营情况",
+    "source_title": "A公司2025年年度报告（合成）",
+    "source_type": "annual_report",
+    "source_tier": "1",
+    "facets": [
+      "position",
+      "business",
+      "revenue",
+      "risk"
+    ],
+    "visibility": "initial",
+    "text": "【虚构资料】A公司位于AI算力产业链服务器整机环节。公司主营业务为AI服务器整机制造。2025年度合并营业收入100亿元。风险披露：公司面临客户集中度风险。",
+    "sha256": "baefd2914a4fc96cd15402a5dedffc273068c41f150a1c7ad818106b7686c54d"
+  },
+  {
+    "source_id": "b-business-2025",
+    "version": "1",
+    "synthetic": true,
+    "company": "B公司",
+    "period": "2025",
+    "published_at": "2026-04-02",
+    "page": "2",
+    "section": "公司业务与经营情况",
+    "source_title": "B公司2025年年度报告（合成）",
+    "source_type": "annual_report",
+    "source_tier": "1",
+    "facets": [
+      "position",
+      "business",
+      "risk"
+    ],
+    "visibility": "initial",
+    "text": "【虚构资料】B公司位于AI算力产业链光模块环节。公司主营业务为高速光模块制造。风险披露：公司面临产品迭代风险。",
+    "sha256": "9ffa4a379ce0a770520762d47f6bc2af98e292685f8168135332c17037d6905d"
+  },
+  {
+    "source_id": "c-annual-2025",
+    "version": "1",
+    "synthetic": true,
+    "company": "C公司",
+    "period": "2025",
+    "published_at": "2026-04-03",
+    "page": "3",
+    "section": "公司业务与经营情况",
+    "source_title": "C公司2025年年度报告（合成）",
+    "source_type": "annual_report",
+    "source_tier": "1",
+    "facets": [
+      "position",
+      "business",
+      "revenue"
+    ],
+    "visibility": "initial",
+    "text": "【虚构资料】C公司位于AI算力产业链液冷设备环节。公司主营业务为液冷设备制造。2025年度合并营业收入60亿元。",
+    "sha256": "2a23fb56e47446b9d56625424d0e5da3f0bce219d58e430bc765e5c669452a48"
+  },
+  {
+    "source_id": "b-revenue-2025",
+    "version": "1",
+    "synthetic": true,
+    "company": "B公司",
+    "period": "2025",
+    "published_at": "2026-04-02",
+    "page": "8",
+    "section": "公司业务与经营情况",
+    "source_title": "B公司2025年年度报告（合成）",
+    "source_type": "annual_report",
+    "source_tier": "1",
+    "facets": [
+      "revenue"
+    ],
+    "visibility": "targeted_metric",
+    "text": "【虚构资料】B公司2025年度合并营业收入80亿元。",
+    "sha256": "3b19143f14941115de9ee47c6ac6b1b738a2e5c5d1f35a34a006351f90840553"
+  },
+  {
+    "source_id": "b-after-cutoff",
+    "version": "1",
+    "synthetic": true,
+    "company": "B公司",
+    "period": "2025",
+    "published_at": "2026-05-16",
+    "page": "9",
+    "section": "公司业务与经营情况",
+    "source_title": "B公司2025年年度报告补充说明（合成）",
+    "source_type": "annual_report",
+    "source_tier": "1",
+    "facets": [
+      "revenue"
+    ],
+    "visibility": "initial",
+    "text": "【虚构资料】B公司2025年度合并营业收入900亿元。",
+    "sha256": "ce1f2603000fa206857a3dec0aab494f10d4a951608f3ad54081bd8a15f9f87a"
+  },
+  {
+    "source_id": "c-old-risk",
+    "version": "1",
+    "synthetic": true,
+    "company": "C公司",
+    "period": "2024",
+    "published_at": "2025-04-03",
+    "page": "4",
+    "section": "公司业务与经营情况",
+    "source_title": "C公司2024年年度报告（合成）",
+    "source_type": "annual_report",
+    "source_tier": "1",
+    "facets": [
+      "risk"
+    ],
+    "visibility": "initial",
+    "text": "【虚构资料】C公司2024年度披露客户需求波动风险。",
+    "sha256": "29ffc5486fc5199ad672d7eb2c7557bbc7380e93bca04510cf6be7fbded68347"
+  }
+]

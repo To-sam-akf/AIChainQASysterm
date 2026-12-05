@@ -138,6 +138,9 @@ class RagHit:
     text: str
     snippet: str
     score: float
+    published_at: str = ""
+    period: str = ""
+    source_url: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -398,6 +401,7 @@ class LocalRagIndex:
                     text=hit.text,
                     snippet=hit.snippet,
                     score=combined,
+                    source_url=hit.source_url,
                 )
             )
         return hits
@@ -529,6 +533,7 @@ class LocalRagIndex:
             text=document.text,
             snippet=make_snippet(document.text, query_tokens.keys()),
             score=round(score, 6),
+            source_url=document.source_url,
         )
 
 

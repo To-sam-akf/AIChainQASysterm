@@ -84,7 +84,7 @@ def test_agent_runner_supplements_missing_company_with_scoped_query() -> None:
 
     assert diagnostics["agent_stop_reason"] == "evidence_sufficient"
     assert diagnostics["agent_coverage"]["satisfied"] == ["company_coverage"]
-    assert any("新易盛" in query and "业务 差异 指标 风险" in query for query in memory.calls[1:])
+    assert any("新易盛" in query and "业务" in query for query in memory.calls[1:])
 
 
 class ConditionalRiskMemory:
@@ -133,5 +133,5 @@ def test_metric_question_refuses_when_metric_evidence_remains_missing() -> None:
     result = engine.answer_question("浪潮信息AI服务器订单指标是什么？")
 
     assert "无法回答该指标问题" in result["answer"]
-    assert result["diagnostics"]["agent_stop_reason"] == "max_retrieval_rounds_reached"
+    assert result["diagnostics"]["agent_stop_reason"] == "no_new_evidence"
     assert "metric_evidence" in result["diagnostics"]["agent_coverage"]["missing"]

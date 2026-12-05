@@ -1,0 +1,9 @@
+{
+  "fixture_version": "p0-three-company-v1",
+  "algorithm": "sha256",
+  "files": {
+    "config.json": "bce66a4f99bf31d785cfd9bf2dbab9c2428e6e6e68e38f0a13adb954c0ed209f",
+    "corpus.json": "f10588d6b7a10869e2dad72959442720c5a2981023889a6c3a8e133f35482dec",
+    "expected.json": "7bd3c8bcbe23fe686fc4d704b5a6f158cabbe46fecf5782a2f21ea3cb7b1c31a"
+  }
+}

@@ -8,6 +8,7 @@ export interface ConversationSummary {
   turn_count: number;
   preview: string;
   pinned: boolean;
+  unfinished_tasks?: { task_id: string; status: TaskStatus; reason_code: string; public_message: string }[];
 }
 
 export interface Conversation {
@@ -60,7 +61,9 @@ export interface ConversationTurn {
   task_id?: string;
   request_id?: string;
   lead_role_id?: string;
-  status?: "pending" | "running" | "completed" | "failed";
+  status?: TaskStatus;
+  outcome?: "complete" | "partial" | null;
+  research_snapshot?: ResearchSnapshot;
   error?: string;
   events?: MessageStreamEvent[];
   created_at: string;
@@ -302,10 +305,51 @@ export interface GraphSubgraph {
   svg: string;
 }
 
-export type MessageStreamEvent =
+export type TaskStatus = "pending" | "running" | "interrupted" | "blocked" | "completed" | "failed";
+export interface ResearchRecovery {
+  can_resume: boolean; read_only: boolean; reason_code: string;
+  resume_enabled?: boolean;
+  public_message: string; safe_next_action: string;
+  last_completed_node?: string; next_node?: string;
+}
+export interface ResearchArtifact {
+  artifact_id: string; type: string; content_hash: string; plan_item_id?: string;
+  available: boolean; evidence_uid?: string; reason_code?: string;
+  source_dependencies?: { source_id: string; version: string; as_of_date?: string | null; period?: string; published_at?: string }[];
+  origin_task_id?: string; origin_artifact_id?: string;
+}
+export interface ResearchPlanItem {
+  id: string; goal: string; kind: string; status: string; company?: string; dimension?: string;
+  dependencies: string[]; reason?: string; outcome?: "complete" | "partial";
+  result_refs: string[]; evidence_refs: string[]; gap_refs: string[];
+  coverage_cells?: { company: string; period?: string; dimension?: string; status: string; reason?: string }[];
+}
+export interface ResearchSnapshot {
+  conversation_id: string; task_id: string; attempt_id: string | null;
+  checkpoint_id: string | null; revision: number | null; last_seq: number;
+  status: TaskStatus; outcome?: "complete" | "partial" | null;
+  answer: string; generation_id?: string | null; recovery: ResearchRecovery;
+  plan: { plan_revision?: number; items?: ResearchPlanItem[]; change_log?: Record<string, unknown>[]; stop_reason?: string | null };
+  manifest: Record<string, ResearchArtifact>; citation_registry: Record<string, string>;
+  budget: { limits?: { max_calls: number; max_retrieval_rounds: number; max_retries: number }; calls_reserved?: number; calls_used?: number; remaining_calls?: number; context?: Record<string, unknown> };
+  report_artifact_id?: string; import_provenance?: Record<string, unknown>[];
+  source_redacted?: boolean; source_stale?: boolean; source_unavailable?: boolean;
+  resume_operations?: {request_id: string; outcome: string; failure?: { public_message: string }}[];
+}
+export interface ArtifactSelection { source_task_id: string; artifact_ids: string[] }
+export interface ResumeRequest { request_id: string; expected_checkpoint_id: string; expected_revision: number }
+export interface ResumeResponse { task_id: string; attempt_id: string; status: TaskStatus; snapshot: ResearchSnapshot; failure?: { public_message: string }; persisted?: boolean }
+export interface ArtifactContent { task_id: string; artifact_id: string; content_hash: string; type: string; content: unknown }
+interface EventEnvelope { seq?: number; task_id?: string; attempt_id?: string; revision?: number; base_revision?: number | null; generation_id?: string }
+export type MessageStreamEvent = EventEnvelope & (
   | RoleEvent
-  | { type: "task"; status: string; task_id: string; lead_role_id: string; seq: number }
+  | { type: "task"; status: TaskStatus; task_id: string; lead_role_id?: string; outcome?: "complete" | "partial"; seq: number }
   | { type: "progress"; stage: string; message: string; seq?: number }
   | { type: "answer_delta"; content: string; seq?: number }
-  | { type: "final"; conversation: Conversation; turn: ConversationTurn }
-  | { type: "error"; message: string; seq?: number };
+  | { type: "research_state"; state: Partial<ResearchSnapshot> & { can_resume?: boolean; reason_code?: string; public_message?: string; safe_next_action?: string } }
+  | { type: "plan_updated"; plan_revision: number; items: ResearchPlanItem[]; removed_ids: string[]; stop_reason?: string; change_log?: Record<string, unknown>[] }
+  | { type: "workspace_updated"; manifest: Record<string, ResearchArtifact>; citation_registry: Record<string, string>; invalidated_ids: string[]; report_artifact_id?: string; import_provenance?: Record<string, unknown>[] }
+  | { type: "draft_replaced"; generation_id: string }
+  | { type: "research_snapshot"; snapshot: ResearchSnapshot }
+  | { type: "final"; conversation: Conversation; turn: ConversationTurn; snapshot?: ResearchSnapshot }
+  | { type: "error"; message: string; seq?: number });

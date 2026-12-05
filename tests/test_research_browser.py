@@ -1,0 +1,316 @@
+"""P10 browser checks; one real local HTTP/fake-engine integration, no providers."""
+import copy
+import json
+import os
+import shutil
+from urllib.parse import urlsplit
+
+import pytest
+
+pytestmark = [pytest.mark.integration, pytest.mark.usefixtures("enabled_research_resume")]
+
+
+@pytest.fixture
+def page():
+    url = os.getenv("AIKA_WEB_TEST_URL")
+    chrome = shutil.which("google-chrome") or shutil.which("chromium")
+    if not url or not chrome:
+        pytest.skip("set AIKA_WEB_TEST_URL and install Chrome/Chromium")
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        browser = p.chromium.launch(executable_path=chrome, headless=True, args=["--no-sandbox"])
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        yield page
+        browser.close()
+        assert not errors, errors
+
+
+def payload(status="interrupted"):
+    from tests.test_api import FakeEngine
+    result = FakeEngine().answer_question("三公司研究")
+    snapshot = {"conversation_id": "session", "task_id": "task", "attempt_id": "a1", "checkpoint_id": "checkpoint",
+        "revision": 1, "last_seq": 2, "status": status, "answer": "旧草稿", "generation_id": "g1",
+        "recovery": {"can_resume": status == "interrupted", "read_only": False, "reason_code": status,
+            "public_message": "研究已保存", "safe_next_action": "继续研究"},
+        "plan": {"plan_revision": 1, "items": [{"id": name, "company": name + "公司", "goal": "核对业务与风险", "kind": "company", "status": "completed" if name == "A" else "blocked", "dependencies": [], "evidence_refs": ["evidence"] if name == "A" else [], "result_refs": ["note"] if name == "A" else [], "gap_refs": []} for name in ("A", "B", "C")]},
+        "manifest": {"note": {"artifact_id": "note", "type": "note", "content_hash": "n", "plan_item_id": "A", "available": True},
+            "evidence": {"artifact_id": "evidence", "type": "evidence", "content_hash": "e", "evidence_uid": "uid", "plan_item_id": "A", "available": True}},
+        "citation_registry": {"E1": "uid"}, "budget": {"limits": {"max_calls": 12}, "calls_reserved": 3, "remaining_calls": 9}}
+    turn = {"task_id": "task", "created_at": "2026-12-04", "question": "三公司研究", "answer": snapshot["answer"],
+        "status": status, "thinking_enabled": False, "reasoning_effort": "", "result": result, "events": [], "research_snapshot": snapshot}
+    return {"id": "session", "title": "研究会话", "created_at": "2026-12-04", "updated_at": "2026-12-04", "pinned": False, "turns": [turn]}
+
+
+def mock_api(page, conversation, special=None):
+    requests = []
+    def route(request):
+        path = urlsplit(request.request.url).path.removeprefix("/api/")
+        requests.append((request.request.method, path, request.request.post_data))
+        if special and special(request, path):
+            return
+        if path == "status":
+            data = {"settings": {"thinking_enabled": False, "reasoning_effort": "low", "reasoning_efforts": ["low", "medium", "high"]}}
+        elif path == "examples":
+            data = {"examples": []}
+        elif path == "agent/roles":
+            data = {"roles": []}
+        elif path == "conversations":
+            data = {"conversations": [{**{k: v for k, v in conversation.items() if k != "turns"}, "preview": "研究", "turn_count": 1}]}
+        elif path == "conversations/session":
+            data = conversation
+        elif path.endswith("/research"):
+            data = conversation["turns"][0]["research_snapshot"]
+        elif "/artifacts/" in path:
+            key = path.rsplit("/", 1)[-1]
+            data = {"task_id": "task", "artifact_id": key, "type": key, "content_hash": key,
+                "content": {"statement": "研究笔记 [E1]"} if key == "note" else {"evidence": "延迟读取原文", "page": 4}}
+        else:
+            request.fulfill(status=404, content_type="application/json", body="{}")
+            return
+        request.fulfill(content_type="application/json", body=json.dumps(data))
+    page.route("**/api/**", route)
+    page.goto(os.environ["AIKA_WEB_TEST_URL"], wait_until="networkidle")
+    return requests
+
+
+def test_plan_lazy_artifacts_citation_and_selected_followup(page):
+    conversation = payload()
+    submitted = []
+    def special(route, path):
+        if path.endswith("messages/stream"):
+            submitted.append(json.loads(route.request.post_data))
+            turn = copy.deepcopy(conversation["turns"][0]); turn.update(task_id="child", status="blocked", answer="后续研究受阻")
+            turn["research_snapshot"].update(task_id="child", status="blocked", answer=turn["answer"])
+            final = {"conversation": {**conversation, "turns": [conversation["turns"][0], turn]}, "turn": turn}
+            route.fulfill(content_type="text/event-stream", body="event: final\ndata: " + json.dumps(final) + "\n\n")
+            return True
+    requests = mock_api(page, conversation, special)
+    page.get_by_role("button", name="查看计划与成果").click()
+    workspace = page.get_by_role("region", name="研究工作区")
+    assert workspace.get_by_text("A公司", exact=True).is_visible()
+    assert workspace.get_by_text("B公司", exact=True).is_visible()
+    assert workspace.get_by_text("C公司", exact=True).is_visible()
+    assert not [r for r in requests if "/artifacts/" in r[1]]
+    workspace.locator(".research-artifact").filter(has_text="研究笔记").get_by_role("button", name="读取成果").click()
+    workspace.get_by_text("研究笔记 ", exact=False).first.wait_for()
+    workspace.get_by_role("button", name="读取原文 E1").click()
+    workspace.get_by_text('"evidence": "延迟读取原文"', exact=False).wait_for()
+    workspace.get_by_role("checkbox", name="选择成果 note", exact=True).check()
+    page.get_by_text("基于选中成果创建新研究", exact=True).wait_for()
+    page.locator("textarea").fill("核对选中成果的风险")
+    page.get_by_role("button", name="发送问题", exact=True).click()
+    page.get_by_text("后续研究受阻", exact=True).wait_for()
+    assert submitted[0]["source_task_id"] == "task" and submitted[0]["artifact_ids"] == ["note"]
+    assert not [r for r in requests if r[1].endswith("/resume")]
+    page.set_viewport_size({"width": 390, "height": 844})
+    assert not page.evaluate("document.documentElement.scrollWidth > innerWidth")
+
+
+def test_resume_timeout_reuses_request_and_refresh_never_posts(page):
+    conversation = payload()
+    operations = []
+    def special(route, path):
+        if path.endswith("/resume"):
+            operations.append(json.loads(route.request.post_data))
+            if len(operations) == 1:
+                route.abort("connectionfailed")
+            else:
+                route.fulfill(status=503, content_type="application/json", body=json.dumps({"detail": {"failure": {"public_message": "可读恢复失败"}, "snapshot": conversation["turns"][0]["research_snapshot"]}}))
+            return True
+    requests = mock_api(page, conversation, special)
+    assert not operations
+    page.get_by_role("button", name="继续研究", exact=True).click()
+    page.get_by_text("继续请求结果尚未确认", exact=False).wait_for()
+    page.reload(wait_until="networkidle")
+    assert len(operations) == 1
+    page.get_by_role("button", name="继续研究", exact=True).click()
+    page.get_by_text("可读恢复失败", exact=True).wait_for()
+    assert operations[0] == operations[1]
+    assert len([r for r in requests if r[1].endswith("/resume")]) == 2
+    assert page.get_by_text("研究已中断，以下为未完成内容", exact=True).is_visible()
+
+
+def test_reducer_duplicate_delta_snapshot_races_and_revision_gap(page):
+    conversation = payload("running")
+    mock_api(page, payload())
+    result = page.evaluate("""async turn => {
+      const {applyTaskEvent, mergeResearchSnapshot, ResearchResyncRequired} = await import('/src/researchEvents.ts');
+      let current = applyTaskEvent(turn, {type:'draft_replaced', task_id:'task', attempt_id:'a1', revision:2, base_revision:1, seq:3, generation_id:'g2'});
+      const delta = {type:'answer_delta', task_id:'task', attempt_id:'a1', revision:3, base_revision:2, seq:4, generation_id:'g2', content:'新草稿'};
+      current = applyTaskEvent(current, delta); current = applyTaskEvent(current, delta);
+      const text = current.answer;
+      const advanced = {...current.research_snapshot, revision:5, last_seq:8, answer:'核验后报告', status:'interrupted'};
+      current = mergeResearchSnapshot(current, advanced);
+      current = applyTaskEvent(current, {type:'final', turn, conversation:{}, snapshot:turn.research_snapshot});
+      let gap = false; try { applyTaskEvent(current, {...delta, seq:10, revision:7, base_revision:6}, true); } catch(e) {gap = e instanceof ResearchResyncRequired;}
+      let missing = false; try { applyTaskEvent(current, {...delta, seq:9, revision:undefined}, true); } catch(e) {missing = e instanceof ResearchResyncRequired;}
+      const hidden = applyTaskEvent({...turn, research_snapshot:undefined}, {type:'research_state', task_id:'task', revision:1, seq:1, state:{}});
+      return {text, final:current.answer, status:current.status, gap, missing, hiddenBudget:!!hidden.research_snapshot.budget};
+    }""", conversation["turns"][0])
+    assert result == {"text": "新草稿", "final": "核验后报告", "status": "interrupted", "gap": True, "missing": True, "hiddenBudget": True}
+
+
+def test_page_resume_disconnect_replay_replaces_draft_and_preserves_plan(page):
+    """All /api calls intercepted; exercise the page's actual subscription flow."""
+    conversation = payload()
+    old = copy.deepcopy(conversation)
+    operations, cursors = [], []
+    def event(kind, value):
+        return "event: " + kind + "\ndata: " + json.dumps(value) + "\n\n"
+    def special(route, path):
+        turn = conversation["turns"][0]
+        snapshot = turn["research_snapshot"]
+        if path.endswith("/resume"):
+            operations.append(json.loads(route.request.post_data))
+            turn["status"] = "running"
+            snapshot.update(status="running", attempt_id="a2", revision=2, last_seq=3)
+            snapshot["recovery"]["can_resume"] = False
+            route.fulfill(status=202, content_type="application/json", body=json.dumps({
+                "task_id": "task", "attempt_id": "a2", "snapshot": snapshot}))
+            return True
+        if path.endswith("/events"):
+            from urllib.parse import parse_qs
+            cursors.append(int(parse_qs(urlsplit(route.request.url).query)["after_seq"][0]))
+            if len(cursors) == 1:
+                delta = {"task_id": "task", "attempt_id": "a2", "seq": 5, "revision": 4,
+                    "base_revision": 3, "generation_id": "g2", "content": "替换后的新草稿"}
+                plan_item = {**snapshot["plan"]["items"][1], "status": "completed"}
+                body = event("draft_replaced", {"task_id": "task", "attempt_id": "a2", "seq": 4,
+                    "revision": 3, "base_revision": 2, "generation_id": "g2"})
+                body += event("answer_delta", delta) * 2
+                body += event("answer_delta", {**delta, "seq": 6, "revision": 5, "base_revision": 4,
+                    "generation_id": "g1", "content": "旧生成迟到污染"})
+                body += event("plan_updated", {"task_id": "task", "attempt_id": "a2", "seq": 7,
+                    "revision": 6, "base_revision": 5, "plan_revision": 2, "items": [plan_item]})
+                snapshot.update(answer=delta["content"], revision=6, last_seq=7, generation_id="g2")
+                turn["answer"] = delta["content"]
+                snapshot["plan"]["plan_revision"] = 2
+                snapshot["plan"]["items"][1] = plan_item
+                # EOF without final is an interrupted transport, causing a GET reconnect.
+            else:
+                assert len(cursors) == 2
+                turn["status"] = "interrupted"
+                snapshot.update(status="interrupted", revision=7, last_seq=8)
+                snapshot["recovery"].update(can_resume=True, public_message="检查点保留，执行未完成")
+                body = event("research_snapshot", {"snapshot": old["turns"][0]["research_snapshot"]})
+                body += event("research_snapshot", {"snapshot": snapshot})
+                body += event("final", {"conversation": conversation, "turn": turn, "snapshot": snapshot})
+            route.fulfill(content_type="text/event-stream", body=body)
+            return True
+        return False
+    requests = mock_api(page, conversation, special)
+    assert page.locator(".answer-text").inner_text() == "旧草稿"
+    page.get_by_role("button", name="继续研究", exact=True).evaluate("button => { button.click(); button.click(); }")
+    page.get_by_text("检查点保留，执行未完成", exact=True).wait_for(timeout=15000)
+    assert len(operations) == 1 and cursors == [3, 7]
+    assert page.locator(".answer-text").inner_text() == "替换后的新草稿"
+    assert page.get_by_text("研究已中断，以下为未完成内容", exact=True).is_visible()
+    assert "最终回答" not in page.locator(".answer-meta").inner_text()
+    assert not page.get_by_text("旧生成迟到污染", exact=True).count()
+    page.get_by_role("button", name="查看计划与成果").click()
+    workspace = page.get_by_role("region", name="研究工作区")
+    assert "研究完成" in workspace.get_by_role("button").filter(has_text="B公司").inner_text()
+    page.reload(wait_until="networkidle")
+    assert page.locator(".answer-text").inner_text() == "替换后的新草稿"
+    assert len([row for row in requests if row[0] == "POST"]) == 1
+
+
+def test_legacy_conversation_page_has_no_resume_action(page):
+    conversation = payload()
+    conversation["turns"][0].pop("research_snapshot")
+    requests = mock_api(page, conversation)
+    assert not page.get_by_role("button", name="继续研究", exact=True).count()
+    assert not page.get_by_role("region", name="研究进度").count()
+    assert not [row for row in requests if row[0] == "POST"]
+
+
+def test_disabled_resume_keeps_plan_and_artifacts_visible(page):
+    conversation = payload()
+    snapshot = conversation["turns"][0]["research_snapshot"]
+    snapshot["recovery"].update(can_resume=False, resume_enabled=False, reason_code="resume_disabled",
+        public_message="研究继续功能暂未启用，已保存成果仍可查看和导出",
+        safe_next_action="保留当前会话，待管理员启用恢复并重启服务后继续")
+    requests = mock_api(page, conversation)
+    assert page.get_by_text(snapshot["recovery"]["public_message"], exact=False).first.is_visible()
+    assert page.evaluate("""async snapshot => {
+      const {applyTaskEvent} = await import('/src/researchEvents.ts');
+      const turn = {task_id:'task', answer:'', events:[], result:{}, research_snapshot:snapshot};
+      const next = applyTaskEvent(turn, {type:'research_state', task_id:'task', seq:3, revision:2,
+        base_revision:1, attempt_id:'a1', state:{status:'interrupted', can_resume:true}});
+      return next.research_snapshot.recovery.can_resume === false &&
+        next.research_snapshot.recovery.reason_code === 'resume_disabled';
+    }""", snapshot)
+    assert page.get_by_role("button", name="继续研究", exact=True).count() == 0
+    page.get_by_role("button", name="查看计划与成果").click()
+    workspace = page.get_by_role("region", name="研究工作区")
+    assert workspace.get_by_text("A公司", exact=True).is_visible()
+    workspace.locator(".research-artifact").filter(has_text="研究笔记").get_by_role("button", name="读取成果").click()
+    workspace.get_by_text("研究笔记 ", exact=False).wait_for()
+    assert not [r for r in requests if r[1].endswith("/resume")]
+
+
+def test_real_http_resume_waits_for_final_and_preserves_call_counts(page, tmp_path, monkeypatch):
+    import asyncio
+    import socket
+    import threading
+    import time
+    import uvicorn
+    from fastapi import FastAPI
+    from fastapi.middleware.cors import CORSMiddleware
+    from aika import api, conversation_tasks
+    from aika.conversation_tasks import ConversationTaskRuntime
+    from tests.p0_harness import offline_scope
+    from tests.test_service_recovery import stopped
+    with offline_scope(tmp_path):
+        store, cid, engine = stopped(tmp_path / "conversations")
+    runtime = ConversationTaskRuntime()
+    monkeypatch.setattr(conversation_tasks, "runtime", runtime)
+    monkeypatch.setattr(api, "_cached_qa_engine", lambda: pytest.fail("browser GET initialized external engine"))
+    service = FastAPI()
+    service.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+    service.include_router(api.router)
+    service.dependency_overrides[api.get_conversation_store] = lambda: store
+    service.dependency_overrides[api.get_qa_engine_factory] = lambda: lambda: engine
+    original = api.conversation_task_events
+    async def delayed(*args, **kwargs):
+        async for block in original(*args, **kwargs):
+            if block.startswith("event: research_snapshot"):
+                await asyncio.sleep(.3)  # terminal task reached the browser first
+            if block.startswith("event: final"):
+                data = json.loads(block.split("data: ", 1)[1])
+                data["turn"]["answer"] = data["turn"]["research_snapshot"]["answer"] = data["snapshot"]["answer"] = "final-only-verified-marker"
+                block = api.sse_event("final", data)
+            yield block
+    monkeypatch.setattr(api, "conversation_task_events", delayed)
+    sock = socket.socket(); sock.bind(("127.0.0.1", 0)); sock.listen(128)
+    port = sock.getsockname()[1]
+    server = uvicorn.Server(uvicorn.Config(service, log_level="error", lifespan="off"))
+    thread = threading.Thread(target=lambda: server.run(sockets=[sock]), daemon=True); thread.start()
+    deadline = time.monotonic() + 5
+    while not server.started and time.monotonic() < deadline:
+        time.sleep(.01)
+    assert server.started
+    operations = []
+    def proxy(route):
+        path = urlsplit(route.request.url).path
+        if path == "/api/status":
+            route.fulfill(content_type="application/json", body=json.dumps({"settings": {"thinking_enabled": False, "reasoning_effort": "low", "reasoning_efforts": ["low"]}})); return
+        if path == "/api/examples":
+            route.fulfill(content_type="application/json", body='{"examples":[]}'); return
+        if route.request.method == "POST": operations.append((path, route.request.post_data))
+        route.continue_(url=f"http://127.0.0.1:{port}" + path + ("?" + urlsplit(route.request.url).query if urlsplit(route.request.url).query else ""))
+    page.route("**/api/**", proxy)
+    try:
+        page.goto(os.environ["AIKA_WEB_TEST_URL"], wait_until="networkidle")
+        assert not operations and engine.rag_index.count == 0
+        page.get_by_role("button", name="继续研究", exact=True).click()
+        page.get_by_text("final-only-verified-marker", exact=True).wait_for(timeout=15000)
+        assert len(operations) == 1 and operations[0][0].endswith("/resume")
+        assert len(store.get(cid)["turns"]) == 1 and store.task(cid, "research")["status"] == "completed"
+        counts = (engine.llm_client.counts.copy(), engine.rag_index.count)
+        page.reload(wait_until="networkidle")
+        assert counts == (engine.llm_client.counts, engine.rag_index.count) and len(operations) == 1
+    finally:
+        runtime.shutdown(); server.should_exit = True; thread.join(5); sock.close()

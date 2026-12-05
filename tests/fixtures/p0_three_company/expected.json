@@ -1,0 +1,59 @@
+{
+  "fixture_version": "p0-three-company-v1",
+  "dimensions": [
+    "position",
+    "business",
+    "revenue",
+    "risk"
+  ],
+  "total_cells": 12,
+  "initial_cells": 10,
+  "retrievable_cells": 11,
+  "companies": {
+    "A公司": {
+      "position": "服务器整机",
+      "business": "AI服务器整机制造",
+      "revenue": {
+        "value": "100",
+        "unit": "亿元",
+        "period": "2025",
+        "scope": "合并营业收入"
+      },
+      "risk": "客户集中度风险"
+    },
+    "B公司": {
+      "position": "光模块",
+      "business": "高速光模块制造",
+      "revenue": {
+        "value": "80",
+        "unit": "亿元",
+        "period": "2025",
+        "scope": "合并营业收入"
+      },
+      "risk": "产品迭代风险"
+    },
+    "C公司": {
+      "position": "液冷设备",
+      "business": "液冷设备制造",
+      "revenue": {
+        "value": "60",
+        "unit": "亿元",
+        "period": "2025",
+        "scope": "合并营业收入"
+      },
+      "risk": null
+    }
+  },
+  "initial_missing": [
+    "B公司/revenue",
+    "C公司/risk"
+  ],
+  "retrievable_missing": [
+    "C公司/risk"
+  ],
+  "excluded_sources": [
+    "b-after-cutoff",
+    "c-old-risk"
+  ],
+  "absence_scope": "仅指冻结资料集中指定时期、截止日前无C公司风险披露，不能外推现实公司无风险。"
+}

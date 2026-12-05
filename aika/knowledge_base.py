@@ -8,6 +8,8 @@ import os
 import socket
 import ssl
 import threading
+from contextvars import copy_context
+from aika.task_lifecycle import ExecutionLifecycle, current_lifecycle, require_execution_active
 import uuid
 from urllib.parse import urljoin, urlsplit
 
@@ -87,6 +89,11 @@ class KnowledgeBase:
     def __init__(self, store, embedding_client=None):
         self.store = store
         self.embedding_client = embedding_client
+        self._lifecycle = ExecutionLifecycle()
+
+    def shutdown(self):
+        self._lifecycle.stop()
+        self._lifecycle.drain()
 
     def list(self, query="", include_deleted=False):
         with self.store.pool.connection() as c:
@@ -107,7 +114,21 @@ class KnowledgeBase:
                 result.update(dict(version_row))
             return result
 
+    def find_by_content_hash(self, content_hash):
+        """Return reconciliation candidates; hashes do not prove user intent."""
+        if not isinstance(content_hash, str) or len(content_hash) != 64 or any(c not in "0123456789abcdef" for c in content_hash):
+            raise ValueError("无效内容哈希")
+        with self.store.pool.connection() as c:
+            return [dict(row) for row in c.execute(
+                """SELECT d.document_id, v.version, d.title, d.status, d.active_version,
+                          d.pending_version, d.deleted_at
+                   FROM knowledge_documents d JOIN knowledge_versions v ON v.document_id=d.document_id
+                   WHERE v.content_hash=%s AND d.deleted_at IS NULL
+                   ORDER BY d.document_id, v.version""", (content_hash,)).fetchall()]
+
     def create(self, kind, content, title="", filename="", duplicate_action="check", document_id=None):
+        require_execution_active()
+        self._lifecycle.require_active()
         if kind not in ("text", "pdf", "url"):
             raise ValueError("不支持的资料类型")
         data = content.encode() if isinstance(content, str) else content
@@ -137,9 +158,15 @@ class KnowledgeBase:
         return self.get(doc_id)
 
     def start(self, doc_id, version):
-        threading.Thread(target=self.process, args=(doc_id, version), daemon=True).start()
+        scope = current_lifecycle.get() or self._lifecycle
+        def process():
+            with scope.using():
+                self.process(doc_id, version)
+        scope.start_thread(threading.Thread(target=copy_context().run, args=(process,), name="knowledge-process"))
 
     def retry(self, doc_id, refresh=False):
+        require_execution_active()
+        self._lifecycle.require_active()
         with self.store.pool.connection() as c, c.transaction():
             doc = c.execute("SELECT * FROM knowledge_documents WHERE document_id=%s AND deleted_at IS NULL FOR UPDATE", (doc_id,)).fetchone()
             if not doc:
@@ -156,6 +183,7 @@ class KnowledgeBase:
 
     def process(self, doc_id, version):
         try:
+            require_execution_active()
             with self.store.pool.connection() as c, c.transaction():
                 doc = c.execute("SELECT * FROM knowledge_documents WHERE document_id=%s AND pending_version=%s AND deleted_at IS NULL FOR UPDATE", (doc_id, version)).fetchone()
                 if not doc:
@@ -165,6 +193,7 @@ class KnowledgeBase:
                 data = bytes(row['source_data'])
             fetched = None
             if doc['source_type'] == 'url':
+                require_execution_active()
                 data, _, fetched = fetch_public_url(data.decode())
             pages, suggested_title = parse_source(doc['source_type'], data)
             title = suggested_title if doc['title'] == doc['source_url'] and suggested_title else doc['title']
@@ -174,6 +203,7 @@ class KnowledgeBase:
             semantic_status = 'not_configured'
             if self.embedding_client:
                 try:
+                    require_execution_active()
                     vectors = self.embedding_client.embed_texts([chunk for _, chunk in chunks])
                     if len(vectors) != len(chunks) or any(len(vector) != EMBEDDING_DIMENSIONS for vector in vectors):
                         raise ValueError("向量数量不匹配")
@@ -181,6 +211,7 @@ class KnowledgeBase:
                 except Exception:
                     vectors = None
                     semantic_status = 'failed'
+            require_execution_active()
             with self.store.pool.connection() as c, c.transaction():
                 current = c.execute("SELECT * FROM knowledge_documents WHERE document_id=%s FOR UPDATE", (doc_id,)).fetchone()
                 if not current or current['deleted_at'] or current['pending_version'] != version:
@@ -195,6 +226,9 @@ class KnowledgeBase:
                 c.execute("UPDATE knowledge_versions SET raw_text=%s, fetched_at=CASE WHEN %s::text IS NOT NULL THEN now() ELSE NULL END WHERE document_id=%s AND version=%s", (raw_text, fetched, doc_id, version))
                 c.execute("UPDATE knowledge_documents SET title=%s,content_hash=%s,active_version=%s,pending_version=NULL,status='ready',semantic_status=%s,error='',updated_at=now() WHERE document_id=%s", (title, hashlib.sha256(data).hexdigest(), version, semantic_status, doc_id))
         except Exception as exc:
+            scope = current_lifecycle.get()
+            if scope and scope.stopping.is_set():
+                return  # Outcome is reconciled by the original ID; no new write on shutdown.
             with self.store.pool.connection() as c, c.transaction():
                 c.execute("UPDATE knowledge_documents SET status='failed',error=%s,updated_at=now() WHERE document_id=%s AND pending_version=%s AND deleted_at IS NULL", (str(exc)[:500], doc_id, version))
 

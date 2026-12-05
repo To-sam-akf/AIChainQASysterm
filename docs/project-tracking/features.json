@@ -1,12 +1,12 @@
 {
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-05",
   "harness": "Lightweight Harness V2：目标级授权 + Explore/Standard/Strict 风险分级；门禁只检查 ID、依赖、状态、blocked 原因、done 证据和 risk_mode。规则见 DECISIONS D-018，V1 清单见 archive/features-20261130-v1.json。",
   "scope": "本地工作树，包含用户已有未提交修改；状态不是发布验收。RR-01 实验已从本分支移除，移到 rr01/fix-qualitative-income-p2-20261130。",
   "status_definitions": {
     "implemented": "有代码实现",
     "partially_implemented": "仅部分目标实现",
     "verified_with_warnings": "命令完成但存在告警",
-    "partially_verified": "部分自动测试通过，仍有未验证范围",
+    "partially_verified": "部分自动测试或限定范围真实集成通过，仍有未验证范围",
     "blocked": "依赖条件未满足"
   },
   "features": [
@@ -19,8 +19,8 @@
       "verification_status": "partially_verified",
       "acceptance_criteria": "会话请求生成结果并保留引用、失败状态和事件",
       "verification_command": "init.sh check; init.sh eval-smoke",
-      "verification_evidence": "pytest 通过；离线 QA 5 题 3 通过、2 告警（2026-11-28 基线，本轮未重跑）。",
-      "blocker": "真实模型与完整检索未验"
+      "verification_evidence": "2026-12-05最终报告后补验：已完成父报告→三家公司summary笔记选择→同会话新追问→人工中断后从generate_answer显式恢复发布，completed/partial、warn原文摘录及缺口保留。正常semantic8条结果进入候选合并，共享原文经规范候选/审核/摘要至E4；7条独有语义候选未最终采用，不证明独立增量贡献。25父依赖去重24子对象，193对象/35引用可查，父任务和原会话保持；5receipt/成功操作/摘要复用，unknown半稿及消费保留。累计54模型/3embedding（新10/1，上限60/24，子任务10/12）；check493 passed315.16s、定向63、独立审查及799文件关闭恢复开关回滚通过。精确范围见plan/p0/p12最终报告后追问补验.md。历史：pytest 通过；离线 QA 5 题 3 通过、2 告警（2026-11-28 基线，本轮未重跑）。 2026-12-05 P12实际浏览器三公司会话→外部模型/专用PostgreSQL已完成warn/partial报告，6张版本/时间可追溯原文及稳定引用可回查；事件重放/导出与恢复分开核对。具体失败与边界见plan/p0/p12真实集成验收结果.md。",
+      "blocker": "研究质量仍warn/partial，原文摘录和数值年份/单位及资料缺口保留；P0核心行为闭环已验收。"
     },
     {
       "id": "F02",
@@ -30,11 +30,11 @@
         "F01"
       ],
       "implementation_status": "implemented",
-      "verification_status": "partially_verified",
-      "acceptance_criteria": "角色事件反映真实执行且支持恢复",
+      "verification_status": "verified_with_warnings",
+      "acceptance_criteria": "角色事件反映真实执行；事件重放与阶段执行恢复分开验收",
       "verification_command": "init.sh check",
-      "verification_evidence": "定向测试及全量 pytest 通过。",
-      "blocker": "真实外部服务场景未验"
+      "verification_evidence": "2026-12-05最终报告后补验：已完成父报告→三家公司summary笔记选择→同会话新追问→人工中断后从generate_answer显式恢复发布，completed/partial、warn原文摘录及缺口保留。正常semantic8条结果进入候选合并，共享原文经规范候选/审核/摘要至E4；7条独有语义候选未最终采用，不证明独立增量贡献。25父依赖去重24子对象，193对象/35引用可查，父任务和原会话保持；5receipt/成功操作/摘要复用，unknown半稿及消费保留。累计54模型/3embedding（新10/1，上限60/24，子任务10/12）；check493 passed315.16s、定向63、独立审查及799文件关闭恢复开关回滚通过。精确范围见plan/p0/p12最终报告后追问补验.md。历史：2026-12-05 P12真实集成：实际浏览器三公司研究两处SIGKILL恢复、专用DB故障503与原因/下一步、引用回查、完成POST/事件只读重放、完整目录备份及关闭开关恢复副本验证通过。3份成功receipt复用、草稿恢复后0模型调用、207对象哈希一致；报告warn/partial，未把公司缺口改为完成。累计44模型/2embedding，usage222791/3784 tokens，费用未知；check482 passed322.29s，打包定向34，e2e9（假服务），前端lint/build和独立只读审查通过。实际语义成功来自bundle03失败任务，最终任务未派发语义检索；已从blocked父成果发起同会话第二轮并完成，最终报告完成后的再次追问按用户维持48上限决定未运行。结果、原始失败与回滚见plan/p0/p12真实集成验收结果.md和HANDOFF。准备阶段历史记录：2026-12-05 P12：默认关闭恢复开关、隔离会话目录、验收冻结/受限真实入口及非覆盖备份工具落地；开关关闭不初始化客户端、不创建attempt，幂等与来源安全约束保留。最终check469 passed，前端lint/build通过；e2e9 passed，工具offline30 passed，独立只读审查与完整目录恢复通过。两轮失败与定向复测保留，实际记录见HANDOFF及plan/p0/p12真实验收与回滚交接.md。离线机制已验证，真实集成待验收。2026-12-04 P11：完整故障矩阵、实际TCP子进程SIGKILL/SIGTERM后POST恢复、两次重启/有界重试、页面断线游标与草稿替换已验证；定向/check各448 passed，前端lint/build通过，e2e 8 passed，离线全量924 passed/9 skipped（1项破坏性PostgreSQL、8项浏览器已单独e2e覆盖）。独立只读审查及完整目录备份恢复通过。首轮测试完成等待超时与定向复测如实记录，生产时限/预算未改。矩阵、命令和边界见plan/p0/p11故障注入与定向回归.md及HANDOFF。2026-12-04 P9/P10：统一公开快照、成果读取、只读事件订阅与显式继续；revision/seq/generation 去重与终态快照；Web计划/工作区/继续/成果追问落地。最终默认check 377 passed、协议定向16 passed；离线全量892 passed/7 skipped；显式浏览器6 passed（含真实本地HTTP+假模型/检索+实际LangGraph），独立只读审查及恢复快照验证通过。全量之后补充边界由最终check/协议/浏览器覆盖，全量未重跑；细节见HANDOFF。2026-12-04 P8：本地启动扫描、损坏诊断、显式POST恢复领取、请求审计去重、受管worker/资料线程/预检关闭落地；离线子进程SIGTERM/SIGKILL后ASGI POST继续及隔离备份恢复验证，最终默认check 361 passed、离线全量877 passed/3 skipped；完整事件协议/Web与真实外部服务仍待后续。2026-12-03 P7：严格图DTO、原子节点与publish、内部同步接续及来源失效落地，离线实际图和真实子进程SIGKILL/重启验证；完整HTTP/worker/Web与真实服务集成待后续。P6：增加持久化预算预占、跨批次操作去重、逐路receipt、草稿复用和管理只读核对；离线故障及隔离恢复验证，内部图继续已接P7。P5：默认 LangGraph 会话接入工作区、固定引用、按子任务上下文、摘要检查与同会话成果复用；离线三公司11/12，真实单公司RAG+模型两轮完成且保留数值核验warn，父任务不变、导出与隔离恢复通过。范围与实际验证见HANDOFF、docs/research-state.md。",
+      "blocker": "本地单用户默认LangGraph范围已验；大工作区慢流式及SIGTERM等待保留为技术债务，独立CLI/MCP与生产恢复不在本次范围。"
     },
     {
       "id": "F03",
@@ -45,8 +45,8 @@
       "verification_status": "partially_verified",
       "acceptance_criteria": "可检索证据并保留来源",
       "verification_command": "init.sh test; init.sh eval-smoke",
-      "verification_evidence": "相关自动化测试通过；离线 smoke 使用 CSV。",
-      "blocker": "PostgreSQL、语义服务及 Neo4j 未验"
+      "verification_evidence": "2026-12-05最终报告后补验：已完成父报告→三家公司summary笔记选择→同会话新追问→人工中断后从generate_answer显式恢复发布，completed/partial、warn原文摘录及缺口保留。正常semantic8条结果进入候选合并，共享原文经规范候选/审核/摘要至E4；7条独有语义候选未最终采用，不证明独立增量贡献。25父依赖去重24子对象，193对象/35引用可查，父任务和原会话保持；5receipt/成功操作/摘要复用，unknown半稿及消费保留。累计54模型/3embedding（新10/1，上限60/24，子任务10/12）；check493 passed315.16s、定向63、独立审查及799文件关闭恢复开关回滚通过。精确范围见plan/p0/p12最终报告后追问补验.md。历史：相关自动化测试通过；离线 smoke 使用 CSV。 2026-12-05 P12专用PostgreSQL真实原文检索、来源元数据和CSV图谱链路已运行；真实embedding/语义查询在bundle03成功但该任务未发布，最终bundle06未派发语义检索；不宣称所有检索器同任务贯通。",
+      "blocker": "Neo4j及动态资料完整写入生命周期未验；语义链路为共享原文去重后发布，不证明独立增量贡献。"
     },
     {
       "id": "F04",
@@ -85,8 +85,8 @@
       "verification_status": "partially_verified",
       "acceptance_criteria": "页面可构建且浏览器交互正常",
       "verification_command": "init.sh web-check; init.sh e2e",
-      "verification_evidence": "lint 和 build 成功；图谱 chunk 大于 500 kB 的告警作为技术债务保留。",
-      "blocker": "浏览器测试需 AIKA_WEB_TEST_URL；真实后端联调未验"
+      "verification_evidence": "2026-12-05最终报告后补验：已完成父报告→三家公司summary笔记选择→同会话新追问→人工中断后从generate_answer显式恢复发布，completed/partial、warn原文摘录及缺口保留。正常semantic8条结果进入候选合并，共享原文经规范候选/审核/摘要至E4；7条独有语义候选未最终采用，不证明独立增量贡献。25父依赖去重24子对象，193对象/35引用可查，父任务和原会话保持；5receipt/成功操作/摘要复用，unknown半稿及消费保留。累计54模型/3embedding（新10/1，上限60/24，子任务10/12）；check493 passed315.16s、定向63、独立审查及799文件关闭恢复开关回滚通过。精确范围见plan/p0/p12最终报告后追问补验.md。历史：lint 和 build 成功；图谱 chunk 大于 500 kB 的告警作为技术债务保留。 2026-12-05 P12实际Chromium连接真实FastAPI/LangGraph/模型/专用库，查询和完整草稿中断恢复、故障原因/下一步、原文回查、完成只读重放及flag关闭副本读取导出已运行；e2e9项假服务测试另记录，最终lint/build通过。",
+      "blocker": "最终报告后成果追问已真实验收；流式性能/关闭等待保留，生产部署与多用户未验。"
     },
     {
       "id": "F07",
@@ -125,7 +125,7 @@
       "verification_status": "partially_verified",
       "acceptance_criteria": "命令入口、架构、状态、交接和验证记录可供下一会话使用",
       "verification_command": "init.sh task-gate; bash -n docs/project-tracking/init.sh; init.sh check",
-      "verification_evidence": "2026-11-30 重构为 Lightweight Harness V2（目标级授权 + 三档风险模式），并撤销 RR-01 checkpoint；RR-01 实验移至 rr01/fix-qualitative-income-p2-20261130。",
+      "verification_evidence": "2026-11-30 重构为 Lightweight Harness V2（目标级授权 + 三档风险模式），并撤销 RR-01 checkpoint；RR-01 实验移至 rr01/fix-qualitative-income-p2-20261130。 2026-12-05 P12更新交接/架构/质量/状态/技术决策与真实结果，task-gate/diff、shell和59条文档相对链接自查通过；独立真实终态核对已完成，最后文档窄复核因代理额度中断未计通过。",
       "blocker": "无（真实集成不属本项）"
     }
   ],

@@ -253,6 +253,9 @@ class QAEngine:
         graph_path_top_k: int = 6,
         multi_agent_max_workers: int = 5,
         multi_agent_max_llm_calls: int = 12,
+        research_context_budget: Any | None = None,
+        research_token_counter: Any | None = None,
+        research_workspace_enabled: bool = True,
         multi_agent_task_timeout_seconds: float = 90.0,
         status: QAEngineStatus | None = None,
     ) -> None:
@@ -330,6 +333,9 @@ class QAEngine:
         self.graph_path_top_k = max(0, int(graph_path_top_k or 6))
         self.multi_agent_max_workers = max(1, int(multi_agent_max_workers or 5))
         self.multi_agent_max_llm_calls = max(0, int(multi_agent_max_llm_calls or 12))
+        self.research_context_budget = research_context_budget
+        self.research_token_counter = research_token_counter
+        self.research_workspace_enabled = bool(research_workspace_enabled)
         self.multi_agent_task_timeout_seconds = max(1.0, float(multi_agent_task_timeout_seconds or 90.0))
         self.status = status or QAEngineStatus(
             neo4j_enabled=graph_client is not None,
@@ -379,6 +385,9 @@ class QAEngine:
         graph_path_top_k = int(os.getenv("QA_GRAPH_PATH_TOP_K", "6"))
         multi_agent_max_workers = int(os.getenv("QA_MULTI_AGENT_MAX_WORKERS", "5"))
         multi_agent_max_llm_calls = int(os.getenv("QA_MULTI_AGENT_MAX_LLM_CALLS", "12"))
+        from aika.research_context import ContextBudget
+        research_context_budget = ContextBudget.from_env()
+        research_workspace_enabled = os.getenv("QA_RESEARCH_WORKSPACE_ENABLED", "true").strip().casefold() not in {"0", "false", "no", "off"}
         multi_agent_task_timeout_seconds = float(os.getenv("QA_MULTI_AGENT_TASK_TIMEOUT_SECONDS", "90"))
         graph_backend = os.getenv("QA_GRAPH_BACKEND", "auto").casefold()
         disable_postgres = os.getenv("QA_DISABLE_POSTGRES", "false").strip().casefold() in {
@@ -511,6 +520,8 @@ class QAEngine:
             graph_path_top_k=graph_path_top_k,
             multi_agent_max_workers=multi_agent_max_workers,
             multi_agent_max_llm_calls=multi_agent_max_llm_calls,
+            research_context_budget=research_context_budget,
+            research_workspace_enabled=research_workspace_enabled,
             multi_agent_task_timeout_seconds=multi_agent_task_timeout_seconds,
             status=status,
         )
@@ -533,6 +544,7 @@ class QAEngine:
         *,
         thinking_enabled: bool | None = None,
         reasoning_effort: str | None = None,
+        research_runtime: Any | None = None,
     ) -> dict[str, Any]:
         """回答用户问题（同步入口）。
 
@@ -548,6 +560,9 @@ class QAEngine:
         Returns:
             包含 answer、evidence、verification、subgraph、diagnostics 等的完整结果字典
         """
+        if research_runtime is not None and not self.enable_agent:
+            from aika.research_operations import OperationBlocked
+            raise OperationBlocked("config_incompatible", "研究检查点不能切换到 workflow 执行")
         if self.enable_agent:
             from aika.agents.qa_agent import QAAgent
 
@@ -556,6 +571,7 @@ class QAEngine:
                 conversation_history=conversation_history,
                 thinking_enabled=thinking_enabled,
                 reasoning_effort=reasoning_effort,
+                research_runtime=research_runtime,
             )
         return self._answer_question_workflow(
             question,
@@ -571,6 +587,7 @@ class QAEngine:
         *,
         thinking_enabled: bool | None = None,
         reasoning_effort: str | None = None,
+        research_runtime: Any | None = None,
     ) -> Iterator[dict[str, Any]]:
         """流式回答用户问题。
 
@@ -589,6 +606,9 @@ class QAEngine:
             或 {"type": "answer_complete", "answer": ..., "reasoning_content": ...}
             或 {"type": "final", "result": {...}}
         """
+        if research_runtime is not None and not self.enable_agent:
+            from aika.research_operations import OperationBlocked
+            raise OperationBlocked("config_incompatible", "研究检查点不能切换到 workflow 执行")
         if self.enable_agent:
             from aika.agents.qa_agent import QAAgent
 
@@ -597,6 +617,7 @@ class QAEngine:
                 conversation_history=conversation_history,
                 thinking_enabled=thinking_enabled,
                 reasoning_effort=reasoning_effort,
+                research_runtime=research_runtime,
             )
             return
         yield from self._answer_question_stream_workflow(

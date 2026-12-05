@@ -10,7 +10,7 @@ import threading
 import time
 from concurrent.futures import Future, ThreadPoolExecutor, wait
 from dataclasses import asdict, dataclass, field, replace
-from typing import Any
+from typing import Any, Callable
 
 from aika.agent_runner import (
     AgentRetrievalState,
@@ -72,6 +72,8 @@ class AgentAssignment:
     filters: dict[str, Any] = field(default_factory=dict)
     coverage_goals: list[str] = field(default_factory=list)
     round_index: int = 0
+    plan_item_ids: list[str] = field(default_factory=list)
+    target_gap_key: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -159,15 +161,40 @@ class EvidenceCardDraft:
 class CentralLLMBudget:
     """Thread-safe call budget shared by all centralized agents."""
 
-    def __init__(self, client: Any | None, *, max_calls: int) -> None:
+    def __init__(self, client: Any | None, *, max_calls: int, context_budget=None, token_counter=None, research_runtime=None) -> None:
         self._client = client
         self.max_calls = max(0, int(max_calls or 0))
         self._lock = threading.Lock()
-        self._used = 0
+        durable = research_runtime.state().budget if research_runtime else None
+        if durable:
+            self.max_calls = durable.limits.max_calls
+        self._used = durable.calls_reserved if durable else 0
         self._method_calls: dict[str, int] = {}
         self._role_calls: dict[str, int] = {}
         self._fallbacks: dict[str, int] = {}
         self._errors: list[str] = []
+        self.context_budget = context_budget
+        self.research_runtime = research_runtime
+        self.token_counter = token_counter
+        self._context_checks: list[dict[str, Any]] = []
+        self.reserved_final_calls = min(self.max_calls, durable.limits.reserved_final_calls if durable else 2)
+        if durable:
+            for op in durable.operations:
+                if op.kind == "llm_call":
+                    self._method_calls[op.method] = self._method_calls.get(op.method, 0) + op.calls_reserved
+                    self._role_calls[op.role] = self._role_calls.get(op.role, 0) + op.calls_reserved
+
+    def _refresh(self):
+        if self.research_runtime:
+            budget = self.research_runtime.state().budget
+            with self._lock:
+                self._used = budget.calls_reserved
+                self._role_calls = {}
+                self._method_calls = {}
+                for operation in budget.operations:
+                    if operation.kind == "llm_call":
+                        self._role_calls[operation.role] = self._role_calls.get(operation.role, 0) + operation.calls_reserved
+                        self._method_calls[operation.method] = self._method_calls.get(operation.method, 0) + operation.calls_reserved
 
     def client(self, role: str) -> "RoleLLMClient | None":
         if self._client is None:
@@ -175,10 +202,12 @@ class CentralLLMBudget:
         return RoleLLMClient(self, role)
 
     def reserve(self, role: str, method: str) -> Any:
+        if self.research_runtime:
+            raise RuntimeError("持久化模型调用必须通过角色客户端登记请求指纹")
         with self._lock:
             if self._client is None:
                 raise LLMBudgetExhausted("LLM is not configured")
-            reserved = 0 if role == "answer" else min(self.max_calls, 1 if role == "summarizer" else 2)
+            reserved = 0 if role == "answer" else (min(self.reserved_final_calls, 1) if role == "summarizer" else self.reserved_final_calls)
             if self._used >= self.max_calls - reserved:
                 raise LLMBudgetExhausted(f"LLM call budget exhausted ({self.max_calls})")
             self._used += 1
@@ -188,31 +217,70 @@ class CentralLLMBudget:
 
     def can_start_retrieval_round(self, query_agents: int, *, extra_calls: int = 0) -> bool:
         """Allow dispatch, rewrites and review only with summary/answer calls left."""
+        self._refresh()
         with self._lock:
             return self._client is None or self.max_calls - self._used >= query_agents + 4 + extra_calls
+
+    def can_call(self, role):
+        self._refresh()
+        with self._lock:
+            reserved = 0 if role == "answer" else (min(self.reserved_final_calls, 1) if role == "summarizer" else self.reserved_final_calls)
+            return self._client is not None and self._used < self.max_calls - reserved
 
     def note_fallback(self, role: str, error: str = "") -> None:
         with self._lock:
             self._fallbacks[role] = self._fallbacks.get(role, 0) + 1
             if error:
-                self._errors.append(f"{role}: {error}")
+                self._errors.append(f"{role}: 模型操作未完成，使用受限回退")
+
+    def check_context(self, role: str, method: str, args: tuple, kwargs: dict) -> None:
+        if self.context_budget is None:
+            return
+        from aika.research_context import ContextBudgetExhausted, estimate_tokens
+        configured_output = getattr(self._client, "max_tokens", None)
+        if isinstance(configured_output, int) and configured_output > self.context_budget.output_reserve:
+            if self.research_runtime:
+                self.research_runtime.context_error = ContextBudgetExhausted("context_budget_exhausted: output reserve too small")
+            raise ContextBudgetExhausted("context_budget_exhausted: output reserve too small")
+        counter = self.token_counter or estimate_tokens
+        payload = json.dumps({"args": args, "kwargs": kwargs}, ensure_ascii=False, sort_keys=True)
+        size = counter(payload)
+        with self._lock:
+            self._context_checks.append({"role": role, "method": method, "count": size,
+                # This counts a JSON envelope, not the provider's exact wire encoding.
+                "count_kind": "estimated",
+                "text_count_kind": getattr(counter, "kind", "estimated"),
+                "scope": "serialized_request_envelope",
+                "available": self.context_budget.available})
+        if self.research_runtime:
+            self.research_runtime.context_reads.append({"stage": self.research_runtime.scope.get()[0],
+                "role": role, "method": method, "count": size, "count_kind": "estimated",
+                "available": self.context_budget.available, "scope": "final_request_envelope"})
+        if size > self.context_budget.available:
+            if self.research_runtime:
+                self.research_runtime.context_error = ContextBudgetExhausted("context_budget_exhausted")
+            raise ContextBudgetExhausted("context_budget_exhausted")
 
     @property
     def calls(self) -> dict[str, int]:
+        self._refresh()
         with self._lock:
             return {"total": self._used, **dict(self._method_calls)}
 
     def diagnostics(self) -> dict[str, Any]:
+        self._refresh()
         with self._lock:
             return {
                 "max_calls": self.max_calls,
                 "used_calls": self._used,
                 "remaining_calls": max(0, self.max_calls - self._used),
-                "reserved_final_calls": min(self.max_calls, 2),
+                "reserved_final_calls": self.reserved_final_calls,
+                "usage": None, "cost": None, "usage_status": "unknown",
                 "calls_by_role": dict(self._role_calls),
                 "fallbacks_by_role": dict(self._fallbacks),
                 "fallback_count": sum(self._fallbacks.values()),
                 "errors": list(self._errors),
+                "context_checks": list(self._context_checks),
             }
 
 
@@ -234,11 +302,56 @@ class RoleLLMClient:
             return attr
 
         def budgeted(*args: Any, **kwargs: Any) -> Any:
+            from aika.task_lifecycle import require_execution_active
+            require_execution_active()
             from aika.request_observation import request_role
-
-            method = self._budget.reserve(self._role, name)
+            runtime = self._budget.research_runtime
+            if runtime:
+                kwargs = runtime.prepare_call(kwargs)
+            self._budget.check_context(self._role, name, args, kwargs)
+            if runtime:
+                from aika.research_operations import pack_output, unpack_output
+                operation = runtime.model_operation({"args": list(args), "kwargs": kwargs}, role=self._role, method=name)
+                if operation.status == "succeeded":
+                    payload = runtime.operations.output(operation)
+                    return iter([unpack_output(p) for p in payload["chunks"]]) if name == "stream_chat_messages" else unpack_output(payload)
+                # The durable reservation is authoritative, including after restart.
+                with self._budget._lock:
+                    durable = runtime.state().budget
+                    self._budget._used = durable.calls_reserved
+                    self._budget._method_calls[name] = sum(o.calls_reserved for o in durable.operations if o.method == name)
+                    self._budget._role_calls[self._role] = sum(o.calls_reserved for o in durable.operations if o.role == self._role)
+                method = getattr(underlying, name)
+            else:
+                operation = None
+                method = self._budget.reserve(self._role, name)
             with request_role(self._role):
-                return method(*args, **kwargs)
+                try:
+                    require_execution_active()
+                    result = method(*args, **kwargs)
+                except Exception:
+                    if runtime:
+                        runtime.operations.fail(operation, reason_code="operation_outcome_unknown", unknown=True)
+                    raise
+                if runtime:
+                    if name == "stream_chat_messages":
+                        def consume():
+                            chunks, finished = [], False
+                            try:
+                                for chunk in result:
+                                    chunks.append(pack_output(chunk))
+                                    finished = finished or bool(getattr(chunk, "finish_reason", ""))
+                                    yield chunk
+                                if not finished:
+                                    raise RuntimeError("模型流未确认完整结束")
+                            except BaseException:
+                                runtime.operations.fail(operation, reason_code="operation_outcome_unknown", unknown=True)
+                                raise
+                            else:
+                                runtime.operations.succeed(operation, {"chunks": chunks})
+                        return consume()
+                    runtime.operations.succeed(operation, pack_output(result))
+                return result
 
         return budgeted
 
@@ -265,6 +378,7 @@ class CentralizedCoordinator:
         self._timeouts = 0
         self._rounds: list[dict[str, Any]] = []
         self._settled_assignments: dict[str, AgentResult] = {}
+        self._query_operations = {}
         self._expired_assignments: set[str] = set()
 
     def dispatch(
@@ -329,12 +443,42 @@ class CentralizedCoordinator:
         self.llm_budget.note_fallback("supervisor", "invalid or empty dispatch payload")
         return fallback
 
-    def execute_wave(
+    def execute_wave(self, assignments, *, plan, hyde_query=None, on_started=None):
+        runtime = self.llm_budget.research_runtime
+        if not runtime:
+            return self._execute_uncached_wave(assignments,plan=plan,hyde_query=hyde_query,on_started=on_started)
+        ordered = sorted(assignments,key=lambda assignment: assignment.assignment_id)
+        cached, missing = {}, []
+        for assignment in ordered:
+            result = runtime.cached_query(assignment,plan,hyde_query)
+            if result is None:
+                missing.append(assignment)
+            else:
+                cached[assignment.assignment_id] = result
+                if on_started:
+                    on_started(assignment)  # Receipt proves the prior actual start.
+        results = self._execute_uncached_wave(missing,plan=plan,hyde_query=hyde_query,on_started=on_started) if missing else []
+        merged = {**cached, **{result.assignment.assignment_id: result for result in results}}
+        result = [merged[assignment.assignment_id] for assignment in ordered]
+        if cached:
+            with self._runtime_lock:
+                record = {"round":ordered[0].round_index,"elapsed_ms":0.0,
+                    "assignments":[assignment.to_dict() for assignment in ordered],
+                    "results":[item.diagnostic() for item in result],"reused_assignment_ids":sorted(cached)}
+                if missing:
+                    record['elapsed_ms'] = self._rounds[-1]['elapsed_ms']
+                    self._rounds[-1] = record
+                else:
+                    self._rounds.append(record)
+        return result
+
+    def _execute_uncached_wave(
         self,
         assignments: list[AgentAssignment],
         *,
         plan: QuestionPlan,
         hyde_query: Any | None = None,
+        on_started: Callable[[AgentAssignment], None] | None = None,
     ) -> list[AgentResult]:
         if not assignments:
             return []
@@ -343,10 +487,15 @@ class CentralizedCoordinator:
             max_workers=min(self.max_workers, len(assignments)),
             thread_name_prefix="qa-query-agent",
         )
+        from aika.task_lifecycle import current_lifecycle, require_execution_active
+        lifecycle = current_lifecycle.get()
+        if lifecycle:
+            lifecycle.add_executor(executor)
+        require_execution_active()
         for assignment in assignments:
             emit_role(QUERY_ROLES[assignment.agent_type], assignment.assignment_id, "pending", "等待执行检索", tool=assignment.agent_type)
         futures: dict[Future[AgentResult], AgentAssignment] = {
-            executor.submit(copy_context().run, self._run_assignment_with_metrics, assignment, plan, hyde_query): assignment
+            executor.submit(copy_context().run, self._run_assignment_with_metrics, assignment, plan, hyde_query, on_started): assignment
             for assignment in assignments
         }
         done, pending = wait(futures, timeout=self.timeout_seconds)
@@ -359,7 +508,7 @@ class CentralizedCoordinator:
                 by_id[assignment.assignment_id] = AgentResult(
                     assignment=assignment,
                     status="error",
-                    error=str(exc),
+                    error="只读检索暂时失败" if self.llm_budget.research_runtime else str(exc),
                 )
         for future in pending:
             assignment = futures[future]
@@ -370,6 +519,13 @@ class CentralizedCoordinator:
                     by_id[assignment.assignment_id] = settled
                     continue
                 self._expired_assignments.add(assignment.assignment_id)
+                runtime = self.llm_budget.research_runtime
+                if runtime:
+                    runtime.expired_queries.add(assignment.assignment_id)
+                    operation = self._query_operations.get(assignment.assignment_id)
+                    if operation is not None:
+                        runtime.complete_query(operation, assignment, AgentResult(assignment,
+                            "timeout", timed_out=True, error="只读检索超时"))
                 self._timeouts += 1
                 emit_role(QUERY_ROLES[assignment.agent_type], assignment.assignment_id, "failed", "检索超时，最终结论将受此限制", reason=f"超过 {self.timeout_seconds:g} 秒", tool=assignment.agent_type)
             by_id[assignment.assignment_id] = AgentResult(
@@ -659,7 +815,7 @@ class CentralizedCoordinator:
             cards.append(
                 replace(
                     candidate.card,
-                    title=shorten(draft.title, 160) or candidate.card.title,
+                    title=(candidate.card.title if self.llm_budget.research_runtime else shorten(draft.title, 160) or candidate.card.title),
                     reason=shorten(draft.reason, 200) or candidate.card.reason,
                     candidate_ids=list(draft.candidate_ids),
                     retrieval_agent=candidate.retrieval_agent,
@@ -701,12 +857,34 @@ class CentralizedCoordinator:
                             for c in accepted if c.candidate_id not in seen]]
             cards = rd_coverage_cards(pool, plan, int(getattr(self.engine, 'evidence_top_n', 6)))
             rd_selection = [c.candidate_ids[0] for c in cards if c not in original and c.candidate_ids]
+        company_selection = []
+        if plan.needs_comparison and len(plan.companies) > 1:
+            limit = int(getattr(self.engine, 'evidence_top_n', 6))
+            for company in plan.companies:
+                if any(card.company == company for card in cards):
+                    continue
+                pool = [replace(candidate.card, candidate_ids=[candidate.candidate_id],
+                                retrieval_agent=candidate.retrieval_agent)
+                        for candidate in accepted if candidate.card.company == company]
+                if not pool:
+                    continue  # A missing company remains an explicit gap.
+                chosen = max(pool, key=lambda card: float(card.score or 0))
+                if len(cards) < limit:
+                    cards.append(chosen)
+                else:
+                    removable = [index for index, card in enumerate(cards)
+                        if card.company not in plan.companies or sum(other.company == card.company for other in cards) > 1]
+                    if not removable:
+                        continue
+                    cards[removable[-1]] = chosen
+                company_selection.extend(chosen.candidate_ids or [])
         return (
             raw_cards,
-            assign_citation_ids(cards),
+            (self.llm_budget.research_runtime.citations(cards) if self.llm_budget.research_runtime else assign_citation_ids(cards)),
             drafts,
             {"source": source, "degraded": degraded, "drafts": [draft.to_dict() for draft in drafts],
              "comparison_coverage_selection": coverage_selection,
+             "company_coverage_selection": company_selection,
              'rd_coverage_selection': rd_selection, 'rd_matrix': rd_matrix(plan, cards),
              "comparison_matrix": comparison_matrix(plan, cards)},
         )
@@ -761,18 +939,41 @@ class CentralizedCoordinator:
         assignment: AgentAssignment,
         plan: QuestionPlan,
         hyde_query: Any | None = None,
+        on_started: Callable[[AgentAssignment], None] | None = None,
     ) -> AgentResult:
+        from aika.task_lifecycle import require_execution_active
+        require_execution_active()
         with self._runtime_lock:
             self._active_workers += 1
             self._peak_concurrency = max(self._peak_concurrency, self._active_workers)
         role = QUERY_ROLES[assignment.agent_type]
         emit_role(role, assignment.assignment_id, "running", "正在检索相关证据", tool=assignment.agent_type)
+        runtime = self.llm_budget.research_runtime
+        operation = None
         try:
+            if runtime:
+                operation = runtime.prepare_query(assignment, plan, hyde_query)
+                if operation.status == "succeeded":
+                    result = runtime.saved_query(operation)
+                    with self._runtime_lock:
+                        self._settled_assignments[assignment.assignment_id] = result
+                    return result
+                with self._runtime_lock:
+                    if assignment.assignment_id in self._expired_assignments:
+                        runtime.complete_query(operation, assignment, AgentResult(assignment,
+                            "timeout", timed_out=True, error="只读检索超时"))
+                        return AgentResult(assignment, "timeout", timed_out=True, error="只读检索超时")
+                    self._query_operations[assignment.assignment_id] = operation
+            if on_started is not None:
+                on_started(assignment)
+            require_execution_active()
             result = self._run_assignment(assignment, plan, hyde_query)
             # Use the same conversion as join_results so results retain source locators.
             _, entries, _, _ = self.join_results(AgentRetrievalState(), [result], plan=plan, existing_entries=[])
             with self._runtime_lock:
                 if assignment.assignment_id not in self._expired_assignments:
+                    if runtime:
+                        runtime.complete_query(operation, assignment, result)
                     emit_role(role, assignment.assignment_id,
                               "failed" if result.status != "completed" else "degraded" if result.degraded else "completed",
                               f"检索得到 {result_count(result.output)} 条结果", reason=result.error or ("查询改写不可用，使用原始查询执行检索" if result.degraded else ""),
@@ -782,14 +983,30 @@ class CentralizedCoordinator:
         except Exception as exc:
             with self._runtime_lock:
                 if assignment.assignment_id not in self._expired_assignments:
+                    if runtime and operation is not None:
+                        saved = next(o for o in runtime.state().budget.operations
+                                     if o.operation_id == operation.operation_id)
+                        if saved.status == "prepared":
+                            runtime.complete_query(operation, assignment, AgentResult(assignment,
+                                "error", error="只读检索暂时失败"))
                     emit_role(role, assignment.assignment_id, "failed", "检索执行失败", tool=assignment.agent_type)
-                    self._settled_assignments[assignment.assignment_id] = AgentResult(assignment, "error", error=str(exc))
+                    self._settled_assignments[assignment.assignment_id] = AgentResult(assignment, "error",
+                        error="只读检索暂时失败" if runtime else str(exc))
             raise
         finally:
             with self._runtime_lock:
                 self._active_workers -= 1
 
     def _run_assignment(
+        self, assignment, plan, hyde_query=None,
+    ):
+        runtime = self.llm_budget.research_runtime
+        if runtime:
+            with runtime.query_scope(assignment):
+                return self._run_assignment_scoped(assignment, plan, hyde_query)
+        return self._run_assignment_scoped(assignment, plan, hyde_query)
+
+    def _run_assignment_scoped(
         self,
         assignment: AgentAssignment,
         plan: QuestionPlan,
@@ -810,7 +1027,7 @@ class CentralizedCoordinator:
         )
         retrieval_query = (
             query
-            if assignment.agent_type == "graph"
+            if assignment.agent_type == "graph" or assignment.target_gap_key
             else self.engine._hyde_retrieval_query(query, hyde_query)
         )
         tools = AgentTools(
@@ -831,14 +1048,14 @@ class CentralizedCoordinator:
                 output, call = tools.search_rag(retrieval_query, scoped_plan)
                 tool_calls.append(call)
                 output = list(output or [])
-                for company, targeted in comparison_queries(plan, output)[:12]:
+                for company, targeted in ([] if assignment.target_gap_key else comparison_queries(plan, output)[:12]):
                     focused = replace(plan, question=targeted, answer_type='company_profile',
                                       companies=[company], expanded_topics=[])
                     hits, call = tools.search_rag(targeted, focused)
                     call.args.update(comparison_company=company, source='public_question_requirements')
                     tool_calls.append(call)
                     output = merge_rag_hits(output, list(hits or []))
-                for company, targeted, facet in rd_queries(plan, output)[:12]:
+                for company, targeted, facet in ([] if assignment.target_gap_key else rd_queries(plan, output)[:12]):
                     if not any(c['company'] == company and c['facet'] == facet for c in missing_rd_cells(plan, output)):
                         continue
                     focused = replace(plan, question=targeted, answer_type='company_profile', companies=[company],
@@ -877,6 +1094,10 @@ class CentralizedCoordinator:
         except Exception as exc:
             local_errors.append(str(exc))
         error = "; ".join(error for error in local_errors if error)
+        if self.llm_budget.research_runtime:
+            # Provider exceptions can include endpoints, credentials or response bodies.
+            error = "只读检索暂时失败" if error else ""
+            tool_calls = [replace(call, error="工具执行暂时失败" if call.error else "") for call in tool_calls]
         return AgentResult(
             assignment=replace(assignment, query=query, filters=filters),
             status="error" if error and result_count(output) == 0 else "completed",
@@ -892,6 +1113,8 @@ class CentralizedCoordinator:
         assignment: AgentAssignment,
         plan: QuestionPlan,
     ) -> tuple[str, dict[str, Any], bool]:
+        if assignment.target_gap_key:
+            return assignment.query, dict(assignment.filters), False
         payload = self._safe_json(
             role=f"query_{assignment.agent_type}",
             system_prompt=(
@@ -912,6 +1135,9 @@ class CentralizedCoordinator:
             query = " ".join(str(payload.get("query") or "").split())[:600]
             filters = payload.get("filters")
             if query and isinstance(filters, dict):
+                companies = clean_strings(filters.get("companies")) or clean_strings([filters.get("company")])
+                if plan.companies and any(c not in plan.companies for c in companies):
+                    return assignment.query, dict(assignment.filters), True
                 return query, dict(filters), False
         self.llm_budget.note_fallback(f"query_{assignment.agent_type}", "invalid query rewrite payload")
         return assignment.query, dict(assignment.filters), True

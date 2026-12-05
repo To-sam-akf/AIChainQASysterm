@@ -1,6 +1,8 @@
 """Detached, single-process conversation execution with durable event replay."""
 from __future__ import annotations
 
+from contextlib import nullcontext
+
 import hashlib
 import json
 import threading
@@ -10,6 +12,7 @@ from typing import Any, Callable
 
 from aika.agents.roles import ROLE_BY_ID, lead_question, resolve_role, role_context, role_step
 from aika.conversation_store import ConversationStore, ConversationConflictError, now_iso
+from aika.task_lifecycle import ExecutionLifecycle
 
 
 def empty_result(question: str, answer: str = "") -> dict[str, Any]:
@@ -25,7 +28,8 @@ def knowledge_card(document: dict[str, Any] | None) -> dict[str, Any] | None:
         return None
     fields = {"document_id", "title", "source_type", "source_url", "filename", "status", "error",
               "semantic_status", "active_version", "pending_version", "version", "created_at", "updated_at", "fetched_at"}
-    return {key: value.isoformat() if hasattr(value, "isoformat") else value
+    return {key: ("资料处理失败，请查看资料状态后显式重试" if key == "error" and value else
+                  value.isoformat() if hasattr(value, "isoformat") else value)
             for key, value in document.items() if key in fields}
 
 
@@ -33,24 +37,285 @@ class PublicTaskError(RuntimeError):
     """An expected, safe-to-display task failure."""
 
 
+class RecoveryServiceError(RuntimeError):
+    def __init__(self, payload):
+        super().__init__("恢复服务暂时不可用")
+        self.payload = payload
+
+
 class ConversationTaskRuntime:
     def __init__(self) -> None:
         self._lock = threading.RLock()
         self._workers: dict[tuple[str, str, str], tuple[threading.Thread, ConversationStore]] = {}
         self._closed = False
+        self._executions: set[tuple[str, str, str]] = set()
+        self._scopes = {}
+        self._sync = {}
+        self._all_workers = {}
+        self._preflights = {}
+
+    def task_is_executing(self, store, conversation_id):
+        # Called under the store lock: do not invert admission -> store order.
+        # copy() captures the registry atomically in the supported CPython process.
+        root = str(store.directory.resolve())
+        return any(key[:2] == (root, conversation_id) for key, _, _ in self._all_workers.copy().values()) or any(
+            key[:2] == (root, conversation_id) for key in self._sync.copy())
+
+    def _compensate(self, store, cid, tid, params, error, attempt_id=None):
+        try:
+            return store.record_resume_failure(cid, tid, params, error, attempt_id=attempt_id)
+        except (ValueError, OSError, KeyError):
+            from aika.research_recovery import failure_info
+            from aika.research_operations import OperationBlocked
+            store.execution_disabled.add(cid)
+            info = failure_info(OperationBlocked("recovery_write_failed", "存储失败"))
+            store._diagnose(store._path_for_id(cid) or store._new_path(cid),
+                            info["reason_code"], info["public_message"], tid)
+            return {"task_id": tid, "failure": info, "persisted": False}
+
+    def resume(self, store, conversation_id, task_id, *, engine_factory, request_id,
+               expected_checkpoint_id, expected_revision, source_status=None, counter=None):
+        """Read-only preflight, durable claim, then exactly one managed worker."""
+        from aika.research_runtime import TaskResearchRuntime
+        from aika.research_operations import OperationBlocked
+        params = dict(request_id=request_id, expected_checkpoint_id=expected_checkpoint_id,
+                      expected_revision=expected_revision)
+        existing = store.check_resume(conversation_id, task_id, **params)
+        if existing:
+            return existing
+        from aika.research_recovery import require_resume_enabled
+        require_resume_enabled(task_id)
+        with self._lock:
+            if self._closed or conversation_id in store.execution_disabled:
+                raise RecoveryServiceError({"task_id": task_id, "failure": {"reason_code": "transient_error",
+                    "public_message": "服务正在关闭或存储不可用", "safe_next_action": "服务恢复后重试"}})
+            preflight_scope = ExecutionLifecycle()
+            preflight_finished = threading.Event()
+            self._preflights[preflight_finished] = preflight_scope
+        try:
+            with preflight_scope.using():
+                preflight_scope.require_active()
+                engine = engine_factory()
+                preflight_scope.require_active()
+                source_status = source_status or getattr(engine, "research_source_status", None)
+                research = TaskResearchRuntime.preflight_resume(store, conversation_id, task_id, engine,
+                    expected_checkpoint_id=expected_checkpoint_id, expected_revision=expected_revision,
+                    source_status=source_status, counter=counter)
+        except Exception as exc:
+            if preflight_scope.stopping.is_set():
+                raise RecoveryServiceError({"task_id": task_id, "failure": {"reason_code": "transient_error",
+                    "public_message": "服务正在关闭，未领取执行批次", "safe_next_action": "服务恢复后重试"}}) from None
+            # Another request may have won while this read-only preflight ran.
+            existing = store.check_resume(conversation_id, task_id, **params)
+            if existing:
+                return existing
+            payload = self._compensate(store, conversation_id, task_id, params, exc)
+            raise RecoveryServiceError(payload) from None
+        finally:
+            preflight_scope.drain()
+            with self._lock:
+                self._preflights.pop(preflight_finished, None)
+                preflight_finished.set()
+        with self._lock:
+            if self._closed:
+                raise RecoveryServiceError({"task_id": task_id, "failure": {"reason_code": "transient_error",
+                    "public_message": "服务正在关闭", "safe_next_action": "服务恢复后重试"}})
+            require_resume_enabled(task_id)
+            try:
+                turn, created = store.claim_resume(conversation_id, task_id, **params)
+            except OSError as exc:
+                saved = store.task(conversation_id, task_id).get("research", {})
+                payload = self._compensate(store, conversation_id, task_id, params,
+                    OperationBlocked("recovery_write_failed", "存储失败"),
+                    attempt_id=saved.get("attempt_id") if saved.get("status") in {"pending", "running"} else None)
+                raise RecoveryServiceError(payload) from None
+            if not created:
+                return turn
+            research.attempt_id = turn["research"]["attempt_id"]
+            key = (str(store.directory.resolve()), conversation_id, task_id)
+            try:
+                self._start_worker(key, store, self._resume_execute,
+                    (store, conversation_id, task_id, engine, research, params))
+            except Exception:
+                payload = self._compensate(store, conversation_id, task_id, params,
+                    OperationBlocked("worker_start_failed", "线程启动失败"), research.attempt_id)
+                raise RecoveryServiceError(payload) from None
+            return store.resume_response(conversation_id, turn), 202
+
+    def _resume_execute(self, store, cid, tid, engine, research, params):
+        try:
+            research.require_active()
+            research.activate_resume()
+            saved = research.state()
+            with role_context(research.event, saved.selected_role, fallback_tools=False):
+                # The graph emits durable deltas itself; no second daemon wrapper.
+                engine.answer_question(saved.original_question, conversation_history=None,
+                    thinking_enabled=saved.effective_config.get("thinking_enabled"),
+                    reasoning_effort=saved.effective_config.get("reasoning_effort") or None,
+                    research_runtime=research)
+                if research.state().status in {"pending", "running"}:
+                    raise RuntimeError("研究执行退出但没有持久化终态")
+        except Exception as exc:
+            from aika.task_lifecycle import current_lifecycle
+            scope = current_lifecycle.get()
+            if scope and scope.stopping.is_set():
+                return  # shutdown owns the synchronous interrupted commit.
+            try:
+                research.require_active()
+                research.fail(exc)
+            except Exception:
+                self._compensate(store, cid, tid, params, exc, research.attempt_id)
+
+    def _start_worker(self, key, store, target, args):
+        scope = ExecutionLifecycle()
+        def run():
+            try:
+                with scope.using():
+                    if scope.stopping.is_set():
+                        return
+                    target(*args)
+            finally:
+                scope.drain()
+                with self._lock:
+                    current = self._workers.get(key)
+                    if current and current[0] is threading.current_thread():
+                        self._workers.pop(key, None)
+                        self._scopes.pop(key, None)
+                    self._all_workers.pop(threading.current_thread(), None)
+        worker = threading.Thread(target=run, daemon=False, name="conversation-task")
+        self._workers[key] = worker, store
+        self._scopes[key] = scope
+        self._all_workers[worker] = (key, store, scope)
+        try:
+            worker.start()
+        except Exception:
+            self._workers.pop(key, None)
+            self._scopes.pop(key, None)
+            self._all_workers.pop(worker, None)
+            raise
+
+    def execute_research_checkpoint(self, store, conversation_id, task_id, engine, *,
+                                    expected_checkpoint_id, expected_revision, source_status=None, counter=None):
+        """Internal synchronous graph continuation; no worker or public API is created."""
+        from aika.research_runtime import TaskResearchRuntime
+        key = (str(store.directory.resolve()), conversation_id, task_id)
+        with self._lock:
+            if key in self._executions or key in self._workers:
+                raise ConversationConflictError("研究任务已在执行")
+        # Terminal reads remain available even with continuation admission closed.
+        turn = store.task(conversation_id, task_id)
+        if turn.get("status") == "completed":
+            from aika.api import redact_deleted_sources
+            snapshot = redact_deleted_sources(store.get(conversation_id))
+            return next(t for t in snapshot["turns"] if t["task_id"] == task_id).get("result")
+        from aika.research_recovery import require_resume_enabled
+        require_resume_enabled(task_id)
+        with self._lock:
+            if self._closed or key in self._executions or key in self._workers:
+                raise ConversationConflictError("研究任务已在执行或服务正在关闭")
+            self._executions.add(key)
+            scope = ExecutionLifecycle()
+            self._scopes[key] = scope
+            finished = threading.Event()
+            self._sync[key] = finished, store
+        research = None
+        from aika.research_plan import digest
+        parameters = dict(request_id="internal-" + digest([task_id, expected_checkpoint_id, expected_revision]),
+                          expected_checkpoint_id=expected_checkpoint_id, expected_revision=expected_revision)
+        try:
+            turn = store.task(conversation_id, task_id)
+            if turn.get("status") == "completed":
+                from aika.api import redact_deleted_sources
+                snapshot = redact_deleted_sources(store.get(conversation_id))
+                return next(t for t in snapshot["turns"] if t["task_id"] == task_id).get("result")
+            options = dict(expected_checkpoint_id=expected_checkpoint_id, expected_revision=expected_revision)
+            if source_status is not None:
+                options["source_status"] = source_status
+            if counter is not None:
+                options["counter"] = counter
+            with scope.using():
+                research = TaskResearchRuntime.preflight_resume(store, conversation_id, task_id, engine, **options)
+            with self._lock:
+                if self._closed:
+                    raise ConversationConflictError("服务正在关闭")
+                require_resume_enabled(task_id)
+                turn, created = store.claim_resume(conversation_id, task_id, **parameters)
+                if not created:
+                    raise ConversationConflictError("该执行批次已被领取")
+                research.attempt_id = turn["research"]["attempt_id"]
+            with scope.using():
+                research.activate_resume()
+            saved = research.state()
+            def sink(event):
+                research.require_active()
+                research.event(event)
+            with scope.using(), role_context(sink, saved.selected_role, fallback_tools=False):
+                return engine.answer_question(saved.original_question,
+                    conversation_history=None, thinking_enabled=saved.effective_config.get("thinking_enabled"),
+                    reasoning_effort=saved.effective_config.get("reasoning_effort") or None,
+                    research_runtime=research)
+        except RecoveryServiceError:
+            # Admission policy is not a research failure or a new attempt.
+            raise
+        except Exception as exc:
+            if research is not None and not scope.stopping.is_set():
+                try:
+                    research.require_active()
+                    research.fail(exc)
+                except Exception:
+                    self._compensate(store, conversation_id, task_id, parameters, exc, research.attempt_id)
+            raise
+        finally:
+            scope.drain()
+            with self._lock:
+                self._executions.discard(key)
+                self._sync.pop(key, None)
+                self._scopes.pop(key, None)
+                finished.set()
 
     def submit(self, store: ConversationStore, conversation_id: str, request: dict[str, Any],
                engine: Any, knowledge_handler: Callable, redact: Callable) -> dict[str, Any]:
+        with self._lock:
+            if self._closed or conversation_id in store.execution_disabled:
+                raise ConversationConflictError("服务正在关闭或存储不可用，请稍后重试")
         question, lead = resolve_role(request["question"].strip(), request.get("role_id"))
         if not question:
             raise ValueError("Question cannot be empty")
         signature = hashlib.sha256(json.dumps({**request, "question": question, "role_id": lead, "request_id": None}, sort_keys=True).encode()).hexdigest()
+        if request.get("request_id"):
+            for existing in store.get(conversation_id)["turns"]:
+                if existing.get("request_id") == request["request_id"]:
+                    if existing.get("request_signature") != signature:
+                        raise ConversationConflictError("相同请求 ID 的内容不一致")
+                    return existing
         turn = {"created_at": now_iso(), "task_id": uuid.uuid4().hex,
                 "request_id": request.get("request_id") or uuid.uuid4().hex,
                 "request_signature": signature, "question": question, "answer": "",
                 "status": "pending", "lead_role_id": lead, "events": [],
                 "thinking_enabled": request["thinking_enabled"], "reasoning_effort": request["reasoning_effort"],
                 "result": empty_result(question)}
+        research = None
+        from aika.api import is_knowledge_command
+        if is_knowledge_command(question):
+            from aika.research_management import initial_ledger
+            turn["management_ledger"] = initial_ledger()
+        if (getattr(engine, "enable_agent", False) and getattr(engine, "agent_runner", "") == "langgraph"
+                and getattr(engine, "research_workspace_enabled", True)
+                and lead != "librarian" and not is_knowledge_command(question)):
+            from aika.research_runtime import TaskResearchRuntime
+            research = TaskResearchRuntime.initial(store, conversation_id, turn, engine)
+        if request.get("source_task_id") or request.get("artifact_ids") is not None:
+            if research is None or not request.get("source_task_id") or not request.get("artifact_ids"):
+                raise ValueError("成果复用仅支持默认 LangGraph 研究任务，且必须选择成果")
+            from aika.research_runtime import selected_artifacts
+            research.import_bundle = selected_artifacts(store, conversation_id, request["source_task_id"], request["artifact_ids"])
+            turn["import_selection"] = {"source_task_id": request["source_task_id"], "artifact_ids": list(dict.fromkeys(request["artifact_ids"]))}
+        if research:
+            # Freeze the inputs before the turn becomes visible or a worker starts.
+            history = [{"role": "user", "content": previous["question"]}
+                for previous in store.get(conversation_id)["turns"]
+                if previous.get("status") == "completed" and not is_knowledge_command(previous.get("question", ""))][-1:]
+            research.initialize_inputs(turn, [] if research.import_bundle else history)
         with self._lock:
             if self._closed:
                 raise ConversationConflictError("服务正在关闭，请稍后重试")
@@ -58,12 +323,31 @@ class ConversationTaskRuntime:
             if created:
                 # Persist the turn before any background work or browser subscription.
                 key = (str(store.directory.resolve()), conversation_id, turn["task_id"])
-                worker = threading.Thread(target=self._execute, args=(store, conversation_id, turn, engine, knowledge_handler, redact, key), daemon=True, name="conversation-task")
-                self._workers[key] = worker, store
-                worker.start()
+                try:
+                    self._start_worker(key, store, self._execute,
+                        (store, conversation_id, turn, engine, knowledge_handler, redact, key, research))
+                except Exception:
+                    from aika.research_operations import OperationBlocked
+                    if research:
+                        state = research.state()
+                        payload = self._compensate(store, conversation_id, turn["task_id"],
+                            dict(request_id="submit-" + hashlib.sha256(turn["request_id"].encode()).hexdigest(),
+                                 expected_checkpoint_id=state.checkpoint_id, expected_revision=state.revision),
+                            OperationBlocked("worker_start_failed", "线程启动失败"), state.attempt_id)
+                    else:
+                        payload = {"task_id": turn["task_id"], "failure": {"reason_code": "worker_start_failed",
+                            "public_message": "任务线程启动失败，请检查服务资源后重试"}}
+                        try:
+                            store.fail_task(conversation_id, turn["task_id"], payload["failure"]["public_message"])
+                        except (OSError, ValueError, KeyError):
+                            store.execution_disabled.add(conversation_id)
+                            payload["persisted"] = False
+                            store._diagnose(store._path_for_id(conversation_id), "recovery_write_failed", "线程失败状态保存失败，请检查存储", turn["task_id"])
+                    raise RecoveryServiceError(payload) from None
         return turn
 
-    def _execute(self, store, conversation_id, turn, engine, knowledge_handler, redact, key):
+    def _execute(self, store, conversation_id, turn, engine, knowledge_handler, redact, key, research=None):
+        from aika.task_lifecycle import require_execution_active
         task_id = turn["task_id"]
         pending_delta: list[str] = []
         last_flush = time.monotonic()
@@ -71,24 +355,49 @@ class ConversationTaskRuntime:
 
         def flush():
             nonlocal last_flush
+            if research:
+                try:
+                    research.require_active()
+                except Exception:
+                    pending_delta.clear()
+                    return
             if pending_delta:
-                store.update_task(conversation_id, task_id, event={"type": "answer_delta", "content": "".join(pending_delta)})
+                event = {"type": "answer_delta", "content": "".join(pending_delta)}
+                if research:
+                    research.event(event)
+                else:
+                    store.update_task(conversation_id, task_id, event=event)
                 pending_delta.clear()
             last_flush = time.monotonic()
 
         def sink(event):
             # Multiple real retrieval workers share this sink, never its context state.
             with sink_lock:
+                try:
+                    require_execution_active()
+                except Exception:
+                    return
+                if research:
+                    try:
+                        research.require_active()
+                    except Exception:
+                        return
                 if event["type"] == "answer_delta":
                     pending_delta.append(event.get("content", ""))
                     if time.monotonic() - last_flush >= 0.25:
                         flush()
                 else:
                     flush()
-                    store.update_task(conversation_id, task_id, event=event)
+                    if research:
+                        research.event(event)
+                    else:
+                        store.update_task(conversation_id, task_id, event=event)
 
         try:
-            if store.update_task(conversation_id, task_id, status="running")["status"] == "failed":
+            require_execution_active()
+            if research:
+                research.start()
+            elif store.update_task(conversation_id, task_id, status="running")["status"] not in {"pending", "running"}:
                 return
             sink({"type": "task", "status": "running", "lead_role_id": turn["lead_role_id"]})
             question = turn["question"]
@@ -104,10 +413,30 @@ class ConversationTaskRuntime:
                         outcome.update(status="skipped", summary=answer)
                     result = empty_result(question, answer)
                 elif management:
+                    require_execution_active()
                     with role_step("librarian", "处理资料管理请求") as outcome:
-                        result = knowledge_handler(question)
+                        from aika.research_management import ManagementLedger
+                        management_ledger = ManagementLedger(store, conversation_id, task_id)
+                        operation = management_ledger.prepare(question)
+                        if operation["status"] == "succeeded":
+                            result = {**empty_result(question), **operation["output"]}
+                        else:
+                            if operation["kind"] == "knowledge_retry" and operation.get("document_id"):
+                                from aika.api import knowledge_base
+                                try:
+                                    require_execution_active()
+                                    management_ledger.capture_target(operation["operation_key"], knowledge_base())
+                                except KeyError:
+                                    management_ledger.fail_before_write(operation["operation_key"], "source_deleted")
+                                    raise PublicTaskError("资料不存在或已删除，请查看原资料 ID 后重试") from None
+                                except Exception:
+                                    management_ledger.fail_before_write(operation["operation_key"], "transient_error")
+                                    raise PublicTaskError("资料服务暂不可用，请查看原资料 ID 与版本后重试") from None
+                            require_execution_active()
+                            result = knowledge_handler(question)
                         document = knowledge_card(result.get("knowledge_document"))
                         result["knowledge_document"] = document
+                        management_ledger.receipt(operation["operation_key"], result, document)
                         if document and document.get("document_id"):
                             initial_status = document.get("status")
                             sink({"type": "role_event", "role_id": "librarian", "step_id": "knowledge-document",
@@ -116,6 +445,7 @@ class ConversationTaskRuntime:
                                   "document": document})
                         if document and document.get("document_id") and document.get("status") in {"received", "processing"}:
                             from aika.api import knowledge_base
+                            require_execution_active()
                             service = knowledge_base()
                             expected_version = document.get("pending_version") or document.get("active_version")
                             previous = None
@@ -125,23 +455,24 @@ class ConversationTaskRuntime:
                                     sink({"type": "role_event", "role_id": "librarian", "step_id": "knowledge-index", "status": "running",
                                           "summary": "资料处理中，尚未可检索", "document": document})
                                     previous = current
-                                if store.task(conversation_id, task_id)["status"] == "failed":
+                                if store.task(conversation_id, task_id)["status"] not in {"pending", "running"}:
                                     return
                                 time.sleep(0.2)
+                                require_execution_active()
                                 document = knowledge_card(service.get(document["document_id"]))
                             if document.get("status") == "ready" and document.get("active_version") != expected_version:
                                 raise PublicTaskError("资料版本已变化，请查看最新处理状态")
                             if previous is not None:
                                 sink({"type": "role_event", "role_id": "librarian", "step_id": "knowledge-index", "status": "failed" if document.get("status") == "failed" else "completed",
-                                      "summary": document.get("error") or "资料索引处理结束", "document": document})
+                                      "summary": "资料处理失败，请在知识库查看并确认后重试" if document.get("status") == "failed" else "资料索引处理结束", "document": document})
                         if document and document.get("document_id") and document.get("status") not in {"received", "processing"}:
                             sink({"type": "role_event", "role_id": "librarian", "step_id": "knowledge-document",
                                   "status": "failed" if document.get("status") == "failed" else "completed",
-                                  "summary": document.get("error") or "资料状态已更新", "document": document})
+                                  "summary": "资料处理失败，请在知识库查看并确认后重试" if document.get("status") == "failed" else "资料状态已更新", "document": document})
                         if document:
                             result["knowledge_document"] = document
                             if document.get("status") == "failed":
-                                raise PublicTaskError(document.get("error") or "资料处理失败")
+                                raise PublicTaskError("资料处理失败，请在知识库查看并确认后重试")
                             if document.get("status") == "ready":
                                 semantic_label = {"ready": "已完成", "not_configured": "未配置，使用关键词检索", "failed": "失败，仍可使用关键词检索", "stale": "待更新"}.get(document.get("semantic_status"), "未就绪")
                                 result["answer"] = f"资料《{document['title']}》已可检索。语义索引：{semantic_label}。"
@@ -152,12 +483,22 @@ class ConversationTaskRuntime:
                 else:
                     # Apply deletion redaction before sending stored evidence to an external model.
                     from aika.conversation_store import conversation_messages_from_turns
-                    history = conversation_messages_from_turns(redact(store.get(conversation_id))["turns"])
+                    if research:
+                        # The initial graph checkpoint owns the frozen input history.
+                        history = None
+                    else:
+                        history = conversation_messages_from_turns(redact(store.get(conversation_id))["turns"])
                     kwargs = {"conversation_history": history, "thinking_enabled": turn["thinking_enabled"], "reasoning_effort": turn["reasoning_effort"] or None}
-                    with role_step(turn["lead_role_id"], "牵头完成研究任务") as lead_outcome:
+                    if research:
+                        # Only recent dialogue helps resolve the new objective. Saved
+                        # research facts are loaded explicitly from its manifest.
+                        kwargs["conversation_history"] = None
+                        kwargs["research_runtime"] = research
+                    with (nullcontext(None) if research else role_step(turn["lead_role_id"], "牵头完成研究任务")) as lead_outcome:
                         if hasattr(engine, "answer_question_stream"):
                             result = None
                             for event in engine.answer_question_stream(question, **kwargs):
+                                require_execution_active()
                                 if event["type"] == "final":
                                     result = event["result"]
                                 elif event["type"] in {"progress", "answer_delta", "role_event"}:
@@ -168,12 +509,20 @@ class ConversationTaskRuntime:
                             with role_step(turn["lead_role_id"], "生成研究回答"):
                                 result = engine.answer_question(lead_question(question), **kwargs)
                             sink({"type": "answer_delta", "content": result["answer"]})
-                        lead_outcome.update(summary="研究任务已完成，详见最终回答", references=result.get("evidence_cards", []))
+                        if lead_outcome is not None:
+                            lead_outcome.update(summary="研究任务已完成，详见最终回答", references=result.get("evidence_cards", []))
+                if research:
+                    # The graph publish node already committed the authoritative result.
+                    pending_delta.clear()
+                    if research.state().status in {"pending", "running"}:
+                        raise RuntimeError("研究执行退出但没有持久化终态")
+                    return
                 failed = {event["role_id"]: event for event in store.task(conversation_id, task_id).get("events", [])
                           if event["type"] == "role_event" and event["status"] == "failed"}
                 if failed:
                     limitation = "；".join(f"{ROLE_BY_ID[role]['name']}：{event['summary']}" for role, event in failed.items())
-                    result["answer"] += "\n\n本轮协作限制：" + limitation
+                    if not research:
+                        result["answer"] += "\n\n本轮协作限制：" + limitation
                     result.setdefault("diagnostics", {})["collaboration_limitations"] = limitation
                 result.setdefault("diagnostics", {}).update(thinking_enabled=turn["thinking_enabled"], reasoning_effort=turn["reasoning_effort"])
                 with sink_lock:
@@ -182,28 +531,75 @@ class ConversationTaskRuntime:
         except Exception as exc:
             # Exception details can contain source text or secrets; use safe public messages.
             from fastapi import HTTPException
-            message = str(exc.detail) if isinstance(exc, HTTPException) else "任务执行失败，请检查服务配置或重试"
+            message = "资料服务不可用，请检查 PostgreSQL 服务配置后重试" if isinstance(exc, HTTPException) and exc.status_code == 503 else "任务执行失败，请检查服务配置或重试"
             if isinstance(exc, PublicTaskError):
                 message = str(exc)
             if isinstance(exc, (ValueError, KeyError)):
                 message = "资料不存在或输入无效，请检查后重试"
+            from aika.task_lifecycle import current_lifecycle
+            scope = current_lifecycle.get()
+            if scope and scope.stopping.is_set():
+                return
             try:
-                store.fail_task(conversation_id, task_id, message)
-            except (OSError, KeyError):
-                pass
+                if not research and "management_ledger" in turn:
+                    from aika.research_management import ManagementLedger
+                    ledger = ManagementLedger(store, conversation_id, task_id).interrupt()
+                    if any(o["status"] == "unknown" for o in ledger["operations"]):
+                        from aika.research_management import UNKNOWN_ACTION
+                        store.update_task(conversation_id, task_id, status="blocked", error=UNKNOWN_ACTION,
+                            event={"type": "error", "message": UNKNOWN_ACTION,
+                                   "reason_code": "operation_outcome_unknown", "safe_next_action": UNKNOWN_ACTION})
+                        return
+                if research:
+                    research.require_active()
+                    research.fail(exc)
+                else:
+                    store.fail_task(conversation_id, task_id, message)
+            except Exception:
+                import logging
+                logging.getLogger(__name__).error("task_failure_state_write_failed task_id=%s", task_id)
+                if research:
+                    self._compensate(store, conversation_id, task_id, dict(
+                        request_id="execution-" + research.attempt_id,
+                        expected_checkpoint_id=turn["research"]["checkpoint_id"],
+                        expected_revision=turn["research"]["revision"]), exc, research.attempt_id)
+                else:
+                    store.execution_disabled.add(conversation_id)
+                    store._diagnose(store._path_for_id(conversation_id), "recovery_write_failed", "任务失败状态保存失败，请检查存储后重启扫描", task_id)
         finally:
-            with self._lock:
-                self._workers.pop(key, None)
+            pass  # The managed wrapper drains children before removing its own registration.
 
     def reopen(self):
         with self._lock:
+            if self._all_workers or self._sync or self._preflights:
+                raise ConversationConflictError("上一生命周期的执行尚未退出")
             self._closed = False
 
     def shutdown(self):
         with self._lock:
             self._closed = True
-            for (_, conversation_id, task_id), (_, store) in list(self._workers.items()):
-                store.fail_task(conversation_id, task_id, "服务停止导致任务中断，请重新提交")
+            entries = [(key, (thread, store)) for thread, (key, store, _) in self._all_workers.items()]
+            entries.extend(self._sync.items())
+            scopes = [scope for _, _, scope in self._all_workers.values()] + list(self._scopes.values())
+            preflights = list(self._preflights.items())
+            scopes.extend(scope for _, scope in preflights)
+            for scope in scopes:
+                scope.stop()
+        # Never join while holding the admission lock needed by worker finally.
+        for (_, conversation_id, task_id), (_, store) in entries:
+            try:
+                store.interrupt_task(conversation_id, task_id, "服务停止导致任务中断")
+            except (ValueError, OSError, KeyError):
+                store.execution_disabled.add(conversation_id)
+                store._diagnose(store._path_for_id(conversation_id) or store._new_path(conversation_id),
+                    "recovery_write_failed", "关闭时保存失败，请检查存储并在下次启动扫描", task_id)
+        for _, (thread, _) in entries:
+            if isinstance(thread, threading.Thread) and thread is not threading.current_thread():
+                thread.join()
+            elif isinstance(thread, threading.Event):
+                thread.wait()
+        for finished, _ in preflights:
+            finished.wait()
 
 
 runtime = ConversationTaskRuntime()

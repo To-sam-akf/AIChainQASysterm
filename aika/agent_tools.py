@@ -581,9 +581,12 @@ def cards_from_semantic_hits(hits: list[SemanticHit], plan: QuestionPlan) -> lis
         EvidenceCard 列表
     """
     del plan
+    from aika.source_metadata import source_metadata
     cards: list[EvidenceCard] = []
     for hit in hits:
         kind = hit.kind if hit.kind in {"rag", "claim", "dossier"} else "rag"
+        metadata = source_metadata(chunk_id=hit.ref_id or hit.doc_id.removeprefix("rag:"),
+            company=hit.company) if kind == "rag" else {}
         base_score = {
             "claim": 52.0,
             "dossier": 55.0,
@@ -610,6 +613,14 @@ def cards_from_semantic_hits(hits: list[SemanticHit], plan: QuestionPlan) -> lis
                 as_of_date=hit.as_of_date,
                 semantic_score=hit.score,
                 semantic_ref_id=hit.ref_id or hit.doc_id,
+                report_id=metadata.get("report_id", ""),
+                chunk_id=(hit.ref_id or hit.doc_id.removeprefix("rag:")) if kind == "rag" else "",
+                source_title=hit.source,
+                source_url=metadata.get("source_url", ""),
+                published_at=metadata.get("published_at", ""),
+                period=metadata.get("period", ""),
+                version=metadata.get("version", ""),
+                fetched_at=metadata.get("fetched_at", ""),
             )
         )
     return cards

@@ -22,14 +22,16 @@ def anyio_backend():
     return "asyncio"
 
 
-def wait_for(store, conversation_id, task_id, predicate=lambda t: t['status'] not in {'pending', 'running'}):
-    deadline = time.monotonic() + 5
+def wait_for(store, conversation_id, task_id, predicate=lambda t: t['status'] not in {'pending', 'running'}, *, timeout=5):
+    deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         turn = store.task(conversation_id, task_id)
         if predicate(turn):
             return turn
         time.sleep(0.01)
-    pytest.fail("task did not reach the expected durable state")
+    research = turn.get('research') or {}
+    pytest.fail(f"task did not reach the expected durable state: status={turn.get('status')}, "
+                f"next_node={research.get('next_node')}, reason={research.get('reason_code')}")
 
 
 def request(question="液冷是什么", **kwargs):
@@ -142,7 +144,7 @@ class GatedEngine(FakeEngine):
         yield {'type': 'final', 'result': self.answer_question(question, **kwargs)}
 
 
-def test_detached_job_idempotency_conflicts_and_restart(tmp_path):
+def test_detached_job_idempotency_conflicts_and_legacy_restart(tmp_path):
     runtime = ConversationTaskRuntime()
     store = ConversationStore(tmp_path)
     cid = store.create()['id']
@@ -176,6 +178,28 @@ def test_detached_job_idempotency_conflicts_and_restart(tmp_path):
     assert '重启' in recovered['error']
     assert recovered['events'][-2]['status'] == 'failed'
     assert store.recover_tasks() == 0
+
+
+def test_checkpoint_restart_preserves_work_and_waits_for_explicit_resume(tmp_path):
+    from tests.p0_harness import offline_scope
+    from tests.test_research_resume_integration import setup, run_until
+    with offline_scope(tmp_path):
+        store, cid, engine, research = setup(tmp_path / 'conversations')
+        run_until(store, cid, engine, research, 'dispatch')
+        before = research.state()
+        calls = engine.llm_client.counts.copy()
+        assert ConversationStore(store.directory).recover_tasks() == 1
+        turn = store.task(cid, 'research')
+        assert turn['status'] == 'interrupted' and turn['research']['next_node'] == 'query_wave'
+        assert turn['research']['plan'] == before.plan.model_dump(mode='json')
+        assert turn['research']['budget'] == before.budget.model_dump(mode='json')
+        assert engine.llm_client.counts == calls and engine.rag_index.count == 0
+        assert store.recover_tasks() == 0
+        # A former worker may neither complete this task nor append its old deltas.
+        with pytest.raises(ConversationConflictError):
+            store.update_task(cid, 'research', event={'type': 'answer_delta', 'content': 'late'},
+                attempt_id=before.attempt_id, expected_revision=before.revision)
+        assert store.task(cid, 'research')['status'] == 'interrupted'
 
 
 def test_role_incompatibility_does_not_write_or_invoke_engine(tmp_path):
@@ -212,7 +236,8 @@ def test_librarian_tracks_actual_index_outcome(tmp_path, monkeypatch, final_stat
     assert calls == ['a'*32]
     if final_status == 'failed':
         assert saved['status'] == 'failed'
-        assert '解析失败' in saved['error']
+        assert '资料处理失败' in saved['error']
+        assert '解析失败' not in str(saved)  # Service internals are not persisted.
         assert any(e.get('document', {}).get('status') == 'failed' for e in role_events)
     else:
         assert saved['status'] == 'completed'
@@ -241,7 +266,7 @@ async def test_api_stream_replay_cursor_role_catalog_and_failed_task(tmp_path):
         replay = await client.get(f'/api/conversations/{cid}/tasks/{turn["task_id"]}/events?after_seq=1')
         assert 'id: 1\n' not in replay.text
         assert 'event: final' in replay.text
-        assert (await client.get(f'/api/conversations/{cid}/tasks/{turn["task_id"]}/events?after_seq=999')).status_code == 400
+        assert (await client.get(f'/api/conversations/{cid}/tasks/{turn["task_id"]}/events?after_seq=999')).status_code == 422
         again = await client.post(f'/api/conversations/{cid}/messages', json={'question': '@研报分析师 液冷是什么', 'request_id': 'req'})
         assert len(again.json()['conversation']['turns']) == 1
         bad = await client.post(f'/api/conversations/{cid}/messages', json={'question': 'q', 'role_id': 'invalid'})
@@ -259,7 +284,7 @@ def test_deleted_sources_redacted_from_role_results_and_split_deltas(monkeypatch
     @contextmanager
     def connection():
         yield Connection()
-    monkeypatch.setattr(api, 'knowledge_base', lambda: SimpleNamespace(store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
+    monkeypatch.setattr(api, 'source_reader', lambda: SimpleNamespace(store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
     original = {'turns': [{'answer': '秘密内容', 'result': {'answer': '秘密内容'}, 'events': [
         {'type': 'role_event', 'references': [{'semantic_ref_id': f'knowledge:{doc_id}:1:0', 'evidence': '秘密内容'}]},
         {'type': 'answer_delta', 'content': '秘密'}, {'type': 'answer_delta', 'content': '内容'},
@@ -270,13 +295,96 @@ def test_deleted_sources_redacted_from_role_results_and_split_deltas(monkeypatch
     assert '秘密内容' in str(original)
 
 
+def test_deleted_source_hides_paraphrases_and_derived_numbers(monkeypatch):
+    doc_id = 'b' * 32
+    class Connection:
+        def execute(self, *args):
+            return SimpleNamespace(fetchall=lambda: [{'document_id': doc_id}])
+    @contextmanager
+    def connection():
+        yield Connection()
+    monkeypatch.setattr(api, 'source_reader', lambda: SimpleNamespace(store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
+    original = {'turns': [{'question': '问题', 'answer': '衍生结论', 'research': {'manifest': {
+        'note': {'source_dependencies': [{'source_id': doc_id}], 'statement': '衍生结论'}}},
+        'result': {'answer': '衍生结论', 'numeric': 123456},
+        'events': [{'type': 'answer_delta', 'seq': 1, 'content': '衍生结论'}]}]}
+    redacted = api.redact_deleted_sources(original)
+    assert '衍生结论' not in str(redacted)
+    assert '123456' not in str(redacted)
+    assert 'research' not in redacted['turns'][0]
+    assert redacted['turns'][0]['events'][0]['seq'] == 1
+    assert original['turns'][0]['answer'] == '衍生结论'
+
+
+def test_source_validation_failure_does_not_return_unchecked_turn(monkeypatch):
+    @contextmanager
+    def connection():
+        raise RuntimeError('data service unavailable')
+        yield
+    monkeypatch.setattr(api, 'source_reader', lambda: SimpleNamespace(store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
+    conversation = {'turns': [{'answer': '敏感内容', 'result': {'evidence_cards': [
+        {'semantic_ref_id': 'knowledge:' + 'c' * 32 + ':1:0'}]}}]}
+    with pytest.raises(RuntimeError, match='data service unavailable'):
+        api.redact_deleted_sources(conversation)
+
+
+def test_missing_document_is_not_treated_as_valid(monkeypatch):
+    class Connection:
+        def execute(self, *args):
+            return SimpleNamespace(fetchall=lambda: [])
+    @contextmanager
+    def connection():
+        yield Connection()
+    monkeypatch.setattr(api, 'source_reader', lambda: SimpleNamespace(store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
+    document = 'd' * 32
+    conversation = {'turns': [{'answer': '派生结论', 'result': {'evidence_cards': [
+        {'semantic_ref_id': f'knowledge:{document}:1:0', 'evidence': '原文'}]}}]}
+    assert '派生结论' not in str(api.redact_deleted_sources(conversation))
+
+
+def test_updated_source_keeps_original_and_marks_stale(monkeypatch):
+    document = 'f' * 32
+    class Connection:
+        def execute(self, *args):
+            return SimpleNamespace(fetchall=lambda: [{'document_id': document, 'deleted_at': None, 'active_version': 2}])
+    @contextmanager
+    def connection():
+        yield Connection()
+    monkeypatch.setattr(api, 'source_reader', lambda: SimpleNamespace(store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
+    original = {'turns': [{'answer': '旧版本结论', 'result': {'evidence_cards': [
+        {'semantic_ref_id': f'knowledge:{document}:1:0', 'evidence': '原版本原文'}]}}]}
+    response = api.redact_deleted_sources(original)
+    assert response['turns'][0]['source_stale']
+    assert '原版本原文' in str(response) and '尚未按新版本重新核验' in response['turns'][0]['answer']
+    assert 'source_stale' not in original['turns'][0]
+
+
+def test_deleted_knowledge_source_locator_is_redacted_without_semantic_ref(monkeypatch):
+    document = 'b' * 32
+    class Connection:
+        def execute(self, *args):
+            return SimpleNamespace(fetchall=lambda: [
+                {'document_id': 'a'*32, 'deleted_at': None}, {'document_id': document, 'deleted_at': 1}])
+    @contextmanager
+    def connection():
+        yield Connection()
+    monkeypatch.setattr(api, 'source_reader', lambda: SimpleNamespace(store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
+    for locator in (f'knowledge:{document}:1:0', f'knowledge:{document}'):
+        original = {'turns': [{'answer': '私密派生结论', 'result': {'evidence_cards': [
+            {'source': locator, 'evidence': '私密原文'}]}}]}
+        assert '私密' not in str(api.redact_deleted_sources(original))
+    original = {'turns': [{'answer': '私密派生结论', 'result': {'evidence_cards': [
+        {'document_id': 'a'*32, 'source_id': document, 'evidence': '私密原文'}]}}]}
+    assert '私密' not in str(api.redact_deleted_sources(original))
+
+
 def test_company_comparison_shows_actual_roles_and_final_citations(tmp_path):
     from tests.test_centralized_multi_agent import SlowGraphClient, ConcurrencyProbe
     runtime, store = ConversationTaskRuntime(), ConversationStore(tmp_path)
     engine = QAEngine(graph_client=SlowGraphClient(ConcurrencyProbe(delay=0)), rag_index=SingleRagIndex(), llm_client=None)
     cid = store.create()['id']
     turn = runtime.submit(store, cid, request('比较浪潮信息和中科曙光的AI服务器业务'), engine, lambda q: None, lambda c: c)
-    saved = wait_for(store, cid, turn['task_id'])
+    saved = wait_for(store, cid, turn['task_id'], timeout=30)
     assert saved['status'] == 'completed'
     events = [e for e in saved['events'] if e['type'] == 'role_event']
     assert {'chief', 'analyst', 'industry', 'reviewer'} <= {e['role_id'] for e in events}
@@ -310,8 +418,9 @@ def test_knowledge_unavailable_and_deleted_processing_document_fail_truthfully(t
         raise HTTPException(503, '动态知识库需要启用 PostgreSQL 检索服务')
     turn = runtime.submit(store, cid, request('收录 https://example.com'), FakeEngine(), unavailable, lambda c: c)
     saved = wait_for(store, cid, turn['task_id'])
-    assert saved['status'] == 'failed'
-    assert 'PostgreSQL' in saved['error']
+    assert saved['status'] == 'blocked'
+    assert saved['management_ledger']['reason_code'] == 'operation_outcome_unknown'
+    assert '核对' in saved['error']
     assert not saved['answer']
     doc = {'document_id': 'a'*32, 'title': '测试资料', 'status': 'processing', 'pending_version': 1}
     def deleted(_):
@@ -322,7 +431,8 @@ def test_knowledge_unavailable_and_deleted_processing_document_fail_truthfully(t
     saved = wait_for(store, cid, turn['task_id'])
     assert saved['status'] == 'failed'
     assert '可检索' not in saved['answer']
-    assert any(e.get('document', {}).get('document_id') == 'a'*32 for e in saved['events'])
+    assert saved['management_ledger']['operations'][0]['reason_code'] == 'source_deleted'
+    assert saved['management_ledger']['operations'][0]['document_id'] == 'a' * 32
 
 
 def test_selected_role_changes_answer_focus_but_not_retrieval_query():

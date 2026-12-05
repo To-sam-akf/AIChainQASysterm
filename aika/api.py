@@ -17,7 +17,9 @@ from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Response, status
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, model_validator
+from aika.research_state import Identifier, Count
+from aika.research_protocol import public_conversation, public_event, last_seq, safe_json, PUBLIC_ARTIFACT_TYPES
 
 from aika.agents.research_agent import ResearchAgent
 from aika.agents.store import AgentTaskNotFoundError, AgentTaskStore, InvalidAgentTaskError
@@ -62,12 +64,27 @@ class ConversationPinRequest(BaseModel):
     pinned: bool
 
 
+class ResearchResumeRequest(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid")
+    request_id: Identifier
+    expected_checkpoint_id: Identifier
+    expected_revision: Count
+
+
 class MessageCreateRequest(BaseModel):
     question: str
     thinking_enabled: bool | None = None
     reasoning_effort: str | None = None
     role_id: str | None = None
     request_id: str | None = None
+    source_task_id: Identifier | None = None
+    artifact_ids: list[Identifier] | None = None
+
+    @model_validator(mode="after")
+    def validate_artifact_selection(self):
+        if (self.source_task_id is None) != (self.artifact_ids is None) or self.artifact_ids == []:
+            raise ValueError("source_task_id 与非空 artifact_ids 必须同时提供")
+        return self
 
 
 class KnowledgeCreateRequest(BaseModel):
@@ -161,7 +178,10 @@ def default_agent_runner() -> str:
 
 @lru_cache(maxsize=1)
 def _cached_conversation_store() -> ConversationStore:
-    return ConversationStore()
+    from aika.research_recovery import local_config_from_env
+    from aika.conversation_store import DEFAULT_CONVERSATION_DIR
+    return ConversationStore(Path(os.getenv("CONVERSATION_DATA_DIR", "").strip() or DEFAULT_CONVERSATION_DIR),
+                             local_config=local_config_from_env)
 
 
 @lru_cache(maxsize=1)
@@ -179,9 +199,19 @@ def _cached_feedback_store() -> FeedbackStore:
     return FeedbackStore(Path(os.getenv("FEEDBACK_DIR", "data/feedback")))
 
 
+_initialized_engines: list[QAEngine] = []
+_initialized_knowledge_bases = []
+
+
 @lru_cache(maxsize=1)
 def _cached_qa_engine() -> QAEngine:
-    return QAEngine.from_env()
+    engine = QAEngine.from_env()
+    _initialized_engines.append(engine)
+    return engine
+
+
+def get_qa_engine_factory():
+    return _cached_qa_engine
 
 
 @lru_cache(maxsize=1)
@@ -220,12 +250,24 @@ def _cached_knowledge_base():
         raise HTTPException(status_code=503, detail="动态知识库需要启用 PostgreSQL 检索服务")
     semantic = engine.semantic_index
     service = KnowledgeBase(engine.retrieval_store, getattr(semantic, "embedding_client", None))
+    _initialized_knowledge_bases.append(service)
+    from aika.task_lifecycle import require_execution_active
+    require_execution_active()
     service.recover()
     return service
 
 
 def knowledge_base():
     return _cached_knowledge_base()
+
+
+def source_reader():
+    """Read-only access; never constructs KnowledgeBase or calls recover()."""
+    from types import SimpleNamespace
+    store = _cached_qa_engine().retrieval_store
+    if store is None:
+        raise HTTPException(status_code=503, detail="来源服务不可用")
+    return SimpleNamespace(store=store)
 
 
 def knowledge_error(exc: Exception) -> HTTPException:
@@ -299,30 +341,52 @@ def knowledge_chat_result(question: str) -> dict[str, Any] | None:
 def redact_deleted_sources(conversation: dict[str, Any]) -> dict[str, Any]:
     """Hide persisted evidence excerpts when their source has been deleted."""
     encoded = json.dumps(conversation, ensure_ascii=False)
-    ids = set(re.findall(r"knowledge:([0-9a-f]{32}):", encoded))
+    ids = set(re.findall(r"knowledge:([0-9a-f]{32})", encoded))
+    dynamic_ids = ids | set(re.findall(r'"(?:document_id|source_id)": "([0-9a-f]{32})"', encoded))
     ids.update(re.findall(r'"(?:document_id|report_id)": "([0-9a-f]{32})"', encoded))
+    ids.update(re.findall(r'"source_id": "([0-9a-f]{32})"', encoded))
     if not ids:
         return conversation
-    service = knowledge_base()
+    service = source_reader()
     with service.store.pool.connection() as c:
-        rows = c.execute("SELECT document_id FROM knowledge_documents WHERE document_id = ANY(%s) AND deleted_at IS NOT NULL", (list(ids),)).fetchall()
-    deleted = {r["document_id"] for r in rows}
-    if not deleted:
-        return conversation
+        rows = c.execute("SELECT document_id, deleted_at, active_version FROM knowledge_documents WHERE document_id = ANY(%s)", (list(ids),)).fetchall()
+    # An absent row cannot prove that a once-referenced source remains valid.
+    # Legacy service adapters which omit the status are likewise unverified.
+    found = {r["document_id"] for r in rows}
+    deleted = (dynamic_ids - found) | {r["document_id"] for r in rows
+                              if "deleted_at" not in r or r["deleted_at"] is not None}
+    active_versions = {row["document_id"]: str(row["active_version"]) for row in rows
+                       if row.get("active_version") is not None and row["document_id"] not in deleted}
     result = copy.deepcopy(conversation)
     for turn in result.get("turns", []):
-        excerpts: set[str] = set()
+        encoded_turn = json.dumps(turn, ensure_ascii=False)
+        versions = set(re.findall(r"knowledge:([0-9a-f]{32}):(\d+)", encoded_turn))
+        def dependency_versions(value):
+            if isinstance(value, list):
+                for item in value:
+                    dependency_versions(item)
+            elif isinstance(value, dict):
+                source_id, version = value.get("source_id"), value.get("version")
+                if source_id in active_versions and version is not None:
+                    versions.add((source_id, str(version)))
+                for item in value.values():
+                    dependency_versions(item)
+        dependency_versions(turn)
+        stale = [{"source_id": doc, "saved_version": version, "active_version": active_versions[doc]}
+                 for doc, version in sorted(versions) if doc in active_versions and version != active_versions[doc]]
+        affected = False
         def scrub(value):
+            nonlocal affected
             if isinstance(value, list):
                 return [scrub(item) for item in value]
             if not isinstance(value, dict):
                 return value
-            ref = str(value.get("semantic_ref_id") or value.get("chunk_id") or "")
-            doc_id = str(value.get("document_id") or value.get("report_id") or "")
-            if doc_id in deleted or any(ref.startswith(f"knowledge:{item}:") for item in deleted):
+            ref = " ".join(str(value.get(key) or "") for key in ("semantic_ref_id", "chunk_id", "source", "source_title", "source_url", "report_id"))
+            doc_ids = {str(value.get(key) or "") for key in ("document_id", "report_id", "source_id")}
+            if doc_ids.intersection(deleted) or any(f"knowledge:{item}" in ref for item in deleted):
+                affected = True
                 for field in ("evidence", "evidence_span", "text", "snippet", "raw_text", "source_data"):
                     if value.get(field):
-                        excerpts.add(str(value[field]))
                         value[field] = "来源已删除"
                 value["source_deleted"] = True
                 value["source"] = "来源已删除"
@@ -330,15 +394,38 @@ def redact_deleted_sources(conversation: dict[str, Any]) -> dict[str, Any]:
         scrubbed = scrub(turn)
         turn.clear()
         turn.update(scrubbed)
-        if excerpts:
+        if affected:
+            # A paraphrase, numeric conclusion, or split delta can leak a deleted
+            # source without containing its verbatim excerpt. Hide the entire
+            # derived turn instead of attempting substring replacement.
+            def hide(value):
+                if isinstance(value, list):
+                    return [hide(item) for item in value]
+                if isinstance(value, dict):
+                    return {key: hide(item) for key, item in value.items()}
+                if isinstance(value, str):
+                    return "[来源已删除]"
+                if isinstance(value, (int, float)) and not isinstance(value, bool):
+                    return None
+                return value
+            turn["answer"] = "[来源已删除，相关研究成果已隐藏]"
+            if turn.get("error"):
+                turn["error"] = "[来源已删除，相关研究成果已隐藏]"
+            if isinstance(turn.get("result"), dict):
+                turn["result"] = hide(turn["result"])
             for event in turn.get("events", []):
-                if event.get("type") == "answer_delta":
-                    event["content"] = "[来源已删除]"
-        for excerpt in sorted(excerpts, key=len, reverse=True):
-            if excerpt:
-                turn["answer"] = str(turn.get("answer") or "").replace(excerpt, "[来源已删除]")
-                if isinstance(turn["result"].get("answer"), str):
-                    turn["result"]["answer"] = turn["result"]["answer"].replace(excerpt, "[来源已删除]")
+                for key in set(event) - {"type", "seq", "role_id", "step_id", "status"}:
+                    event[key] = hide(event[key])
+            # Plan items and manifests can themselves contain derived text.
+            turn.pop("research", None)
+            turn["source_redacted"] = True
+        elif stale:
+            turn["source_stale"] = True
+            turn["source_versions"] = stale
+            warning = "\n\n来源版本提示：部分依据已有新版本；本轮结论保留原资料版本和适用时期，尚未按新版本重新核验。"
+            turn["answer"] = str(turn.get("answer") or "") + warning
+            if isinstance(turn.get("result"), dict):
+                turn["result"]["answer"] = turn["answer"]
     return result
 
 
@@ -387,7 +474,7 @@ def sse_event(event: str, data: dict[str, Any]) -> str:
 
 
 def public_stream_payload(event: dict[str, Any]) -> dict[str, Any]:
-    payload = dict(event)
+    payload = public_event(event, research="revision" in event)
     payload.pop("type", None)
     return payload
 
@@ -673,7 +760,8 @@ async def list_conversations(
     limit: int = Query(50, ge=1, le=200),
     store: ConversationStore = Depends(get_conversation_store),
 ) -> dict[str, Any]:
-    return {"conversations": store.list(limit=limit)}
+    items = store.list(limit=limit)
+    return {"conversations": items, "recovery_diagnostics": list(store.recovery_diagnostics)}
 
 
 @router.get("/knowledge/documents")
@@ -744,7 +832,7 @@ async def get_conversation(
     store: ConversationStore = Depends(get_conversation_store),
 ) -> dict[str, Any]:
     try:
-        return redact_deleted_sources(store.get(conversation_id))
+        return public_conversation(store, store.capture(conversation_id))
     except Exception as exc:
         raise http_error_from_store(exc) from exc
 
@@ -756,7 +844,7 @@ async def update_conversation(
     store: ConversationStore = Depends(get_conversation_store),
 ) -> dict[str, Any]:
     try:
-        return redact_deleted_sources(store.update_title(conversation_id, request.title))
+        return public_conversation(store, store.update_title(conversation_id, request.title))
     except Exception as exc:
         raise http_error_from_store(exc) from exc
 
@@ -777,7 +865,7 @@ async def delete_conversation(
 async def pin_conversation(conversation_id: str, request: ConversationPinRequest,
                            store: ConversationStore = Depends(get_conversation_store)) -> dict[str, Any]:
     try:
-        return redact_deleted_sources(store.update_pinned(conversation_id, request.pinned))
+        return public_conversation(store, store.update_pinned(conversation_id, request.pinned))
     except Exception as exc:
         raise http_error_from_store(exc) from exc
 
@@ -789,7 +877,8 @@ async def list_conversation_roles():
 
 
 def start_conversation_task(conversation_id, request, store, engine):
-    from aika.conversation_tasks import runtime
+    from aika.conversation_tasks import runtime, RecoveryServiceError
+    from aika.research_runtime import SourceUnavailable, SourceDeleted
     if not request.question.strip():
         raise HTTPException(status_code=400, detail="Question cannot be empty")
     if request.reasoning_effort and request.reasoning_effort not in REASONING_EFFORTS:
@@ -799,6 +888,12 @@ def start_conversation_task(conversation_id, request, store, engine):
     payload.update(thinking_enabled=thinking, reasoning_effort=request.reasoning_effort or (default_reasoning_effort() if thinking else ""))
     try:
         return runtime.submit(store, conversation_id, payload, engine, knowledge_chat_result, redact_deleted_sources)
+    except RecoveryServiceError as exc:
+        raise HTTPException(status_code=503, detail=exc.payload) from None
+    except SourceDeleted:
+        raise HTTPException(status_code=404, detail="所选成果来源已删除，未创建后续研究任务") from None
+    except SourceUnavailable as exc:
+        raise HTTPException(status_code=503, detail="来源无法核验，未创建后续研究任务") from exc
     except (ConversationNotFoundError, InvalidConversationError, ConversationConflictError) as exc:
         raise http_error_from_store(exc) from exc
     except ValueError as exc:
@@ -809,16 +904,24 @@ async def conversation_task_events(store, conversation_id, task_id, after_seq=0)
     cursor = after_seq
     heartbeat = 0
     while True:
-        turn = store.task(conversation_id, task_id)
-        if len(turn.get("events", [])) > cursor or turn["status"] not in {"pending", "running"}:
-            conversation = redact_deleted_sources(store.get(conversation_id))
+        captured = store.capture(conversation_id)
+        turn = next(t for t in captured["turns"] if t.get("task_id") == task_id)
+        events = turn.get("events", [])
+        events = events if isinstance(events, list) else []
+        if last_seq(turn) > cursor or turn["status"] not in {"pending", "running"}:
+            conversation = public_conversation(store, captured)
             turn = next(t for t in conversation["turns"] if t.get("task_id") == task_id)
-            for event in turn.get("events", []):
-                if event["seq"] > cursor:
+            if turn.get("source_redacted"):
+                yield sse_event("research_snapshot", {"snapshot": turn["research_snapshot"]})
+                cursor = max(cursor, turn["research_snapshot"]["last_seq"])
+            events = turn.get("events", [])
+            for event in events if isinstance(events, list) else []:
+                if isinstance(event, dict) and type(event.get("seq")) is int and event["seq"] > cursor:
                     cursor = event["seq"]
                     yield f"id: {cursor}\n" + sse_event(event["type"], public_stream_payload(event))
             if turn["status"] not in {"pending", "running"}:
-                yield sse_event("final", {"conversation": conversation, "turn": turn})
+                yield sse_event("research_snapshot", {"snapshot": turn["research_snapshot"]})
+                yield sse_event("final", {"conversation": conversation, "turn": turn, "snapshot": turn["research_snapshot"]})
                 return
         heartbeat += 1
         if heartbeat % 100 == 0:
@@ -831,9 +934,9 @@ async def append_message(conversation_id: str, request: MessageCreateRequest,
                          store: ConversationStore = Depends(get_conversation_store),
                          engine: QAEngine = Depends(get_qa_engine)) -> dict[str, Any]:
     turn = start_conversation_task(conversation_id, request, store, engine)
-    while store.task(conversation_id, turn["task_id"])["status"] in {"pending", "running"}:
+    while store.task_status(conversation_id, store.task(conversation_id, turn["task_id"])) in {"pending", "running"}:
         await asyncio.sleep(0.05)
-    conversation = redact_deleted_sources(store.get(conversation_id))
+    conversation = public_conversation(store, store.capture(conversation_id))
     turn = next(t for t in conversation["turns"] if t.get("task_id") == turn["task_id"])
     return {"conversation": conversation, "turn": turn}
 
@@ -848,16 +951,92 @@ async def append_message_stream(conversation_id: str, request: MessageCreateRequ
 
 
 @router.get("/conversations/{conversation_id}/tasks/{task_id}/events")
-async def resume_conversation_task(conversation_id: str, task_id: str, after_seq: int = Query(0, ge=0),
+async def subscribe_conversation_task_events(conversation_id: Identifier, task_id: Identifier, after_seq: int = Query(0, ge=0),
                                    store: ConversationStore = Depends(get_conversation_store)):
     try:
+        if store.get(conversation_id).get("deletion"):
+            raise ConversationNotFoundError(task_id)
         turn = store.task(conversation_id, task_id)
     except Exception as exc:
         raise http_error_from_store(exc) from exc
-    if after_seq > len(turn.get("events", [])):
-        raise HTTPException(status_code=400, detail="事件游标超出范围")
+    if after_seq > last_seq(turn):
+        raise HTTPException(status_code=422, detail="事件游标超出范围")
     return StreamingResponse(conversation_task_events(store, conversation_id, task_id, after_seq),
                              media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+def task_snapshot(store, conversation_id, task_id):
+    conversation = public_conversation(store, store.capture(conversation_id))
+    turn = next((t for t in conversation["turns"] if t.get("task_id") == task_id), None)
+    if turn is None:
+        raise ConversationNotFoundError(task_id)
+    return turn["research_snapshot"]
+
+
+@router.get("/conversations/{conversation_id}/tasks/{task_id}/research")
+def get_task_research(conversation_id: Identifier, task_id: Identifier,
+                      store: ConversationStore = Depends(get_conversation_store)):
+    try:
+        return task_snapshot(store, conversation_id, task_id)
+    except Exception as exc:
+        raise http_error_from_store(exc) from None
+
+
+@router.get("/conversations/{conversation_id}/tasks/{task_id}/artifacts/{artifact_id}")
+def get_task_artifact(conversation_id: Identifier, task_id: Identifier, artifact_id: str,
+                      store: ConversationStore = Depends(get_conversation_store)):
+    from aika.research_runtime import live_source_status
+    from aika.research_workspace import WorkspaceError
+    source_results = []
+    try:
+        if store.get(conversation_id).get("deletion"):
+            raise ConversationNotFoundError(artifact_id)
+        turn = store.task(conversation_id, task_id)
+        raw = turn.get("research") if isinstance(turn.get("research"), dict) else {}
+        entry = raw.get("manifest", {}).get(artifact_id)
+        if not isinstance(entry, dict) or entry.get("type") not in PUBLIC_ARTIFACT_TYPES:
+            raise ConversationNotFoundError(artifact_id)
+        def checker(source):
+            result = live_source_status(source, retrieval_store=source_reader().store)
+            source_results.append(result)
+            return result
+        content = store.read_research_artifact(conversation_id, task_id, artifact_id, source_status=checker)
+        return {"task_id": task_id, "artifact_id": artifact_id, "content_hash": entry["content_hash"],
+                "type": entry["type"], "content": safe_json(content)}
+    except ConversationNotFoundError:
+        raise HTTPException(status_code=404, detail={"reason_code": "artifact_not_found", "public_message": "成果不存在或不可访问"}) from None
+    except ConversationConflictError as exc:
+        reason = next((code for code in ("source_deleted", "source_stale", "source_unavailable") if code in str(exc)), "checkpoint_invalid")
+        if reason == "source_unavailable" and "stale" in source_results:
+            reason = "source_stale"
+        raise HTTPException(status_code=404 if reason == "source_deleted" else 503 if reason == "source_unavailable" else 409,
+            detail={"reason_code": reason, "public_message": "成果来源已失效或暂时无法核验，请刷新研究状态"}) from None
+    except WorkspaceError:
+        raise HTTPException(status_code=409, detail={"reason_code": "checkpoint_invalid", "public_message": "成果文件损坏或不可读取，原文件已保留"}) from None
+
+
+@router.post("/conversations/{conversation_id}/tasks/{task_id}/resume")
+def continue_research_task(conversation_id: Identifier, task_id: Identifier, request: ResearchResumeRequest,
+                           response: Response, store: ConversationStore = Depends(get_conversation_store),
+                           engine_factory=Depends(get_qa_engine_factory)):
+    from aika.conversation_tasks import runtime, RecoveryServiceError
+    from aika.conversation_store import RecoveryConflict
+    try:
+        payload, response.status_code = runtime.resume(store, conversation_id, task_id,
+            engine_factory=engine_factory, **request.model_dump())
+        return {**payload, "snapshot": task_snapshot(store, conversation_id, task_id)}
+    except RecoveryConflict as exc:
+        raise HTTPException(status_code=409, detail={"public_message": str(exc), "current": exc.current,
+            "snapshot": task_snapshot(store, conversation_id, task_id)}) from None
+    except RecoveryServiceError as exc:
+        if exc.payload.get("failure", {}).get("reason_code") == "resume_disabled":
+            # No source_reader/client construction on a closed admission path.
+            # A normal GET can later obtain a source-checked snapshot; never
+            # return unchecked dynamic evidence in this error response.
+            raise HTTPException(status_code=503, detail=exc.payload) from None
+        raise HTTPException(status_code=503, detail={**exc.payload, "snapshot": task_snapshot(store, conversation_id, task_id)}) from None
+    except (ConversationNotFoundError, ConversationConflictError, InvalidConversationError) as exc:
+        raise http_error_from_store(exc) from None
 
 
 @router.get("/conversations/{conversation_id}/export")
@@ -867,9 +1046,10 @@ async def export_conversation(
     store: ConversationStore = Depends(get_conversation_store),
 ) -> Response:
     try:
-        conversation = redact_deleted_sources(store.get(conversation_id))
+        conversation = public_conversation(store, store.capture(conversation_id))
         filename = f"conversation.{format}"
-        content = conversation_markdown(conversation) if format == "md" else conversation_json(conversation)
+        content = (conversation_markdown(conversation, research_config_fingerprint=store.research_config_fingerprint)
+                   if format == "md" else conversation_json(conversation))
         media_type = "text/markdown; charset=utf-8" if format == "md" else "application/json; charset=utf-8"
     except Exception as exc:
         raise http_error_from_store(exc) from exc
@@ -976,15 +1156,21 @@ async def graph_neighbors(node_id: str, relation_type: str = "", offset: int = Q
 
 @asynccontextmanager
 async def app_lifespan(_: FastAPI):
-    engine = _cached_qa_engine()
     from aika.conversation_tasks import runtime
-    runtime.reopen()
+    await asyncio.to_thread(runtime.shutdown)
     _cached_conversation_store().recover_tasks()
+    runtime.reopen()
     try:
         yield
     finally:
-        runtime.shutdown()
-        engine.close()
+        await asyncio.to_thread(runtime.shutdown)
+        for service in _initialized_knowledge_bases:
+            await asyncio.to_thread(service.shutdown)
+        _initialized_knowledge_bases.clear()
+        _cached_knowledge_base.cache_clear()
+        for engine in _initialized_engines:
+            engine.close()
+        _initialized_engines.clear()
         _cached_qa_engine.cache_clear()
 
 

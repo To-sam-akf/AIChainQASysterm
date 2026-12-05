@@ -52,6 +52,15 @@ class EvidenceCard:
     semantic_ref_id: str = ""
     candidate_ids: list[str] | None = None
     retrieval_agent: str = ""
+    published_at: str = ""
+    period: str = ""
+    source_url: str = ""
+    document_id: str = ""
+    report_id: str = ""
+    chunk_id: str = ""
+    version: str = ""
+    fetched_at: str = ""
+    source_title: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         row = asdict(self)
@@ -258,8 +267,10 @@ def cards_from_graph_records(records: list[dict[str, Any]], plan: QuestionPlan) 
 
 
 def cards_from_rag_hits(hits: list[RagHit], plan: QuestionPlan) -> list[EvidenceCard]:
+    from aika.source_metadata import source_metadata
     cards = []
     for hit in hits:
+        metadata = source_metadata(report_id=hit.report_id, company=hit.company, source_url=hit.source_url)
         score = float(hit.score)
         if hit.source_tier == "1":
             score += 1.0
@@ -288,6 +299,14 @@ def cards_from_rag_hits(hits: list[RagHit], plan: QuestionPlan) -> list[Evidence
                 score=round(score, 4),
                 reason="本地文档检索",
                 semantic_ref_id=hit.chunk_id,
+                report_id=hit.report_id,
+                chunk_id=hit.chunk_id,
+                source_url=hit.source_url or metadata.get("source_url", ""),
+                source_title=hit.source_title,
+                published_at=hit.published_at or metadata.get("published_at", ""),
+                period=hit.period or metadata.get("period", ""),
+                version=metadata.get("version", ""),
+                fetched_at=metadata.get("fetched_at", ""),
             )
         )
     return cards
@@ -477,8 +496,18 @@ def card_identity(card: EvidenceCard) -> tuple[str, str, str, str, str]:
     return (card.kind, card.company, card.source, card.page, re.sub(r"\s+", "", card.evidence))
 
 
-def assign_citation_ids(cards: list[EvidenceCard]) -> list[EvidenceCard]:
-    return [replace(card, citation_id=f"E{index}") for index, card in enumerate(cards, start=1)]
+def assign_citation_ids(cards: list[EvidenceCard], registry: dict[str, str] | None = None) -> list[EvidenceCard]:
+    if registry is None:
+        return [replace(card, citation_id=f"E{index}") for index, card in enumerate(cards, start=1)]
+    from aika.research_context import evidence_uid
+    by_uid = {uid: citation for citation, uid in registry.items()}
+    result = []
+    for card in cards:
+        uid = evidence_uid(card.to_dict())
+        if uid not in by_uid:
+            raise ValueError("Evidence must be registered before assigning citations")
+        result.append(replace(card, citation_id=by_uid[uid]))
+    return result
 
 
 def legacy_evidence_rows(cards: list[EvidenceCard]) -> list[dict[str, Any]]:
