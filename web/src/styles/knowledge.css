@@ -1,0 +1,13 @@
+
+.knowledge-page { overflow: auto; }
+.knowledge-grid { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(300px, 1.4fr); gap: 32px; padding: 20px; }
+.knowledge-grid label { display: block; margin: 10px 0; }
+.knowledge-grid input:not([type=file]), .knowledge-grid textarea, .knowledge-grid select { display: block; width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #cbd5e1; border-radius: 8px; background: white; }
+.knowledge-grid textarea { min-height: 120px; }
+.knowledge-grid button { padding: 8px 12px; cursor: pointer; }
+.knowledge-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #e2e8f0; }
+.knowledge-item button { border: 0; background: transparent; text-align: left; }
+.knowledge-text { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 420px; overflow: auto; }
+@media (max-width: 750px) { .knowledge-grid { grid-template-columns: 1fr; } }
+
+/* Durable research-role events in the conversation. */

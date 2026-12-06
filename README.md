@@ -73,6 +73,13 @@ aika mcp install --host claude-code --scope user --with-skill
 
 重启宿主后，可尝试：`使用 $aika-research 分析液冷产业链，要求保留 citation id。` 示例知识包仅用于功能体验，不代表完整投研覆盖。
 
+## 安装边界
+
+- **轻量 MCP/CLI**：`pip install aika-research-mcp` 安装 `jinja2`、`mcp`、`pydantic` 等核心依赖，使用 SQLite/CSV，不需要 FastAPI、PostgreSQL、Neo4j、模型或 embedding。
+- **完整 Web**：`pip install 'aika-research-mcp[full]'` 增加 FastAPI、uvicorn、psycopg、Neo4j、LangGraph、PDF 解析等依赖，再按 Web 开发版安装前端；PDF 导出单独使用 `[pdf]` extra（Playwright/Chromium）。
+- **开发环境**：`uv sync --frozen --all-extras --dev`；`[project.optional-dependencies].dev` 与 `[dependency-groups].dev` 是同一套兼容入口（pip 与 uv），由打包测试校验保持同步。
+- 数据准备、索引、评测、验收脚本的入口与授权边界见 [scripts/README.md](scripts/README.md)。
+
 ## 运行 Web 开发版
 
 需要 Python 3.11+、[uv](https://docs.astral.sh/uv/)、Node.js 22+ 和 npm。在项目根目录安装依赖：
@@ -88,7 +95,7 @@ cd ..
 
 ```bash
 # 终端 1：后端，使用 CSV 图谱，不调用 LLM 或 PostgreSQL
-QA_DISABLE_POSTGRES=true QA_GRAPH_BACKEND=csv LLM_API_KEY=replace-me \
+QA_MODE=demo QA_GRAPH_BACKEND=csv KG_DATA_DIR=data/curated \
   uv run python main.py api --host 127.0.0.1 --port 8000 --reload
 ```
 
@@ -125,7 +132,15 @@ npm run dev
    npm run dev
    ```
 
-默认使用 CSV 图谱，Neo4j 可作为可选增强。模型和 Embedding 调用可能产生费用。
+`QA_MODE=research`（默认）要求有效的生成模型和所选检索服务；`QA_MODE=demo` 固定 CSV 与确定性回答，不构造真实数据库、LLM 或 embedding 客户端。现有离线 CLI 与 `init.sh offline-api` 使用 demo，无需修改用户 `.env`。配置、状态读取和服务启动不探测研究服务；提交新研究或显式继续时才执行就绪检查，缺少依赖返回明确的 503。模型和 embedding 不发送收费探测请求。
+
+`QA_GRAPH_BACKEND` 默认 `csv`，也可显式选择 `neo4j`；历史 `auto` 需要改为原先实际使用的后端，不能自动判断。Neo4j 空结果仍为空，失败报告服务不可用，不转查 CSV。`KG_DATA_DIR` 缺少文件时报告原因，不再改用另一份资料目录。PostgreSQL 由 `QA_DISABLE_POSTGRES` 控制，未启用的 embedding/Neo4j 不作为研究准入条件；模型和 embedding 的实际调用可能产生费用。
+
+普通研究统一使用 LangGraph。`QA_ENABLE_AGENT=false`、`QA_AGENT_RUNNER=legacy` 和未知选择值均报错；旧 `true/langgraph` 仅作兼容接收。历史对照实验使用其冻结旧版、数据与评分口径在隔离目录复现，不能将新运行器结果沿用旧结论。
+
+正式研究生成失败时保存检索证据及脱敏错误；流式中断保留已保存半稿和未知消费，不显示为核验完成。系统不会在断流后自动补发同步请求；需要重试时，通过“继续研究”核对原预算及重试上限。模板回答仅用于显式 demo；证据不足时的缺口提示、摘录及结论收缩仍保留。
+
+`QA_RESEARCH_RESUME_ENABLED` 仍默认关闭。新任务冻结模式、后端与数据身份（CSV 为两份文件的内容摘要；Neo4j 需明确的 `QA_GRAPH_DATA_VERSION`，其真实版本一致性仍需专门验收）。没有必要身份或不能证明语义等价的旧检查点返回 `config_incompatible`，仍可读取、导出或选择成果另建任务，不改写旧冻结配置。
 
 
 ## 动态知识库
@@ -153,4 +168,6 @@ npm run dev
 - [进度与验收边界](docs/project-tracking/PROGRESS.md)：当前完成情况、验证记录和下一步。
 - [设计决策](docs/project-tracking/DECISIONS.md)：关键选择、原因、代价和未决事项。
 - [接手与恢复流程](docs/project-tracking/AGENTS.md)：如何继续工作、保存与查看检查点。
-- `./docs/project-tracking/init.sh status` 查看状态；`./docs/project-tracking/init.sh check` 执行相关回归和前端构建。实现检查点为 `f466506`，可用 `git show --stat f466506` 查看修改范围。
+- `./docs/project-tracking/init.sh status` 查看状态；`./docs/project-tracking/init.sh check` 执行相关回归和前端构建。当前重构的验证入口、未完成项与真实集成边界见 [HANDOFF](docs/project-tracking/HANDOFF.md)；历史实现检查点 `f466506` 仅用于查看早期修改范围。
+- 测试风险分类：`offline_pytest -m core|offline|fault|eval` 分别运行快速核心、离线集成、进程故障和评测工具用例；浏览器用 `AIKA_WEB_TEST_URL=... ./docs/project-tracking/init.sh e2e`；真实服务用 `pytest -m integration --allow-destructive-postgres`，需显式授权。分类映射集中在 `tests/conftest.py`，未标注模块默认归入 core。
+- `init.sh smoke` 只跑离线 demo 主链路；`init.sh eval-smoke` 是 QA/Agent 小样本诊断（CI 每周/手动 workflow 调用，不作为质量验收）；`init.sh full-fault` 或 `init.sh category fault` 跑完整故障类别。`init.sh check` 在 research/conversation/task_lifecycle/api/qa/agent 等风险路径变更时自动追加完整 fault；CI 与本地共用同一入口。

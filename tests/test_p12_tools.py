@@ -12,6 +12,50 @@ from scripts import verify_p12_integration as tool
 from tests.p0_harness import offline_scope
 
 
+@pytest.mark.parametrize("module", ["scripts.verify_p12_integration", "aika.api"])
+def test_imports_do_not_load_test_dependencies_or_open_services(tmp_path, module):
+    program = '''
+import importlib, importlib.abc, pathlib, socket, sys
+from unittest.mock import patch
+class NoTestImports(importlib.abc.MetaPathFinder):
+    def find_spec(self, fullname, path=None, target=None):
+        if fullname.split('.')[0] in {'tests', 'pytest'}:
+            raise AssertionError('loaded test dependency: ' + fullname)
+sys.meta_path.insert(0, NoTestImports())
+def forbidden(*args, **kwargs):
+    raise AssertionError('import or local backup attempted network access')
+with patch.object(socket.socket, 'connect', forbidden), patch.object(socket, 'create_connection', forbidden):
+    module = importlib.import_module(sys.argv[1])
+    if sys.argv[1] == 'scripts.verify_p12_integration':
+        source = pathlib.Path(sys.argv[2]) / 'source'
+        source.mkdir()
+        (source / 'saved.json').write_text('local saved result')
+        assert module.backup(source, source.parent / 'backup') == module.tree_hashes(source)
+    else:
+        assert not any(name.startswith('scripts.support') for name in sys.modules)
+assert not any(name.split('.')[0] in {'tests', 'pytest'} for name in sys.modules)
+'''
+    result = subprocess.run([sys.executable, "-c", program, module, str(tmp_path)],
+                            cwd=tool.ROOT, capture_output=True, text=True, timeout=30)
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_frozen_code_identity_tracks_acceptance_support_changes(tmp_path):
+    directory = tmp_path / "scripts/support"
+    directory.mkdir(parents=True)
+    observer = directory / "research_observation.py"
+    observer.write_text("original observation helper")
+    files = directory / "acceptance_files.py"
+    files.write_text("original backup helper")
+    before = tool.code_hashes(tmp_path)
+    assert before["scripts/support/research_observation.py"] == tool.sha(observer)
+    assert before["scripts/support/acceptance_files.py"] == tool.sha(files)
+    observer.write_text("changed observation helper")
+    after = tool.code_hashes(tmp_path)
+    assert before != after
+    assert before["scripts/support/acceptance_files.py"] == after["scripts/support/acceptance_files.py"]
+
+
 @pytest.fixture
 def prepared(tmp_path, monkeypatch):
     root = tmp_path / "fixture"
@@ -118,8 +162,8 @@ def test_dedicated_database_guard(url):
 def test_backup_and_restore_preserve_complete_workspace(tmp_path, monkeypatch):
     from aika.conversation_tasks import ConversationTaskRuntime
     from aika.conversation_store import ConversationStore
-    from tests.test_service_recovery import stopped
-    from tests.research_fault_harness import observe, assert_preserved
+    from tests.support.recovery import stopped
+    from scripts.support.research_observation import observe, assert_preserved
     monkeypatch.setenv("QA_RESEARCH_RESUME_ENABLED", "true")
     source, backup, restored = (tmp_path / name for name in ("source", "backup", "restored"))
     with offline_scope(tmp_path):

@@ -105,3 +105,21 @@ def test_skill_doctor_passes_for_project_skill_and_mcp_config(tmp_path: Path) ->
     assert report.exit_code == 0
     assert {check.name: check.status for check in report.checks}["installed_skill"] == aika_skills.STATUS_PASS
     assert {check.name: check.status for check in report.checks}["skill_mcp_config"] == aika_skills.STATUS_PASS
+
+
+def test_install_extras_and_dependency_group_stay_in_sync() -> None:
+    import tomllib
+
+    root = Path(__file__).resolve().parents[1]
+    metadata = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))
+    optional = metadata["project"]["optional-dependencies"]
+    groups = metadata["dependency-groups"]
+    assert optional["dev"] == groups["dev"]
+    dev = optional["dev"]
+    full = optional["full"]
+    assert any(item.startswith("pytest") for item in dev)
+    assert any(item.startswith("httpx") for item in dev)
+    for prefix in ("fastapi", "uvicorn", "langgraph", "psycopg", "playwright"):
+        assert any(item.startswith(prefix) for item in full), prefix
+    assert "playwright>=1.45,<2" in optional["pdf"]
+    assert metadata["project"]["scripts"]["aika"] == "aika.aika_cli:main"

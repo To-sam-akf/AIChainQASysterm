@@ -7,7 +7,6 @@ from dataclasses import dataclass
 from typing import Any
 
 from aika.agents.models import AgentStep, AgentTask
-from aika.agents.qa_agent import QAAgent
 from aika.agents.store import AgentTaskStore, InvalidAgentTaskError
 from aika.agents.tools import ToolRegistry, default_tool_registry
 
@@ -42,7 +41,6 @@ class ResearchAgent:
     ) -> None:
         self.engine = engine
         self.store = store
-        self.qa_agent = QAAgent(engine)
         self.tool_registry = tool_registry or default_tool_registry()
 
     def run(
@@ -60,6 +58,8 @@ class ResearchAgent:
         if not goal:
             raise InvalidAgentTaskError("Agent task goal cannot be empty")
 
+        if hasattr(self.engine, "require_ready"):
+            self.engine.require_ready()
         spec = TASK_SPECS[task_type]
         task = self.store.create_pending(task_type=task_type, goal=goal)
         question = spec.normalizer(goal)
@@ -90,7 +90,7 @@ class ResearchAgent:
         self.store.save(task)
 
         try:
-            result = self.qa_agent.run(
+            result = self.engine.answer_question(
                 question,
                 thinking_enabled=thinking_enabled,
                 reasoning_effort=reasoning_effort,
@@ -135,12 +135,13 @@ class ResearchAgent:
                 final_outputs=final_outputs,
             )
         except Exception as exc:
+            partial = getattr(exc, "partial_result", {})
             steps.append(
                 AgentStep(
                     step=len(steps) + 1,
                     phase="failed",
                     thought="执行投研任务时发生异常。",
-                    action="qa_agent.run",
+                    action="qa_engine.answer_question",
                     observation=str(exc),
                     status="failed",
                 ).to_dict()
@@ -149,7 +150,9 @@ class ResearchAgent:
                 status="failed",
                 steps=steps,
                 tool_calls=tool_calls_from_steps(steps),
-                errors=[str(exc)],
+                evidence_cards=partial.get("evidence_cards", []),
+                diagnostics=partial.get("diagnostics", {}),
+                errors=partial.get("errors", [str(exc)]),
                 final_outputs={
                     "report_markdown": "",
                     "report_title": task.title,
@@ -157,8 +160,8 @@ class ResearchAgent:
                     "task_label": spec.label,
                     "task_schema_type": spec.schema_type,
                     "evidence_gap_count": 0,
-                    "evidence_card_count": 0,
-                    "qa_answer": "",
+                    "evidence_card_count": len(partial.get("evidence_cards", [])),
+                    "qa_answer": partial.get("answer", ""),
                 },
             )
         self.store.save(task)

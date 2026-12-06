@@ -5,6 +5,9 @@ on:
     branches: ["**"]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -12,6 +15,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -24,25 +29,6 @@ jobs:
       - name: Install Python dependencies
         run: UV_CACHE_DIR=/tmp/uv-cache uv sync --frozen --all-extras --dev
 
-      - name: Python tests
-        run: UV_CACHE_DIR=/tmp/uv-cache uv run pytest -q
-
-      - name: Validate task manifest
-        run: UV_CACHE_DIR=/tmp/uv-cache uv run python docs/project-tracking/task_gate.py
-
-      - name: Offline demo smoke
-        env:
-          DATABASE_URL: ""
-          LLM_API_KEY: ""
-          EMBEDDING_MODEL: ""
-        run: UV_CACHE_DIR=/tmp/uv-cache uv run python main.py demo --offline --task-dir /tmp/aiqasys-demo-tasks
-
-      - name: QA smoke evaluation
-        run: UV_CACHE_DIR=/tmp/uv-cache uv run python main.py eval --suite qa --offline --limit 5 --report-dir /tmp/aiqasys-eval --json
-
-      - name: Agent smoke evaluation
-        run: UV_CACHE_DIR=/tmp/uv-cache uv run python main.py eval --suite agent --offline --limit 1 --task-dir /tmp/aiqasys-agent-tasks --json
-
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
@@ -53,8 +39,23 @@ jobs:
       - name: Install frontend dependencies
         run: npm --prefix web ci
 
-      - name: Build frontend
-        run: npm --prefix web run build
+      - name: Resolve diff base
+        id: diff
+        shell: bash
+        run: |
+          base="${{ github.event.pull_request.base.sha || github.event.before }}"
+          if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then
+            base="$(git rev-list --max-parents=0 HEAD)"
+          fi
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+
+      - name: Check (core + necessary fault; full fault on risk paths)
+        env:
+          AIKA_DIFF_BASE: ${{ steps.diff.outputs.base }}
+        run: ./docs/project-tracking/init.sh check
+
+      - name: Lightweight main-chain smoke
+        run: ./docs/project-tracking/init.sh smoke
 
       - name: Validate Docker Compose
         run: docker compose config

@@ -16,7 +16,7 @@ from tests.p0_harness import (
     FIXTURE_DIR, FixtureRagIndex, offline_scope, read_json, run_baseline,
     score_answer, score_evidence, stop_runtime, validate_fixture, wait_for_task,
 )
-from tests.test_conversation_roles import GatedEngine, request
+from tests.support.conversations import GatedEngine, request
 
 
 @pytest.fixture(autouse=True)
@@ -86,7 +86,7 @@ def test_startup_scan_fails_orphans_and_rejects_late_results(tmp_path, status):
 
 
 def test_actual_initial_state_cannot_be_dumped_whole():
-    engine = QAEngine(llm_client=None)
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo", llm_client=None)
     try:
         runner = LangGraphAgentRunner(engine)
         assert runner._graph.checkpointer is None

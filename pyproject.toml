@@ -38,6 +38,8 @@ aika = "aika.aika_cli:main"
 requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
+# pip install '.[full]' / '.[dev]' / '.[pdf]' stay supported; the dev list is kept
+# identical to [dependency-groups].dev and locked by a packaging test.
 [project.optional-dependencies]
 pdf = [
     "playwright>=1.45,<2",
@@ -79,6 +81,7 @@ dev = [
     "uvicorn>=0.30",
 ]
 
+# uv sync --dev uses this group; keep it identical to optional-dependencies.dev.
 [dependency-groups]
 dev = [
     "beautifulsoup4>=4.12",
@@ -124,5 +127,10 @@ include = [
 pythonpath = ["."]
 testpaths = ["tests"]
 markers = [
-    "integration: requires an external service such as PostgreSQL",
+    "integration: explicit real-service or browser opt-in (not part of the default offline gate)",
+    "core: fast deterministic core tests without local services or subprocess fault injection",
+    "offline: offline integration using fake clients, ASGI or local HTTP fixtures",
+    "fault: subprocess, signal, lifecycle and recovery fault tests",
+    "browser: Playwright browser tests requiring AIKA_WEB_TEST_URL and Chrome/Chromium",
+    "eval: evaluation, benchmark, packaging and task-gate tooling tests",
 ]

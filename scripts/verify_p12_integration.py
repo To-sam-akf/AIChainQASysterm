@@ -28,6 +28,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from scripts.support.acceptance_files import backup, sha, tree_hashes, write_new
+
 COMPANIES = {"300308": "中际旭创", "300502": "新易盛", "300394": "天孚通信"}
 STATUS = "离线机制已验证，真实集成待验收"
 QUESTION = ("资料截止2026-05-15，比较中际旭创、新易盛、天孚通信2025年度的产品业务、"
@@ -39,51 +41,10 @@ def stamp():
     return datetime.now(timezone.utc).isoformat()
 
 
-def sha(path):
-    h = hashlib.sha256()
-    with Path(path).open("rb") as stream:
-        for block in iter(lambda: stream.read(1024 * 1024), b""):
-            h.update(block)
-    return h.hexdigest()
-
-
-def write_new(path, value):
-    """Never overwrite prior evidence, including a failed run's evidence."""
-    with Path(path).open("x", encoding="utf-8") as stream:
-        json.dump(value, stream, ensure_ascii=False, indent=2)
-        stream.write("\n")
-        stream.flush()
-        os.fsync(stream.fileno())
-
-
-def tree_hashes(directory):
-    root = Path(directory).resolve()
-    result = {}
-    for path in sorted(root.rglob("*")):
-        if path.is_symlink():
-            raise ValueError("Symlinks are not accepted in an acceptance backup")
-        if path.is_file():
-            result[str(path.relative_to(root))] = sha(path)
-    return result
-
-
-def backup(source, destination):
-    if Path(source).is_symlink() or Path(destination).is_symlink():
-        raise ValueError("Backup roots must not be symlinks")
-    source, destination = Path(source).resolve(), Path(destination).resolve()
-    if not source.is_dir() or destination.is_relative_to(source) or source.is_relative_to(destination):
-        raise ValueError("Use disjoint source and new destination directories")
-    before = tree_hashes(source)
-    shutil.copytree(source, destination)  # existing destination is an error
-    if tree_hashes(source) != before or tree_hashes(destination) != before:
-        raise ValueError("Source changed during copy; keep both copies and stop writers before retrying")
-    return before
-
-
 def code_hashes(root=ROOT):
     paths = [root / "main.py", root / "pyproject.toml", root / "uv.lock",
              root / "web/package-lock.json", root / "scripts/verify_p12_integration.py",
-             root / "tests/research_fault_harness.py"]
+             *sorted((root / "scripts/support").rglob("*.py"))]
     paths += list((root / "aika").rglob("*.py")) + list((root / "web/src").rglob("*.ts*"))
     # Company/keyword lookup still uses repository metadata defaults at runtime.
     paths += list((root / "data/metadata").glob("*.csv"))
@@ -196,7 +157,7 @@ def prepare(output, root=ROOT, *, model_request_limit=48, embedding_request_limi
         "real_integration": "not_run", "usage": "unknown", "cost": "unknown"}
     env = ("# Preparation only. Obtain separate authorization before --real.\n"
            "QA_RESEARCH_RESUME_ENABLED=true\nQA_RESEARCH_WORKSPACE_ENABLED=true\n"
-           "QA_AGENT_RUNNER=langgraph\nQA_ENABLE_AGENT=true\nQA_GRAPH_BACKEND=csv\n"
+           "QA_MODE=research\nQA_GRAPH_BACKEND=csv\n"
            "QA_MULTI_AGENT_MAX_LLM_CALLS=12\nQA_MULTI_AGENT_TASK_TIMEOUT_SECONDS=600\n"
            "QA_AGENT_MAX_STEPS=4\nQA_MULTI_AGENT_MAX_WORKERS=5\n"
            "RAG_TOP_K=6\nSEMANTIC_TOP_K=8\nQA_GRAPH_LIMIT=50\n"
@@ -378,7 +339,7 @@ def serve_real(output, boundary, phase, port):
         KG_DATA_DIR=str(output / "inputs/data/curated"), AGENT_TASK_DIR=str(output / "agent-tasks"),
         EVAL_RUN_DIR=str(output / "eval-runs"), FEEDBACK_DIR=str(output / "feedback"),
         LLM_THINKING_ENABLED="false", LLM_REASONING_EFFORT="low")
-    from aika import api
+    from aika import api, api_deps
     from aika.conversation_store import ConversationStore
     from aika.research_runtime import TaskResearchRuntime
     from unittest.mock import patch
@@ -386,23 +347,30 @@ def serve_real(output, boundary, phase, port):
     # Existing knowledge endpoints must never initialize a management writer.
     def no_management(*args, **kwargs):
         raise RuntimeError("P12 acceptance environment permits research reads only")
-    original_engine = api._cached_qa_engine
+    original_engine = api_deps._cached_qa_engine
     snapshot_checked = False
     snapshot_lock = threading.Lock()
     def checked_engine():
         nonlocal snapshot_checked
         engine = original_engine()
-        if engine.llm_client is None or engine.retrieval_store is None or engine.semantic_index is None:
-            raise RuntimeError("Required real model/retrieval/embedding client missing; no fallback acceptance")
-        with engine.retrieval_store.pool.connection() as connection:
-            if connection.execute("SHOW transaction_read_only").fetchone()["transaction_read_only"] != "on":
-                raise RuntimeError("Dedicated acceptance database must be read only")
-            with snapshot_lock:
-                if not snapshot_checked:
-                    write_new(phase_dir / "report-chunks.json", verify_report_chunks(connection, output))
-                    identity = database_snapshot(connection, output)
-                    write_new(phase_dir / "database-snapshot.json", identity)
-                    snapshot_checked = True
+        if not getattr(engine, "_acceptance_readiness_wrapped", False):
+            original_ready = engine.require_ready
+            def checked_ready():
+                nonlocal snapshot_checked
+                original_ready()
+                if engine.llm_client is None or engine.retrieval_store is None or engine.semantic_index is None:
+                    raise RuntimeError("Required real model/retrieval/embedding client missing; no fallback acceptance")
+                with engine.retrieval_store.pool.connection() as connection:
+                    if connection.execute("SHOW transaction_read_only").fetchone()["transaction_read_only"] != "on":
+                        raise RuntimeError("Dedicated acceptance database must be read only")
+                    with snapshot_lock:
+                        if not snapshot_checked:
+                            write_new(phase_dir / "report-chunks.json", verify_report_chunks(connection, output))
+                            identity = database_snapshot(connection, output)
+                            write_new(phase_dir / "database-snapshot.json", identity)
+                            snapshot_checked = True
+            engine.require_ready = checked_ready
+            engine._acceptance_readiness_wrapped = True
         return engine
     pause = BoundaryPause(phase_dir, boundary)
     paused, release = pause.paused, pause.release
@@ -435,8 +403,8 @@ def serve_real(output, boundary, phase, port):
         "database_snapshot": manifest["database_snapshot"], "limits": manifest["limits"],
         "ledger_baseline": manifest.get("ledger_baseline"), "real_integration": "started; not yet accepted"})
     try:
-        with ledger.intercept(targets), patch.object(api, "_cached_qa_engine", checked_engine), \
-                patch.object(api, "knowledge_base", no_management), \
+        with ledger.intercept(targets), patch.object(api_deps, "_cached_qa_engine", checked_engine), \
+                patch.object(api_deps, "knowledge_base", no_management), \
                 patch.object(TaskResearchRuntime, "complete_query", query), \
                 patch.object(TaskResearchRuntime, "checkpoint_stage", checkpoint):
             # Preserve cache lifecycle hooks expected by the application.
@@ -448,7 +416,7 @@ def serve_real(output, boundary, phase, port):
 
 def observe(output, cid, tid, phase):
     from aika.conversation_store import ConversationStore
-    from tests.research_fault_harness import observe as inspect
+    from scripts.support.research_observation import observe as inspect
     result = inspect(ConversationStore(output / "conversations"), cid, tid)
     write_new(output / f"observation-{phase}.json", result)
     return result

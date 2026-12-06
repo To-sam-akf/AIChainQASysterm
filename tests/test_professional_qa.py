@@ -1,4 +1,5 @@
 import csv
+import pytest
 from pathlib import Path
 
 from aika.curated_graph import build_curated_graph
@@ -131,7 +132,7 @@ def test_csv_backend_filters_noncore_company_answers() -> None:
             {"head_type": "Company", "head_name": "Amazon", "relation": "HAS_PRODUCT", "tail_type": "Product", "tail_name": "AI服务器", "evidence": "Amazon涉及AI服务器。", "source_title": "报告", "page": "1", "source_tier": "2", "section": "主营业务"},
         ],
     )
-    engine = QAEngine(csv_graph=graph, rag_index=None, llm_client=None)
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo", csv_graph=graph, rag_index=None, llm_client=None)
 
     result = engine.answer_question("哪些上市公司涉及AI服务器？")
 
@@ -149,7 +150,7 @@ def test_company_compare_fallback_covers_both_companies() -> None:
             {"head_type": "Company", "head_name": "新易盛", "relation": "HAS_PRODUCT", "tail_type": "Product", "tail_name": "高速光模块", "evidence": "新易盛从高速率光模块研制等方面进行研究开发。", "source_title": "年报", "page": "48", "source_tier": "1", "section": "光模块"},
         ],
     )
-    engine = QAEngine(csv_graph=graph, rag_index=None, llm_client=None)
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo", csv_graph=graph, rag_index=None, llm_client=None)
 
     result = engine.answer_question("中际旭创和新易盛在光模块业务上的差异是什么？")
 
@@ -170,7 +171,7 @@ def test_research_only_evidence_builds_answer_subgraph() -> None:
         ],
         [],
     )
-    engine = QAEngine(research_memory=memory, csv_graph=None, rag_index=None, llm_client=None)
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo", research_memory=memory, csv_graph=None, rag_index=None, llm_client=None)
 
     result = engine.answer_question("Ultra Ethernet 对算力网络有什么意义？")
 
@@ -209,7 +210,7 @@ def test_company_compare_evidence_excludes_unasked_companies() -> None:
         ],
         [],
     )
-    engine = QAEngine(research_memory=memory, csv_graph=None, rag_index=None, llm_client=None)
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo", research_memory=memory, csv_graph=None, rag_index=None, llm_client=None)
 
     result = engine.answer_question("中际旭创和新易盛在光模块业务上的差异是什么？")
     companies = {card.get("company") for card in result["evidence_cards"] if card.get("company")}
@@ -250,7 +251,7 @@ def test_topic_company_keeps_mixed_research_evidence_types() -> None:
         ],
         [],
     )
-    engine = QAEngine(research_memory=memory, csv_graph=None, rag_index=None, llm_client=None)
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo", research_memory=memory, csv_graph=None, rag_index=None, llm_client=None)
 
     result = engine.answer_question("AI服务器产业链有哪些上市公司？")
     claim_types = {card.get("claim_type") for card in result["evidence_cards"]}
@@ -266,7 +267,7 @@ def test_broad_bottleneck_question_limits_research_topics() -> None:
         ],
         [],
     )
-    engine = QAEngine(research_memory=memory, csv_graph=None, rag_index=None, llm_client=None)
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo", research_memory=memory, csv_graph=None, rag_index=None, llm_client=None)
 
     result = engine.answer_question("AI算力产业链当前最大的瓶颈是什么？")
     topics = {card.get("topic") for card in result["evidence_cards"] if card.get("topic")}
@@ -283,7 +284,7 @@ def test_followup_question_uses_conversation_history() -> None:
             {"head_type": "Company", "head_name": "新易盛", "relation": "DISCLOSES_RISK", "tail_type": "Risk", "tail_name": "海外市场波动", "evidence": "新易盛披露海外市场、汇率及客户需求变化风险。", "source_title": "年报", "page": "92", "source_tier": "1", "section": "风险因素"},
         ],
     )
-    engine = QAEngine(csv_graph=graph, rag_index=None, llm_client=None)
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo", csv_graph=graph, rag_index=None, llm_client=None)
 
     result = engine.answer_question(
         "继续说它们的主要风险",
@@ -318,7 +319,7 @@ class StreamingLLMClient(RecordingLLMClient):
     def stream_chat_messages(self, *, messages: list[dict[str, str]], temperature: float = 0.2, **kwargs: object):
         del messages, temperature, kwargs
         yield ChatStreamChunk(content="结论：")
-        yield ChatStreamChunk(content="浪潮信息涉及 AI 服务器。")
+        yield ChatStreamChunk(content="浪潮信息涉及 AI 服务器。", finish_reason="stop")
 
 
 class HistoryCompressionLLMClient:
@@ -373,11 +374,10 @@ def test_llm_compresses_older_history_and_keeps_recent_turns() -> None:
         ],
     )
     client = HistoryCompressionLLMClient()
-    engine = QAEngine(
+    engine = QAEngine(data_version="offline-fixture-v1",
         csv_graph=graph,
         rag_index=None,
         llm_client=client,
-        enable_agent=False,
         history_max_turns=1,
         history_max_chars=1000,
         history_summary_max_chars=300,
@@ -407,7 +407,7 @@ def test_llm_compresses_older_history_and_keeps_recent_turns() -> None:
 
 def test_history_compression_failure_falls_back_to_recent_window() -> None:
     client = HistoryCompressionLLMClient(fail_compression=True)
-    engine = QAEngine(
+    engine = QAEngine(data_version="offline-fixture-v1",
         csv_graph=None,
         rag_index=None,
         llm_client=client,
@@ -442,7 +442,7 @@ def test_centralized_agent_stays_within_llm_budget_on_first_turn() -> None:
             {"head_type": "Company", "head_name": "浪潮信息", "relation": "HAS_PRODUCT", "tail_type": "Product", "tail_name": "AI服务器", "evidence": "浪潮信息布局AI服务器。", "source_title": "报告", "page": "1", "source_tier": "1", "section": "主营业务"},
         ],
     )
-    engine = QAEngine(csv_graph=graph, rag_index=None, llm_client=RecordingLLMClient())
+    engine = QAEngine(data_version="offline-fixture-v1", csv_graph=graph, rag_index=None, llm_client=RecordingLLMClient())
 
     result = engine.answer_question("哪些上市公司涉及AI服务器？")
 
@@ -460,7 +460,7 @@ def test_independent_multiturn_question_skips_contextualizer_llm() -> None:
             {"head_type": "Company", "head_name": "浪潮信息", "relation": "HAS_PRODUCT", "tail_type": "Product", "tail_name": "AI服务器", "evidence": "浪潮信息布局AI服务器。", "source_title": "报告", "page": "1", "source_tier": "1", "section": "主营业务"},
         ],
     )
-    engine = QAEngine(csv_graph=graph, rag_index=None, llm_client=RecordingLLMClient())
+    engine = QAEngine(data_version="offline-fixture-v1", csv_graph=graph, rag_index=None, llm_client=RecordingLLMClient())
 
     result = engine.answer_question(
         "哪些上市公司涉及AI服务器？",
@@ -483,7 +483,7 @@ def test_followup_question_uses_contextualizer_llm_when_needed() -> None:
             {"head_type": "Company", "head_name": "新易盛", "relation": "DISCLOSES_RISK", "tail_type": "Risk", "tail_name": "海外市场波动", "evidence": "新易盛披露海外市场、汇率及客户需求变化风险。", "source_title": "年报", "page": "92", "source_tier": "1", "section": "风险因素"},
         ],
     )
-    engine = QAEngine(csv_graph=graph, rag_index=None, llm_client=RecordingLLMClient())
+    engine = QAEngine(data_version="offline-fixture-v1", csv_graph=graph, rag_index=None, llm_client=RecordingLLMClient())
 
     result = engine.answer_question(
         "继续说它们的主要风险",
@@ -506,7 +506,7 @@ def test_answer_question_stream_emits_progress_deltas_and_final_result() -> None
             {"head_type": "Company", "head_name": "浪潮信息", "relation": "HAS_PRODUCT", "tail_type": "Product", "tail_name": "AI服务器", "evidence": "浪潮信息布局AI服务器。", "source_title": "报告", "page": "1", "source_tier": "1", "section": "主营业务"},
         ],
     )
-    engine = QAEngine(csv_graph=graph, rag_index=None, llm_client=StreamingLLMClient())
+    engine = QAEngine(data_version="offline-fixture-v1", csv_graph=graph, rag_index=None, llm_client=StreamingLLMClient())
 
     events = list(engine.answer_question_stream("哪些上市公司涉及AI服务器？", thinking_enabled=True, reasoning_effort="low"))
 
@@ -534,12 +534,60 @@ def test_empty_model_answer_returns_failure_and_diagnostics() -> None:
     graph = LocalKnowledgeGraph(entities=[], relations=[
         {"head_type": "Company", "head_name": "浪潮信息", "relation": "HAS_PRODUCT", "tail_type": "Product", "tail_name": "AI服务器", "evidence": "浪潮信息布局AI服务器。", "source_title": "报告", "page": "1", "source_tier": "1", "section": "主营业务"},
     ])
-    engine = QAEngine(csv_graph=graph, rag_index=None, llm_client=EmptyAnswerClient())
-    result = list(engine.answer_question_stream("哪些上市公司涉及AI服务器？", thinking_enabled=True))[-1]["result"]
-
-    assert "答案生成失败" in result["answer"]
-    assert any("answer was empty" in error for error in result["errors"])
-    calls = result["diagnostics"]["answer_generation"]
-    assert [call["mode"] for call in calls] == ["stream", "non_stream"]
+    engine = QAEngine(data_version="offline-fixture-v1", csv_graph=graph, rag_index=None, llm_client=EmptyAnswerClient())
+    from aika.generation_policy import GenerationFailure
+    with pytest.raises(GenerationFailure) as caught:
+        list(engine.answer_question_stream("哪些上市公司涉及AI服务器？", thinking_enabled=True))
+    failure = caught.value
+    assert failure.kind == "stream_interrupted"
+    assert failure.partial_result["answer"] == ""
+    assert failure.partial_result["evidence_cards"]
+    calls = failure.partial_result["diagnostics"]["answer_generation"]
+    assert [call["mode"] for call in calls] == ["stream"]
     assert calls[0]["finish_reason"] == "length"
-    assert calls[1]["usage"]["completion_tokens"] == 4096
+    assert calls[0]["error"]
+
+
+@pytest.mark.parametrize("outcome", ["empty", "failure", "timeout"])
+def test_selected_neo4j_never_uses_csv_fallback(monkeypatch, outcome):
+    from aika.agent_tools import AgentTools
+    from aika.cypher_generator import GeneratedCypher
+    import aika.qa_retrieval as module
+    calls = []
+    class Graph:
+        def run_read_query(self, *args, **kwargs):
+            calls.append("neo4j")
+            if outcome == "failure":
+                raise RuntimeError("secret-provider-url-and-key")
+            if outcome == "timeout":
+                raise TimeoutError("secret-provider-url-and-key")
+            return []
+    def fallback(*args, **kwargs):
+        calls.append("csv")
+        raise AssertionError("unselected backend called")
+    monkeypatch.setattr(module, "search_csv_graph", fallback)
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo", graph_client=Graph(), csv_graph=object())
+    plan = heuristic_plan_question("浪潮信息有哪些产品？")
+    rows, call = AgentTools(engine, errors=[], llm_options={}, llm_client=None).query_graph(
+        GeneratedCypher("RETURN 1", {}, "test"), plan)
+    assert calls == ["neo4j"] and not rows
+    expected = {"empty": "empty", "failure": "service_unavailable", "timeout": "timeout"}[outcome]
+    assert call.args["backend"] == "neo4j" and call.args["retrieval_outcome"] == expected
+    assert bool(call.error) == (outcome != "empty")
+    assert "secret" not in call.error
+
+
+def test_unconfigured_and_disabled_retrieval_are_distinct():
+    from aika.agent_tools import AgentTools
+    from aika.cypher_generator import GeneratedCypher
+    from aika.qa_engine import QAEngineStatus
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo", status=QAEngineStatus(False, False, False, graph_backend="neo4j"))
+    tools = AgentTools(engine, errors=[], llm_options={}, llm_client=None)
+    plan = heuristic_plan_question("浪潮信息有哪些产品？")
+    _, graph = tools.query_graph(GeneratedCypher("RETURN 1", {}, "test"), plan)
+    _, rag = tools.search_rag("q", plan)
+    _, research = tools.search_research("q", plan)
+    _, semantic = tools.search_semantic("q", plan)
+    assert graph.args["retrieval_outcome"] == "service_unavailable"
+    for call in (rag, research, semantic):
+        assert call.args["retrieval_outcome"] == "capability_disabled"

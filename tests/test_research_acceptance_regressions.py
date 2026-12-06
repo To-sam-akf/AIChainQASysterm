@@ -8,7 +8,7 @@ from aika.agents.coverage import CoverageReport
 from aika.langgraph_runner import LangGraphAgentRunner
 from aika.qa_engine import QAEngine
 from aika.research_plan import ResearchPlanSession
-from tests.test_research_plan import fixture_plan, cards
+from tests.support.plans import fixture_plan, cards
 from tests.p0_harness import offline_scope
 
 
@@ -18,7 +18,7 @@ def test_review_uses_affordable_targeted_wave_and_prioritizes_uncovered_company(
         plan,task=fixture_plan(max_calls=12)
         session=ResearchPlanSession(plan,task)
         available_cards=[card for card in cards() if card.company!='B公司']
-        engine=QAEngine(rag_index=object(),llm_client=object())
+        engine=QAEngine(data_version="offline-fixture-v1", rag_index=object(),llm_client=object())
         budget=CentralLLMBudget(engine.llm_client,max_calls=12)
         budget._used=used
         coordinator=CentralizedCoordinator(engine,llm_budget=budget,llm_options={})
@@ -43,7 +43,7 @@ def test_review_uses_affordable_targeted_wave_and_prioritizes_uncovered_company(
 
 def test_unverified_report_preserves_check_results_and_safe_next_action(tmp_path, monkeypatch):
     from aika.research_runtime import ReportNotVerified
-    from tests.test_research_resume_integration import setup
+    from tests.support.resume import setup
     monkeypatch.setenv('QA_RESEARCH_RESUME_ENABLED','true')
     with offline_scope(tmp_path):
         store,cid,engine,research=setup(tmp_path/'sessions')
@@ -69,7 +69,7 @@ def test_generic_comparison_keeps_available_accepted_companies_within_limit(tmp_
         candidates=[EvidenceCandidate(key,EvidenceCard(citation_id='',kind='rag',title=key,source='fixture',
             company=company,evidence=company+'的原文业务',score=score),'rag')
             for key,company,score in [('a1','A公司',5),('a2','A公司',4),('b','B公司',3),('c','C公司',2)]]
-        engine=QAEngine(rag_index=object(),llm_client=object(),evidence_top_n=limit)
+        engine=QAEngine(data_version="offline-fixture-v1", rag_index=object(),llm_client=object(),evidence_top_n=limit)
         coordinator=CentralizedCoordinator(engine,llm_budget=CentralLLMBudget(engine.llm_client,max_calls=12),llm_options={})
         coordinator._safe_json=lambda **kwargs:{'cards':[{'candidate_ids':['a1']},{'candidate_ids':['a2']}]}
         monkeypatch.setattr(centralized,'comparison_requirements',lambda _:[])
@@ -89,7 +89,7 @@ def test_generation_context_projects_duplicate_text_but_keeps_provenance_and_sou
     from aika.research_context import ContextBudget
     from aika.research_checkpoint import ResearchUpdates
     from aika.conversation_store import ConversationConflictError
-    from tests.test_research_workspace import query_store,current
+    from tests.support.workspace import query_store,current
     from scripts.verify_p12_integration import tree_hashes
     with offline_scope(tmp_path):
         store,cid,state=query_store(tmp_path/'sessions')
@@ -130,7 +130,7 @@ def test_packing_reuses_only_identical_inline_metadata_and_preserves_json(tmp_pa
     from aika.research_runtime import DurableArtifacts, TaskResearchRuntime, SourceUnavailable
     from aika.research_context import ContextBudget
     from aika.research_checkpoint import ResearchUpdates
-    from tests.test_research_workspace import query_store, current
+    from tests.support.workspace import query_store, current
     with offline_scope(tmp_path):
         store, cid, state = query_store(tmp_path/'sessions')
         artifacts = DurableArtifacts()

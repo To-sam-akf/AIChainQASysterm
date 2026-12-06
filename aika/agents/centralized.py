@@ -12,13 +12,8 @@ from concurrent.futures import Future, ThreadPoolExecutor, wait
 from dataclasses import asdict, dataclass, field, replace
 from typing import Any, Callable
 
-from aika.agent_runner import (
-    AgentRetrievalState,
-    merge_graph_records,
-    merge_rag_hits,
-    merge_research_hits,
-    merge_semantic_hits,
-)
+from aika.agent_state import AgentRetrievalState
+from aika.agent_support import merge_graph_records, merge_rag_hits, merge_research_hits, merge_semantic_hits
 from aika.agent_tools import (
     AgentToolCall,
     AgentTools,
@@ -100,6 +95,9 @@ class AgentResult:
             "error": self.error,
             "degraded": self.degraded,
             "timed_out": self.timed_out,
+            "retrieval_outcomes": [dict(call.args) for call in self.tool_calls if "retrieval_outcome" in call.args],
+            "reason_code": "timeout" if self.timed_out else next(
+                (call.args["retrieval_outcome"] for call in self.tool_calls if call.error and "retrieval_outcome" in call.args), None),
         }
 
 
@@ -333,23 +331,29 @@ class RoleLLMClient:
                     if runtime:
                         runtime.operations.fail(operation, reason_code="operation_outcome_unknown", unknown=True)
                     raise
-                if runtime:
-                    if name == "stream_chat_messages":
-                        def consume():
-                            chunks, finished = [], False
-                            try:
+                if name == "stream_chat_messages":
+                    def consume():
+                        chunks, finished = [], False
+                        try:
+                            with request_role(self._role):
                                 for chunk in result:
-                                    chunks.append(pack_output(chunk))
-                                    finished = finished or bool(getattr(chunk, "finish_reason", ""))
+                                    chunks.append(pack_output(chunk) if runtime else chunk)
                                     yield chunk
+                                    reason = getattr(chunk, "finish_reason", "")
+                                    if reason in {"length", "content_filter"}:
+                                        raise RuntimeError("模型流未确认完整结束")
+                                    finished = finished or reason in {"stop", "[DONE]"}
                                 if not finished:
                                     raise RuntimeError("模型流未确认完整结束")
-                            except BaseException:
+                        except BaseException:
+                            if runtime:
                                 runtime.operations.fail(operation, reason_code="operation_outcome_unknown", unknown=True)
-                                raise
-                            else:
+                            raise
+                        else:
+                            if runtime:
                                 runtime.operations.succeed(operation, {"chunks": chunks})
-                        return consume()
+                    return consume()
+                if runtime:
                     runtime.operations.succeed(operation, pack_output(result))
                 return result
 
@@ -1028,7 +1032,7 @@ class CentralizedCoordinator:
         retrieval_query = (
             query
             if assignment.agent_type == "graph" or assignment.target_gap_key
-            else self.engine._hyde_retrieval_query(query, hyde_query)
+            else self.engine.hyde_retrieval_query(query, hyde_query)
         )
         tools = AgentTools(
             self.engine,
@@ -1072,7 +1076,8 @@ class CentralizedCoordinator:
                 tool_calls.append(call)
             elif assignment.agent_type == "graphrag":
                 call_started = time.perf_counter()
-                output = retrieve_graphrag(
+                from aika.retrieval_errors import retrieve
+                output = retrieve("postgres_research", lambda: retrieve_graphrag(
                     question=retrieval_query,
                     plan=scoped_plan,
                     research_memory=getattr(self.engine, "research_memory", None),
@@ -1080,11 +1085,12 @@ class CentralizedCoordinator:
                     global_top_k=int(getattr(self.engine, "global_dossier_top_k", 3)),
                     local_top_k=int(getattr(self.engine, "local_claim_top_k", 12)),
                     path_top_k=int(getattr(self.engine, "graph_path_top_k", 6)),
-                )
+                ))
                 tool_calls.append(
                     AgentToolCall(
                         tool="graphrag_retrieve",
-                        args={"question": retrieval_query[:160], "answer_type": scoped_plan.answer_type},
+                        args={"question": retrieval_query[:160], "answer_type": scoped_plan.answer_type,
+                              "backend": "postgres_research", "retrieval_outcome": "success" if output.global_hits or output.local_hits else "empty"},
                         result_count=len(output.global_hits) + len(output.local_hits),
                         elapsed_ms=round((time.perf_counter() - call_started) * 1000, 2),
                     )
@@ -1093,6 +1099,10 @@ class CentralizedCoordinator:
                 raise ValueError(f"unsupported query agent: {assignment.agent_type}")
         except Exception as exc:
             local_errors.append(str(exc))
+            from aika.retrieval_errors import RetrievalFailure
+            if isinstance(exc, RetrievalFailure):
+                tool_calls.append(AgentToolCall(tool="graphrag_retrieve", args={
+                    "backend": exc.backend, "retrieval_outcome": exc.reason_code}, error=str(exc)))
         error = "; ".join(error for error in local_errors if error)
         if self.llm_budget.research_runtime:
             # Provider exceptions can include endpoints, credentials or response bodies.

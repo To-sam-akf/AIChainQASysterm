@@ -1,20 +1,23 @@
 # AIKA 架构现状
 
-主体入口说明起于 2026-11-28 静态检查，后续 P2～P12 更新至 2026-12-05；当前工作树包含未提交的用户改动。真实模型与 PostgreSQL 的限定验收范围见下文及 HANDOFF，不能据此视为完整浏览器多服务链路已经验收。
+主体入口说明起于 2026-11-28 静态检查，P2～P12 更新至 2026-12-05，p13～p19 的 API/QA/成果/MCP/前端/脚本边界更新至 2026-12-06；当前工作树包含未提交的用户改动。真实模型与 PostgreSQL 的限定验收范围见下文及 HANDOFF，不能据此视为完整浏览器多服务链路已经验收。
 
 ## 入口和职责
 
-- `main.py` → `aika.cli`：本地 API、Web、独立研究 Agent、demo 和评测入口。React/Vite 在 `web/src`，通过 `/api` 访问 `aika.api` FastAPI 路由。
+- `main.py` → `aika.cli`：本地 API、Web、独立研究 Agent、demo 和评测入口。React/Vite 在 `web/src`，通过 `/api` 访问 `aika.api` 装配的 FastAPI 路由；领域路由位于 `aika/api_routes/`。
 - API 中的 `ConversationStore` 和 `conversation_tasks` 管理会话、后台任务、角色事件和 SSE 重放；知识管理意图经 `knowledge_base`，其他问题经 `QAEngine`。任务状态和事件持久化到 `data/conversations`；当前设计为单用户、单后端进程。
-- `QAEngine` 根据配置选择 Agent 或固定 workflow。Agent 默认使用 `agents/qa_agent.py` 和 `langgraph_runner.py`，后者的集中协调器 `agents/centralized.py` 调度检索工作；`agent_runner.py` 是可选 legacy 路径。关闭 Agent 的 workflow 仍有答案核验，不能当成关闭核验的消融。
+- `QAEngine` 的普通同步/流式请求统一通过 `agents/qa_agent.py` 进入 `LangGraphAgentRunner`，集中协调器调度检索。`agent_state.py` 唯一定义共享 DTO，`agent_support.py` 提供共享规划、结果组装和合并；`agent_runner.py` 仅保留兼容重导出，legacy/fixed workflow 执行逻辑已退役。独立任务调用 QAEngine 公共入口。
+- `qa_config.py` 集中解析模式、选择与能力配置，`qa_services.py` 分离本地装配和研究准入。`QA_MODE=research|demo` 默认 research，离线 CLI 显式 demo；启动/状态读取不构造研究客户端，必要服务在新任务或显式继续时装配并执行只读就绪检查。历史来源核验通过独立数据库 reader，不构造生成或 embedding 模型。
 - CLI 的 `agents/research_agent.py` 是另一条独立研究任务路径，组织研究结果和报告；不应与会话 QA 的角色展示视为同一执行器。
 - `aika/aika_mcp/server.py` 注册 MCP 工具，`aika/aika_mcp/tools.py` 通过 `aika_core` 的 SQLite/CSV 等后端提供证据、公司和图谱研究能力；`aika/aika_cli.py` 提供安装、索引等公开 CLI。它不是 Web 请求的必经代理。Skill 在 `skills/aika-research`，打包配置包含示例知识包和 Skill。
 
+测试公共假模型、检索器、会话/检查点构造器及进程观察辅助归入 `tests/support/`，测试模块不再互相导入工具；原故障子进程仍以测试模块的 `-m` 入口执行。通用观察、哈希与完整目录备份归入 `scripts/support/`，由测试和验收脚本共同引用，不依赖 pytest 或假模型。普通业务导入不加载开发工具；验收工具仅显式 `--offline` 时启动 pytest，真实准备/观察/备份路径不导入测试。新准备包冻结全部 `scripts/support/*.py`，历史清单和结果不改写。
+
 ## 问答、检索和核验
 
-会话消息 → API 创建/恢复任务 → 角色上下文 → `QAEngine` → 规划及上下文处理 → 图谱、原文 RAG、结构化研究和语义检索工具 → 证据排序及必要时补检 → 生成答案 → `agents/verification.py` 核对答案与引用，必要时修订或收缩到证据摘录 → 保存事件并推送 SSE。LangGraph 中包含对应的检索和 `verify_answer` 节点，工具封装见 `agent_tools.py`；具体分支随配置及数据可用性变化。图谱可使用 CSV 或 Neo4j；PostgreSQL 检索实现位于 `postgres_retrieval.py`，语义检索依赖 embedding 配置。离线 CSV 演示不证明 PostgreSQL、模型或语义检索有效。
+会话消息 → API 创建/恢复任务 → 角色上下文 → `QAEngine` → 规划及上下文处理 → 图谱、原文 RAG、结构化研究和语义检索工具 → 证据排序及必要时补检 → 生成答案 → `agents/verification.py` 核对答案与引用，必要时修订或收缩到证据摘录 → 保存事件并推送 SSE。LangGraph 中包含对应的检索和 `verify_answer` 节点，工具封装见 `agent_tools.py`；具体分支随配置及数据可用性变化。图谱由配置明确选择 CSV 或 Neo4j，空结果与故障不触发后端或数据目录切换；PostgreSQL 检索实现位于 `postgres_retrieval.py`，语义检索依赖 embedding 配置。离线 CSV 演示不证明 PostgreSQL、模型或语义检索有效。
 
-动态资料在 `knowledge_base.py` 管理接收、处理、索引、重试和删除；正文及检索块使用 PostgreSQL，关键词与语义状态分开。会话存储、资料删除和历史引用脱敏逻辑分别见 `conversation_store.py`、`knowledge_base.py`、`api.py`。数据导入/迁移由 README 中显式脚本操作，Harness 不自动执行。默认研究数据路径为 `data/curated/`（`aika/aika_core/data_paths.py`）；该目录所需私有资料的完整性应在集成环境另行确认。
+动态资料在 `knowledge_base.py` 管理接收、处理、索引、重试和删除；正文及检索块使用 PostgreSQL，关键词与语义状态分开。会话存储、资料删除和历史引用脱敏逻辑分别见 `conversation_store.py`、`knowledge_base.py`、`api_projection.py`。数据导入/迁移由 README 中显式脚本操作，Harness 不自动执行。默认研究数据路径为 `data/curated/`（`aika/aika_core/data_paths.py`）；该目录所需私有资料的完整性应在集成环境另行确认。
 
 ## 当前恢复与发布行为
 
@@ -34,7 +37,7 @@
 
 2026-12-02 新增 [P2 共同研究状态](research-state.md)：会话 turn 可选 research，通过严格版本化模型表达计划、成果索引、执行分支及累计预算。新格式提交校验 attempt/revision，重启扫描只置 interrupted，显式恢复方法目前只转换状态；不兼容状态只读。正常消息路径尚未自动创建 research，旧任务仍按原失败/重新提交规则；尚无可重建的图执行检查点、恢复 worker 或 HTTP resume 接口。独立研究 JSONL 不是该状态的权威存储。
 
-真实角色事件对应实际执行，先保存再发送；重启遗留任务不自动重放。旧执行器及固定 workflow 仍由配置显式可达，不能仅凭名称认定废弃。`graphrag.py`、历史数据准备脚本及旧评测路径是否应退役尚未完成逐一调用审计，不应删除。实验评估、离线 smoke 和线上真实服务是不同验证层；证据质量与人工复核限制见 `QUALITY.md` 和量化评估指南。
+真实角色事件对应实际执行，先保存再发送；重启遗留任务不自动重放。旧执行器及固定 workflow 已从普通入口退役，外部退役选择明确报错；历史复现使用冻结版本和隔离目录。`graphrag.py`、历史数据准备脚本及旧评测路径是否应退役尚未完成逐一调用审计，不应删除。实验评估、离线 smoke 和线上真实服务是不同验证层；证据质量与人工复核限制见 `QUALITY.md` 和量化评估指南。
 
 2026-12-02 P3 已增加 `research_workspace` 的不可变哈希对象与 `research_checkpoint` 的编码/增量校验。会话 JSON 仍是唯一进度权威，对象先落盘、同锁 CAS 合并状态/账本/事件，再原子替换会话；文件字节完整性纳入恢复只读判断。工作区随会话长期保留，显式删除先标记再清理，失败可见且需显式重试。阶段 DTO、运行器接入及恢复 worker/API 仍未实现；详见 [状态与存储合同](research-state.md#p3成果字节与原子检查点2026-12-02)。
 
@@ -65,3 +68,59 @@ ExecutionLifecycle 纳管会话线程、图流式线程、查询池、恢复预�
 2026-12-04 P9/P10 增加统一公开研究协议与 Web 工作区。`research_protocol` 投影安全快照、manifest 与增量事件；存储原子提交同步追加 research_state/plan_updated/workspace_updated，跨 attempt 的 seq 不重置。GET 只读订阅/快照/成果，POST resume 沿用 P8 领取机制并返回公开 snapshot。来源检查与知识库恢复解耦，按成果依赖闭包过滤，不因历史失效来源禁用独立成果。同步消息、SSE 和导出共用投影；公开 DTO 不暴露图分片、操作输出或客户端配置。
 
 Web 由 `researchEvents` reducer 处理 task+seq 去重、revision 缺口、generation_id 与旧快照防护；先快照后订阅，订阅持续到 final。消息显示摘要/继续入口，现有 Inspector 的“投研”页展示计划与按需成果，选择成果附到输入框并另建任务。角色协作继续只呈现真实执行，不能替代计划进度。协议与验证边界见 [状态合同](research-state.md#p9p10公开协议与-web-工作区2026-12-04)。
+
+## p7～p10 配置与兼容边界（2026-12-06）
+
+- schema v3 / runner v2 / codec v1 与 DTO wire tags 保持；新任务冻结 mode、graph_backend、data_version。CSV 身份由 entities/relations 内容计算；公开构造器直接注入客户端时，必须显式提供稳定 data_version 才能恢复，默认空身份不能恢复。Neo4j 缺数据版本时也只允许读取/导出和新研究。
+- p6→p7 的等价检查点已在隔离副本继续；p9/p10 后缺少必要模式/后端/数据身份的旧检查点拒绝继续。旧状态不补字段、不重写指纹；兼容代码可在关闭恢复时读取/导出完整目录副本。
+- 检索统一记录 success/empty/capability_disabled/timeout/service_unavailable；真实后端进入工具参数、协调器诊断与结果缺口。运行中局部检索失败可保留其他有效证据形成 partial；正式研究缺少必需服务在准入时阻断。公开 GraphRAG 工具与中央协调器使用相同脱敏错误边界。
+- `/api/status` 的 runtime 区分 disabled/not_checked/ready/unavailable，不声称模型已在线探测。图谱统计明确标记 graph_source，Neo4j-only 不依赖 CSV 统计；图谱浏览接口仍是显式 CSV 视图，不作为 Neo4j 研究检索结果。
+- 本次不包含 p11 的生成/流式失败策略改写，也不包含真实服务验收。
+
+## p11 生成失败策略（2026-12-06）
+
+正式研究的同步与流式生成共用 generation_policy 失败入口，GenerationFailure 携带脱敏真实错误及已检索证据。只有显式 demo 使用专业回答模板；无证据、指标缺口及核验失败后的证据摘录/收缩结论仍是业务行为。生成失败不执行最终核验或发布；半流保存 incomplete draft 和已提交增量，未知消费不退还。新请求仅由显式继续经原操作身份、预算预占及重试上限执行，不在断流后补调同步。缺流式能力可在请求前选择同步传输。
+
+预算代理下 OpenAI 客户端每次只允许一个物理请求，流式 stop/[DONE] 才确认完整，EOF/length/content_filter 不完整。schema v3/runner v2/codec v1 保持，generation_failed 是新增公开失败原因；旧版恢复历史枚举不保证读取新原因，回滚须隔离副本并保留兼容版本读取/导出。独立 JSONL 任务保存失败证据及诊断，不新增继续能力。
+
+## p12 QA 能力归属（2026-12-06）
+
+QAEngine 保留构造、服务就绪、关闭和公开问答入口；qa_context 管历史压缩与追问，qa_retrieval 管 HYDE、查询和所选后端适配，qa_generation 管提示构建与同步/流式生成，qa_answer_graph 管答案子图和证据关系转换。能力函数显式接收配置、任务模型代理和检索客户端，不接收整个引擎、不缓存客户端，不反向导入 QAEngine 或编排入口。内部消费者通过非私有能力方法或所属模块调用；旧私有方法及旧辅助函数路径保留兼容转发/重导出，只有一份实现。
+
+LangGraph 仍拥有流程与角色编排；研究运行时仍拥有预算、操作身份、状态提交和恢复。p11失败策略及所有提示/检索算法保持。HydeQuery 唯一定义移至 qa_retrieval，旧路径重导出相同类型，codec继续按原类型名编解码，不改schema/runner/codec或历史对象。新增基线记录纳入四个模块的源码摘要，历史哈希清单不改写。独立研究任务仍通过公共问答入口执行，不直接绕入能力模块。
+
+
+## p13 API 路由归属（2026-12-06）
+
+HTTP 层按领域拆分：`aika/api.py` 只负责应用装配（lifespan、create_app、异常处理、聚合 router 与兼容重导出）；会话/研究、知识库、图谱、独立任务、开发评测及研究 claim 路由分别在 `aika/api_routes/` 的 conversations/knowledge/graph/agent_tasks/evaluation/research/system 模块。公共依赖、客户端工厂、初始化注册表和错误映射集中在 `aika/api_deps.py`，公开投影（来源脱敏与 Agent 导出 Markdown）在 `aika/api_projection.py`，SSE 序列化/订阅在 `aika/api_streaming.py`，聊天式资料管理命令在 `aika/api_knowledge.py`。
+
+路由模块只依赖上述共享模块、不互相导入；`api_deps` 是客户端缓存的唯一所有者，保持懒初始化。lifespan 仍由 `api.py` 拥有并保持原释放顺序（runtime.shutdown → 知识库 shutdown → 引擎 close → 来源检索 store close，并清理对应 lru_cache）；测试与验收脚本以 `api_deps`/`api_projection`/`api_streaming` 为规范补丁点。`aika.api` 保留 app/router/依赖/请求模型/处理函数的兼容重导出，HTTP 路径、方法、请求模型、状态码、错误映射、脱敏和 SSE 语义不变。
+
+
+## p14 任务执行与成果构建归属（2026-12-06）
+
+成果构建的确定性实现位于 `aika/research_outputs.py`，为 Web QA、LangGraph runner 支持代码和 Core/CSV 后端共用的唯一入口；它只从已选证据生成 report/table/checklist/gaps/coverage，不执行任务、不写持久状态、不声称会话恢复。任务执行仍由 `aika/agents/research_agent.py` 的 ResearchAgent 负责，独立任务继续使用自己的 JSONL 任务存储，不复用会话检查点或恢复资格。`aika/research_agent.py` 仅保留薄兼容重导出，供外部旧导入路径过渡，不是第二实现。
+
+`aika.report` 仍是 report spec 与渲染的共享入口；Core CSV 后端复用 `build_research_outputs`，SQLite 后端按其自身证据结构直接使用 report spec。MCP/Core 导入边界保持轻量：不因成果构建导入 Web API、QAEngine、PostgreSQL 检索或模型客户端；该边界由子进程导入测试锁定。
+
+
+## p15 Web 会话与订阅控制器（2026-12-06）
+
+前端研究状态集中到 `web/src/hooks/useResearchWorkspace.ts`：会话列表/加载/切换、任务事件订阅、显式继续、成果选择、追问提交、`request_id` 与恢复请求身份均由该 hook 持有；`App.tsx` 只保留展示与页面编排状态。事件合并仍只由 `researchEvents.ts` 完成，`researchEvents` reducer 的 revision/last_seq/generation 防护不随组件搬迁改变。刷新/切换只读取，订阅在任务 `final` 或会话切换时取消，迟到响应按 navigation epoch 与当前会话 ID 丢弃。
+
+
+## p16 前端展示与样式归属（2026-12-06）
+
+`App.tsx` 只负责页面组合、路由级视图、Claim 修正状态和懒加载入口；展示组件位于 `web/src/components/`：Sidebar、ChatView、DetailDrawer、ResearchOutputs、VerificationPanel、EvidenceCards、OverviewView、GraphCanvas、GeometricBackdrop。跨区域格式化在 `markdown.tsx`、`conversationDisplay.ts`、`labels.ts`，`View`/`DetailTab` 等公共类型在 `types.ts`。既有 ResearchWorkspace、RoleWorkspace、Inspector 继续独立维护。
+
+`styles.css` 作为有序聚合入口导入 `styles/base|sidebar|layout|chat|detail|graph|overview|toast|responsive|knowledge|roles|research|history.css`；规则按原文件顺序迁移，拼接字节校验一致，未复制或改变级联顺序。`GraphExplorer` 及其独立样式仍按原有懒加载方式工作，未引入新的 UI、状态或图谱库。
+
+
+## p19 开发脚本与安装边界（2026-12-06）
+
+`scripts/README.md` 是开发工具的入口索引：数据准备/索引、评测诊断、证据审校/成果、验收支持分别列出脚本与授权边界；脚本仍为显式工具，不被服务启动、`init.sh` 或 pytest 自动执行，`scripts/migrate_postgres.py` 提供不触发迁移的 `--help`。安装分为轻量 MCP/CLI（`jinja2`/`mcp`/`pydantic` + SQLite/CSV）、完整 Web（`[full]`）、开发（`uv sync --frozen --all-extras --dev`）与可选 PDF（`[pdf]`）；`[project.optional-dependencies].dev` 与 `[dependency-groups].dev` 是同一套 pip/uv 兼容入口，由打包测试校验同步。控制台入口保持 `aika = aika.aika_cli:main`。
+
+
+## 重构收尾（2026-12-06）
+
+p1～p19 的结构重构完成：调用边界与测试支持、运行器/生成/恢复策略、QAEngine 能力模块、API 领域路由与依赖、研究任务与成果构建、前端控制器与展示组件、测试风险分类、smoke/check/CI、脚本与安装边界均已有明确归属。p20 完成离线跨模块、浏览器假服务、备份恢复与独立风险审查；真实模型/embedding/PostgreSQL/Neo4j/部署链路未获授权，保持待验证。已知 S1（持久预留与非 OpenAICompatibleClient 代理的重试边界）和 S2（来源全部失效后的恢复投影）为后续核心行为修复项，不在本轮结构搬迁中修改。

@@ -15,8 +15,8 @@ from aika.research_context import ContextBudget, evidence_uid
 from aika.research_runtime import selected_artifacts
 from aika.research_runtime import DurableArtifacts, TaskResearchRuntime, source_dependencies
 from tests.p0_harness import run_baseline
-from tests.test_conversation_roles import request, wait_for
-from tests.test_centralized_multi_agent import SingleRagIndex, StructuredMultiAgentLLM
+from tests.support.conversations import request, wait_for
+from tests.support.centralized import SingleRagIndex, StructuredMultiAgentLLM
 
 
 def test_real_task_persists_five_artifacts_and_restores_registry(tmp_path):
@@ -47,7 +47,7 @@ def test_real_task_persists_five_artifacts_and_restores_registry(tmp_path):
 
 def test_selected_followup_creates_new_task_and_preserves_parent(tmp_path):
     runtime, store = ConversationTaskRuntime(), ConversationStore(tmp_path)
-    engine = QAEngine(rag_index=SingleRagIndex(), llm_client=StructuredMultiAgentLLM())
+    engine = QAEngine(data_version="offline-fixture-v1", rag_index=SingleRagIndex(), llm_client=StructuredMultiAgentLLM())
     cid = store.create()["id"]
     first = runtime.submit(store, cid, request("浪潮信息有哪些AI服务器业务？"), engine, lambda _: None, lambda c: c)
     parent = wait_for(store, cid, first["task_id"], timeout=30)
@@ -74,7 +74,7 @@ def test_selected_followup_creates_new_task_and_preserves_parent(tmp_path):
 
 def test_context_exhaustion_stops_calls_and_preserves_reason(tmp_path):
     model = StructuredMultiAgentLLM()
-    engine = QAEngine(rag_index=SingleRagIndex(), llm_client=model,
+    engine = QAEngine(data_version="offline-fixture-v1", rag_index=SingleRagIndex(), llm_client=model,
                       research_context_budget=ContextBudget(200, 20, 20, 20))
     store = ConversationStore(tmp_path)
     cid = store.create()["id"]
@@ -86,7 +86,7 @@ def test_context_exhaustion_stops_calls_and_preserves_reason(tmp_path):
 
 
 def test_nested_query_dependency_blocks_deleted_cached_excerpt(tmp_path):
-    from tests.test_research_workspace import query_store
+    from tests.support.workspace import query_store
     from aika.research_checkpoint import ResearchUpdates
     from aika.conversation_store import ConversationConflictError
     store, cid, state = query_store(tmp_path)
@@ -116,7 +116,7 @@ def test_knowledge_source_locators_keep_dependencies_in_each_supported_field():
 
 
 def test_derived_candidates_cannot_become_original_evidence(tmp_path):
-    from tests.test_research_workspace import query_store
+    from tests.support.workspace import query_store
     from aika.research_plan import ResearchPlanSession
     from aika.question_planner import heuristic_plan_question
     from aika.agents.planner import TaskPlanner
@@ -143,7 +143,7 @@ def test_generic_originals_are_registered_and_unrelated_companies_excluded(tmp_p
             return [hit, replace(hit, chunk_id="generic", company="", text="光模块是光通信器件。"),
                     replace(hit, chunk_id="unrelated", company="英维克", text="英维克生产液冷设备。")]
     runtime, store = ConversationTaskRuntime(), ConversationStore(tmp_path)
-    engine = QAEngine(rag_index=Index(), llm_client=StructuredMultiAgentLLM())
+    engine = QAEngine(data_version="offline-fixture-v1", rag_index=Index(), llm_client=StructuredMultiAgentLLM())
     cid = store.create()["id"]
     turn = runtime.submit(store, cid, request("浪潮信息有哪些AI服务器业务？"), engine, lambda _:None, lambda c:c)
     saved = wait_for(store, cid, turn["task_id"])
@@ -163,7 +163,7 @@ def test_shutdown_retains_workspace_and_rejects_late_worker(tmp_path):
             return super().search(*args, **kwargs)
     runtime, store = ConversationTaskRuntime(), ConversationStore(tmp_path)
     cid = store.create()["id"]
-    engine = QAEngine(rag_index=Index(), llm_client=None)
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo", rag_index=Index(), llm_client=None)
     turn = runtime.submit(store, cid, request("浪潮信息有哪些AI服务器业务？"), engine, lambda _:None, lambda c:c)
     try:
         assert entered.wait(4)
@@ -181,7 +181,7 @@ def test_shutdown_retains_workspace_and_rejects_late_worker(tmp_path):
 
 
 def test_raw_graph_records_cannot_bypass_scoped_model_context(tmp_path):
-    from tests.test_centralized_multi_agent import SlowGraphClient, ConcurrencyProbe
+    from tests.support.centralized import SlowGraphClient, ConcurrencyProbe
     class Graph(SlowGraphClient):
         def run_read_query(self, *args, **kwargs):
             rows = super().run_read_query(*args, **kwargs)
@@ -196,7 +196,7 @@ def test_raw_graph_records_cannot_bypass_scoped_model_context(tmp_path):
             self.inputs.append(kwargs)
             return super().chat_messages(**kwargs)
     model = Model()
-    engine = QAEngine(llm_client=model, graph_client=Graph(ConcurrencyProbe(delay=0)), rag_index=SingleRagIndex())
+    engine = QAEngine(data_version="offline-fixture-v1", llm_client=model, graph_client=Graph(ConcurrencyProbe(delay=0)), rag_index=SingleRagIndex())
     store, runtime = ConversationStore(tmp_path), ConversationTaskRuntime()
     cid = store.create()["id"]
     turn = runtime.submit(store, cid, request("浪潮信息有哪些AI服务器业务？"), engine, lambda _:None, lambda c:c)
@@ -208,7 +208,7 @@ def test_raw_graph_records_cannot_bypass_scoped_model_context(tmp_path):
 def test_workspace_switch_keeps_existing_reports_readable(tmp_path):
     runtime, store = ConversationTaskRuntime(), ConversationStore(tmp_path)
     cid = store.create()["id"]
-    engine = QAEngine(rag_index=SingleRagIndex(), llm_client=None, research_workspace_enabled=False)
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo", rag_index=SingleRagIndex(), llm_client=None, research_workspace_enabled=False)
     turn = runtime.submit(store, cid, request("浪潮信息有哪些AI服务器业务？"), engine, lambda _:None, lambda c:c)
     saved = wait_for(store, cid, turn["task_id"])
     assert saved["status"] == "completed" and "research" not in saved
@@ -216,7 +216,7 @@ def test_workspace_switch_keeps_existing_reports_readable(tmp_path):
 
 
 def test_conflict_notes_keep_source_refs_and_conditions(tmp_path):
-    from tests.test_research_workspace import query_store
+    from tests.support.workspace import query_store
     from aika.research_plan import ResearchPlanSession
     from aika.question_planner import heuristic_plan_question
     from aika.agents.planner import TaskPlanner

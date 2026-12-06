@@ -312,7 +312,7 @@ class ExperimentRunner:
         return result
 
     def _candidate(self, question: str, recorder: RequestRecorder) -> tuple[ExperimentResult, dict[str, Any]]:
-        from aika.agent_runner import should_refuse_metric_answer
+        from aika.agent_support import should_refuse_metric_answer
         from aika.agent_tools import AgentToolCall
         from aika.agents.coverage import metric_gap_answer
         from aika.langgraph_runner import LangGraphAgentRunner, experiment_plain_value

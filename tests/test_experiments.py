@@ -88,7 +88,7 @@ def setup(monkeypatch):
     monkeypatch.setattr("aika.llm_client.requests.post", provider.post)
     llm = OpenAICompatibleClient(api_key="SECRET_TEST_CREDENTIAL", base_url="https://provider.invalid/v1", model="test-model")
     semantic, rag = SemanticIndex(), RagIndex()
-    engine = QAEngine(llm_client=llm, semantic_index=semantic, rag_index=rag, enable_hyde=False, multi_agent_max_llm_calls=64)
+    engine = QAEngine(data_version="offline-fixture-v1", llm_client=llm, semantic_index=semantic, rag_index=rag, enable_hyde=False, multi_agent_max_llm_calls=64)
     runner = ExperimentRunner(llm_client=llm, semantic_index=semantic, engine=engine)
     return SimpleNamespace(provider=provider, llm=llm, semantic=semantic, rag=rag, engine=engine, runner=runner)
 
@@ -100,7 +100,7 @@ def forbid(*args, **kwargs):
 def test_a_and_b_have_explicit_isolation_and_same_prompt(setup, monkeypatch):
     monkeypatch.setattr("aika.agents.verification.verify_answer_support", forbid)
     monkeypatch.setattr(setup.engine, "answer_question", forbid)
-    monkeypatch.setattr(setup.engine, "_query_graph", forbid)
+    monkeypatch.setattr(setup.engine, "query_graph", forbid)
     monkeypatch.setattr(setup.engine, "_search_research", forbid)
     question = "浪潮信息有哪些AI服务器产品？"
     a = setup.runner.run(question, variants=["A"])[0]

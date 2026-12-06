@@ -147,3 +147,70 @@ P2 仅落地状态与存储合同，不改变正常消息执行器，也不增�
 验收工具prepare可按单独授权冻结累计物理上限，默认48模型/24embedding保持；真实启动只读manifest，不接受启动额度覆盖。后续包以同inode硬链接接续原账本，记录冻结时前缀长度、SHA-256及计数，锁内校验身份/前缀，发送前预占并fsync。失败、unknown和重试不退额，单任务12次模型上限不变；参数不是授权，不新增生产API或状态格式。
 
 本次用户确认累计60/24，实际54/3；中断流式通过既有非流式恢复路径完成，不修改生产流式行为。代价：新包须与账本同文件系统；历史前缀保护不等于冻结后尾部任意截断检测。语义共享原文去重后发布仅证明链路贯通，研究质量与独立增量贡献单独记录。见 [补验结果](../../plan/p0/p12最终报告后追问补验.md)。
+
+
+## D-030：保留未实现 PostgreSQL Core 后端的弃用兼容入口（2026-12-06）
+
+`PostgresResearchBackend` 没有仓库内业务调用，四个方法均未实现，但已有包导出，无法排除仓库外使用者。按用户明确选择，保留原模块路径、`backends.__all__` 导出、构造参数、`retrieval_store` 属性和方法签名；仅实例化时发出 `DeprecationWarning`，调用位置指向使用者。普通导入不告警、不连接数据库，四个方法仍明确抛出 `NotImplementedError`，不再承诺后续适配实现。
+
+AIKA Core 的可用后端仍为 CSV/SQLite；正式 Web 使用的 `PostgresRetrievalStore` 独立保留，不因占位类弃用而迁移或退役。代价是保留少量兼容代码和构造期弃用提示；未来移除需明确兼容范围，不能静默改变外部导入。验证与清理范围见[重构 R1 实施记录](../../plan/reconstruct/2026-12-05construct.md#r1-实施记录2026-12-06)。
+
+
+## D-031：运行器共享能力显式化与开发支持依赖归属（2026-12-06）
+
+共享检索状态和 trace DTO 唯一定义在 `agent_state.py`，旧 `agent_runner.py` 重导出相同类；codec 沿用类名标签、字段和身份校验，不升级 schema/runner/codec 或配置指纹。共用规划、结果组装、计时、合并函数放在 `agent_support.py`，显式传递 engine/max_steps；LangGraph 解除 legacy 继承，legacy 保留薄包装与原执行分支，后续退役另按 p7/p8 处理。代价是暂时保留旧导入兼容及少量包装，而不新增通用基类。
+
+假服务和测试构造器归 `tests/support/`；纯本地观察、哈希和完整目录备份归 `scripts/support/`，测试和脚本直接从各自归属导入。普通服务不加载开发支持，准备/观察/备份不加载 pytest 或假模型；显式离线验收仍可启动 pytest。新支持模块全部纳入新准备包的冻结代码哈希，不重写旧 manifest/账本，也不改变额度或失败/unknown 计额。静态保持性、定向回归及新旧代码双向隔离副本验证见[重构实施记录](../../plan/reconstruct/2026-12-05construct.md)。
+
+## D-032：普通研究统一运行器与显式模式/来源（2026-12-06）
+
+普通同步、流式和独立研究使用LangGraph，legacy/fixed workflow执行代码退出，旧DTO路径重导出保持。外部退役选择明确报错，仅兼容true/langgraph，不静默切换。历史实验使用原冻结版本与数据在新目录复现；P5历史rag-only同样退出当前执行入口，不更新旧评分或耗时结论。
+
+QA_MODE默认research，demo明确隔离真实数据库、模型和embedding；配置/本地状态与研究服务装配分离，每次任务准入/显式恢复只读复检所选数据库，不做付费探测。历史来源核验只构造独立数据库reader。检索后端默认CSV，可显式Neo4j；auto/未知值拒绝，CSV路径和后端故障均不切资料。未启用向量能力不要求向量索引，错误分类保留实际来源和partial缺口。
+
+schema3/runner2/codec1保持，新任务冻结模式、后端、数据身份；CSV哈希由内容计算，Neo4j需稳定版本声明，直接注入默认空身份。无法证明等价的旧检查点只读/导出，不补字段或修改历史指纹；保持恢复默认关闭及双重准入。代价是部分旧任务需要冻结旧版在隔离副本执行，或选择已有成果另建任务；真实Neo4j/PG和模型链路仍须单独验收。实施与验证见[记录](../../plan/reconstruct/2026-12-05construct.md#p7p10-实施记录2026-12-06)。
+
+## D-033：生成失败停止与显式预算内重试（2026-12-06）
+
+正式研究服务失败和证据不足分开处理。生成缺模型、空正文、请求失败或不完整流不产生最终报告；模板仅用于 demo。用户选择只允许显式继续重试，所有模型请求沿用原账本预占和操作身份，unknown 消费不退还。半稿作为 incomplete draft 保存，不作为完整草稿复用；核验失败后的证据摘录与结论收缩保留。沿用现有数据格式和事件协议，新增 generation_failed 原因的旧版恢复审计读取兼容需隔离验证。
+
+## D-034：QAEngine 显式依赖的能力委托（2026-12-06）
+
+上下文、HYDE/检索、答案生成与答案子图按职责提取为四个函数模块，QAEngine只读当前配置与客户端并委托。内部调用者使用非私有能力入口，旧私有方法与导入路径仅作兼容，不复制实现。函数不持有引擎或任务状态；模型代理每次传入，避免引擎替换客户端后仍调用旧对象。HydeQuery新旧导入指向同一类型，保持序列化格式和恢复策略。该选择不改变预算、生命周期、阶段提交和p11失败策略，因此按Standard搬迁验收。
+
+## D-035：HTTP 路由按领域拆分与共享依赖归属（2026-12-06）
+
+FastAPI 路由按业务领域移入 `aika/api_routes/`，`aika/api.py` 只保留应用装配、lifespan 和兼容重导出。客户端缓存工厂、依赖 getter、初始化注册表及错误映射唯一放在 `aika/api_deps.py`；来源脱敏和 Agent 导出等公开投影放在 `aika/api_projection.py`；SSE 订阅放在 `aika/api_streaming.py`；聊天式资料命令放在 `aika/api_knowledge.py`。路由模块不互相导入，也不反向导入装配模块；懒初始化时机与 lifespan 释放顺序保持。测试/脚本改为补丁规范模块（api_deps/api_projection/api_streaming），HTTP 协议、请求模型、错误码、来源脱敏和 SSE 先落盘后发送语义不变。
+
+## D-036：成果构建模块命名、兼容包装与 MCP 轻量边界（2026-12-06）
+
+`aika/research_agent.py` 的 report/table/checklist/gap 构建职责迁至 `aika/research_outputs.py`，成为 Web QA、runner 支持与 Core CSV 后端的唯一共享实现；`aika/agents/research_agent.py` 继续只负责独立任务执行与 JSONL 任务存储，不获得会话检查点或恢复资格。旧 `aika/research_agent.py` 保留显式薄重导出（同一函数对象），不复制实现、不新增行为；新代码必须导入 `aika.research_outputs`。
+
+`aika.report` 继续拥有 report spec 与渲染；SQLite 后端保留其不同证据结构的直接 report spec 构建，不强行统一。MCP/Core 导入路径保持无 Web API、QAEngine、PostgreSQL 检索、embedding/模型客户端依赖，新增子进程边界测试锁定；不改变 CSV/SQLite 实现、安装依赖或可选 PDF 边界。
+
+## D-037：Web 研究状态控制器与事件 reducer 的边界（2026-12-06）
+
+`web/src/hooks/useResearchWorkspace.ts` 拥有一切研究执行相关前端状态：会话加载/切换、活动任务订阅、显式恢复、成果选择与追问提交，以及 `request_id`、`resumePending`、`resumeRequests`/sessionStorage 的幂等重试。`App.tsx` 只保留视图、详情抽屉、命令面板等展示状态。`researchEvents.ts` 仍是唯一事件合并入口，负责 revision/last_seq/generation/attempt 防护；hook 不得复制该算法。刷新与切换不提交研究，订阅在 `final` 或会话切换时清理，迟到响应按 epoch/currentId 丢弃；该边界不改变 HTTP 协议、后端或状态格式。
+
+## D-038：前端展示组件与样式按区域归属（2026-12-06）
+
+页面状态与页面组合保留在 `App.tsx`；聊天、详情、研究产物、验证、证据、概览、图谱画布和背景装饰拆为 `web/src/components/` 的独立展示组件，跨区域格式化/标签/类型放共享小模块，仅为单一区域服务的格式化留在该组件内。`styles.css` 变为有序 `@import` 聚合入口，规则按原顺序拆到 `styles/` 下的组件样式文件；迁移以拼接字节一致为校验，不改变级联、不复制规则、不新增空转发组件。未替换 UI/状态/图谱库，GraphExplorer 继续懒加载；后续样式调整应写入对应组件文件，避免在聚合入口堆叠。
+
+## D-039：测试风险分类与保留边界（2026-12-06）
+
+`pyproject.toml` 声明 `core/offline/fault/browser/eval`，`tests/conftest.py` 以文件映射在收集阶段附加标记，未知模块默认 `core`；既有 `integration` 继续表示真实服务/浏览器显式 opt-in。分类只增加 `-m` 选择入口，不改变默认执行集合，也不以 marker 替代跳过原因或安全 fixture。日常快速检查用 core，离线集成用 offline，进程/信号/生命周期专项用 fault，浏览器与真实服务保持显式入口，评测/打包/工具用 eval。
+
+本轮审计未发现跨文件重名（740 个顶层测试）或可安全合并的重复用例；legacy 相关测试均验证当前拒绝/兼容行为，不视为退役专属测试，故不删除。后续合并/删除必须记录保护行为、替代用例和未覆盖边界，并保留 `tests/test_database_test_safety.py` 的隔离与显式恢复 fixture。
+
+## D-040：单一 smoke/check 入口与风险触发的完整 fault（2026-12-06）
+
+`init.sh` 是本地与 CI 共用的唯一 smoke/检查入口：`smoke` 只跑确定性离线 demo 主链路，`eval-smoke` 是 QA/Agent 小样本诊断（按需或每周 workflow 触发，不作为质量验收），`check` 保持 task-gate、diff、directed_tests 与 web-check，并在工作树、索引、未跟踪或 CI diff base 中发现 research/conversation/task_lifecycle/api/qa_engine/services/config/llm_client/langgraph/agents 等风险路径时自动追加 `-m fault`；`AIKA_FULL_FAULT=1/0` 显式覆盖。`full-fault` 与 `category <name>` 保留可执行入口。CI 不再重复维护 demo/QA/Agent 命令，也不再默认跑全量 pytest；完整 offline pytest 与浏览器仍是显式/后续验收入口。`qa_quality_exit` 的拒绝行为由 eval 质量门槛测试保留。
+
+## D-041：开发脚本索引、安装边界与 dev 双入口（2026-12-06）
+
+`scripts/README.md` 统一说明显式开发工具的用途、授权和检查方式，不移动已稳定的调用路径；仅迁移脚本补安全 `--help`，不执行 load_dotenv/数据库迁移。安装方式保持三类兼容：轻量 MCP/CLI 只用核心依赖，完整 Web 使用 `[full]`，开发使用 `uv sync --frozen --all-extras --dev`，PDF 使用 `[pdf]`。`[project.optional-dependencies].dev` 与 `[dependency-groups].dev` 因 pip 与 uv 两种入口需同时存在而保留相同列表，由 `tests/test_aika_skill_packaging.py` 校验，不擅自删除任一侧；本轮不升级依赖或改锁文件，构建产物只写临时目录。
+
+
+## D-042：真实集成待授权与 AIC 残余风险边界（2026-12-06）
+
+p1～p19 结构重构与 p20 离线验证完成后，真实模型/embedding、专用 PostgreSQL/Neo4j、完整部署与回滚仍需单独授权；未执行时整体真实链路保持“待验证”，不以离线假服务 e2e、check 退出 0 或文档整理替代。独立审查未发现阻断，但 S1（持久预留与仅对 OpenAICompatibleClient 生效的单次请求限制，非标准代理客户端可能重试）与 S2（来源全部失效且恢复开启时的 can_resume 投影与一次空候选模型调用）保留为 should-fix；两项均需改变核心预算/恢复行为，另立修复项并配定向测试，不在本轮结构搬迁中顺手修改。

@@ -17,6 +17,7 @@ from aika.frontend_data import LocalKnowledgeGraph
 from aika.llm_client import load_dotenv
 from aika.postgres_retrieval import PostgresRagIndex, PostgresResearchMemory, PostgresRetrievalStore
 from aika.qa_engine import QAEngine
+from aika.question_planner import heuristic_plan_question
 
 
 QUESTIONS = [
@@ -38,8 +39,8 @@ def main() -> int:
     load_dotenv()
     args = build_parser().parse_args()
     graph = LocalKnowledgeGraph.from_dir(args.kg_dir)
-    retrieval_store = PostgresRetrievalStore.from_env()
-    retrieval_store.ensure_ready()
+    retrieval_store = PostgresRetrievalStore.from_env(require_semantic=False)
+    retrieval_store.ensure_ready(require_semantic=False)
     engine = QAEngine(
         csv_graph=graph,
         rag_index=PostgresRagIndex(retrieval_store),
@@ -55,20 +56,31 @@ def main() -> int:
         for question in QUESTIONS:
             for run in range(1, max(args.repeat, 1) + 1):
                 started_at = time.perf_counter()
-                result = engine.answer_question(question)
+                # Explicit retrieval-only diagnostic; no research report/model generation.
+                timings = {}
+                plan = heuristic_plan_question(question)
+                errors = []
+                began = time.perf_counter()
+                generated = engine.generate_display_cypher(question, plan, errors, {}, None)
+                graph_rows = engine.query_graph(generated, plan, errors)
+                timings["graph"] = round((time.perf_counter() - began) * 1000, 2)
+                began = time.perf_counter()
+                rag_hits = engine.search_rag(question, plan, errors)
+                timings["rag"] = round((time.perf_counter() - began) * 1000, 2)
+                research_hits = engine.search_research(question, plan, errors)
                 elapsed_ms = round((time.perf_counter() - started_at) * 1000, 2)
-                timings = result["diagnostics"].get("timings_ms", {})
                 rows.append(
                     {
                         "run": run,
+                        "benchmark_mode": "retrieval_only_v1",
                         "question": question,
                         "elapsed_ms": elapsed_ms,
                         "graph_ms": timings.get("graph", 0),
                         "rag_ms": timings.get("rag", 0),
-                        "total_ms": timings.get("total", 0),
-                        "graph_records": len(result["graph_records"]),
-                        "rag_hits": len(result["rag_hits"]),
-                        "llm_calls": result["diagnostics"].get("llm_calls", {}).get("total", 0),
+                        "total_ms": elapsed_ms,
+                        "graph_records": len(graph_rows),
+                        "rag_hits": len(rag_hits),
+                        "llm_calls": 0,
                     }
                 )
     finally:

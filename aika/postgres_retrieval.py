@@ -154,11 +154,13 @@ class PostgresRetrievalStore:
         min_size: int | None = None,
         max_size: int | None = None,
         hnsw_ef_search: int | None = None,
+        require_semantic: bool = True,
     ) -> None:
         self.database_url = require_database_url(database_url)
-        configured_dimensions = int(os.getenv("EMBEDDING_DIMENSIONS", str(EMBEDDING_DIMENSIONS)))
-        if configured_dimensions != EMBEDDING_DIMENSIONS:
-            raise ValueError(f"EMBEDDING_DIMENSIONS must be {EMBEDDING_DIMENSIONS}")
+        if require_semantic:
+            configured_dimensions = int(os.getenv("EMBEDDING_DIMENSIONS", str(EMBEDDING_DIMENSIONS)))
+            if configured_dimensions != EMBEDDING_DIMENSIONS:
+                raise ValueError(f"EMBEDDING_DIMENSIONS must be {EMBEDDING_DIMENSIONS}")
         self.min_size = int(os.getenv("DB_POOL_MIN_SIZE", "1") if min_size is None else min_size)
         self.max_size = int(os.getenv("DB_POOL_MAX_SIZE", "8") if max_size is None else max_size)
         self.hnsw_ef_search = int(
@@ -178,13 +180,13 @@ class PostgresRetrievalStore:
         )
 
     @classmethod
-    def from_env(cls) -> "PostgresRetrievalStore":
-        return cls()
+    def from_env(cls, *, require_semantic: bool = True) -> "PostgresRetrievalStore":
+        return cls(require_semantic=require_semantic)
 
     def close(self) -> None:
         self.pool.close()
 
-    def ensure_ready(self) -> None:
+    def ensure_ready(self, *, require_semantic: bool = True) -> None:
         try:
             with self.pool.connection() as connection:
                 row = connection.execute(
@@ -214,6 +216,9 @@ class PostgresRetrievalStore:
             "has_vector",
             "has_search",
         )
+        if not require_semantic:
+            required = tuple(key for key in required if key not in {
+                "has_rag_hnsw", "has_claim_hnsw", "has_dossier_hnsw", "has_vector"})
         if not row or not all(bool(row[key]) for key in required):
             raise PostgresRetrievalError("PostgreSQL retrieval schema is not initialized; run migrate_postgres.py")
 

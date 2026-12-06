@@ -205,8 +205,8 @@ class ConversationTaskRuntime:
         # Terminal reads remain available even with continuation admission closed.
         turn = store.task(conversation_id, task_id)
         if turn.get("status") == "completed":
-            from aika.api import redact_deleted_sources
-            snapshot = redact_deleted_sources(store.get(conversation_id))
+            from aika import api_projection
+            snapshot = api_projection.redact_deleted_sources(store.get(conversation_id))
             return next(t for t in snapshot["turns"] if t["task_id"] == task_id).get("result")
         from aika.research_recovery import require_resume_enabled
         require_resume_enabled(task_id)
@@ -225,8 +225,8 @@ class ConversationTaskRuntime:
         try:
             turn = store.task(conversation_id, task_id)
             if turn.get("status") == "completed":
-                from aika.api import redact_deleted_sources
-                snapshot = redact_deleted_sources(store.get(conversation_id))
+                from aika import api_projection
+                snapshot = api_projection.redact_deleted_sources(store.get(conversation_id))
                 return next(t for t in snapshot["turns"] if t["task_id"] == task_id).get("result")
             options = dict(expected_checkpoint_id=expected_checkpoint_id, expected_revision=expected_revision)
             if source_status is not None:
@@ -288,6 +288,9 @@ class ConversationTaskRuntime:
                     if existing.get("request_signature") != signature:
                         raise ConversationConflictError("相同请求 ID 的内容不一致")
                     return existing
+        from aika import api_knowledge
+        if lead != "librarian" and not api_knowledge.is_knowledge_command(question) and hasattr(engine, "require_ready"):
+            engine.require_ready()
         turn = {"created_at": now_iso(), "task_id": uuid.uuid4().hex,
                 "request_id": request.get("request_id") or uuid.uuid4().hex,
                 "request_signature": signature, "question": question, "answer": "",
@@ -295,13 +298,13 @@ class ConversationTaskRuntime:
                 "thinking_enabled": request["thinking_enabled"], "reasoning_effort": request["reasoning_effort"],
                 "result": empty_result(question)}
         research = None
-        from aika.api import is_knowledge_command
-        if is_knowledge_command(question):
+        from aika import api_knowledge
+        if api_knowledge.is_knowledge_command(question):
             from aika.research_management import initial_ledger
             turn["management_ledger"] = initial_ledger()
         if (getattr(engine, "enable_agent", False) and getattr(engine, "agent_runner", "") == "langgraph"
                 and getattr(engine, "research_workspace_enabled", True)
-                and lead != "librarian" and not is_knowledge_command(question)):
+                and lead != "librarian" and not api_knowledge.is_knowledge_command(question)):
             from aika.research_runtime import TaskResearchRuntime
             research = TaskResearchRuntime.initial(store, conversation_id, turn, engine)
         if request.get("source_task_id") or request.get("artifact_ids") is not None:
@@ -314,7 +317,7 @@ class ConversationTaskRuntime:
             # Freeze the inputs before the turn becomes visible or a worker starts.
             history = [{"role": "user", "content": previous["question"]}
                 for previous in store.get(conversation_id)["turns"]
-                if previous.get("status") == "completed" and not is_knowledge_command(previous.get("question", ""))][-1:]
+                if previous.get("status") == "completed" and not api_knowledge.is_knowledge_command(previous.get("question", ""))][-1:]
             research.initialize_inputs(turn, [] if research.import_bundle else history)
         with self._lock:
             if self._closed:
@@ -401,10 +404,10 @@ class ConversationTaskRuntime:
                 return
             sink({"type": "task", "status": "running", "lead_role_id": turn["lead_role_id"]})
             question = turn["question"]
-            with role_context(sink, turn["lead_role_id"], fallback_tools=getattr(engine, "agent_runner", "") == "legacy"):
+            with role_context(sink, turn["lead_role_id"], fallback_tools=False):
                 # Management intent is classified before executing any write.
-                from aika.api import is_knowledge_command
-                management = is_knowledge_command(question)
+                from aika import api_knowledge
+                management = api_knowledge.is_knowledge_command(question)
                 incompatible = (turn["lead_role_id"] == "librarian" and not management) or (turn["lead_role_id"] not in {"chief", "librarian"} and management)
                 if incompatible:
                     suggested = "资料管理员" if management else "首席研究员或产业研究员"
@@ -422,10 +425,10 @@ class ConversationTaskRuntime:
                             result = {**empty_result(question), **operation["output"]}
                         else:
                             if operation["kind"] == "knowledge_retry" and operation.get("document_id"):
-                                from aika.api import knowledge_base
+                                from aika import api_deps
                                 try:
                                     require_execution_active()
-                                    management_ledger.capture_target(operation["operation_key"], knowledge_base())
+                                    management_ledger.capture_target(operation["operation_key"], api_deps.knowledge_base())
                                 except KeyError:
                                     management_ledger.fail_before_write(operation["operation_key"], "source_deleted")
                                     raise PublicTaskError("资料不存在或已删除，请查看原资料 ID 后重试") from None
@@ -444,9 +447,9 @@ class ConversationTaskRuntime:
                                   "summary": "资料处理状态：" + {"received": "已接收", "processing": "处理中", "ready": "可检索", "failed": "失败"}.get(initial_status, str(initial_status)),
                                   "document": document})
                         if document and document.get("document_id") and document.get("status") in {"received", "processing"}:
-                            from aika.api import knowledge_base
+                            from aika import api_deps
                             require_execution_active()
-                            service = knowledge_base()
+                            service = api_deps.knowledge_base()
                             expected_version = document.get("pending_version") or document.get("active_version")
                             previous = None
                             while document.get("status") in {"received", "processing"}:

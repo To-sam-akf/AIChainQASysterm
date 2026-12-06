@@ -21,129 +21,12 @@ from aika.frontend_data import LocalKnowledgeGraph
 from aika.research_claims import ResearchMemory
 
 
+from tests.support.api import FakeEngine, make_test_client
+
+
 @pytest.fixture
 def anyio_backend() -> str:
     return "asyncio"
-
-
-class FakeEngine:
-    def __init__(self) -> None:
-        self.calls = []
-        self.status = SimpleNamespace(
-            graph_backend="csv",
-            neo4j_enabled=False,
-            rag_enabled=False,
-            embedding_enabled=False,
-            llm_enabled=False,
-            csv_graph_enabled=True,
-            graph_data_dir="",
-            graph_error="",
-            rag_error="",
-            embedding_error="",
-            llm_error="",
-        )
-        self.enable_agent = True
-        self.agent_max_steps = 4
-
-    def answer_question(
-        self,
-        question: str,
-        conversation_history: list[dict[str, str]] | None = None,
-        *,
-        thinking_enabled: bool | None = None,
-        reasoning_effort: str | None = None,
-    ) -> dict:
-        self.calls.append(
-            {
-                "question": question,
-                "history": conversation_history or [],
-                "thinking_enabled": thinking_enabled,
-                "reasoning_effort": reasoning_effort,
-            }
-        )
-        return {
-            "question": question,
-            "contextual_question": question,
-            "answer": f"回答：{question}",
-            "reasoning_content": "",
-            "answer_type": "test",
-            "plan": {},
-            "cypher": "",
-            "cypher_params": {},
-            "cypher_source": "test",
-            "graph_records": [],
-            "rag_hits": [],
-            "evidence_cards": [],
-            "evidence": [],
-            "research_outputs": {
-                "report": {
-                    "title": "测试投研简报",
-                    "markdown": "## 核心判断\n测试回答。",
-                    "sections": [{"title": "核心判断", "content": "测试回答。"}],
-                },
-                "evidence_gaps": [{"gap": "缺少真实证据", "priority": "中"}],
-                "verification": {
-                    "status": "warn",
-                    "checks": {},
-                    "evidence_gaps": [{"gap": "缺少真实证据", "priority": "中"}],
-                    "conflict_groups": [{"conflict_group_id": "conflict_1"}],
-                },
-            },
-            "verification": {
-                "status": "warn",
-                "checks": {},
-                "evidence_gaps": [{"gap": "缺少真实证据", "priority": "中"}],
-                "conflict_groups": [{"conflict_group_id": "conflict_1"}],
-            },
-            "subgraph": [],
-            "diagnostics": {"agent_trace": []},
-            "errors": [],
-        }
-
-
-def make_test_client(tmp_path: Path, engine: FakeEngine) -> httpx.AsyncClient:
-    graph = LocalKnowledgeGraph(
-        entities=[
-            {"type": "Company", "name": "浪潮信息", "normalized_name": "浪潮信息"},
-            {"type": "Report", "name": "报告", "normalized_name": "report"},
-        ],
-        relations=[
-            {
-                "head_type": "Company",
-                "head_name": "浪潮信息",
-                "relation": "HAS_PRODUCT",
-                "tail_type": "Product",
-                "tail_name": "AI服务器",
-                "evidence": "浪潮信息布局AI服务器。",
-            }
-        ],
-    )
-    async def override_store() -> ConversationStore:
-        return ConversationStore(tmp_path)
-
-    async def override_agent_store() -> AgentTaskStore:
-        return AgentTaskStore(tmp_path / "agent_tasks")
-
-    async def override_eval_run_store() -> EvalRunStore:
-        return EvalRunStore(tmp_path / "eval_runs")
-
-    async def override_feedback_store() -> FeedbackStore:
-        return FeedbackStore(tmp_path / "feedback")
-
-    async def override_engine() -> FakeEngine:
-        return engine
-
-    async def override_graph() -> LocalKnowledgeGraph:
-        return graph
-
-    app.dependency_overrides[get_conversation_store] = override_store
-    app.dependency_overrides[get_agent_task_store] = override_agent_store
-    app.dependency_overrides[get_eval_run_store] = override_eval_run_store
-    app.dependency_overrides[get_feedback_store] = override_feedback_store
-    app.dependency_overrides[get_qa_engine] = override_engine
-    app.dependency_overrides[get_knowledge_graph] = override_graph
-    transport = httpx.ASGITransport(app=app)
-    return httpx.AsyncClient(transport=transport, base_url="http://testserver")
 
 
 @pytest.mark.anyio
@@ -405,3 +288,106 @@ async def test_conversation_pin_api_preserves_title_and_order(tmp_path: Path) ->
         assert (await client.patch(f"/api/conversations/{first['id']}/pin", json={'pinned': False})).json()['pinned'] is False
         assert (await client.patch('/api/conversations/missing/pin', json={'pinned': True})).status_code == 404
         assert (await client.patch(f"/api/conversations/{second['id']}/pin", json={'pinned': {'invalid': True}})).status_code == 422
+
+
+@pytest.mark.anyio
+async def test_missing_research_services_block_sync_stream_and_independent_tasks(tmp_path):
+    from aika.qa_engine import QAEngine
+    engine = QAEngine(data_version="offline-fixture-v1", mode="research")
+    client = make_test_client(tmp_path, engine)
+    try:
+        cid = (await client.post("/api/conversations", json={})).json()["id"]
+        for path, body in (
+            (f"/api/conversations/{cid}/messages", {"question": "浪潮信息有哪些产品？"}),
+            (f"/api/conversations/{cid}/messages/stream", {"question": "浪潮信息有哪些产品？"}),
+            ("/api/agent/tasks", {"goal": "液冷产业链", "task_type": "research_brief"}),
+        ):
+            response = await client.post(path, json=body)
+            assert response.status_code == 503, response.text
+            assert response.json()["detail"]["reason_code"] == "service_unavailable"
+        assert not (await client.get(f"/api/conversations/{cid}")).json()["turns"]
+        assert not (await client.get("/api/agent/tasks")).json()["tasks"]
+    finally:
+        await client.aclose()
+        app.dependency_overrides.clear()
+
+
+@pytest.mark.anyio
+async def test_neo4j_status_does_not_require_csv_or_construct_research_clients(tmp_path, monkeypatch):
+    from aika import api, api_deps
+    from aika.qa_config import QAConfig
+    from aika.qa_engine import QAEngine
+    config = QAConfig.from_env(environment={"QA_GRAPH_BACKEND": "neo4j", "KG_DATA_DIR": str(tmp_path / "missing"),
+        "QA_DISABLE_POSTGRES": "true"})
+    engine = QAEngine.from_env(config=config)
+    async def configured():
+        return engine
+    app.dependency_overrides[get_qa_engine] = configured
+    monkeypatch.setattr(api_deps, "_cached_knowledge_graph", lambda: pytest.fail("status requested CSV"))
+    client = httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://testserver")
+    try:
+        response = await client.get("/api/status")
+        assert response.status_code == 200
+        assert response.json()["graph_backend"] == "neo4j"
+        assert response.json()["stats"]["graph_source"] is None
+        assert response.json()["runtime"]["capabilities"]["llm"]["state"] == "not_checked"
+        assert engine.llm_client is engine.graph_client is engine.retrieval_store is None
+    finally:
+        await client.aclose()
+        app.dependency_overrides.clear()
+
+
+def test_api_route_table_and_domain_modules_are_stable():
+    from aika import api
+    expected = {
+        ("GET", "/api/status"),
+        ("GET", "/api/examples"),
+        ("GET", "/api/eval/runs"),
+        ("GET", "/api/eval/runs/{run_id}"),
+        ("GET", "/api/feedback"),
+        ("POST", "/api/feedback"),
+        ("GET", "/api/agent/tasks"),
+        ("POST", "/api/agent/tasks"),
+        ("GET", "/api/agent/tasks/{task_id}"),
+        ("GET", "/api/agent/tasks/{task_id}/export"),
+        ("GET", "/api/conversations"),
+        ("POST", "/api/conversations"),
+        ("GET", "/api/conversations/{conversation_id}"),
+        ("PATCH", "/api/conversations/{conversation_id}"),
+        ("DELETE", "/api/conversations/{conversation_id}"),
+        ("PATCH", "/api/conversations/{conversation_id}/pin"),
+        ("GET", "/api/agent/roles"),
+        ("POST", "/api/conversations/{conversation_id}/messages"),
+        ("POST", "/api/conversations/{conversation_id}/messages/stream"),
+        ("GET", "/api/conversations/{conversation_id}/tasks/{task_id}/events"),
+        ("GET", "/api/conversations/{conversation_id}/tasks/{task_id}/research"),
+        ("GET", "/api/conversations/{conversation_id}/tasks/{task_id}/artifacts/{artifact_id}"),
+        ("POST", "/api/conversations/{conversation_id}/tasks/{task_id}/resume"),
+        ("GET", "/api/conversations/{conversation_id}/export"),
+        ("GET", "/api/knowledge/documents"),
+        ("POST", "/api/knowledge/documents"),
+        ("GET", "/api/knowledge/documents/{document_id}"),
+        ("PATCH", "/api/knowledge/documents/{document_id}"),
+        ("POST", "/api/knowledge/documents/{document_id}/retry"),
+        ("DELETE", "/api/knowledge/documents/{document_id}"),
+        ("GET", "/api/graph/summary"),
+        ("GET", "/api/graph/subgraph"),
+        ("GET", "/api/graph/entities"),
+        ("GET", "/api/graph/entities/{node_id}/neighbors"),
+        ("POST", "/api/research/claims/{claim_id}/review"),
+    }
+    pairs = [
+        (method, route.path)
+        for route in app.routes
+        if getattr(route, "path", "").startswith("/api")
+        for method in getattr(route, "methods", set()) or set()
+    ]
+    assert len(pairs) == len(expected) == 35
+    assert set(pairs) == expected
+    assert api.api_status.__module__ == "aika.api_routes.system"
+    assert api.append_message.__module__ == "aika.api_routes.conversations"
+    assert api.list_knowledge_documents.__module__ == "aika.api_routes.knowledge"
+    assert api.graph_summary.__module__ == "aika.api_routes.graph"
+    assert api.create_agent_task.__module__ == "aika.api_routes.agent_tasks"
+    assert api.list_eval_runs.__module__ == "aika.api_routes.evaluation"
+    assert api.review_claim.__module__ == "aika.api_routes.research"

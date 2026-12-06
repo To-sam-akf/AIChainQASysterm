@@ -1,4 +1,4 @@
-"""P11 observations of local authority and immutable bytes, never model oracles."""
+"""Local research observations and preservation checks; no fake providers or pytest."""
 import hashlib
 import json
 

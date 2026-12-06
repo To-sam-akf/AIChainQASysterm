@@ -107,7 +107,7 @@ class AgentTools:
         return self._call(
             "contextualize_question",
             {"has_history": bool(history), "mode": self.engine.contextualizer_mode},
-            lambda: self.engine._contextualize_question(
+            lambda: self.engine.contextualize_question(
                 question,
                 history,
                 self.errors,
@@ -137,7 +137,7 @@ class AgentTools:
             # 第一步：启发式规则解析（快速、低成本）
             plan = heuristic_plan_question(question, core_companies_only=self.engine.core_companies_only)
             # 第二步：评估是否需要 LLM 优化（如计划中公司/主题为空）
-            if self.engine._should_use_llm_planner(plan, self.llm_client):
+            if self.engine.should_use_llm_planner(plan, self.llm_client):
                 plan = plan_question(
                     question,
                     client=self.llm_client,
@@ -166,7 +166,7 @@ class AgentTools:
             (GeneratedCypher, tool_call_telemetry) 的元组
         """
         def run() -> GeneratedCypher:
-            generated = self.engine._generate_display_cypher(
+            generated = self.engine.generate_display_cypher(
                 question,
                 plan,
                 self.errors,
@@ -193,7 +193,7 @@ class AgentTools:
                 "query_mode": str(getattr(self.engine, "hyde_query_mode", "hybrid")),
                 "answer_type": plan.answer_type,
             },
-            lambda: self.engine._build_hyde_query(
+            lambda: self.engine.build_hyde_query(
                 question,
                 plan,
                 self.errors,
@@ -215,8 +215,9 @@ class AgentTools:
         """
         return self._call(
             "query_graph",
-            {"source": generated.source, "answer_type": plan.answer_type},
-            lambda: self.engine._query_graph(generated, plan, self.errors),
+            {"source": generated.source, "answer_type": plan.answer_type,
+             "backend": getattr(self.engine, "graph_backend", "graph")},
+            lambda: self.engine.query_graph(generated, plan, self.errors),
             len,
         )
 
@@ -232,8 +233,8 @@ class AgentTools:
         """
         return self._call(
             "search_rag",
-            {"question": question[:160], "answer_type": plan.answer_type},
-            lambda: self.engine._search_rag(question, plan, self.errors),
+            {"question": question[:160], "answer_type": plan.answer_type, "backend": "postgres_rag"},
+            lambda: self.engine.search_rag(question, plan, self.errors),
             len,
         )
 
@@ -249,8 +250,8 @@ class AgentTools:
         """
         return self._call(
             "search_research",
-            {"question": question[:160], "answer_type": plan.answer_type},
-            lambda: self.engine._search_research(question, plan, self.errors),
+            {"question": question[:160], "answer_type": plan.answer_type, "backend": "postgres_research"},
+            lambda: self.engine.search_research(question, plan, self.errors),
             len,
         )
 
@@ -269,15 +270,16 @@ class AgentTools:
         """
         def run() -> list[SemanticHit]:
             semantic_index = getattr(self.engine, "semantic_index", None)
+            from aika.retrieval_errors import RetrievalFailure, retrieve
             if semantic_index is None:
-                return []
+                raise RetrievalFailure("capability_disabled", "postgres_semantic")
             query = semantic_query_text(question, plan)
             top_k = int(getattr(self.engine, "semantic_top_k", 8))
-            return semantic_index.search(query, top_k=top_k)
+            return retrieve("postgres_semantic", lambda: semantic_index.search(query, top_k=top_k))
 
         result, call = self._call(
             "search_semantic",
-            {"question": question[:160], "answer_type": plan.answer_type},
+            {"question": question[:160], "answer_type": plan.answer_type, "backend": "postgres_semantic"},
             run,
             len,
         )
@@ -302,10 +304,12 @@ class AgentTools:
         Returns:
             (GraphRagResult, tool_call_telemetry) 的元组
         """
+        from aika.retrieval_errors import retrieve
+        backend = "postgres_research" if getattr(self.engine, "research_memory", None) is not None else getattr(self.engine, "graph_backend", "graph")
         return self._call(
             "graphrag_retrieve",
-            {"question": question[:160], "answer_type": plan.answer_type},
-            lambda: run_graphrag(
+            {"question": question[:160], "answer_type": plan.answer_type, "backend": backend},
+            lambda: retrieve(backend, lambda: run_graphrag(
                 question=question,
                 plan=plan,
                 research_memory=getattr(self.engine, "research_memory", None),
@@ -314,7 +318,7 @@ class AgentTools:
                 global_top_k=int(getattr(self.engine, "global_dossier_top_k", 3)),
                 local_top_k=int(getattr(self.engine, "local_claim_top_k", 12)),
                 path_top_k=int(getattr(self.engine, "graph_path_top_k", 6)),
-            ),
+            )),
             lambda result: len(result.global_hits) + len(result.local_hits) + len(result.paths) + len(result.company_rankings),
         )
 
@@ -349,7 +353,7 @@ class AgentTools:
             raw_cards 用于验证环节，ranked_cards 用于最终答案生成
         """
         def run() -> tuple[list[EvidenceCard], list[EvidenceCard]]:
-            from aika.qa_engine import ensure_relation_cards
+            from aika.qa_answer_graph import ensure_relation_cards
 
             # 1. 合并所有来源的证据
             raw_cards = [
@@ -431,7 +435,7 @@ class AgentTools:
         return self._call(
             "generate_answer",
             {"answer_type": plan.answer_type, "evidence_cards": len(evidence_cards)},
-            lambda: self.engine._generate_answer(
+            lambda: self.engine.generate_answer(
                 question,
                 contextual_question,
                 history,
@@ -538,7 +542,7 @@ class AgentTools:
                            reason="工具执行失败或降级，请查看服务配置" if execution.error else "")
         call = AgentToolCall(
             tool=tool,
-            args=args,
+            args=execution.args,
             result_count=execution.result_count,
             elapsed_ms=execution.elapsed_ms,
             error=execution.error,

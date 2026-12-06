@@ -13,8 +13,8 @@ from aika.qa_engine import QAEngine
 from aika.research_runtime import TaskResearchRuntime
 from tests.p0_harness import (FIXTURE_DIR, read_json, offline_scope, synthetic_companies,
     ScriptedLLM, FixtureRagIndex, EmptyGraph, EmptyResearch, score_evidence, validate_fixture)
-from tests.research_fault_harness import observe, assert_preserved, save_observations
-from tests.test_research_resume_integration import setup, run_until, StopAfterCommit
+from scripts.support.research_observation import observe, assert_preserved, save_observations
+from tests.support.resume import setup, run_until, StopAfterCommit
 
 
 @pytest.fixture(autouse=True)
@@ -28,7 +28,7 @@ def three_company_task(root, *, plan_max_items=16, **overrides):
     validate_fixture(FIXTURE_DIR)
     config = read_json(FIXTURE_DIR / "config.json")
     with synthetic_companies(config):
-        engine = QAEngine(llm_client=ScriptedLLM(), rag_index=FixtureRagIndex(FIXTURE_DIR),
+        engine = QAEngine(data_version="offline-fixture-v1", llm_client=ScriptedLLM(), rag_index=FixtureRagIndex(FIXTURE_DIR),
             graph_client=EmptyGraph(), research_memory=EmptyResearch(), **{**config["engine"], **overrides})
         engine.research_source_status = lambda _: "valid"
         store = ConversationStore(root)
@@ -161,7 +161,7 @@ def test_limits_survive_resume_without_expanding_supplement_work(tmp_path, monke
 
 
 def test_unknown_management_restart_reconcile_never_recreates_or_retries(tmp_path):
-    from tests.test_research_management import task, Service
+    from tests.support.management import task, Service
     from aika.research_management import ManagementLedger
     store, cid, ledger = task(tmp_path / "conversations")
     ledger.prepare('收录知识库资料“P11未知结果”')
@@ -183,7 +183,7 @@ def test_unknown_management_restart_reconcile_never_recreates_or_retries(tmp_pat
 def test_partial_stream_rebuilds_generation_and_keeps_unknown_reservation(tmp_path):
     from aika.langgraph_runner import LangGraphAgentRunner
     from aika.llm_client import ChatStreamChunk
-    from tests.test_research_resume_integration import CountedModel
+    from tests.support.resume import CountedModel
     store, cid, engine, initial = setup(tmp_path / "conversations")
     run_until(store, cid, engine, initial, "summarize")
     class PartialModel(CountedModel):
@@ -250,7 +250,7 @@ def test_independent_research_api_has_no_conversation_resume_credentials(tmp_pat
     from fastapi.testclient import TestClient
     from aika import api
     from aika.agents.store import AgentTaskStore
-    from tests.test_api import FakeEngine
+    from tests.support.api import FakeEngine
     engine = FakeEngine()
     app = FastAPI()
     app.include_router(api.router)
@@ -271,7 +271,7 @@ def test_corrupt_task_http_refuses_execution_while_healthy_task_can_resume(tmp_p
     from fastapi import FastAPI
     from fastapi.testclient import TestClient
     from aika import api, conversation_tasks
-    from tests.test_service_recovery import eventually
+    from tests.support.recovery import eventually
     store, bad_cid, bad_engine, bad_runtime = setup(tmp_path / "conversations")
     _, good_cid, good_engine, good_runtime = setup(store.directory)
     run_until(store, good_cid, good_engine, good_runtime, "verify_answer")

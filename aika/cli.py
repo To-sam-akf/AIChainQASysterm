@@ -47,7 +47,7 @@ def build_parser() -> argparse.ArgumentParser:
     agent_parser.add_argument("goal", help="Research goal, for example: 液冷产业链")
     agent_parser.add_argument("--type", default="research_brief", choices=sorted(SUPPORTED_TASK_TYPES))
     agent_parser.add_argument("--task-dir", default=str(DEFAULT_AGENT_TASK_DIR))
-    agent_parser.add_argument("--offline", action="store_true", help="Use CSV graph and disable LLM/semantic retrieval.")
+    agent_parser.add_argument("--offline", action="store_true", help="Use explicit demo mode: CSV and deterministic answers; no external clients.")
     agent_parser.add_argument("--use-llm", action="store_true", help="Use the configured LLM client.")
     agent_parser.add_argument("--use-embedding", action="store_true", help="Use the configured embedding index.")
     agent_parser.add_argument("--json", action="store_true", help="Print the full task JSON.")
@@ -69,14 +69,14 @@ def build_parser() -> argparse.ArgumentParser:
         help="RAG retrievers: auto, bm25, semantic, rrf, or a comma-separated combination.",
     )
     eval_parser.add_argument("--no-save", action="store_true", help="Do not append the eval report to the local report store.")
-    eval_parser.add_argument("--offline", action="store_true", help="Use CSV graph and disable LLM/semantic retrieval.")
+    eval_parser.add_argument("--offline", action="store_true", help="Use explicit demo mode: CSV and deterministic answers; no external clients.")
     eval_parser.add_argument("--use-llm", action="store_true", help="Use the configured LLM client.")
     eval_parser.add_argument("--use-embedding", action="store_true", help="Use the configured embedding index.")
     eval_parser.add_argument("--json", action="store_true", help="Print JSON results.")
     eval_parser.set_defaults(func=run_eval)
 
     demo_parser = subparsers.add_parser("demo", help="Run a minimal local QA + Agent demo.")
-    demo_parser.add_argument("--offline", action="store_true", help="Use CSV graph and disable LLM/semantic retrieval.")
+    demo_parser.add_argument("--offline", action="store_true", help="Use explicit demo mode: CSV and deterministic answers; no external clients.")
     demo_parser.add_argument("--task-dir", default=str(DEFAULT_AGENT_TASK_DIR))
     demo_parser.add_argument("--use-llm", action="store_true", help="Use the configured LLM client.")
     demo_parser.add_argument("--use-embedding", action="store_true", help="Use the configured embedding index.")
@@ -90,6 +90,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         return int(args.func(args) or 0)
+    except (ValueError, RuntimeError) as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
     except KeyboardInterrupt:
         print("\nInterrupted.", file=sys.stderr)
         return 130
@@ -194,6 +197,17 @@ def run_qa_eval(args: argparse.Namespace) -> int:
 
 
 def run_rag_eval(args: argparse.Namespace) -> int:
+    # This diagnostic uses PostgreSQL directly, outside QAEngine assembly.
+    # Reject demo/offline before constructing even a retrieval-only client.
+    if getattr(args, "offline", False):
+        print("RAG retrieval evaluation requires research mode; --offline does not access PostgreSQL", file=sys.stderr)
+        return 2
+    from aika.llm_client import load_dotenv
+    from aika.qa_config import normalize_mode
+    load_dotenv()
+    if normalize_mode(os.getenv("QA_MODE", "research")) == "demo":
+        print("RAG retrieval evaluation requires research mode; demo does not access PostgreSQL", file=sys.stderr)
+        return 2
     from aika.embedding_client import OpenAICompatibleEmbeddingClient
     from aika.eval.rag_runner import RagRetrievalEvalError, run_rag_retrieval_benchmark
     from aika.eval.store import EvalRunStore
@@ -212,8 +226,8 @@ def run_rag_eval(args: argparse.Namespace) -> int:
         if semantic_requested and not args.use_embedding:
             print("semantic/rrf retrieval requires --use-embedding", file=sys.stderr)
             return 2
-        store = PostgresRetrievalStore.from_env()
-        store.ensure_ready()
+        store = PostgresRetrievalStore.from_env(require_semantic=semantic_requested)
+        store.ensure_ready(require_semantic=semantic_requested)
         rag_index = PostgresRagIndex(store)
         semantic_index = None
         if semantic_requested:
@@ -307,24 +321,21 @@ def run_demo(args: argparse.Namespace) -> int:
 
 
 def build_engine(args: argparse.Namespace) -> QAEngine:
+    from aika.qa_config import QAConfig, QAConfigurationError
     offline = effective_offline(args)
-    if offline:
-        os.environ["QA_GRAPH_BACKEND"] = "csv"
-        os.environ["QA_DISABLE_POSTGRES"] = "true"
-    if offline or not getattr(args, "use_embedding", False):
-        os.environ["EMBEDDING_MODEL"] = ""
-
-    engine = QAEngine.from_env()
-    if offline or not getattr(args, "use_llm", False):
-        engine.llm_client = None
-        engine.status.llm_enabled = False
-    if offline or not getattr(args, "use_embedding", False):
-        engine.semantic_index = None
-        engine.status.embedding_enabled = False
-    if offline:
-        engine.graph_client = None
-        engine.status.neo4j_enabled = False
-        engine.status.graph_backend = "csv" if engine.csv_graph is not None else "none"
+    use_llm = bool(getattr(args, "use_llm", False))
+    use_embedding = bool(getattr(args, "use_embedding", False))
+    if getattr(args, "offline", False) and (use_llm or use_embedding):
+        raise QAConfigurationError("--offline cannot be combined with --use-llm or --use-embedding")
+    if use_embedding and not use_llm:
+        raise QAConfigurationError("--use-embedding requires --use-llm in research mode")
+    config = QAConfig.from_env(mode="demo" if offline else "research", use_embedding=use_embedding)
+    engine = QAEngine.from_env(config=config)
+    try:
+        engine.require_ready()
+    except Exception:
+        engine.close()
+        raise
     return engine
 
 

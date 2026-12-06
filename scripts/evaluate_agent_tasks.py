@@ -74,14 +74,8 @@ def score_task(task: dict) -> tuple[int, list[str]]:
 
 def main() -> int:
     args = build_parser().parse_args()
-    os.environ.setdefault("QA_GRAPH_BACKEND", "csv")
-    engine = QAEngine.from_env()
-    if not args.use_llm:
-        engine.llm_client = None
-        engine.status.llm_enabled = False
-    if not args.use_embedding:
-        engine.semantic_index = None
-        engine.status.embedding_enabled = False
+    from aika.cli import build_engine
+    engine = build_engine(args)
     store = AgentTaskStore(Path(args.task_dir))
     agent = ResearchAgent(engine, store)
     results = []

@@ -1,6 +1,6 @@
 from dataclasses import replace
 
-from aika.agent_runner import AgentRetrievalState
+from aika.agent_state import AgentRetrievalState
 from aika.agents.coverage import EvidenceCoverageChecker
 from aika.agents.planner import TaskPlanner
 from aika.professional_qa import EvidenceCard
@@ -71,7 +71,7 @@ def test_missing_query_and_selection_need_no_answer_values_or_page_locators():
 
 def test_shared_agent_targets_missing_expense_and_keeps_it_after_summary():
     from aika.qa_engine import QAEngine
-    from tests.test_centralized_multi_agent import StructuredMultiAgentLLM
+    from tests.support.centralized import StructuredMultiAgentLLM
 
     class Index:
         def __init__(self): self.calls=[]
@@ -90,7 +90,7 @@ def test_shared_agent_targets_missing_expense_and_keeps_it_after_summary():
                 return {'cards':[{'candidate_ids':[overview['candidate_id']], 'title':'概述', 'reason':'summary'}]}
             return super().chat_json(system_prompt=system_prompt,user_prompt=user_prompt,**kwargs)
 
-    index=Index();engine=QAEngine(rag_index=index,llm_client=SummaryOnlyOverview())
+    index=Index();engine=QAEngine(data_version="offline-fixture-v1", rag_index=index,llm_client=SummaryOnlyOverview())
     result=engine.answer_question(plan().question)
     assert any('费用表' in q and f.get('company')=='浪潮信息' for q,f in index.calls)
     assert all(c['matched'] for c in matrix(plan(), result['evidence_cards']))

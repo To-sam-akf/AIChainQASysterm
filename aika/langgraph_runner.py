@@ -11,13 +11,9 @@ from typing import Any, Callable, Iterator, Literal, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from aika.agent_runner import (
-    AgentRetrievalState,
-    AgentRunner,
-    AgentTraceStep,
-    build_supplemental_question,
-    should_refuse_metric_answer,
-)
+from aika.agent_state import AgentRetrievalState, AgentTraceStep
+from aika.agent_support import normalize_max_steps, plan_research, build_agent_result, record_timing
+from aika.agent_support import build_supplemental_question, should_refuse_metric_answer
 from aika.agent_tools import AgentToolCall, AgentTools
 from aika.agents.centralized import (
     AgentAssignment,
@@ -88,7 +84,7 @@ class LangGraphAgentState(TypedDict, total=False):
     research_runtime: Any
 
 
-class LangGraphAgentRunner(AgentRunner):
+class LangGraphAgentRunner:
     """Central supervisor with parallel query agents and deterministic fallbacks."""
 
     def __init__(
@@ -97,7 +93,8 @@ class LangGraphAgentRunner(AgentRunner):
         answer_generator: Callable[[LangGraphAgentState], dict[str, Any]] | None = None,
         research_runtime: Any | None = None,
     ) -> None:
-        super().__init__(engine, max_steps=max_steps)
+        self.engine = engine
+        self.max_steps = normalize_max_steps(max_steps)
         self.research_runtime = research_runtime
         self.verify_final_answer = verify_final_answer
         self.answer_generator = answer_generator
@@ -182,7 +179,7 @@ class LangGraphAgentRunner(AgentRunner):
         streaming: bool,
         progress_callback: ProgressCallback | None,
     ) -> LangGraphAgentState:
-        from aika.qa_engine import build_llm_options
+        from aika.qa_generation import build_llm_options
 
         runtime = self.research_runtime
         restored = runtime.resume_graph_state() if runtime else None
@@ -200,7 +197,7 @@ class LangGraphAgentRunner(AgentRunner):
             reasoning_effort=reasoning_effort,
         )
         model_client = self.engine.llm_client
-        if self.research_runtime and model_client is not None:
+        if model_client is not None:
             from aika.llm_client import OpenAICompatibleClient
             if isinstance(model_client, OpenAICompatibleClient):
                 from copy import copy
@@ -314,16 +311,41 @@ class LangGraphAgentRunner(AgentRunner):
         def execute(state):
             runtime = self.research_runtime
             if runtime is None:
-                return node(state)
+                try:
+                    return node(state)
+                except Exception as exc:
+                    self._generation_failure(exc, state)
+                    raise
             with runtime.using(stage):
                 runtime.require_active()
                 runtime.begin_stage(stage, state)
                 updates = runtime.prepare_generation(state) if stage == "generate_answer" else None
                 if updates is None:
-                    updates = node(state)
+                    try:
+                        updates = node(state)
+                    except Exception as exc:
+                        self._generation_failure(exc, state)
+                        raise
                 runtime.finish_stage(stage, {**state, **updates})
                 return updates
         return execute
+
+    def _generation_failure(self, error, state):
+        from aika.generation_policy import GenerationFailure
+        if not isinstance(error, GenerationFailure):
+            return
+        from aika.generation_policy import safe_error
+        error.partial_result.update(evidence_cards=[c.to_dict() for c in state.get("evidence_cards", [])],
+            errors=safe_error([*state.get("errors", []), str(error)]))
+        runtime = self.research_runtime
+        if runtime and error.partial_result.get("answer"):
+            session = state["research_session"]
+            owner = next(i for i in session.plan.items if i.kind == "comparison")
+            session.artifacts.add(owner.id, "draft", "generate_answer", {
+                **error.partial_result, "status": "incomplete",
+                "generation_id": runtime.active_generation.operation_id},
+                [k for k,e in session.artifacts.manifest.items() if e.type in {"evidence", "gap"}])
+            runtime.save_artifacts()
 
     def _role_node(self, node, role_id: str, label: str):
         def execute(state):
@@ -362,7 +384,8 @@ class LangGraphAgentRunner(AgentRunner):
 
     def _plan_node(self, state: LangGraphAgentState) -> dict[str, Any]:
         self._progress(state, "agent_plan", "中心调度 Agent 正在规划问题和证据目标")
-        history, history_memory, contextual_question, plan, task_plan, planner_source, generated, hyde_query, trace = self._plan(
+        history, history_memory, contextual_question, plan, task_plan, planner_source, generated, hyde_query, trace = plan_research(
+            self.engine, self.max_steps,
             str(state.get("question") or ""),
             state.get("conversation_history"),
             state["tools"],
@@ -424,7 +447,7 @@ class LangGraphAgentRunner(AgentRunner):
         session = state["research_session"]
         session.started(sorted(started, key=lambda a: a.assignment_id))
         session.results(results)
-        self._record_timing(state["timings_ms"], f"query_wave_{round_index}", started_at)
+        record_timing(state["timings_ms"], f"query_wave_{round_index}", started_at)
         completed = sum(1 for result in results if result.status == "completed")
         self._progress(
             state,
@@ -596,7 +619,7 @@ class LangGraphAgentRunner(AgentRunner):
             report = replace(report, coverage=replace(report.coverage, missing=missing,
                 satisfied=[c for c in report.coverage.satisfied if c not in missing], status="warn",
                 gaps=selected_gaps, stop_reason=report.coverage.stop_reason if report.coverage.missing else "selected_evidence_incomplete"))
-        self._record_timing(state["timings_ms"], "evidence", started_at)
+        record_timing(state["timings_ms"], "evidence", started_at)
         state["retrieval_state"].reranker = dict(metadata)
         trace = list(state.get("trace") or [])
         all_calls = list(state.get("all_tool_calls") or [])
@@ -653,7 +676,7 @@ class LangGraphAgentRunner(AgentRunner):
         if self.answer_generator is not None:
             started_at = time.perf_counter()
             outcome = self.answer_generator(state)
-            self._record_timing(state["timings_ms"], "answer", started_at)
+            record_timing(state["timings_ms"], "answer", started_at)
             return outcome
 
         answer_tools = AgentTools(
@@ -681,7 +704,7 @@ class LangGraphAgentRunner(AgentRunner):
             if state.get("streaming"):
                 self._emit_answer(state, answer)
         elif state.get("streaming"):
-            for event in self.engine._generate_answer_stream(
+            for event in self.engine.generate_answer_stream(
                 str(state.get("question") or ""),
                 lead_question(str(state.get("contextual_question") or "")),
                 state.get("history") or [],
@@ -716,7 +739,7 @@ class LangGraphAgentRunner(AgentRunner):
                 evidence_cards,
                 generation_diagnostics,
             )
-        self._record_timing(state["timings_ms"], "answer", started_at)
+        record_timing(state["timings_ms"], "answer", started_at)
 
         return {
             "answer": answer, "reasoning_content": reasoning_content,
@@ -798,7 +821,8 @@ class LangGraphAgentRunner(AgentRunner):
                 observation=f"verification={verification.get('status')}，证据卡 {len(evidence_cards)} 条。",
             )
         )
-        result = self._build_result(
+        result = build_agent_result(
+            self.engine, self.max_steps,
             str(state.get("question") or ""),
             str(state.get("contextual_question") or ""),
             answer,
@@ -822,6 +846,17 @@ class LangGraphAgentRunner(AgentRunner):
             history_memory=state.get("history_memory") or {},
         )
         diagnostics = result.setdefault("diagnostics", {})
+        retrieval_outcomes = [{"tool": call.tool, **call.args} for call in state.get("all_tool_calls", [])
+                              if "retrieval_outcome" in call.args]
+        diagnostics["retrieval_outcomes"] = retrieval_outcomes
+        # Preserve source-specific failures alongside usable evidence and gaps.
+        retrieval_failures = [row for row in retrieval_outcomes if row["retrieval_outcome"]
+                              in {"service_unavailable", "timeout"}]
+        for failure in retrieval_failures:
+            result["research_outputs"].setdefault("evidence_gaps", []).append({
+                "gap": f"{failure.get('backend', failure['tool'])}: {failure['retrieval_outcome']}",
+                "priority": "高", "reason_code": failure["retrieval_outcome"],
+                "backend": failure.get("backend", "")})
         fact_checks = verification.get("checks", {})
         safe_partial = bool(self.research_runtime and evidence_cards and all(
             fact_checks.get(key, {}).get("status") == "pass" for key in
@@ -871,7 +906,7 @@ class LangGraphAgentRunner(AgentRunner):
             callback(event)
 
     def _emit_answer(self, state: LangGraphAgentState, answer: str) -> None:
-        from aika.qa_engine import chunk_text
+        from aika.qa_generation import chunk_text
 
         for chunk in chunk_text(answer):
             self._callback(state, {"type": "answer_delta", "content": chunk})

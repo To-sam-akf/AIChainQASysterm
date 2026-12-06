@@ -2,23 +2,20 @@ from dataclasses import replace
 
 from aika.agents.coverage import EvidenceCoverageChecker
 from aika.agents.planner import TaskPlanner
-from aika.agent_runner import AgentRetrievalState
+from aika.agent_state import AgentRetrievalState
 from aika.comparison_evidence import matrix, requirements, queries, coverage_cards
 from aika.professional_qa import EvidenceCard
 from aika.question_planner import QuestionPlan
 from aika.rag_index import RagHit
 
 
+from tests.support.comparison import hit
+
+
 def plan():
     return QuestionPlan(question='根据中际旭创和新易盛2025年报比较业务、产品速率和技术布局。',
                         answer_type='company_compare', needs_comparison=True,
                         companies=['中际旭创', '新易盛'], topics=['光模块'])
-
-
-def hit(company, text, source='2025年年度报告', source_type='annual_report'):
-    return RagHit(chunk_id=company+text[:6], report_id='report', company=company,
-                  source_title=source, source_type=source_type, source_tier='1', page='11',
-                  section='主营业务', content_type='text', table_id='', text=text, snippet=text[:10], score=10)
 
 
 BUSINESS='公司主营业务为光模块，为云数据中心客户提供400G、800G和1.6T产品。'
@@ -89,7 +86,7 @@ def test_card_selection_keeps_annual_facets_before_high_scoring_research():
 
 def test_agent_scopes_retrieval_and_keeps_both_companies_in_final_evidence():
     from aika.qa_engine import QAEngine
-    from tests.test_centralized_multi_agent import StructuredMultiAgentLLM
+    from tests.support.centralized import StructuredMultiAgentLLM
 
     class Index:
         def __init__(self): self.calls=[]
@@ -99,7 +96,7 @@ def test_agent_scopes_retrieval_and_keeps_both_companies_in_final_evidence():
             return [hit(company,BUSINESS),hit(company,TECH)] if company else []
 
     index=Index()
-    result=QAEngine(rag_index=index,llm_client=StructuredMultiAgentLLM()).answer_question(plan().question)
+    result=QAEngine(data_version="offline-fixture-v1", rag_index=index,llm_client=StructuredMultiAgentLLM()).answer_question(plan().question)
     assert {'中际旭创','新易盛'} <= {f.get('company') for _,f in index.calls}
     assert all(c['matched'] for c in matrix(plan(),result['evidence_cards']))
     assert result['diagnostics']['agent_coverage']['missing']==[]

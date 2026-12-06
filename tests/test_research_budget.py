@@ -13,13 +13,10 @@ from aika.research_context import ContextBudget
 from aika.research_runtime import TaskResearchRuntime
 from aika.research_state import Operation, ResearchState
 from aika.research_operations import OperationBlocked
-from tests.test_research_workspace import query_store, current
+from tests.support.workspace import query_store, current
 
 
-def runtime(store, cid):
-    state = current(store, cid)
-    return TaskResearchRuntime(store, cid, 'task', state.attempt_id,
-        budget=ContextBudget(32768, 4096, 1024, 2048), source_status=lambda _: 'valid')
+from tests.support.budget import runtime
 
 
 class Model:
@@ -56,7 +53,7 @@ def test_real_kill_after_reservation_never_refunds_and_retries_once(tmp_path):
     script = '''
 import os,signal,sys
 from aika.conversation_store import ConversationStore
-from tests.test_research_budget import runtime
+from tests.support.budget import runtime
 from aika.agents.centralized import CentralLLMBudget
 store=ConversationStore(sys.argv[1]);r=runtime(store,sys.argv[2])
 class Model:

@@ -15,7 +15,7 @@ from pydantic import BaseModel
 def result_types():
     from aika.agents.centralized import AgentAssignment, AgentResult, EvidenceCandidate, ReviewReport
     from aika.agent_tools import AgentToolCall
-    from aika.agent_runner import AgentRetrievalState, AgentTraceStep
+    from aika.agent_state import AgentRetrievalState, AgentTraceStep
     from aika.agents.planner import AgentTaskPlan, AgentBudget, AgentSubtask
     from aika.agents.coverage import CoverageReport, EvidenceGap
     from aika.cypher_generator import GeneratedCypher
@@ -26,7 +26,7 @@ def result_types():
     from aika.semantic_index import SemanticHit
     from aika.professional_qa import EvidenceCard
     from aika.question_planner import QuestionPlan
-    from aika.qa_engine import HydeQuery
+    from aika.qa_retrieval import HydeQuery
     from aika.research_state import ArtifactEntry, SourceDependency
     classes = (AgentAssignment, AgentResult, AgentToolCall, GeneratedCypher,
         GraphRagResult, QueryRoute, DriftSubquestion, GraphRagPath, CompanyRanking,

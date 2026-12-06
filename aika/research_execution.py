@@ -132,12 +132,15 @@ class ResearchExecution:
         reason = local_resume_reason(store, state)
         if reason:
             raise OperationBlocked(reason, MESSAGES[reason], ACTIONS[reason])
-        model=str(getattr(engine.llm_client,'model',None) or getattr(engine.llm_client,'model_id','offline'))
+        config = getattr(engine, "config", None)
+        model = config.model_id if config is not None else str(
+            getattr(engine.llm_client,'model',None) or getattr(engine.llm_client,'model_id','offline'))
         if model!=state.model_id or getattr(engine,'agent_runner','')!='langgraph' or not getattr(engine,'enable_agent',False):
             raise OperationBlocked('config_incompatible','请恢复原模型和默认 LangGraph 执行配置')
         for key,value in state.effective_config.items():
             if key in vars(engine) and vars(engine)[key]!=value:
                 raise OperationBlocked('config_incompatible','当前公开执行配置与冻结配置不一致')
+        engine.require_ready()
         try:
             r=cls.from_checkpoint(store,cid,tid,source_status=source_status or live_source_status,
                                   counter=counter or getattr(engine,'research_token_counter',None))

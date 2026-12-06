@@ -21,7 +21,7 @@ def require_resume_enabled(task_id):
 
 
 class RecoveryFailure(StrictModel):
-    reason_code: Literal["config_incompatible", "budget_exhausted", "source_unavailable", "source_deleted",
+    reason_code: Literal["generation_failed", "config_incompatible", "budget_exhausted", "source_unavailable", "source_deleted",
         "operation_outcome_unknown", "checkpoint_invalid", "legacy_no_checkpoint", "transient_error",
         "worker_start_failed", "recovery_write_failed"]
     public_message: str
@@ -63,39 +63,12 @@ def resume_operations(turn):
 
 def local_config_from_env():
     """Public, offline projection. No clients, credentials or service probing."""
-    import os
-    from aika.research_context import ContextBudget
-    from aika.qa_engine import normalize_agent_runner, normalize_agent_max_steps, normalize_rerank_mode, normalize_contextualizer_mode
-    values = {"agent_runner": normalize_agent_runner(os.getenv("QA_AGENT_RUNNER", "langgraph")),
-              "enable_agent": os.getenv("QA_ENABLE_AGENT", "true").casefold() != "false",
-              "agent_max_steps": normalize_agent_max_steps(os.getenv("QA_AGENT_MAX_STEPS", "4"))}
-    values.update(rerank_mode=normalize_rerank_mode(os.getenv("QA_RERANK_MODE", "auto")),
-                  contextualizer_mode=normalize_contextualizer_mode(os.getenv("QA_CONTEXTUALIZER_MODE", "auto")))
-    integers = {"RAG_TOP_K": ("rag_top_k", 6), "SEMANTIC_TOP_K": ("semantic_top_k", 8),
-        "QA_GRAPH_LIMIT": ("graph_limit", 50), "QA_RERANK_TOP_N": ("rerank_top_n", 12),
-        "QA_EVIDENCE_TOP_N": ("evidence_top_n", 6), "QA_MULTI_AGENT_MAX_WORKERS": ("multi_agent_max_workers", 5),
-        "QA_MULTI_AGENT_MAX_LLM_CALLS": ("multi_agent_max_llm_calls", 12),
-        "QA_HISTORY_MAX_TURNS": ("history_max_turns", 3), "QA_HISTORY_MAX_CHARS": ("history_max_chars", 4000),
-        "QA_HISTORY_SUMMARY_MAX_CHARS": ("history_summary_max_chars", 1600)}
-    for env, (key, default) in integers.items():
-        values[key] = int(os.getenv(env, str(default)))
-    for env, key, default in (("QA_ENABLE_HYDE", "enable_hyde", True),
-            ("QA_ENABLE_LLM_PLANNER", "enable_llm_planner", False),
-            ("QA_ENABLE_LLM_CYPHER", "enable_llm_cypher", False),
-            ("QA_HISTORY_COMPRESSION_ENABLED", "history_compression_enabled", True)):
-        values[key] = os.getenv(env, str(default)).casefold() != "false"
-    values["multi_agent_task_timeout_seconds"] = max(1.0, float(os.getenv("QA_MULTI_AGENT_TASK_TIMEOUT_SECONDS", "90")))
-    budget = ContextBudget.from_env() or ContextBudget(32768, max(4096, int(os.getenv("LLM_MAX_TOKENS", "4096"))), 1024, 2048)
-    values.update(context_window=budget.window, context_output_reserve=budget.output_reserve,
-                  context_overhead=budget.overhead, context_margin=budget.safety_margin)
-    model = os.getenv("LLM_MODEL", "")
-    key = os.getenv("LLM_API_KEY", "").strip()
-    configured = key and key.casefold() not in {"replace-me", "changeme", "your-api-key"} and os.getenv("LLM_BASE_URL", "").rstrip("/") and model
-    values["model_id"] = model if configured else "offline"
-    return values
+    from aika.qa_config import QAConfig
+    return QAConfig.from_env().public_values()
 
 
 ACTIONS = {
+    "generation_failed": "检查模型服务后，在剩余预算与重试上限内显式继续研究",
     "config_incompatible": "恢复原模型和执行配置，或保留成果后另建任务",
     "budget_exhausted": "已保留成果与缺口，请导出已有成果后另建任务",
     "source_unavailable": "检查资料服务和原资料版本后，使用新的请求 ID 再次继续",
@@ -108,6 +81,7 @@ ACTIONS = {
     "recovery_write_failed": "检查本地存储，重启服务扫描原记录后再继续",
 }
 MESSAGES = {
+    "generation_failed": "回答生成失败，已保留证据及已保存半稿，尚未完成核验",
     "config_incompatible": "执行配置或检查点版本不兼容",
     "budget_exhausted": "调用或上下文预算不足，已保留成果与缺口",
     "source_unavailable": "资料服务或来源版本暂时无法核验，已保留成果",
@@ -162,9 +136,26 @@ def local_resume_reason(store, state):
             read_graph_checkpoint(store, state)
         except (ValueError, KeyError, TypeError, OSError, RecursionError):
             return "checkpoint_invalid"
+        # p9/p10 changed execution/source semantics. Never infer a missing mode
+        # or dataset identity, and never rewrite a historical fingerprint.
+        config = state.effective_config
+        if (config.get("mode") not in {"research", "demo"}
+                or config.get("graph_backend") not in {"csv", "neo4j", "none"}
+                or not config.get("data_version")):
+            return "config_incompatible"
         # Publishing an already verified answer does not require a model call.
         if state.next_node != "publish" and state.budget.remaining_calls == 0:
             return "budget_exhausted"
+    if state.next_node == "generate_answer":
+        generations = [o for o in state.budget.operations if o.kind == "artifact" and o.node == "generate_answer"]
+        if generations:
+            key = generations[-1].operation_key
+            latest = max((o for o in generations if o.operation_key == key), key=lambda o: o.retry_index)
+            if latest.status in {"failed", "unknown"}:
+                if state.budget.retries_started >= state.budget.limits.max_retries:
+                    return "budget_exhausted"
+                if latest.retry_index >= 1:
+                    return "operation_outcome_unknown"
     if state.reason_code == "operation_outcome_unknown":
         return "operation_outcome_unknown"
     return None

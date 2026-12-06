@@ -1,0 +1,85 @@
+
+.workspace {
+  position: relative;
+  min-width: 0;
+  max-height: 100vh;
+  overflow: auto;
+  overflow-x: hidden;
+}
+
+.geometric-backdrop {
+  position: fixed;
+  inset: 0 0 0 292px;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.arc {
+  position: absolute;
+  border: 1px solid rgba(18, 23, 28, 0.26);
+  border-radius: 50%;
+}
+
+.arc-left {
+  left: -156px;
+  top: 38px;
+  width: 380px;
+  height: 380px;
+  background: rgba(27, 32, 37, 0.06);
+}
+
+.arc-right {
+  right: -150px;
+  bottom: -130px;
+  width: 400px;
+  height: 400px;
+  background: rgba(20, 25, 30, 0.92);
+}
+
+.paper-block {
+  position: absolute;
+  background: rgba(177, 160, 135, 0.16);
+}
+
+.top-block {
+  right: 0;
+  top: 0;
+  width: 255px;
+  height: 280px;
+}
+
+.bottom-block {
+  right: 72px;
+  bottom: 0;
+  width: 320px;
+  height: 94px;
+}
+
+.line {
+  position: absolute;
+  width: 1px;
+  background: rgba(22, 27, 31, 0.2);
+}
+
+.line-one {
+  right: 184px;
+  top: 54px;
+  height: 340px;
+}
+
+.line-two {
+  left: 96px;
+  top: 360px;
+  height: 320px;
+}
+
+.square-dot {
+  position: absolute;
+  top: 100px;
+  right: 330px;
+  width: 40px;
+  height: 40px;
+  background: #151a20;
+  opacity: 0.16;
+}

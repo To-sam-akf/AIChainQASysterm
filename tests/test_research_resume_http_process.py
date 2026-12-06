@@ -23,8 +23,8 @@ pytestmark = pytest.mark.usefixtures("enabled_research_resume")
 
 from aika.conversation_store import ConversationStore
 from tests.p0_harness import offline_scope
-from tests.research_fault_harness import observe, assert_preserved, save_observations
-from tests.test_research_resume_process import FileIndex, FileModel, record, rows
+from scripts.support.research_observation import observe, assert_preserved, save_observations
+from tests.support.process import FileIndex, FileModel, record, rows
 
 
 def wait_for(predicate, timeout=20):
@@ -39,7 +39,7 @@ def wait_for(predicate, timeout=20):
 
 def child(root, boundary, phase, fd):
     import uvicorn
-    from aika import api, conversation_tasks
+    from aika import api, api_deps, conversation_tasks
     from aika.conversation_tasks import ConversationTaskRuntime
     from aika.qa_engine import QAEngine
     from aika.research_runtime import TaskResearchRuntime
@@ -62,7 +62,7 @@ def child(root, boundary, phase, fd):
                         for r in task()["research"]["assignment_receipts"].values()))
                     pause(boundary)
                 return []
-        engine = QAEngine(rag_index=FileIndex(root, phase), llm_client=FileModel(root, phase, True), research_memory=Memory())
+        engine = QAEngine(data_version="offline-fixture-v1", rag_index=FileIndex(root, phase), llm_client=FileModel(root, phase, True), research_memory=Memory())
         engine.research_source_status = lambda _: "valid"
         def close():
             record(root, phase, "close", live_workers=bool(runtime._all_workers))
@@ -99,12 +99,12 @@ def child(root, boundary, phase, fd):
         watcher.start()
         signal.signal(signal.SIGTERM, lambda *_: None)  # Uvicorn restores it after graceful shutdown.
         with patch.object(conversation_tasks, "runtime", runtime), \
-             patch.object(api, "_cached_conversation_store", lambda: store), \
+             patch.object(api_deps, "_cached_conversation_store", lambda: store), \
              patch.object(TaskResearchRuntime, "begin_stage", begin), \
              patch.object(TaskResearchRuntime, "checkpoint_stage", checkpoint), \
              patch.object(TaskResearchRuntime, "publish", publish):
             app = api.create_app()
-            api._initialized_engines.append(engine)
+            api_deps._initialized_engines.append(engine)
             app.dependency_overrides[api.get_conversation_store] = lambda: store
             app.dependency_overrides[api.get_qa_engine] = lambda: engine
             app.dependency_overrides[api.get_qa_engine_factory] = lambda: lambda: engine
@@ -297,7 +297,7 @@ def test_two_tcp_deaths_exhaust_read_retry_without_third_physical_call(tmp_path)
 
 
 def test_tcp_backup_restore_keeps_original_and_backup_bytes(tmp_path):
-    from tests.test_service_recovery_process import hashes
+    from tests.support.service_process import hashes
     source, backup, restored = (tmp_path / name for name in ("source", "backup", "restored"))
     with service(source, "generate_answer", "first") as (client, process):
         start_task(client)

@@ -353,3 +353,6 @@ export type MessageStreamEvent = EventEnvelope & (
   | { type: "research_snapshot"; snapshot: ResearchSnapshot }
   | { type: "final"; conversation: Conversation; turn: ConversationTurn; snapshot?: ResearchSnapshot }
   | { type: "error"; message: string; seq?: number });
+
+export type View = "chat" | "overview" | "graph" | "knowledge";
+export type DetailTab = "collaboration" | "research" | "verification" | "evidence" | "cypher" | "diagnostics" | "graph";

@@ -1118,8 +1118,8 @@ class ConversationStore:
         raise InvalidConversationError("Export format must be md or json")
 
     def history_messages(self, conversation_id: str) -> list[dict[str, str]]:
-        from aika.api import redact_deleted_sources
-        return conversation_messages_from_turns(redact_deleted_sources(self.get(conversation_id)).get("turns") or [])
+        from aika import api_projection
+        return conversation_messages_from_turns(api_projection.redact_deleted_sources(self.get(conversation_id)).get("turns") or [])
 
     def _load_with_path(self, conversation_id: str) -> tuple[dict[str, Any], Path]:
         path = self._path_for_id(conversation_id)

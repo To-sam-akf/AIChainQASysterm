@@ -203,7 +203,7 @@ def test_qa_result_exposes_graphrag_payload_without_new_api_endpoint() -> None:
             }
         ],
     )
-    engine = QAEngine(csv_graph=graph, rag_index=None, research_memory=memory(), llm_client=None)
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo", csv_graph=graph, rag_index=None, research_memory=memory(), llm_client=None)
 
     result = engine.answer_question("液冷产业链有哪些上市公司？")
 

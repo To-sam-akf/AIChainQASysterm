@@ -238,7 +238,7 @@ def test_research_memory_improves_topic_company_answer(tmp_path: Path) -> None:
             }
         ],
     )
-    engine = QAEngine(csv_graph=graph, rag_index=None, research_memory=memory, llm_client=None)
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo", csv_graph=graph, rag_index=None, research_memory=memory, llm_client=None)
 
     result = engine.answer_question("液冷产业链有哪些上市公司？")
 

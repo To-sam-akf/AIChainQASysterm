@@ -269,9 +269,13 @@ class OpenAICompatibleClient:
                 response = requests.post(self.chat_url, headers=headers, json=request_payload, timeout=self.timeout)
                 status_code = response.status_code
                 if response.status_code == 400 and allow_response_format:
+                    last_error = RuntimeError("LLM request rejected response_format (HTTP 400)")
+                    error = str(last_error)
                     allow_response_format = False
                     continue
                 if response.status_code == 400 and allow_thinking:
+                    last_error = RuntimeError("LLM request rejected thinking parameters (HTTP 400)")
+                    error = str(last_error)
                     allow_thinking = False
                     self._thinking_runtime_disabled = True
                     continue
@@ -301,38 +305,45 @@ class OpenAICompatibleClient:
         headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
         last_error: Exception | None = None
         allow_thinking = "thinking" in payload or "reasoning_effort" in payload
-        for attempt in range(self.max_retries):
+        attempts = self.max_retries if self.request_attempt_limit is None else self.request_attempt_limit
+        request_id = uuid.uuid4().hex
+        for attempt in range(attempts):
+            started = time.perf_counter()
+            emitted = complete = sent = False
+            status_code, usage, finish_reason, error = None, None, "", ""
+            request_payload = dict(payload)
+            if not allow_thinking:
+                request_payload.pop("thinking", None)
+                request_payload.pop("reasoning_effort", None)
             try:
-                request_payload = dict(payload)
-                if not allow_thinking:
-                    request_payload.pop("thinking", None)
-                    request_payload.pop("reasoning_effort", None)
                 from aika.task_lifecycle import require_execution_active
                 require_execution_active()
-                with requests.post(
-                    self.chat_url,
-                    headers=headers,
-                    json=request_payload,
-                    timeout=self.timeout,
-                    stream=True,
-                ) as response:
-                    if response.status_code == 400 and allow_thinking:
+                sent = True
+                with requests.post(self.chat_url, headers=headers, json=request_payload,
+                                   timeout=self.timeout, stream=True) as response:
+                    status_code = response.status_code
+                    if status_code == 400 and allow_thinking:
                         allow_thinking = False
                         self._thinking_runtime_disabled = True
+                        last_error = RuntimeError("LLM stream rejected thinking parameters (HTTP 400)")
+                        error = str(last_error)
                         continue
                     response.raise_for_status()
                     for line in response.iter_lines(decode_unicode=True):
-                        if not line:
+                        if not line or not line.strip().startswith("data:"):
                             continue
-                        text = line.strip()
-                        if not text.startswith("data:"):
-                            continue
-                        data_text = text[5:].strip()
+                        data_text = line.strip()[5:].strip()
                         if data_text == "[DONE]":
+                            complete = True
+                            # Preserve the transport terminator without changing the DTO.
+                            yield ChatStreamChunk(finish_reason="[DONE]")
                             return
                         data = json.loads(data_text)
                         choice = (data.get("choices") or [{}])[0]
                         delta = choice.get("delta") or {}
+                        finish_reason = str(choice.get("finish_reason") or finish_reason)
+                        usage = data.get("usage") or usage
+                        emitted = True
                         yield ChatStreamChunk(
                             content=str(delta.get("content") or ""),
                             reasoning_content=str(delta.get("reasoning_content") or ""),
@@ -340,12 +351,34 @@ class OpenAICompatibleClient:
                             usage=data.get("usage"),
                             finish_reason=str(choice.get("finish_reason") or ""),
                         )
+                        if finish_reason and finish_reason != "stop":
+                            raise RuntimeError("LLM stream ended incompletely: " + finish_reason)
+                    if finish_reason != "stop":
+                        raise RuntimeError("LLM stream ended without a completion marker")
+                    complete = True
                     return
             except (requests.RequestException, ValueError, KeyError, IndexError) as exc:
                 last_error = exc
-                if attempt + 1 < self.max_retries:
-                    time.sleep(1.5 * (attempt + 1))
-        raise RuntimeError(f"LLM stream failed after {self.max_retries} attempts: {last_error}")
+                error = type(exc).__name__
+                # Reissuing after any output could duplicate text and consumption.
+                if emitted or attempt + 1 >= attempts:
+                    raise
+                time.sleep(1.5 * (attempt + 1))
+            except BaseException as exc:
+                error = type(exc).__name__
+                raise
+            finally:
+                if sent and self.request_observer is not None:
+                    self.request_observer({
+                        "request_id": request_id, "attempt": attempt + 1, "kind": "llm",
+                        "role": REQUEST_ROLE.get(), "request": request_payload,
+                        "usage": usage, "http_status": status_code, "error": error,
+                        "finish_reason": finish_reason or None, "complete": complete,
+                        "elapsed_ms": round((time.perf_counter() - started) * 1000, 2),
+                        "parameter_downgrade": status_code == 400 and allow_thinking is False
+                            and any(key in request_payload for key in ("thinking", "reasoning_effort")),
+                    })
+        raise RuntimeError(f"LLM stream failed after {attempts} attempts: {last_error}")
 
 
 class MockLLMClient:

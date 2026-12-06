@@ -3,14 +3,14 @@ from dataclasses import replace
 
 import pytest
 
-from aika.agent_runner import AgentRetrievalState
+from aika.agent_state import AgentRetrievalState
 from aika.agents.centralized import EvidenceCandidate, ReviewReport
 from aika.agents.coverage import CoverageReport
 from aika.professional_qa import EvidenceCard
 from aika.research_invalidation import source_invalidation
 from aika.research_operations import OperationBlocked
 from aika.research_state import ResearchState
-from tests.test_research_state import initial, running, partial, HASH
+from tests.support.state import initial, running, partial, HASH
 
 DOC = 'a' * 32
 

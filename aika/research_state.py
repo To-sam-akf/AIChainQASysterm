@@ -33,6 +33,7 @@ NODE_EDGES = {None: {"plan"}, "plan": {"dispatch"}, "dispatch": {"query_wave"},
               "generate_answer": {"verify_answer"}, "verify_answer": {"publish", None},
               "publish": {None}}
 SAFE_CONFIG_KEYS = {
+    "mode",
     "agent_runner", "enable_agent", "agent_max_steps", "enable_hyde", "enable_llm_planner",
     "enable_llm_cypher", "contextualizer_mode", "rerank_mode", "rag_top_k", "semantic_top_k",
     "evidence_top_n", "rerank_top_n", "graph_limit", "multi_agent_max_workers",

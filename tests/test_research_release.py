@@ -5,12 +5,12 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
-from aika import api, conversation_tasks
+from aika import api, api_deps, conversation_tasks
 from aika.conversation_tasks import ConversationTaskRuntime, RecoveryServiceError
 from aika.research_recovery import local_config_from_env, resume_enabled
 from aika.research_runtime import TaskResearchRuntime
 from tests.p0_harness import offline_scope
-from tests.test_service_recovery import stopped, params, eventually
+from tests.support.recovery import stopped, params, eventually
 
 
 @pytest.fixture(autouse=True)
@@ -37,13 +37,13 @@ def test_disabled_http_and_sync_have_no_execution_or_persisted_failure(tmp_path,
     raw["turns"][0]["result"]["knowledge_document"] = {"document_id": "a" * 32, "content": "private evidence"}
     store._new_path(cid).write_text(json.dumps(raw))
     monkeypatch.setattr(conversation_tasks, "runtime", runtime)
-    monkeypatch.setattr(api, "_cached_conversation_store", lambda: store)
+    monkeypatch.setattr(api_deps, "_cached_conversation_store", lambda: store)
     app = api.create_app()
     app.dependency_overrides[api.get_conversation_store] = lambda: store
     def forbidden():
         pytest.fail("disabled continuation constructed a client")
     forbidden.cache_clear = lambda: None
-    monkeypatch.setattr(api, "_cached_qa_engine", forbidden)
+    monkeypatch.setattr(api_deps, "_cached_qa_engine", forbidden)
     app.dependency_overrides[api.get_qa_engine_factory] = lambda: forbidden
     with TestClient(app) as client:
         before = store._new_path(cid).read_bytes()
@@ -128,13 +128,48 @@ def test_disabled_projection_preserves_incompatible_reason(tmp_path):
 
 
 def test_api_directory_is_configurable_without_touching_default(tmp_path, monkeypatch):
-    api._cached_conversation_store.cache_clear()
+    api_deps._cached_conversation_store.cache_clear()
     monkeypatch.setenv("CONVERSATION_DATA_DIR", str(tmp_path / "integration"))
     try:
-        store = api._cached_conversation_store()
+        store = api_deps._cached_conversation_store()
         assert store.directory == tmp_path / "integration"
         assert not store.directory.exists()
         cid = store.create()["id"]
         assert store._new_path(cid).is_file()
     finally:
-        api._cached_conversation_store.cache_clear()
+        api_deps._cached_conversation_store.cache_clear()
+
+
+@pytest.mark.parametrize("missing", ["mode", "graph_backend", "data_version"])
+def test_unidentified_old_profile_is_readable_but_cannot_resume(tmp_path, monkeypatch, missing):
+    from types import SimpleNamespace
+    from aika.conversation_store import ConversationStore
+    from aika.qa_engine import QAEngine
+    from aika.research_operations import OperationBlocked
+    from scripts.support.acceptance_files import tree_hashes
+    from tests.support.resume import CountedIndex, CountedModel
+    store = ConversationStore(tmp_path / "old-profile")
+    cid = store.create()["id"]
+    engine = QAEngine(data_version="offline-fixture-v1", rag_index=CountedIndex(), llm_client=CountedModel())
+    # A self-consistent temporary old checkpoint is frozen without the field;
+    # no historical file, fingerprint or graph object is subsequently rewritten.
+    old = SimpleNamespace(**{key: value for key, value in vars(engine).items() if key != missing})
+    turn = {"task_id": "research", "question": "浪潮信息有哪些产品？", "status": "pending",
+        "lead_role_id": "chief", "thinking_enabled": False, "reasoning_effort": "",
+        "request_id": "request", "request_signature": "signature", "events": [], "answer": "", "result": {}}
+    research = TaskResearchRuntime.initial(store, cid, turn, old)
+    research.initialize_inputs(turn, [])
+    store.begin_task(cid, turn)
+    store.recover_tasks()
+    before = tree_hashes(store.directory)
+    view = store.with_research_views(store.get(cid))["turns"][0]["recovery"]
+    assert not view["can_resume"] and view["reason_code"] == "config_incompatible"
+    assert store.export(cid, "json")[0] and store.export(cid, "md")[0]
+    monkeypatch.setenv("QA_RESEARCH_RESUME_ENABLED", "true")
+    state = store.task(cid, "research")["research"]
+    with pytest.raises(OperationBlocked) as caught:
+        TaskResearchRuntime.preflight_resume(store, cid, "research", engine,
+            expected_checkpoint_id=state["checkpoint_id"], expected_revision=state["revision"])
+    assert caught.value.reason_code == "config_incompatible"
+    assert tree_hashes(store.directory) == before
+    assert not engine.llm_client.counts and engine.rag_index.count == 0

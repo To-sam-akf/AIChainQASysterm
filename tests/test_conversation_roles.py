@@ -8,34 +8,21 @@ from types import SimpleNamespace
 
 import pytest
 
-from aika import api
+from aika import api, api_deps
 from aika.agents.roles import resolve_role, role_context
 from aika.conversation_store import ConversationStore, ConversationConflictError, conversation_messages_from_turns
 from aika.conversation_tasks import ConversationTaskRuntime, empty_result
 from aika.qa_engine import QAEngine
-from tests.test_api import FakeEngine, make_test_client
-from tests.test_centralized_multi_agent import SingleRagIndex
+from tests.support.api import FakeEngine, make_test_client
+from tests.support.centralized import SingleRagIndex
+
+
+from tests.support.conversations import GatedEngine, request, wait_for
 
 
 @pytest.fixture
 def anyio_backend():
     return "asyncio"
-
-
-def wait_for(store, conversation_id, task_id, predicate=lambda t: t['status'] not in {'pending', 'running'}, *, timeout=5):
-    deadline = time.monotonic() + timeout
-    while time.monotonic() < deadline:
-        turn = store.task(conversation_id, task_id)
-        if predicate(turn):
-            return turn
-        time.sleep(0.01)
-    research = turn.get('research') or {}
-    pytest.fail(f"task did not reach the expected durable state: status={turn.get('status')}, "
-                f"next_node={research.get('next_node')}, reason={research.get('reason_code')}")
-
-
-def request(question="液冷是什么", **kwargs):
-    return {"question": question, "thinking_enabled": False, "reasoning_effort": "", **kwargs}
 
 
 def test_role_resolution_precedence_and_validation():
@@ -49,7 +36,7 @@ def test_role_resolution_precedence_and_validation():
 
 def test_real_roles_execute_without_thinking_and_keep_source_locations():
     events = []
-    engine = QAEngine(rag_index=SingleRagIndex(), llm_client=None)
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo", rag_index=SingleRagIndex(), llm_client=None)
     with role_context(events.append):
         result = next(event['result'] for event in engine.answer_question_stream('浪潮信息有哪些AI服务器产品？', thinking_enabled=False) if event['type'] == 'final')
     assert {'chief', 'analyst', 'reviewer'} <= {e['role_id'] for e in events}
@@ -61,11 +48,10 @@ def test_real_roles_execute_without_thinking_and_keep_source_locations():
     assert all(e['type'] == 'role_event' for e in events)
 
 
-@pytest.mark.parametrize('agent_enabled,runner', [(True, 'legacy'), (False, 'langgraph')])
-def test_compatibility_execution_emits_only_real_steps(agent_enabled, runner):
-    engine = QAEngine(rag_index=SingleRagIndex(), llm_client=None, enable_agent=agent_enabled, agent_runner=runner)
+def test_langgraph_execution_emits_only_real_steps():
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo", rag_index=SingleRagIndex(), llm_client=None)
     runtime = ConversationTaskRuntime()
-    # Check instrumentation using actual fallback paths, not a synthetic trace adapter.
+    # Check instrumentation through actual LangGraph execution.
     from tempfile import TemporaryDirectory
     with TemporaryDirectory() as directory:
         store = ConversationStore(directory)
@@ -76,6 +62,13 @@ def test_compatibility_execution_emits_only_real_steps(agent_enabled, runner):
         roles = {e['role_id'] for e in saved['events'] if e['type'] == 'role_event'}
         assert {'chief', 'analyst', 'reviewer'} <= roles
         assert 'librarian' not in roles
+
+
+@pytest.mark.parametrize('agent_enabled,runner', [(True, 'legacy'), (False, 'langgraph')])
+def test_retired_role_execution_configs_are_rejected(agent_enabled, runner):
+    from aika.qa_config import QAConfigurationError
+    with pytest.raises(QAConfigurationError):
+        QAEngine(data_version="offline-fixture-v1", enable_agent=agent_enabled, agent_runner=runner)
 
 
 def test_parallel_completion_events_follow_execution_order(monkeypatch):
@@ -133,17 +126,6 @@ def test_timeout_cannot_be_overwritten_by_late_worker(tmp_path, monkeypatch):
     assert terminal == ['failed']
 
 
-class GatedEngine(FakeEngine):
-    def __init__(self):
-        super().__init__()
-        self.entered, self.release = threading.Event(), threading.Event()
-    def answer_question_stream(self, question, **kwargs):
-        self.entered.set()
-        assert self.release.wait(3)
-        yield {'type': 'answer_delta', 'content': 'draft'}
-        yield {'type': 'final', 'result': self.answer_question(question, **kwargs)}
-
-
 def test_detached_job_idempotency_conflicts_and_legacy_restart(tmp_path):
     runtime = ConversationTaskRuntime()
     store = ConversationStore(tmp_path)
@@ -182,7 +164,7 @@ def test_detached_job_idempotency_conflicts_and_legacy_restart(tmp_path):
 
 def test_checkpoint_restart_preserves_work_and_waits_for_explicit_resume(tmp_path):
     from tests.p0_harness import offline_scope
-    from tests.test_research_resume_integration import setup, run_until
+    from tests.support.resume import setup, run_until
     with offline_scope(tmp_path):
         store, cid, engine, research = setup(tmp_path / 'conversations')
         run_until(store, cid, engine, research, 'dispatch')
@@ -227,7 +209,7 @@ def test_librarian_tracks_actual_index_outcome(tmp_path, monkeypatch, final_stat
         calls.append(doc_id)
         return {**doc, 'status': final_status, 'active_version': 1 if final_status == 'ready' else None,
                 'semantic_status': semantic, 'error': '解析失败' if final_status == 'failed' else ''}
-    monkeypatch.setattr(api, 'knowledge_base', lambda: SimpleNamespace(get=get))
+    monkeypatch.setattr(api_deps, 'knowledge_base', lambda: SimpleNamespace(get=get))
     turn = runtime.submit(store, cid, request('收录 https://example.com'), engine,
                           lambda q: {**empty_result(q, '已接收'), 'knowledge_document': doc}, lambda c: c)
     saved = wait_for(store, cid, turn['task_id'])
@@ -284,7 +266,7 @@ def test_deleted_sources_redacted_from_role_results_and_split_deltas(monkeypatch
     @contextmanager
     def connection():
         yield Connection()
-    monkeypatch.setattr(api, 'source_reader', lambda: SimpleNamespace(store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
+    monkeypatch.setattr(api_deps, 'source_reader', lambda: SimpleNamespace(store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
     original = {'turns': [{'answer': '秘密内容', 'result': {'answer': '秘密内容'}, 'events': [
         {'type': 'role_event', 'references': [{'semantic_ref_id': f'knowledge:{doc_id}:1:0', 'evidence': '秘密内容'}]},
         {'type': 'answer_delta', 'content': '秘密'}, {'type': 'answer_delta', 'content': '内容'},
@@ -303,7 +285,7 @@ def test_deleted_source_hides_paraphrases_and_derived_numbers(monkeypatch):
     @contextmanager
     def connection():
         yield Connection()
-    monkeypatch.setattr(api, 'source_reader', lambda: SimpleNamespace(store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
+    monkeypatch.setattr(api_deps, 'source_reader', lambda: SimpleNamespace(store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
     original = {'turns': [{'question': '问题', 'answer': '衍生结论', 'research': {'manifest': {
         'note': {'source_dependencies': [{'source_id': doc_id}], 'statement': '衍生结论'}}},
         'result': {'answer': '衍生结论', 'numeric': 123456},
@@ -321,7 +303,7 @@ def test_source_validation_failure_does_not_return_unchecked_turn(monkeypatch):
     def connection():
         raise RuntimeError('data service unavailable')
         yield
-    monkeypatch.setattr(api, 'source_reader', lambda: SimpleNamespace(store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
+    monkeypatch.setattr(api_deps, 'source_reader', lambda: SimpleNamespace(store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
     conversation = {'turns': [{'answer': '敏感内容', 'result': {'evidence_cards': [
         {'semantic_ref_id': 'knowledge:' + 'c' * 32 + ':1:0'}]}}]}
     with pytest.raises(RuntimeError, match='data service unavailable'):
@@ -335,7 +317,7 @@ def test_missing_document_is_not_treated_as_valid(monkeypatch):
     @contextmanager
     def connection():
         yield Connection()
-    monkeypatch.setattr(api, 'source_reader', lambda: SimpleNamespace(store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
+    monkeypatch.setattr(api_deps, 'source_reader', lambda: SimpleNamespace(store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
     document = 'd' * 32
     conversation = {'turns': [{'answer': '派生结论', 'result': {'evidence_cards': [
         {'semantic_ref_id': f'knowledge:{document}:1:0', 'evidence': '原文'}]}}]}
@@ -350,7 +332,7 @@ def test_updated_source_keeps_original_and_marks_stale(monkeypatch):
     @contextmanager
     def connection():
         yield Connection()
-    monkeypatch.setattr(api, 'source_reader', lambda: SimpleNamespace(store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
+    monkeypatch.setattr(api_deps, 'source_reader', lambda: SimpleNamespace(store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
     original = {'turns': [{'answer': '旧版本结论', 'result': {'evidence_cards': [
         {'semantic_ref_id': f'knowledge:{document}:1:0', 'evidence': '原版本原文'}]}}]}
     response = api.redact_deleted_sources(original)
@@ -368,7 +350,7 @@ def test_deleted_knowledge_source_locator_is_redacted_without_semantic_ref(monke
     @contextmanager
     def connection():
         yield Connection()
-    monkeypatch.setattr(api, 'source_reader', lambda: SimpleNamespace(store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
+    monkeypatch.setattr(api_deps, 'source_reader', lambda: SimpleNamespace(store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
     for locator in (f'knowledge:{document}:1:0', f'knowledge:{document}'):
         original = {'turns': [{'answer': '私密派生结论', 'result': {'evidence_cards': [
             {'source': locator, 'evidence': '私密原文'}]}}]}
@@ -379,9 +361,9 @@ def test_deleted_knowledge_source_locator_is_redacted_without_semantic_ref(monke
 
 
 def test_company_comparison_shows_actual_roles_and_final_citations(tmp_path):
-    from tests.test_centralized_multi_agent import SlowGraphClient, ConcurrencyProbe
+    from tests.support.centralized import SlowGraphClient, ConcurrencyProbe
     runtime, store = ConversationTaskRuntime(), ConversationStore(tmp_path)
-    engine = QAEngine(graph_client=SlowGraphClient(ConcurrencyProbe(delay=0)), rag_index=SingleRagIndex(), llm_client=None)
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo", graph_client=SlowGraphClient(ConcurrencyProbe(delay=0)), rag_index=SingleRagIndex(), llm_client=None)
     cid = store.create()['id']
     turn = runtime.submit(store, cid, request('比较浪潮信息和中科曙光的AI服务器业务'), engine, lambda q: None, lambda c: c)
     saved = wait_for(store, cid, turn['task_id'], timeout=30)
@@ -425,7 +407,7 @@ def test_knowledge_unavailable_and_deleted_processing_document_fail_truthfully(t
     doc = {'document_id': 'a'*32, 'title': '测试资料', 'status': 'processing', 'pending_version': 1}
     def deleted(_):
         raise KeyError('deleted')
-    monkeypatch.setattr(api, 'knowledge_base', lambda: SimpleNamespace(get=deleted))
+    monkeypatch.setattr(api_deps, 'knowledge_base', lambda: SimpleNamespace(get=deleted))
     turn = runtime.submit(store, cid, request('重新处理知识库资料 ' + 'a'*32), FakeEngine(),
                           lambda q: {**empty_result(q), 'knowledge_document': doc}, lambda c: c)
     saved = wait_for(store, cid, turn['task_id'])
@@ -436,7 +418,7 @@ def test_knowledge_unavailable_and_deleted_processing_document_fail_truthfully(t
 
 
 def test_selected_role_changes_answer_focus_but_not_retrieval_query():
-    from tests.test_centralized_multi_agent import StructuredMultiAgentLLM
+    from tests.support.centralized import StructuredMultiAgentLLM
     class Capture(StructuredMultiAgentLLM):
         def chat_text(self, *, user_prompt, **kwargs):
             self.messages = user_prompt
@@ -449,7 +431,7 @@ def test_selected_role_changes_answer_focus_but_not_retrieval_query():
         def search(self, question, **kwargs):
             queries.append(question)
             return super().search(question, **kwargs)
-    engine = QAEngine(rag_index=Index(), llm_client=llm)
+    engine = QAEngine(data_version="offline-fixture-v1", rag_index=Index(), llm_client=llm)
     with role_context(lambda e: None, 'analyst'):
         list(engine.answer_question_stream('浪潮信息有哪些AI服务器产品？'))
     assert '由研报分析师牵头' in str(llm.messages)

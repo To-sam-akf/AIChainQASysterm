@@ -1,5 +1,159 @@
 # 当前交接
 
+## 2026-12-06 重构 p21：文档、交接与最终结果收尾完成
+
+- 模式：Standard。README 补充安装边界、测试分类、smoke/eval-smoke/check 与风险触发完整 fault 的入口；ARCHITECTURE 汇总 p13～p19 的 API/QA/成果/MCP/前端/脚本边界；QUALITY 记录 p20 结果与未完成风险；DECISIONS 记录 D-035～D-042；HANDOFF/PROGRESS/操作步骤/原计划同步到 p21。
+- 最终结论：p1～p19 结构重构完成，p20 离线跨模块/回滚验证完成；**真实模型/embedding/PostgreSQL/Neo4j/部署链路未授权、未运行，整体保持待验证**。本次不把离线 e2e、假服务或退出 0 解释为研究质量/真实集成通过。
+- 未完成/风险：真实集成（正常研究、选定后端故障、模型中断与显式恢复、原文回查、同会话成果追问）；动态资料完整写入、Neo4j、生产部署；S1 持久预留与第三方/代理客户端重试边界、S2 来源全部失效后的可恢复投影（独立审查 should-fix，已记录见 p20）；GraphExplorer >500kB chunk 与 websockets 弃用告警保留。
+- 验证：最终 check 599 passed+1 skipped（358.39s）+风险触发 fault 90 passed（201.86s）+web build；全量离线 1033 passed、12 skipped（335.79s）；显式 e2e 11 passed（30.40s）；备份恢复 2 passed；恢复定向 61 passed（53.50s）。文档/链接/配置示例与 `git diff --check` 自检完成；工作树、用户资料、历史实验和既有差异保留，未提交或推送。
+- 下一步：若需真实集成，另获模型额度、专用数据库/embedding 与部署授权，按 p20 第 5～6 项重新冻结资料/配置/上限与评分口径后执行；S1/S2 作为后续核心行为修复单独立项并配定向测试。
+
+## 2026-12-06 重构 p20：跨模块离线验证、回滚与独立审查（真实集成待授权）
+
+- 模式：Strict（离线部分）。最终 `check` 退出 0：directed 599 passed、1 skipped（358.39s）；风险检测触发完整 fault 90 passed（201.86s）；web lint/build 通过；Task gate/diff 通过。全量离线 `init.sh test` 1033 passed、12 skipped（335.79s；1 真实 PostgreSQL + 11 浏览器未设 URL）。隔离 Vite+Chrome 显式 e2e 11 passed（30.40s，2 条既有 websockets 弃用警告）。
+- 恢复/回滚：完整目录备份/恢复用例 2 passed（11.25s，source/backup 字节保持）；中断/继续、查询复用、来源失效、重复请求定向 61 passed（53.50s）；临时会话目录与调用计数/账本/对象哈希由既有用例核对。未执行真实模型/数据库/Neo4j/部署回滚；未覆盖真实外部链路。
+- 独立审查：无阻断问题；两项 should-fix 留作未完成项，未在本结构重构中修改。S1：持久预留“一次预留=一次物理请求”仅对 `OpenAICompatibleClient` 以复制并设置 attempt limit 保证，其他同接口代理/注入客户端仍可能使用默认重试；出厂装配始终为 OpenAICompatibleClient，故当前链路安全。S2：来源全部失效且 resume 启用时，`activate_resume` 已提交失效状态后抛出 `source_deleted`，失败投影仍可能 can_resume=True；再次继续会以空候选进入 summarize 并浪费一次模型调用，但不会发布错误报告或超额，且需显式开启恢复。两者均记录了具体代码位置与边界，后续作为核心行为修复单独立项。
+- 真实集成：未获模型额度/专用数据库/embedding/部署授权，未运行正常研究、后端故障、模型中断恢复、原文回查、同会话成果追问；真实链路状态保持“待验证”。本轮未提交或推送。
+- 收尾：PR/branch 文档、p21 收尾与最终风险清单同步；工作树、用户资料、历史实验、`dist/` 旧包保持。
+
+## 2026-12-06 重构 p19：开发脚本、依赖与安装边界整理完成
+
+- 模式：Standard。新增 `scripts/README.md`，按数据准备/索引、评测诊断、证据审校/成果、验收支持分组说明 30 余个显式脚本；注明不自动执行、真实数据库/模型/download 仍需授权、`support/` 不加载 pytest/假模型。仅对 `scripts/migrate_postgres.py` 增加安全的 `--help`（argparse 在 load_dotenv/migrate 前），其余脚本入口与调用者未移动。根 README 增加“安装边界”：轻量 MCP/CLI（jinja2/mcp/pydantic，SQLite/CSV）、完整 Web `[full]`、开发 `uv sync --frozen --all-extras --dev`、PDF `[pdf]`，并链接 scripts 索引。
+- 依赖：`[project.optional-dependencies].dev` 与 `[dependency-groups].dev` 经核对内容一致，保留为 pip/uv 双入口并加注释；新增打包测试要求二者同步、full 含 fastapi/uvicorn/langgraph/psycopg/playwright，pdf 含 playwright，console script 为 `aika = aika.aika_cli:main`。未改动依赖版本、未升级依赖栈，`uv.lock` 未变；`uv lock --check` 解析 79 包通过。
+- 验证：指定五文件 **57 passed（0.61s）**；`migrate_postgres.py`、`prepare_stage1_data.py`、`build_rag_index.py`、`build_embedding_index.py`、`evaluate_qa.py`、`build_sample_pack.py` 的 `--help` 全部退出 0；`aika --help` 与 `main.py api --help` 退出 0。`uv build --out-dir /tmp/p19-final/dist` 实际生成 0.1.4 sdist+wheel（未覆盖仓库既有 0.1.3 `dist/`）；wheel 校验包含示例知识包与 bundled skill、`aika` 入口、extras `dev/full/pdf`，基础依赖仅 jinja2/mcp/pydantic。日志 `/tmp/p19-final/`。
+- 边界：未安装/连接真实数据库或模型，未改业务代码、安装方式或版本约束；构建仅写入临时目录，既有 `dist/` 未动。未提交或推送。p1～p19 完成，下一步 p20（真实集成仍需另授权）。
+- 收尾：README、scripts 索引、ARCHITECTURE、DECISIONS D-041、PROGRESS、QUALITY、操作步骤及原计划 p19 记录更新；features.json 不改。
+
+## 2026-12-06 重构 p18：统一 smoke、check 与 CI 入口完成
+
+- 模式：Standard。`init.sh` 成为 smoke/检查/分类的唯一实现：`smoke` 仅运行确定性离线 demo 主链路；`eval-smoke` 保留 QA limit 5 + Agent limit 1 的小样本诊断并按需/定期运行；新增 `full-fault` 与 `category <core|offline|fault|browser|eval|integration>`。`check` 继续 task-gate + diff + directed_tests + web-check，并在检测到 `aika/research_*`、`conversation_*`、`task_lifecycle`、`api*`、`qa_engine/services/config`、`llm_client`、`langgraph_runner`、`agents/` 等风险路径变更时自动追加完整 fault 类别；`AIKA_FULL_FAULT=1/0` 可显式覆盖，CI 用 `AIKA_DIFF_BASE` 复用同一判断。
+- CI：`.github/workflows/ci.yml` 改为调用 `init.sh check`（fetch-depth: 0、传递 PR base/commit 前的 base）与 `init.sh smoke`，移除独立的 full pytest、task-gate、demo/QA/Agent 重复步骤与单独 frontend build（check 在 web 变更时执行 lint/build）；新增 `.github/workflows/quality-diagnostics.yml` 每周定时 + 手动触发 `init.sh eval-smoke` 和 `tests/test_eval_quality_gate.py`，保留 `qa_quality_exit` 对缺失/空/不一致报告的拒绝行为。
+- 验证：`smoke` 退出 0（离线 demo 产物生成，默认 KG_DATA_DIR=data/curated）；`eval-smoke` 退出 0（小样本诊断，不当作质量验收）；`category core` 347 passed、1 skipped（15.44s）；`tests/test_eval_quality_gate.py` 13 passed（0.31s）。调整后的 `check` 退出 0：先 599 passed、1 skipped（304.15s），风险检测实际触发“追加完整 fault”，再 90 passed（182.52s），随后 web lint/build 通过；Task gate/diff 通过。两段结果分别记录，不合并成单一通过数；GraphExplorer >500kB chunk 警告保留。日志 `/tmp/p18-final/{smoke,eval-smoke,category-core,eval-gate,check}.log`；两个 workflow YAML 已解析校验。
+- 对比 p1 同环境：p1 check 493 passed、311.78s；本轮 directed 599+90 分两段执行，时间增加来自新增测试和风险触发的完整 fault，未把退出 0 解释为研究质量通过。
+- 边界：未运行真实模型/数据库/浏览器或部署；未改业务代码、测试断言或恢复/数据库安全 fixture；未提交或推送。p1～p18 完成，下一步 p19。
+- 收尾：README、QUALITY、DECISIONS D-040、PROGRESS、操作步骤及原计划 p18 记录更新；无功能状态变化，features.json 不改。
+
+## 2026-12-06 重构 p17：测试风险分类完成
+
+- 模式：Standard。在 `pyproject.toml` 声明 `core/offline/fault/browser/eval` 标记，并在 `tests/conftest.py` 用单一映射在收集阶段附加分类（未知模块默认 core）；既有 `integration` 保留为真实服务/浏览器显式 opt-in。分类不改变默认执行集合，也不关闭任何既有用例。
+- 分类结果：共收集 1044 项，未分类 0；core 348（实跑 347 passed、1 skipped）、offline 373 passed、fault 90 passed、eval 272 passed、browser 11（独立 e2e 已验证）；budget/workspace 同时标 offline+fault。`tests/test_database_test_safety.py` 14 passed，数据库隔离与显式恢复 fixture 未改。
+- 审计：740 个顶层测试函数无跨文件重名；未发现可安全合并的重复用例；legacy 相关用例均保护当前拒绝/兼容行为（retired runner/workflow 拒绝、旧 JSON 只读、旧来源脱敏），未发现退役专属测试，故本轮无删除/合并。README 与 QUALITY 增加分类命令、触发条件与边界说明。
+- 验证日志 `/tmp/p17-tests/{core,offline,fault,eval,safety}.log`、收集日志 `/tmp/p17-*-collect.log`；本轮未重跑完整 check（marker/conftest 改动不影响业务代码，各类别已分别实跑）。未提交或推送。p1～p17 完成，下一步 p18。
+- 收尾：DECISIONS D-039、PROGRESS、QUALITY、操作步骤及原计划 p17 记录更新；无功能状态变化，features.json 不改。
+
+## 2026-12-06 重构 p16：前端展示组件、样式与类型拆分完成
+
+- 模式：Standard。`App.tsx` 由 2267 行降至 277 行，只保留页面组合、路由级视图、Claim 修正状态更新与懒加载入口；展示组件迁入 `web/src/components/`：`Sidebar`、`ChatView`（含 Composer/MessagePair/Feedback/ThoughtProgress）、`DetailDrawer`、`ResearchOutputs`（报告/图表/表格/清单/Task 输出）、`VerificationPanel`、`EvidenceCards`（含 ClaimReview/JsonBlock/SubgraphMini）、`OverviewView`、`GraphCanvas`、`GeometricBackdrop`；共享格式化放 `markdown.tsx`、`conversationDisplay.ts`、`labels.ts`，跨区域 `View`/`DetailTab` 归入 `types.ts`。沿用既有 ResearchWorkspace/RoleWorkspace/Inspector，未替换 UI/状态库，未新增空转发组件。
+- 样式：`styles.css` 整理为按组件导入的聚合入口，实际规则按原顺序拆到 `styles/{base,sidebar,layout,chat,detail,graph,overview,toast,responsive,knowledge,roles,research,history}.css`；脚本校验拼接字节与原文件完全一致，未复制规则或改变级联顺序。GraphExplorer 懒加载与独立 `graph-explorer.css` 未改。
+- 验证：`init.sh web-check` 通过（eslint 无错误；tsc + vite build 成功；CSS 产物 49.99kB、index JS 239.52kB，GraphExplorer 1,509.01kB 的 >500kB chunk 警告保留）。隔离 Vite + Chrome 的 `init.sh e2e` **11 passed、2 条既有 websockets 弃用警告、28.62s**，覆盖桌面/移动端布局、面板开关、原文查看、引用定位、成果选择、刷新/切换只读、断线重放和同请求重试。本轮仅前端改动，未重跑 Python 定向/check；日志 `/tmp/p16-web-check.log`、`/tmp/p16-e2e.log`、`/tmp/p16-vite.log`。
+- 边界：未改 HTTP API、后端、`researchEvents.ts` 合并算法、数据结构、依赖或构建工具；浏览器 API 全部拦截，一条为本地真实 HTTP + 假引擎，不是真实外部服务验收。未提交或推送。p1～p16 完成，下一步 p17。
+- 收尾：ARCHITECTURE、D-038、PROGRESS、QUALITY、操作步骤及原计划 p16 记录更新；无功能状态变化，features.json 不改。
+
+## 2026-12-06 重构 p15：前端会话、订阅与研究操作控制器完成
+
+- 模式：Standard。新增 `web/src/hooks/useResearchWorkspace.ts`（414 行），集中会话加载/切换/新建/删除/置顶/重命名、状态/示例/角色引导、任务事件订阅、显式继续、成果选择与追问提交；`App.tsx` 由 2586 行降至 2267 行，只保留展示状态与页面编排。`request_id`（提交与恢复）、任务 ID、事件序号、snapshot revision/last_seq 防护、navigation epoch、`submissionAbort`、`resumePending`/`resumeRequests`+sessionStorage 同请求重试均原样迁移；事件合并仍在 `researchEvents.ts`，其导出与行为未改。
+- 行为保持：刷新只读已有任务、切换会话取消旧订阅、迟到响应按 epoch/currentId 丢弃、任务终态与 `final` 结束后才停止订阅；无新增研究 POST 路径。成果选择在提交时作为 `source_task_id`/`artifact_ids` 传递，成功后清空。
+- 验证：`init.sh web-check` 通过（eslint 无错误；tsc+vite build 成功，保留既有 GraphExplorer >500kB chunk 警告）。隔离 Vite（127.0.0.1:5199）+ Chrome 的既有 `init.sh e2e` **11 passed，2 条既有 websockets 弃用警告，27.07s**；新增会话切换只读用例（断言仅 GET `conversations/second`、无 POST/无 resume）。默认 `init.sh check` 退出 0：599 passed、1 skipped（真实 PostgreSQL）320.64s，含 web lint/build 与 Task gate/diff。日志 `/tmp/aika-p15-final/{web-check,e2e,check}.log`。
+- 覆盖对应：刷新不 POST、超时后用同一 request_id、断线重放游标 3→7、草稿替换与计划保留、终态/final 区别、成果选择追问、会话切换只读均由浏览器用例覆盖；API 全部拦截，其中一条使用本地真实 HTTP + 假引擎，不是真实外部服务验收。
+- 边界：未改 `researchEvents.ts` 合并算法、HTTP API、后端代码、依赖或构建配置；未运行真实模型/PostgreSQL/Neo4j 或部署回滚；未提交或推送。p1～p15 完成，下一步 p16。
+- 收尾：ARCHITECTURE、D-037、PROGRESS、QUALITY、操作步骤及原计划 p15 记录更新；无功能状态变化，features.json 不改。
+
+## 2026-12-06 重构 p14：研究任务、成果构建与 MCP 边界完成
+
+- 模式：Standard。成果构建职责从 `aika/research_agent.py` 迁入新模块 `aika/research_outputs.py`（29 个函数/常量，30 个公开名字），成为 Web QA、LangGraph runner 支持代码与 Core CSV 后端的唯一共享入口；它只从已选证据生成 report/table/checklist/gaps/coverage，不执行任务、不写持久状态、不声称会话恢复。`aika/agents/research_agent.py` 继续只负责独立任务执行与 JSONL 任务存储；旧 `aika/research_agent.py` 改为显式薄重导出（同一函数对象），不是第二实现。QAEngine、agent_support、CSV 后端及测试导入改指新模块。
+- 验证：29 个原定义主体 AST 完全一致、0 缺失；兼容包装 30 个名字与规范模块为同一对象；新增成果模块职责/兼容重导出测试及 Core/MCP 子进程轻量导入边界测试（禁止加载 `aika.api`、QAEngine、PostgreSQL 检索、embedding/模型与会话模块，也不加载 scripts/tests）。七文件定向 71 passed 2.25s（基线 69 passed 1.64s）；QAEngine 消费者冒烟 16 passed 1.22s；默认 `init.sh check` 退出 0：599 passed、1 skipped（真实 PostgreSQL），329.79s，Task gate/diff 通过，Web 无改动跳过 lint/build。日志 `/tmp/aika-p14-final/{static,check}.log`、`/tmp/aika-p14-seven.log`、`/tmp/aika-p14-extra.log`；改前备份与哈希 `/tmp/aika-p14-baseline/`、`/tmp/aika-p14-baseline.sha256`。
+- 边界：SQLite 后端保留其不同证据结构的直接 report spec 构建，未强行统一；`aika.report` 继续拥有 spec/渲染。未改变 CSV/SQLite 实现、安装依赖、可选 PDF 边界、schema/runner/codec 或恢复策略；MCP/Core 不因重构连接 PostgreSQL、embedding 或模型。未运行真实服务、浏览器或部署回滚，未提交或推送。
+- 收尾：ARCHITECTURE、D-036、PROGRESS、QUALITY、操作步骤及原计划 p14 记录更新；无功能状态变化，features.json 不改。p1～p14 完成，下一步 p15。
+
+## 2026-12-06 重构 p13：按领域拆分 FastAPI 路由和依赖完成
+
+- 模式：Strict（按 p13 说明上调：搬迁含 lifespan 依赖与释放顺序、后台任务提交/SSE 与会话写入路由）。`aika/api.py` 1233 行减至 169 行，仅保留 lifespan/create_app/app 与兼容重导出；35 条 `/api` 路由按领域移入 `aika/api_routes/`（system/evaluation/agent_tasks/conversations/knowledge/graph/research），聚合 router 保留 `prefix="/api"`。公共依赖、客户端缓存工厂、初始化注册表及错误映射唯一放在 `aika/api_deps.py`；来源脱敏与 Agent 导出投影在 `aika/api_projection.py`，SSE 在 `aika/api_streaming.py`，聊天式资料命令在 `aika/api_knowledge.py`。路由模块不互相导入、不反向导入装配模块；research_protocol/conversation_tasks/conversation_store/research_runtime 的懒导入改指规范模块，`aika.api` 保留旧名字兼容重导出。请求模型、URL/方法/状态码、错误映射、脱敏与 SSE 先落盘后发送语义不变，lifespan 释放顺序逐行保持并统一走 api_deps 缓存。
+- 保持性：拆分前后 35 条路由与 27 个 OpenAPI path 集合一致；88 个原顶层定义的函数/类主体在规范化共享模块引用后 AST 完全一致；旧 `aika.api` 顶层定义名 0 缺失。新增 `tests/test_api.py::test_api_route_table_and_domain_modules_are_stable` 冻结路由表与领域归属。
+- 验证：六文件定向 93 passed 33.55s（基线 92 passed 35.56s）；进程级恢复/故障及导入守卫 47 passed 189.19s；默认 `init.sh check` 退出 0：598 passed、1 skipped（真实 PostgreSQL），306.93s，Task gate/diff 通过，Web 无改动跳过 lint/build。日志 `/tmp/aika-p13-final/{process,check,static}.log`、`/tmp/aika-p13-six-final3.log`；基线日志 `/tmp/aika-p13-baseline-six.log`、路由/名称快照 `/tmp/aika-p13-baseline-api.json`、改前文件备份与哈希 `/tmp/aika-p13-baseline/`、`/tmp/aika-p13-baseline.sha256`。
+- 失败保留：首轮进程恢复 10 failed/37 passed，原因是 lifespan 仍绑定重导出别名，测试补丁到 `api_deps` 后未生效；改为 lifespan 全走 `api_deps` 后 18 passed，完整组 47 passed。首轮六文件 1 failed/92 passed，原因是 conversation_tasks 历史过滤仍调用未限定的 `is_knowledge_command`；修正后 93 passed。原始失败日志 `/tmp/aika-p13-process.log`、`/tmp/aika-p13-six.log` 保留。
+- Strict：独立只读审查无阻断问题，4 个非阻断 nit（未用导入、聚合循环变量、兼容名字面、测试直接读取别名）已闭环；补丁点约定为 `api_deps`/`api_projection`/`api_streaming`，测试断言与场景未改。
+- 收尾：ARCHITECTURE、D-035、PROGRESS、QUALITY、操作步骤及原计划 p13 记录更新；无功能状态变化，features.json 不改。p1～p13 完成，下一步 p14。未运行真实模型/PostgreSQL/Neo4j、浏览器 e2e 或部署回滚；未提交或推送，保留既有工作树、用户资料、冻结夹具与 .env。
+
+## 2026-12-06 重构 p12：QAEngine 能力拆分完成
+
+- 模式：Standard（职责搬迁；预算、生命周期和状态提交保持现有归属）。
+- 实施：上下文、HYDE/检索、生成及答案子图分别归入 qa_context/qa_retrieval/qa_generation/qa_answer_graph；显式依赖、不缓存客户端、不反向导入引擎。QAEngine约1800行降至约780行，保留公共入口与兼容薄委托；内部工具/共享支持/LangGraph/协调器/脚本及codec更新归属。独立研究继续走公共入口。HydeQuery新旧导入为同一类型，schema/runner/codec不变。
+- 保持性：49个迁移定义的主体/常量AST保持（仅显式依赖替换及方法文档缩进调整）；六个原构造/就绪/生命周期/公共入口定义AST不变。p11失败、证据收缩、模型代理及恢复策略保持。新基线源码哈希覆盖四模块，不改历史清单。
+- 验证：旧七文件73过/2失败29.49s，修正p11遗留测试合同后75 passed29.65s；上下文35 passed1.95s、检索39 passed2.15s、生成59 passed6.67s、图与跨模块72 passed6.87s；边界/演示/独立任务/实验68 passed7.14s；最终指定七文件加策略/预算/codec等172 passed35.83s。默认check完整退出0：597 passed、1 skipped（真实PG），313.41s；task-gate/diff通过，前端无改动跳过lint/build。
+- 失败记录：成功流假模型漏结束标记、空正文旧测试仍期待隐式补调，已按p11合同更新，未改生产策略。新增codec身份测试首轮漏必需query_mode导致1失败，夹具修正后通过，日志保留于/tmp/aika-p12-*.log，实施记录在重构原计划。
+- 收尾：架构、D-034、进度及p12状态更新；未发生业务功能状态变化，features.json不改。p1～p12完成，下一步p13。未运行真实服务、浏览器、全量pytest或部署回滚；保留原差异、用户资料、冻结夹具与.env，未提交或推送。
+
+## 2026-12-06 重构 p11：生成失败与显式重试完成
+
+- 模式：Strict（生成失败、持久预算与恢复边界；独立审查及隔离副本回滚）。
+- 实施：统一 GenerationFailure 策略；正式研究不以模板替代模型失败，demo 才模板。无证据/指标缺口/核验后摘录和结论收缩保留。断流不补调同步，不把半稿作为完整草稿；incomplete草稿、脱敏真实错误与unknown消费保持。显式继续受原操作身份、预占及重试上限约束，SSE/GET恢复资格一致。独立JSONL任务保存失败证据，不新增恢复功能。
+- 验证：用户指定六文件首轮68 passed105.31s；加入策略后的七文件87 passed112.74s；最后策略19 passed6.19s（含无正文错误不可变保存补丁）。演示/独立研究/运行器等53 passed1.51s；浏览器10 passed25.89s，2条既有websockets弃用告警。最终默认check退出0：551 passed、1真实PG skipped，312.19s；task-gate/diff通过，前端代码无改动跳过lint/build。
+- Strict：独立审查问题全部闭环；独立四文件49 passed6.77s，最终策略与备份20 passed7.01s。中断完整目录备份并仅恢复到新目录继续，原目录/backup字节保持，旧unknown与incomplete对象保持，模型+1、检索+0；无正文真实错误在成功恢复后仍以原attempt的不可变缺口成果保留、哈希不变。
+- 失败保留：首轮check520过/1跳/1失败320.01s，原因是检查期间源码修改令P0两次环境哈希不同；其独立重跑通过，冻结后完整check通过。早期新增测试暴露缺导入/网络分类，均已修复复验。日志在 /tmp/aika-p11-{check,check-final,final,policy-last,error-history,browser-final}.log；历史记录不删改。
+- 边界：schema v3/runner v2/codec v1不变；新generation_failed恢复审计不承诺旧代码完整读取，回滚须隔离副本并保留兼容版本导出。未运行真实模型/数据库/部署回滚，未提交或推送，保留原工作树与历史实验。p1～p11完成，下一步p12。
+
+## 2026-12-06 重构 p7～p10：运行器退役、模式与检索边界完成
+
+- 模式：Strict（运行器退役、恢复兼容及显式模式/检索语义调整；独立审查与隔离回滚）。
+- 实施：普通同步/流式/独立研究统一LangGraph；legacy/fixed workflow执行代码删除，DTO旧路径保留。配置/本地装配/就绪分离，QA_MODE=research|demo默认research；退役选择、图谱auto和失效目录明确报错。Neo4j无结果/故障不切CSV，检索错误分类和来源进入诊断/缺口；关键词能力不要求向量索引。
+- 安全：启动仅标记；历史reader不构造研究引擎；显式恢复仍默认关闭并保留双重准入。新任务冻结模式/后端/来源身份，缺身份旧任务只读/导出，不改写历史指纹。真实PG/Neo4j/模型、生产部署与p11生成失败策略未验证/未实施。
+- 验证：最终请求p7/p9/p10三组合并195 passed/1真实PG skipped24.00s；模式调整后恢复120 passed46.38s；消费者24 passed、RAG评测11 passed，最后offline守卫回归24 passed0.99s。check-v3已完整退出0（520 passed/1 skipped304.46s），之后补独立RAG评测offline/demo提前拒绝，最终check-v4完整退出0：521 passed、1 skipped（真实 PostgreSQL；309.35s）；task-gate/diff通过，Web无改动按脚本跳过前端lint/build。
+- Strict：独立代码审查全部闭环；最终三处完整目录恢复、GET/SSE/导出及旧代码读取均独立复核。原/备份13/34/37文件、完成副本39文件保持；检索均新增0，查询阶段假模型json2/answer1，完整草稿后/发布前模型0；预算与receipt/引用保持。实际p6旧快照在新版均readiness前拒绝config_incompatible且可导出，p7旧代码读新成果只读reason=checkpoint_invalid。
+- 失败保留：旧分支断言/夹具身份差异造成的失败已迁移修正；check-v2 Python520过1skip但中途更新shell导致末尾退出2，不算整条通过；旧快照首轮漏模板/错误导出方法名的失败保留。最终262份代码/脚本冻结哈希全程保持；check-v4完整通过，未删除失败记录。
+- 用户配置：原.env的KG_DATA_DIR=data/curated_merged缺文件；直接demo明确退出2，没有回退。显式KG_DATA_DIR=data/curated的离线CLI实际退出0，独立任务completed，核验降级边界保留。README及offline-api显式声明目录，不修改.env。
+- 收尾：p7～p10完成，p11～p21待实施；文档、环境示例、CLI帮助及状态说明同步。新增独立RAG诊断offline/demo守卫的两场景用例通过，独立审查1项通过；本轮未跑全量pytest或真实浏览器。
+- 证据与复现：`/tmp/aika-p7-p10-09um5r_o/`，详见[阶段实施记录](../../plan/reconstruct/2026-12-05construct.md#p7p10-实施记录2026-12-06)。退役前315份文件、差异与源码包/哈希保存；历史实验用原冻结版本、数据和评分在新目录复现，旧材料不改。既有p1～p6差异、两份用户抽取计划与冻结夹具保持；未调用真实服务、迁移数据库、提交或推送。
+
+## 2026-12-06 重构 p4～p6：公共支持与运行器共享能力
+
+- 模式：Strict（当前 p6 涉及运行器共享能力与恢复 DTO 类归属，需独立审查及隔离副本验证；已完成的 p4/p5 按 Standard 执行）。
+- 已完成：p4/p5（R2）及 p6（R3 的共享能力提取）；p7～p21 待实施。43 项共享辅助定义/常量归入 `tests/support/` 的 14 个职责模块，原测试函数、断言与 fixture 保持；所有 `from tests.test_*` 工具借用（含子进程代码字符串）已迁移，三个测试模块的 `-m` 故障子进程入口继续保留。
+- 开发工具：纯观察、保持性核查、哈希和完整目录备份移到 `scripts/support/`，测试与验收脚本共同使用；原测试观察模块退出。准备/观察/备份不再加载 pytest 或假模型，普通 API 导入不加载开发支持。新准备包冻结全部支持模块；额度、账本追加、失败/unknown 计额及旧 manifest/产物未改。
+- 运行器：`agent_state.py` 唯一定义两类 DTO，旧路径重导出相同类；`agent_support.py` 提供显式规划、结果组装、计时与合并。LangGraph 不再继承/导入 legacy，legacy 仍保留原执行分支和薄包装。节点、操作身份、receipt、预算及 schema v3/runner v2/codec v1 未变。详情见[实施记录](../../plan/reconstruct/2026-12-05construct.md)，决策见 [D-031](DECISIONS.md#d-031运行器共享能力显式化与开发支持依赖归属2026-12-06)。
+- 实际验证：p4 前后均收集 406 项，27 个来源/消费者文件 **399 passed、7 skipped（323.60s）**，跳过的是未配置 `AIKA_WEB_TEST_URL` 的浏览器用例；p5 两文件 **46 passed（81.46s）**；p6 指定六文件 **153 passed（43.11s）**；随后默认 check **498 passed（296.22s；命令总耗时 297.191s）**。均退出 0，未报告告警；check 的 task-gate/diff 通过，Web 无改动按脚本跳过前端 lint/build。未跑全量 pytest、真实浏览器或真实服务验收。
+- Strict 验证：独立只读审查通过逻辑/DTO/节点与八个恢复存储文件保持性；三处旧检查点复制到新目录由新代码恢复完成，新增查询均 0，查询阶段新增假模型 json2/answer1，完整草稿后与发布前新增模型 0。原目录及备份分别 13/34/37 文件的哈希一致；实际加载 131 份原 Python 代码的隔离回滚也恢复了新 DTO 草稿检查点，新增模型/查询 0，34 文件原目录/备份保持。旧账本、成果、引用和收据由独立审查重新核对。
+- 失败与证据：首轮 p4 收集因三处导入插入 fixture 装饰器之间而失败，修正后收集清单/原断言一致；失败日志保留。首轮副本探针正确被默认关闭恢复拒绝，失败目录保留；第二轮仅在探针进程局部开启恢复，原离线函数和用户 `.env` 不变。证据在 `/tmp/aika-reconstruct-z18xcbx4/`：`p4-*-collection*.log`、`p4-tests.log`、`p5-tests.log`、`p6-core-tests.log`、`p6-check.log`、`p6-copy-results.json`、`p6-rollback-results.json` 与 `p6-rollback.log`。
+- 收尾与边界：AST/字节保持性、全部消费者收集执行、导入残留、文档链接/步骤/Bash 和差异检查通过。保留既有 p1～p3 改动、交接和用户资料；冻结测试资料、用户会话、调用账本、历史结果及 `.env` 保持。未连接真实数据库、调用付费模型、提交或推送；未开始删除 legacy/workflow。
+
+## 2026-12-06 重构 p2/p3：失效辅助代码清理
+
+- 模式：Standard（清理已核实的无调用函数，保留公开占位后端的弃用兼容入口）。
+- 已完成：p2/p3（R1）。QA 清理 7 个无有效调用函数及孤立导入，报告清理七个旧 Markdown 拼装函数和十个孤立辅助函数；保留当前报告模型/渲染入口、公司表、覆盖率、风险和缺口逻辑。删除清单与保留原因见[原计划 R1 实施记录](../../plan/reconstruct/2026-12-05construct.md#r1-实施记录2026-12-06)。操作步骤现为 p1～p3 完成、p4～p21 待实施。
+- 兼容：`format_history_for_prompt` 仍供旧 `chat_text` 接口使用；当前证据转换与专业回答降级保留。按用户选择保留 `PostgresResearchBackend` 原模块/包导出、构造参数和四个方法签名，仅实例化时以 stacklevel=2 发出 DeprecationWarning，方法仍明确抛出 NotImplementedError；普通导入不告警、不创建数据库客户端。正式 Web `PostgresRetrievalStore` 未改，决策见 [D-030](DECISIONS.md#d-030保留未实现-postgresql-core-后端的弃用兼容入口2026-12-06)；不承诺自动迁移或后续实现。
+- 实际验证：修改前 p2 为 43 passed（2.36s）、p3 为 31 passed（1.33s）；各批修改后 p2 **43 passed（2.07s）**、p3 **35 passed（1.17s）**，命令总耗时分别 3.021s、1.726s，均退出 0，0 failed、0 skipped，未报告未捕获告警。p3 新增 4 项兼容用例，显式捕获弃用警告；新进程将 DeprecationWarning 视为错误的两种导入探针通过。日志在 `/tmp/aika-reconstruct-76zoLb/` 的 `p2-before.log`、`p3-before.log`、`p2-after.log`、`p3-after.log`，不据小样本耗时宣称性能提升。
+- 自检：保留函数/类的 AST 与修改前一致，后端签名一致，被删函数无有效代码引用，孤立导入清理完毕；同名的其他模块实现保留。文档链接、步骤结构和 Bash 语法、`git diff --check` 与既有内容保持性检查通过；未重跑默认 check、全量 pytest、前端或真实集成，不将 p1 的 493 项结果算作本次代码验收。
+- 边界：基于 `ea0a8d4303c5973e75c6211ae661e741cd9d0a2a` 和既有 p1 文档继续工作。保留全部原交接、R0 记录及用户未跟踪资料；未改运行器、恢复/持久化格式、`.env` 或历史实验产物，未连接真实数据库或调用付费模型，未提交或推送。下一步为 p4/p5 测试支持代码整理，尚未实施。
+
+## 2026-12-06 重构 p1：调用边界与验证基线
+
+- 模式：Standard（调用审计、一次离线默认检查与文档归档；不实施代码清理）。
+- 已完成：根 AGENTS、最新交接、架构与质量说明阅读，`init.sh status`、四类入口与配置审计、清理候选引用核查；详情见[原计划 R0 核查记录](../../plan/reconstruct/2026-12-05construct.md#r0-核查记录2026-12-06)。[操作步骤](../../plan/reconstruct/2026-12-05construct-steps.md)中的 p1 完成，p2～p21 待实施。
+- 代码基线：`main`，`ea0a8d4303c5973e75c6211ae661e741cd9d0a2a`，Python 3.11.15。开工已有 HANDOFF 新增 20 行、未跟踪的 `plan/reconstruct/` 与 `plan/抽取优化/`；原文和用户资料全部保留。本轮只更新原计划、操作步骤与本交接，不修改业务、测试或配置代码。
+- 调用边界：保留 Web 会话 JSON/成果工作区、独立研究 JSONL、Core SQLite/CSV MCP/CLI 和独立评测入口。legacy/workflow 仍可达，默认 LangGraph 仍依赖 legacy 共享代码；10 个无仓库内调用的旧函数列为可清理候选，占位 `PostgresResearchBackend` 因包导出列为对外兼容待处理，本轮均未删除。图谱代码/示例默认 auto，本机 `.env` 为 csv；工作区默认开启、恢复默认关闭，独立研究未接入会话检查点恢复。
+- 离线基线：已在项目根专用终端原样定义操作步骤中的 `offline_pytest`，临时根目录 `/tmp/aika-reconstruct-tWq90L`。实际执行一次 `CONVERSATION_DATA_DIR="$reconstruct_case_root/conversations" ./docs/project-tracking/init.sh check`：**493 passed，0 failed，0 skipped，未报告告警**，pytest 311.78s，整条 check 312.701s，退出码 0；Task gate、差异检查通过。Web 无改动，前端 lint/build 按脚本跳过。原始日志 `/tmp/aika-reconstruct-tWq90L/check.log`；本次是新运行结果，不继承历史验收。
+- 隔离与边界：检查脚本清空数据库地址、模型/embedding 密钥与 embedding 模型，禁用 PostgreSQL 并强制 CSV；测试函数未全局开启恢复或破坏性数据库测试，恢复机制用例仍可通过各自 fixture 显式开启。未连接真实数据库、调用付费模型、修改 `.env`、覆盖历史报告/会话/账本、提交或推送。未运行全量 pytest、浏览器或真实服务验收。
+- 文档收尾：相对链接、步骤编号与字段、离线函数 Bash 语法、既有内容保持性及 `git diff --check` 检查通过；仅文档回写，未重复默认检查。下一步可按 p2 范围处理 QA 旧辅助函数，修改前仅补跑相关离线测试；冻结夹具保持原样，输出继续放临时目录。
+
+## 2026-12-05 重构操作步骤
+
+- 模式：Explore（基于既有计划细化操作文档，本轮不实施重构）。
+- 已完成：[重构操作步骤](../../plan/reconstruct/2026-12-05construct-steps.md)，将 R0～R7 拆为 p1～p21，每步采用“操作细节 / 验收成果”格式，说明目标文件、操作顺序、定向验证、兼容/回滚及真实集成授权边界；全部步骤待实施。
+- 文档验证：p1～p21 编号连续且各含两类要求字段，1 个相对链接、46 个测试文件路径有效，1 段 Bash 语法与 `git diff --check` 通过；未执行文中测试。
+- 范围：仅新增操作文档并追加本节，保留原计划、既有交接和用户未跟踪资料；未修改业务/测试/配置代码，未删除文件，未执行文中测试、模型或数据库操作，未提交或推送。
+
+## 2026-12-05 重构计划
+
+- 模式：Explore（将静态分析整理为实施计划，仅编写文档）。
+- 已完成：[重构计划](../../plan/reconstruct/2026-12-05construct.md)，按 R0～R7 说明基线、无调用代码、测试公共支持、运行器收敛、降级策略、模块拆分、前端与 CI 整理；区分保留能力、清理候选及真实集成边界。
+- 状态：计划待实施；未修改业务/测试/配置代码，未删除文件，保留既有交接改动及用户未跟踪资料。未运行 pytest、smoke、模型或数据库调用，未提交或推送；文档链接与差异检查见本轮结果。
+
+## 2026-12-05 重构前代码梳理
+
+- 模式：Explore（业务背景、执行入口、测试分层与降级逻辑的静态分析；本轮不实施重构）。
+- 范围：已阅读入口/架构/质量说明与 QA、LangGraph、会话恢复、独立研究、MCP/Core、前端和 CI 的相关实现；保留用户未跟踪的 `plan/抽取优化/`，仅追加本节交接。
+- 结论：优先核对无调用的旧辅助函数、旧报告拼装及占位后端；收敛 legacy/workflow 前先提取 LangGraph 继承和导入的共用逻辑。测试应按业务风险与执行层次整理，保留引用/数值、预算、持久化、恢复及数据库隔离保障；smoke 可统一入口和按需运行，不能把诊断退出成功当质量验收。服务缺失时的模板回答和后端自动切换可考虑收紧，证据不足时保留缺口与核验行为。以上为建议，未形成新的生效架构决策。
+- 验证：执行 `init.sh status`、源文件规模统计、AST/引用搜索及静态阅读；未运行 pytest、smoke、浏览器、模型或数据库调用。未修改业务/测试/配置代码，未删除历史实验资料，未提交或推送。
+
 ## 2026-12-05 GitHub 同步
 
 - 模式：Standard（提交已验证工作树与文档，不改变研究行为，不新增付费或数据库操作）。用户明确授权本次提交、推送及编写message。

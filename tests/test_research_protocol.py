@@ -9,15 +9,15 @@ import pytest
 pytestmark = pytest.mark.usefixtures("enabled_research_resume")
 from fastapi.testclient import TestClient
 
-from aika import api, conversation_tasks
+from aika import api, api_deps, api_projection, conversation_tasks
 from aika.conversation_store import ConversationStore
 from aika.conversation_tasks import ConversationTaskRuntime
 from aika.research_checkpoint import ResearchUpdates
 from aika.research_protocol import public_conversation, public_event, safe_json, last_seq
 from aika.research_state import transition, FailureInfo
 from tests.p0_harness import offline_scope
-from tests.test_service_recovery import stopped, params, eventually
-from tests.test_research_workspace import query_store, current, artifact
+from tests.support.recovery import stopped, params, eventually
+from tests.support.workspace import query_store, current, artifact
 
 
 @pytest.fixture(autouse=True)
@@ -57,8 +57,8 @@ def test_repeated_gets_preserve_files_calls_and_no_worker(tmp_path, monkeypatch,
     before = {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
     counts = (engine.llm_client.counts.copy(), engine.rag_index.count)
     monkeypatch.setattr(isolated, "_start_worker", lambda *a: pytest.fail("GET started a worker"))
-    monkeypatch.setattr(api, "knowledge_base", lambda: pytest.fail("GET recovered knowledge"))
-    monkeypatch.setattr(api, "_cached_qa_engine", lambda: pytest.fail("local snapshot initialized engine"))
+    monkeypatch.setattr(api_deps, "knowledge_base", lambda: pytest.fail("GET recovered knowledge"))
+    monkeypatch.setattr(api_deps, "_cached_qa_engine", lambda: pytest.fail("local snapshot initialized engine"))
     snap = client.get(base + "/research").json()
     for _ in range(3):
         events = client.get(base + "/events?after_seq=0")
@@ -122,14 +122,14 @@ def test_atomic_snapshot_then_later_delta_is_replayed_once(tmp_path, monkeypatch
     store, cid, state = query_store(tmp_path)
     old_seq = last_seq(store.task(cid, "task"))
     captured = store.capture(cid)
-    original = api.redact_deleted_sources
+    original = api_projection.redact_deleted_sources
     def race(document):
-        monkeypatch.setattr(api, "redact_deleted_sources", original)
+        monkeypatch.setattr(api_projection, "redact_deleted_sources", original)
         store.update_task(cid, "task", event={"type": "answer_delta", "content": "later"},
             attempt_id=state.attempt_id, expected_revision=state.revision)
         store.interrupt_task(cid, "task", "停止")
         return original(document)
-    monkeypatch.setattr(api, "redact_deleted_sources", race)
+    monkeypatch.setattr(api_projection, "redact_deleted_sources", race)
     snap = public_conversation(store, captured)["turns"][0]["research_snapshot"]
     assert snap["last_seq"] == old_seq and snap["revision"] == state.revision and snap["answer"] == ""
     client = client_for(store)
@@ -157,7 +157,7 @@ def fake_sources(monkeypatch, status):
                 row = {"document_id": "a" * 32, "active_version": 2 if status == "stale" else 1, "deleted_at": True if status == "deleted" else None, "status": "ready"}
                 return SimpleNamespace(fetchall=lambda: [row], fetchone=lambda: row)
         yield Connection()
-    monkeypatch.setattr(api, "source_reader", lambda: SimpleNamespace(store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
+    monkeypatch.setattr(api_deps, "source_reader", lambda: SimpleNamespace(store=SimpleNamespace(pool=SimpleNamespace(connection=connection))))
 
 
 @pytest.mark.parametrize("status,code", [("valid", 200), ("deleted", 404), ("stale", 409), ("unavailable", 503)])
@@ -259,7 +259,7 @@ def test_bad_requests_and_same_session_import_validation(tmp_path):
 
 def test_completed_parent_selected_followup_preserves_parent_and_provenance(tmp_path, isolated):
     import copy
-    from tests.test_conversation_roles import wait_for
+    from tests.support.conversations import wait_for
     store, cid, engine = stopped(tmp_path)
     client = client_for(store, engine)
     response = client.post(f"/api/conversations/{cid}/tasks/research/resume", json=params(store, cid))

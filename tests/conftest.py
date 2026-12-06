@@ -11,6 +11,75 @@ def enabled_research_resume(monkeypatch):
     monkeypatch.setenv("QA_RESEARCH_RESUME_ENABLED", "true")
 
 
+from pathlib import Path
+
+# One place for test-level risk categories; unknown modules default to the fast core set.
+TEST_CATEGORIES: dict[str, str | tuple[str, ...]] = {
+    # Browser suites are explicitly opt-in and need a running Vite server.
+    "test_research_browser.py": "browser",
+    "test_workspace_browser.py": "browser",
+    # Real process/signal/lifecycle fault coverage.
+    "test_service_recovery_process.py": "fault",
+    "test_research_resume_http_process.py": "fault",
+    "test_research_resume_process.py": "fault",
+    "test_research_fault_matrix.py": "fault",
+    "test_research_budget.py": ("offline", "fault"),
+    "test_research_workspace.py": ("offline", "fault"),
+    # Offline integration over fake clients, ASGI or local fixtures.
+    "test_agent_phase3.py": "offline",
+    "test_api.py": "offline",
+    "test_centralized_multi_agent.py": "offline",
+    "test_conversation_roles.py": "offline",
+    "test_embedding_semantic.py": "offline",
+    "test_generation_policy.py": "offline",
+    "test_graphrag_phase5.py": "offline",
+    "test_offline_demo.py": "offline",
+    "test_p0_baseline.py": "offline",
+    "test_professional_qa.py": "offline",
+    "test_rag_qa.py": "offline",
+    "test_research_acceptance_regressions.py": "offline",
+    "test_research_invalidation.py": "offline",
+    "test_research_management.py": "offline",
+    "test_research_protocol.py": "offline",
+    "test_research_query_reuse.py": "offline",
+    "test_research_release.py": "offline",
+    "test_research_resume.py": "offline",
+    "test_research_resume_integration.py": "offline",
+    "test_research_runtime.py": "offline",
+    "test_research_state.py": "offline",
+    "test_service_recovery.py": "offline",
+    "test_stage2_stage3_pipeline.py": "offline",
+    # Evaluation, benchmark, packaging and harness tooling.
+    "test_aika_mcp_install.py": "eval",
+    "test_aika_skill.py": "eval",
+    "test_aika_skill_packaging.py": "eval",
+    "test_benchmark_v2.py": "eval",
+    "test_database_test_safety.py": "eval",
+    "test_eval_platform.py": "eval",
+    "test_eval_quality_gate.py": "eval",
+    "test_experiment_report.py": "eval",
+    "test_experiments.py": "eval",
+    "test_independent_judge.py": "eval",
+    "test_knowledge_pack.py": "eval",
+    "test_p12_tools.py": "eval",
+    "test_prepare_stage1_data.py": "eval",
+    "test_rag_retrieval_eval.py": "eval",
+    "test_task_gate.py": "eval",
+}
+
+
+@pytest.hookimpl(tryfirst=True)
+def pytest_collection_modifyitems(config, items):
+    """Attach the risk category before -m selection runs."""
+    del config
+    for item in items:
+        categories = TEST_CATEGORIES.get(Path(str(item.fspath)).name, "core")
+        if isinstance(categories, str):
+            categories = (categories,)
+        for category in categories:
+            item.add_marker(getattr(pytest.mark, category))
+
+
 def pytest_addoption(parser):
     parser.addoption('--allow-destructive-postgres', action='store_true', default=False,
                      help='Enable destructive tests against an isolated local test database')

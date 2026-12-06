@@ -82,3 +82,60 @@ P9/P10 定向协议测试验证 GET 重放前后文件与模型/检索计数不�
 真实浏览器已覆盖查询和完整草稿后SIGKILL、显式恢复、DB故障503及安全下一步、引用回查、完成请求/事件重放和关闭开关的读取导出。3份初始成功receipt复用，草稿恢复后模型调用0，最终207对象哈希一致；报告为warn/partial。已做从blocked父成果发起同会话第二轮并完成，但用户维持48次上限，最终报告完成后的再次追问未运行；语义检索成功来自早期失败任务，最终任务未派发语义检索，**P0尚未全部闭环**。动态资料写入生命周期、Neo4j、生产部署仍未验证。
 
 最终默认check482 passed（322.29s），最新打包定向34 passed（28.44s），前端lint/build通过。e2e9 passed（26.27s）是独立假服务验证，不替代真实浏览器证据。真实失败包、错误探针及其修正日志保留；完整目录非覆盖恢复及独立只读审查通过。关闭演练的新完成请求只追加审计，不能将其误写成整份会话字节不变；研究、预算、成果和原备份保持。未重跑全量pytest，既有大chunk及websockets弃用告警保留。
+
+## 重构 p7～p10 的离线边界
+
+离线入口显式 `QA_MODE=demo`，仍清空数据库、模型及 embedding 配置；机制测试可显式注入假客户端并声明 fixture 数据身份，不能据此声称真实后端已验收。研究模式的每次新准入/显式继续只读复检所选数据库，不发送模型或 embedding 探测请求。embedding 未启用时，PostgreSQL 就绪检查不要求向量索引；专用语义工具沿用需要向量能力的默认检查。
+
+运行器退役与模式/来源身份调整须分别记录兼容范围。缺字段、损坏对象、未知版本和配置不一致不得通过改写冻结配置恢复；默认关闭恢复、GET/SSE 无研究及迟到回写拒绝继续作为交付门槛。完整目录恢复只以第三个新目录执行，原目录/备份以全量哈希核对。历史结果保持，真实 PostgreSQL/Neo4j 和模型链路另行授权。
+
+默认check在本轮增加离线模式/配置测试与PostgreSQL行映射/能力选择测试，保留既有恢复故障矩阵；其中真实PostgreSQL集成仍由安全fixture默认跳过。此增加不改变付费实验或真实服务的单独授权要求。
+
+
+## 重构 p13 的 HTTP 路由边界（2026-12-06）
+
+路由按领域搬迁后，交付证据以三项为准：拆分前后 35 条 (method,path) 与 27 个 OpenAPI path 集合完全一致；88 个原 `aika/api.py` 顶层函数/类主体在规范化 `api_deps`/`api_projection`/`api_knowledge`/`api_streaming` 引用后 AST 完全一致；指定六文件定向测试 93 passed，进程级 lifespan/恢复与导入守卫 47 passed，默认 `init.sh check` 598 passed、1 skipped（真实 PostgreSQL）、306.93s。`init.sh` 的 directed_tests 选择未因搬迁减少，恢复故障矩阵仍在默认门槛内。本轮为离线假模型/检索与本地进程验证，未运行真实浏览器 e2e、真实 PostgreSQL/Neo4j/模型或部署回滚；Web 无改动，前端 lint/build 跳过。
+
+
+## 重构 p14 的任务执行与成果构建边界（2026-12-06）
+
+成果构建统一入口为 `aika/research_outputs.build_research_outputs`，被 Web QA、runner 支持代码和 Core CSV 后端复用；旧 `aika.research_agent` 仅为同一对象的薄重导出，29 个原定义 AST 完全一致。独立研究任务继续使用自己的 ResearchAgent/JSONL 存储，不获得会话检查点或恢复资格；Core/MCP 子进程导入测试确认不加载 Web API、QAEngine、PostgreSQL 检索、embedding/模型或 scripts/tests。验证为七文件定向 71 passed、QAEngine 消费者冒烟 16 passed、默认 `init.sh check` 599 passed、1 skipped（真实 PostgreSQL）329.79s。SQLite 后端与 `aika.report` 的共享边界保持不变；未运行真实服务、浏览器 e2e 或部署回滚。
+
+
+## 重构 p15 的前端会话/订阅边界（2026-12-06）
+
+`useResearchWorkspace` 集中研究执行相关前端状态与请求身份，`App.tsx` 保留展示状态，`researchEvents.ts` 保持唯一事件合并实现。验证使用 `init.sh web-check`（eslint + tsc + vite build）与隔离 Vite/Chrome 的 `init.sh e2e`：浏览器拦截全部 API，覆盖刷新不 POST、会话切换只读、断线重放游标、继续请求同 request_id 重试、终态与 final 区别、成果选择追问；一条用例使用本地真实 HTTP + 假引擎。默认 `init.sh check` 599 passed、1 skipped（真实 PostgreSQL）320.64s，并执行了 Web lint/build。保留 GraphExplorer 大 chunk 与 websockets 弃用告警；未运行真实模型/数据库/部署回滚。
+
+
+## 重构 p16 的前端展示与样式边界（2026-12-06）
+
+展示组件按区域拆分后，`App.tsx` 仅 277 行；`styles.css` 作为有序聚合入口，规则按原顺序迁移并以拼接字节一致校验，避免级联变化。验证使用 `init.sh web-check`（eslint/tsc/vite build）和隔离 Vite/Chrome 的 `init.sh e2e` 11 passed（桌面/移动端、面板开关、原文、引用定位、成果选择、刷新/切换只读、断线重放、同请求重试）；构建产物 CSS 49.99kB、index JS 239.52kB，GraphExplorer 1,509.01kB 的体积告警保留。浏览器 API 全部拦截，一条为本地真实 HTTP + 假引擎；未运行真实模型/数据库/部署回滚。
+
+
+## 测试风险分类（2026-12-06）
+
+pytest 分类由 `tests/conftest.py` 的单一映射在收集阶段附加，标记声明在 `pyproject.toml`；未映射模块默认 `core`，不会因 marker 静默漏跑。当前收集 1044 项，`-m core|offline|fault|eval|browser` 均有明确结果，未分类集合为 0。分类不改变默认执行集合；`init.sh check` 仍按原 directed_tests 选择，扩展分类供日常快速检查、故障专项和按需诊断使用。
+
+- `core`：快速确定性单元/契约测试，无本地服务、子进程信号或浏览器。
+- `offline`：假客户端、ASGI 或本地 HTTP/fixture 的离线集成。
+- `fault`：子进程、信号、生命周期与恢复故障；含 budget/workspace 的崩溃子集（这些文件同时标 offline）。
+- `browser`：需要 `AIKA_WEB_TEST_URL` 与 Chrome/Chromium 的 Playwright 用例。
+- `integration`：真实 PostgreSQL/外部服务或浏览器显式 opt-in，不进入默认离线门槛。
+- `eval`：评测、benchmark、打包、task-gate 和开发工具测试。
+
+本轮审计：740 个顶层测试函数无跨文件重名，未发现可安全合并的重复用例；legacy 相关用例均断言当前拒绝/兼容行为（retired runner/workflow 拒绝、旧 JSON 只读、旧来源脱敏），退役专属测试未发现，故未删除。`tests/test_database_test_safety.py` 的数据库隔离与 `conftest.py` 的显式恢复 fixture 保持不变。
+
+
+## 重构 p18 的 smoke/check/CI 边界（2026-12-06）
+
+`init.sh` 单一维护 smoke 与检查：`smoke` 是离线 demo 主链路；`eval-smoke` 是 QA/Agent 小样本诊断，由每周/手动 `quality-diagnostics.yml` 运行并保留 eval 质量门槛测试；`check` 继续 task-gate、diff、directed_tests、web-check，并在风险路径变更时自动追加完整 fault（本地/CI 同一判断，`AIKA_DIFF_BASE`）。本轮 smoke、eval-smoke、core 347+1 skipped、eval gate 13 passed 均退出 0；check 先 599 passed+1 skipped（304.15s），风险检测触发 fault 90 passed（182.52s），随后前端 lint/build 通过。与 p1 的 493 passed/311.78s 对比时需注意测试数量与风险触发变化；退出 0 仅表示门槛通过，不是研究质量验收。GraphExplorer 体积告警保留；未运行真实模型/数据库/部署。
+
+
+## 重构 p19 的脚本与安装边界（2026-12-06）
+
+`scripts/README.md` 提供按用途分组的显式工具索引；`migrate_postgres.py` 可在不触发迁移的情况下 `--help`。安装边界写入 README：轻量 MCP/CLI、完整 Web `[full]`、开发 `uv sync --frozen --all-extras --dev`、PDF `[pdf]`；optional dev 与 dependency-group dev 保留为同一套 pip/uv 兼容入口并由打包测试同步校验。验证：指定五文件 57 passed（0.61s）；六个脚本 help、`aika --help`、`main.py api --help` 退出 0；`uv lock --check` 解析 79 包；`uv build --out-dir /tmp/p19-final/dist` 实际生成 0.1.4 sdist+wheel，校验核心依赖仅 jinja2/mcp/pydantic、extras dev/full/pdf、示例知识包、bundled skill 和 `aika` 入口。构建只写临时目录，未覆盖既有 0.1.3 `dist/`；未安装/连接真实数据库或模型。
+
+
+## 重构 p20/p21 的最终离线边界（2026-12-06）
+
+最终 check 退出 0：directed 599 passed、1 skipped（358.39s），风险检测触发完整 fault 90 passed（201.86s），web lint/build 通过；全量离线 `init.sh test` 1033 passed、12 skipped（335.79s，1 真实 PostgreSQL + 11 浏览器未设 URL）；隔离 Vite/Chrome e2e 11 passed（30.40s）；备份恢复 2 passed；恢复/查询复用/来源失效/重复请求定向 61 passed（53.50s）。独立审查无阻断，S1（持久预留与非标准代理客户端重试边界）与 S2（来源全部失效后的恢复投影）作为 should-fix 未在结构重构中修改，需后续单独立项并配定向测试。真实模型/embedding/PostgreSQL/Neo4j/部署链路未授权、未运行，整体保持待验证；离线/假服务结果不能替代真实集成或质量验收。

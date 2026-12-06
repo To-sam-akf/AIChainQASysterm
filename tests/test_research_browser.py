@@ -28,7 +28,7 @@ def page():
 
 
 def payload(status="interrupted"):
-    from tests.test_api import FakeEngine
+    from tests.support.api import FakeEngine
     result = FakeEngine().answer_question("三公司研究")
     snapshot = {"conversation_id": "session", "task_id": "task", "attempt_id": "a1", "checkpoint_id": "checkpoint",
         "revision": 1, "last_seq": 2, "status": status, "answer": "旧草稿", "generation_id": "g1",
@@ -259,21 +259,21 @@ def test_real_http_resume_waits_for_final_and_preserves_call_counts(page, tmp_pa
     import uvicorn
     from fastapi import FastAPI
     from fastapi.middleware.cors import CORSMiddleware
-    from aika import api, conversation_tasks
+    from aika import api, api_deps, api_streaming, conversation_tasks
     from aika.conversation_tasks import ConversationTaskRuntime
     from tests.p0_harness import offline_scope
-    from tests.test_service_recovery import stopped
+    from tests.support.recovery import stopped
     with offline_scope(tmp_path):
         store, cid, engine = stopped(tmp_path / "conversations")
     runtime = ConversationTaskRuntime()
     monkeypatch.setattr(conversation_tasks, "runtime", runtime)
-    monkeypatch.setattr(api, "_cached_qa_engine", lambda: pytest.fail("browser GET initialized external engine"))
+    monkeypatch.setattr(api_deps, "_cached_qa_engine", lambda: pytest.fail("browser GET initialized external engine"))
     service = FastAPI()
     service.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
     service.include_router(api.router)
     service.dependency_overrides[api.get_conversation_store] = lambda: store
     service.dependency_overrides[api.get_qa_engine_factory] = lambda: lambda: engine
-    original = api.conversation_task_events
+    original = api_streaming.conversation_task_events
     async def delayed(*args, **kwargs):
         async for block in original(*args, **kwargs):
             if block.startswith("event: research_snapshot"):
@@ -283,7 +283,7 @@ def test_real_http_resume_waits_for_final_and_preserves_call_counts(page, tmp_pa
                 data["turn"]["answer"] = data["turn"]["research_snapshot"]["answer"] = data["snapshot"]["answer"] = "final-only-verified-marker"
                 block = api.sse_event("final", data)
             yield block
-    monkeypatch.setattr(api, "conversation_task_events", delayed)
+    monkeypatch.setattr(api_streaming, "conversation_task_events", delayed)
     sock = socket.socket(); sock.bind(("127.0.0.1", 0)); sock.listen(128)
     port = sock.getsockname()[1]
     server = uvicorn.Server(uvicorn.Config(service, log_level="error", lifespan="off"))
@@ -314,3 +314,58 @@ def test_real_http_resume_waits_for_final_and_preserves_call_counts(page, tmp_pa
         assert counts == (engine.llm_client.counts, engine.rag_index.count) and len(operations) == 1
     finally:
         runtime.shutdown(); server.should_exit = True; thread.join(5); sock.close()
+
+
+def test_generation_failure_keeps_half_draft_and_evidence_visible(page):
+    conversation = payload('interrupted')
+    turn = conversation['turns'][0]
+    turn['answer'] = 'P11未完成半稿'
+    turn['error'] = '回答生成中断，已保留半稿和证据'
+    state = turn['research_snapshot']
+    state.update(answer=turn['answer'], reason_code='generation_failed')
+    state['recovery'].update(reason_code='generation_failed', public_message=turn['error'],
+        safe_next_action='检查模型后显式继续研究')
+    requests = mock_api(page, conversation)
+    assert page.get_by_text('P11未完成半稿', exact=False).first.is_visible()
+    assert page.get_by_text('研究已中断，以下为未完成内容', exact=False).is_visible()
+    assert page.get_by_text('回答生成中断，已保留半稿和证据', exact=False).first.is_visible()
+    assert page.get_by_role('button', name='继续研究', exact=True).is_visible()
+    page.get_by_role('button', name='查看计划与成果').click()
+    workspace = page.get_by_role('region', name='研究工作区')
+    workspace.get_by_role('button', name='读取原文 E1').click()
+    workspace.get_by_text('延迟读取原文', exact=False).wait_for()
+    assert not [r for r in requests if r[0] == 'POST']
+
+
+def test_switching_conversations_is_read_only(page):
+    first = payload()
+    second = payload()
+    second.update(id="second", title="第二会话")
+    requests = []
+    def route(request):
+        path = urlsplit(request.request.url).path.removeprefix("/api/")
+        requests.append((request.request.method, path, request.request.post_data))
+        if path == "status":
+            data = {"settings": {"thinking_enabled": False, "reasoning_effort": "low", "reasoning_efforts": ["low", "medium", "high"]}}
+        elif path == "examples":
+            data = {"examples": []}
+        elif path == "agent/roles":
+            data = {"roles": []}
+        elif path == "conversations":
+            data = {"conversations": [{**{key: value for key, value in item.items() if key != "turns"},
+                "preview": "研究", "turn_count": 1} for item in (first, second)]}
+        elif path == "conversations/session":
+            data = first
+        elif path == "conversations/second":
+            data = second
+        else:
+            request.fulfill(status=404, content_type="application/json", body="{}")
+            return
+        request.fulfill(content_type="application/json", body=json.dumps(data))
+    page.route("**/api/**", route)
+    page.goto(os.environ["AIKA_WEB_TEST_URL"], wait_until="networkidle")
+    page.locator(".history-open").filter(has_text="第二会话").click()
+    page.locator(".header-breadcrumb").filter(has_text="第二会话").wait_for()
+    assert ("GET", "conversations/second", None) in requests
+    assert not [row for row in requests if row[0] == "POST"]
+    assert not [row for row in requests if row[1].endswith("/resume")]

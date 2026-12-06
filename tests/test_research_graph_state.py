@@ -8,7 +8,7 @@ import types
 
 import pytest
 
-from aika.agent_runner import AgentRetrievalState, AgentTraceStep
+from aika.agent_state import AgentRetrievalState, AgentTraceStep
 from aika.agent_tools import AgentToolCall
 from aika.agents.centralized import AgentAssignment, AgentResult, EvidenceCandidate, ReviewReport
 from aika.agents.coverage import CoverageReport, EvidenceGap
@@ -22,6 +22,23 @@ from aika.research_state import ArtifactEntry, SourceDependency
 
 META = dict(task_id='task', config_fingerprint='a'*64, checkpoint_id='checkpoint',
             next_node='verify_answer', last_completed_node='generate_answer', round_index=0)
+
+
+@pytest.mark.parametrize("name,kwargs", [
+    ("AgentRetrievalState", {}),
+    ("AgentTraceStep", dict(step=1, phase="plan", thought="saved thought", action="saved action")),
+])
+def test_legacy_dto_imports_share_the_persisted_codec_identity(name, kwargs):
+    from aika import agent_runner, agent_state
+
+    old_class = getattr(agent_runner, name)
+    current_class = getattr(agent_state, name)
+    assert old_class is current_class is result_types()[name]
+    encoded = encode_result(old_class(**kwargs))
+    assert encoded["dto"] == name
+    restored = decode_result(json.loads(json.dumps(encoded)))
+    assert type(restored) is current_class
+    assert encode_result(restored) == encoded
 
 
 def graph():

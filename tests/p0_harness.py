@@ -60,7 +60,7 @@ def offline_scope(directory):
         stack.enter_context(patch.dict("os.environ", {
             "TEST_DATABASE_URL": "", "DATABASE_URL": "", "LLM_API_KEY": "",
             "EMBEDDING_API_KEY": "", "EMBEDDING_MODEL": "",
-            "QA_DISABLE_POSTGRES": "true", "QA_GRAPH_BACKEND": "csv",
+            "QA_MODE": "demo", "QA_DISABLE_POSTGRES": "true", "QA_GRAPH_BACKEND": "csv",
             "AIKA_HOME": str(directory / "mcp-home"),
             "AGENT_TASK_DIR": str(directory / "agent-tasks"),
         }))
@@ -285,7 +285,7 @@ def run_baseline(output_dir):
         model, index = ScriptedLLM(), FixtureRagIndex(directory)
         if config["model"]["id"] != model.model_id:
             raise ValueError("Frozen model adapter version mismatch")
-        engine = QAEngine(llm_client=model, rag_index=index, graph_client=EmptyGraph(),
+        engine = QAEngine(data_version="offline-fixture-v1", llm_client=model, rag_index=index, graph_client=EmptyGraph(),
                           research_memory=EmptyResearch(), **config["engine"])
         runtime, store = ConversationTaskRuntime(), ConversationStore(output_dir / "conversations")
 
@@ -328,6 +328,8 @@ def run_baseline(output_dir):
                 "sha256": {name: hashlib.sha256((FIXTURE_DIR.parents[2] / name).read_bytes()).hexdigest()
                            for name in ("uv.lock", "tests/p0_harness.py", "aika/conversation_tasks.py",
                                         "aika/conversation_store.py", "aika/qa_engine.py",
+                                        "aika/qa_context.py", "aika/qa_retrieval.py",
+                                        "aika/qa_generation.py", "aika/qa_answer_graph.py",
                                         "aika/agents/qa_agent.py", "aika/langgraph_runner.py",
                                         "aika/agents/centralized.py", "aika/agents/planner.py",
                                         "aika/agents/coverage.py", "aika/agents/verification.py",

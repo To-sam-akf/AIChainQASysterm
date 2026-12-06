@@ -1,6 +1,6 @@
 from aika.professional_qa import EvidenceCard
 from aika.question_planner import heuristic_plan_question
-from aika.research_agent import build_research_outputs
+from aika.research_outputs import build_research_outputs
 
 
 def test_research_outputs_include_report_table_risks_and_gaps() -> None:
@@ -133,3 +133,14 @@ def test_research_outputs_merge_verification_gaps_and_conflicts() -> None:
     assert outputs["verification"]["status"] == "fail"
     assert outputs["meta"]["conflict_group_count"] == 1
     assert any(row["gap"] == "缺少明确风险、反证或不确定性证据。" for row in outputs["evidence_gaps"])
+
+
+def test_research_outputs_module_is_the_single_implementation() -> None:
+    import aika.research_agent as legacy
+    import aika.research_outputs as outputs
+    from aika.agents.research_agent import ResearchAgent
+
+    assert outputs.build_research_outputs.__module__ == "aika.research_outputs"
+    assert ResearchAgent.__module__ == "aika.agents.research_agent"
+    for name in legacy.__all__:
+        assert getattr(legacy, name) is getattr(outputs, name)

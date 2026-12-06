@@ -43,13 +43,13 @@ def create_runner(variants: list[Variant], config: ExperimentConfig) -> Experime
 
         engine = QAEngine.from_env()
         try:
+            engine.require_ready()
             missing = [name for name in ("llm_client", "rag_index", "semantic_index", "research_memory")
                        if getattr(engine, name) is None]
             errors = [getattr(engine.status, name) for name in ("graph_error", "rag_error", "research_error", "embedding_error", "llm_error")
                       if getattr(engine.status, name)]
             if missing or errors or (engine.csv_graph is None and engine.graph_client is None):
                 raise ConfigurationMismatch(f"Full Agent unavailable: missing={missing}, errors={errors}")
-            engine.agent_runner = "langgraph"
             return ExperimentRunner(llm_client=engine.llm_client, semantic_index=engine.semantic_index, engine=engine, config=config)
         except Exception:
             engine.close()

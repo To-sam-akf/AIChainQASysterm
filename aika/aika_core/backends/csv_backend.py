@@ -30,7 +30,7 @@ from aika.professional_qa import (
     search_csv_graph,
 )
 from aika.question_planner import QuestionPlan, heuristic_plan_question
-from aika.research_agent import build_research_outputs
+from aika.research_outputs import build_research_outputs
 from aika.research_claims import ResearchMemory
 
 

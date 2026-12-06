@@ -72,7 +72,7 @@ def artifact_validity(raw):
     Historical invalidated objects must not poison independent current outputs.
     No bodies, graph DTOs, model calls or retrieval queries are used here.
     """
-    from aika.api import source_reader
+    from aika import api_deps
     from aika.research_runtime import live_source_status
     manifest = raw.get("manifest") if isinstance(raw.get("manifest"), dict) else {}
     invalidated = raw.get("invalidated_artifacts") or {}
@@ -93,7 +93,7 @@ def artifact_validity(raw):
             identity = (source.get("source_id"), source.get("version"))
             if identity not in sources:
                 try:
-                    sources[identity] = live_source_status(source, retrieval_store=source_reader().store)
+                    sources[identity] = live_source_status(source, retrieval_store=api_deps.source_reader().store)
                 except Exception:
                     sources[identity] = "unavailable"
             statuses.append(sources[identity])
@@ -206,10 +206,10 @@ def snapshot(turn, conversation_id):
 
 def public_conversation(store, conversation):
     """Use one captured JSON document; online checks never reread task progress."""
-    from aika.api import redact_deleted_sources
+    from aika import api_projection
     original = conversation if all("recovery" in turn for turn in conversation["turns"]) else store.with_research_views(conversation)
     try:
-        redacted = redact_deleted_sources(copy.deepcopy(original))
+        redacted = api_projection.redact_deleted_sources(copy.deepcopy(original))
     except Exception:
         # Still expose readable recovery metadata, but never unchecked content.
         redacted = copy.deepcopy(original)

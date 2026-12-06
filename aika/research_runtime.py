@@ -16,6 +16,7 @@ from uuid import uuid4
 from aika.research_checkpoint import ResearchUpdates
 from aika.research_context import ContextBudget, ContextBudgetExhausted, ModelTokenCounter, build_research_context, evidence_uid, evidence_record
 from aika.research_plan import ArtifactBuffer, ResearchPlanSession, digest
+from aika.research_operations import OperationBlocked
 from aika.research_recovery import ACTIONS
 from aika.research_state import (ArtifactEntry, BudgetLimits, ResearchState, SourceDependency,
                                  SAFE_CONFIG_KEYS, transition)
@@ -125,10 +126,10 @@ def live_source_status(source, *, retrieval_store=_UNSET_STORE):
     try:
         from aika.task_lifecycle import require_execution_active
         require_execution_active()
-        from aika.api import _cached_qa_engine
+        from aika import api_deps
         # Source checks must not initialize KnowledgeBase.recover(), which writes
         # management state. Research recovery only reads the configured store.
-        store = _cached_qa_engine().retrieval_store if retrieval_store is _UNSET_STORE else retrieval_store
+        store = api_deps._cached_qa_engine().retrieval_store if retrieval_store is _UNSET_STORE else retrieval_store
         if store is None:
             return "unavailable"
         with store.pool.connection() as connection:
@@ -367,6 +368,8 @@ class TaskResearchRuntime(ResearchExecution):
         if operation.status == "succeeded":
             from aika.agent_tools import AgentToolCall
             saved = dict(self.operations.output(operation))
+            if (not str(saved.get("answer") or "").strip() or any(d.get("error") or d.get("answer_chars") == 0 or d.get("finish_reason") in {"length", "content_filter"} for d in saved.get("generation_diagnostics", []))):
+                raise OperationBlocked("checkpoint_invalid", "历史生成成果不完整，已保留证据供导出")
             saved["answer_call"] = AgentToolCall(**saved["answer_call"])
             return saved
         self.commit(events=[{"type": "draft_replaced", "generation_id": operation.operation_id,
@@ -716,9 +719,11 @@ class TaskResearchRuntime(ResearchExecution):
             state = self.require_active()
             if self.session:
                 self.session.plan = state.plan
+            from aika.generation_policy import GenerationFailure
+            generation_failed = isinstance(error, GenerationFailure)
             detail = getattr(self.context_error or error, "reason_code", "transient_error")
             reason = {"context_budget_exhausted": "budget_exhausted", "report_unverified": "source_unavailable"}.get(detail, detail)
-            if reason not in {"budget_exhausted", "source_unavailable", "source_deleted", "transient_error", "operation_outcome_unknown", "checkpoint_invalid", "config_incompatible"}:
+            if reason not in {"generation_failed", "budget_exhausted", "source_unavailable", "source_deleted", "transient_error", "operation_outcome_unknown", "checkpoint_invalid", "config_incompatible"}:
                 reason = "transient_error"
             message = {"source_unavailable": "来源过期或无法核验，已保留成果与缺口",
                        "source_deleted": "来源已删除，已保留有效成果与缺口，不能使用被删除内容",
@@ -727,20 +732,29 @@ class TaskResearchRuntime(ResearchExecution):
                        "report_unverified": "未得到通过核验的报告，已保存证据和缺口",
                        "budget_exhausted": "调用或上下文预算不足，已保留成果与缺口",
                        "operation_outcome_unknown": "操作结果尚未确认，已保留成果，请核对后决定安全下一步"}.get(reason, "研究执行失败，已保留已提交成果")
+            if generation_failed:
+                message = str(error)
             unverified = detail == "report_unverified"
             if unverified:
                 message = "报告未通过核验，草稿、证据和缺口已保存"
             if self.session and state.plan.items and self.fatal_error is None and reason != "transient_error":
                 owner = next(i.id for i in self.session.plan.items if i.kind != "comparison")
-                self.session.artifacts.add(owner, "gap", state.next_node, {"reason": message, "reason_code": reason})
+                self.session.artifacts.add(owner, "gap", state.next_node, {"reason": message, "reason_code": reason,
+                    **({"attempt_id": state.attempt_id, "generation_failure": error.partial_result["diagnostics"]} if generation_failed else {})})
                 self.save_artifacts()
                 state = self.state()
             failure = FailureInfo(attempt_id=self.attempt_id, reason_code=reason, public_message=message, stage=state.next_node)
-            stopped = transition(state, "blocked" if reason != "transient_error" else "failed", reason_code=reason,
+            stopped = transition(state, ("interrupted" if error.kind == "stream_interrupted" else "failed") if generation_failed else ("blocked" if reason != "transient_error" else "failed"), reason_code=reason,
                                  public_message=message,
                                  safe_next_action="查看核验结果与草稿，选择有效成果另建任务" if unverified else ACTIONS[reason],
                                  can_resume=not unverified and bool(state.graph_checkpoint_ref) and reason not in {"budget_exhausted", "checkpoint_invalid", "config_incompatible"}, error=failure)
+            if generation_failed:
+                from aika.research_recovery import local_resume_reason
+                if local_resume_reason(self.store, stopped):
+                    stopped = stopped.model_copy(update={"can_resume": False})
             result = dict(self.store.task(self.cid, self.tid).get("result") or {})
+            if generation_failed:
+                result.update(error.partial_result)
             if unverified:
                 result["verification"] = getattr(error, "verification", None) or {"status": "fail"}
             result["diagnostics"] = {**result.get("diagnostics", {}), "research_context": self.context_reads}

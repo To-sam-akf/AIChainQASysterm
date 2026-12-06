@@ -169,3 +169,21 @@ def _unit_vector(index: int) -> list[float]:
     vector = [0.0] * EMBEDDING_DIMENSIONS
     vector[index % EMBEDDING_DIMENSIONS] = 1.0
     return vector
+
+
+def test_keyword_readiness_does_not_require_disabled_vector_capabilities():
+    from contextlib import contextmanager
+    from types import SimpleNamespace
+    import pytest
+    from aika.postgres_retrieval import PostgresRetrievalStore, PostgresRetrievalError
+    values = {name: True for name in ("has_rag", "has_claims", "has_dossiers", "has_bm25", "has_search")}
+    values.update({name: False for name in ("has_rag_hnsw", "has_claim_hnsw", "has_dossier_hnsw", "has_vector")})
+    class Pool:
+        @contextmanager
+        def connection(self):
+            yield SimpleNamespace(execute=lambda sql: SimpleNamespace(fetchone=lambda: values))
+    store = object.__new__(PostgresRetrievalStore)
+    store.pool = Pool()
+    store.ensure_ready(require_semantic=False)
+    with pytest.raises(PostgresRetrievalError):
+        store.ensure_ready(require_semantic=True)

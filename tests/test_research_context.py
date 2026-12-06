@@ -7,7 +7,7 @@ from aika.agents.centralized import CentralLLMBudget
 from aika.research_checkpoint import ResearchUpdates, merge_updates
 from aika.research_context import (ContextBudget, ContextBudgetExhausted, build_research_context,
                                    ModelTokenCounter, check_summary, check_summary_references, evidence_record, evidence_uid)
-from tests.test_research_workspace import current, query_store
+from tests.support.workspace import current, query_store
 
 
 def card(text, source="report"):
@@ -242,7 +242,7 @@ def test_tokenizer_binding_and_unavailability_are_explicit():
 
 def test_corrupt_registry_remains_readable_in_markdown_export():
     from aika.conversation_store import conversation_markdown
-    from tests.test_research_state import initial, turn_for
+    from tests.support.state import initial, turn_for
     turn = turn_for(initial())
     turn["research"]["citation_registry"] = {"E1": [], "E2": {"bad": "uid"}}
     turn["research"]["manifest"] = {"broken": {"evidence_uid": []}}

@@ -13,8 +13,8 @@ from aika.research_context import ContextBudget
 from aika.research_operations import OperationBlocked
 from aika.research_results import decode_result, encode_result
 from aika.research_runtime import TaskResearchRuntime
-from tests.test_research_workspace import current, make_store, plan_patch, stage
-from tests.test_centralized_multi_agent import SingleRagIndex
+from tests.support.workspace import current, make_store, plan_patch, stage
+from tests.support.centralized import SingleRagIndex
 
 
 def setup_query(tmp_path):

@@ -1,8 +1,40 @@
 import json
 
+import pytest
+
 from aika.aika_core import CSVResearchBackend, ClaimRecord, ConclusionCard, EvidenceCard, EvidenceLink, GraphEdge
 from aika.aika_core.claims import load_claims
 from aika.aika_core.data_paths import DEFAULT_CLAIMS_CSV
+
+
+@pytest.mark.parametrize("method,args", [
+    ("search_evidence", ("液冷",)),
+    ("search_claims", ("液冷",)),
+    ("query_graph", ()),
+    ("get_company_profile", ("英维克",)),
+])
+def test_postgres_backend_keeps_deprecated_import_and_unimplemented_contract(method, args) -> None:
+    import warnings
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", DeprecationWarning)
+        from aika.aika_core.backends import PostgresResearchBackend
+        from aika.aika_core.backends.postgres_backend import PostgresResearchBackend as DirectBackend
+
+    assert PostgresResearchBackend is DirectBackend
+
+    # A sentinel store must only be retained, never probed or used as an adapter.
+    class UnavailableStore:
+        def __getattr__(self, name):
+            pytest.fail(f"compatibility stub accessed retrieval store: {name}")
+
+    store = UnavailableStore()
+    with pytest.warns(DeprecationWarning, match="deprecated and unimplemented") as caught:
+        backend = PostgresResearchBackend(store)
+    assert caught[0].filename == __file__
+    assert backend.retrieval_store is store
+    with pytest.raises(NotImplementedError, match="deprecated and unimplemented"):
+        getattr(backend, method)(*args)
 
 
 def test_load_claims_from_curated_csv() -> None:
@@ -103,3 +135,30 @@ def test_conclusion_and_evidence_link_are_json_serializable() -> None:
 
     assert "C1" in encoded
     assert "E1" in encoded
+
+
+def test_core_and_mcp_imports_do_not_load_web_services() -> None:
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    program = (
+        "import importlib, sys\n"
+        "for name in ('aika.aika_core', 'aika.aika_mcp.tools'):\n"
+        "    importlib.import_module(name)\n"
+        "forbidden = sorted(n for n in sys.modules if n.startswith((\n"
+        "    'aika.api', 'aika.qa_engine', 'aika.postgres_retrieval', 'aika.llm_client',\n"
+        "    'aika.embedding_client', 'aika.neo4j_client', 'aika.conversation',\n"
+        ")))\n"
+        "assert not forbidden, forbidden\n"
+        "assert 'scripts' not in sys.modules and 'tests' not in sys.modules\n"
+    )
+    completed = subprocess.run(
+        [sys.executable, "-c", program],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    assert completed.returncode == 0, completed.stdout + completed.stderr

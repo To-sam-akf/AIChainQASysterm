@@ -81,13 +81,23 @@ class ToolExecutor:
                 budget=self.budget.to_dict(),
             )
 
+        args = dict(args)
         error = ""
         before_error_count = len(self.errors)
         result: Any = None
         try:
             result = func()
         except Exception as exc:  # pragma: no cover - defensive executor boundary.
+            from aika.generation_policy import GenerationFailure
+            from aika.research_operations import OperationBlocked
+            from aika.research_runtime import ResearchPersistenceError
+            from aika.research_context import ContextBudgetExhausted
+            if isinstance(exc, (GenerationFailure, OperationBlocked, ResearchPersistenceError, ContextBudgetExhausted)):
+                raise
+            from aika.retrieval_errors import RetrievalFailure
             error = str(exc)
+            if isinstance(exc, RetrievalFailure):
+                args.update(retrieval_outcome=exc.reason_code, backend=exc.backend)
             self.errors.append(f"{tool} failed: {exc}")
         if not error and len(self.errors) > before_error_count:
             error = "; ".join(self.errors[before_error_count:])
@@ -99,6 +109,8 @@ class ToolExecutor:
             except Exception:
                 result_count = 0
 
+        if tool in {"query_graph", "search_rag", "search_research", "search_semantic", "graphrag_retrieve"} and not error:
+            args["retrieval_outcome"] = "success" if result_count else "empty"
         self.budget = self.budget.consume(requires_llm=requires_llm)
         return ToolExecution(
             tool=tool,

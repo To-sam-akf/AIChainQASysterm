@@ -1,4 +1,4 @@
-from aika.agent_runner import AgentRetrievalState
+from aika.agent_state import AgentRetrievalState
 from aika.agents.coverage import EvidenceCoverageChecker
 from aika.agents.executor import ToolBudget, ToolExecutor
 from aika.agents.planner import TaskPlanner
@@ -77,7 +77,7 @@ class ConditionalResearchMemory:
 
 def test_agent_runner_supplements_missing_company_with_scoped_query() -> None:
     memory = ConditionalResearchMemory()
-    engine = QAEngine(csv_graph=None, rag_index=None, research_memory=memory, llm_client=None)
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo", csv_graph=None, rag_index=None, research_memory=memory, llm_client=None)
 
     result = engine.answer_question("中际旭创和新易盛在光模块业务上的差异是什么？")
     diagnostics = result["diagnostics"]
@@ -101,7 +101,7 @@ class ConditionalRiskMemory:
 
 def test_agent_runner_supplements_missing_risk_evidence() -> None:
     memory = ConditionalRiskMemory()
-    engine = QAEngine(csv_graph=None, rag_index=None, research_memory=memory, llm_client=None)
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo", csv_graph=None, rag_index=None, research_memory=memory, llm_client=None)
 
     result = engine.answer_question("英维克液冷业务主要风险是什么？")
 
@@ -128,7 +128,7 @@ def test_metric_question_refuses_when_metric_evidence_remains_missing() -> None:
             }
         ],
     )
-    engine = QAEngine(csv_graph=graph, rag_index=None, research_memory=None, llm_client=None)
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo", csv_graph=graph, rag_index=None, research_memory=None, llm_client=None)
 
     result = engine.answer_question("浪潮信息AI服务器订单指标是什么？")
 

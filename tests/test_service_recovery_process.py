@@ -14,17 +14,20 @@ import time
 
 import pytest
 
+from tests.support.service_process import hashes
+
+
 pytestmark = pytest.mark.usefixtures("enabled_research_resume")
 from fastapi.testclient import TestClient
 
-from aika import api, conversation_tasks
+from aika import api, api_deps, conversation_tasks
 from aika.conversation_store import ConversationStore
 from aika.conversation_tasks import ConversationTaskRuntime
 from aika.qa_engine import QAEngine
 from aika.research_runtime import TaskResearchRuntime
 from tests.p0_harness import offline_scope
-from tests.test_research_resume_integration import setup
-from tests.test_research_resume_process import FileModel, FileIndex, record, rows
+from tests.support.resume import setup
+from tests.support.process import FileModel, FileIndex, record, rows
 
 
 def wait_until(predicate, timeout=12):
@@ -59,14 +62,14 @@ def child(root, boundary, phase):
                     assert release.wait(20)
                 return []
 
-        engine = QAEngine(rag_index=FileIndex(root, phase), llm_client=FileModel(root, phase, boundary == "partial-query"),
+        engine = QAEngine(data_version="offline-fixture-v1", rag_index=FileIndex(root, phase), llm_client=FileModel(root, phase, boundary == "partial-query"),
                           research_memory=Memory() if boundary == "partial-query" else None)
         engine.research_source_status = lambda _: "valid"
         def close():
             record(root, phase, "close", live_workers=bool(runtime._all_workers))
         engine.close = close
-        api._initialized_engines.append(engine)
-        api._cached_conversation_store = lambda: store
+        api_deps._initialized_engines.append(engine)
+        api_deps._cached_conversation_store = lambda: store
         app = api.create_app()
         app.dependency_overrides[api.get_conversation_store] = lambda: store
         app.dependency_overrides[api.get_qa_engine_factory] = lambda: lambda: engine
@@ -143,11 +146,6 @@ def complete_second(root, boundary):
         if process.poll() is None:
             process.kill()
             process.communicate(timeout=5)
-
-
-def hashes(root):
-    return {str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in root.rglob("*") if path.is_file()}
 
 
 @pytest.mark.parametrize("boundary,next_node", [("partial-query", "query_wave"),

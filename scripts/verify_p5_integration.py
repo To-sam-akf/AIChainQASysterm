@@ -16,13 +16,15 @@ import re
 
 
 async def verify(output, max_http_requests, *, question, task_max_calls, rag_only):
+    if rag_only:
+        raise ValueError("--rag-only is retired; reproduce the historical P5 run using its frozen code and data in an isolated directory")
     from aika.llm_client import load_dotenv
     load_dotenv()
     os.environ.update(EMBEDDING_MODEL="", EMBEDDING_API_KEY="", QA_GRAPH_BACKEND="csv",
                       QA_DISABLE_POSTGRES="false", LLM_MAX_TOKENS="2048")
     import httpx
     import requests
-    from aika import api
+    from aika import api, api_deps
     from aika.conversation_store import ConversationStore
     from aika.conversation_tasks import runtime
     from aika.knowledge_base import KnowledgeBase
@@ -30,18 +32,11 @@ async def verify(output, max_http_requests, *, question, task_max_calls, rag_onl
     from aika.research_context import ContextBudget
 
     engine = QAEngine.from_env()
+    engine.require_ready()
     if engine.llm_client is None or engine.retrieval_store is None:
         engine.close()
         raise RuntimeError("Required model or PostgreSQL service is unavailable")
     engine.multi_agent_max_llm_calls = min(engine.multi_agent_max_llm_calls, task_max_calls)
-    if rag_only:
-        engine.csv_graph = None
-        engine.graph_client = None
-        engine.research_memory = None
-        engine.enable_hyde = False
-        engine.enable_llm_planner = False
-        engine.enable_llm_cypher = False
-        engine.contextualizer_mode = "heuristic"
     # Deliberate conservative test cap, not a claim about the provider's window.
     engine.research_context_budget = ContextBudget(65536, 4096, 1024, 4096)
     engine.llm_client.timeout = 40
@@ -71,8 +66,8 @@ async def verify(output, max_http_requests, *, question, task_max_calls, rag_onl
             request_record.update(record)
         return response
     service = KnowledgeBase(engine.retrieval_store)
-    original_kb = api.knowledge_base
-    api.knowledge_base = lambda: service
+    original_kb = api_deps.knowledge_base
+    api_deps.knowledge_base = lambda: service
     api.app.dependency_overrides[api.get_qa_engine] = lambda: engine
     api.app.dependency_overrides[api.get_conversation_store] = lambda: store
     requests.post = capped_post
@@ -122,7 +117,7 @@ async def verify(output, max_http_requests, *, question, task_max_calls, rag_onl
         report["request_metrics"] = calls
         (output / "integration.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
         requests.post = post
-        api.knowledge_base = original_kb
+        api_deps.knowledge_base = original_kb
         api.app.dependency_overrides.clear()
         runtime.shutdown()
         engine.close()
@@ -134,9 +129,11 @@ def main():
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--max-http-requests", type=int, default=24, choices=range(1,25))
     parser.add_argument("--task-max-calls", type=int, default=12, choices=range(1,13))
-    parser.add_argument("--rag-only", action="store_true")
+    parser.add_argument("--rag-only", action="store_true", help="Retired: use the frozen historical P5 version in an isolated directory.")
     parser.add_argument("--question", default="比较中际旭创、新易盛、天孚通信的光模块业务定位，分别列出有原文支持的产品业务及资料缺口。")
     args = parser.parse_args()
+    if args.rag_only:
+        parser.error("--rag-only is retired; use the frozen historical P5 code/data in an isolated directory")
     args.output_dir.mkdir(parents=True, exist_ok=False)
     try:
         report = asyncio.run(verify(args.output_dir, args.max_http_requests, question=args.question,

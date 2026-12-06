@@ -149,7 +149,7 @@ def test_agent_runner_is_enabled_by_default_and_records_four_phase_trace() -> No
             }
         ],
     )
-    engine = QAEngine(csv_graph=graph, rag_index=None, llm_client=None)
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo", csv_graph=graph, rag_index=None, llm_client=None)
 
     result = engine.answer_question("哪些上市公司涉及AI服务器？")
     diagnostics = result["diagnostics"]
@@ -164,68 +164,25 @@ def test_agent_runner_is_enabled_by_default_and_records_four_phase_trace() -> No
     assert result["evidence_cards"]
 
 
-def test_agent_can_use_legacy_runner_when_configured() -> None:
-    graph = LocalKnowledgeGraph(
-        entities=[],
-        relations=[
-            {
-                "head_type": "Company",
-                "head_name": "浪潮信息",
-                "relation": "HAS_PRODUCT",
-                "tail_type": "Product",
-                "tail_name": "AI服务器",
-                "evidence": "浪潮信息布局AI服务器。",
-                "source_title": "报告",
-                "page": "1",
-                "source_tier": "1",
-                "section": "主营业务",
-            }
-        ],
-    )
-    engine = QAEngine(csv_graph=graph, rag_index=None, llm_client=None, agent_runner="legacy")
-
-    result = engine.answer_question("哪些上市公司涉及AI服务器？")
-
-    assert result["diagnostics"]["agent_enabled"] is True
-    assert result["diagnostics"]["agent_runner"] == "legacy"
-    assert result["diagnostics"]["langgraph_enabled"] is False
-    assert result["evidence_cards"]
+def test_agent_rejects_retired_runner() -> None:
+    import pytest
+    from aika.qa_config import QAConfigurationError
+    with pytest.raises(QAConfigurationError, match="QA_AGENT_RUNNER"):
+        QAEngine(data_version="offline-fixture-v1", agent_runner="legacy")
 
 
-def test_agent_can_be_disabled_to_use_legacy_workflow() -> None:
-    graph = LocalKnowledgeGraph(
-        entities=[],
-        relations=[
-            {
-                "head_type": "Company",
-                "head_name": "浪潮信息",
-                "relation": "HAS_PRODUCT",
-                "tail_type": "Product",
-                "tail_name": "AI服务器",
-                "evidence": "浪潮信息布局AI服务器。",
-                "source_title": "报告",
-                "page": "1",
-                "source_tier": "1",
-                "section": "主营业务",
-            }
-        ],
-    )
-    engine = QAEngine(csv_graph=graph, rag_index=None, llm_client=None, enable_agent=False)
-
-    result = engine.answer_question("哪些上市公司涉及AI服务器？")
-
-    assert result["diagnostics"]["agent_enabled"] is False
-    assert result["diagnostics"]["agent_runner"] == "workflow"
-    assert result["diagnostics"]["langgraph_enabled"] is False
-    assert result["diagnostics"]["agent_trace"] == []
-    assert result["evidence_cards"]
+def test_agent_rejects_retired_workflow() -> None:
+    import pytest
+    from aika.qa_config import QAConfigurationError
+    with pytest.raises(QAConfigurationError, match="QA_ENABLE_AGENT"):
+        QAEngine(data_version="offline-fixture-v1", enable_agent=False)
 
 
-def test_legacy_agent_uses_hyde_for_text_retrieval_only() -> None:
+def test_agent_uses_hyde_for_text_retrieval_only() -> None:
     rag = RecordingAgentRagIndex()
     graph = RecordingGraphClient()
     llm = AgentHydeLLMClient()
-    engine = QAEngine(graph_client=graph, rag_index=rag, llm_client=llm, agent_runner="legacy")
+    engine = QAEngine(data_version="offline-fixture-v1", graph_client=graph, rag_index=rag, llm_client=llm)
 
     result = engine.answer_question("浪潮信息有哪些AI服务器产品？")
 
@@ -233,14 +190,14 @@ def test_legacy_agent_uses_hyde_for_text_retrieval_only() -> None:
     assert rag.queries and all("HYDE_MARKER" in query for query in rag.queries)
     assert graph.queries
     assert result["diagnostics"]["hyde"]["generated"] is True
-    assert result["diagnostics"]["agent_runner"] == "legacy"
+    assert result["diagnostics"]["agent_runner"] == "langgraph"
 
 
 def test_langgraph_agent_reuses_single_hyde_query_for_text_agents() -> None:
     rag = RecordingAgentRagIndex()
     graph = RecordingGraphClient()
     llm = AgentHydeLLMClient()
-    engine = QAEngine(graph_client=graph, rag_index=rag, llm_client=llm)
+    engine = QAEngine(data_version="offline-fixture-v1", graph_client=graph, rag_index=rag, llm_client=llm)
 
     result = engine.answer_question("浪潮信息有哪些AI服务器产品？")
 
@@ -269,7 +226,7 @@ def test_agent_supplements_risk_question_when_risk_evidence_is_missing() -> None
             }
         ],
     )
-    engine = QAEngine(csv_graph=graph, rag_index=None, llm_client=None)
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo", csv_graph=graph, rag_index=None, llm_client=None)
 
     result = engine.answer_question("浪潮信息主要风险是什么？")
     supplement_step = result["diagnostics"]["agent_trace"][2]
@@ -280,7 +237,7 @@ def test_agent_supplements_risk_question_when_risk_evidence_is_missing() -> None
 
 
 def test_agent_verification_fails_when_no_evidence_is_available() -> None:
-    engine = QAEngine(csv_graph=None, rag_index=None, research_memory=None, llm_client=None)
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo", csv_graph=None, rag_index=None, research_memory=None, llm_client=None)
 
     result = engine.answer_question("不存在的技术有哪些公司涉及？")
 
@@ -309,7 +266,7 @@ def test_agent_replaces_unsupported_numeric_answer_with_evidence_limited_answer(
             }
         ],
     )
-    engine = QAEngine(csv_graph=graph, rag_index=None, llm_client=UnsupportedNumberLLMClient())
+    engine = QAEngine(data_version="offline-fixture-v1", csv_graph=graph, rag_index=None, llm_client=UnsupportedNumberLLMClient())
 
     result = engine.answer_question("哪些上市公司涉及AI服务器？")
 
@@ -319,7 +276,7 @@ def test_agent_replaces_unsupported_numeric_answer_with_evidence_limited_answer(
 
 
 def test_agent_uses_semantic_hits_as_evidence_cards() -> None:
-    engine = QAEngine(
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo",
         csv_graph=None,
         rag_index=None,
         research_memory=None,
@@ -353,7 +310,7 @@ def test_agent_degrades_when_semantic_search_fails() -> None:
             }
         ],
     )
-    engine = QAEngine(csv_graph=graph, rag_index=None, llm_client=None, semantic_index=FailingSemanticIndex())
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo", csv_graph=graph, rag_index=None, llm_client=None, semantic_index=FailingSemanticIndex())
 
     result = engine.answer_question("哪些上市公司涉及AI服务器？")
 

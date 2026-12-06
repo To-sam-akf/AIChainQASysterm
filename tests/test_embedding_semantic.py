@@ -242,3 +242,18 @@ def test_embedding_index_requires_database_url() -> None:
 
     assert result.returncode != 0
     assert "DATABASE_URL is required" in result.stderr
+
+
+def test_public_graphrag_tool_classifies_and_redacts_backend_timeouts(monkeypatch):
+    from types import SimpleNamespace
+    import aika.agent_tools as module
+    from aika.agent_tools import AgentTools
+    from aika.question_planner import heuristic_plan_question
+    def broken(**kwargs):
+        raise TimeoutError("SECRET-provider-url")
+    monkeypatch.setattr(module, "run_graphrag", broken)
+    tools = AgentTools(SimpleNamespace(research_memory=object()), errors=[], llm_options={}, llm_client=None)
+    _, call = tools.run_graphrag("q", heuristic_plan_question("液冷产业链"), [])
+    assert call.args["backend"] == "postgres_research"
+    assert call.args["retrieval_outcome"] == "timeout"
+    assert "SECRET" not in call.error

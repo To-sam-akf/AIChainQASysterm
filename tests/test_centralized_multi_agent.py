@@ -9,43 +9,7 @@ from aika.rag_index import RagHit
 from aika.research_claims import ResearchHit
 
 
-class ConcurrencyProbe:
-    def __init__(self, delay: float = 0.12) -> None:
-        self.delay = delay
-        self.active = 0
-        self.peak = 0
-        self.lock = threading.Lock()
-
-    def run(self) -> None:
-        with self.lock:
-            self.active += 1
-            self.peak = max(self.peak, self.active)
-        time.sleep(self.delay)
-        with self.lock:
-            self.active -= 1
-
-
-class SlowGraphClient:
-    def __init__(self, probe: ConcurrencyProbe) -> None:
-        self.probe = probe
-
-    def run_read_query(self, cypher, params, *, limit):
-        del cypher, params, limit
-        self.probe.run()
-        return [
-            {
-                "company": "浪潮信息",
-                "company_labels": ["Company"],
-                "relation": "HAS_PRODUCT",
-                "target": "AI服务器",
-                "target_labels": ["Product"],
-                "evidence": "浪潮信息布局AI服务器。",
-                "source": "测试报告",
-                "page": "1",
-                "section": "主营业务",
-                "source_tier": "1",
-            }
-        ]
+from tests.support.centralized import ConcurrencyProbe, SingleRagIndex, SlowGraphClient, StructuredMultiAgentLLM
 
 
 class SlowRagIndex:
@@ -70,7 +34,7 @@ class SlowResearchMemory:
 
 def test_centralized_runner_executes_three_retrievers_concurrently() -> None:
     probe = ConcurrencyProbe()
-    engine = QAEngine(
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo",
         graph_client=SlowGraphClient(probe),
         rag_index=SlowRagIndex(probe),
         research_memory=SlowResearchMemory(probe),
@@ -86,77 +50,8 @@ def test_centralized_runner_executes_three_retrievers_concurrently() -> None:
     assert result["evidence_cards"][0]["retrieval_agent"] == "graph"
 
 
-class SingleRagIndex:
-    def search(self, question, *, top_k, filters):
-        del question, top_k, filters
-        return [
-            RagHit(
-                chunk_id="chunk-1",
-                report_id="report-1",
-                source_title="测试报告",
-                source_tier="1",
-                source_type="annual_report",
-                page="8",
-                section="主营业务",
-                content_type="text",
-                table_id="",
-                company="浪潮信息",
-                text="浪潮信息布局AI服务器。",
-                snippet="浪潮信息布局AI服务器。",
-                score=10.0,
-            )
-        ]
-
-
-class StructuredMultiAgentLLM:
-    def chat_json(self, *, system_prompt, user_prompt, temperature=0.0, **kwargs):
-        del temperature, kwargs
-        payload = json.loads(user_prompt)
-        if "中心调度 Agent" in system_prompt:
-            return {
-                "assignments": [
-                    {
-                        "agent_type": "rag",
-                        "query": payload["question"],
-                        "filters": {},
-                        "coverage_goals": payload["required_coverage"],
-                    }
-                ]
-            }
-        if "查询 Agent" in system_prompt:
-            return {"query": payload["question"], "filters": {}}
-        if "证据审核 Agent" in system_prompt:
-            ids = [item["candidate_id"] for item in payload["candidates"]]
-            return {
-                "accepted_ids": ids,
-                "rejected_ids": [],
-                "missing_coverage": [],
-                "conflicts": [],
-            }
-        if "证据归纳 Agent" in system_prompt:
-            candidate = payload["candidates"][0]
-            return {
-                "cards": [
-                    {
-                        "candidate_ids": [candidate["candidate_id"]],
-                        "title": "AI服务器原文证据",
-                        "reason": "直接支撑问题",
-                    }
-                ]
-            }
-        return {}
-
-    def chat_text(self, *, system_prompt, user_prompt, temperature=0.2, **kwargs):
-        del system_prompt, user_prompt, temperature, kwargs
-        return "核心判断：浪潮信息布局AI服务器 [E1]。"
-
-    def chat_messages(self, *, messages, temperature=0.2, **kwargs):
-        del messages, temperature, kwargs
-        return ChatTextResult(content="核心判断：浪潮信息布局AI服务器 [E1]。")
-
-
 def test_supervisor_dynamically_selects_agent_and_summary_keeps_original_evidence() -> None:
-    engine = QAEngine(
+    engine = QAEngine(data_version="offline-fixture-v1",
         rag_index=SingleRagIndex(),
         llm_client=StructuredMultiAgentLLM(),
         multi_agent_max_llm_calls=12,
@@ -173,7 +68,7 @@ def test_supervisor_dynamically_selects_agent_and_summary_keeps_original_evidenc
 
 
 def test_raw_metric_table_stops_supplement_and_reaches_answer_prompt():
-    from tests.test_raw_metric_evidence import TABLE, raw_hit
+    from tests.support.raw_metrics import TABLE, raw_hit
 
     class TableIndex:
         def search(self, *args, **kwargs):
@@ -189,7 +84,7 @@ def test_raw_metric_table_stops_supplement_and_reaches_answer_prompt():
             return ChatTextResult(content="研发投入为12,345.67万元，占营收2.35%，资本化678.90万元[E1]。")
 
     llm = CaptureLLM()
-    result = QAEngine(rag_index=TableIndex(), llm_client=llm, multi_agent_max_llm_calls=12).answer_question(
+    result = QAEngine(data_version="offline-fixture-v1", rag_index=TableIndex(), llm_client=llm, multi_agent_max_llm_calls=12).answer_question(
         "浪潮信息2025年研发投入金额、资本化研发投入及占营收比例是多少？")
     diagnostics = result['diagnostics']
     assert diagnostics['agent_coverage']['satisfied'] == ['metric_evidence']
@@ -201,7 +96,7 @@ def test_raw_metric_table_stops_supplement_and_reaches_answer_prompt():
 
 
 def test_supplement_stops_before_budget_cannot_cover_summary_and_answer():
-    engine = QAEngine(rag_index=SingleRagIndex(), llm_client=StructuredMultiAgentLLM(),
+    engine = QAEngine(data_version="offline-fixture-v1", rag_index=SingleRagIndex(), llm_client=StructuredMultiAgentLLM(),
                       multi_agent_max_llm_calls=7)
     result = engine.answer_question('浪潮信息2025年研发投入金额和占营收比例是多少？')
     diagnostics = result['diagnostics']
@@ -239,7 +134,7 @@ class ConditionalRiskMemory:
 
 def test_review_gap_triggers_sequential_supplement_rounds() -> None:
     memory = ConditionalRiskMemory()
-    engine = QAEngine(research_memory=memory, llm_client=None)
+    engine = QAEngine(data_version="offline-fixture-v1", mode="demo", research_memory=memory, llm_client=None)
 
     result = engine.answer_question("英维克液冷业务主要风险是什么？")
 

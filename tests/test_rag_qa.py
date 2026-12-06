@@ -169,10 +169,10 @@ class HydeLLMClient:
         return "核心判断：英维克涉及液冷温控 [E1]。"
 
 
-def test_workflow_hyde_uses_question_and_hypothetical_answer_for_rag() -> None:
+def test_langgraph_hyde_uses_question_and_hypothetical_answer_for_rag() -> None:
     rag = RecordingRagIndex()
     client = HydeLLMClient()
-    engine = QAEngine(rag_index=rag, llm_client=client, enable_agent=False)
+    engine = QAEngine(data_version="offline-fixture-v1", rag_index=rag, llm_client=client)
 
     result = engine.answer_question("英维克液冷业务有哪些环节？")
 
@@ -185,7 +185,7 @@ def test_workflow_hyde_uses_question_and_hypothetical_answer_for_rag() -> None:
     assert "hyde" in result["diagnostics"]["timings_ms"]
 
 
-def test_workflow_hyde_fallbacks_keep_original_query() -> None:
+def test_langgraph_hyde_fallbacks_keep_original_query() -> None:
     cases = [
         {"llm_client": None, "enable_hyde": True, "source": "fallback_no_llm", "has_error": False},
         {"llm_client": HydeLLMClient(), "enable_hyde": False, "source": "disabled", "has_error": False},
@@ -194,16 +194,18 @@ def test_workflow_hyde_fallbacks_keep_original_query() -> None:
     ]
     for case in cases:
         rag = RecordingRagIndex()
-        engine = QAEngine(
+        engine = QAEngine(data_version="offline-fixture-v1",
             rag_index=rag,
             llm_client=case["llm_client"],
-            enable_agent=False,
+            mode="demo" if case["llm_client"] is None else "research",
             enable_hyde=bool(case["enable_hyde"]),
         )
 
         result = engine.answer_question("英维克液冷业务有哪些环节？")
 
-        assert len(rag.queries) == 1
+        # LangGraph may supplement missing coverage; HYDE must still stay off.
+        assert rag.queries
+        assert result["diagnostics"]["agent_steps"] <= engine.agent_max_steps
         assert rag.queries[0].startswith("英维克液冷业务有哪些环节？")
         assert "HYDE_ONLY_TERM" not in rag.queries[0]
         assert result["diagnostics"]["hyde"]["source"] == case["source"]
@@ -229,7 +231,7 @@ def test_qa_engine_combines_graph_and_rag_evidence(tmp_path: Path) -> None:
             "page": "10",
         }
     ]
-    engine = QAEngine(
+    engine = QAEngine(data_version="offline-fixture-v1",
         llm_client=FakeLLMClient(),
         graph_client=FakeGraphClient(graph_rows),
         rag_index=LocalRagIndex.load(index_dir),
@@ -245,7 +247,7 @@ def test_qa_engine_combines_graph_and_rag_evidence(tmp_path: Path) -> None:
 
 
 def test_qa_engine_returns_evidence_gap_answer_without_evidence() -> None:
-    engine = QAEngine(
+    engine = QAEngine(data_version="offline-fixture-v1",
         llm_client=FakeLLMClient(),
         graph_client=FakeGraphClient([]),
         rag_index=None,

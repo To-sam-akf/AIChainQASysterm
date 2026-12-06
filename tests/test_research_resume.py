@@ -94,7 +94,8 @@ def test_resume_context_never_falls_back_to_legacy_or_workflow():
     from aika.qa_engine import QAEngine
     from aika.agents.qa_agent import QAAgent
     from aika.research_operations import OperationBlocked
-    engine=QAEngine(llm_client=None, enable_agent=False)
+    engine=QAEngine(data_version="offline-fixture-v1", mode="demo", llm_client=None)
+    engine.enable_agent=False
     with pytest.raises(OperationBlocked) as error:
         engine.answer_question('q',research_runtime=object())
     assert error.value.reason_code == 'config_incompatible'

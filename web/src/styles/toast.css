@@ -1,0 +1,23 @@
+
+.toast {
+  position: fixed;
+  z-index: 40;
+  top: 20px;
+  left: calc(292px + 50%);
+  display: inline-flex;
+  max-width: min(520px, calc(100vw - 40px));
+  transform: translateX(-50%);
+  align-items: center;
+  gap: 12px;
+  border: 1px solid rgba(124, 45, 18, 0.2);
+  border-radius: 8px;
+  padding: 11px 14px;
+  color: #7c2d12;
+  background: rgba(255, 247, 237, 0.96);
+  box-shadow: 0 18px 60px rgba(35, 30, 22, 0.12);
+}
+
+.mobile-menu,
+.mobile-close {
+  display: none;
+}

@@ -20,27 +20,16 @@ from aika.research_plan import (ArtifactBuffer, ResearchPlanLimitError, Research
 from aika.research_state import ArtifactEntry, AssignmentReceipt, BudgetLimits, ResearchState, revised, transition, validate_successor
 from aika.qa_engine import QAEngine
 from tests.p0_harness import FIXTURE_DIR, FixtureRagIndex, read_json, offline_scope, run_baseline, synthetic_companies
-from tests.test_research_state import turn_for
+from tests.support.state import turn_for
+
+
+from tests.support.plans import cards, fixture_plan
 
 
 @pytest.fixture(autouse=True)
 def offline(tmp_path):
     with offline_scope(tmp_path):
         yield
-
-
-def fixture_plan(*, max_steps=4, max_calls=24, rounds=3):
-    q = QuestionPlan(question=read_json(FIXTURE_DIR / "config.json")["question"], answer_type="company_compare",
-        companies=["A公司", "B公司", "C公司"], needs_comparison=True, needs_risk=True, needs_metrics=True, needs_chain=True)
-    task = TaskPlanner(max_steps=max_steps, max_llm_calls=max_calls, max_retrieval_rounds=rounds).plan(q.question, q)
-    return q, task
-
-
-def cards(*, supplemented=False):
-    return [EvidenceCard(citation_id=f"E{index}", kind="rag", title=d["source_title"], evidence=d["text"],
-        source=d["source_title"], page=d["page"], company=d["company"], published_at=d["published_at"], period=d["period"],
-        section=d["section"]) for index, d in enumerate(read_json(FIXTURE_DIR / "corpus.json"), 1)
-        if d["visibility"] == "initial" or supplemented and d["source_id"] == "b-revenue-2025"]
 
 
 def by_id(session):
@@ -208,7 +197,7 @@ def test_initial_binding_and_rewrite_cannot_expand_company_scope():
     class Model:
         def chat_json(self, **kwargs):
             return {"query": "范围外公司", "filters": {"companies": ["D公司"]}}
-    engine = QAEngine(llm_client=Model())
+    engine = QAEngine(data_version="offline-fixture-v1", llm_client=Model())
     coordinator = CentralizedCoordinator(engine, llm_budget=CentralLLMBudget(engine.llm_client, max_calls=24), llm_options={})
     query, filters, degraded = coordinator._rewrite_query(assignment, session.question_plan)
     assert (query, filters, degraded) == (assignment.query, assignment.filters, True)
@@ -313,7 +302,7 @@ def test_runtime_limits_leave_gaps_without_next_query(tmp_path, steps, calls, re
     from tests.p0_harness import ScriptedLLM, EmptyGraph, EmptyResearch
     with synthetic_companies(config):
         model, index = ScriptedLLM(), FixtureRagIndex(FIXTURE_DIR)
-        engine = QAEngine(llm_client=model, rag_index=index, graph_client=EmptyGraph(), research_memory=EmptyResearch(),
+        engine = QAEngine(data_version="offline-fixture-v1", llm_client=model, rag_index=index, graph_client=EmptyGraph(), research_memory=EmptyResearch(),
             **{**config["engine"], "agent_max_steps": steps, "multi_agent_max_llm_calls": calls})
         try:
             result = engine.answer_question(config["question"])
@@ -440,7 +429,7 @@ def test_runtime_selected_evidence_gap_is_reported_after_complete_company_review
         return raw, selected, drafts, metadata
     monkeypatch.setattr(CentralizedCoordinator, "summarize", drop_risk)
     with synthetic_companies(config):
-        engine = QAEngine(llm_client=ScriptedLLM(), rag_index=Index(FIXTURE_DIR), graph_client=EmptyGraph(),
+        engine = QAEngine(data_version="offline-fixture-v1", llm_client=ScriptedLLM(), rag_index=Index(FIXTURE_DIR), graph_client=EmptyGraph(),
                           research_memory=EmptyResearch(), **config["engine"])
         try:
             result = engine.answer_question(config["question"])
@@ -461,7 +450,7 @@ def test_known_future_evidence_excluded_from_runtime_candidates():
 
 
 def test_annual_business_table_remains_usable_through_plan_coverage_adapter():
-    from tests.test_comparison_evidence import hit
+    from tests.support.comparison import hit
     q = QuestionPlan(question="根据宝信软件和数据港2025年年报说明业务和服务。", answer_type="company_compare",
                      needs_comparison=True, companies=["宝信软件", "数据港"])
     text = ("### 一、报告期内公司从事的业务情况\n\n| 业务分类 | 经营模式及行业情况说明 |\n| --- | --- |\n"
@@ -505,7 +494,7 @@ def test_query_failures_and_late_timeout_result_cannot_complete_plan(failure, mo
     config = read_json(FIXTURE_DIR / "config.json")
     index = Index()
     with synthetic_companies(config):
-        engine = QAEngine(rag_index=index, llm_client=None)
+        engine = QAEngine(data_version="offline-fixture-v1", mode="demo", rag_index=index, llm_client=None)
         try:
             result = engine.answer_question("A公司主营业务是什么？")
             snapshot = json.dumps(result["diagnostics"]["research_plan"], sort_keys=True)
@@ -522,7 +511,7 @@ def test_query_failures_and_late_timeout_result_cannot_complete_plan(failure, mo
 
 
 def test_requested_rd_revenue_ratio_cannot_be_replaced_by_amounts():
-    from tests.test_raw_metric_evidence import TABLE
+    from tests.support.raw_metrics import TABLE
     q = QuestionPlan(question="A公司2025年研发投入金额、资本化研发投入及占营收比例是多少？",
                      answer_type="company_profile", companies=["A公司"], needs_metrics=True)
     task = TaskPlanner().plan(q.question, q)

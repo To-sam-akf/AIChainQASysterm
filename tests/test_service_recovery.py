@@ -12,16 +12,19 @@ from types import SimpleNamespace
 import httpx
 import pytest
 
+from tests.support.recovery import eventually, params, stopped
+
+
 pytestmark = pytest.mark.usefixtures("enabled_research_resume")
 from fastapi.testclient import TestClient
 
-from aika import api
+from aika import api, api_deps
 from aika.conversation_store import ConversationStore, ConversationConflictError, RecoveryConflict
 from aika.conversation_tasks import ConversationTaskRuntime, RecoveryServiceError
 from aika.research_operations import OperationBlocked
 from aika.research_runtime import TaskResearchRuntime
-from tests.test_research_resume_integration import setup, run_until
-from tests.test_conversation_roles import request
+from tests.support.resume import setup, run_until
+from tests.support.conversations import request
 
 
 @pytest.fixture(autouse=True)
@@ -35,28 +38,6 @@ def forbid_external_services(tmp_path, monkeypatch):
             yield
         finally:
             runtime.shutdown()
-
-
-def stopped(root, boundary="initial"):
-    store, cid, engine, research = setup(root)
-    run_until(store, cid, engine, research, boundary)
-    store.recover_tasks()
-    engine.research_source_status = lambda _: "valid"
-    return store, cid, engine
-
-
-def params(store, cid, request_id="resume"):
-    state = store.task(cid, "research")["research"]
-    return dict(request_id=request_id, expected_checkpoint_id=state["checkpoint_id"], expected_revision=state["revision"])
-
-
-def eventually(predicate):
-    deadline = time.monotonic() + 10
-    while time.monotonic() < deadline:
-        if predicate():
-            return
-        time.sleep(.01)
-    raise AssertionError("condition was not reached")
 
 
 def test_startup_is_local_and_mixed_corruption_is_visible(tmp_path, monkeypatch):
@@ -265,7 +246,7 @@ def test_shutdown_commits_before_wait_and_blocks_late_results(tmp_path):
 
 def test_http_resume_validation_replay_completed_and_diagnostics(tmp_path, monkeypatch):
     store, cid, engine = stopped(tmp_path)
-    monkeypatch.setattr(api, "_cached_conversation_store", lambda: store)
+    monkeypatch.setattr(api_deps, "_cached_conversation_store", lambda: store)
     app = api.create_app()
     app.dependency_overrides[api.get_conversation_store] = lambda: store
     app.dependency_overrides[api.get_qa_engine_factory] = lambda: lambda: engine
@@ -356,7 +337,7 @@ def test_synchronous_shutdown_uses_completion_event_and_retains_interrupted(tmp_
 
 def test_management_processing_is_managed_and_shutdown_keeps_safe_action(tmp_path, monkeypatch):
     from aika.knowledge_base import KnowledgeBase
-    from tests.test_conversation_roles import FakeEngine
+    from tests.support.conversations import FakeEngine
     store = ConversationStore(tmp_path)
     cid = store.create()["id"]
     runtime = ConversationTaskRuntime()
@@ -370,7 +351,7 @@ def test_management_processing_is_managed_and_shutdown_keeps_safe_action(tmp_pat
     service.process = process
     document = {"document_id": "a"*32, "title": "资料", "status": "processing", "pending_version": 1}
     service.get = lambda _: document
-    monkeypatch.setattr(api, "knowledge_base", lambda: service)
+    monkeypatch.setattr(api_deps, "knowledge_base", lambda: service)
     def handler(question):
         service.start(document["document_id"], 1)
         return {"answer": "已接收", "knowledge_document": document}

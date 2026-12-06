@@ -1,0 +1,16 @@
+/* Persistent research plan and lazy artifact workspace. */
+.research-summary, .research-selection { margin: 12px 0; padding: 14px 18px; border: 1px solid var(--border, #d7dfdf); border-radius: 12px; background: var(--panel, #f6f9f8); }
+.research-summary > div, .research-actions, .research-selection { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.research-summary p, .research-workspace p { font-size: 13px; line-height: 1.6; }
+.research-actions button, .research-artifact button, .research-selection button { padding: 7px 10px; border: 1px solid #c9d8d7; border-radius: 8px; color: #205c5b; background: #fff; cursor: pointer; }
+.research-actions button:disabled, .research-artifact button:disabled { opacity: .55; cursor: default; }
+.research-workspace { min-width: 0; }
+.research-plan-grid { display: grid; gap: 10px; }
+.research-plan-item { display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 12px; background: #f5f9f8; border: 1px solid #d1dedb; border-radius: 10px; color: #23443f; }
+.research-plan-item.selected { border-color: #1f6f70; box-shadow: 0 0 0 1px #1f6f70; }
+.research-plan-item small, .research-artifact small { display: block; overflow-wrap: anywhere; }
+.research-artifact { padding: 12px 0; border-bottom: 1px solid #d9e1df; }
+.research-artifact label { display: inline-flex; gap: 8px; align-items: center; margin-right: 12px; }
+.research-artifact-content pre, .research-workspace pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; line-height: 1.65; max-width: 100%; }
+.research-selection { overflow-wrap: anywhere; }
+.research-selection span { flex-basis: 100%; font-size: 12px; }

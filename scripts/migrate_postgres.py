@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -14,6 +15,7 @@ from aika.postgres_retrieval import migrate_database
 
 
 def main() -> int:
+    argparse.ArgumentParser(description="Apply the PostgreSQL retrieval schema migrations.").parse_args()
     load_dotenv()
     applied = migrate_database()
     print("Applied migrations: " + (", ".join(applied) if applied else "none"))
