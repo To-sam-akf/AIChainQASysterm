@@ -1,0 +1,49 @@
+{
+  "phase": "p9",
+  "mode": "Explore",
+  "scope": "retrospective diagnosis of frozen P1-P8 evidence; no new end-to-end runs",
+  "frozen_at_utc": "2026-12-08T02:21:53.134322+00:00",
+  "provenance": "P9 thresholds frozen before P9 classification; P1-P8 results already exist, not a prospective preregistration of historical trials",
+  "diagnostic_thresholds": {
+    "drain_tail_s": {
+      "obvious_strictly_gt": 2,
+      "priority_strictly_gt": 10
+    },
+    "C_vs_B": {
+      "relative_increase_gte": 0.2,
+      "absolute_increase_s_gte": 1,
+      "metrics": [
+        "drain_s",
+        "consumption_s"
+      ],
+      "combine": "AND within a metric; either complete metric may flag candidate",
+      "minimum_complete_repeats_per_group": 3,
+      "heavy_range_overlap": "intersection length / smaller nonzero range width >=0.5; identical point ranges count as heavy overlap; flag 待更多复测",
+      "range_overlap_policy": "also show ranges for all candidates; any overlap disclosed"
+    },
+    "D_vs_C": {
+      "relative_reduction_gte": 0.3,
+      "absolute_reduction_s_gte": 1,
+      "metric": "drain_s",
+      "minimum_complete_repeats_per_group": 3,
+      "correctness": "complete original input end-to-end must pass"
+    },
+    "heartbeat": {
+      "p95_delay_s_strictly_gt": 0.1,
+      "interpretation": "synchronous-path-blocking candidate; inspect idle and trace"
+    }
+  },
+  "censoring_policy": "unfinished is right-censored; use observed drain lower bounds only; never substitute bounds for complete medians/relative speedups",
+  "comparisons": {
+    "AB": "P4 contemporary",
+    "BC": "P5 contemporary",
+    "CD": "P6 contemporary",
+    "cross_phase_subtraction": false
+  },
+  "production_time_policy": "report each observed production_s and planned (N-1)/rate; preserve schedule lag, backlog, and limits",
+  "is_SLA": false,
+  "allowed_new_paid_model_embedding_database_external_network_calls": 0,
+  "historical_budget_inherited": false,
+  "source_root": "/tmp/aika-stream-perf-yUs0ZU",
+  "output_policy": "one report.md with config.json, summary.csv, trace.json and reproduction code; no per-step reports"
+}

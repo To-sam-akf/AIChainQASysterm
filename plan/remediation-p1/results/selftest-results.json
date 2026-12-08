@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "controls": [
+    {
+      "negative_control": "network",
+      "blocked": {
+        "network": 1
+      }
+    },
+    {
+      "negative_control": "localhost",
+      "blocked": {
+        "network": 1
+      }
+    },
+    {
+      "negative_control": "write",
+      "blocked": {
+        "write_outside_root": 1
+      }
+    },
+    {
+      "negative_control": "database",
+      "blocked": {
+        "database_import": 1
+      }
+    },
+    {
+      "negative_control": "llm",
+      "blocked": {
+        "llm": 1
+      }
+    },
+    {
+      "negative_control": "embedding",
+      "blocked": {
+        "embedding": 1
+      }
+    },
+    {
+      "negative_control": "subprocess",
+      "blocked": {
+        "child_process": 1
+      }
+    },
+    {
+      "negative_control": "counter_signal",
+      "reentrant_dump": true
+    },
+    {
+      "negative_control": "code_identity",
+      "blocked": "('application code drift', 'AGENTS.md')"
+    },
+    {
+      "negative_control": "config_identity",
+      "blocked": "config drift"
+    },
+    {
+      "negative_control": "input_identity",
+      "blocked": "('input drift', 'fragments.jsonl')"
+    },
+    {
+      "negative_control": "missing_fixture",
+      "blocked": true
+    }
+  ],
+  "note": "intentional denied attempts; excluded from formal experiment call counts"
+}

@@ -1,0 +1,113 @@
+{
+  "status": "passed",
+  "rounds": [
+    {
+      "run_id": "01-0-idle-1",
+      "integrity": "passed",
+      "protocol_anomalies": [],
+      "received_events": 0,
+      "durable_events": 0
+    },
+    {
+      "run_id": "02-0-idle-2",
+      "integrity": "passed",
+      "protocol_anomalies": [],
+      "received_events": 0,
+      "durable_events": 0
+    },
+    {
+      "run_id": "03-0-idle-3",
+      "integrity": "passed",
+      "protocol_anomalies": [],
+      "received_events": 0,
+      "durable_events": 0
+    },
+    {
+      "run_id": "04-20-B-1",
+      "integrity": "passed",
+      "protocol_anomalies": [],
+      "received_events": 0,
+      "durable_events": 530
+    },
+    {
+      "run_id": "05-20-C-1",
+      "integrity": "passed",
+      "protocol_anomalies": [],
+      "received_events": 1719,
+      "durable_events": 338
+    },
+    {
+      "run_id": "06-20-C-2",
+      "integrity": "passed",
+      "protocol_anomalies": [],
+      "received_events": 1719,
+      "durable_events": 338
+    },
+    {
+      "run_id": "07-20-B-2",
+      "integrity": "passed",
+      "protocol_anomalies": [],
+      "received_events": 0,
+      "durable_events": 532
+    },
+    {
+      "run_id": "08-20-B-3",
+      "integrity": "passed",
+      "protocol_anomalies": [],
+      "received_events": 0,
+      "durable_events": 522
+    },
+    {
+      "run_id": "09-20-C-3",
+      "integrity": "passed",
+      "protocol_anomalies": [],
+      "received_events": 1719,
+      "durable_events": 338
+    },
+    {
+      "run_id": "10-5-B-1",
+      "integrity": "passed",
+      "protocol_anomalies": [],
+      "received_events": 0,
+      "durable_events": 910
+    },
+    {
+      "run_id": "11-5-C-1",
+      "integrity": "passed",
+      "protocol_anomalies": [],
+      "received_events": 2117,
+      "durable_events": 736
+    },
+    {
+      "run_id": "12-5-C-2",
+      "integrity": "passed",
+      "protocol_anomalies": [],
+      "received_events": 2103,
+      "durable_events": 722
+    },
+    {
+      "run_id": "13-5-B-2",
+      "integrity": "passed",
+      "protocol_anomalies": [],
+      "received_events": 0,
+      "durable_events": 908
+    },
+    {
+      "run_id": "14-5-B-3",
+      "integrity": "passed",
+      "protocol_anomalies": [],
+      "received_events": 0,
+      "durable_events": 906
+    },
+    {
+      "run_id": "15-5-C-3",
+      "integrity": "passed",
+      "protocol_anomalies": [],
+      "received_events": 2115,
+      "durable_events": 732
+    }
+  ],
+  "originals_and_new_version_pins": "passed",
+  "numeric_latency_rows": 1597,
+  "analyzer_sha256": "6c2044ad57f5b092850343940eda1378f782ac1cd62639c1c8d5667a1356c238"
+}

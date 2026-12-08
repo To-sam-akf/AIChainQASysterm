@@ -1,0 +1,148 @@
+{
+  "comparisons": [
+    {
+      "rate": 20,
+      "comparison": "C/B",
+      "metric": "drain_s",
+      "complete_B": 0,
+      "complete_C": 0,
+      "verdict": "not_evaluable"
+    },
+    {
+      "rate": 20,
+      "comparison": "C/B",
+      "metric": "consumption_s",
+      "complete_B": 0,
+      "complete_C": 0,
+      "verdict": "not_evaluable"
+    },
+    {
+      "rate": 5,
+      "comparison": "C/B",
+      "metric": "drain_s",
+      "complete_B": 3,
+      "complete_C": 0,
+      "verdict": "not_evaluable"
+    },
+    {
+      "rate": 5,
+      "comparison": "C/B",
+      "metric": "consumption_s",
+      "complete_B": 3,
+      "complete_C": 0,
+      "verdict": "not_evaluable"
+    }
+  ],
+  "per_run": [
+    {
+      "run_id": "04-20-B-1",
+      "tail_seconds_or_lower_bound": 89.503553737,
+      "tail_is_lower_bound": true,
+      "tail_obvious_gt_2s": true,
+      "tail_priority_gt_10s": true,
+      "heartbeat_p95_seconds": 0.013494121,
+      "heartbeat_candidate_gt_100ms": false
+    },
+    {
+      "run_id": "05-20-C-1",
+      "tail_seconds_or_lower_bound": 89.501718267,
+      "tail_is_lower_bound": true,
+      "tail_obvious_gt_2s": true,
+      "tail_priority_gt_10s": true,
+      "heartbeat_p95_seconds": 0.980067415,
+      "heartbeat_candidate_gt_100ms": true
+    },
+    {
+      "run_id": "06-20-C-2",
+      "tail_seconds_or_lower_bound": 89.496729287,
+      "tail_is_lower_bound": true,
+      "tail_obvious_gt_2s": true,
+      "tail_priority_gt_10s": true,
+      "heartbeat_p95_seconds": 0.992887784,
+      "heartbeat_candidate_gt_100ms": true
+    },
+    {
+      "run_id": "07-20-B-2",
+      "tail_seconds_or_lower_bound": 89.504310665,
+      "tail_is_lower_bound": true,
+      "tail_obvious_gt_2s": true,
+      "tail_priority_gt_10s": true,
+      "heartbeat_p95_seconds": 0.015493362,
+      "heartbeat_candidate_gt_100ms": false
+    },
+    {
+      "run_id": "08-20-B-3",
+      "tail_seconds_or_lower_bound": 89.498227859,
+      "tail_is_lower_bound": true,
+      "tail_obvious_gt_2s": true,
+      "tail_priority_gt_10s": true,
+      "heartbeat_p95_seconds": 0.016760996,
+      "heartbeat_candidate_gt_100ms": false
+    },
+    {
+      "run_id": "09-20-C-3",
+      "tail_seconds_or_lower_bound": 89.50471156,
+      "tail_is_lower_bound": true,
+      "tail_obvious_gt_2s": true,
+      "tail_priority_gt_10s": true,
+      "heartbeat_p95_seconds": 0.987974991,
+      "heartbeat_candidate_gt_100ms": true
+    },
+    {
+      "run_id": "10-5-B-1",
+      "tail_seconds_or_lower_bound": 0.835204836,
+      "tail_is_lower_bound": false,
+      "tail_obvious_gt_2s": false,
+      "tail_priority_gt_10s": false,
+      "heartbeat_p95_seconds": 0.010340737,
+      "heartbeat_candidate_gt_100ms": false
+    },
+    {
+      "run_id": "11-5-C-1",
+      "tail_seconds_or_lower_bound": 60.005048932,
+      "tail_is_lower_bound": true,
+      "tail_obvious_gt_2s": true,
+      "tail_priority_gt_10s": true,
+      "heartbeat_p95_seconds": 1.126051491,
+      "heartbeat_candidate_gt_100ms": true
+    },
+    {
+      "run_id": "12-5-C-2",
+      "tail_seconds_or_lower_bound": 60.000238232,
+      "tail_is_lower_bound": true,
+      "tail_obvious_gt_2s": true,
+      "tail_priority_gt_10s": true,
+      "heartbeat_p95_seconds": 1.138587553,
+      "heartbeat_candidate_gt_100ms": true
+    },
+    {
+      "run_id": "13-5-B-2",
+      "tail_seconds_or_lower_bound": 0.866474724,
+      "tail_is_lower_bound": false,
+      "tail_obvious_gt_2s": false,
+      "tail_priority_gt_10s": false,
+      "heartbeat_p95_seconds": 0.010561582,
+      "heartbeat_candidate_gt_100ms": false
+    },
+    {
+      "run_id": "14-5-B-3",
+      "tail_seconds_or_lower_bound": 1.39790195,
+      "tail_is_lower_bound": false,
+      "tail_obvious_gt_2s": false,
+      "tail_priority_gt_10s": false,
+      "heartbeat_p95_seconds": 0.01143187,
+      "heartbeat_candidate_gt_100ms": false
+    },
+    {
+      "run_id": "15-5-C-3",
+      "tail_seconds_or_lower_bound": 60.000143596,
+      "tail_is_lower_bound": true,
+      "tail_obvious_gt_2s": true,
+      "tail_priority_gt_10s": true,
+      "heartbeat_p95_seconds": 1.124296148,
+      "heartbeat_candidate_gt_100ms": true
+    }
+  ],
+  "D": "not_run; reserved for p13",
+  "policy": "P9 diagnostic lines, not SLA; incomplete values excluded from complete medians"
+}

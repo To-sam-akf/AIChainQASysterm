@@ -1,9 +1,10 @@
 # 项目进度
 
-更新时间：2026-12-06。本文件只保留里程碑级摘要；Harness V1 之前的逐次交付记录见 [archive/PROGRESS-20261130-v1.md](archive/PROGRESS-20261130-v1.md)。
+更新时间：2026-12-08。本文件只保留里程碑级摘要；Harness V1 之前的逐次交付记录见 [archive/PROGRESS-20261130-v1.md](archive/PROGRESS-20261130-v1.md)。
 
 | 日期 | 里程碑 | 结果 |
 | --- | --- | --- |
+| 2026-12-08 | 改进执行p1：隔离与新驱动基线 | Explore完成完整会话/工作区备份与恢复闭包、新config/代码与数据pins、synthetic/历史夹具分离；12正式B/C轮中3完整/9截尾，C/B完整门槛不可判。15轮正确性及历史哈希、12防护反例、78定向测试通过；check既有data空白阻断。业务/历史原件不改、外部付费调用0，见[报告](../../plan/remediation-p1/report.md)。 |
 | 2026-12-06 | 重构 p7～p10：普通运行器收敛、恢复兼容及显式模式/来源 | Strict完成：普通研究统一LangGraph、research/demo和按需服务准入、图谱无隐式切换；最终check 521 passed、1 skipped（真实 PostgreSQL；309.35s）。独立审查及完整目录恢复/回滚通过，旧缺身份任务只读；真实服务未重验，p11待实施。见[阶段记录](../../plan/reconstruct/2026-12-05construct.md#p7p10-实施记录2026-12-06) |
 | 2026-12-06 | 重构 p4～p6：测试/开发支持与共享运行器能力 | R2 完成，R3 的 p6 完成：测试工具导入归位、观察/备份脱离测试依赖、LangGraph 解除 legacy 继承；399 passed/7 浏览器 skipped、46 passed、153 passed，默认 check 498 passed。独立审查和新旧检查点隔离恢复/回滚通过；legacy/workflow 尚保留，真实服务未重验。见[实施记录](../../plan/reconstruct/2026-12-05construct.md) |
 | 2026-11-27 | 前端研究工作台重构与会话置顶 | 工作台、Inspector、置顶接口落地；图谱包体积告警保留 |

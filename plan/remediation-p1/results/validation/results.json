@@ -1,0 +1,19 @@
+{
+  "state_workspace_pytest": {
+    "passed": 78,
+    "seconds": 4.88,
+    "source_log": "aika-remediation-p1-targeted.log.gz"
+  },
+  "default_check": {
+    "exit_code": 2,
+    "reason": "existing data trailing whitespace; pytest not reached",
+    "source_log": "final-check.log.gz"
+  },
+  "driver_controls": 12,
+  "warmup_rounds": 4,
+  "probe_rounds": 6,
+  "formal_rounds": 12,
+  "idle_rounds": 3,
+  "correctness": "passed: full B5 / formal C prefixes; no full original C acceptance",
+  "historical_preservation": "passed"
+}

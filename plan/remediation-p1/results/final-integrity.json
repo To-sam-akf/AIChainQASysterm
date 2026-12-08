@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "verified_task_counts": {
+    "backup/current-conversations": 1,
+    "restore-check": 1,
+    "backup/historical-source/conversations": 1,
+    "fixtures/historical-defect/conversations": 1,
+    "backup/p3-fixture/seed": 1,
+    "p3-fixture/seed": 1
+  },
+  "input": {
+    "fragments": 1811,
+    "chars": 2903,
+    "historical_events": 1383,
+    "referenced_objects": 176,
+    "report_chars": 4636,
+    "report_sha256": "e70c8c04df2ba5840bd7c025d7e1ccd6a0b514cb723077f5ee036374b8cf73b0"
+  },
+  "guard_denied": {},
+  "historical_preservation": true,
+  "limitations": "local JSON copies; SnapshotSources does not verify live external sources"
+}
