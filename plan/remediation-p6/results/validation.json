@@ -1,0 +1,108 @@
+{
+  "default-check": {
+    "returncode": 2,
+    "elapsed_s": 0.10451566099982301,
+    "command": [
+      "./docs/project-tracking/init.sh",
+      "check"
+    ],
+    "log_path": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/default-check.log",
+    "log_sha256": "5fe9a3bac479cb143858a0b53b3cf04b856616abc33711695047d7c155f34fce",
+    "blocker": "existing trailing whitespace in six data CSV files; stopped before pytest; raw log private"
+  },
+  "directed": {
+    "returncode": 0,
+    "elapsed_s": 627.3854866000001,
+    "command": [
+      ".venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_research_protocol.py",
+      "tests/test_service_recovery.py",
+      "tests/test_service_recovery_process.py",
+      "tests/test_research_graph_state.py",
+      "tests/test_research_resume.py",
+      "tests/test_research_resume_integration.py",
+      "tests/test_research_resume_process.py",
+      "tests/test_research_invalidation.py",
+      "tests/test_research_budget.py",
+      "tests/test_research_query_reuse.py",
+      "tests/test_research_management.py",
+      "tests/test_research_runtime.py",
+      "tests/test_research_context.py",
+      "tests/test_research_plan.py",
+      "tests/test_research_selection_audit.py",
+      "tests/test_research_audit_store.py",
+      "tests/test_final_selection.py",
+      "tests/test_publication_contract.py",
+      "tests/test_research_workspace.py",
+      "tests/test_research_state.py",
+      "tests/test_p0_baseline.py",
+      "tests/test_conversation_roles.py",
+      "tests/test_conversation_store.py",
+      "tests/test_research_resume_http_process.py",
+      "tests/test_research_fault_matrix.py",
+      "tests/test_research_release.py",
+      "tests/test_p12_tools.py",
+      "tests/test_source_metadata.py",
+      "tests/test_research_acceptance_regressions.py",
+      "tests/test_api.py",
+      "tests/test_centralized_multi_agent.py",
+      "tests/test_dynamic_knowledge.py",
+      "tests/test_agent_phase3.py",
+      "tests/test_agent_verification.py",
+      "tests/test_research_agent.py",
+      "tests/test_agent_tasks.py",
+      "tests/test_offline_demo.py",
+      "tests/test_postgres_retrieval.py",
+      "tests/test_llm_client.py",
+      "tests/test_generation_policy.py",
+      "tests/test_qa_capabilities.py",
+      "tests/test_professional_qa.py",
+      "tests/test_rag_qa.py",
+      "tests/test_graphrag_phase5.py",
+      "tests/test_agent_runner.py"
+    ],
+    "log_path": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/directed.log",
+    "log_sha256": "34b3cff36f742a899bc27ec58d9f3b4aeeb2cc29e81880a08e44241d62a225e4",
+    "pytest_summary": "740 passed, 1 skipped in 626.28s (0:10:26)"
+  },
+  "full-fault": {
+    "returncode": 0,
+    "elapsed_s": 351.55938821400014,
+    "command": [
+      "./docs/project-tracking/init.sh",
+      "full-fault"
+    ],
+    "log_path": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/full-fault.log",
+    "log_sha256": "db708cfe0098cf4f5b1fc63e6d239b36e80cb7dc5675fba5f2c7c17501197ed9",
+    "pytest_summary": "93 passed, 1093 deselected in 350.36s (0:05:50)"
+  },
+  "targeted-initial": {
+    "log_path": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/targeted-initial.log",
+    "log_sha256": "03b64f3b1c6f99f32e1724c0110db31ae760d766076bd8ec478e8aadc39ce847",
+    "pytest_summary": "5 failed, 35 passed in 52.02s"
+  },
+  "targeted-p6": {
+    "log_path": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/targeted-p6.log",
+    "log_sha256": "12be34c40b3cb19f18ee47e80464cf6128793bcca792bf9f7e0a8ee1e68c2108",
+    "pytest_summary": "17 passed, 23 deselected in 1.87s"
+  },
+  "final_checks": {
+    "mode": "Standard",
+    "current_application_matches_candidate": true,
+    "source_inputs_history_pins": "passed",
+    "protected_files": 1619,
+    "new_file_syntax_json_whitespace": "passed",
+    "tracked_change_whitespace": "passed",
+    "p6_doc_links": "passed",
+    "paid_or_external_calls": 0,
+    "commit_or_push": false,
+    "test_sets_overlap": true,
+    "tools_sha256": {
+      "plan/remediation-p6/bench.py": "6388e7e62ab9174870c5c69716d63851351edb451a98a660c49c10a5c6c3848b",
+      "plan/remediation-p6/probe.py": "d064814c045c0c615f3b8647ebb3ae8b4f825235a3c4e0844dc9d093a3436aa9"
+    }
+  }
+}

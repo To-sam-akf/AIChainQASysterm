@@ -1,0 +1,483 @@
+{
+  "status": "passed",
+  "rounds": [
+    {
+      "stage": "p9-formal",
+      "run": "01-20-B-0",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "02-20-B-0",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "03-20-C-0",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "04-20-C-0",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "05-5-B-0",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "06-5-B-0",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "07-5-C-0",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "08-5-C-0",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "09-20-B-1",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "10-20-B-1",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "11-20-B-2",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "12-20-B-2",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "13-20-B-3",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "14-20-B-3",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "15-20-C-1",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "16-20-C-1",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "17-20-C-2",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "18-20-C-2",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "19-20-C-3",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "20-20-C-3",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "21-5-B-1",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "22-5-B-1",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "23-5-B-2",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "24-5-B-2",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "25-5-B-3",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "26-5-B-3",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "27-5-C-1",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "28-5-C-1",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "29-5-C-2",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "30-5-C-2",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "31-5-C-3",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p9-formal",
+      "run": "32-5-C-3",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "01-20-B-0",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "02-20-B-0",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "03-20-C-0",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "04-20-C-0",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "05-5-B-0",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "06-5-B-0",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "07-5-C-0",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "08-5-C-0",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "09-20-B-1",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "10-20-B-1",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "11-20-B-2",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "12-20-B-2",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "13-20-B-3",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "14-20-B-3",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "15-20-C-1",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "16-20-C-1",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "17-20-C-2",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "18-20-C-2",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "19-20-C-3",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "20-20-C-3",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "21-5-B-1",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "22-5-B-1",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "23-5-B-2",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "24-5-B-2",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "25-5-B-3",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "26-5-B-3",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "27-5-C-1",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "28-5-C-1",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "29-5-C-2",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "30-5-C-2",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "31-5-C-3",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    },
+    {
+      "stage": "p10-formal",
+      "run": "32-5-C-3",
+      "research_except_revision": true,
+      "history_ids_attempt_generation_seq": true,
+      "original_objects": true
+    }
+  ],
+  "protected_files": 1662,
+  "restores": [
+    {
+      "directory": "backup",
+      "conversations": 1,
+      "turns": 1,
+      "manifest_entries": 130,
+      "files": 182,
+      "unchanged": true
+    },
+    {
+      "directory": "restore-check",
+      "conversations": 1,
+      "turns": 1,
+      "manifest_entries": 130,
+      "files": 182,
+      "unchanged": true
+    },
+    {
+      "directory": "restore-final-1796819420508560055",
+      "conversations": 1,
+      "turns": 1,
+      "manifest_entries": 130,
+      "files": 182,
+      "unchanged": true
+    }
+  ],
+  "guard_denied": {},
+  "final_business_source_matches_frozen_p10": true,
+  "scope": "confirmed event prefixes and immutable objects; visible bytes are not proof of power-loss durability"
+}

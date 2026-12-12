@@ -1,0 +1,64 @@
+{
+  "mode": "Strict",
+  "scope": [
+    "p11",
+    "p12"
+  ],
+  "schema": 3,
+  "runner": 2,
+  "codec": 1,
+  "sse": {
+    "workers": 2,
+    "queue_capacity": 4,
+    "max_connections": 8,
+    "heartbeat_seconds": 1,
+    "catchup_seconds": 1,
+    "notifications_enabled": true,
+    "poll_seconds": 0.1,
+    "wait_timeout_seconds": 30
+  },
+  "sink_seconds": 0.25,
+  "shutdown_flush_seconds": 5,
+  "diagnostic_probe": {
+    "kind": "small isolated durable store, idle replay only",
+    "idle_seconds": 3.2,
+    "pairs": 3,
+    "baseline": "pre-change source snapshot, poll_seconds=0.1",
+    "candidate": "current source, catchup_seconds=1,notifications_enabled=true",
+    "performance_claim": "read count only; not P3 full replay or P14 throughput acceptance",
+    "warmup_per_variant": 1,
+    "warmup_seconds": 1.2
+  },
+  "paid_calls": 0,
+  "external_calls": 0,
+  "shared_database_writes": 0,
+  "baseline_path": "/home/sanmu/.codex/experiments/aika-p11-p12-20261211T095626Z/baseline",
+  "candidate_source_sha256": {
+    "aika/commit_notifications.py": "8344342e80e5405a3028c2eb91a7095e16794dcba09ffe3e737f1022f0e935e6",
+    "aika/api_streaming.py": "c6923f3cacad8bc5299e833e9e1cd1dd6bf3baff6d42992f946996af345e3699",
+    "aika/sse_workers.py": "21396e0892ad551f42ef6b606f368863a94e5ad283e00ddbe9d85c12f381b730",
+    "aika/conversation_store.py": "c4341ca5bcef947b1199fbacccfa2dde6cee979c4fe8e6fa38fce303693d70cb",
+    "aika/conversation_sink.py": "1e8ee45b558acf756b6852429e7f937571473e8335e9a863da89d91c1f049e8b",
+    "aika/conversation_tasks.py": "56590326979dcc80e1950524bb981a183a293988b530aad94e86cf89d78f3871",
+    "aika/task_lifecycle.py": "8fbd81b92b18bd5f09149e5dc25513c7ef96f117029fbb6bd0cb710b29cde605",
+    "aika/research_runtime.py": "7813ac1944fbb194ac5a3440a84ccb9c47cf10f9ddf7359365175d8e03a9ed10",
+    "aika/langgraph_runner.py": "3d559f3d1042174818c07c7cee65a4cda6dd5825737fddc34309b9b55ff8227a",
+    "aika/agents/centralized.py": "b4d64f6c91526e4eae42f75afaf3d0c2dfcdc27d765e04e850c080826bf3e6a6",
+    "aika/knowledge_base.py": "857c0b4ac945bf60d8c7ac127d2492e7e51ba12ed3c52b52975585d1c867bc96",
+    "aika/api.py": "11574b7a6fda7375b3ed6e150b2a5017e5f44aea175e3e1857cb43a082f3411d"
+  },
+  "probe_sha256": "d6f503e5831650aa01ac2711f6bd9ae1957a2ba1ff825ef98c022766bb9bcdc7",
+  "baseline_source_sha256": {
+    "aika/api_streaming.py": "c11f3f521798d64d0cb3e1c4b764409cf8e043ab6e4dd96112de2f8eb6d9883a",
+    "aika/sse_workers.py": "c87ca1f78b8132f8d2c5f45944569fb9ffbeaa9591db3038751d18394ce773e3",
+    "aika/conversation_store.py": "1764da444d7418ea387bdd5a9869959266674ac925917b6e5de48f2f3cc16324",
+    "aika/conversation_sink.py": "584ae914068f03a036566b508c887ee67a2d69d7f9f31ffee43ef65e4459078b",
+    "aika/conversation_tasks.py": "35a94e83ea3b1fc780e21ea1b802cdf1ca162be5e7b7b04ecdeae9aa4eca1384",
+    "aika/task_lifecycle.py": "c771071830b61637e4c892438c21f69da9b8d41d050e2754b20d1f44b4a46741",
+    "aika/research_runtime.py": "d07942652f9b4d6197f59962285bd456d4331e90d08e6250daac52f8f3a47590",
+    "aika/langgraph_runner.py": "f9d11e88b9f0e2b2688688876e09f4c9e99a7cf9d187298ead7e784a180c5fb7",
+    "aika/agents/centralized.py": "471616870111a840bb859b1cae28674aa826c9978fa718ee9aee823e341705bc",
+    "aika/knowledge_base.py": "f49b08f0f72eba14423d9ea48bc36a7e59ce9a8afae237802d6fb2899980029f",
+    "aika/api.py": "78fc03f85a3f0f5098e189221345e0ac06207eb20c4a9e39d12dd6940b759560"
+  }
+}

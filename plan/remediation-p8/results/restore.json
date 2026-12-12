@@ -1,0 +1,39 @@
+{
+  "copies": [
+    {
+      "directory": "backup",
+      "file_count": 182,
+      "states": [
+        {
+          "manifest_entries": 130,
+          "content_hashes": 121
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "directory": "restore-check",
+      "file_count": 182,
+      "states": [
+        {
+          "manifest_entries": 130,
+          "content_hashes": 121
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "directory": "restore-final",
+      "file_count": 182,
+      "states": [
+        {
+          "manifest_entries": 130,
+          "content_hashes": 121
+        }
+      ],
+      "status": "passed"
+    }
+  ],
+  "status": "passed",
+  "source_pins": "p8-source-pins-final.json"
+}

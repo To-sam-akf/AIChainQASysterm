@@ -13,42 +13,81 @@ from typing import Any
 from aika import api_deps
 
 
-def redact_deleted_sources(conversation: dict[str, Any]) -> dict[str, Any]:
-    """Hide persisted evidence excerpts when their source has been deleted."""
-    encoded = json.dumps(conversation, ensure_ascii=False)
-    ids = set(re.findall(r"knowledge:([0-9a-f]{32})", encoded))
-    dynamic_ids = ids | set(re.findall(r'"(?:document_id|source_id)": "([0-9a-f]{32})"', encoded))
-    ids.update(re.findall(r'"(?:document_id|report_id)": "([0-9a-f]{32})"', encoded))
-    ids.update(re.findall(r'"source_id": "([0-9a-f]{32})"', encoded))
+def _nodes(value):
+    if isinstance(value, dict):
+        yield value
+        for item in value.values():
+            yield from _nodes(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from _nodes(item)
+
+
+def _strings(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            yield str(key)
+            yield from _strings(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from _strings(item)
+
+
+def has_dynamic_source(value):
+    return (any('knowledge:' in text for text in _strings(value))
+            or any(key in node for node in _nodes(value) for key in ('document_id', 'source_id')))
+
+
+def source_policy_inputs(conversation):
+    """Scan all legacy locators without JSON-encoding the historical events."""
+    ids = {match for text in _strings(conversation)
+           for match in re.findall(r'knowledge:([0-9a-f]{32})', text)}
+    dynamic_ids = set(ids)
+    for node in _nodes(conversation):
+        for key in ('document_id', 'report_id', 'source_id'):
+            value = node.get(key)
+            if isinstance(value, str) and re.fullmatch(r'[0-9a-f]{32}', value):
+                ids.add(value)
+                if key != 'report_id':
+                    dynamic_ids.add(value)
     if not ids:
-        return conversation
+        return set(), {}
     service = api_deps.source_reader()
     with service.store.pool.connection() as c:
         rows = c.execute("SELECT document_id, deleted_at, active_version FROM knowledge_documents WHERE document_id = ANY(%s)", (list(ids),)).fetchall()
-    # An absent row cannot prove that a once-referenced source remains valid.
-    # Legacy service adapters which omit the status are likewise unverified.
-    found = {r["document_id"] for r in rows}
-    deleted = (dynamic_ids - found) | {r["document_id"] for r in rows
-                              if "deleted_at" not in r or r["deleted_at"] is not None}
-    active_versions = {row["document_id"]: str(row["active_version"]) for row in rows
-                       if row.get("active_version") is not None and row["document_id"] not in deleted}
+    found = {r['document_id'] for r in rows}
+    deleted = (dynamic_ids - found) | {r['document_id'] for r in rows
+               if 'deleted_at' not in r or r['deleted_at'] is not None}
+    active = {r['document_id']: str(r['active_version']) for r in rows
+              if r.get('active_version') is not None and r['document_id'] not in deleted}
+    return deleted, active
+
+
+def legacy_turn_policy(turn, deleted, active_versions):
+    versions = {match for text in _strings(turn)
+                for match in re.findall(r'knowledge:([0-9a-f]{32}):(\d+)', text)}
+    affected = False
+    for node in _nodes(turn):
+        source, version = node.get('source_id'), node.get('version')
+        if source in active_versions and version is not None:
+            versions.add((source, str(version)))
+        ref = ' '.join(str(node.get(key) or '') for key in
+                       ('semantic_ref_id', 'chunk_id', 'source', 'source_title', 'source_url', 'report_id'))
+        affected = affected or any(str(node.get(key) or '') in deleted for key in
+                                  ('document_id', 'report_id', 'source_id')) or any('knowledge:' + item in ref for item in deleted)
+    stale = [{'source_id': doc, 'saved_version': version, 'active_version': active_versions[doc]}
+             for doc, version in sorted(versions) if doc in active_versions and version != active_versions[doc]]
+    return affected, stale
+
+
+def redact_deleted_sources(conversation: dict[str, Any]) -> dict[str, Any]:
+    """Hide persisted evidence excerpts when their source has been deleted."""
+    deleted, active_versions = source_policy_inputs(conversation)
     result = copy.deepcopy(conversation)
     for turn in result.get("turns", []):
-        encoded_turn = json.dumps(turn, ensure_ascii=False)
-        versions = set(re.findall(r"knowledge:([0-9a-f]{32}):(\d+)", encoded_turn))
-        def dependency_versions(value):
-            if isinstance(value, list):
-                for item in value:
-                    dependency_versions(item)
-            elif isinstance(value, dict):
-                source_id, version = value.get("source_id"), value.get("version")
-                if source_id in active_versions and version is not None:
-                    versions.add((source_id, str(version)))
-                for item in value.values():
-                    dependency_versions(item)
-        dependency_versions(turn)
-        stale = [{"source_id": doc, "saved_version": version, "active_version": active_versions[doc]}
-                 for doc, version in sorted(versions) if doc in active_versions and version != active_versions[doc]]
+        _, stale = legacy_turn_policy(turn, deleted, active_versions)
         affected = False
         def scrub(value):
             nonlocal affected

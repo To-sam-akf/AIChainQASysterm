@@ -1,0 +1,6 @@
+{
+  "reason": "Python csv writer CRLF detected by new-file whitespace self-check; export normalized to LF without changing values",
+  "source_sha256": "3042acda469560223df3dc8b4431e81212f15b6799ccc3d4b21a4222a9aab41f",
+  "export_sha256": "9c913602c7b254ffdb2ac0e0228b55ed2d75ca346fdfeb24656b557e6368f712",
+  "source_raw_unchanged": true
+}

@@ -38,8 +38,7 @@ class ReportNotVerified(RuntimeError):
         self.verification = verification
 
 
-class ResearchPersistenceError(RuntimeError):
-    """Never swallowed as an optional model/retrieval failure."""
+from aika.research_errors import ResearchPersistenceError, persistence_boundary
 
 
 def selected_artifacts(store, cid, source_task_id, artifact_ids, *, source_status=None):
@@ -174,7 +173,7 @@ class DurableArtifacts(ArtifactBuffer):
         self.manifest[key] = ArtifactEntry.model_validate({**entry.model_dump(),
             "source_dependencies": list(sources.values()), "evidence_uid": uid,
             "original_object_hash": raw_hash,
-            "purpose": "summary" if kind == "note" and data.get("status") == "verified" else "original" if kind == "evidence" else None})
+            "purpose": "coverage" if kind == "note" and data.get("type") == "coverage_selection_audit_note" else "summary" if kind == "note" and data.get("status") == "verified" else "original" if kind == "evidence" else None})
         return key
 
 
@@ -190,6 +189,9 @@ class TaskResearchRuntime(ResearchExecution):
         self.scope = ContextVar("research_scope_" + task_id, default=("plan", ()))
         self.operation_owner = ContextVar("research_owner_" + task_id, default="")
         self.active_generation = None
+        self.generation_identity = ContextVar('research_generation_' + task_id, default=None)
+        self.delivery_sink = None
+        self.stream_received = {}
         self.expired_queries = set()
         from aika.research_operations import DurableOperationAdapter
         self.operations = DurableOperationAdapter(self)
@@ -199,18 +201,22 @@ class TaskResearchRuntime(ResearchExecution):
         self.import_bundle = None
         self.imported_cards = []
         self.fatal_error = None
+        self._failure_lock = threading.RLock()
         self.context_error = None
         self.candidate_uids = {}
         self.selected_uids = None
+        self.final_materials = None
         self.inline_uids = ContextVar("inline_evidence_" + task_id, default=frozenset())
         self.inline_cards = ContextVar("inline_cards_" + task_id, default=None)
         self.review_gaps = {}
         self._stage_base = None
+        from aika.research_audit_store import StageAudits
+        self.audits = StageAudits(self)
 
     @classmethod
     def initial(cls, store, cid, turn, engine):
-        budget = getattr(engine, "research_context_budget", None) or ContextBudget(32768,
-            max(4096, int(getattr(engine.llm_client, "max_tokens", 4096))), 1024, 2048)
+        budget = getattr(engine, "research_context_budget", None) or ContextBudget(65536,
+            max(4096, int(getattr(engine.llm_client, "max_tokens", 4096))), 1024, 4096)
         budget.available
         model_id = str(getattr(engine.llm_client, "model", None) or getattr(engine.llm_client, "model_id", "offline"))
         counter = getattr(engine, "research_token_counter", None) or ModelTokenCounter(model_id)
@@ -226,7 +232,8 @@ class TaskResearchRuntime(ResearchExecution):
                               "thinking_enabled": bool(turn["thinking_enabled"]), "reasoning_effort": turn["reasoning_effort"] or "",
                               "context_window": budget.window, "context_output_reserve": budget.output_reserve,
                               "context_overhead": budget.overhead, "context_margin": budget.safety_margin,
-                              "context_count_mode": getattr(counter, "kind", "estimated"), "p5_workspace_enabled": True, "p7_execution_enabled": True, "verify_final_answer": True},
+                              "context_count_mode": getattr(counter, "kind", "estimated"), "p5_workspace_enabled": True, "p7_execution_enabled": True, "verify_final_answer": True,
+                              "selection_audit_version": 1, "final_selection_version": 1, "publication_contract_version": 1},
             budget_limits=BudgetLimits(max_calls=engine.multi_agent_max_llm_calls,
                                        max_retrieval_rounds=engine.agent_max_steps, max_retries=retry_limit, reserved_final_calls=2),
             selected_role=turn["lead_role_id"])
@@ -256,15 +263,32 @@ class TaskResearchRuntime(ResearchExecution):
         return ResearchState.model_validate(self.store.task(self.cid, self.tid)["research"])
 
     def commit(self, updates=None, events=None):
+        if self.fatal_error is not None:
+            raise self.fatal_error
         try:
             return self.store.merge_research_transition(self.cid, self.tid, attempt_id=self.attempt_id,
                 updates=updates or ResearchUpdates(), events=events or [])
         except Exception as exc:
+            from aika.research_operations import ExecutionStopped
+            from aika.conversation_store import InactiveAttemptError
+            if isinstance(exc, ExecutionStopped):
+                raise
+            if isinstance(exc, InactiveAttemptError):
+                raise ExecutionStopped('stale_attempt', '执行批次已失效，拒绝迟到提交') from exc
             if "budget_exhausted" in str(exc):
                 from aika.research_operations import OperationBlocked
                 raise OperationBlocked("budget_exhausted", "预算或答案预留不足，已保留已有成果") from None
-            self.fatal_error = ResearchPersistenceError("研究成果保存失败，已停止后续执行")
-            raise ResearchPersistenceError("研究成果保存失败，已停止后续执行") from exc
+            raise self.persistence_failed(exc) from exc
+
+    def persistence_failed(self, error):
+        from aika.research_errors import persistence_error
+        failure = persistence_error(error)
+        with self._failure_lock:
+            if self.fatal_error is None or failure.kind == 'commit_unknown':
+                self.fatal_error = failure
+        self.store.observe_execution_failure(self.cid, self.tid, self.attempt_id,
+                                             self.fatal_error.kind)
+        return self.fatal_error
 
     def start(self):
         with self.lock:
@@ -364,27 +388,110 @@ class TaskResearchRuntime(ResearchExecution):
                    "config": current.config_fingerprint}
         operation = self.operations.prepare(kind="artifact", owner_id=report.id,
             node="generate_answer", round_index=current.round_index, payload=payload, method="draft")
+        self._previous_generations = [o.operation_id for o in current.budget.operations
+            if o.kind == 'artifact' and o.operation_key == operation.operation_key]
         self.active_generation = operation
+        self.generation_identity.set(operation.operation_id)
         if operation.status == "succeeded":
             from aika.agent_tools import AgentToolCall
             saved = dict(self.operations.output(operation))
             if (not str(saved.get("answer") or "").strip() or any(d.get("error") or d.get("answer_chars") == 0 or d.get("finish_reason") in {"length", "content_filter"} for d in saved.get("generation_diagnostics", []))):
                 raise OperationBlocked("checkpoint_invalid", "历史生成成果不完整，已保留证据供导出")
+            self.audits.reuse_generation(operation.operation_id)
             saved["answer_call"] = AgentToolCall(**saved["answer_call"])
             return saved
         self.commit(events=[{"type": "draft_replaced", "generation_id": operation.operation_id,
                              "attempt_id": self.attempt_id}])
+        return self._reuse_complete_stream(graph_state)
+
+    def _reuse_complete_stream(self, graph):
+        """Resume may switch transport. Rebuild the original stream request to
+        prove an exact successful-operation match before decoding its output.
+        """
+        current = self.require_active()
+        if not any(o.kind == 'llm_call' and o.node == 'generate_answer'
+                   and o.method == 'stream_chat_messages' and o.status == 'succeeded'
+                   for o in current.budget.operations):
+            return None
+        from aika.qa_generation import build_generation_request
+        from aika.agents.roles import lead_question
+        from aika.research_operations import operation_key, unpack_output
+        from aika.research_plan import digest
+        from aika.agent_tools import AgentToolCall
+        cards = graph.get('evidence_cards') or []
+        request = build_generation_request(str(graph.get('question') or ''),
+            lead_question(str(graph.get('contextual_question') or '')), graph.get('history') or [],
+            graph['plan'], [], cards, graph.get('llm_options') or {}, messages=True)
+        request = self.prepare_call(request)
+        stage, owners = self.scope.get()
+        owner = self.operation_owner.get() or ('|'.join(sorted(owners)) or 'task')
+        for generation in reversed(self._previous_generations):
+            identity = {'request': {'args': [], 'kwargs': request}, 'role': 'answer',
+                'method': 'stream_chat_messages', 'generation_id': generation}
+            key = operation_key(self.tid, owner, stage, current.round_index, digest(identity), 'llm_call')
+            saved = next((o for o in current.budget.operations
+                          if o.operation_key == key and o.status == 'succeeded'), None)
+            if saved is None:
+                continue
+            chunks = [unpack_output(p) for p in self.operations.output(saved)['chunks']]
+            answer = ''.join(str(c.content or '') for c in chunks).strip()
+            reasons = [getattr(c, 'finish_reason', '') for c in chunks]
+            if not answer or not any(r in {'stop', '[DONE]'} for r in reasons) or any(r in {'length', 'content_filter'} for r in reasons):
+                raise OperationBlocked('checkpoint_invalid', '已保存模型流缺少完整结束凭据')
+            self.audits.context((), request, role='answer', method='stream_chat_messages')
+            event = self.bind_event({'type': 'answer_delta', 'content': answer})
+            if self.delivery_sink is not None:
+                self.delivery_sink(event)
+            else:
+                self.event(event)
+            return {'answer': answer, 'reasoning_content': ''.join(str(getattr(c, 'reasoning_content', '') or '') for c in chunks),
+                'generation_diagnostics': [{'mode': 'stream', 'reused': True, 'elapsed_ms': 0,
+                    'finish_reason': next(r for r in reversed(reasons) if r), 'answer_chars': len(answer)}],
+                'refused_metric': False, 'answer_call': AgentToolCall(tool='generate_answer_stream',
+                    args={'answer_type': graph['plan'].answer_type, 'evidence_cards': len(cards)}, result_count=1)}
         return None
+
+    def bind_event(self, event):
+        """Bind identity where a fragment is produced; never relabel old input."""
+        from aika.research_operations import ExecutionStopped
+        event = dict(event)
+        if event.get('attempt_id', self.attempt_id) != self.attempt_id:
+            raise ExecutionStopped('stale_attempt', '事件属于旧执行批次')
+        event.setdefault('attempt_id', self.attempt_id)
+        if event.get('type') == 'answer_delta' and self.active_generation is not None:
+            generation = self.active_generation.operation_id
+            if self.generation_identity.get() not in {None, generation}:
+                raise ExecutionStopped('stale_attempt', '旧生成上下文已失效')
+            if event.get('generation_id', generation) != generation:
+                raise ExecutionStopped('stale_attempt', '事件属于旧 generation')
+            event.setdefault('generation_id', generation)
+        return event
+
+    def observe_model_fragment(self, chunk):
+        content = str(getattr(chunk, 'content', '') or '')
+        if content:
+            generation = self.generation_identity.get() or (self.active_generation.operation_id if self.active_generation else 'unknown')
+            with self.lock:
+                counts = self.stream_received.setdefault(generation, {'fragments': 0, 'characters': 0})
+                counts['fragments'] += 1
+                counts['characters'] += len(content)
+
+    def stream_observation(self):
+        import copy
+        with self.lock:
+            return copy.deepcopy(self.stream_received)
+
+    def flush_delivery(self):
+        if self.delivery_sink is not None:
+            self.delivery_sink.flush()
 
     def event(self, event):
         with self.lock:
-            self.require_active()
+            current = self.require_active()
             stage, _ = self.scope.get()
-            if stage == "plan" and self.state().next_node == "publish":
+            if stage == "plan" and current.next_node == "publish":
                 stage = "verify_answer"
-            event = dict(event)
-            if event.get("type") == "answer_delta" and self.active_generation is not None:
-                event["generation_id"] = self.active_generation.operation_id
+            event = self.bind_event(event)
             if event.get("type") == "role_event":
                 event["stage"] = stage
                 if stage == "query_wave":
@@ -392,13 +499,19 @@ class TaskResearchRuntime(ResearchExecution):
                 if event.get("status") in {"completed", "degraded", "skipped"}:
                     self.pending_events.append(event)
                     return
-            self.commit(events=[event])
+            return self.commit(events=[event])
 
     def flush_events(self, stage):
-        events = [event for event in self.pending_events if event["stage"] == stage]
-        self.pending_events = [event for event in self.pending_events if event["stage"] != stage]
-        if events:
-            self.commit(events=events)
+        with self.lock:
+            events = [event for event in self.pending_events if event["stage"] == stage]
+            if events:
+                try:
+                    self.commit(events=events)
+                except Exception:
+                    self.store.observe_execution_failure(self.cid, self.tid, self.attempt_id,
+                        self.fatal_error.kind if self.fatal_error else 'stale_attempt', pending_events=len(events))
+                    raise
+                self.pending_events = [event for event in self.pending_events if event["stage"] != stage]
 
     def save_plan(self, session):
         if self._stage_base is not None:
@@ -480,6 +593,8 @@ class TaskResearchRuntime(ResearchExecution):
         return session
 
     def finish_stage(self, stage, state):
+        if stage == "generate_answer":
+            self.flush_delivery()
         with self.lock:
             if self.fatal_error:
                 raise self.fatal_error
@@ -487,7 +602,16 @@ class TaskResearchRuntime(ResearchExecution):
                 raise self.context_error
             current = self.state()
             session = state.get("research_session")
+            if stage == "review":
+                self.audits.review(state)
+            elif stage == "summarize":
+                self.audits.selection(state)
             if stage == "generate_answer":
+                if self.audits.enabled:
+                    context_note = self.audits._previous("context")
+                    if context_note is None or context_note["request"]["generation_id"] != self.active_generation.operation_id:
+                        self.audits.context((), {}, method="deterministic")
+                    self.audits.require("context")
                 operation = self.active_generation
                 if operation is not None and operation.status != "succeeded":
                     from dataclasses import asdict
@@ -507,6 +631,19 @@ class TaskResearchRuntime(ResearchExecution):
                 "graphrag_join": "review", "review": "dispatch" if state.get("planned_assignments") else "summarize",
                 "summarize": "generate_answer", "generate_answer": "verify_answer", "verify_answer": "publish"}[stage]
             self.checkpoint_stage(stage, state, next_node)
+            if (stage == "summarize" and current.effective_config.get("final_selection_version") == 1
+                    and not state.get("evidence_cards")):
+                resource_gap = next((gap for gap in state.get("summary_metadata", {}).get("selection_gaps", [])
+                                     if gap.get("code") in {"card_budget_exceeded", "context_budget_exceeded"}), None)
+                if resource_gap:
+                    # The selection audit is now committed. Stop before the
+                    # no-evidence generation branch can falsely describe an
+                    # existing qualified passage as absent from the library.
+                    raise ContextBudgetExhausted("最终选证预算不足；合格材料与资源缺口已保存", {
+                        **(resource_gap.get("constraint") or {}), "selection_audit_ref": self.audits.refs["final_selection"]})
+                if any(gap.get("code") == "selection_omitted" and gap.get("candidate_ids")
+                       for gap in state.get("summary_metadata", {}).get("selection_gaps", [])):
+                    raise ReportNotVerified("本地选证尚未解决；合格材料与选证缺口已保存")
 
     def original_cards(self, cards, owner_ids):
         """Persist originals before any model selection or title rewriting."""
@@ -599,9 +736,150 @@ class TaskResearchRuntime(ResearchExecution):
                 if key in EvidenceCard.__dataclass_fields__}}))
         return self.citations(originals)
 
+    def _final_records(self, candidate_refs, context_refs):
+        """Read a source-checked snapshot once per planning/request boundary."""
+        records, artifacts = {}, []
+        state = self.state()
+        for uid, key in candidate_refs.items():
+            original = self.store.read_research_artifact(self.cid, self.tid, key, source_status=self.source_status)
+            if state.manifest[key].evidence_uid != uid or evidence_uid(original) != uid:
+                raise ResearchPersistenceError("最终材料与已有证据身份不一致")
+            original = {**original, "citation_id": next(c for c, value in state.citation_registry.items() if value == uid)}
+            records[uid] = {"original": original, "summaries": {}}
+        for key in context_refs:
+            entry = state.manifest[key]
+            data = self.store.read_research_artifact(self.cid, self.tid, key, source_status=self.source_status)
+            obj = {"artifact_id": key, "type": entry.type, "content": data}
+            if entry.type == "note":
+                refs = data.get("evidence_refs") or []
+                if len(refs) == 1 and refs[0] in records:
+                    records[refs[0]]["summaries"][key] = obj
+            else:
+                artifacts.append(obj)
+        return records, artifacts
+
+    def select_final_materials(self, graph, initial, metadata):
+        """Plan final cards and representations before selection checkpointing."""
+        from aika.agents.roles import lead_question
+        from aika.qa_generation import build_generation_request
+        from aika.research_context import pack_final_request, supported_summary
+        from aika.research_selection import select_final_evidence
+        from aika.research_plan import requested_cells
+        from aika.comparison_evidence import matrix as comparison_matrix
+        from aika.rd_evidence import matrix as rd_matrix
+        state = self.require_active()
+        note = self.audits._previous("review")
+        reviewed = note["audit"]["review"]
+        eligible = set(reviewed["accepted_ids"]) - set(reviewed["rejected_ids"]) - {
+            cid for conflict in reviewed["conflicts"] for cid in conflict["candidate_ids"]}
+        refs = {self.candidate_uids[cid]: key for cid, key in note["bindings"]["candidates"].items() if cid in eligible}
+        active_gaps = {key for item in self.session.plan.items for key in item.gap_refs}
+        active_gaps.update(key for values in self.review_gaps.values() for key in values)
+        context_refs = sorted(key for key, entry in state.manifest.items() if
+            key in active_gaps or entry.type == "question" or entry.purpose == "summary")
+        records, artifacts = self._final_records(refs, context_refs)
+        cells = requested_cells(graph["plan"], graph["task_plan"])
+        registry = {uid: cid for cid, uid in state.citation_registry.items()}
+        pool = []
+        for candidate in graph["candidates"]:
+            if candidate.candidate_id in eligible:
+                uid = self.candidate_uids[candidate.candidate_id]
+                pool.append(replace(candidate.card, citation_id=registry[uid],
+                    candidate_ids=[candidate.candidate_id], retrieval_agent=candidate.retrieval_agent))
+        # Only existing single-source, validated summaries that retain every
+        # original supported cell are eligible for the compression pass.
+        summary_options = {}
+        for uid, record in records.items():
+            for key, obj in record["summaries"].items():
+                data = obj["content"]
+                if supported_summary(data, record["original"], uid, cells, graph["plan"], self.session.cutoff):
+                    summary_options.setdefault(uid, []).append(key)
+        from datetime import datetime
+        generation_date = datetime.now().date().isoformat()
+        synchronous_messages = bool(graph.get("history") and hasattr(graph["llm_client"], "chat_messages"))
+        forms = {synchronous_messages}
+        if graph.get("streaming") and hasattr(graph["llm_client"], "stream_chat_messages"):
+            forms.add(True)
+        variants = {}
+        def assemble(cards, representations, messages):
+            kwargs = build_generation_request(str(graph.get("question") or ""),
+                lead_question(str(graph.get("contextual_question") or "")), graph.get("history") or [],
+                graph["plan"], [], cards, graph["llm_options"], messages=messages, current_date=generation_date)
+            return pack_final_request(kwargs, records=records, representations=representations,
+                artifacts=artifacts, cells=cells, plan=graph["plan"], cutoff=self.session.cutoff,
+                budget=self.budget, count=self.counter, goal=state.research_goal)
+        def measure(cards):
+            selected = [evidence_uid(card.to_dict()) for card in cards]
+            representations = {}
+            def maximum(reps):
+                return max((assemble(cards, reps, form)[1] for form in sorted(forms)), key=lambda d: d["count"])
+            diagnostic = maximum(representations)
+            if diagnostic["count"] > diagnostic["available"]:
+                for uid in sorted(selected):
+                    for key in sorted(summary_options.get(uid, [])):
+                        trial = {**representations, uid: key}
+                        compressed = maximum(trial)
+                        if compressed["count"] < diagnostic["count"]:
+                            representations, diagnostic = trial, compressed
+            variants[tuple(sorted(selected))] = representations
+            return diagnostic
+        selected = select_final_evidence(pool, initial, cells, graph["plan"], self.session.cutoff,
+            int(state.effective_config.get("evidence_top_n", 6)), measure=measure)
+        uids = sorted(evidence_uid(card.to_dict()) for card in selected.cards)
+        representations = variants.get(tuple(uids), {})
+        _, diagnostic = max((assemble(selected.cards, representations, form) for form in sorted(forms)),
+                            key=lambda row: row[1]["count"])
+        self.final_materials = {"version": 1, "candidate_refs": {uid: refs[uid] for uid in uids},
+            "context_refs": context_refs, "representations": representations,
+            "generation_date": generation_date,
+            "request_digests": {"messages" if form else "text": assemble(selected.cards, representations, form)[1]["request_digest"]
+                                for form in (False, True)},
+            "request_digest": diagnostic["request_digest"], "request_count": diagnostic["count"],
+            "count_kind": diagnostic["count_kind"]}
+        metadata = {**metadata, "selection_trace": [*metadata["selection_trace"], *selected.trace,
+            {"reason": "卡片与完整请求 token 联合复核", "cards": [
+                {"candidate_ids": list(card.candidate_ids or [])} for card in selected.cards]}],
+            "selection_gaps": selected.gaps, "final_selection": selected.diagnostics,
+            "comparison_matrix": comparison_matrix(graph["plan"], selected.cards),
+            "rd_matrix": rd_matrix(graph["plan"], selected.cards)}
+        self.context_reads.append({"stage": "summarize", "preflight": True, **diagnostic})
+        return selected.cards, metadata
+
+    def _prepare_final_call(self, kwargs):
+        from aika.research_context import pack_final_request
+        from aika.research_plan import requested_cells
+        if self.final_materials is None:
+            raise ResearchPersistenceError("最终请求缺少已提交的选证计划")
+        materials = self.final_materials
+        # A resumed generation can choose the synchronous transport and cross a
+        # date boundary. Both transports were measured before checkpointing;
+        # freeze only the known system template, never arbitrary caller text.
+        from aika.qa_generation import answer_system_prompt
+        kwargs = json.loads(json.dumps(kwargs))
+        if kwargs.get("system_prompt") == answer_system_prompt():
+            kwargs["system_prompt"] = answer_system_prompt(materials["generation_date"])
+        for message in kwargs.get("messages", []):
+            if message.get("role") == "system" and message.get("content") == answer_system_prompt():
+                message["content"] = answer_system_prompt(materials["generation_date"])
+        records, artifacts = self._final_records(materials["candidate_refs"], materials["context_refs"])
+        self.context_input_revision = self.state().revision
+        packed, diagnostics = pack_final_request(kwargs, records=records,
+            representations=materials["representations"], artifacts=artifacts,
+            cells=requested_cells(self.session.question_plan, self.session.task_plan),
+            plan=self.session.question_plan, cutoff=self.session.cutoff, budget=self.budget,
+            count=self.counter, goal=self.state().research_goal)
+        if diagnostics["count"] > self.budget.available:
+            raise ContextBudgetExhausted("最终请求超过冻结上下文预算", diagnostics)
+        form = "messages" if "messages" in kwargs else "text"
+        if diagnostics["request_digest"] != materials["request_digests"].get(form):
+            raise ResearchPersistenceError("实际生成请求与已提交选证计划不一致")
+        self.context_reads.append({"stage": "generate_answer", **diagnostics})
+        return packed
+
     def context(self, budget=None):
         stage, ids = self.scope.get()
         state = self.state()
+        self.context_input_revision = state.revision
         if not ids and self.session:
             ids = tuple(i.id for i in state.plan.items if i.kind != "supplement")
         summaries = {entry.plan_item_id for entry in state.manifest.values() if entry.purpose == "summary"}
@@ -703,6 +981,10 @@ class TaskResearchRuntime(ResearchExecution):
     def begin_stage(self, stage, graph_state=None):
         self.require_active()
         self._stage_base = self.state() if graph_state is not None else None
+        if stage == "summarize":
+            self.audits.require("review")
+        elif stage == "generate_answer":
+            self.audits.require("final_selection")
         if stage == "query_wave":
             with self.lock:
                 self.operations.begin_round(self.state().round_index)
@@ -764,6 +1046,13 @@ class TaskResearchRuntime(ResearchExecution):
     def prepare_call(self, kwargs, _context_penalty=0, _packing_attempt=0):
         if self.fatal_error:
             raise self.fatal_error
+        if self.scope.get()[0] == "generate_answer" and self.state().effective_config.get("final_selection_version") == 1:
+            try:
+                return self._prepare_final_call(kwargs)
+            except ContextBudgetExhausted as exc:
+                self.context_error = exc
+                self.audits.context((), kwargs, failure=exc)
+                raise
         estimate_tokens = self.counter
         kwargs = dict(kwargs)
         # Budget the same lossless JSON representation that is sent. Whitespace
@@ -842,6 +1131,8 @@ class TaskResearchRuntime(ResearchExecution):
                                        **getattr(exc, "diagnostics", {})})
             self.context_error = (SourceUnavailable("source_unavailable") if str(exc) == "source_unavailable"
                                   else ContextBudgetExhausted("context_budget_exhausted"))
+            if isinstance(exc, ContextBudgetExhausted):
+                self.audits.context((), kwargs, failure=exc)
             raise self.context_error
         kwargs = dict(kwargs)
         text = json.dumps(context, ensure_ascii=False, separators=(",", ":"))
@@ -897,6 +1188,8 @@ class TaskResearchRuntime(ResearchExecution):
                     "count": measured, "available": self.budget.available, "count_kind": getattr(self.counter, "kind", "estimated")})
                 return self.prepare_call(original_kwargs, _context_penalty + measured - self.budget.available + 512, _packing_attempt + 1)
             self.context_error = ContextBudgetExhausted("context_budget_exhausted")
+            self.audits.context((), kwargs, failure=ContextBudgetExhausted("context_budget_exhausted", {
+                "count": measured, "available": self.budget.available, "count_kind": getattr(self.counter, "kind", "estimated")}))
             raise self.context_error
         return kwargs
 
@@ -946,9 +1239,23 @@ class TaskResearchRuntime(ResearchExecution):
         owner = self.operation_owner.get() if hasattr(self, "operation_owner") else ""
         if owner and owner in getattr(self, "expired_queries", set()):
             raise ResearchPersistenceError("查询已超时，拒绝迟到模型请求")
-        return self.operations.prepare("llm_call", owner or ("|".join(sorted(owners)) or "task"),
-            stage, self.state().round_index, {"request": payload, "role": role, "method": method,
-                "generation_id": self.active_generation.operation_id if stage == "generate_answer" and self.active_generation else None}, role=role, method=method, calls_reserved=1)
+        owner = owner or ("|".join(sorted(owners)) or "task")
+        state = self.require_active()
+        request = {"request": payload, "role": role, "method": method,
+            "generation_id": self.active_generation.operation_id if stage == "generate_answer" and self.active_generation else None}
+        if stage == 'generate_answer':
+            from aika.research_operations import operation_key
+            from aika.research_plan import digest
+            for generation in reversed(getattr(self, '_previous_generations', [])):
+                key = operation_key(self.tid, owner, stage, state.round_index,
+                    digest({**request, 'generation_id': generation}), 'llm_call')
+                saved = next((o for o in state.budget.operations
+                    if o.operation_key == key and o.status == 'succeeded'), None)
+                if saved is not None:
+                    self.operations.output(saved)  # revalidate bytes and live sources
+                    return saved
+        return self.operations.prepare("llm_call", owner, stage, state.round_index,
+            request, role=role, method=method, calls_reserved=1)
 
     def settle(self, operation, success):
         # Compatibility entrypoint; success requires an output committed via succeed.
@@ -956,15 +1263,16 @@ class TaskResearchRuntime(ResearchExecution):
             return self.operations.fail(operation, reason_code="operation_outcome_unknown", unknown=True)
         raise ResearchPersistenceError("成功操作必须同时提交完整输出")
 
+    @persistence_boundary
     def publish(self, result):
+        self.flush_delivery()
         with self.lock:
-            state = self.state()
+            state = self.require_active(allow_completed=True)
             if state.status == "completed":
                 # The final task/version identity already has one committed result.
                 self.store.read_research_artifact(self.cid, self.tid, state.report_artifact_id,
                                                  source_status=self.source_status)
                 return self.store.task(self.cid, self.tid).get("result")
-            self.require_active()
             report = next(i for i in state.plan.items if i.kind == "comparison")
             if report.status != "completed":
                 raise ReportNotVerified("报告未通过核验，成果和缺口已保留", verification=result.get("verification"))
@@ -979,6 +1287,7 @@ class TaskResearchRuntime(ResearchExecution):
                 raise
             if final_object.get("answer") != result["answer"]:
                 raise ResearchPersistenceError("最终报告与待发布回答不一致")
+            self.audits.publication(final_object, result["answer"])
             attempts = [a.model_dump(mode="json") for a in state.attempts]
             attempts[-1].update(status="completed", ended_revision=state.revision + 1)
             result = dict(result)

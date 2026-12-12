@@ -204,6 +204,67 @@ def snapshot(turn, conversation_id):
         "source_unavailable": bool(turn.get("source_unavailable"))}
 
 
+def _turn_policy(source, visible):
+    hidden = bool(visible.get("source_redacted"))
+    raw = source.get("research") if isinstance(source.get("research"), dict) else {}
+    try:
+        from aika.research_state import readable_research
+        raw = readable_research(raw).model_dump(mode="json") if raw else {}
+    except (ValueError, TypeError):
+        raw = {}
+    validity = artifact_validity(raw)
+    bad_sources = any(status != "valid" for status in validity.values())
+    mask_events = hidden or bad_sources
+    report_valid = raw.get("report_artifact_id") and validity.get(raw["report_artifact_id"]) == "valid"
+    if report_valid and hidden:
+        # The new report was generated from valid evidence after invalidation.
+        # Old event bodies and legacy result diagnostics may still refer to A.
+        visible = {**source, "source_redacted": False, "source_unavailable": False}
+        hidden = False
+    elif any(status in {"deleted", "unavailable"} for status in validity.values()) and not report_valid:
+        hidden = True
+        visible = {**visible, "source_redacted": True, "source_unavailable": "unavailable" in validity.values()}
+    return visible, raw, validity, hidden, mask_events, report_valid
+
+
+def _source_state(visible, validity, hidden, mask_events):
+    """Small per-connection policy identity, never a progress/source cache."""
+    import hashlib
+    bad = sorted((key, value) for key, value in validity.items() if value != 'valid')
+    flags = (hidden, mask_events, bool(visible.get('source_unavailable')),
+             bool(visible.get('source_stale')))
+    if not bad and not any(flags):
+        return None
+    return hashlib.sha256(json.dumps((flags, bad, visible.get('source_versions', [])),
+                                    sort_keys=True).encode()).hexdigest()
+
+
+def public_increment(store, conversation, task_id, after_seq):
+    """Check all sources, but publicly project only the newly committed events."""
+    from aika import api_projection
+    source = next(turn for turn in conversation['turns'] if turn.get('task_id') == task_id)
+    visible = dict(source)
+    try:
+        deleted, active = api_projection.source_policy_inputs(conversation)
+        affected, stale = api_projection.legacy_turn_policy(source, deleted, active)
+        if affected:
+            visible['source_redacted'] = True
+        elif stale:
+            visible.update(source_stale=True, source_versions=stale)
+    except Exception:
+        if api_projection.has_dynamic_source(source):
+            visible.update(source_unavailable=True, source_redacted=True)
+    visible, raw, validity, hidden, mask_events, report_valid = _turn_policy(source, visible)
+    events = []
+    for event in source.get('events', []):
+        if not isinstance(event, dict) or type(event.get('seq')) is not int or event['seq'] <= after_seq:
+            continue
+        if mask_events:
+            event = {k: v for k, v in event.items() if k in ENVELOPE | {'status', 'role_id', 'step_id', 'generation_id', 'stage'}}
+        events.append(public_event(event, research='research' in source))
+    return events, _source_state(visible, validity, hidden, mask_events), hidden
+
+
 def public_conversation(store, conversation):
     """Use one captured JSON document; online checks never reread task progress."""
     from aika import api_projection
@@ -214,35 +275,17 @@ def public_conversation(store, conversation):
         # Still expose readable recovery metadata, but never unchecked content.
         redacted = copy.deepcopy(original)
         for turn in redacted["turns"]:
-            if re.search(r'knowledge:|"(?:document_id|source_id)"', json.dumps(turn, ensure_ascii=False)):
+            if api_projection.has_dynamic_source(turn):
                 turn.update(source_unavailable=True, source_redacted=True)
     result = {key: safe_json(original[key]) for key in ("id", "title", "created_at", "updated_at", "pinned", "deletion") if key in original}
     result["turns"] = []
     turn_fields = {"task_id", "request_id", "created_at", "question", "answer", "status", "outcome", "error", "lead_role_id", "thinking_enabled", "reasoning_effort", "result", "recovery", "import_selection", "source_redacted", "source_unavailable", "source_stale", "source_versions"}
     for source, visible in zip(original["turns"], redacted["turns"]):
-        hidden = bool(visible.get("source_redacted"))
-        raw = source.get("research") if isinstance(source.get("research"), dict) else {}
-        try:
-            from aika.research_state import readable_research
-            raw = readable_research(raw).model_dump(mode="json") if raw else {}
-        except (ValueError, TypeError):
-            raw = {}
-        validity = artifact_validity(raw)
-        bad_sources = any(status != "valid" for status in validity.values())
-        mask_events = hidden or bad_sources
-        report_valid = raw.get("report_artifact_id") and validity.get(raw["report_artifact_id"]) == "valid"
-        if report_valid and hidden:
-            # The new report was generated from valid evidence after invalidation.
-            # Old event bodies and legacy result diagnostics may still refer to A.
-            visible = {**source, "source_redacted": False, "source_unavailable": False}
-            hidden = False
-        elif any(status in {"deleted", "unavailable"} for status in validity.values()) and not report_valid:
-            hidden = True
-            visible = {**visible, "source_redacted": True, "source_unavailable": "unavailable" in validity.values()}
+        visible, raw, validity, hidden, mask_events, report_valid = _turn_policy(source, visible)
         turn = safe_json({k: v for k, v in visible.items() if k in turn_fields})
         if hidden or (report_valid and mask_events):
             # Retain the legacy result interface without its derived content.
-            turn["result"] = {key: ([] if isinstance(value, list) else {} if isinstance(value, dict) else "") for key, value in source.get("result", {}).items()}
+            turn["result"] = {key: ([] if isinstance(value, list) else {} if isinstance(value, dict) else "") for key, value in (source.get("result") or {}).items()}
             if hidden:
                 turn.update(answer="[来源无法使用，相关研究成果已隐藏]", error="来源无法使用，相关研究成果已隐藏")
             else:

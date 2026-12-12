@@ -1,0 +1,1622 @@
+[
+  {
+    "rate": 20,
+    "group": "B",
+    "repeat": 1,
+    "baseline": "09-20-B-1",
+    "candidate": "10-20-B-1",
+    "calls": {
+      "ConversationStore._load_path.completed": {
+        "baseline": 29,
+        "candidate": 27,
+        "delta": -2
+      },
+      "ConversationStore._load_path.started": {
+        "baseline": 29,
+        "candidate": 27,
+        "delta": -2
+      },
+      "ConversationStore._write.completed": {
+        "baseline": 2,
+        "candidate": 2,
+        "delta": 0
+      },
+      "ConversationStore._write.started": {
+        "baseline": 2,
+        "candidate": 2,
+        "delta": 0
+      },
+      "ConversationStore.get.completed": {
+        "baseline": 25,
+        "candidate": 23,
+        "delta": -2
+      },
+      "ConversationStore.get.started": {
+        "baseline": 25,
+        "candidate": 23,
+        "delta": -2
+      },
+      "ConversationStore.task.completed": {
+        "baseline": 25,
+        "candidate": 23,
+        "delta": -2
+      },
+      "ConversationStore.task.started": {
+        "baseline": 25,
+        "candidate": 23,
+        "delta": -2
+      },
+      "ResearchWorkspace.read.completed": {
+        "baseline": 1760,
+        "candidate": 1760,
+        "delta": 0
+      },
+      "ResearchWorkspace.read.started": {
+        "baseline": 1760,
+        "candidate": 1760,
+        "delta": 0
+      },
+      "ResearchWorkspace.verify.completed": {
+        "baseline": 10,
+        "candidate": 10,
+        "delta": 0
+      },
+      "ResearchWorkspace.verify.started": {
+        "baseline": 10,
+        "candidate": 10,
+        "delta": 0
+      },
+      "TaskResearchRuntime.commit.completed": {
+        "baseline": 2,
+        "candidate": 2,
+        "delta": 0
+      },
+      "TaskResearchRuntime.commit.started": {
+        "baseline": 2,
+        "candidate": 2,
+        "delta": 0
+      },
+      "TaskResearchRuntime.require_active.completed": {
+        "baseline": 21,
+        "candidate": 21,
+        "delta": 0
+      },
+      "TaskResearchRuntime.require_active.started": {
+        "baseline": 21,
+        "candidate": 21,
+        "delta": 0
+      },
+      "TaskResearchRuntime.state.completed": {
+        "baseline": 23,
+        "candidate": 21,
+        "delta": -2
+      },
+      "TaskResearchRuntime.state.started": {
+        "baseline": 23,
+        "candidate": 21,
+        "delta": -2
+      },
+      "object.decode_json.completed": {
+        "baseline": 1760,
+        "candidate": 1760,
+        "delta": 0
+      },
+      "object.decode_json.started": {
+        "baseline": 1760,
+        "candidate": 1760,
+        "delta": 0
+      },
+      "os.fsync.completed": {
+        "baseline": 8,
+        "candidate": 8,
+        "delta": 0
+      },
+      "os.fsync.started": {
+        "baseline": 8,
+        "candidate": 8,
+        "delta": 0
+      },
+      "session.decode_json.completed": {
+        "baseline": 29,
+        "candidate": 27,
+        "delta": -2
+      },
+      "session.decode_json.started": {
+        "baseline": 29,
+        "candidate": 27,
+        "delta": -2
+      }
+    },
+    "drain_delta_s": -0.03590365200000001
+  },
+  {
+    "rate": 20,
+    "group": "B",
+    "repeat": 2,
+    "baseline": "12-20-B-2",
+    "candidate": "11-20-B-2",
+    "calls": {
+      "ConversationStore._load_path.completed": {
+        "baseline": 29,
+        "candidate": 27,
+        "delta": -2
+      },
+      "ConversationStore._load_path.started": {
+        "baseline": 29,
+        "candidate": 27,
+        "delta": -2
+      },
+      "ConversationStore._write.completed": {
+        "baseline": 2,
+        "candidate": 2,
+        "delta": 0
+      },
+      "ConversationStore._write.started": {
+        "baseline": 2,
+        "candidate": 2,
+        "delta": 0
+      },
+      "ConversationStore.get.completed": {
+        "baseline": 25,
+        "candidate": 23,
+        "delta": -2
+      },
+      "ConversationStore.get.started": {
+        "baseline": 25,
+        "candidate": 23,
+        "delta": -2
+      },
+      "ConversationStore.task.completed": {
+        "baseline": 25,
+        "candidate": 23,
+        "delta": -2
+      },
+      "ConversationStore.task.started": {
+        "baseline": 25,
+        "candidate": 23,
+        "delta": -2
+      },
+      "ResearchWorkspace.read.completed": {
+        "baseline": 1760,
+        "candidate": 1760,
+        "delta": 0
+      },
+      "ResearchWorkspace.read.started": {
+        "baseline": 1760,
+        "candidate": 1760,
+        "delta": 0
+      },
+      "ResearchWorkspace.verify.completed": {
+        "baseline": 10,
+        "candidate": 10,
+        "delta": 0
+      },
+      "ResearchWorkspace.verify.started": {
+        "baseline": 10,
+        "candidate": 10,
+        "delta": 0
+      },
+      "TaskResearchRuntime.commit.completed": {
+        "baseline": 2,
+        "candidate": 2,
+        "delta": 0
+      },
+      "TaskResearchRuntime.commit.started": {
+        "baseline": 2,
+        "candidate": 2,
+        "delta": 0
+      },
+      "TaskResearchRuntime.require_active.completed": {
+        "baseline": 21,
+        "candidate": 21,
+        "delta": 0
+      },
+      "TaskResearchRuntime.require_active.started": {
+        "baseline": 21,
+        "candidate": 21,
+        "delta": 0
+      },
+      "TaskResearchRuntime.state.completed": {
+        "baseline": 23,
+        "candidate": 21,
+        "delta": -2
+      },
+      "TaskResearchRuntime.state.started": {
+        "baseline": 23,
+        "candidate": 21,
+        "delta": -2
+      },
+      "object.decode_json.completed": {
+        "baseline": 1760,
+        "candidate": 1760,
+        "delta": 0
+      },
+      "object.decode_json.started": {
+        "baseline": 1760,
+        "candidate": 1760,
+        "delta": 0
+      },
+      "os.fsync.completed": {
+        "baseline": 8,
+        "candidate": 8,
+        "delta": 0
+      },
+      "os.fsync.started": {
+        "baseline": 8,
+        "candidate": 8,
+        "delta": 0
+      },
+      "session.decode_json.completed": {
+        "baseline": 29,
+        "candidate": 27,
+        "delta": -2
+      },
+      "session.decode_json.started": {
+        "baseline": 29,
+        "candidate": 27,
+        "delta": -2
+      }
+    },
+    "drain_delta_s": -0.0625968349999999
+  },
+  {
+    "rate": 20,
+    "group": "B",
+    "repeat": 3,
+    "baseline": "13-20-B-3",
+    "candidate": "14-20-B-3",
+    "calls": {
+      "ConversationStore._load_path.completed": {
+        "baseline": 29,
+        "candidate": 27,
+        "delta": -2
+      },
+      "ConversationStore._load_path.started": {
+        "baseline": 29,
+        "candidate": 27,
+        "delta": -2
+      },
+      "ConversationStore._write.completed": {
+        "baseline": 2,
+        "candidate": 2,
+        "delta": 0
+      },
+      "ConversationStore._write.started": {
+        "baseline": 2,
+        "candidate": 2,
+        "delta": 0
+      },
+      "ConversationStore.get.completed": {
+        "baseline": 25,
+        "candidate": 23,
+        "delta": -2
+      },
+      "ConversationStore.get.started": {
+        "baseline": 25,
+        "candidate": 23,
+        "delta": -2
+      },
+      "ConversationStore.task.completed": {
+        "baseline": 25,
+        "candidate": 23,
+        "delta": -2
+      },
+      "ConversationStore.task.started": {
+        "baseline": 25,
+        "candidate": 23,
+        "delta": -2
+      },
+      "ResearchWorkspace.read.completed": {
+        "baseline": 1760,
+        "candidate": 1760,
+        "delta": 0
+      },
+      "ResearchWorkspace.read.started": {
+        "baseline": 1760,
+        "candidate": 1760,
+        "delta": 0
+      },
+      "ResearchWorkspace.verify.completed": {
+        "baseline": 10,
+        "candidate": 10,
+        "delta": 0
+      },
+      "ResearchWorkspace.verify.started": {
+        "baseline": 10,
+        "candidate": 10,
+        "delta": 0
+      },
+      "TaskResearchRuntime.commit.completed": {
+        "baseline": 2,
+        "candidate": 2,
+        "delta": 0
+      },
+      "TaskResearchRuntime.commit.started": {
+        "baseline": 2,
+        "candidate": 2,
+        "delta": 0
+      },
+      "TaskResearchRuntime.require_active.completed": {
+        "baseline": 21,
+        "candidate": 21,
+        "delta": 0
+      },
+      "TaskResearchRuntime.require_active.started": {
+        "baseline": 21,
+        "candidate": 21,
+        "delta": 0
+      },
+      "TaskResearchRuntime.state.completed": {
+        "baseline": 23,
+        "candidate": 21,
+        "delta": -2
+      },
+      "TaskResearchRuntime.state.started": {
+        "baseline": 23,
+        "candidate": 21,
+        "delta": -2
+      },
+      "object.decode_json.completed": {
+        "baseline": 1760,
+        "candidate": 1760,
+        "delta": 0
+      },
+      "object.decode_json.started": {
+        "baseline": 1760,
+        "candidate": 1760,
+        "delta": 0
+      },
+      "os.fsync.completed": {
+        "baseline": 8,
+        "candidate": 8,
+        "delta": 0
+      },
+      "os.fsync.started": {
+        "baseline": 8,
+        "candidate": 8,
+        "delta": 0
+      },
+      "session.decode_json.completed": {
+        "baseline": 29,
+        "candidate": 27,
+        "delta": -2
+      },
+      "session.decode_json.started": {
+        "baseline": 29,
+        "candidate": 27,
+        "delta": -2
+      }
+    },
+    "drain_delta_s": 0.017593089000000006
+  },
+  {
+    "rate": 20,
+    "group": "C",
+    "repeat": 1,
+    "baseline": "15-20-C-1",
+    "candidate": "16-20-C-1",
+    "calls": {
+      "ConversationStore._load_path.completed": {
+        "baseline": 54,
+        "candidate": 55,
+        "delta": 1
+      },
+      "ConversationStore._load_path.started": {
+        "baseline": 54,
+        "candidate": 55,
+        "delta": 1
+      },
+      "ConversationStore._write.completed": {
+        "baseline": 5,
+        "candidate": 6,
+        "delta": 1
+      },
+      "ConversationStore._write.started": {
+        "baseline": 5,
+        "candidate": 6,
+        "delta": 1
+      },
+      "ConversationStore.capture.completed": {
+        "baseline": 6,
+        "candidate": 7,
+        "delta": 1
+      },
+      "ConversationStore.capture.started": {
+        "baseline": 6,
+        "candidate": 7,
+        "delta": 1
+      },
+      "ConversationStore.get.completed": {
+        "baseline": 44,
+        "candidate": 43,
+        "delta": -1
+      },
+      "ConversationStore.get.started": {
+        "baseline": 44,
+        "candidate": 43,
+        "delta": -1
+      },
+      "ConversationStore.task.completed": {
+        "baseline": 38,
+        "candidate": 36,
+        "delta": -2
+      },
+      "ConversationStore.task.started": {
+        "baseline": 38,
+        "candidate": 36,
+        "delta": -2
+      },
+      "ResearchWorkspace.read.completed": {
+        "baseline": 5456,
+        "candidate": 6512,
+        "delta": 1056
+      },
+      "ResearchWorkspace.read.started": {
+        "baseline": 5456,
+        "candidate": 6512,
+        "delta": 1056
+      },
+      "ResearchWorkspace.verify.completed": {
+        "baseline": 31,
+        "candidate": 37,
+        "delta": 6
+      },
+      "ResearchWorkspace.verify.started": {
+        "baseline": 31,
+        "candidate": 37,
+        "delta": 6
+      },
+      "TaskResearchRuntime.commit.completed": {
+        "baseline": 5,
+        "candidate": 6,
+        "delta": 1
+      },
+      "TaskResearchRuntime.commit.started": {
+        "baseline": 5,
+        "candidate": 6,
+        "delta": 1
+      },
+      "TaskResearchRuntime.require_active.completed": {
+        "baseline": 28,
+        "candidate": 30,
+        "delta": 2
+      },
+      "TaskResearchRuntime.require_active.started": {
+        "baseline": 28,
+        "candidate": 30,
+        "delta": 2
+      },
+      "TaskResearchRuntime.state.completed": {
+        "baseline": 33,
+        "candidate": 30,
+        "delta": -3
+      },
+      "TaskResearchRuntime.state.started": {
+        "baseline": 33,
+        "candidate": 30,
+        "delta": -3
+      },
+      "object.decode_json.completed": {
+        "baseline": 5456,
+        "candidate": 6512,
+        "delta": 1056
+      },
+      "object.decode_json.started": {
+        "baseline": 5456,
+        "candidate": 6512,
+        "delta": 1056
+      },
+      "os.fsync.completed": {
+        "baseline": 20,
+        "candidate": 24,
+        "delta": 4
+      },
+      "os.fsync.started": {
+        "baseline": 20,
+        "candidate": 24,
+        "delta": 4
+      },
+      "session.decode_json.completed": {
+        "baseline": 54,
+        "candidate": 55,
+        "delta": 1
+      },
+      "session.decode_json.started": {
+        "baseline": 54,
+        "candidate": 55,
+        "delta": 1
+      }
+    },
+    "drain_delta_s": 0.8956823270000003
+  },
+  {
+    "rate": 20,
+    "group": "C",
+    "repeat": 2,
+    "baseline": "18-20-C-2",
+    "candidate": "17-20-C-2",
+    "calls": {
+      "ConversationStore._load_path.completed": {
+        "baseline": 60,
+        "candidate": 49,
+        "delta": -11
+      },
+      "ConversationStore._load_path.started": {
+        "baseline": 60,
+        "candidate": 49,
+        "delta": -11
+      },
+      "ConversationStore._write.completed": {
+        "baseline": 6,
+        "candidate": 5,
+        "delta": -1
+      },
+      "ConversationStore._write.started": {
+        "baseline": 6,
+        "candidate": 5,
+        "delta": -1
+      },
+      "ConversationStore.capture.completed": {
+        "baseline": 7,
+        "candidate": 6,
+        "delta": -1
+      },
+      "ConversationStore.capture.started": {
+        "baseline": 7,
+        "candidate": 6,
+        "delta": -1
+      },
+      "ConversationStore.get.completed": {
+        "baseline": 48,
+        "candidate": 39,
+        "delta": -9
+      },
+      "ConversationStore.get.started": {
+        "baseline": 48,
+        "candidate": 39,
+        "delta": -9
+      },
+      "ConversationStore.task.completed": {
+        "baseline": 41,
+        "candidate": 33,
+        "delta": -8
+      },
+      "ConversationStore.task.started": {
+        "baseline": 41,
+        "candidate": 33,
+        "delta": -8
+      },
+      "ResearchWorkspace.read.completed": {
+        "baseline": 6512,
+        "candidate": 5456,
+        "delta": -1056
+      },
+      "ResearchWorkspace.read.started": {
+        "baseline": 6512,
+        "candidate": 5456,
+        "delta": -1056
+      },
+      "ResearchWorkspace.verify.completed": {
+        "baseline": 37,
+        "candidate": 31,
+        "delta": -6
+      },
+      "ResearchWorkspace.verify.started": {
+        "baseline": 37,
+        "candidate": 31,
+        "delta": -6
+      },
+      "TaskResearchRuntime.commit.completed": {
+        "baseline": 6,
+        "candidate": 5,
+        "delta": -1
+      },
+      "TaskResearchRuntime.commit.started": {
+        "baseline": 6,
+        "candidate": 5,
+        "delta": -1
+      },
+      "TaskResearchRuntime.require_active.completed": {
+        "baseline": 29,
+        "candidate": 28,
+        "delta": -1
+      },
+      "TaskResearchRuntime.require_active.started": {
+        "baseline": 29,
+        "candidate": 28,
+        "delta": -1
+      },
+      "TaskResearchRuntime.state.completed": {
+        "baseline": 35,
+        "candidate": 28,
+        "delta": -7
+      },
+      "TaskResearchRuntime.state.started": {
+        "baseline": 35,
+        "candidate": 28,
+        "delta": -7
+      },
+      "object.decode_json.completed": {
+        "baseline": 6512,
+        "candidate": 5456,
+        "delta": -1056
+      },
+      "object.decode_json.started": {
+        "baseline": 6512,
+        "candidate": 5456,
+        "delta": -1056
+      },
+      "os.fsync.completed": {
+        "baseline": 24,
+        "candidate": 20,
+        "delta": -4
+      },
+      "os.fsync.started": {
+        "baseline": 24,
+        "candidate": 20,
+        "delta": -4
+      },
+      "session.decode_json.completed": {
+        "baseline": 60,
+        "candidate": 49,
+        "delta": -11
+      },
+      "session.decode_json.started": {
+        "baseline": 60,
+        "candidate": 49,
+        "delta": -11
+      }
+    },
+    "drain_delta_s": -1.230503357
+  },
+  {
+    "rate": 20,
+    "group": "C",
+    "repeat": 3,
+    "baseline": "19-20-C-3",
+    "candidate": "20-20-C-3",
+    "calls": {
+      "ConversationStore._load_path.completed": {
+        "baseline": 54,
+        "candidate": 55,
+        "delta": 1
+      },
+      "ConversationStore._load_path.started": {
+        "baseline": 54,
+        "candidate": 55,
+        "delta": 1
+      },
+      "ConversationStore._write.completed": {
+        "baseline": 5,
+        "candidate": 6,
+        "delta": 1
+      },
+      "ConversationStore._write.started": {
+        "baseline": 5,
+        "candidate": 6,
+        "delta": 1
+      },
+      "ConversationStore.capture.completed": {
+        "baseline": 6,
+        "candidate": 7,
+        "delta": 1
+      },
+      "ConversationStore.capture.started": {
+        "baseline": 6,
+        "candidate": 7,
+        "delta": 1
+      },
+      "ConversationStore.get.completed": {
+        "baseline": 44,
+        "candidate": 43,
+        "delta": -1
+      },
+      "ConversationStore.get.started": {
+        "baseline": 44,
+        "candidate": 43,
+        "delta": -1
+      },
+      "ConversationStore.task.completed": {
+        "baseline": 38,
+        "candidate": 36,
+        "delta": -2
+      },
+      "ConversationStore.task.started": {
+        "baseline": 38,
+        "candidate": 36,
+        "delta": -2
+      },
+      "ResearchWorkspace.read.completed": {
+        "baseline": 5456,
+        "candidate": 6512,
+        "delta": 1056
+      },
+      "ResearchWorkspace.read.started": {
+        "baseline": 5456,
+        "candidate": 6512,
+        "delta": 1056
+      },
+      "ResearchWorkspace.verify.completed": {
+        "baseline": 31,
+        "candidate": 37,
+        "delta": 6
+      },
+      "ResearchWorkspace.verify.started": {
+        "baseline": 31,
+        "candidate": 37,
+        "delta": 6
+      },
+      "TaskResearchRuntime.commit.completed": {
+        "baseline": 5,
+        "candidate": 6,
+        "delta": 1
+      },
+      "TaskResearchRuntime.commit.started": {
+        "baseline": 5,
+        "candidate": 6,
+        "delta": 1
+      },
+      "TaskResearchRuntime.require_active.completed": {
+        "baseline": 28,
+        "candidate": 30,
+        "delta": 2
+      },
+      "TaskResearchRuntime.require_active.started": {
+        "baseline": 28,
+        "candidate": 30,
+        "delta": 2
+      },
+      "TaskResearchRuntime.state.completed": {
+        "baseline": 33,
+        "candidate": 30,
+        "delta": -3
+      },
+      "TaskResearchRuntime.state.started": {
+        "baseline": 33,
+        "candidate": 30,
+        "delta": -3
+      },
+      "object.decode_json.completed": {
+        "baseline": 5456,
+        "candidate": 6512,
+        "delta": 1056
+      },
+      "object.decode_json.started": {
+        "baseline": 5456,
+        "candidate": 6512,
+        "delta": 1056
+      },
+      "os.fsync.completed": {
+        "baseline": 20,
+        "candidate": 24,
+        "delta": 4
+      },
+      "os.fsync.started": {
+        "baseline": 20,
+        "candidate": 24,
+        "delta": 4
+      },
+      "session.decode_json.completed": {
+        "baseline": 54,
+        "candidate": 55,
+        "delta": 1
+      },
+      "session.decode_json.started": {
+        "baseline": 54,
+        "candidate": 55,
+        "delta": 1
+      }
+    },
+    "drain_delta_s": 1.2520636779999998
+  },
+  {
+    "rate": 5,
+    "group": "B",
+    "repeat": 1,
+    "baseline": "21-5-B-1",
+    "candidate": "22-5-B-1",
+    "calls": {
+      "ConversationStore._load_path.completed": {
+        "baseline": 35,
+        "candidate": 32,
+        "delta": -3
+      },
+      "ConversationStore._load_path.started": {
+        "baseline": 35,
+        "candidate": 32,
+        "delta": -3
+      },
+      "ConversationStore._write.completed": {
+        "baseline": 3,
+        "candidate": 3,
+        "delta": 0
+      },
+      "ConversationStore._write.started": {
+        "baseline": 3,
+        "candidate": 3,
+        "delta": 0
+      },
+      "ConversationStore.get.completed": {
+        "baseline": 29,
+        "candidate": 26,
+        "delta": -3
+      },
+      "ConversationStore.get.started": {
+        "baseline": 29,
+        "candidate": 26,
+        "delta": -3
+      },
+      "ConversationStore.task.completed": {
+        "baseline": 29,
+        "candidate": 26,
+        "delta": -3
+      },
+      "ConversationStore.task.started": {
+        "baseline": 29,
+        "candidate": 26,
+        "delta": -3
+      },
+      "ResearchWorkspace.read.completed": {
+        "baseline": 2640,
+        "candidate": 2640,
+        "delta": 0
+      },
+      "ResearchWorkspace.read.started": {
+        "baseline": 2640,
+        "candidate": 2640,
+        "delta": 0
+      },
+      "ResearchWorkspace.verify.completed": {
+        "baseline": 15,
+        "candidate": 15,
+        "delta": 0
+      },
+      "ResearchWorkspace.verify.started": {
+        "baseline": 15,
+        "candidate": 15,
+        "delta": 0
+      },
+      "TaskResearchRuntime.commit.completed": {
+        "baseline": 3,
+        "candidate": 3,
+        "delta": 0
+      },
+      "TaskResearchRuntime.commit.started": {
+        "baseline": 3,
+        "candidate": 3,
+        "delta": 0
+      },
+      "TaskResearchRuntime.require_active.completed": {
+        "baseline": 23,
+        "candidate": 23,
+        "delta": 0
+      },
+      "TaskResearchRuntime.require_active.started": {
+        "baseline": 23,
+        "candidate": 23,
+        "delta": 0
+      },
+      "TaskResearchRuntime.state.completed": {
+        "baseline": 26,
+        "candidate": 23,
+        "delta": -3
+      },
+      "TaskResearchRuntime.state.started": {
+        "baseline": 26,
+        "candidate": 23,
+        "delta": -3
+      },
+      "object.decode_json.completed": {
+        "baseline": 2640,
+        "candidate": 2640,
+        "delta": 0
+      },
+      "object.decode_json.started": {
+        "baseline": 2640,
+        "candidate": 2640,
+        "delta": 0
+      },
+      "os.fsync.completed": {
+        "baseline": 12,
+        "candidate": 12,
+        "delta": 0
+      },
+      "os.fsync.started": {
+        "baseline": 12,
+        "candidate": 12,
+        "delta": 0
+      },
+      "session.decode_json.completed": {
+        "baseline": 35,
+        "candidate": 32,
+        "delta": -3
+      },
+      "session.decode_json.started": {
+        "baseline": 35,
+        "candidate": 32,
+        "delta": -3
+      }
+    },
+    "drain_delta_s": -0.0019956280000000826
+  },
+  {
+    "rate": 5,
+    "group": "B",
+    "repeat": 2,
+    "baseline": "24-5-B-2",
+    "candidate": "23-5-B-2",
+    "calls": {
+      "ConversationStore._load_path.completed": {
+        "baseline": 35,
+        "candidate": 32,
+        "delta": -3
+      },
+      "ConversationStore._load_path.started": {
+        "baseline": 35,
+        "candidate": 32,
+        "delta": -3
+      },
+      "ConversationStore._write.completed": {
+        "baseline": 3,
+        "candidate": 3,
+        "delta": 0
+      },
+      "ConversationStore._write.started": {
+        "baseline": 3,
+        "candidate": 3,
+        "delta": 0
+      },
+      "ConversationStore.get.completed": {
+        "baseline": 29,
+        "candidate": 26,
+        "delta": -3
+      },
+      "ConversationStore.get.started": {
+        "baseline": 29,
+        "candidate": 26,
+        "delta": -3
+      },
+      "ConversationStore.task.completed": {
+        "baseline": 29,
+        "candidate": 26,
+        "delta": -3
+      },
+      "ConversationStore.task.started": {
+        "baseline": 29,
+        "candidate": 26,
+        "delta": -3
+      },
+      "ResearchWorkspace.read.completed": {
+        "baseline": 2640,
+        "candidate": 2640,
+        "delta": 0
+      },
+      "ResearchWorkspace.read.started": {
+        "baseline": 2640,
+        "candidate": 2640,
+        "delta": 0
+      },
+      "ResearchWorkspace.verify.completed": {
+        "baseline": 15,
+        "candidate": 15,
+        "delta": 0
+      },
+      "ResearchWorkspace.verify.started": {
+        "baseline": 15,
+        "candidate": 15,
+        "delta": 0
+      },
+      "TaskResearchRuntime.commit.completed": {
+        "baseline": 3,
+        "candidate": 3,
+        "delta": 0
+      },
+      "TaskResearchRuntime.commit.started": {
+        "baseline": 3,
+        "candidate": 3,
+        "delta": 0
+      },
+      "TaskResearchRuntime.require_active.completed": {
+        "baseline": 23,
+        "candidate": 23,
+        "delta": 0
+      },
+      "TaskResearchRuntime.require_active.started": {
+        "baseline": 23,
+        "candidate": 23,
+        "delta": 0
+      },
+      "TaskResearchRuntime.state.completed": {
+        "baseline": 26,
+        "candidate": 23,
+        "delta": -3
+      },
+      "TaskResearchRuntime.state.started": {
+        "baseline": 26,
+        "candidate": 23,
+        "delta": -3
+      },
+      "object.decode_json.completed": {
+        "baseline": 2640,
+        "candidate": 2640,
+        "delta": 0
+      },
+      "object.decode_json.started": {
+        "baseline": 2640,
+        "candidate": 2640,
+        "delta": 0
+      },
+      "os.fsync.completed": {
+        "baseline": 12,
+        "candidate": 12,
+        "delta": 0
+      },
+      "os.fsync.started": {
+        "baseline": 12,
+        "candidate": 12,
+        "delta": 0
+      },
+      "session.decode_json.completed": {
+        "baseline": 35,
+        "candidate": 32,
+        "delta": -3
+      },
+      "session.decode_json.started": {
+        "baseline": 35,
+        "candidate": 32,
+        "delta": -3
+      }
+    },
+    "drain_delta_s": -0.03202394400000008
+  },
+  {
+    "rate": 5,
+    "group": "B",
+    "repeat": 3,
+    "baseline": "25-5-B-3",
+    "candidate": "26-5-B-3",
+    "calls": {
+      "ConversationStore._load_path.completed": {
+        "baseline": 35,
+        "candidate": 32,
+        "delta": -3
+      },
+      "ConversationStore._load_path.started": {
+        "baseline": 35,
+        "candidate": 32,
+        "delta": -3
+      },
+      "ConversationStore._write.completed": {
+        "baseline": 3,
+        "candidate": 3,
+        "delta": 0
+      },
+      "ConversationStore._write.started": {
+        "baseline": 3,
+        "candidate": 3,
+        "delta": 0
+      },
+      "ConversationStore.get.completed": {
+        "baseline": 29,
+        "candidate": 26,
+        "delta": -3
+      },
+      "ConversationStore.get.started": {
+        "baseline": 29,
+        "candidate": 26,
+        "delta": -3
+      },
+      "ConversationStore.task.completed": {
+        "baseline": 29,
+        "candidate": 26,
+        "delta": -3
+      },
+      "ConversationStore.task.started": {
+        "baseline": 29,
+        "candidate": 26,
+        "delta": -3
+      },
+      "ResearchWorkspace.read.completed": {
+        "baseline": 2640,
+        "candidate": 2640,
+        "delta": 0
+      },
+      "ResearchWorkspace.read.started": {
+        "baseline": 2640,
+        "candidate": 2640,
+        "delta": 0
+      },
+      "ResearchWorkspace.verify.completed": {
+        "baseline": 15,
+        "candidate": 15,
+        "delta": 0
+      },
+      "ResearchWorkspace.verify.started": {
+        "baseline": 15,
+        "candidate": 15,
+        "delta": 0
+      },
+      "TaskResearchRuntime.commit.completed": {
+        "baseline": 3,
+        "candidate": 3,
+        "delta": 0
+      },
+      "TaskResearchRuntime.commit.started": {
+        "baseline": 3,
+        "candidate": 3,
+        "delta": 0
+      },
+      "TaskResearchRuntime.require_active.completed": {
+        "baseline": 23,
+        "candidate": 23,
+        "delta": 0
+      },
+      "TaskResearchRuntime.require_active.started": {
+        "baseline": 23,
+        "candidate": 23,
+        "delta": 0
+      },
+      "TaskResearchRuntime.state.completed": {
+        "baseline": 26,
+        "candidate": 23,
+        "delta": -3
+      },
+      "TaskResearchRuntime.state.started": {
+        "baseline": 26,
+        "candidate": 23,
+        "delta": -3
+      },
+      "object.decode_json.completed": {
+        "baseline": 2640,
+        "candidate": 2640,
+        "delta": 0
+      },
+      "object.decode_json.started": {
+        "baseline": 2640,
+        "candidate": 2640,
+        "delta": 0
+      },
+      "os.fsync.completed": {
+        "baseline": 12,
+        "candidate": 12,
+        "delta": 0
+      },
+      "os.fsync.started": {
+        "baseline": 12,
+        "candidate": 12,
+        "delta": 0
+      },
+      "session.decode_json.completed": {
+        "baseline": 35,
+        "candidate": 32,
+        "delta": -3
+      },
+      "session.decode_json.started": {
+        "baseline": 35,
+        "candidate": 32,
+        "delta": -3
+      }
+    },
+    "drain_delta_s": -0.03457692400000001
+  },
+  {
+    "rate": 5,
+    "group": "C",
+    "repeat": 1,
+    "baseline": "27-5-C-1",
+    "candidate": "28-5-C-1",
+    "calls": {
+      "ConversationStore._load_path.completed": {
+        "baseline": 53,
+        "candidate": 54,
+        "delta": 1
+      },
+      "ConversationStore._load_path.started": {
+        "baseline": 53,
+        "candidate": 54,
+        "delta": 1
+      },
+      "ConversationStore._write.completed": {
+        "baseline": 5,
+        "candidate": 6,
+        "delta": 1
+      },
+      "ConversationStore._write.started": {
+        "baseline": 5,
+        "candidate": 6,
+        "delta": 1
+      },
+      "ConversationStore.capture.completed": {
+        "baseline": 6,
+        "candidate": 7,
+        "delta": 1
+      },
+      "ConversationStore.capture.started": {
+        "baseline": 6,
+        "candidate": 7,
+        "delta": 1
+      },
+      "ConversationStore.get.completed": {
+        "baseline": 43,
+        "candidate": 42,
+        "delta": -1
+      },
+      "ConversationStore.get.started": {
+        "baseline": 43,
+        "candidate": 42,
+        "delta": -1
+      },
+      "ConversationStore.task.completed": {
+        "baseline": 37,
+        "candidate": 35,
+        "delta": -2
+      },
+      "ConversationStore.task.started": {
+        "baseline": 37,
+        "candidate": 35,
+        "delta": -2
+      },
+      "ResearchWorkspace.read.completed": {
+        "baseline": 5456,
+        "candidate": 6512,
+        "delta": 1056
+      },
+      "ResearchWorkspace.read.started": {
+        "baseline": 5456,
+        "candidate": 6512,
+        "delta": 1056
+      },
+      "ResearchWorkspace.verify.completed": {
+        "baseline": 31,
+        "candidate": 37,
+        "delta": 6
+      },
+      "ResearchWorkspace.verify.started": {
+        "baseline": 31,
+        "candidate": 37,
+        "delta": 6
+      },
+      "TaskResearchRuntime.commit.completed": {
+        "baseline": 5,
+        "candidate": 6,
+        "delta": 1
+      },
+      "TaskResearchRuntime.commit.started": {
+        "baseline": 5,
+        "candidate": 6,
+        "delta": 1
+      },
+      "TaskResearchRuntime.require_active.completed": {
+        "baseline": 27,
+        "candidate": 29,
+        "delta": 2
+      },
+      "TaskResearchRuntime.require_active.started": {
+        "baseline": 27,
+        "candidate": 29,
+        "delta": 2
+      },
+      "TaskResearchRuntime.state.completed": {
+        "baseline": 32,
+        "candidate": 29,
+        "delta": -3
+      },
+      "TaskResearchRuntime.state.started": {
+        "baseline": 32,
+        "candidate": 29,
+        "delta": -3
+      },
+      "object.decode_json.completed": {
+        "baseline": 5456,
+        "candidate": 6512,
+        "delta": 1056
+      },
+      "object.decode_json.started": {
+        "baseline": 5456,
+        "candidate": 6512,
+        "delta": 1056
+      },
+      "os.fsync.completed": {
+        "baseline": 20,
+        "candidate": 24,
+        "delta": 4
+      },
+      "os.fsync.started": {
+        "baseline": 20,
+        "candidate": 24,
+        "delta": 4
+      },
+      "session.decode_json.completed": {
+        "baseline": 53,
+        "candidate": 54,
+        "delta": 1
+      },
+      "session.decode_json.started": {
+        "baseline": 53,
+        "candidate": 54,
+        "delta": 1
+      }
+    },
+    "drain_delta_s": 0.8372582640000004
+  },
+  {
+    "rate": 5,
+    "group": "C",
+    "repeat": 2,
+    "baseline": "30-5-C-2",
+    "candidate": "29-5-C-2",
+    "calls": {
+      "ConversationStore._load_path.completed": {
+        "baseline": 60,
+        "candidate": 49,
+        "delta": -11
+      },
+      "ConversationStore._load_path.started": {
+        "baseline": 60,
+        "candidate": 49,
+        "delta": -11
+      },
+      "ConversationStore._write.completed": {
+        "baseline": 6,
+        "candidate": 5,
+        "delta": -1
+      },
+      "ConversationStore._write.started": {
+        "baseline": 6,
+        "candidate": 5,
+        "delta": -1
+      },
+      "ConversationStore.capture.completed": {
+        "baseline": 7,
+        "candidate": 6,
+        "delta": -1
+      },
+      "ConversationStore.capture.started": {
+        "baseline": 7,
+        "candidate": 6,
+        "delta": -1
+      },
+      "ConversationStore.get.completed": {
+        "baseline": 48,
+        "candidate": 39,
+        "delta": -9
+      },
+      "ConversationStore.get.started": {
+        "baseline": 48,
+        "candidate": 39,
+        "delta": -9
+      },
+      "ConversationStore.task.completed": {
+        "baseline": 41,
+        "candidate": 33,
+        "delta": -8
+      },
+      "ConversationStore.task.started": {
+        "baseline": 41,
+        "candidate": 33,
+        "delta": -8
+      },
+      "ResearchWorkspace.read.completed": {
+        "baseline": 6512,
+        "candidate": 5456,
+        "delta": -1056
+      },
+      "ResearchWorkspace.read.started": {
+        "baseline": 6512,
+        "candidate": 5456,
+        "delta": -1056
+      },
+      "ResearchWorkspace.verify.completed": {
+        "baseline": 37,
+        "candidate": 31,
+        "delta": -6
+      },
+      "ResearchWorkspace.verify.started": {
+        "baseline": 37,
+        "candidate": 31,
+        "delta": -6
+      },
+      "TaskResearchRuntime.commit.completed": {
+        "baseline": 6,
+        "candidate": 5,
+        "delta": -1
+      },
+      "TaskResearchRuntime.commit.started": {
+        "baseline": 6,
+        "candidate": 5,
+        "delta": -1
+      },
+      "TaskResearchRuntime.require_active.completed": {
+        "baseline": 29,
+        "candidate": 28,
+        "delta": -1
+      },
+      "TaskResearchRuntime.require_active.started": {
+        "baseline": 29,
+        "candidate": 28,
+        "delta": -1
+      },
+      "TaskResearchRuntime.state.completed": {
+        "baseline": 35,
+        "candidate": 28,
+        "delta": -7
+      },
+      "TaskResearchRuntime.state.started": {
+        "baseline": 35,
+        "candidate": 28,
+        "delta": -7
+      },
+      "object.decode_json.completed": {
+        "baseline": 6512,
+        "candidate": 5456,
+        "delta": -1056
+      },
+      "object.decode_json.started": {
+        "baseline": 6512,
+        "candidate": 5456,
+        "delta": -1056
+      },
+      "os.fsync.completed": {
+        "baseline": 24,
+        "candidate": 20,
+        "delta": -4
+      },
+      "os.fsync.started": {
+        "baseline": 24,
+        "candidate": 20,
+        "delta": -4
+      },
+      "session.decode_json.completed": {
+        "baseline": 60,
+        "candidate": 49,
+        "delta": -11
+      },
+      "session.decode_json.started": {
+        "baseline": 60,
+        "candidate": 49,
+        "delta": -11
+      }
+    },
+    "drain_delta_s": -1.2115803930000002
+  },
+  {
+    "rate": 5,
+    "group": "C",
+    "repeat": 3,
+    "baseline": "31-5-C-3",
+    "candidate": "32-5-C-3",
+    "calls": {
+      "ConversationStore._load_path.completed": {
+        "baseline": 54,
+        "candidate": 49,
+        "delta": -5
+      },
+      "ConversationStore._load_path.started": {
+        "baseline": 54,
+        "candidate": 49,
+        "delta": -5
+      },
+      "ConversationStore._write.completed": {
+        "baseline": 5,
+        "candidate": 5,
+        "delta": 0
+      },
+      "ConversationStore._write.started": {
+        "baseline": 5,
+        "candidate": 5,
+        "delta": 0
+      },
+      "ConversationStore.capture.completed": {
+        "baseline": 6,
+        "candidate": 6,
+        "delta": 0
+      },
+      "ConversationStore.capture.started": {
+        "baseline": 6,
+        "candidate": 6,
+        "delta": 0
+      },
+      "ConversationStore.get.completed": {
+        "baseline": 44,
+        "candidate": 39,
+        "delta": -5
+      },
+      "ConversationStore.get.started": {
+        "baseline": 44,
+        "candidate": 39,
+        "delta": -5
+      },
+      "ConversationStore.task.completed": {
+        "baseline": 38,
+        "candidate": 33,
+        "delta": -5
+      },
+      "ConversationStore.task.started": {
+        "baseline": 38,
+        "candidate": 33,
+        "delta": -5
+      },
+      "ResearchWorkspace.read.completed": {
+        "baseline": 5456,
+        "candidate": 5456,
+        "delta": 0
+      },
+      "ResearchWorkspace.read.started": {
+        "baseline": 5456,
+        "candidate": 5456,
+        "delta": 0
+      },
+      "ResearchWorkspace.verify.completed": {
+        "baseline": 31,
+        "candidate": 31,
+        "delta": 0
+      },
+      "ResearchWorkspace.verify.started": {
+        "baseline": 31,
+        "candidate": 31,
+        "delta": 0
+      },
+      "TaskResearchRuntime.commit.completed": {
+        "baseline": 5,
+        "candidate": 5,
+        "delta": 0
+      },
+      "TaskResearchRuntime.commit.started": {
+        "baseline": 5,
+        "candidate": 5,
+        "delta": 0
+      },
+      "TaskResearchRuntime.require_active.completed": {
+        "baseline": 28,
+        "candidate": 28,
+        "delta": 0
+      },
+      "TaskResearchRuntime.require_active.started": {
+        "baseline": 28,
+        "candidate": 28,
+        "delta": 0
+      },
+      "TaskResearchRuntime.state.completed": {
+        "baseline": 33,
+        "candidate": 28,
+        "delta": -5
+      },
+      "TaskResearchRuntime.state.started": {
+        "baseline": 33,
+        "candidate": 28,
+        "delta": -5
+      },
+      "object.decode_json.completed": {
+        "baseline": 5456,
+        "candidate": 5456,
+        "delta": 0
+      },
+      "object.decode_json.started": {
+        "baseline": 5456,
+        "candidate": 5456,
+        "delta": 0
+      },
+      "os.fsync.completed": {
+        "baseline": 20,
+        "candidate": 20,
+        "delta": 0
+      },
+      "os.fsync.started": {
+        "baseline": 20,
+        "candidate": 20,
+        "delta": 0
+      },
+      "session.decode_json.completed": {
+        "baseline": 54,
+        "candidate": 49,
+        "delta": -5
+      },
+      "session.decode_json.started": {
+        "baseline": 54,
+        "candidate": 49,
+        "delta": -5
+      }
+    },
+    "drain_delta_s": -0.28626421199999985
+  }
+]

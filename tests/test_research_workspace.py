@@ -438,6 +438,12 @@ def test_object_temp_corruption_or_replace_failure_never_creates_reference(tmp_p
     with pytest.raises(ws.WorkspaceError, match="写入校验失败"):
         store.save_research_object(cid, "task", attempt_id=state.attempt_id, value={"new": 1})
     monkeypatch.setattr(Path, "read_bytes", real_read)
+    assert store._new_path(cid).read_bytes() == before
+    assert not list(store.workspace.conversation_path(cid).rglob("*.json"))
+    # A damaged write stops this directory. Inject the next fault in a fresh
+    # independent copy, rather than clearing the failure latch to keep writing.
+    store, cid, state = make_store(tmp_path / 'replace-fault')
+    before = store._new_path(cid).read_bytes()
     def fail_replace(source, target):
         raise OSError(errno.ENOSPC, "full")
     monkeypatch.setattr(ws.os, "replace", fail_replace)

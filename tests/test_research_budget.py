@@ -165,7 +165,7 @@ def test_counter_restore_does_not_change_frozen_mode(tmp_path):
         TaskResearchRuntime.from_checkpoint(store,cid,'task')
     assert error.value.reason_code == 'config_incompatible'
     restored = TaskResearchRuntime.from_checkpoint(store,cid,'task',counter=engine.research_token_counter)
-    assert restored.budget.window == 32768
+    assert restored.budget.window == 65536
     budget = CentralLLMBudget(Model(),max_calls=12,research_runtime=restored)
     assert budget.max_calls == 3 and budget.reserved_final_calls == 2
 

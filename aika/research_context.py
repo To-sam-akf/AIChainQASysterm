@@ -7,6 +7,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import hashlib
 import json
+import math
 import os
 import re
 from typing import Any, Callable, Mapping
@@ -80,7 +81,7 @@ class ContextBudget:
         result = cls(window=int(window),
                      output_reserve=int(os.getenv("QA_RESEARCH_OUTPUT_RESERVE", os.getenv("LLM_MAX_TOKENS", "4096"))),
                      overhead=int(os.getenv("QA_RESEARCH_CONTEXT_OVERHEAD", "1024")),
-                     safety_margin=int(os.getenv("QA_RESEARCH_CONTEXT_MARGIN", "2048")))
+                     safety_margin=int(os.getenv("QA_RESEARCH_CONTEXT_MARGIN", "4096")))
         result.available  # Reject unsafe or impossible configurations at startup.
         return result
 
@@ -100,9 +101,24 @@ class ContextBudgetExhausted(RuntimeError):
         self.diagnostics = diagnostics or {}
 
 
+# Measured requests in this repository use 2.4-3.4 UTF-8 bytes per token
+# (Chinese prose ~4.5, JSON with hashes ~2.5). Dividing bytes by this ratio
+# stays conservative for text while removing the ~4x over-count that treating
+# one byte as one token imposed on every request. A matching tokenizer still
+# replaces this estimate through ModelTokenCounter.
+TOKEN_BYTES_RATIO = 2.2
+
+
 def estimate_tokens(text: str) -> int:
-    # Conservative proxy, not a tokenizer or a mathematically universal upper bound.
-    return max(len(text), len(text.encode("utf-8")))
+    """Estimated token count from UTF-8 bytes, biased high for text.
+
+    The previous implementation returned the byte length itself. That was a
+    safe upper bound, but a 32768 "window" then behaved like an ~8K-token
+    window. This ratio keeps the never-overfill direction without that waste.
+    """
+    if not text:
+        return 0
+    return max(1, math.ceil(len(text.encode("utf-8")) / TOKEN_BYTES_RATIO))
 
 
 class ModelTokenCounter:
@@ -129,6 +145,99 @@ class ModelTokenCounter:
         return ModelTokenCounter(model_id, tokenizer_model_id=self.tokenizer_model_id, encode=self.raw_encode)
 
 
+def supported_summary(data, original, uid, cells, plan, cutoff):
+    """An existing verified label is necessary, but not itself factual support."""
+    from aika.research_plan import supports_cell
+    from aika.agents.verification import numeric_support_check
+    from aika.semantic_evidence import semantic_support_check
+    validation = data.get("validation") or {}
+    if (data.get("status") != "verified" or data.get("evidence_refs") != [uid]
+            or validation.get("errors") != [] or validation.get("semantic", {}).get("status") != "pass"
+            or not isinstance(data.get("statement"), str) or not data["statement"].strip()):
+        return False
+    projection = {**original, "evidence": data["statement"], "text": data["statement"]}
+    if any(supports_cell(original, c, plan, cutoff) and not supports_cell(projection, c, plan, cutoff) for c in cells):
+        return False
+    if numeric_support_check(data["statement"], str(original.get("evidence") or original.get("text") or ""),
+                             cards=[original], company=str(original.get("company") or ""))["status"] != "pass":
+        return False
+    return semantic_support_check(data["statement"], [original], question=plan.question)["status"] == "pass"
+
+
+def pack_final_request(kwargs, *, records, representations, artifacts, cells, plan, cutoff,
+                       budget, count, goal):
+    """Pure, lossless final request assembly; all facts have exactly one channel.
+
+    Original cards stay original. A verified summary is exposed as a separate
+    artifact, with the card retaining only identity and locator fields. No
+    concatenation of sources, new summaries or passage truncation is performed.
+    """
+    from aika.research_plan import digest, supports_cell
+    request = json.loads(json.dumps(kwargs, ensure_ascii=False))
+    prompt = request.get("user_prompt") or (request.get("messages") or [{}])[-1].get("content", "")
+    start = prompt.find("{")
+    payload = json.loads(prompt[start:]) if start >= 0 else None
+    if not isinstance(payload, dict) or "evidence_cards" not in payload:
+        raise ValueError("Final generation needs a structured evidence request")
+    material, visible, chosen, seen = [], [], [], set()
+    for card in payload["evidence_cards"]:
+        uid = evidence_uid(card)
+        if uid in seen:
+            continue
+        seen.add(uid)
+        record = records[uid]
+        original = record["original"]
+        if evidence_uid(original) != uid:
+            raise ValueError("Final card identity differs from registered original")
+        # Support metadata must come from the registered passage, not a draft.
+        from aika.research_selection_audit import SUPPORT_FIELDS
+        if any(card.get(k) != original.get(k) for k in SUPPORT_FIELDS if k in original or k in card):
+            raise ValueError("Final card projection differs from original")
+        row = {k: v for k, v in card.items() if v not in (None, "", [])
+               and k not in {"reason", "semantic_score", "retrieval_agent", "evidence_span"}}
+        row["evidence_uid"] = uid
+        summary_id = representations.get(uid)
+        if summary_id:
+            summary = record["summaries"][summary_id]
+            data = summary["content"]
+            if not supported_summary(data, original, uid, cells, plan, cutoff):
+                raise ValueError("Final summary loses required support or lacks factual verification")
+            projection = {**original, "evidence": data["statement"], "text": data["statement"]}
+            row.pop("evidence", None)
+            row.pop("text", None)
+            material.append(summary)
+            visible.append(projection)
+        else:
+            visible.append(card)
+        chosen.append(row)
+    payload["evidence_cards"] = chosen
+    payload["research_context"] = {"goal": goal, "artifacts": [*material, *artifacts]}
+    payload["coverage_limitations"] = [
+        {"cell_key": c.key, "company": c.company, "period": c.period, "condition": c.condition,
+         "reason": "最终请求材料未覆盖此要求；不能解释为公司未披露"}
+        for c in cells if not any(supports_cell(row, c, plan, cutoff) for row in visible)]
+    packed = prompt[:start] + json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    if "user_prompt" in request:
+        request["user_prompt"] = packed
+    else:
+        request["messages"][-1]["content"] = packed
+    def size():
+        return count(json.dumps({"args": [], "kwargs": request}, ensure_ascii=False, sort_keys=True))
+    reductions = ["deduplicate_final_material"]
+    if material:
+        reductions.append("use_existing_verified_summary")
+    while size() > budget.available and request.get("messages"):
+        messages = request["messages"]
+        index = next((i for i, msg in enumerate(messages[:-1]) if msg.get("role") != "system"), None)
+        if index is None:
+            break
+        messages.pop(index)
+        reductions.append("remove_history")
+    return request, {"count": size(), "available": budget.available,
+                     "count_kind": getattr(count, "kind", "estimated"), "reductions": reductions,
+                     "request_digest": digest({"args": [], "kwargs": request})}
+
+
 def build_research_context(plan_item_ids: list[str], manifest: Mapping[str, Any], budget: ContextBudget,
                            *, goal: str, read: Callable[[str], Any],
                            source_status: Callable[[Any], str], history: list[dict] | None = None,
@@ -141,6 +250,7 @@ def build_research_context(plan_item_ids: list[str], manifest: Mapping[str, Any]
                for key, value in manifest.items()}
     selected = {key for key, entry in entries.items() if entry.get("plan_item_id") in plan_item_ids
                 and entry.get("type") in {"evidence", "note", "gap", "question"}
+                and entry.get("purpose") != "coverage"
                 and entry.get("available", True)}
     indexed = set()
     for key in sorted(selected):
@@ -163,7 +273,10 @@ def build_research_context(plan_item_ids: list[str], manifest: Mapping[str, Any]
         for dependency in entry.get("source_dependencies", []):
             if source_status(dependency) != "valid":
                 raise ValueError("source_unavailable")
-        objects.append({"artifact_id": key, "type": entry["type"], "content": read(key)})
+        # Coverage notes participate in integrity/source closure but are not
+        # factual model input. Do not deserialize their bodies for packing.
+        if entry.get("purpose") != "coverage":
+            objects.append({"artifact_id": key, "type": entry["type"], "content": read(key)})
     payload = {"goal": goal, "plan_item_ids": list(plan_item_ids), "artifacts": objects,
                "history": list(history or [])}
     reductions = []

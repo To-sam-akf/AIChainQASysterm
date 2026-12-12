@@ -398,7 +398,7 @@ def test_offline_config_projection_needs_no_clients_or_context_env(monkeypatch):
     monkeypatch.setenv("LLM_API_KEY", "replace-me")
     monkeypatch.setenv("LLM_MODEL", "configured-name-without-client")
     result = local_config_from_env()
-    assert result["model_id"] == "offline" and result["context_window"] == 32768
+    assert result["model_id"] == "offline" and result["context_window"] == 65536
 
 
 def test_corrupt_active_resume_requests_are_safe_and_stop_event_waiting(tmp_path):

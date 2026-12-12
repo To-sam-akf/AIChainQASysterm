@@ -263,6 +263,8 @@ def build_hyde_query(
             retrieval_query=retrieval_query,
         )
     except Exception as exc:
+        from aika.research_errors import propagate_persistence_control
+        propagate_persistence_control(exc)
         message = f"HYDE generation failed: {exc}"
         errors.append(message)
         return HydeQuery(
@@ -327,6 +329,8 @@ def generate_display_cypher(
             llm_options=llm_options,
         )
     except Exception as exc:
+        from aika.research_errors import propagate_persistence_control
+        propagate_persistence_control(exc)
         errors.append(f"Cypher generation failed: {exc}")
         return template_cypher_for_plan(plan, limit=graph_limit, error=str(exc))
 

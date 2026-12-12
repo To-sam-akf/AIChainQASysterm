@@ -19,6 +19,126 @@ from tests.support.conversations import request, wait_for
 from tests.support.centralized import SingleRagIndex, StructuredMultiAgentLLM
 
 
+@pytest.mark.parametrize("next_node,scope,expected", [
+    (None, "plan", "plan"), ("publish", "plan", "verify_answer"),
+    ("publish", "query_wave", "query_wave"), (None, "review", "review"),
+])
+@pytest.mark.parametrize("status", ["running", "completed"])
+def test_event_reuses_active_state_for_stage_without_changing_event_behavior(
+        tmp_path, monkeypatch, next_node, scope, expected, status):
+    from tests.support.state import seeded
+    store, cid, state = seeded(tmp_path, next_node=next_node)
+    runtime = TaskResearchRuntime(store, cid, state.task_id, state.attempt_id,
+                                  budget=ContextBudget(32768, 4096, 1024, 2048))
+    original_events = store.task(cid, state.task_id)["events"]
+    original_state, reads = runtime.state, []
+    def read():
+        reads.append(True)
+        return original_state()
+    monkeypatch.setattr(runtime, "state", read)
+    event = {"type": "role_event", "role_id": "reviewer", "step_id": "stage",
+             "status": status, "summary": "核对证据"}
+    before = dict(event)
+    with runtime.using(scope):
+        runtime.event(event)
+    assert event == before
+    assert len(reads) == 1
+    saved = store.task(cid, state.task_id)
+    if status == "completed":
+        assert saved["research"]["revision"] == state.revision
+        assert saved["events"] == original_events
+        emitted = runtime.pending_events[0]
+    else:
+        assert saved["research"]["revision"] == state.revision + 1
+        emitted = saved["events"][-1]
+        assert emitted["attempt_id"] == state.attempt_id
+    assert emitted["stage"] == expected
+    if expected == "query_wave":
+        assert emitted["assignment_id"] == "stage"
+
+
+@pytest.mark.parametrize("boundary", ["old_attempt", "interrupted", "stopping"])
+def test_event_keeps_active_and_shutdown_guards(tmp_path, boundary):
+    from aika.research_operations import OperationBlocked
+    from aika.task_lifecycle import ExecutionLifecycle
+    from tests.support.workspace import make_store
+    store, cid, state = make_store(tmp_path)
+    runtime = TaskResearchRuntime(store, cid, state.task_id, state.attempt_id,
+                                  budget=ContextBudget(32768, 4096, 1024, 2048))
+    lifecycle = ExecutionLifecycle()
+    if boundary == "old_attempt":
+        runtime.attempt_id = "obsolete-attempt"
+    elif boundary == "interrupted":
+        store.interrupt_task(cid, state.task_id, "停止")
+    else:
+        lifecycle.stop()
+    before = store._new_path(cid).read_bytes()
+    with lifecycle.using(), pytest.raises(OperationBlocked) as error:
+        runtime.event({"type": "answer_delta", "content": "迟到正文"})
+    assert error.value.reason_code == ("transient_error" if boundary == "stopping" else "checkpoint_invalid")
+    assert store._new_path(cid).read_bytes() == before
+    assert runtime.pending_events == []
+
+
+@pytest.mark.parametrize("concurrent", ["delta", "interrupted", "new_attempt", "corrupt_object"])
+def test_event_commit_reloads_authority_after_active_check(tmp_path, monkeypatch, concurrent):
+    from concurrent.futures import ThreadPoolExecutor
+    from aika.conversation_store import ResearchRevisionConflict
+    from aika.research_checkpoint import ResearchUpdates
+    from aika.research_runtime import ResearchPersistenceError
+    from aika.research_operations import ExecutionStopped
+    from aika.research_state import ResearchState
+    from tests.support.state import seeded
+    store, cid, state = seeded(tmp_path)
+    runtime = TaskResearchRuntime(store, cid, state.task_id, state.attempt_id,
+                                  budget=ContextBudget(32768, 4096, 1024, 2048))
+    entered, release = threading.Event(), threading.Event()
+    original = runtime.require_active
+    def pause():
+        active = original()
+        entered.set()
+        assert release.wait(5)
+        return active
+    monkeypatch.setattr(runtime, "require_active", pause)
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        pending = executor.submit(runtime.event, {"type": "answer_delta", "content": "本次"})
+        try:
+            assert entered.wait(5)
+            # event holds runtime.lock here. Store's session lock remains the
+            # authority, so another writer must be able to change the session.
+            if concurrent == "delta":
+                store.merge_research_transition(cid, state.task_id, attempt_id=state.attempt_id,
+                    updates=ResearchUpdates(), events=[{"type": "answer_delta", "content": "并发"}])
+                with pytest.raises(ResearchRevisionConflict):
+                    store.commit_research_transition(cid, state.task_id, attempt_id=state.attempt_id,
+                        expected_revision=state.revision, updates=ResearchUpdates(), events=[])
+            elif concurrent in {"interrupted", "new_attempt"}:
+                store.interrupt_task(cid, state.task_id, "停止")
+                if concurrent == "new_attempt":
+                    stopped = ResearchState.model_validate(store.task(cid, state.task_id)["research"])
+                    resumed = store.resume_research_state(cid, state.task_id, request_id="p6-next-attempt",
+                        expected_checkpoint_id=stopped.checkpoint_id, expected_revision=stopped.revision)
+                    assert resumed["research"]["attempt_id"] != state.attempt_id
+            else:
+                digest = state.manifest["ev-a"].content_hash
+                store.workspace.object_path(cid, state.task_id, digest).write_bytes(b"corrupted")
+            before = store._new_path(cid).read_bytes()
+        finally:
+            release.set()
+        if concurrent == "delta":
+            pending.result(timeout=5)
+            saved = store.task(cid, state.task_id)
+            assert saved["answer"] == "并发本次"
+            assert saved["research"]["revision"] == state.revision + 2
+            assert [event["seq"] for event in saved["events"]] == list(range(1, len(saved["events"]) + 1))
+            assert [event["content"] for event in saved["events"] if event["type"] == "answer_delta"] == ["并发", "本次"]
+        else:
+            expected = ResearchPersistenceError if concurrent == "corrupt_object" else ExecutionStopped
+            with pytest.raises(expected):
+                pending.result(timeout=5)
+            assert store._new_path(cid).read_bytes() == before
+
+
 def test_real_task_persists_five_artifacts_and_restores_registry(tmp_path):
     result = run_baseline(tmp_path / "run")
     assert result["independent_evidence"]["covered_cells"] == 11

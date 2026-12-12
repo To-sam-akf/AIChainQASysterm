@@ -1,0 +1,144 @@
+{
+  "mode": "Strict",
+  "final_fault": {
+    "log": "p8-fault-final-v4.log",
+    "summary": "129 passed, 1093 deselected in 299.72s (0:04:59)",
+    "counts": {
+      "passed": 129,
+      "deselected": 1093
+    }
+  },
+  "final_exit": {
+    "fault_exit_code": 0,
+    "elapsed_seconds": 300.7440822124481,
+    "source_pins": "p8-source-pins-final.json",
+    "source_unchanged": true,
+    "log": "p8-fault-final-v4.log"
+  },
+  "runs_not_additive": [
+    {
+      "log": "p7-initial-tests.log",
+      "summary": "95 passed in 55.19s",
+      "counts": {
+        "passed": 95
+      }
+    },
+    {
+      "log": "p7-context-tests-v1.log",
+      "summary": "3 failed, 5 passed in 0.46s",
+      "counts": {
+        "failed": 3,
+        "passed": 5
+      }
+    },
+    {
+      "log": "p7-context-tests-v2.log",
+      "summary": "3 failed, 5 passed in 0.58s",
+      "counts": {
+        "failed": 3,
+        "passed": 5
+      }
+    },
+    {
+      "log": "p7-context-tests-v4.log",
+      "summary": "9 passed in 0.57s",
+      "counts": {
+        "passed": 9
+      }
+    },
+    {
+      "log": "p8-initial-targeted.log",
+      "summary": "2 failed, 118 passed in 68.68s (0:01:08)",
+      "counts": {
+        "failed": 2,
+        "passed": 118
+      }
+    },
+    {
+      "log": "p8-targeted-v2.log",
+      "summary": "3 failed, 105 passed in 145.84s (0:02:25)",
+      "counts": {
+        "failed": 3,
+        "passed": 105
+      }
+    },
+    {
+      "log": "p8-final-new-tests-v5.log",
+      "summary": "92 passed in 30.71s",
+      "counts": {
+        "passed": 92
+      }
+    },
+    {
+      "log": "p8-directed-final-v1.log",
+      "summary": "3 failed, 771 passed, 1 skipped in 700.85s (0:11:40)",
+      "counts": {
+        "failed": 3,
+        "passed": 771,
+        "skipped": 1
+      }
+    },
+    {
+      "log": "p8-fault-final-v1.log",
+      "summary": "1 failed, 126 passed, 1093 deselected in 296.98s (0:04:56)",
+      "counts": {
+        "failed": 1,
+        "passed": 126,
+        "deselected": 1093
+      }
+    },
+    {
+      "log": "p8-recheck-final-v2.log",
+      "summary": "1 failed, 45 passed in 50.47s",
+      "counts": {
+        "failed": 1,
+        "passed": 45
+      }
+    },
+    {
+      "log": "p8-fault-final-v2.log",
+      "summary": "1 failed, 127 passed, 1093 deselected in 297.16s (0:04:57)",
+      "counts": {
+        "failed": 1,
+        "passed": 127,
+        "deselected": 1093
+      }
+    },
+    {
+      "log": "p8-fault-final-v3.log",
+      "summary": "128 passed, 1093 deselected in 298.56s (0:04:58)",
+      "counts": {
+        "passed": 128,
+        "deselected": 1093
+      }
+    },
+    {
+      "log": "p8-fault-final-v4.log",
+      "summary": "129 passed, 1093 deselected in 299.72s (0:04:59)",
+      "counts": {
+        "passed": 129,
+        "deselected": 1093
+      }
+    }
+  ],
+  "default_check": {
+    "exit_code": 2,
+    "elapsed_seconds": 0.555044412612915,
+    "pytest_started": false,
+    "blocker": "pre-existing CSV trailing whitespace",
+    "csv_files": [
+      "data/curated/claims.csv",
+      "data/curated/entities.csv",
+      "data/curated/evidence_spans.csv",
+      "data/curated/relations.csv",
+      "data/verified/entities.csv",
+      "data/verified/relations.csv"
+    ],
+    "raw_log": "local only; contains private CSV text"
+  },
+  "cold_diagnostics": "Separate cold 5-second waits failed; diagnostic longer waits were not acceptance. Corresponding cases passed in full directed. Deadlines were not changed.",
+  "full_directed_rerun_after_last_fixes": false,
+  "final_fault_covers_prior_directed_failed_cases": true,
+  "raw_logs": "/home/sanmu/.codex/experiments/aika-persistence-p7-20261209T054731275265Z",
+  "raw_default_check_log_not_exported": true
+}

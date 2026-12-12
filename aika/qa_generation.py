@@ -29,6 +29,20 @@ def answer_system_prompt(current_date: str | None = None) -> str:
     """
     return ANSWER_SYSTEM_PROMPT_TEMPLATE.format(current_date=current_date or datetime.now().date().isoformat())
 
+
+def build_generation_request(question, contextual_question, history, plan, graph_records, cards,
+                             options, *, messages=False, current_date=None):
+    """Pure request builder shared by preflight, synchronous and stream calls."""
+    prompt_question = question if contextual_question == question else (
+        f"用户当前追问：{question}\n结合历史对话改写后的检索问题：{contextual_question}")
+    prompt = build_professional_answer_prompt(prompt_question, plan, graph_records, cards)
+    if messages:
+        return {"messages": [{"role": "system", "content": answer_system_prompt(current_date)},
+                             *history, {"role": "user", "content": prompt}],
+                "temperature": 0.2, **options}
+    return {"system_prompt": answer_system_prompt(current_date), "user_prompt": prompt,
+            "temperature": 0.2, **options}
+
 def build_llm_options(*, thinking_enabled: bool | None, reasoning_effort: str | None) -> dict[str, Any]:
     """构建 LLM 调用参数选项。
 
@@ -140,36 +154,18 @@ def generate_answer(
         return fallback_professional_answer(plan, evidence_cards, graph_records), ""
     if llm_client is None:
         fail_generation("missing_model")
-    prompt_question = question
-    if contextual_question != question:
-        prompt_question = f"用户当前追问：{question}\n结合历史对话改写后的检索问题：{contextual_question}"
-    user_prompt = build_professional_answer_prompt(prompt_question, plan, graph_records, evidence_cards)
+    request = build_generation_request(question, contextual_question, history, plan, graph_records,
+        evidence_cards, llm_options, messages=bool(history and hasattr(llm_client, "chat_messages")))
     if llm_client is not None and hasattr(llm_client, "chat_text"):
         started = time.perf_counter()
         try:
             if history and hasattr(llm_client, "chat_messages"):
-                response = llm_client.chat_messages(
-                    messages=[
-                        {"role": "system", "content": answer_system_prompt()},
-                        *history,
-                        {"role": "user", "content": user_prompt},
-                    ],
-                    temperature=0.2,
-                    **llm_options,
-                )
+                response = llm_client.chat_messages(**request)
             elif hasattr(llm_client, "chat_text_with_metadata"):
-                response = llm_client.chat_text_with_metadata(
-                    system_prompt=answer_system_prompt(),
-                    user_prompt=user_prompt,
-                    temperature=0.2,
-                    **llm_options,
-                )
+                response = llm_client.chat_text_with_metadata(**request)
             else:
                 from aika.llm_client import ChatTextResult
-                response = ChatTextResult(content=llm_client.chat_text(
-                    system_prompt=answer_system_prompt(), user_prompt=user_prompt,
-                    temperature=0.2, **llm_options,
-                ))
+                response = ChatTextResult(content=llm_client.chat_text(**request))
             content = str(response.content or "").strip()
             if generation_diagnostics is not None:
                 generation_diagnostics.append({
@@ -238,11 +234,6 @@ def generate_answer_stream(
         yield {"type": "answer_complete", "answer": NO_EVIDENCE_ANSWER, "reasoning_content": ""}
         return
 
-    prompt_question = question
-    if contextual_question != question:
-        prompt_question = f"用户当前追问：{question}\n结合历史对话改写后的检索问题：{contextual_question}"
-    user_prompt = build_professional_answer_prompt(prompt_question, plan, graph_records, evidence_cards)
-
     if thinking_enabled:
         yield {"type": "progress", "stage": "answer", "message": "正在生成结论、证据和风险边界"}
 
@@ -254,16 +245,9 @@ def generate_answer_stream(
         reasoning_chars = 0
         completed = False
         try:
-            messages = [
-                {"role": "system", "content": answer_system_prompt()},
-                *history,
-                {"role": "user", "content": user_prompt},
-            ]
-            for chunk in llm_client.stream_chat_messages(
-                messages=messages,
-                temperature=0.2,
-                **llm_options,
-            ):
+            request = build_generation_request(question, contextual_question, history, plan,
+                graph_records, evidence_cards, llm_options, messages=True)
+            for chunk in llm_client.stream_chat_messages(**request):
                 finish_reason = str(getattr(chunk, "finish_reason", "") or finish_reason)
                 usage = getattr(chunk, "usage", None) or usage
                 reasoning_chars += len(str(getattr(chunk, "reasoning_content", "") or ""))

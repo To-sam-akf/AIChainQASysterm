@@ -1,0 +1,17 @@
+{
+  "legacy_redaction_equivalence_cases": 600,
+  "increment_equivalence_cases": 2422,
+  "seed": 9183,
+  "status": "passed",
+  "boundary": "synthetic legacy locators and fake source reader; no real source/database/model validation",
+  "baseline_projection_sha256": "2d1af55878b17389680ca5c2a109dd9be32fe1970df258d11eed8ff30ad49c18",
+  "source_sha256": {
+    "aika/sse_workers.py": "c87ca1f78b8132f8d2c5f45944569fb9ffbeaa9591db3038751d18394ce773e3",
+    "aika/api_streaming.py": "c11f3f521798d64d0cb3e1c4b764409cf8e043ab6e4dd96112de2f8eb6d9883a",
+    "aika/conversation_store.py": "1764da444d7418ea387bdd5a9869959266674ac925917b6e5de48f2f3cc16324",
+    "aika/api_projection.py": "10db26e6ce0cdc08d7ab294bebebfdc3032abcf02354ad6c992a2a6eeb5ca689",
+    "aika/research_protocol.py": "a9950bcc3ae7eced5c533b451cb6b4eef8675b9dbb3e13264ed77b50be7d1e60",
+    "aika/api.py": "78fc03f85a3f0f5098e189221345e0ac06207eb20c4a9e39d12dd6940b759560",
+    "aika/api_routes/conversations.py": "56f675daa91f954317c043c5cda89f5106c9016da96e7421ee6904c9f121ba49"
+  }
+}

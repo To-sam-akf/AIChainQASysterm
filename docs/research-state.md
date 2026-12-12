@@ -2,6 +2,13 @@
 
 日期：2026-12-02。以下 P2 章节保留当时合同；当前版本与图恢复以文末 P7～P10 章节为准。P2 当时仅提供状态合同与会话存储接点。代码在 [research_state.py](../aika/research_state.py)，定向验证在 [test_research_state.py](../tests/test_research_state.py)。独立 ResearchAgent/AgentTask 的 JSONL 状态不参与本合同。
 
+2026-12-09 改进 p4/p5：新任务增加冻结的 final_selection_version=1 与 publication_contract_version=1，
+仍为 schema v3/runner v2/codec v1。complete/partial 以最终覆盖、独立答案核验及正式 gap 依赖
+判断，允许研究项全部 completed 的受限 partial；缺旧版强制 blocked 条目不再成为拒绝理由。
+无实质安全答案、虚构/遗漏 gap、坏来源或混用报告依赖仍拒绝。旧 p3 任务不原地升级或自动
+重发，缺新标记时续跑前返回 config_incompatible，读取/导出保持。详见
+[当前选证与发布合同](research-selection-audit.md#p4-最终选证与-p5-发布合同2026-12-09)。
+
 ## 数据合同
 
 `turn.research` 为可选 JSON 对象。Pydantic 严格校验类型、禁止未知字段、禁止 NaN/Infinity；JSON 往返不包含工具、客户端、回调、锁或线程。未知日期用 `null`，不填推测日期。
@@ -97,7 +104,7 @@ Store 的 recovery view、API GET 和导出增加文件字节完整性检查，�
 
 证据登记需与 manifest 同次提交，重新计算 UID，并检查原文对象存在。工作区保存不可变原文与来源索引，未知来源日期为 unknown。定向读取只验证目标及依赖，写入和恢复检查仍验证整个工作区；按 UID 读原文同样先检查来源。摘要为抽取式结构化笔记，保存 statement/evidence_refs/source_dependencies/as_of_date/status、未解决项和核验结果；派生摘要与推理输出不会登记为原始证据。
 
-默认模型调用经统一上下文和最终信封检查。P0 未配置时采用显式应用上限 32768、输出预留至少 4096、开销 1024、余量 2048；可配置 `QA_RESEARCH_CONTEXT_WINDOW/QA_RESEARCH_OUTPUT_RESERVE/QA_RESEARCH_CONTEXT_OVERHEAD/QA_RESEARCH_CONTEXT_MARGIN`，这不是对未知模型窗口或精确 token 数的承诺。模型匹配的 `ModelTokenCounter` 可注入，不匹配或不可用时 estimated。日志记录读取对象、缩减和计数口径，不记录原文；超限保留 gap 与 context_budget_exhausted，数据服务不可用保留 source_unavailable，不重试模型绕过限制。
+默认模型调用经统一上下文和最终信封检查。P0 未配置时采用显式应用上限 65536（token 口径）、输出预留至少 4096、开销 1024、余量 4096；没有匹配 tokenizer 时按 2.2 字节/token 把 UTF-8 字节折算为保守 token 估算（本仓库实测请求 2.4~3.4 字节/token），不再把 1 字节当 1 token；可配置 `QA_RESEARCH_CONTEXT_WINDOW/QA_RESEARCH_OUTPUT_RESERVE/QA_RESEARCH_CONTEXT_OVERHEAD/QA_RESEARCH_CONTEXT_MARGIN`，这仍不是对 provider 精确 token 的承诺。模型匹配的 `ModelTokenCounter` 可注入，不匹配或不可用时 estimated。日志记录读取对象、缩减和计数口径，不记录原文；超限保留 gap 与 context_budget_exhausted，数据服务不可用保留 source_unavailable，不重试模型绕过限制。
 
 消息请求可同时传 `source_task_id` 和非空 `artifact_ids`，只读加载当前会话内非运行父任务的所选成果及必要依赖，复制到新工作区并记录原引用与本地引用映射。导入笔记先视为未核，继承原资料适用范围再核验；不把父任务 E1 当成子任务 E1，不自动读取全部历史报告。来源被删除时整条派生输出隐藏，版本更新则保留旧版本与时间并标注过期。
 
@@ -200,3 +207,29 @@ Web 每轮展示计划摘要、状态与继续入口；详情侧栏“投研”�
 `QA_RESEARCH_RESUME_ENABLED` 默认 false，独立于任务状态和配置指纹；只控制新恢复执行，环境配置经受控重启生效。公开 recovery 和 snapshot.can_resume 反映当前准入，关闭时提供 resume_disabled，原失败/不兼容原因保留；已受理请求和 completed 按原幂等规则返回。拒绝恢复不新增 attempt 或研究失败，错误响应不执行在线来源检查。普通读取、导出和 GET 事件重放保留原来源安全约束。
 
 `CONVERSATION_DATA_DIR` 默认 data/conversations；回退前完整备份会话目录到新路径并核对哈希。新格式只由兼容版本读取/执行，旧执行器使用独立目录，禁止旧备份覆盖新增用户数据。当前离线机制已验证，真实集成待验收；配置、工具和操作见 [P12 交接](../plan/p0/p12真实验收与回滚交接.md)。
+
+
+## P11/P12 提交通知与恢复承诺（2026-12-11）
+
+可靠进度从会话 JSON 原子提交并同步成功算起。已提交的阶段、成果和正文可按任务与 cursor 恢复/重放；模型片段到达、适配器入队或 sink 接受都不是可靠保存凭据。未提交的尾部允许丢失，恢复不是逐 token 接续。完整成功模型操作优先复用；没有完整输出时从既有检查点重新生成，unknown 调用仍计入预算。
+
+进程内 `wake_version` 只是无正文的失效提示，按规范化目录共享。订阅先登记再读盘，读取前记录版本，读取后原子比较版本与登记等待；任何提交的唤醒都在最外层会话锁释放之后执行。通知失败不改变成功提交结果。重复、延迟或完全丢通知均由磁盘 cursor 重放兜底；通知不更改 seq，也不成为第二权威。会话/来源删除与失效唤醒订阅，来源仍每次按原规则重新核验，revision 未变也不能复用旧来源有效性。
+
+部署配置 `AIKA_SSE_NOTIFICATIONS_ENABLED=true`、`AIKA_SSE_CATCHUP_SECONDS=1`、`AIKA_SSE_HEARTBEAT_SECONDS=1` 分别控制通知、固定补读和独立心跳，不进入研究指纹。关闭通知保留相同补读。原有 2 个工作线程、4 个物理排队项、8 个连接及每连接一个 capture 保持；每订阅最多一个排队唤醒回调，断开/终态/验证或发送失败清理。网络背压、磁盘及来源服务等待仍可能延迟消息，这些配置不是硬实时承诺。
+
+研究正文在生产上下文绑定 attempt/generation 后同步交给原有 250ms sink；不在图完成后遗留正文队列。生成阶段完成及最终发布前必须尾刷成功，普通任务也在 completed 前尾刷。新 generation 必须先原子提交 `draft_replaced` 和新身份、清空当前正文及对应结果正文，之后才能接收新正文；身份由最新已提交 replacement 定义，无新增顶层 schema。旧 delta 永久留在历史，旧 attempt/generation、旧生产上下文及历史 generation 重新启用均被拒绝。替换后立刻退出允许新草稿为空，重启扫描显示 interrupted/待继续，不拼接旧正文。
+
+优雅关闭先停止新任务、模型和新片段准入，再尝试提交已登记有效 attempt 的缓冲；`AIKA_SHUTDOWN_FLUSH_SECONDS=5` 在关闭开始时读取并形成一个固定绝对期限。到期或尾刷线程启动失败记录 `shutdown_tail_flush_incomplete`，继续保存 interrupted 并排空真实线程。在会话锁等待后、真正发起写入前再次检查尾刷期限；已经进入的原子磁盘调用可以在期限后完成，其结果仍按原提交规则处理。取消 Future 不能取消磁盘线程；关闭自身显式等待尾刷线程，即使父 worker 已清注册，也不允许重开或先释放其资源。
+
+`TaskEventSink.report_tail()` 与 Store 的 `stream_tail_observation()` 是进程内只读诊断，并输出无正文的 `stream_tail` 数量日志：分别记录接受量、sink 待提交量、成功提交时观察到的 seq/正文长度、拒绝量，以及按 generation 观察到的模型流量和未接受字符差值。各层片段口径不同，不能相加当原始 token 数；未观察的上游尾部明确为 unknown。数据按锁内深复制保存，`durable=false` 表明诊断不是持久接收凭据。SIGKILL 后只保证磁盘已提交前缀，内存数量不会凭空恢复；隔离测试可在杀进程前外部记录已知缓冲，下次启动仍把其余量标为未知。若要求每个后端收到的原始片段都可恢复，须另立 Strict 持久追加日志设计。
+
+配置、独立审查、恢复与验证范围见 [P11/P12 实施报告](../plan/remediation-p11-p12/report.md)。schema v3 / runner v2 / codec v1、既有 HTTP 路由与状态枚举保持。回退仅使用独立数据目录，不能用旧备份覆盖新增成果；本轮无真实模型、embedding、数据库或部署验收。
+
+
+## P13 独立小片段合并（2026-12-11）
+
+`AIKA_STREAM_COALESCE_ENABLED=false` 保留 C；显式设为 true 选择 D。D 在原 250ms TaskEventSink 前增加任务级合并层，固定以 64 个 Python Unicode 字符或最早片段等待 100ms 为起点；不拆分单个长片段。只有一条受任务生命周期管理的定时线程，无新输入也会触发发射。100ms 是调度目标，受锁等待、GIL 与慢 sink 影响可能超调，不是保存期限或 SLA。两层缓冲均为易失内存；定时发射只代表进入原 sink，不能当作已提交。
+
+片段先绑定生产上下文中的 attempt/generation，发射仍执行原 sink、Store 与来源/对象检查。旧片段不能改标为新 generation；正常阶段完成、发布及非正文事件先刷 adapter，再刷原 sink。任何发射/提交失败继续按原优先级锁存，unknown 不重试。sink 接受后即转交缓冲所有权，即使随后的自动提交因关闭取消，也不重复发送同一批正文。关闭冻结新片段后，原固定期限 flusher 可刷两层已接受有效尾部；定时线程真实退出后才释放任务资源。异常尾部按 raw adapter 与 merged sink 分层记录数量，不加总为持久进度，不新增追加日志。
+
+格式仍为 schema v3 / runner v2 / codec v1，事件先保存后公开；切换开关不抹掉已提交事件或改变恢复检查点。实验配置单独冻结，不改变研究语义指纹。当前验收进度与性能结论见 [P13 记录](../plan/remediation-p13/report.md)；实际模型、数据库和生产启用另行验收。

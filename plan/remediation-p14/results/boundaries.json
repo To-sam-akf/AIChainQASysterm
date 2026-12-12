@@ -1,0 +1,177 @@
+[
+  {
+    "kind": "reconnect",
+    "variant": "C",
+    "client": {
+      "legs": [
+        [
+          1384,
+          1385,
+          1386,
+          1387
+        ],
+        [
+          1388,
+          1389,
+          1390,
+          1391,
+          1392,
+          1393
+        ]
+      ],
+      "seq": [
+        1384,
+        1385,
+        1386,
+        1387,
+        1388,
+        1389,
+        1390,
+        1391,
+        1392,
+        1393
+      ],
+      "characters": 2903,
+      "input_sha256": "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf",
+      "received_sha256": "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf",
+      "guard_denied": {}
+    },
+    "server": {
+      "GET_bytes_unchanged": true,
+      "execution_attempts": [],
+      "guard_denied": {}
+    }
+  },
+  {
+    "kind": "SIGKILL",
+    "variant": "C",
+    "exit_code": -9,
+    "inspection": {
+      "committed_characters": 52,
+      "read_only": true,
+      "uncommitted_observed_characters": 47,
+      "tail": {
+        "accepted_fragments": 64,
+        "accepted_characters": 99,
+        "sink_committed_fragments": 32,
+        "sink_committed_characters": 52,
+        "pending_fragments": 32,
+        "pending_characters": 47,
+        "rejected_fragments": 0,
+        "rejected_characters": 0,
+        "confirmed_last_seq": 1385,
+        "confirmed_answer_characters": 2955,
+        "shutdown_flush_incomplete": false,
+        "count_scope": "sink_fragments",
+        "upstream_tail": "unknown",
+        "durable": false,
+        "model_stream_received": {
+          "923c3aec8a4afbe2fd49ace75befc84ee138a20e70e087b0b64a2de5abe9119f.r0": {
+            "fragments": 64,
+            "characters": 99
+          }
+        },
+        "not_accepted_characters": {
+          "923c3aec8a4afbe2fd49ace75befc84ee138a20e70e087b0b64a2de5abe9119f.r0": 0
+        }
+      },
+      "guard_denied": {},
+      "scope": "controlled between-writes SIGKILL, not mid-fsync or token continuation"
+    }
+  },
+  {
+    "kind": "reconnect",
+    "variant": "D",
+    "client": {
+      "legs": [
+        [
+          1384,
+          1385,
+          1386,
+          1387
+        ],
+        [
+          1388,
+          1389,
+          1390,
+          1391,
+          1392,
+          1393
+        ]
+      ],
+      "seq": [
+        1384,
+        1385,
+        1386,
+        1387,
+        1388,
+        1389,
+        1390,
+        1391,
+        1392,
+        1393
+      ],
+      "characters": 2903,
+      "input_sha256": "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf",
+      "received_sha256": "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf",
+      "guard_denied": {}
+    },
+    "server": {
+      "GET_bytes_unchanged": true,
+      "execution_attempts": [],
+      "guard_denied": {}
+    }
+  },
+  {
+    "kind": "SIGKILL",
+    "variant": "D",
+    "exit_code": -9,
+    "inspection": {
+      "committed_characters": 52,
+      "read_only": true,
+      "uncommitted_observed_characters": 47,
+      "tail": {
+        "accepted_fragments": 1,
+        "accepted_characters": 52,
+        "sink_committed_fragments": 1,
+        "sink_committed_characters": 52,
+        "pending_fragments": 0,
+        "pending_characters": 0,
+        "rejected_fragments": 0,
+        "rejected_characters": 0,
+        "confirmed_last_seq": 1385,
+        "confirmed_answer_characters": 2955,
+        "shutdown_flush_incomplete": false,
+        "count_scope": "sink_fragments",
+        "upstream_tail": "unknown",
+        "durable": false,
+        "model_stream_received": {
+          "923c3aec8a4afbe2fd49ace75befc84ee138a20e70e087b0b64a2de5abe9119f.r0": {
+            "fragments": 64,
+            "characters": 99
+          }
+        },
+        "not_accepted_characters": {
+          "923c3aec8a4afbe2fd49ace75befc84ee138a20e70e087b0b64a2de5abe9119f.r0": 47
+        },
+        "adapter": {
+          "accepted_fragments": 64,
+          "accepted_characters": 99,
+          "emitted_raw_fragments": 32,
+          "emitted_characters": 52,
+          "emitted_events": 1,
+          "pending_fragments": 32,
+          "pending_characters": 47,
+          "rejected_fragments": 0,
+          "rejected_characters": 0,
+          "timer_emissions": 0,
+          "max_timer_overshoot_seconds": 0,
+          "count_scope": "raw_fragments",
+          "durable": false
+        }
+      },
+      "guard_denied": {},
+      "scope": "controlled between-writes SIGKILL, not mid-fsync or token continuation"
+    }
+  }
+]

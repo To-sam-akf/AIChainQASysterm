@@ -147,6 +147,12 @@ from aika.qa_engine import QAEngine, normalize_agent_max_steps, normalize_agent_
 @asynccontextmanager
 async def app_lifespan(_: FastAPI):
     from aika.conversation_tasks import runtime
+    from aika.sse_workers import SSEConfig, shutdown_sse_pool
+    SSEConfig.from_env()
+    from aika.task_lifecycle import shutdown_flush_seconds
+    shutdown_flush_seconds()
+    from aika.stream_coalescer import coalescing_enabled
+    coalescing_enabled()
     await asyncio.to_thread(runtime.shutdown)
     api_deps._cached_conversation_store().recover_tasks()
     runtime.reopen()
@@ -154,6 +160,7 @@ async def app_lifespan(_: FastAPI):
         yield
     finally:
         await asyncio.to_thread(runtime.shutdown)
+        await asyncio.to_thread(shutdown_sse_pool)
         for service in api_deps._initialized_knowledge_bases:
             await asyncio.to_thread(service.shutdown)
         api_deps._initialized_knowledge_bases.clear()

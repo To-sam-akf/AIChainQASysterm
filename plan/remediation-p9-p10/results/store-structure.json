@@ -1,0 +1,14 @@
+{
+  "unchanged_write_methods": true,
+  "changed_read_methods": [
+    "_recovery_view",
+    "capture",
+    "with_research_views"
+  ],
+  "added_read_methods": [
+    "_capture_document",
+    "_read_health"
+  ],
+  "original_RLock_decorator_unchanged": true,
+  "scope": "ConversationStore AST comparison against pre-p9 current-worktree baseline"
+}

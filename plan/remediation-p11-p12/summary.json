@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-11",
+  "risk_mode": "Strict",
+  "core": {
+    "passed": 85,
+    "seconds": 14.1
+  },
+  "expanded": {
+    "passed": 831,
+    "skipped": 1,
+    "seconds": 585.98,
+    "source_phase": "started before final safeguards; not rerun as a whole"
+  },
+  "final_fault": {
+    "passed": 188,
+    "deselected": 1094,
+    "seconds": 335.54,
+    "source_pins_unchanged": true
+  },
+  "browser": {
+    "passed": 12,
+    "warnings": 2,
+    "seconds": 31.97,
+    "scope": "Chromium + intercepted API and local HTTP fake services"
+  },
+  "web_check": {
+    "exit_code": 0,
+    "warning": "existing >500kB chunk"
+  },
+  "default_check": {
+    "exit_code": 2,
+    "blocker": "pre-existing whitespace in 6 CSV files before pytest",
+    "affected_files": [
+      "data/curated/claims.csv",
+      "data/curated/entities.csv",
+      "data/curated/evidence_spans.csv",
+      "data/curated/relations.csv",
+      "data/verified/entities.csv",
+      "data/verified/relations.csv"
+    ],
+    "diagnostic_lines": 34550
+  },
+  "strict_review": {
+    "remaining_blockers": 0,
+    "artifacts": "/home/sanmu/.codex/experiments/aika-p11-p12-20261211T095626Z/review-p11"
+  },
+  "idle_probe": {
+    "baseline": {
+      "captures": [
+        28,
+        28,
+        28
+      ],
+      "heartbeat_count": [
+        3,
+        3,
+        3
+      ]
+    },
+    "candidate": {
+      "captures": [
+        3,
+        3,
+        3
+      ],
+      "heartbeat_count": [
+        3,
+        3,
+        3
+      ]
+    }
+  },
+  "protected_files_unchanged": 1700,
+  "restore": {
+    "copies": [
+      {
+        "copy": "backup-copy",
+        "files": 182,
+        "research_tasks": 1,
+        "manifest_entries": 130,
+        "hashes_match": true
+      },
+      {
+        "copy": "restored-copy",
+        "files": 182,
+        "research_tasks": 1,
+        "manifest_entries": 130,
+        "hashes_match": true
+      }
+    ],
+    "protected_files": 1700,
+    "protected_unchanged": true,
+    "no_original_writes": true,
+    "durability_claim": "read-only integrity, not power-loss proof"
+  },
+  "config_sha256": "db3cad4ab4d5fe53388936e8e080b39ed8087af0b3ef93f03871a9fe6609c1a3",
+  "paid_calls": 0,
+  "shared_database_writes": 0,
+  "commit_or_push": false
+}

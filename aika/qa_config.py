@@ -150,7 +150,7 @@ class QAConfig:
             if env.get("QA_RESEARCH_CONTEXT_WINDOW"):
                 budget = ContextBudget(int(env["QA_RESEARCH_CONTEXT_WINDOW"]),
                     int(env.get("QA_RESEARCH_OUTPUT_RESERVE", env.get("LLM_MAX_TOKENS", "4096"))),
-                    int(env.get("QA_RESEARCH_CONTEXT_OVERHEAD", "1024")), int(env.get("QA_RESEARCH_CONTEXT_MARGIN", "2048")))
+                    int(env.get("QA_RESEARCH_CONTEXT_OVERHEAD", "1024")), int(env.get("QA_RESEARCH_CONTEXT_MARGIN", "4096")))
                 budget.available
             settings["research_context_budget"] = budget
             output_reserve = max(4096, int(env.get("LLM_MAX_TOKENS", "4096")))
@@ -186,7 +186,7 @@ class QAConfig:
         from aika.research_state import SAFE_CONFIG_KEYS
         from aika.research_context import ContextBudget
         values = {key: value for key, value in self.settings.items() if key in SAFE_CONFIG_KEYS}
-        budget = self.settings["research_context_budget"] or ContextBudget(32768, self.output_reserve, 1024, 2048)
+        budget = self.settings["research_context_budget"] or ContextBudget(65536, self.output_reserve, 1024, 4096)
         values.update(mode=self.mode, graph_backend=self.graph_backend, model_id=self.model_id,
             context_window=budget.window, context_output_reserve=budget.output_reserve,
             context_overhead=budget.overhead, context_margin=budget.safety_margin)

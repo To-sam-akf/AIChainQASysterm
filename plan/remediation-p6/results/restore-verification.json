@@ -1,0 +1,14 @@
+[
+  {
+    "copy": "backup",
+    "manifest_entries": 130,
+    "referenced_hashes": 121,
+    "status": "passed"
+  },
+  {
+    "copy": "restore-check",
+    "manifest_entries": 130,
+    "referenced_hashes": 121,
+    "status": "passed"
+  }
+]

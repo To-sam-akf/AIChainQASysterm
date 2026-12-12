@@ -543,7 +543,7 @@ def build_professional_answer_prompt(
         "question": question,
         "question_plan": plan.to_dict(),
         "neo4j_or_csv_graph_records": graph_records[:30],
-        "evidence_cards": [card.to_dict() for card in cards[:12]],
+        "evidence_cards": [card.to_dict() for card in cards],
     }
     return (
         "请基于以下证据包回答，不要使用证据外信息。优先使用 claim/dossier 形成投研逻辑，"
@@ -601,21 +601,19 @@ def fallback_professional_answer(plan: QuestionPlan, cards: list[EvidenceCard], 
     if plan.answer_type == "company_compare":
         sections = []
         for company in plan.companies:
-            targets = unique(
-                [
-                    f"{RELATION_LABELS.get(str(record.get('relation', '')), record.get('relation', ''))}{record.get('target', '')}"
-                    for record in graph_records
-                    if record.get("company") == company and record.get("target")
-                ]
-            )
-            sections.append(f"{company}：{'、'.join(targets[:8]) or '当前证据不足'}")
+            originals = [card for card in cards if card.company == company and card.evidence.strip()]
+            # Demo still answers from selected originals. A bibliography alone
+            # cannot satisfy independent answer coverage, and unselected graph
+            # targets must not bypass the final evidence pack.
+            sections.append("\n".join(f"{company}：{card.evidence.strip()} [{card.citation_id}]" for card in originals)
+                            if originals else f"{company}：当前证据不足")
         relevant_cards = [
             card
             for card in cards
             if not card.company or card.company in set(plan.companies)
         ]
         return (
-            "结论：两家公司可从产品代际、产业链位置和风险暴露三个维度比较。\n\n"
+            "结论：按所给原文比较各公司的已证实业务，未覆盖的请求维度保留缺口。\n\n"
             + "\n".join(sections)
             + f"\n\n证据：{format_evidence(relevant_cards or cards, 4)}\n\n"
             "研究要点：以上差异只来自当前证据包；未入包的信息不外推。"
@@ -637,9 +635,12 @@ def fallback_professional_answer(plan: QuestionPlan, cards: list[EvidenceCard], 
             "以上仅为证据归纳，不构成投资建议。"
         )
     return (
-        f"结论：当前知识库找到 {len(cards)} 条相关证据，可支持对问题做事实归纳。\n\n"
+        "结论：所给原文支持以下事实。\n\n"
+        + "\n".join(f"{card.company + '：' if card.company else ''}{card.evidence.strip()} [{card.citation_id}]"
+                    for card in cards if card.evidence.strip())
+        + "\n\n"
         f"证据：{format_evidence(cards, 5)}\n\n"
-        "研究要点：建议结合公司所处产业链环节、产品代际、客户验证、财务兑现和风险披露继续跟踪。"
+        "研究要点：以上事实仅限所给证据，未覆盖的请求维度保留为资料缺口。"
     )
 
 

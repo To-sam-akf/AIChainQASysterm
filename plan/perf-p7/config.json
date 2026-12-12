@@ -1,0 +1,53 @@
+{
+  "phase": "p7",
+  "mode": "Explore",
+  "date": "2026-12-08",
+  "scope": "historical B/C/D costs + warm-cache micro + synthetic single-variable fixtures",
+  "measured_repeats": 10,
+  "warmups": 1,
+  "business_changes": false,
+  "real_end_to_end_rerun": false,
+  "paid_model_embedding_database_external_network_calls": 0,
+  "check": "exit 2: existing data whitespace; pytest not reached",
+  "targeted_tests": "78 passed",
+  "micro_acceptance": "290 samples / 29 operations; seven valid closures; thirty historical closures",
+  "temporary_probe": "/tmp/aika-p7-20261208-b",
+  "historical_root": "/tmp/aika-stream-perf-yUs0ZU",
+  "unobserved": [
+    "P5/P6 historical complete read bytes and object read counts",
+    "cold cache",
+    "slow disk",
+    "other/cross filesystems",
+    "production upper bound"
+  ],
+  "scripts_sha256": {
+    "analyze.py": "4ff8eeda2c80e4098227b01fbdaa914ed0bcd678b3f0788e30d046a8ffabc4fc",
+    "probe.py": "f6ba73e2e65941ec697f00905e69d71f00e77d1b0c47fdb82d1494c519e6969e",
+    "report.py": "dce71d5b3d3fa57337b55e886522e62d4ad4bcaf86ab39f3ef7602c3d0478f16",
+    "verify.py": "882ebe7a1301c3f25992ddb41a33c2c827889d97cb822de76c845746ce82f514"
+  },
+  "artifacts_sha256": {
+    "README.md": "5c2ba8f2d32d0408c08aad7de80fa239ac858165c660fc042312701bb6602ff2",
+    "analyze.py": "4ff8eeda2c80e4098227b01fbdaa914ed0bcd678b3f0788e30d046a8ffabc4fc",
+    "probe.py": "f6ba73e2e65941ec697f00905e69d71f00e77d1b0c47fdb82d1494c519e6969e",
+    "report.py": "dce71d5b3d3fa57337b55e886522e62d4ad4bcaf86ab39f3ef7602c3d0478f16",
+    "results/acceptance.log": "4a6aad2f1c1a5f5bbe0fb92d5b2f0f1b193cad105888ec4d04a6abaa347020cb",
+    "results/analysis.log": "19d9540a2f8d153e3dcc390c7da8114e4c904380f3e93fc7b0f54947e0b766d2",
+    "results/check.log": "3eae3a04d9c3124e988b0d8a36aab51930e076fc9998345d81d1394be61adf76",
+    "results/check.log.gz": "2e6b4169e056afb6c0d043a69201821e4e4741e8c6c7e27bf9b70ded0d6d9644",
+    "results/cost-ranking.csv": "53820d2e6a6ff76f8fb5f5a7439115d7b6f4f42aadbd983b8ca8d9ef0ba84c82",
+    "results/counters.csv": "d5de5904bd9a09a31c50b91ef098b373faa7c6a0cf6ac6755a44ef33c1daa7f5",
+    "results/first-probe-failure.log": "6d5c94a0550bd6ad28f4f0f9d6399d10b70e6ef5cec0a2aa692989bdb794386f",
+    "results/fixture-differences.json": "fe008f24aabec30b3edd2b9cf8b6a18bd90a5b212adc52fa0bf1915e3b84e2ab",
+    "results/fixtures.json": "c22b02e2d165dca6cf3e2c681140d2a196525e93044d9d840ff09991f916eee9",
+    "results/historical-closure-verification.json": "1e9a09620e777fa79fb244de30b941411272f907300280ce8eef1db8b468951b",
+    "results/historical-trace-pins.json": "d3783df8ad17c87a3f7addc9bd163c4e9afe223c99bece9f2067b9a9b620e53c",
+    "results/micro-census.csv": "a4733c47f7eefa0af312fc524d99811aa933d51f2131d15030a7c9dcc2eebfdd",
+    "results/micro-summary.csv": "e0476bb2f6be5d1223c6b9049dd54b8086c3cf6bfea2e8f2d0de2bb7dad3d35a",
+    "results/probe.log": "fa1ad47d74ab302682fb659ee7d730ba28cd9822252f90d520bc9747746c5281",
+    "results/samples.csv": "f24b032fdd7401d46446f711e6e49c428488235c940f17b48a47ac97d7fc6b3e",
+    "results/targeted-tests.log": "8b5a386d7d6dd63e2be2c454ccb4257c13520c449fd45e9c1cf3cba0c50cd8d3",
+    "results/verification.json": "20c9cd484eb51e441c48572ec9c1bbb4951759a79014d0fcb911e5aadcee7a52",
+    "verify.py": "882ebe7a1301c3f25992ddb41a33c2c827889d97cb822de76c845746ce82f514"
+  }
+}

@@ -1,0 +1,230 @@
+[
+  {
+    "repeat": 1,
+    "contract": "synthetic_legacy",
+    "elapsed_s": 3.186293998,
+    "status": "completed",
+    "outcome": "complete",
+    "fake_model_calls": {
+      "answer": 2,
+      "json": 4
+    },
+    "fake_retrieval_calls": 1,
+    "audit_metrics": [],
+    "workspace_objects": 36,
+    "workspace_bytes": 172999,
+    "answer_sha256": "0c50d0e8648ebd109b48f3a50cd3209b8cfc642830da360acb6c2a8d594680d8",
+    "scope": "synthetic single-company current implementation, fake services, correctness cost not speedup"
+  },
+  {
+    "repeat": 1,
+    "contract": "current_audited",
+    "elapsed_s": 2.885902645,
+    "status": "completed",
+    "outcome": "complete",
+    "fake_model_calls": {
+      "answer": 2,
+      "json": 4
+    },
+    "fake_retrieval_calls": 1,
+    "audit_metrics": [
+      {
+        "stage": "review",
+        "objects": 1,
+        "bytes": 7026,
+        "failed": false,
+        "build_ms": 2.0808709996344987,
+        "input_freeze_ms": 3.0930670000088867,
+        "write_ms": 17.001983000227483,
+        "resolve_ms": 3.6216340013197623,
+        "commit_ms": null,
+        "total_ms": 24.77703200202086,
+        "boundary_ms": 39.764525998180034,
+        "checkpoint_commit_ms": 35.546997998608276
+      },
+      {
+        "stage": "final_selection",
+        "objects": 1,
+        "bytes": 16553,
+        "failed": false,
+        "build_ms": 3.04337999841664,
+        "input_freeze_ms": 3.037228998437058,
+        "write_ms": 18.39488100085873,
+        "resolve_ms": 16.980726999463513,
+        "commit_ms": null,
+        "total_ms": 41.10394300005282,
+        "boundary_ms": 58.64348700197297,
+        "checkpoint_commit_ms": 48.10330200052704
+      },
+      {
+        "stage": "context",
+        "objects": 1,
+        "bytes": 20490,
+        "failed": false,
+        "build_ms": 4.38701100210892,
+        "input_freeze_ms": 3.037228998437058,
+        "write_ms": 19.98570599971572,
+        "resolve_ms": 31.35809299783432,
+        "commit_ms": 43.90572700140183,
+        "total_ms": 102.69272599907708,
+        "boundary_ms": 122.62444399675587
+      }
+    ],
+    "workspace_objects": 41,
+    "workspace_bytes": 231496,
+    "answer_sha256": "0c50d0e8648ebd109b48f3a50cd3209b8cfc642830da360acb6c2a8d594680d8",
+    "scope": "synthetic single-company current implementation, fake services, correctness cost not speedup"
+  },
+  {
+    "repeat": 2,
+    "contract": "current_audited",
+    "elapsed_s": 2.857810829,
+    "status": "completed",
+    "outcome": "complete",
+    "fake_model_calls": {
+      "answer": 2,
+      "json": 4
+    },
+    "fake_retrieval_calls": 1,
+    "audit_metrics": [
+      {
+        "stage": "review",
+        "objects": 1,
+        "bytes": 7026,
+        "failed": false,
+        "build_ms": 1.9996939990960527,
+        "input_freeze_ms": 2.7314109975122847,
+        "write_ms": 14.28348400077084,
+        "resolve_ms": 3.2848330010892823,
+        "commit_ms": null,
+        "total_ms": 21.5429799973208,
+        "boundary_ms": 32.43540599942207,
+        "checkpoint_commit_ms": 33.00662000037846
+      },
+      {
+        "stage": "final_selection",
+        "objects": 1,
+        "bytes": 16553,
+        "failed": false,
+        "build_ms": 3.7442840002768207,
+        "input_freeze_ms": 3.2574020005995408,
+        "write_ms": 20.227828998031328,
+        "resolve_ms": 12.361484998109518,
+        "commit_ms": null,
+        "total_ms": 38.51449899957515,
+        "boundary_ms": 61.08119200143847,
+        "checkpoint_commit_ms": 42.38691800128436
+      },
+      {
+        "stage": "context",
+        "objects": 1,
+        "bytes": 20490,
+        "failed": false,
+        "build_ms": 4.636649002350168,
+        "input_freeze_ms": 3.2574020005995408,
+        "write_ms": 25.27272199949948,
+        "resolve_ms": 26.104945998667972,
+        "commit_ms": 44.61343799994211,
+        "total_ms": 103.24101200239966,
+        "boundary_ms": 123.88933800320956
+      }
+    ],
+    "workspace_objects": 41,
+    "workspace_bytes": 231517,
+    "answer_sha256": "0c50d0e8648ebd109b48f3a50cd3209b8cfc642830da360acb6c2a8d594680d8",
+    "scope": "synthetic single-company current implementation, fake services, correctness cost not speedup"
+  },
+  {
+    "repeat": 2,
+    "contract": "synthetic_legacy",
+    "elapsed_s": 1.964991485,
+    "status": "completed",
+    "outcome": "complete",
+    "fake_model_calls": {
+      "answer": 2,
+      "json": 4
+    },
+    "fake_retrieval_calls": 1,
+    "audit_metrics": [],
+    "workspace_objects": 36,
+    "workspace_bytes": 172989,
+    "answer_sha256": "0c50d0e8648ebd109b48f3a50cd3209b8cfc642830da360acb6c2a8d594680d8",
+    "scope": "synthetic single-company current implementation, fake services, correctness cost not speedup"
+  },
+  {
+    "repeat": 3,
+    "contract": "synthetic_legacy",
+    "elapsed_s": 1.985619548,
+    "status": "completed",
+    "outcome": "complete",
+    "fake_model_calls": {
+      "answer": 2,
+      "json": 4
+    },
+    "fake_retrieval_calls": 1,
+    "audit_metrics": [],
+    "workspace_objects": 36,
+    "workspace_bytes": 172997,
+    "answer_sha256": "0c50d0e8648ebd109b48f3a50cd3209b8cfc642830da360acb6c2a8d594680d8",
+    "scope": "synthetic single-company current implementation, fake services, correctness cost not speedup"
+  },
+  {
+    "repeat": 3,
+    "contract": "current_audited",
+    "elapsed_s": 2.655752576,
+    "status": "completed",
+    "outcome": "complete",
+    "fake_model_calls": {
+      "answer": 2,
+      "json": 4
+    },
+    "fake_retrieval_calls": 1,
+    "audit_metrics": [
+      {
+        "stage": "review",
+        "objects": 1,
+        "bytes": 7026,
+        "failed": false,
+        "build_ms": 1.8039440001302864,
+        "input_freeze_ms": 2.774248001514934,
+        "write_ms": 15.727432000858244,
+        "resolve_ms": 3.2051680027507246,
+        "commit_ms": null,
+        "total_ms": 22.573092999664368,
+        "boundary_ms": 32.46106000005966,
+        "checkpoint_commit_ms": 29.128489997674478
+      },
+      {
+        "stage": "final_selection",
+        "objects": 1,
+        "bytes": 16553,
+        "failed": false,
+        "build_ms": 2.968897999380715,
+        "input_freeze_ms": 3.107342003204394,
+        "write_ms": 17.592116000741953,
+        "resolve_ms": 14.330150999739999,
+        "commit_ms": null,
+        "total_ms": 37.24658400096814,
+        "boundary_ms": 53.97120399720734,
+        "checkpoint_commit_ms": 78.4932629976538
+      },
+      {
+        "stage": "context",
+        "objects": 1,
+        "bytes": 20490,
+        "failed": false,
+        "build_ms": 4.541849000816001,
+        "input_freeze_ms": 3.107342003204394,
+        "write_ms": 19.103725000604754,
+        "resolve_ms": 28.43505899727461,
+        "commit_ms": 44.443216000217944,
+        "total_ms": 99.24912299902644,
+        "boundary_ms": 116.3688140004524
+      }
+    ],
+    "workspace_objects": 41,
+    "workspace_bytes": 231523,
+    "answer_sha256": "0c50d0e8648ebd109b48f3a50cd3209b8cfc642830da360acb6c2a8d594680d8",
+    "scope": "synthetic single-company current implementation, fake services, correctness cost not speedup"
+  }
+]

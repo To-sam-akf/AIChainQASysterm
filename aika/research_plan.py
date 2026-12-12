@@ -482,12 +482,15 @@ class ResearchPlanSession:
                 items.append(item)
         self._revise(items, "停止扩展/执行，保留缺口", stop_reason=reason)
 
-    def finalize(self, answer, cards, *, verified):
+    def finalize(self, answer, cards, *, verified, audit_dependencies=(), audit_gap_refs=(), publication=None):
+        if publication is not None:
+            return self._finalize_publication(answer, cards, publication, audit_dependencies, audit_gap_refs)
         comparison = next((i for i in self.plan.items if i.kind == "comparison"), None)
         if comparison is None or comparison.status == "completed":
             return
         parents = [i for i in self.plan.items if i.id in comparison.dependencies]
         gaps = [ref for i in parents for ref in i.gap_refs]
+        gaps.extend(audit_gap_refs)
         selected_missing = [c for i in parents for c in i.coverage_cells
             if not any(supports_cell(card, c, self.question_plan, self.cutoff) for card in cards)]
         gaps.extend(self.artifacts.add(comparison.id, "gap", "verify_answer",
@@ -499,7 +502,9 @@ class ResearchPlanSession:
                       and all(any(self.artifacts.manifest[r].available for r in i.result_refs) for i in parents))
         if can_finish:
             report = self.artifacts.add(comparison.id, "final_result", "verify_answer", {"answer": answer,
-                "outcome": "partial" if partial else "complete", "gap_refs": gaps}, [ref for i in parents for ref in i.result_refs])
+                "outcome": "partial" if partial else "complete", "gap_refs": gaps,
+                **({"selection_audit_refs": list(audit_dependencies)} if audit_dependencies else {})},
+                [*[ref for i in parents for ref in i.result_refs], *audit_dependencies, *(gaps if audit_dependencies else [])])
             updated = self._item(comparison, status="completed", reason="部分覆盖，报告保留明确缺口" if partial else None,
                 execution_count=1, result_refs=[report], gap_refs=list(dict.fromkeys(gaps)), outcome="partial" if partial else "complete",
                 completion_criteria=[{**c.model_dump(mode="json"), "satisfied": True} for c in comparison.completion_criteria])
@@ -508,6 +513,39 @@ class ResearchPlanSession:
             updated = self._item(comparison, status="blocked", reason="没有通过核验的可用比较报告", gap_refs=[gap])
         self._revise([updated if i.id == comparison.id else i for i in self.plan.items], "最终报告核验后记录比较成果", stop_reason=self.plan.stop_reason)
 
+    def _finalize_publication(self, answer, cards, publication, audit_dependencies, audit_gap_refs):
+        from aika.research_publication import decide_publication
+        comparison = next(i for i in self.plan.items if i.kind == "comparison")
+        if comparison.status == "completed":
+            return
+        parents = [i for i in self.plan.items if i.id in comparison.dependencies]
+        gaps = list(dict.fromkeys([*(ref for i in parents for ref in i.gap_refs), *audit_gap_refs]))
+        decision = decide_publication(answer=answer, verification=publication["verification"],
+            required_cells=publication["required_cells"], selected_cells=publication["selected_cells"],
+            context_cells=publication["context_cells"], answered_cells=publication["answer_coverage"]["answered_cell_keys"],
+            gap_refs=gaps, items=[i.model_dump(mode="json") for i in self.plan.items if i.id != comparison.id])
+        if decision["publishable"]:
+            contract = {"type": "research_publication_contract", "version": 1,
+                **publication, "owner_id": comparison.id, "answer_digest": digest(answer),
+                "selection_audit_refs": list(audit_dependencies), "gap_refs": gaps, "decision": decision,
+                "statement": "最终报告发布合同；覆盖、答案核验与执行状态独立判定", "status": "unverified"}
+            ref = self.artifacts.add(comparison.id, "note", "verify_answer", contract, [*audit_dependencies, *gaps])
+            entry = self.artifacts.manifest.pop(ref)
+            contract_ref = "publication-contract-" + entry.content_hash
+            self.artifacts.manifest[contract_ref] = ArtifactEntry.model_validate({**entry.model_dump(), "artifact_id": contract_ref})
+            report = self.artifacts.add(comparison.id, "final_result", "verify_answer", {
+                "answer": answer, "outcome": decision["outcome"], "gap_refs": gaps,
+                "selection_audit_refs": list(audit_dependencies), "publication_contract_ref": contract_ref},
+                list(dict.fromkeys([*(ref for i in parents for ref in i.result_refs), *audit_dependencies, contract_ref, *gaps])))
+            updated = self._item(comparison, status="completed", reason="部分覆盖，报告保留明确缺口" if gaps else None,
+                execution_count=1, result_refs=[report], gap_refs=gaps, outcome=decision["outcome"],
+                completion_criteria=[{**c.model_dump(mode="json"), "satisfied": True} for c in comparison.completion_criteria])
+        else:
+            gap = self.artifacts.add(comparison.id, "gap", "verify_answer", {"reason": decision["reason"]})
+            updated = self._item(comparison, status="blocked", reason=decision["reason"], gap_refs=[*gaps, gap])
+        self._revise([updated if i.id == comparison.id else i for i in self.plan.items],
+                     "按共享发布合同记录核验结果", stop_reason=self.plan.stop_reason)
+
     def progress(self):
         unresolved = {c.key: c.model_dump(mode="json") for i in self.plan.items if i.kind != "supplement"
                       for c in i.coverage_cells if c.status != "satisfied"}
@@ -515,8 +553,12 @@ class ResearchPlanSession:
             if item.kind == "comparison":
                 for ref in item.gap_refs:
                     payload = self.artifacts.objects.get(self.artifacts.manifest[ref].content_hash)
-                    if isinstance(payload, dict) and payload.get("key"):
-                        unresolved.setdefault(payload["key"], payload)
+                    if isinstance(payload, dict):
+                        key = payload.get("cell_key") or payload.get("key")
+                        if key:
+                            cell = next((c for parent in self.plan.items for c in parent.coverage_cells if c.key == key), None)
+                            unresolved.setdefault(key, {**(cell.model_dump(mode="json") if cell else {}),
+                                                        **payload, "key": key, "status": "missing"})
         return {"completed": sum(i.status == "completed" for i in self.plan.items), "total": len(self.plan.items),
                 "unresolved_gaps": list(unresolved.values()),
                 "stop_reason": self.plan.stop_reason}

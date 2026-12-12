@@ -225,6 +225,8 @@ class KnowledgeBase:
                         (f'knowledge:{doc_id}:{version}:{i}', doc_id, current['company'], title, current['source_url'], page, text, rag_search_text(row), rag_semantic_text(row), stable_content_hash(row), embedding, 'ready' if embedding is not None else 'missing', getattr(self.embedding_client, 'model', '') if embedding is not None else '', embedding is not None))
                 c.execute("UPDATE knowledge_versions SET raw_text=%s, fetched_at=CASE WHEN %s::text IS NOT NULL THEN now() ELSE NULL END WHERE document_id=%s AND version=%s", (raw_text, fetched, doc_id, version))
                 c.execute("UPDATE knowledge_documents SET title=%s,content_hash=%s,active_version=%s,pending_version=NULL,status='ready',semantic_status=%s,error='',updated_at=now() WHERE document_id=%s", (title, hashlib.sha256(data).hexdigest(), version, semantic_status, doc_id))
+            from aika.commit_notifications import sources_changed
+            sources_changed()
         except Exception as exc:
             scope = current_lifecycle.get()
             if scope and scope.stopping.is_set():
@@ -239,6 +241,8 @@ class KnowledgeBase:
                 raise KeyError(doc_id)
             c.execute("UPDATE rag_chunks SET source_title=%s,company=%s,search_text=concat_ws(E'\\n', %s::text, %s::text, source_type, section, text), semantic_text=concat_ws(E'\\n', %s::text, %s::text, section, source_type, text), embedding=NULL, embedding_status='stale' WHERE report_id=%s AND kind='user_knowledge'", (title, company, company, title, title, company, doc_id))
             c.execute("UPDATE knowledge_documents SET semantic_status='stale' WHERE document_id=%s", (doc_id,))
+        from aika.commit_notifications import sources_changed
+        sources_changed()
         return self.get(doc_id)
 
     def delete(self, doc_id):
@@ -248,6 +252,9 @@ class KnowledgeBase:
                 raise KeyError(doc_id)
             c.execute("DELETE FROM rag_chunks WHERE report_id=%s AND kind='user_knowledge'", (doc_id,))
             c.execute("UPDATE knowledge_versions SET source_data=NULL,raw_text='' WHERE document_id=%s", (doc_id,))
+
+        from aika.commit_notifications import sources_changed
+        sources_changed()
 
     def recover(self):
         with self.store.pool.connection() as c, c.transaction():

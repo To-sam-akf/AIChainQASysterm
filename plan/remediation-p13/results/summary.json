@@ -1,0 +1,1394 @@
+[
+  {
+    "rate": 20,
+    "label": "C",
+    "rounds": 3,
+    "completed": 0,
+    "metrics": {
+      "production_s": {
+        "n": 3,
+        "median": 90.502677476,
+        "min": 90.500660569,
+        "max": 90.503658941
+      },
+      "drain_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "consumption_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.016402825,
+        "min": 0.015932416,
+        "max": 0.016573389
+      },
+      "capture_p95_s": {
+        "n": 3,
+        "median": 0.451287367,
+        "min": 0.449012321,
+        "max": 0.452139582
+      },
+      "projection_p95_s": {
+        "n": 3,
+        "median": 0.090875903,
+        "min": 0.088952452,
+        "max": 0.093760113
+      },
+      "sse_conversation_held_total_s": {
+        "n": 3,
+        "median": 4.250505586999999,
+        "min": 4.196706564,
+        "max": 4.252786119000001
+      },
+      "persistence_conversation_wait_total_s": {
+        "n": 3,
+        "median": 4.545964774000005,
+        "min": 4.527367759000006,
+        "max": 4.595440477999998
+      },
+      "persistence_conversation_held_total_s": {
+        "n": 3,
+        "median": 130.77608458399982,
+        "min": 130.50604435500003,
+        "max": 131.01434263999948
+      },
+      "server_cpu_fraction": {
+        "n": 3,
+        "median": 0.9988943239562348,
+        "min": 0.998199112722557,
+        "max": 0.9994605624996287
+      },
+      "server_rss_max_mib": {
+        "n": 3,
+        "median": 165.2890625,
+        "min": 163.734375,
+        "max": 166.12109375
+      },
+      "max_backlog": {
+        "n": 3,
+        "median": 1142,
+        "min": 1141,
+        "max": 1161
+      },
+      "first_durable_after_start_s": {
+        "n": 3,
+        "median": 0.449390811,
+        "min": 0.442592214,
+        "max": 0.45222613
+      },
+      "first_client_after_start_s": {
+        "n": 3,
+        "median": 0.915347875,
+        "min": 0.904769405,
+        "max": 0.918836079
+      },
+      "first_adapter_wait_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "adapter_emission_age_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "adapter_emission_age_max_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "health_latency_p95_s": {
+        "n": 3,
+        "median": 0.023012323,
+        "min": 0.022495182,
+        "max": 0.024588128
+      }
+    },
+    "counts": {
+      "ConversationStore._load_path.completed": {
+        "n": 3,
+        "median": 3539,
+        "min": 3534,
+        "max": 3585
+      },
+      "ConversationStore._load_path.started": {
+        "n": 3,
+        "median": 3539,
+        "min": 3534,
+        "max": 3585
+      },
+      "ConversationStore._write.completed": {
+        "n": 3,
+        "median": 218,
+        "min": 217,
+        "max": 218
+      },
+      "ConversationStore._write.started": {
+        "n": 3,
+        "median": 218,
+        "min": 218,
+        "max": 218
+      },
+      "ConversationStore.capture.completed": {
+        "n": 3,
+        "median": 218,
+        "min": 217,
+        "max": 218
+      },
+      "ConversationStore.capture.started": {
+        "n": 3,
+        "median": 218,
+        "min": 217,
+        "max": 218
+      },
+      "ConversationStore.get.completed": {
+        "n": 3,
+        "median": 3321,
+        "min": 3315,
+        "max": 3367
+      },
+      "ConversationStore.get.started": {
+        "n": 3,
+        "median": 3321,
+        "min": 3315,
+        "max": 3367
+      },
+      "ConversationStore.task.completed": {
+        "n": 3,
+        "median": 3104,
+        "min": 3097,
+        "max": 3149
+      },
+      "ConversationStore.task.started": {
+        "n": 3,
+        "median": 3104,
+        "min": 3097,
+        "max": 3149
+      },
+      "ResearchWorkspace.read.completed": {
+        "n": 3,
+        "median": 230359,
+        "min": 229680,
+        "max": 230736
+      },
+      "ResearchWorkspace.read.started": {
+        "n": 3,
+        "median": 230360,
+        "min": 229680,
+        "max": 230736
+      },
+      "ResearchWorkspace.verify.completed": {
+        "n": 3,
+        "median": 1308,
+        "min": 1305,
+        "max": 1311
+      },
+      "ResearchWorkspace.verify.started": {
+        "n": 3,
+        "median": 1309,
+        "min": 1305,
+        "max": 1311
+      },
+      "TaskResearchRuntime.commit.completed": {
+        "n": 3,
+        "median": 218,
+        "min": 217,
+        "max": 218
+      },
+      "TaskResearchRuntime.commit.started": {
+        "n": 3,
+        "median": 219,
+        "min": 218,
+        "max": 219
+      },
+      "TaskResearchRuntime.require_active.completed": {
+        "n": 3,
+        "median": 2886,
+        "min": 2878,
+        "max": 2930
+      },
+      "TaskResearchRuntime.require_active.started": {
+        "n": 3,
+        "median": 2886,
+        "min": 2878,
+        "max": 2930
+      },
+      "TaskResearchRuntime.state.completed": {
+        "n": 3,
+        "median": 2886,
+        "min": 2878,
+        "max": 2930
+      },
+      "TaskResearchRuntime.state.started": {
+        "n": 3,
+        "median": 2886,
+        "min": 2878,
+        "max": 2930
+      },
+      "object.decode_json.completed": {
+        "n": 3,
+        "median": 230359,
+        "min": 229680,
+        "max": 230736
+      },
+      "object.decode_json.started": {
+        "n": 3,
+        "median": 230359,
+        "min": 229680,
+        "max": 230736
+      },
+      "object.file_reads": {
+        "n": 3,
+        "median": 230359,
+        "min": 229680,
+        "max": 230736
+      },
+      "object.read_bytes": {
+        "n": 3,
+        "median": 2939340857,
+        "min": 2931319710,
+        "max": 2944797042
+      },
+      "os.fsync.completed": {
+        "n": 3,
+        "median": 872,
+        "min": 868,
+        "max": 872
+      },
+      "os.fsync.started": {
+        "n": 3,
+        "median": 872,
+        "min": 868,
+        "max": 872
+      },
+      "session.decode_json.completed": {
+        "n": 3,
+        "median": 3539,
+        "min": 3534,
+        "max": 3585
+      },
+      "session.decode_json.started": {
+        "n": 3,
+        "median": 3539,
+        "min": 3534,
+        "max": 3585
+      },
+      "session.file_reads": {
+        "n": 3,
+        "median": 3539,
+        "min": 3534,
+        "max": 3585
+      },
+      "session.read_bytes": {
+        "n": 3,
+        "median": 5383913957,
+        "min": 5383300422,
+        "max": 5458599655
+      },
+      "temporary.file_reads": {
+        "n": 3,
+        "median": 218,
+        "min": 217,
+        "max": 218
+      },
+      "temporary.read_bytes": {
+        "n": 3,
+        "median": 332721906,
+        "min": 331054383,
+        "max": 332750854
+      }
+    },
+    "adapters": [
+      {
+        "ast_sha256": "bf9ae91a8e0dedf2923cb138d464d6af72363fb5daf0e106d7144dff8dbbc22d",
+        "enabled": false,
+        "accepted_fragments": 1220,
+        "accepted_characters": 1956,
+        "pending_characters": 0,
+        "emitted_raw_fragments": 0,
+        "emitted_events": 0,
+        "max_timer_overshoot_seconds": null,
+        "timer_emissions": null,
+        "snapshot": "post-window diagnostic; not a durability receipt"
+      },
+      {
+        "ast_sha256": "bf9ae91a8e0dedf2923cb138d464d6af72363fb5daf0e106d7144dff8dbbc22d",
+        "enabled": false,
+        "accepted_fragments": 1246,
+        "accepted_characters": 2006,
+        "pending_characters": 0,
+        "emitted_raw_fragments": 0,
+        "emitted_events": 0,
+        "max_timer_overshoot_seconds": null,
+        "timer_emissions": null,
+        "snapshot": "post-window diagnostic; not a durability receipt"
+      },
+      {
+        "ast_sha256": "bf9ae91a8e0dedf2923cb138d464d6af72363fb5daf0e106d7144dff8dbbc22d",
+        "enabled": false,
+        "accepted_fragments": 1225,
+        "accepted_characters": 1964,
+        "pending_characters": 0,
+        "emitted_raw_fragments": 0,
+        "emitted_events": 0,
+        "max_timer_overshoot_seconds": null,
+        "timer_emissions": null,
+        "snapshot": "post-window diagnostic; not a durability receipt"
+      }
+    ]
+  },
+  {
+    "rate": 20,
+    "label": "D",
+    "rounds": 3,
+    "completed": 3,
+    "metrics": {
+      "production_s": {
+        "n": 3,
+        "median": 90.50461925,
+        "min": 90.502686269,
+        "max": 90.505457247
+      },
+      "drain_s": {
+        "n": 3,
+        "median": 0.831969641,
+        "min": 0.458842015,
+        "max": 1.045591814
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 91.339023982,
+        "min": 90.96246038,
+        "max": 91.551501235
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.013177449,
+        "min": 0.012393307,
+        "max": 0.014993438
+      },
+      "capture_p95_s": {
+        "n": 3,
+        "median": 0.083399765,
+        "min": 0.077795286,
+        "max": 0.083829752
+      },
+      "projection_p95_s": {
+        "n": 3,
+        "median": 0.095897855,
+        "min": 0.086305077,
+        "max": 0.097524144
+      },
+      "sse_conversation_held_total_s": {
+        "n": 3,
+        "median": 2.8914729759999998,
+        "min": 2.2862200440000002,
+        "max": 3.044866056
+      },
+      "persistence_conversation_wait_total_s": {
+        "n": 3,
+        "median": 0.019477004,
+        "min": 0.0010029039999999991,
+        "max": 0.020481569
+      },
+      "persistence_conversation_held_total_s": {
+        "n": 3,
+        "median": 56.939013313,
+        "min": 56.895890734000005,
+        "max": 57.02349492400001
+      },
+      "server_cpu_fraction": {
+        "n": 3,
+        "median": 0.8460949966604943,
+        "min": 0.8448207357104484,
+        "max": 0.8464908574739982
+      },
+      "server_rss_max_mib": {
+        "n": 3,
+        "median": 169.015625,
+        "min": 168.453125,
+        "max": 169.17578125
+      },
+      "max_backlog": {
+        "n": 3,
+        "median": 9,
+        "min": 9,
+        "max": 9
+      },
+      "first_durable_after_start_s": {
+        "n": 3,
+        "median": 0.54662187,
+        "min": 0.542582093,
+        "max": 0.548358644
+      },
+      "first_client_after_start_s": {
+        "n": 3,
+        "median": 0.669690923,
+        "min": 0.666922042,
+        "max": 0.669791758
+      },
+      "first_adapter_wait_s": {
+        "n": 3,
+        "median": 0.1000851570024679,
+        "min": 0.10008299399851239,
+        "max": 0.10019053999712924
+      },
+      "adapter_emission_age_p95_s": {
+        "n": 3,
+        "median": 0.11447319600119954,
+        "min": 0.11442266399899381,
+        "max": 0.11447801300164429
+      },
+      "adapter_emission_age_max_s": {
+        "n": 3,
+        "median": 0.1243342189991381,
+        "min": 0.12137912000252982,
+        "max": 0.15696162200038088
+      },
+      "health_latency_p95_s": {
+        "n": 3,
+        "median": 0.021938663,
+        "min": 0.021471526,
+        "max": 0.02219524
+      }
+    },
+    "counts": {
+      "ConversationStore._load_path.completed": {
+        "n": 3,
+        "median": 1157,
+        "min": 1157,
+        "max": 1159
+      },
+      "ConversationStore._load_path.started": {
+        "n": 3,
+        "median": 1157,
+        "min": 1157,
+        "max": 1159
+      },
+      "ConversationStore._write.completed": {
+        "n": 3,
+        "median": 129,
+        "min": 129,
+        "max": 129
+      },
+      "ConversationStore._write.started": {
+        "n": 3,
+        "median": 129,
+        "min": 129,
+        "max": 129
+      },
+      "ConversationStore.capture.completed": {
+        "n": 3,
+        "median": 129,
+        "min": 129,
+        "max": 129
+      },
+      "ConversationStore.capture.started": {
+        "n": 3,
+        "median": 129,
+        "min": 129,
+        "max": 129
+      },
+      "ConversationStore.get.completed": {
+        "n": 3,
+        "median": 1028,
+        "min": 1028,
+        "max": 1030
+      },
+      "ConversationStore.get.started": {
+        "n": 3,
+        "median": 1028,
+        "min": 1028,
+        "max": 1030
+      },
+      "ConversationStore.task.completed": {
+        "n": 3,
+        "median": 899,
+        "min": 899,
+        "max": 901
+      },
+      "ConversationStore.task.started": {
+        "n": 3,
+        "median": 899,
+        "min": 899,
+        "max": 901
+      },
+      "ResearchWorkspace.read.completed": {
+        "n": 3,
+        "median": 136224,
+        "min": 136224,
+        "max": 136224
+      },
+      "ResearchWorkspace.read.started": {
+        "n": 3,
+        "median": 136224,
+        "min": 136224,
+        "max": 136224
+      },
+      "ResearchWorkspace.verify.completed": {
+        "n": 3,
+        "median": 774,
+        "min": 774,
+        "max": 774
+      },
+      "ResearchWorkspace.verify.started": {
+        "n": 3,
+        "median": 774,
+        "min": 774,
+        "max": 774
+      },
+      "TaskResearchRuntime.commit.completed": {
+        "n": 3,
+        "median": 129,
+        "min": 129,
+        "max": 129
+      },
+      "TaskResearchRuntime.commit.started": {
+        "n": 3,
+        "median": 129,
+        "min": 129,
+        "max": 129
+      },
+      "TaskResearchRuntime.require_active.completed": {
+        "n": 3,
+        "median": 770,
+        "min": 770,
+        "max": 772
+      },
+      "TaskResearchRuntime.require_active.started": {
+        "n": 3,
+        "median": 770,
+        "min": 770,
+        "max": 772
+      },
+      "TaskResearchRuntime.state.completed": {
+        "n": 3,
+        "median": 770,
+        "min": 770,
+        "max": 772
+      },
+      "TaskResearchRuntime.state.started": {
+        "n": 3,
+        "median": 770,
+        "min": 770,
+        "max": 772
+      },
+      "object.decode_json.completed": {
+        "n": 3,
+        "median": 136224,
+        "min": 136224,
+        "max": 136224
+      },
+      "object.decode_json.started": {
+        "n": 3,
+        "median": 136224,
+        "min": 136224,
+        "max": 136224
+      },
+      "object.file_reads": {
+        "n": 3,
+        "median": 136224,
+        "min": 136224,
+        "max": 136224
+      },
+      "object.read_bytes": {
+        "n": 3,
+        "median": 1738575828,
+        "min": 1738575828,
+        "max": 1738575828
+      },
+      "os.fsync.completed": {
+        "n": 3,
+        "median": 516,
+        "min": 516,
+        "max": 516
+      },
+      "os.fsync.started": {
+        "n": 3,
+        "median": 516,
+        "min": 516,
+        "max": 516
+      },
+      "session.decode_json.completed": {
+        "n": 3,
+        "median": 1157,
+        "min": 1157,
+        "max": 1159
+      },
+      "session.decode_json.started": {
+        "n": 3,
+        "median": 1157,
+        "min": 1157,
+        "max": 1159
+      },
+      "session.file_reads": {
+        "n": 3,
+        "median": 1157,
+        "min": 1157,
+        "max": 1159
+      },
+      "session.read_bytes": {
+        "n": 3,
+        "median": 1695960225,
+        "min": 1695948723,
+        "max": 1699080727
+      },
+      "temporary.file_reads": {
+        "n": 3,
+        "median": 129,
+        "min": 129,
+        "max": 129
+      },
+      "temporary.read_bytes": {
+        "n": 3,
+        "median": 188808085,
+        "min": 188807187,
+        "max": 188808473
+      }
+    },
+    "adapters": [
+      {
+        "ast_sha256": "bf9ae91a8e0dedf2923cb138d464d6af72363fb5daf0e106d7144dff8dbbc22d",
+        "enabled": true,
+        "accepted_fragments": 1811,
+        "accepted_characters": 2903,
+        "pending_characters": 0,
+        "emitted_raw_fragments": 1811,
+        "emitted_events": 256,
+        "max_timer_overshoot_seconds": 0.024330152999027632,
+        "timer_emissions": 239,
+        "snapshot": "post-window diagnostic; not a durability receipt"
+      },
+      {
+        "ast_sha256": "bf9ae91a8e0dedf2923cb138d464d6af72363fb5daf0e106d7144dff8dbbc22d",
+        "enabled": true,
+        "accepted_fragments": 1811,
+        "accepted_characters": 2903,
+        "pending_characters": 0,
+        "emitted_raw_fragments": 1811,
+        "emitted_events": 256,
+        "max_timer_overshoot_seconds": 0.05695898400153965,
+        "timer_emissions": 237,
+        "snapshot": "post-window diagnostic; not a durability receipt"
+      },
+      {
+        "ast_sha256": "bf9ae91a8e0dedf2923cb138d464d6af72363fb5daf0e106d7144dff8dbbc22d",
+        "enabled": true,
+        "accepted_fragments": 1811,
+        "accepted_characters": 2903,
+        "pending_characters": 0,
+        "emitted_raw_fragments": 1811,
+        "emitted_events": 257,
+        "max_timer_overshoot_seconds": 0.02137419600330759,
+        "timer_emissions": 246,
+        "snapshot": "post-window diagnostic; not a durability receipt"
+      }
+    ]
+  },
+  {
+    "rate": 5,
+    "label": "C",
+    "rounds": 3,
+    "completed": 3,
+    "metrics": {
+      "production_s": {
+        "n": 3,
+        "median": 362.002288647,
+        "min": 362.000691252,
+        "max": 362.006571352
+      },
+      "drain_s": {
+        "n": 3,
+        "median": 2.896421889,
+        "min": 2.505747142,
+        "max": 3.191206118
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 364.898317583,
+        "min": 364.513371582,
+        "max": 365.194734136
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.016176284,
+        "min": 0.016158862,
+        "max": 0.016860026
+      },
+      "capture_p95_s": {
+        "n": 3,
+        "median": 0.430538251,
+        "min": 0.426928441,
+        "max": 0.437434457
+      },
+      "projection_p95_s": {
+        "n": 3,
+        "median": 0.110448201,
+        "min": 0.109418352,
+        "max": 0.119425809
+      },
+      "sse_conversation_held_total_s": {
+        "n": 3,
+        "median": 10.144222437999993,
+        "min": 9.828619021000017,
+        "max": 10.305421526999998
+      },
+      "persistence_conversation_wait_total_s": {
+        "n": 3,
+        "median": 10.792004190000025,
+        "min": 10.442742519000001,
+        "max": 11.07341283999997
+      },
+      "persistence_conversation_held_total_s": {
+        "n": 3,
+        "median": 262.20476984699906,
+        "min": 261.2765417029996,
+        "max": 262.9581590959994
+      },
+      "server_cpu_fraction": {
+        "n": 3,
+        "median": 0.9455254498836275,
+        "min": 0.9443485220832917,
+        "max": 0.9467413651890896
+      },
+      "server_rss_max_mib": {
+        "n": 3,
+        "median": 171.7265625,
+        "min": 171.59765625,
+        "max": 172.83984375
+      },
+      "max_backlog": {
+        "n": 3,
+        "median": 11,
+        "min": 11,
+        "max": 14
+      },
+      "first_durable_after_start_s": {
+        "n": 3,
+        "median": 0.449112663,
+        "min": 0.435974536,
+        "max": 0.507921664
+      },
+      "first_client_after_start_s": {
+        "n": 3,
+        "median": 0.638324115,
+        "min": 0.626358348,
+        "max": 0.732705093
+      },
+      "first_adapter_wait_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "adapter_emission_age_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "adapter_emission_age_max_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "health_latency_p95_s": {
+        "n": 3,
+        "median": 0.0227221,
+        "min": 0.022162072,
+        "max": 0.023168529
+      }
+    },
+    "counts": {
+      "ConversationStore._load_path.completed": {
+        "n": 3,
+        "median": 5927,
+        "min": 5922,
+        "max": 5932
+      },
+      "ConversationStore._load_path.started": {
+        "n": 3,
+        "median": 5927,
+        "min": 5922,
+        "max": 5932
+      },
+      "ConversationStore._write.completed": {
+        "n": 3,
+        "median": 461,
+        "min": 460,
+        "max": 462
+      },
+      "ConversationStore._write.started": {
+        "n": 3,
+        "median": 461,
+        "min": 460,
+        "max": 462
+      },
+      "ConversationStore.capture.completed": {
+        "n": 3,
+        "median": 461,
+        "min": 460,
+        "max": 462
+      },
+      "ConversationStore.capture.started": {
+        "n": 3,
+        "median": 461,
+        "min": 460,
+        "max": 462
+      },
+      "ConversationStore.get.completed": {
+        "n": 3,
+        "median": 5466,
+        "min": 5462,
+        "max": 5470
+      },
+      "ConversationStore.get.started": {
+        "n": 3,
+        "median": 5466,
+        "min": 5462,
+        "max": 5470
+      },
+      "ConversationStore.task.completed": {
+        "n": 3,
+        "median": 5005,
+        "min": 5002,
+        "max": 5008
+      },
+      "ConversationStore.task.started": {
+        "n": 3,
+        "median": 5005,
+        "min": 5002,
+        "max": 5008
+      },
+      "ResearchWorkspace.read.completed": {
+        "n": 3,
+        "median": 486816,
+        "min": 485760,
+        "max": 487872
+      },
+      "ResearchWorkspace.read.started": {
+        "n": 3,
+        "median": 486816,
+        "min": 485760,
+        "max": 487872
+      },
+      "ResearchWorkspace.verify.completed": {
+        "n": 3,
+        "median": 2766,
+        "min": 2760,
+        "max": 2772
+      },
+      "ResearchWorkspace.verify.started": {
+        "n": 3,
+        "median": 2766,
+        "min": 2760,
+        "max": 2772
+      },
+      "TaskResearchRuntime.commit.completed": {
+        "n": 3,
+        "median": 461,
+        "min": 460,
+        "max": 462
+      },
+      "TaskResearchRuntime.commit.started": {
+        "n": 3,
+        "median": 461,
+        "min": 460,
+        "max": 462
+      },
+      "TaskResearchRuntime.require_active.completed": {
+        "n": 3,
+        "median": 4544,
+        "min": 4542,
+        "max": 4546
+      },
+      "TaskResearchRuntime.require_active.started": {
+        "n": 3,
+        "median": 4544,
+        "min": 4542,
+        "max": 4546
+      },
+      "TaskResearchRuntime.state.completed": {
+        "n": 3,
+        "median": 4544,
+        "min": 4542,
+        "max": 4546
+      },
+      "TaskResearchRuntime.state.started": {
+        "n": 3,
+        "median": 4544,
+        "min": 4542,
+        "max": 4546
+      },
+      "object.decode_json.completed": {
+        "n": 3,
+        "median": 486816,
+        "min": 485760,
+        "max": 487872
+      },
+      "object.decode_json.started": {
+        "n": 3,
+        "median": 486816,
+        "min": 485760,
+        "max": 487872
+      },
+      "object.file_reads": {
+        "n": 3,
+        "median": 486816,
+        "min": 485760,
+        "max": 487872
+      },
+      "object.read_bytes": {
+        "n": 3,
+        "median": 6213050052,
+        "min": 6199572720,
+        "max": 6226527384
+      },
+      "os.fsync.completed": {
+        "n": 3,
+        "median": 1844,
+        "min": 1840,
+        "max": 1848
+      },
+      "os.fsync.started": {
+        "n": 3,
+        "median": 1844,
+        "min": 1840,
+        "max": 1848
+      },
+      "session.decode_json.completed": {
+        "n": 3,
+        "median": 5927,
+        "min": 5922,
+        "max": 5932
+      },
+      "session.decode_json.started": {
+        "n": 3,
+        "median": 5927,
+        "min": 5922,
+        "max": 5932
+      },
+      "session.file_reads": {
+        "n": 3,
+        "median": 5927,
+        "min": 5922,
+        "max": 5932
+      },
+      "session.read_bytes": {
+        "n": 3,
+        "median": 10141073505,
+        "min": 10123940446,
+        "max": 10146391903
+      },
+      "temporary.file_reads": {
+        "n": 3,
+        "median": 461,
+        "min": 460,
+        "max": 462
+      },
+      "temporary.read_bytes": {
+        "n": 3,
+        "median": 785986983,
+        "min": 783958118,
+        "max": 788048821
+      }
+    },
+    "adapters": [
+      {
+        "ast_sha256": "bf9ae91a8e0dedf2923cb138d464d6af72363fb5daf0e106d7144dff8dbbc22d",
+        "enabled": false,
+        "accepted_fragments": 1811,
+        "accepted_characters": 2903,
+        "pending_characters": 0,
+        "emitted_raw_fragments": 0,
+        "emitted_events": 0,
+        "max_timer_overshoot_seconds": null,
+        "timer_emissions": null,
+        "snapshot": "post-window diagnostic; not a durability receipt"
+      },
+      {
+        "ast_sha256": "bf9ae91a8e0dedf2923cb138d464d6af72363fb5daf0e106d7144dff8dbbc22d",
+        "enabled": false,
+        "accepted_fragments": 1811,
+        "accepted_characters": 2903,
+        "pending_characters": 0,
+        "emitted_raw_fragments": 0,
+        "emitted_events": 0,
+        "max_timer_overshoot_seconds": null,
+        "timer_emissions": null,
+        "snapshot": "post-window diagnostic; not a durability receipt"
+      },
+      {
+        "ast_sha256": "bf9ae91a8e0dedf2923cb138d464d6af72363fb5daf0e106d7144dff8dbbc22d",
+        "enabled": false,
+        "accepted_fragments": 1811,
+        "accepted_characters": 2903,
+        "pending_characters": 0,
+        "emitted_raw_fragments": 0,
+        "emitted_events": 0,
+        "max_timer_overshoot_seconds": null,
+        "timer_emissions": null,
+        "snapshot": "post-window diagnostic; not a durability receipt"
+      }
+    ]
+  },
+  {
+    "rate": 5,
+    "label": "D",
+    "rounds": 3,
+    "completed": 3,
+    "metrics": {
+      "production_s": {
+        "n": 3,
+        "median": 362.001025079,
+        "min": 362.000622074,
+        "max": 362.005234908
+      },
+      "drain_s": {
+        "n": 3,
+        "median": 1.032710209,
+        "min": 0.541775222,
+        "max": 1.039337567
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 363.034547915,
+        "min": 362.570899601,
+        "max": 363.046052975
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.014173411,
+        "min": 0.013020257,
+        "max": 0.014659481
+      },
+      "capture_p95_s": {
+        "n": 3,
+        "median": 0.084693463,
+        "min": 0.08370756,
+        "max": 0.084982047
+      },
+      "projection_p95_s": {
+        "n": 3,
+        "median": 0.126037485,
+        "min": 0.12528045,
+        "max": 0.126628907
+      },
+      "sse_conversation_held_total_s": {
+        "n": 3,
+        "median": 9.965636723000003,
+        "min": 9.841624991000005,
+        "max": 10.147727196
+      },
+      "persistence_conversation_wait_total_s": {
+        "n": 3,
+        "median": 0.028752418000000002,
+        "min": 0.0033960370000000024,
+        "max": 0.028913448999999997
+      },
+      "persistence_conversation_held_total_s": {
+        "n": 3,
+        "median": 219.75209281500042,
+        "min": 219.67680256200055,
+        "max": 219.93545202999996
+      },
+      "server_cpu_fraction": {
+        "n": 3,
+        "median": 0.8048481207272096,
+        "min": 0.803663710384922,
+        "max": 0.8057096521890236
+      },
+      "server_rss_max_mib": {
+        "n": 3,
+        "median": 179.99609375,
+        "min": 179.984375,
+        "max": 184.78515625
+      },
+      "max_backlog": {
+        "n": 3,
+        "median": 2,
+        "min": 2,
+        "max": 2
+      },
+      "first_durable_after_start_s": {
+        "n": 3,
+        "median": 0.537947384,
+        "min": 0.535771732,
+        "max": 0.549597608
+      },
+      "first_client_after_start_s": {
+        "n": 3,
+        "median": 0.655738714,
+        "min": 0.654074497,
+        "max": 0.665026655
+      },
+      "first_adapter_wait_s": {
+        "n": 3,
+        "median": 0.10022441999899456,
+        "min": 0.10011537699756445,
+        "max": 0.10038499299844261
+      },
+      "adapter_emission_age_p95_s": {
+        "n": 3,
+        "median": 0.11579963699841755,
+        "min": 0.1157474870014994,
+        "max": 0.11620678699910059
+      },
+      "adapter_emission_age_max_s": {
+        "n": 3,
+        "median": 0.13609172699943883,
+        "min": 0.1346283829989261,
+        "max": 0.14150881900059176
+      },
+      "health_latency_p95_s": {
+        "n": 3,
+        "median": 0.02228256,
+        "min": 0.021490955,
+        "max": 0.022516194
+      }
+    },
+    "counts": {
+      "ConversationStore._load_path.completed": {
+        "n": 3,
+        "median": 4069,
+        "min": 4065,
+        "max": 4078
+      },
+      "ConversationStore._load_path.started": {
+        "n": 3,
+        "median": 4069,
+        "min": 4065,
+        "max": 4078
+      },
+      "ConversationStore._write.completed": {
+        "n": 3,
+        "median": 453,
+        "min": 452,
+        "max": 454
+      },
+      "ConversationStore._write.started": {
+        "n": 3,
+        "median": 453,
+        "min": 452,
+        "max": 454
+      },
+      "ConversationStore.capture.completed": {
+        "n": 3,
+        "median": 453,
+        "min": 452,
+        "max": 454
+      },
+      "ConversationStore.capture.started": {
+        "n": 3,
+        "median": 453,
+        "min": 452,
+        "max": 454
+      },
+      "ConversationStore.get.completed": {
+        "n": 3,
+        "median": 3616,
+        "min": 3613,
+        "max": 3624
+      },
+      "ConversationStore.get.started": {
+        "n": 3,
+        "median": 3616,
+        "min": 3613,
+        "max": 3624
+      },
+      "ConversationStore.task.completed": {
+        "n": 3,
+        "median": 3163,
+        "min": 3161,
+        "max": 3170
+      },
+      "ConversationStore.task.started": {
+        "n": 3,
+        "median": 3163,
+        "min": 3161,
+        "max": 3170
+      },
+      "ResearchWorkspace.read.completed": {
+        "n": 3,
+        "median": 478368,
+        "min": 477312,
+        "max": 479424
+      },
+      "ResearchWorkspace.read.started": {
+        "n": 3,
+        "median": 478368,
+        "min": 477312,
+        "max": 479424
+      },
+      "ResearchWorkspace.verify.completed": {
+        "n": 3,
+        "median": 2718,
+        "min": 2712,
+        "max": 2724
+      },
+      "ResearchWorkspace.verify.started": {
+        "n": 3,
+        "median": 2718,
+        "min": 2712,
+        "max": 2724
+      },
+      "TaskResearchRuntime.commit.completed": {
+        "n": 3,
+        "median": 453,
+        "min": 452,
+        "max": 454
+      },
+      "TaskResearchRuntime.commit.started": {
+        "n": 3,
+        "median": 453,
+        "min": 452,
+        "max": 454
+      },
+      "TaskResearchRuntime.require_active.completed": {
+        "n": 3,
+        "median": 2710,
+        "min": 2709,
+        "max": 2716
+      },
+      "TaskResearchRuntime.require_active.started": {
+        "n": 3,
+        "median": 2710,
+        "min": 2709,
+        "max": 2716
+      },
+      "TaskResearchRuntime.state.completed": {
+        "n": 3,
+        "median": 2710,
+        "min": 2709,
+        "max": 2716
+      },
+      "TaskResearchRuntime.state.started": {
+        "n": 3,
+        "median": 2710,
+        "min": 2709,
+        "max": 2716
+      },
+      "object.decode_json.completed": {
+        "n": 3,
+        "median": 478368,
+        "min": 477312,
+        "max": 479424
+      },
+      "object.decode_json.started": {
+        "n": 3,
+        "median": 478368,
+        "min": 477312,
+        "max": 479424
+      },
+      "object.file_reads": {
+        "n": 3,
+        "median": 478368,
+        "min": 477312,
+        "max": 479424
+      },
+      "object.read_bytes": {
+        "n": 3,
+        "median": 6105231396,
+        "min": 6091754064,
+        "max": 6118708728
+      },
+      "os.fsync.completed": {
+        "n": 3,
+        "median": 1812,
+        "min": 1808,
+        "max": 1816
+      },
+      "os.fsync.started": {
+        "n": 3,
+        "median": 1812,
+        "min": 1808,
+        "max": 1816
+      },
+      "session.decode_json.completed": {
+        "n": 3,
+        "median": 4069,
+        "min": 4065,
+        "max": 4078
+      },
+      "session.decode_json.started": {
+        "n": 3,
+        "median": 4069,
+        "min": 4065,
+        "max": 4078
+      },
+      "session.file_reads": {
+        "n": 3,
+        "median": 4069,
+        "min": 4065,
+        "max": 4078
+      },
+      "session.read_bytes": {
+        "n": 3,
+        "median": 6912388307,
+        "min": 6903798776,
+        "max": 6930956723
+      },
+      "temporary.file_reads": {
+        "n": 3,
+        "median": 453,
+        "min": 452,
+        "max": 454
+      },
+      "temporary.read_bytes": {
+        "n": 3,
+        "median": 769782945,
+        "min": 767746624,
+        "max": 771811713
+      }
+    },
+    "adapters": [
+      {
+        "ast_sha256": "bf9ae91a8e0dedf2923cb138d464d6af72363fb5daf0e106d7144dff8dbbc22d",
+        "enabled": true,
+        "accepted_fragments": 1811,
+        "accepted_characters": 2903,
+        "pending_characters": 0,
+        "emitted_raw_fragments": 1811,
+        "emitted_events": 902,
+        "max_timer_overshoot_seconds": 0.03462331100308802,
+        "timer_emissions": 887,
+        "snapshot": "post-window diagnostic; not a durability receipt"
+      },
+      {
+        "ast_sha256": "bf9ae91a8e0dedf2923cb138d464d6af72363fb5daf0e106d7144dff8dbbc22d",
+        "enabled": true,
+        "accepted_fragments": 1811,
+        "accepted_characters": 2903,
+        "pending_characters": 0,
+        "emitted_raw_fragments": 1811,
+        "emitted_events": 902,
+        "max_timer_overshoot_seconds": 0.04150290700272308,
+        "timer_emissions": 895,
+        "snapshot": "post-window diagnostic; not a durability receipt"
+      },
+      {
+        "ast_sha256": "bf9ae91a8e0dedf2923cb138d464d6af72363fb5daf0e106d7144dff8dbbc22d",
+        "enabled": true,
+        "accepted_fragments": 1811,
+        "accepted_characters": 2903,
+        "pending_characters": 0,
+        "emitted_raw_fragments": 1811,
+        "emitted_events": 904,
+        "max_timer_overshoot_seconds": 0.03608439099843963,
+        "timer_emissions": 893,
+        "snapshot": "post-window diagnostic; not a durability receipt"
+      }
+    ]
+  }
+]

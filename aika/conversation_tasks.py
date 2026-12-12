@@ -46,6 +46,8 @@ class RecoveryServiceError(RuntimeError):
 class ConversationTaskRuntime:
     def __init__(self) -> None:
         self._lock = threading.RLock()
+        self._shutdown_lock = threading.Lock()
+        self._shutting_down = False
         self._workers: dict[tuple[str, str, str], tuple[threading.Thread, ConversationStore]] = {}
         self._closed = False
         self._executions: set[tuple[str, str, str]] = set()
@@ -62,6 +64,17 @@ class ConversationTaskRuntime:
             key[:2] == (root, conversation_id) for key in self._sync.copy())
 
     def _compensate(self, store, cid, tid, params, error, attempt_id=None):
+        from aika.research_errors import persistence_error, ResearchPersistenceError
+        from aika.research_workspace import CommitUncertainError
+        if isinstance(error, (ResearchPersistenceError, CommitUncertainError)):
+            failure = persistence_error(error)
+            store.observe_execution_failure(cid, tid, attempt_id, failure.kind)
+            if failure.kind in {'commit_unknown', 'read', 'validation'}:
+                store._diagnose(store._new_path(cid), 'recovery_write_failed',
+                    '执行保存或校验失败，已停止后续执行，请检查存储后核对已有检查点', tid)
+                return {'task_id': tid, 'failure': {'reason_code': failure.reason_code,
+                    'public_message': str(failure)}, 'persisted': False,
+                    **({'commit_outcome': 'unknown'} if failure.kind == 'commit_unknown' else {})}
         try:
             return store.record_resume_failure(cid, tid, params, error, attempt_id=attempt_id)
         except (ValueError, OSError, KeyError):
@@ -153,9 +166,18 @@ class ConversationTaskRuntime:
                     thinking_enabled=saved.effective_config.get("thinking_enabled"),
                     reasoning_effort=saved.effective_config.get("reasoning_effort") or None,
                     research_runtime=research)
-                if research.state().status in {"pending", "running"}:
+                if research.require_active(allow_completed=True).status in {"pending", "running"}:
                     raise RuntimeError("研究执行退出但没有持久化终态")
         except Exception as exc:
+            from aika.research_operations import ExecutionStopped
+            if isinstance(exc, ExecutionStopped):
+                store.observe_execution_failure(cid, tid, research.attempt_id, exc.kind)
+                return
+            from aika.research_errors import PersistenceReadError, PersistenceWriteError, ResearchPersistenceError
+            from aika.research_workspace import CommitUncertainError, WorkspaceError
+            if isinstance(exc, (PersistenceReadError, PersistenceWriteError, ResearchPersistenceError,
+                                CommitUncertainError, WorkspaceError)):
+                exc = research.persistence_failed(exc)
             from aika.task_lifecycle import current_lifecycle
             scope = current_lifecycle.get()
             if scope and scope.stopping.is_set():
@@ -258,6 +280,15 @@ class ConversationTaskRuntime:
             # Admission policy is not a research failure or a new attempt.
             raise
         except Exception as exc:
+            from aika.research_operations import ExecutionStopped
+            if isinstance(exc, ExecutionStopped):
+                store.observe_execution_failure(conversation_id, task_id, research.attempt_id if research else None, exc.kind)
+                raise
+            from aika.research_errors import PersistenceReadError, PersistenceWriteError, ResearchPersistenceError
+            from aika.research_workspace import CommitUncertainError, WorkspaceError
+            if research and isinstance(exc, (PersistenceReadError, PersistenceWriteError, ResearchPersistenceError,
+                                             CommitUncertainError, WorkspaceError)):
+                exc = research.persistence_failed(exc)
             if research is not None and not scope.stopping.is_set():
                 try:
                     research.require_active()
@@ -352,51 +383,17 @@ class ConversationTaskRuntime:
     def _execute(self, store, conversation_id, turn, engine, knowledge_handler, redact, key, research=None):
         from aika.task_lifecycle import require_execution_active
         task_id = turn["task_id"]
-        pending_delta: list[str] = []
-        last_flush = time.monotonic()
-        sink_lock = threading.RLock()
-
-        def flush():
-            nonlocal last_flush
-            if research:
-                try:
-                    research.require_active()
-                except Exception:
-                    pending_delta.clear()
-                    return
-            if pending_delta:
-                event = {"type": "answer_delta", "content": "".join(pending_delta)}
-                if research:
-                    research.event(event)
-                else:
-                    store.update_task(conversation_id, task_id, event=event)
-                pending_delta.clear()
-            last_flush = time.monotonic()
-
-        def sink(event):
-            # Multiple real retrieval workers share this sink, never its context state.
-            with sink_lock:
-                try:
-                    require_execution_active()
-                except Exception:
-                    return
-                if research:
-                    try:
-                        research.require_active()
-                    except Exception:
-                        return
-                if event["type"] == "answer_delta":
-                    pending_delta.append(event.get("content", ""))
-                    if time.monotonic() - last_flush >= 0.25:
-                        flush()
-                else:
-                    flush()
-                    if research:
-                        research.event(event)
-                    else:
-                        store.update_task(conversation_id, task_id, event=event)
+        from aika.stream_coalescer import task_delivery_sink
+        event_sink = task_delivery_sink(store, conversation_id, task_id, research)
+        sink, flush, sink_lock = event_sink, event_sink.flush, event_sink.lock
+        from aika.task_lifecycle import current_lifecycle
+        scope = current_lifecycle.get()
+        if research:
+            research.delivery_sink = event_sink
 
         try:
+            if scope:
+                scope.register_sink(event_sink)
             require_execution_active()
             if research:
                 research.start()
@@ -516,8 +513,13 @@ class ConversationTaskRuntime:
                             lead_outcome.update(summary="研究任务已完成，详见最终回答", references=result.get("evidence_cards", []))
                 if research:
                     # The graph publish node already committed the authoritative result.
-                    pending_delta.clear()
-                    if research.state().status in {"pending", "running"}:
+                    if event_sink.failure is not None:
+                        raise event_sink.failure
+                    if event_sink.pending:
+                        # Graph callbacks own durable research deltas. An adapter
+                        # tail here is uncommitted and must never disappear.
+                        event_sink.abort(RuntimeError('研究返回时仍有未提交 sink 正文'))
+                    if research.require_active(allow_completed=True).status in {"pending", "running"}:
                         raise RuntimeError("研究执行退出但没有持久化终态")
                     return
                 failed = {event["role_id"]: event for event in store.task(conversation_id, task_id).get("events", [])
@@ -532,6 +534,17 @@ class ConversationTaskRuntime:
                     flush()
                     store.update_task(conversation_id, task_id, answer=result["answer"], result=result, status="completed")
         except Exception as exc:
+            from aika.research_operations import ExecutionStopped
+            from aika.research_errors import PersistenceReadError, PersistenceWriteError, ResearchPersistenceError
+            from aika.research_workspace import CommitUncertainError, WorkspaceError
+            if isinstance(exc, (ExecutionStopped, PersistenceReadError, PersistenceWriteError,
+                                ResearchPersistenceError, CommitUncertainError, WorkspaceError)):
+                try:
+                    event_sink.abort(exc)
+                except Exception as observed:
+                    exc = observed
+                if isinstance(exc, ExecutionStopped):
+                    return
             # Exception details can contain source text or secrets; use safe public messages.
             from fastapi import HTTPException
             message = "资料服务不可用，请检查 PostgreSQL 服务配置后重试" if isinstance(exc, HTTPException) and exc.status_code == 503 else "任务执行失败，请检查服务配置或重试"
@@ -570,17 +583,30 @@ class ConversationTaskRuntime:
                     store.execution_disabled.add(conversation_id)
                     store._diagnose(store._path_for_id(conversation_id), "recovery_write_failed", "任务失败状态保存失败，请检查存储后重启扫描", task_id)
         finally:
-            pass  # The managed wrapper drains children before removing its own registration.
+            if getattr(event_sink, 'coalescing', False):
+                event_sink.close()
+            event_sink.report_tail()
+            if scope:
+                scope.unregister_sink(event_sink)
+            if research:
+                research.delivery_sink = None
 
     def reopen(self):
         with self._lock:
-            if self._all_workers or self._sync or self._preflights:
+            if self._shutting_down or self._all_workers or self._sync or self._preflights:
                 raise ConversationConflictError("上一生命周期的执行尚未退出")
             self._closed = False
 
     def shutdown(self):
+        with self._shutdown_lock:
+            self._shutdown()
+
+    def _shutdown(self):
+        from aika.task_lifecycle import shutdown_flush_seconds
+        deadline = time.monotonic() + shutdown_flush_seconds()
         with self._lock:
             self._closed = True
+            self._shutting_down = True
             entries = [(key, (thread, store)) for thread, (key, store, _) in self._all_workers.items()]
             entries.extend(self._sync.items())
             scopes = [scope for _, _, scope in self._all_workers.values()] + list(self._scopes.values())
@@ -589,6 +615,17 @@ class ConversationTaskRuntime:
             for scope in scopes:
                 scope.stop()
         # Never join while holding the admission lock needed by worker finally.
+        flushers = [(scope, scope.start_tail_flush(deadline)) for scope in scopes]
+        for scope, thread in flushers:
+            if thread is not None:
+                thread.join(max(0, deadline - time.monotonic()))
+                if thread.is_alive():
+                    scope.flush_incomplete = True
+            if scope.flush_incomplete:
+                import logging
+                logging.getLogger(__name__).warning('shutdown_tail_flush_incomplete')
+        # A timed-out flusher remains managed. A session interrupt serializes
+        # behind any in-flight commit; we never pretend its disk thread stopped.
         for (_, conversation_id, task_id), (_, store) in entries:
             try:
                 store.interrupt_task(conversation_id, task_id, "服务停止导致任务中断")
@@ -603,6 +640,13 @@ class ConversationTaskRuntime:
                 thread.wait()
         for finished, _ in preflights:
             finished.wait()
+        # A parent can have taken its drain snapshot before the flusher was
+        # registered. Shutdown itself owns these joins and the reopen fence.
+        for _, thread in flushers:
+            if thread is not None and thread is not threading.current_thread():
+                thread.join()
+        with self._lock:
+            self._shutting_down = False
 
 
 runtime = ConversationTaskRuntime()

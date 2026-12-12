@@ -1,0 +1,79 @@
+[
+  {
+    "fixture": "fixed",
+    "session_bytes": 2052611,
+    "events": 1383,
+    "manifest": 130,
+    "unique_objects": 176,
+    "verify_bytes": 2246222,
+    "session_sha256": "2ca4ef442bbbfd3b511a963039e7c81af8bd0331cb79cfae213b62c3a734aba4",
+    "state_sha256": "cd966379bf6c6d44eb21d82cacc9e7d53c0a517f5ccf8a45aca102206d468e60",
+    "source": "fixed real P3 late-stage seed"
+  },
+  {
+    "fixture": "objects-small",
+    "session_bytes": 1362045,
+    "events": 1383,
+    "manifest": 130,
+    "unique_objects": 176,
+    "verify_bytes": 2246222,
+    "session_sha256": "3e0f9ed253605b7c4b1e8dee5c5517c6d367f88c1811f610b6d6a5ce6985555a",
+    "state_sha256": "cd966379bf6c6d44eb21d82cacc9e7d53c0a517f5ccf8a45aca102206d468e60",
+    "source": "synthetic additive; not original task measurement"
+  },
+  {
+    "fixture": "objects-medium",
+    "session_bytes": 1396105,
+    "events": 1383,
+    "manifest": 260,
+    "unique_objects": 306,
+    "verify_bytes": 2784442,
+    "session_sha256": "d99bd847196e4874ee1c3d2af0df3b52e5520ad2d03b321b9e00a54e24e8c1fa",
+    "state_sha256": "e8061921e5606b1c624808fb1fda75fba976994e4e7214300e17b6881a1f1883",
+    "source": "synthetic additive; not original task measurement"
+  },
+  {
+    "fixture": "objects-large",
+    "session_bytes": 1464225,
+    "events": 1383,
+    "manifest": 520,
+    "unique_objects": 566,
+    "verify_bytes": 3861102,
+    "session_sha256": "041ad4ca70d4b7f3b383789f46cf4e1890af6b1ab04a5ef5d6ed06d332d11f3e",
+    "state_sha256": "ae7f8aca6800884cd0bb2f88fd0f7973988308f14331d11dc9b372d4d9d0c5f3",
+    "source": "synthetic additive; not original task measurement"
+  },
+  {
+    "fixture": "events-small",
+    "session_bytes": 1362045,
+    "events": 1383,
+    "manifest": 130,
+    "unique_objects": 176,
+    "verify_bytes": 2246222,
+    "session_sha256": "3e0f9ed253605b7c4b1e8dee5c5517c6d367f88c1811f610b6d6a5ce6985555a",
+    "state_sha256": "cd966379bf6c6d44eb21d82cacc9e7d53c0a517f5ccf8a45aca102206d468e60",
+    "source": "synthetic additive; not original task measurement"
+  },
+  {
+    "fixture": "events-medium",
+    "session_bytes": 1832265,
+    "events": 2766,
+    "manifest": 130,
+    "unique_objects": 176,
+    "verify_bytes": 2246222,
+    "session_sha256": "9172051b1962e2984b2aa12001bb8c8dad9ae953c5ac72d23d82d6e7a69d4648",
+    "state_sha256": "cd966379bf6c6d44eb21d82cacc9e7d53c0a517f5ccf8a45aca102206d468e60",
+    "source": "synthetic additive; not original task measurement"
+  },
+  {
+    "fixture": "events-large",
+    "session_bytes": 2772705,
+    "events": 5532,
+    "manifest": 130,
+    "unique_objects": 176,
+    "verify_bytes": 2246222,
+    "session_sha256": "1217e9ac9fe0b58538b45487a0159781404d497c64b55a90100d094f0d404bc2",
+    "state_sha256": "cd966379bf6c6d44eb21d82cacc9e7d53c0a517f5ccf8a45aca102206d468e60",
+    "source": "synthetic additive; not original task measurement"
+  }
+]

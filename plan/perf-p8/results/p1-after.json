@@ -1,0 +1,6 @@
+{
+  "verified": true,
+  "external_calls": 0,
+  "basis": "guard counts from every worker; no remote transport permitted; only inherited localhost SSE socket allowed",
+  "process_guard_not_OS_sandbox": true
+}

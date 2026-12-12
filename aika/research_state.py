@@ -42,7 +42,7 @@ SAFE_CONFIG_KEYS = {
     "max_retrieval_rounds", "max_retries", "model_id", "embedding_model_id", "graph_backend",
     "data_version", "temperature", "thinking_enabled", "reasoning_effort",
     "context_window", "context_output_reserve", "context_overhead", "context_margin", "context_count_mode",
-    "p5_workspace_enabled", "reserved_final_calls", "p7_execution_enabled", "verify_final_answer",
+    "p5_workspace_enabled", "reserved_final_calls", "p7_execution_enabled", "verify_final_answer", "selection_audit_version", "final_selection_version", "publication_contract_version",
 }
 
 
@@ -70,6 +70,16 @@ def freeze_effective_config(raw: dict) -> dict[str, JsonValue]:
 def _validate_config(config):
     if set(config) - SAFE_CONFIG_KEYS:
         raise ValueError("Effective config contains non-public settings")
+    if "selection_audit_version" in config and (type(config["selection_audit_version"]) is not int or config["selection_audit_version"] != 1):
+        raise ValueError("Unsupported selection audit version")
+    for key in ("final_selection_version", "publication_contract_version"):
+        if key in config and (type(config[key]) is not int or config[key] != 1):
+            raise ValueError("Unsupported " + key)
+    if config.get("final_selection_version") == 1 and config.get("selection_audit_version") != 1:
+        raise ValueError("Final selection requires its audit contract")
+    if config.get("publication_contract_version") == 1 and (
+            config.get("selection_audit_version") != 1 or config.get("final_selection_version") != 1):
+        raise ValueError("Publication contract requires final selection and audit versions")
     for value in config.values():
         if type(value) not in (str, int, float, bool, type(None)):
             raise ValueError("Effective config must contain flat JSON scalar settings")
@@ -574,7 +584,10 @@ class ResearchState(StrictModel):
             unfinished = [i for i in items.values() if i.status != "completed"]
             if self.outcome == "complete" and (not items or unfinished):
                 raise ValueError("Full outcome requires all plan criteria complete")
-            if self.outcome == "partial" and (not unfinished or any(i.status != "blocked" or not i.gap_refs for i in unfinished)):
+            if self.effective_config.get("publication_contract_version") == 1:
+                from aika.research_publication import validate_publication_state
+                validate_publication_state(self.model_dump(mode="json"))
+            elif self.outcome == "partial" and (not unfinished or any(i.status != "blocked" or not i.gap_refs for i in unfinished)):
                 raise ValueError("Partial outcome requires blocked items with explicit gaps")
             if self.outcome is None:
                 raise ValueError("Completed task requires an outcome")
