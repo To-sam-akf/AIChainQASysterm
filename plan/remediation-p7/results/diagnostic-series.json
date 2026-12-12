@@ -1,0 +1,6 @@
+{
+  "series": "runs/p7-1796795678265072000",
+  "use": "diagnostic only; not formal timing evidence",
+  "reason": "pytest/reviewer test workloads overlapped replay; deliberately interrupted before formal re-run",
+  "preserve_all_raw_results": true
+}

@@ -1,0 +1,25 @@
+{
+  "observed_at_ns": 1797044547459566460,
+  "pipeline_status_file_stale": true,
+  "old_parent_exists": false,
+  "old_driver_exists": false,
+  "old_execution_session": "97547 missing",
+  "closed_record_count": 99,
+  "interrupted_case": "/home/sanmu/.codex/experiments/aika-p14-20261211T155718Z/formal-v2/runs/p14-1797005497239124346/100-5-B-1",
+  "missing_trace_files": [
+    "/home/sanmu/.codex/experiments/aika-p14-20261211T155718Z/formal-v2/runs/p14-1797005497239124346/100-5-B-1/server-trace.json",
+    "/home/sanmu/.codex/experiments/aika-p14-20261211T155718Z/formal-v2/runs/p14-1797005497239124346/100-5-B-1/clock.json",
+    "/home/sanmu/.codex/experiments/aika-p14-20261211T155718Z/formal-v2/runs/p14-1797005497239124346/100-5-B-1/telemetry.json",
+    "/home/sanmu/.codex/experiments/aika-p14-20261211T155718Z/formal-v2/runs/p14-1797005497239124346/100-5-B-1/health.json",
+    "/home/sanmu/.codex/experiments/aika-p14-20261211T155718Z/formal-v2/runs/p14-1797005497239124346/100-5-B-1/call-counts.json",
+    "/home/sanmu/.codex/experiments/aika-p14-20261211T155718Z/formal-v2/runs/p14-1797005497239124346/100-5-B-1/result.json",
+    "/home/sanmu/.codex/experiments/aika-p14-20261211T155718Z/formal-v2/runs/p14-1797005497239124346/100-5-B-1/adapter.json",
+    "/home/sanmu/.codex/experiments/aika-p14-20261211T155718Z/formal-v2/runs/p14-1797005497239124346/100-5-B-1/saved-prefix.txt",
+    "/home/sanmu/.codex/experiments/aika-p14-20261211T155718Z/formal-v2/runs/p14-1797005497239124346/100-5-B-1/server-guard.json"
+  ],
+  "cutoff": "unknown; not inferred from file mtime or stale elapsed clock",
+  "exclude_interrupted_from_formal_statistics": true,
+  "preserved_primary_rate": 20,
+  "rerun_entire_rate": 5,
+  "reason": "preserve within-rate contemporary paired order after unplanned interruption; all old 5/s outcomes supplemental regardless of result"
+}

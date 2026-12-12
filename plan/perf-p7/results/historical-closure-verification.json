@@ -1,0 +1,6 @@
+{
+  "cases": 30,
+  "passed": true,
+  "invariant": "all retained manifests equal seed and every referenced object verifies by SHA-256",
+  "unique_objects_per_case": 176
+}

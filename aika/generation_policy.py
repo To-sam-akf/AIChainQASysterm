@@ -32,11 +32,16 @@ class GenerationFailure(RuntimeError):
 def fail_generation(kind, *, error=None, answer='', diagnostics=None):
     # Control failures must retain their original lifecycle and budget semantics.
     if error is not None:
+        from aika.research_errors import propagate_persistence_control
+        propagate_persistence_control(error)
         from aika.research_operations import OperationBlocked
         from aika.research_runtime import ResearchPersistenceError
+        from aika.research_errors import PersistenceReadError, PersistenceWriteError
+        from aika.research_workspace import CommitUncertainError, WorkspaceError
         from aika.research_context import ContextBudgetExhausted
         from aika.task_lifecycle import require_execution_active
         require_execution_active()
-        if isinstance(error, (OperationBlocked, ResearchPersistenceError, ContextBudgetExhausted)):
+        if isinstance(error, (OperationBlocked, ResearchPersistenceError, ContextBudgetExhausted,
+                              PersistenceReadError, PersistenceWriteError, CommitUncertainError, WorkspaceError)):
             raise error
     raise GenerationFailure(kind, error=error, answer=answer, diagnostics=diagnostics) from error

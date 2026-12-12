@@ -1,0 +1,194 @@
+[
+  {
+    "run_id": "01-20-B-0",
+    "new_events": 4,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "02-20-B-0",
+    "new_events": 4,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "03-20-C-0",
+    "new_events": 10,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "04-20-C-0",
+    "new_events": 10,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "05-5-B-0",
+    "new_events": 6,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "06-5-B-0",
+    "new_events": 6,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "07-5-C-0",
+    "new_events": 12,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "08-5-C-0",
+    "new_events": 10,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "09-20-B-1",
+    "new_events": 4,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "10-20-B-1",
+    "new_events": 4,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "11-20-B-2",
+    "new_events": 4,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "12-20-B-2",
+    "new_events": 4,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "13-20-B-3",
+    "new_events": 4,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "14-20-B-3",
+    "new_events": 4,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "15-20-C-1",
+    "new_events": 10,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "16-20-C-1",
+    "new_events": 12,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "17-20-C-2",
+    "new_events": 10,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "18-20-C-2",
+    "new_events": 12,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "19-20-C-3",
+    "new_events": 10,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "20-20-C-3",
+    "new_events": 12,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "21-5-B-1",
+    "new_events": 6,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "22-5-B-1",
+    "new_events": 6,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "23-5-B-2",
+    "new_events": 6,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "24-5-B-2",
+    "new_events": 6,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "25-5-B-3",
+    "new_events": 6,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "26-5-B-3",
+    "new_events": 6,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "27-5-C-1",
+    "new_events": 10,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "28-5-C-1",
+    "new_events": 12,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "29-5-C-2",
+    "new_events": 10,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "30-5-C-2",
+    "new_events": 12,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "31-5-C-3",
+    "new_events": 10,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  },
+  {
+    "run_id": "32-5-C-3",
+    "new_events": 10,
+    "unique_event_ids": true,
+    "attempt_revision_and_only_revision_changed": true
+  }
+]

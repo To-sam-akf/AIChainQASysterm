@@ -1,0 +1,1810 @@
+[
+  {
+    "stage": "p9-formal",
+    "rate": 20,
+    "group": "B",
+    "variant": "baseline",
+    "rounds": 3,
+    "completed": 3,
+    "metrics": {
+      "production_s": {
+        "n": 3,
+        "median": 0.355870764,
+        "min": 0.355344356,
+        "max": 0.358350876
+      },
+      "drain_s": {
+        "n": 3,
+        "median": 0.82424382,
+        "min": 0.785696573,
+        "max": 0.841528328
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 1.179503099,
+        "min": 1.143939699,
+        "max": 1.197335849
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.006369147,
+        "min": 0.006359879,
+        "max": 0.007115652
+      },
+      "capture_p50_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "capture_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "projection_p50_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "projection_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "sse_conversation_wait_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "sse_conversation_held_total_s": {
+        "n": 3,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "sse_conversation_held_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "persistence_conversation_wait_total_s": {
+        "n": 3,
+        "median": 0.29246732,
+        "min": 2.0235000000000005e-05,
+        "max": 0.307325278
+      },
+      "persistence_conversation_held_total_s": {
+        "n": 3,
+        "median": 1.028770665,
+        "min": 0.9930583559999999,
+        "max": 1.039628627
+      },
+      "server_rss_max_mib": {
+        "n": 3,
+        "median": 135.54296875,
+        "min": 134.84765625,
+        "max": 137.57421875
+      },
+      "save_to_receive_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "health_errors": {
+        "n": 3,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "health_successful_latency": {
+      "n": 3,
+      "median": 0.009797587,
+      "min": 0.0056785425,
+      "max": 0.009988683
+    },
+    "health_samples": 30
+  },
+  {
+    "stage": "p9-formal",
+    "rate": 20,
+    "group": "B",
+    "variant": "candidate",
+    "rounds": 3,
+    "completed": 3,
+    "metrics": {
+      "production_s": {
+        "n": 3,
+        "median": 0.353060538,
+        "min": 0.352794736,
+        "max": 0.354924433
+      },
+      "drain_s": {
+        "n": 3,
+        "median": 0.781623684,
+        "min": 0.766147742,
+        "max": 0.794094134
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 1.134613142,
+        "min": 1.118836474,
+        "max": 1.148945708
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.008038928,
+        "min": 0.006801776,
+        "max": 0.010427012
+      },
+      "capture_p50_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "capture_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "projection_p50_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "projection_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "sse_conversation_wait_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "sse_conversation_held_total_s": {
+        "n": 3,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "sse_conversation_held_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "persistence_conversation_wait_total_s": {
+        "n": 3,
+        "median": 0.285081369,
+        "min": 0.28054088199999994,
+        "max": 0.28774579
+      },
+      "persistence_conversation_held_total_s": {
+        "n": 3,
+        "median": 0.9848017530000002,
+        "min": 0.9672756579999997,
+        "max": 0.9966226300000003
+      },
+      "server_rss_max_mib": {
+        "n": 3,
+        "median": 135.81640625,
+        "min": 135.74609375,
+        "max": 136.6328125
+      },
+      "save_to_receive_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "health_errors": {
+        "n": 3,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "health_successful_latency": {
+      "n": 3,
+      "median": 0.0076852299999999995,
+      "min": 0.007261713499999999,
+      "max": 0.012501644
+    },
+    "health_samples": 30
+  },
+  {
+    "stage": "p9-formal",
+    "rate": 20,
+    "group": "C",
+    "variant": "baseline",
+    "rounds": 3,
+    "completed": 3,
+    "metrics": {
+      "production_s": {
+        "n": 3,
+        "median": 0.350546434,
+        "min": 0.350539265,
+        "max": 0.350682224
+      },
+      "drain_s": {
+        "n": 3,
+        "median": 4.125281073,
+        "min": 4.10766583,
+        "max": 4.128627809
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 4.475762141,
+        "min": 4.458293591,
+        "max": 4.478742436
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.896646705,
+        "min": 0.88520992,
+        "max": 0.89732279
+      },
+      "capture_p50_s": {
+        "n": 3,
+        "median": 0.244895666,
+        "min": 0.23986019,
+        "max": 0.26107679
+      },
+      "capture_p95_s": {
+        "n": 3,
+        "median": 0.282759172,
+        "min": 0.279337221,
+        "max": 0.28821966
+      },
+      "projection_p50_s": {
+        "n": 3,
+        "median": 0.6416585015,
+        "min": 0.6319713605,
+        "max": 0.643528501
+      },
+      "projection_p95_s": {
+        "n": 3,
+        "median": 0.656950401,
+        "min": 0.647944363,
+        "max": 0.663022544
+      },
+      "sse_conversation_wait_p95_s": {
+        "n": 3,
+        "median": 0.213264266,
+        "min": 0.202534186,
+        "max": 0.222407723
+      },
+      "sse_conversation_held_total_s": {
+        "n": 3,
+        "median": 0.311646834,
+        "min": 0.249346726,
+        "max": 0.313588032
+      },
+      "sse_conversation_held_p95_s": {
+        "n": 3,
+        "median": 0.106087153,
+        "min": 0.073579118,
+        "max": 0.110700002
+      },
+      "persistence_conversation_wait_total_s": {
+        "n": 3,
+        "median": 0.4971132809999999,
+        "min": 0.4872046510000001,
+        "max": 0.5095662409999998
+      },
+      "persistence_conversation_held_total_s": {
+        "n": 3,
+        "median": 2.90073546,
+        "min": 2.895195578,
+        "max": 2.9135941579999995
+      },
+      "server_rss_max_mib": {
+        "n": 3,
+        "median": 143.875,
+        "min": 143.6796875,
+        "max": 144.4140625
+      },
+      "save_to_receive_p95_s": {
+        "n": 3,
+        "median": 0.703671981,
+        "min": 0.697353711,
+        "max": 0.709159485
+      },
+      "health_errors": {
+        "n": 3,
+        "median": 4,
+        "min": 4,
+        "max": 4
+      }
+    },
+    "health_successful_latency": {
+      "n": 3,
+      "median": 0.283176774,
+      "min": 0.273139238,
+      "max": 0.301211445
+    },
+    "health_samples": 27
+  },
+  {
+    "stage": "p9-formal",
+    "rate": 20,
+    "group": "C",
+    "variant": "candidate",
+    "rounds": 3,
+    "completed": 3,
+    "metrics": {
+      "production_s": {
+        "n": 3,
+        "median": 0.350567259,
+        "min": 0.350366336,
+        "max": 0.351950348
+      },
+      "drain_s": {
+        "n": 3,
+        "median": 5.057364391,
+        "min": 4.162213902,
+        "max": 5.164186433
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 5.546037125,
+        "min": 4.676709747,
+        "max": 5.582846493
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.015786132,
+        "min": 0.01471601,
+        "max": 0.027147667
+      },
+      "capture_p50_s": {
+        "n": 3,
+        "median": 0.2706327195,
+        "min": 0.241828393,
+        "max": 0.278648044
+      },
+      "capture_p95_s": {
+        "n": 3,
+        "median": 0.307024244,
+        "min": 0.302947821,
+        "max": 0.318422531
+      },
+      "projection_p50_s": {
+        "n": 3,
+        "median": 0.613262862,
+        "min": 0.610266756,
+        "max": 0.6281661805000001
+      },
+      "projection_p95_s": {
+        "n": 3,
+        "median": 0.644385046,
+        "min": 0.628922732,
+        "max": 0.652919663
+      },
+      "sse_conversation_wait_p95_s": {
+        "n": 3,
+        "median": 0.264945345,
+        "min": 0.256286602,
+        "max": 0.270010423
+      },
+      "sse_conversation_held_total_s": {
+        "n": 3,
+        "median": 0.33479343100000003,
+        "min": 0.31216078300000005,
+        "max": 0.33913756700000003
+      },
+      "sse_conversation_held_p95_s": {
+        "n": 3,
+        "median": 0.077943966,
+        "min": 0.047873045,
+        "max": 0.079912067
+      },
+      "persistence_conversation_wait_total_s": {
+        "n": 3,
+        "median": 0.6617406830000001,
+        "min": 0.5987181780000002,
+        "max": 0.6850962319999998
+      },
+      "persistence_conversation_held_total_s": {
+        "n": 3,
+        "median": 3.973537039,
+        "min": 3.5646323590000004,
+        "max": 4.381123344
+      },
+      "server_rss_max_mib": {
+        "n": 3,
+        "median": 154.109375,
+        "min": 153.30078125,
+        "max": 154.671875
+      },
+      "save_to_receive_p95_s": {
+        "n": 3,
+        "median": 0.69414019,
+        "min": 0.683785686,
+        "max": 0.705846508
+      },
+      "health_errors": {
+        "n": 3,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "health_successful_latency": {
+      "n": 3,
+      "median": 0.0105149805,
+      "min": 0.006801873,
+      "max": 0.010726783
+    },
+    "health_samples": 141
+  },
+  {
+    "stage": "p9-formal",
+    "rate": 5,
+    "group": "B",
+    "variant": "baseline",
+    "rounds": 3,
+    "completed": 3,
+    "metrics": {
+      "production_s": {
+        "n": 3,
+        "median": 1.409961991,
+        "min": 1.406585084,
+        "max": 1.41208135
+      },
+      "drain_s": {
+        "n": 3,
+        "median": 0.494354514,
+        "min": 0.494313427,
+        "max": 0.498561209
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 1.905014602,
+        "min": 1.904211748,
+        "max": 1.906378237
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.017269958,
+        "min": 0.010903071,
+        "max": 0.017610109
+      },
+      "capture_p50_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "capture_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "projection_p50_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "projection_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "sse_conversation_wait_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "sse_conversation_held_total_s": {
+        "n": 3,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "sse_conversation_held_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "persistence_conversation_wait_total_s": {
+        "n": 3,
+        "median": 0.039000238000000007,
+        "min": 0.031693002,
+        "max": 0.040684687
+      },
+      "persistence_conversation_held_total_s": {
+        "n": 3,
+        "median": 1.346280987,
+        "min": 1.3458713149999997,
+        "max": 1.3522929460000002
+      },
+      "server_rss_max_mib": {
+        "n": 3,
+        "median": 132.62890625,
+        "min": 131.796875,
+        "max": 132.66796875
+      },
+      "save_to_receive_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "health_errors": {
+        "n": 3,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "health_successful_latency": {
+      "n": 3,
+      "median": 0.004878303,
+      "min": 0.003265939,
+      "max": 0.006548243
+    },
+    "health_samples": 52
+  },
+  {
+    "stage": "p9-formal",
+    "rate": 5,
+    "group": "B",
+    "variant": "candidate",
+    "rounds": 3,
+    "completed": 3,
+    "metrics": {
+      "production_s": {
+        "n": 3,
+        "median": 1.405329923,
+        "min": 1.404071715,
+        "max": 1.407509747
+      },
+      "drain_s": {
+        "n": 3,
+        "median": 0.496487741,
+        "min": 0.495323196,
+        "max": 0.499867565
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 1.902763855,
+        "min": 1.90047494,
+        "max": 1.905093375
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.0133762,
+        "min": 0.011705834,
+        "max": 0.016631258
+      },
+      "capture_p50_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "capture_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "projection_p50_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "projection_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "sse_conversation_wait_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "sse_conversation_held_total_s": {
+        "n": 3,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "sse_conversation_held_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "persistence_conversation_wait_total_s": {
+        "n": 3,
+        "median": 0.03451035300000001,
+        "min": 0.034440455999999994,
+        "max": 0.038041408000000006
+      },
+      "persistence_conversation_held_total_s": {
+        "n": 3,
+        "median": 1.3377531529999998,
+        "min": 1.3359586700000001,
+        "max": 1.3447585279999998
+      },
+      "server_rss_max_mib": {
+        "n": 3,
+        "median": 132.5703125,
+        "min": 131.64453125,
+        "max": 132.69921875
+      },
+      "save_to_receive_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "health_errors": {
+        "n": 3,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "health_successful_latency": {
+      "n": 3,
+      "median": 0.004363243,
+      "min": 0.0023435695,
+      "max": 0.00465448
+    },
+    "health_samples": 52
+  },
+  {
+    "stage": "p9-formal",
+    "rate": 5,
+    "group": "C",
+    "variant": "baseline",
+    "rounds": 3,
+    "completed": 3,
+    "metrics": {
+      "production_s": {
+        "n": 3,
+        "median": 1.405411875,
+        "min": 1.405382567,
+        "max": 1.405464215
+      },
+      "drain_s": {
+        "n": 3,
+        "median": 3.112680134,
+        "min": 3.029252799,
+        "max": 4.029025561
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 4.517963263,
+        "min": 4.434566384,
+        "max": 5.434314939
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.901101798,
+        "min": 0.878196421,
+        "max": 0.912207139
+      },
+      "capture_p50_s": {
+        "n": 3,
+        "median": 0.247800817,
+        "min": 0.245771426,
+        "max": 0.255002881
+      },
+      "capture_p95_s": {
+        "n": 3,
+        "median": 0.255828215,
+        "min": 0.250297194,
+        "max": 0.281167117
+      },
+      "projection_p50_s": {
+        "n": 3,
+        "median": 0.63498379,
+        "min": 0.6289936875,
+        "max": 0.6415366069999999
+      },
+      "projection_p95_s": {
+        "n": 3,
+        "median": 0.655772285,
+        "min": 0.64215988,
+        "max": 0.665347994
+      },
+      "sse_conversation_wait_p95_s": {
+        "n": 3,
+        "median": 0.20642856,
+        "min": 0.199235899,
+        "max": 0.22952864
+      },
+      "sse_conversation_held_total_s": {
+        "n": 3,
+        "median": 0.287329049,
+        "min": 0.245451957,
+        "max": 0.31703682299999997
+      },
+      "sse_conversation_held_p95_s": {
+        "n": 3,
+        "median": 0.103441225,
+        "min": 0.071602213,
+        "max": 0.115560733
+      },
+      "persistence_conversation_wait_total_s": {
+        "n": 3,
+        "median": 0.42177579499999995,
+        "min": 0.4203346589999999,
+        "max": 0.42698317699999994
+      },
+      "persistence_conversation_held_total_s": {
+        "n": 3,
+        "median": 2.955336951,
+        "min": 2.9045735099999996,
+        "max": 3.555039377999999
+      },
+      "server_rss_max_mib": {
+        "n": 3,
+        "median": 143.21875,
+        "min": 142.46875,
+        "max": 144.5078125
+      },
+      "save_to_receive_p95_s": {
+        "n": 3,
+        "median": 0.706133175,
+        "min": 0.691611444,
+        "max": 0.714511516
+      },
+      "health_errors": {
+        "n": 3,
+        "median": 4,
+        "min": 4,
+        "max": 5
+      }
+    },
+    "health_successful_latency": {
+      "n": 3,
+      "median": 0.288384851,
+      "min": 0.274932634,
+      "max": 0.288807772
+    },
+    "health_samples": 29
+  },
+  {
+    "stage": "p9-formal",
+    "rate": 5,
+    "group": "C",
+    "variant": "candidate",
+    "rounds": 3,
+    "completed": 3,
+    "metrics": {
+      "production_s": {
+        "n": 3,
+        "median": 1.402617282,
+        "min": 1.40210091,
+        "max": 1.40438994
+      },
+      "drain_s": {
+        "n": 3,
+        "median": 4.124461914,
+        "min": 4.105766791,
+        "max": 5.081588211
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 5.739317315,
+        "min": 5.693162681,
+        "max": 6.622082067
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.021803938,
+        "min": 0.014275404,
+        "max": 0.03114089
+      },
+      "capture_p50_s": {
+        "n": 3,
+        "median": 0.269277952,
+        "min": 0.236732274,
+        "max": 0.272123423
+      },
+      "capture_p95_s": {
+        "n": 3,
+        "median": 0.308226171,
+        "min": 0.293131136,
+        "max": 0.314400003
+      },
+      "projection_p50_s": {
+        "n": 3,
+        "median": 0.618144256,
+        "min": 0.6072294085000001,
+        "max": 0.636216973
+      },
+      "projection_p95_s": {
+        "n": 3,
+        "median": 0.644402945,
+        "min": 0.638427782,
+        "max": 0.692769568
+      },
+      "sse_conversation_wait_p95_s": {
+        "n": 3,
+        "median": 0.255265502,
+        "min": 0.239723382,
+        "max": 0.269481646
+      },
+      "sse_conversation_held_total_s": {
+        "n": 3,
+        "median": 0.352667823,
+        "min": 0.346067157,
+        "max": 0.47641172000000004
+      },
+      "sse_conversation_held_p95_s": {
+        "n": 3,
+        "median": 0.075534983,
+        "min": 0.074127429,
+        "max": 0.111502218
+      },
+      "persistence_conversation_wait_total_s": {
+        "n": 3,
+        "median": 0.636346549,
+        "min": 0.6008537289999999,
+        "max": 0.722083862
+      },
+      "persistence_conversation_held_total_s": {
+        "n": 3,
+        "median": 4.250591339,
+        "min": 4.045860407000001,
+        "max": 4.897780412999999
+      },
+      "server_rss_max_mib": {
+        "n": 3,
+        "median": 155.59765625,
+        "min": 154.14453125,
+        "max": 155.7265625
+      },
+      "save_to_receive_p95_s": {
+        "n": 3,
+        "median": 0.705116285,
+        "min": 0.696567717,
+        "max": 0.745634271
+      },
+      "health_errors": {
+        "n": 3,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "health_successful_latency": {
+      "n": 3,
+      "median": 0.008794054,
+      "min": 0.0078448915,
+      "max": 0.0115747855
+    },
+    "health_samples": 159
+  },
+  {
+    "stage": "p10-formal",
+    "rate": 20,
+    "group": "B",
+    "variant": "baseline",
+    "rounds": 3,
+    "completed": 3,
+    "metrics": {
+      "production_s": {
+        "n": 3,
+        "median": 0.352597009,
+        "min": 0.352175988,
+        "max": 0.355492842
+      },
+      "drain_s": {
+        "n": 3,
+        "median": 0.783641852,
+        "min": 0.774834313,
+        "max": 0.863097142
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 1.136173437,
+        "min": 1.130261068,
+        "max": 1.215138407
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.00677623,
+        "min": 0.006022109,
+        "max": 0.009751544
+      },
+      "capture_p50_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "capture_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "projection_p50_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "projection_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "sse_conversation_wait_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "sse_conversation_held_total_s": {
+        "n": 3,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "sse_conversation_held_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "persistence_conversation_wait_total_s": {
+        "n": 3,
+        "median": 0.283716271,
+        "min": 1.9409000000000003e-05,
+        "max": 0.286509357
+      },
+      "persistence_conversation_held_total_s": {
+        "n": 3,
+        "median": 0.983836455,
+        "min": 0.98063687,
+        "max": 1.0623081840000002
+      },
+      "server_rss_max_mib": {
+        "n": 3,
+        "median": 135.7265625,
+        "min": 135.6875,
+        "max": 139.1875
+      },
+      "save_to_receive_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "health_errors": {
+        "n": 3,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "health_successful_latency": {
+      "n": 3,
+      "median": 0.009810368,
+      "min": 0.0075251595,
+      "max": 0.0101349295
+    },
+    "health_samples": 31
+  },
+  {
+    "stage": "p10-formal",
+    "rate": 20,
+    "group": "B",
+    "variant": "candidate",
+    "rounds": 3,
+    "completed": 3,
+    "metrics": {
+      "production_s": {
+        "n": 3,
+        "median": 0.354166176,
+        "min": 0.350596567,
+        "max": 0.356181738
+      },
+      "drain_s": {
+        "n": 3,
+        "median": 0.780357381,
+        "min": 0.766245468,
+        "max": 0.792593299
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 1.130823542,
+        "min": 1.120351949,
+        "max": 1.148709872
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.006874056,
+        "min": 0.00605831,
+        "max": 0.008477402
+      },
+      "capture_p50_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "capture_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "projection_p50_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "projection_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "sse_conversation_wait_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "sse_conversation_held_total_s": {
+        "n": 3,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "sse_conversation_held_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "persistence_conversation_wait_total_s": {
+        "n": 3,
+        "median": 0.283951599,
+        "min": 0.019902813999999998,
+        "max": 0.293509751
+      },
+      "persistence_conversation_held_total_s": {
+        "n": 3,
+        "median": 0.9829507759999999,
+        "min": 0.971487228,
+        "max": 0.9972466500000001
+      },
+      "server_rss_max_mib": {
+        "n": 3,
+        "median": 136.4609375,
+        "min": 135.56640625,
+        "max": 139.5625
+      },
+      "save_to_receive_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "health_errors": {
+        "n": 3,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "health_successful_latency": {
+      "n": 3,
+      "median": 0.01132179,
+      "min": 0.0101556335,
+      "max": 0.011565388
+    },
+    "health_samples": 29
+  },
+  {
+    "stage": "p10-formal",
+    "rate": 20,
+    "group": "C",
+    "variant": "baseline",
+    "rounds": 3,
+    "completed": 3,
+    "metrics": {
+      "production_s": {
+        "n": 3,
+        "median": 0.350965536,
+        "min": 0.350639592,
+        "max": 0.355251247
+      },
+      "drain_s": {
+        "n": 3,
+        "median": 6.084166833,
+        "min": 5.088058057,
+        "max": 6.090738864
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 6.435081968,
+        "min": 5.523929537,
+        "max": 6.559909822
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.016519112,
+        "min": 0.016047887,
+        "max": 0.021974215
+      },
+      "capture_p50_s": {
+        "n": 3,
+        "median": 0.246998754,
+        "min": 0.234172828,
+        "max": 0.259458135
+      },
+      "capture_p95_s": {
+        "n": 3,
+        "median": 0.285850604,
+        "min": 0.284597728,
+        "max": 0.296170722
+      },
+      "projection_p50_s": {
+        "n": 3,
+        "median": 0.6088458545,
+        "min": 0.5999449185,
+        "max": 0.617266094
+      },
+      "projection_p95_s": {
+        "n": 3,
+        "median": 0.624159962,
+        "min": 0.611210808,
+        "max": 0.629218071
+      },
+      "sse_conversation_wait_p95_s": {
+        "n": 3,
+        "median": 0.238710869,
+        "min": 0.23729739,
+        "max": 0.254845813
+      },
+      "sse_conversation_held_total_s": {
+        "n": 3,
+        "median": 0.43519773900000003,
+        "min": 0.314269948,
+        "max": 0.45175629000000006
+      },
+      "sse_conversation_held_p95_s": {
+        "n": 3,
+        "median": 0.064696082,
+        "min": 0.047858543,
+        "max": 0.095245099
+      },
+      "persistence_conversation_wait_total_s": {
+        "n": 3,
+        "median": 0.6609947080000002,
+        "min": 0.60821121,
+        "max": 0.7137362730000002
+      },
+      "persistence_conversation_held_total_s": {
+        "n": 3,
+        "median": 4.706203007999999,
+        "min": 3.988273859,
+        "max": 4.799650231
+      },
+      "server_rss_max_mib": {
+        "n": 3,
+        "median": 156.20703125,
+        "min": 155.8515625,
+        "max": 156.56640625
+      },
+      "save_to_receive_p95_s": {
+        "n": 3,
+        "median": 0.677095624,
+        "min": 0.668958103,
+        "max": 0.692777866
+      },
+      "health_errors": {
+        "n": 3,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "health_successful_latency": {
+      "n": 3,
+      "median": 0.009620675,
+      "min": 0.006956136,
+      "max": 0.011889889
+    },
+    "health_samples": 163
+  },
+  {
+    "stage": "p10-formal",
+    "rate": 20,
+    "group": "C",
+    "variant": "candidate",
+    "rounds": 3,
+    "completed": 3,
+    "metrics": {
+      "production_s": {
+        "n": 3,
+        "median": 0.350398792,
+        "min": 0.35018933,
+        "max": 0.350550409
+      },
+      "drain_s": {
+        "n": 3,
+        "median": 1.713263658,
+        "min": 1.582648581,
+        "max": 1.779557139
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 2.063397423,
+        "min": 1.932943909,
+        "max": 2.130068787
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.019283011,
+        "min": 0.016445868,
+        "max": 0.020767827
+      },
+      "capture_p50_s": {
+        "n": 3,
+        "median": 0.481050807,
+        "min": 0.274769327,
+        "max": 0.498869463
+      },
+      "capture_p95_s": {
+        "n": 3,
+        "median": 0.579983917,
+        "min": 0.573751112,
+        "max": 0.581982869
+      },
+      "projection_p50_s": {
+        "n": 3,
+        "median": 0.06965229849999999,
+        "min": 0.068772235,
+        "max": 0.086335138
+      },
+      "projection_p95_s": {
+        "n": 3,
+        "median": 0.070310363,
+        "min": 0.068941938,
+        "max": 0.087309043
+      },
+      "sse_conversation_wait_p95_s": {
+        "n": 3,
+        "median": 0.206569187,
+        "min": 0.198939958,
+        "max": 0.279227743
+      },
+      "sse_conversation_held_total_s": {
+        "n": 3,
+        "median": 0.055081981999999995,
+        "min": 0.049253392,
+        "max": 0.06820701600000001
+      },
+      "sse_conversation_held_p95_s": {
+        "n": 3,
+        "median": 0.017883525,
+        "min": 0.017680756,
+        "max": 0.020006757
+      },
+      "persistence_conversation_wait_total_s": {
+        "n": 3,
+        "median": 0.3208202619999999,
+        "min": 0.30688603699999994,
+        "max": 0.3391687400000001
+      },
+      "persistence_conversation_held_total_s": {
+        "n": 3,
+        "median": 1.515167719,
+        "min": 1.377419285,
+        "max": 1.56302874
+      },
+      "server_rss_max_mib": {
+        "n": 3,
+        "median": 153.40625,
+        "min": 152.40625,
+        "max": 154.51953125
+      },
+      "save_to_receive_p95_s": {
+        "n": 3,
+        "median": 0.472853239,
+        "min": 0.456720346,
+        "max": 0.487274739
+      },
+      "health_errors": {
+        "n": 3,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "health_successful_latency": {
+      "n": 3,
+      "median": 0.006540579,
+      "min": 0.003349881,
+      "max": 0.007396244999999999
+    },
+    "health_samples": 57
+  },
+  {
+    "stage": "p10-formal",
+    "rate": 5,
+    "group": "B",
+    "variant": "baseline",
+    "rounds": 3,
+    "completed": 3,
+    "metrics": {
+      "production_s": {
+        "n": 3,
+        "median": 1.400252196,
+        "min": 1.400232475,
+        "max": 1.401179714
+      },
+      "drain_s": {
+        "n": 3,
+        "median": 0.49168685,
+        "min": 0.480216897,
+        "max": 0.500446163
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 1.892771201,
+        "min": 1.880404535,
+        "max": 1.900417957
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.015050446,
+        "min": 0.00967202,
+        "max": 0.015954402
+      },
+      "capture_p50_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "capture_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "projection_p50_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "projection_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "sse_conversation_wait_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "sse_conversation_held_total_s": {
+        "n": 3,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "sse_conversation_held_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "persistence_conversation_wait_total_s": {
+        "n": 3,
+        "median": 0.03203362100000001,
+        "min": 0.030800651000000002,
+        "max": 0.036163752
+      },
+      "persistence_conversation_held_total_s": {
+        "n": 3,
+        "median": 1.3259395719999998,
+        "min": 1.3213073700000002,
+        "max": 1.3440777300000002
+      },
+      "server_rss_max_mib": {
+        "n": 3,
+        "median": 131.625,
+        "min": 131.01953125,
+        "max": 132.6171875
+      },
+      "save_to_receive_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "health_errors": {
+        "n": 3,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "health_successful_latency": {
+      "n": 3,
+      "median": 0.00493461,
+      "min": 0.004658539,
+      "max": 0.005870344
+    },
+    "health_samples": 51
+  },
+  {
+    "stage": "p10-formal",
+    "rate": 5,
+    "group": "B",
+    "variant": "candidate",
+    "rounds": 3,
+    "completed": 3,
+    "metrics": {
+      "production_s": {
+        "n": 3,
+        "median": 1.400376234,
+        "min": 1.400153535,
+        "max": 1.411061363
+      },
+      "drain_s": {
+        "n": 3,
+        "median": 0.494602831,
+        "min": 0.485650224,
+        "max": 0.501827738
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 1.902065465,
+        "min": 1.885722536,
+        "max": 1.905600416
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.01451414,
+        "min": 0.013139646,
+        "max": 0.02098375
+      },
+      "capture_p50_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "capture_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "projection_p50_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "projection_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "sse_conversation_wait_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "sse_conversation_held_total_s": {
+        "n": 3,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "sse_conversation_held_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "persistence_conversation_wait_total_s": {
+        "n": 3,
+        "median": 0.037436476,
+        "min": 0.029930175999999996,
+        "max": 0.046136869
+      },
+      "persistence_conversation_held_total_s": {
+        "n": 3,
+        "median": 1.3343497519999998,
+        "min": 1.3186383789999998,
+        "max": 1.350390642
+      },
+      "server_rss_max_mib": {
+        "n": 3,
+        "median": 132.5,
+        "min": 130.78515625,
+        "max": 133.55859375
+      },
+      "save_to_receive_p95_s": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "health_errors": {
+        "n": 3,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "health_successful_latency": {
+      "n": 3,
+      "median": 0.004761452,
+      "min": 0.004325808,
+      "max": 0.00667533
+    },
+    "health_samples": 51
+  },
+  {
+    "stage": "p10-formal",
+    "rate": 5,
+    "group": "C",
+    "variant": "baseline",
+    "rounds": 3,
+    "completed": 3,
+    "metrics": {
+      "production_s": {
+        "n": 3,
+        "median": 1.405707613,
+        "min": 1.400271344,
+        "max": 1.41444968
+      },
+      "drain_s": {
+        "n": 3,
+        "median": 4.130300919,
+        "min": 3.971402282,
+        "max": 5.047582263
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 5.650638622,
+        "min": 5.385791685,
+        "max": 6.453229496
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.023200068,
+        "min": 0.016713944,
+        "max": 0.024538341
+      },
+      "capture_p50_s": {
+        "n": 3,
+        "median": 0.259292649,
+        "min": 0.2397187525,
+        "max": 0.268548222
+      },
+      "capture_p95_s": {
+        "n": 3,
+        "median": 0.284789231,
+        "min": 0.270907791,
+        "max": 0.299780766
+      },
+      "projection_p50_s": {
+        "n": 3,
+        "median": 0.605443793,
+        "min": 0.604482466,
+        "max": 0.611733343
+      },
+      "projection_p95_s": {
+        "n": 3,
+        "median": 0.660810614,
+        "min": 0.641967929,
+        "max": 0.664689857
+      },
+      "sse_conversation_wait_p95_s": {
+        "n": 3,
+        "median": 0.239049464,
+        "min": 0.227139829,
+        "max": 0.253151186
+      },
+      "sse_conversation_held_total_s": {
+        "n": 3,
+        "median": 0.317829422,
+        "min": 0.29406713700000003,
+        "max": 0.4582786569999999
+      },
+      "sse_conversation_held_p95_s": {
+        "n": 3,
+        "median": 0.075269929,
+        "min": 0.049174246,
+        "max": 0.115915784
+      },
+      "persistence_conversation_wait_total_s": {
+        "n": 3,
+        "median": 0.5998688520000001,
+        "min": 0.459775244,
+        "max": 0.641981066
+      },
+      "persistence_conversation_held_total_s": {
+        "n": 3,
+        "median": 4.001334184,
+        "min": 3.890210238,
+        "max": 4.790007072000002
+      },
+      "server_rss_max_mib": {
+        "n": 3,
+        "median": 155.56640625,
+        "min": 154.07421875,
+        "max": 156.42578125
+      },
+      "save_to_receive_p95_s": {
+        "n": 3,
+        "median": 0.708709571,
+        "min": 0.689624093,
+        "max": 0.712803536
+      },
+      "health_errors": {
+        "n": 3,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "health_successful_latency": {
+      "n": 3,
+      "median": 0.011539247,
+      "min": 0.008833333,
+      "max": 0.0124639015
+    },
+    "health_samples": 154
+  },
+  {
+    "stage": "p10-formal",
+    "rate": 5,
+    "group": "C",
+    "variant": "candidate",
+    "rounds": 3,
+    "completed": 3,
+    "metrics": {
+      "production_s": {
+        "n": 3,
+        "median": 1.402687017,
+        "min": 1.400248854,
+        "max": 1.405318201
+      },
+      "drain_s": {
+        "n": 3,
+        "median": 0.656743741,
+        "min": 0.64247361,
+        "max": 0.671808738
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 2.071998504,
+        "min": 2.059366073,
+        "max": 2.082958732
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.013954408,
+        "min": 0.011378857,
+        "max": 0.015323312
+      },
+      "capture_p50_s": {
+        "n": 3,
+        "median": 0.2557147215,
+        "min": 0.2503964795,
+        "max": 0.263806466
+      },
+      "capture_p95_s": {
+        "n": 3,
+        "median": 0.427229194,
+        "min": 0.412255898,
+        "max": 0.462089342
+      },
+      "projection_p50_s": {
+        "n": 3,
+        "median": 0.067645783,
+        "min": 0.067187387,
+        "max": 0.07483636799999999
+      },
+      "projection_p95_s": {
+        "n": 3,
+        "median": 0.069056331,
+        "min": 0.068995421,
+        "max": 0.083160844
+      },
+      "sse_conversation_wait_p95_s": {
+        "n": 3,
+        "median": 0.174570648,
+        "min": 0.159530259,
+        "max": 0.268828462
+      },
+      "sse_conversation_held_total_s": {
+        "n": 3,
+        "median": 0.094492724,
+        "min": 0.079463576,
+        "max": 0.097247212
+      },
+      "sse_conversation_held_p95_s": {
+        "n": 3,
+        "median": 0.047771653,
+        "min": 0.016557686,
+        "max": 0.049307677
+      },
+      "persistence_conversation_wait_total_s": {
+        "n": 3,
+        "median": 0.081886617,
+        "min": 0.07953651599999999,
+        "max": 0.127602956
+      },
+      "persistence_conversation_held_total_s": {
+        "n": 3,
+        "median": 1.518211569,
+        "min": 1.4622354360000003,
+        "max": 1.6316230800000004
+      },
+      "server_rss_max_mib": {
+        "n": 3,
+        "median": 152.71875,
+        "min": 149.08984375,
+        "max": 155.58203125
+      },
+      "save_to_receive_p95_s": {
+        "n": 3,
+        "median": 0.354077982,
+        "min": 0.262995478,
+        "max": 0.365470667
+      },
+      "health_errors": {
+        "n": 3,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "health_successful_latency": {
+      "n": 3,
+      "median": 0.007198442,
+      "min": 0.004960094,
+      "max": 0.008109725
+    },
+    "health_samples": 57
+  }
+]

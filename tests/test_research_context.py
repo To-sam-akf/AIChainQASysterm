@@ -6,7 +6,8 @@ from aika.professional_qa import EvidenceCard, assign_citation_ids
 from aika.agents.centralized import CentralLLMBudget
 from aika.research_checkpoint import ResearchUpdates, merge_updates
 from aika.research_context import (ContextBudget, ContextBudgetExhausted, build_research_context,
-                                   ModelTokenCounter, check_summary, check_summary_references, evidence_record, evidence_uid)
+                                   ModelTokenCounter, check_summary, check_summary_references, estimate_tokens,
+                                   evidence_record, evidence_uid)
 from tests.support.workspace import current, query_store
 
 
@@ -217,7 +218,7 @@ def test_source_metadata_distinguishes_title_url_and_known_version():
 def test_context_drops_whole_low_relevance_evidence_without_cutting_markers():
     manifest = {str(i): {"plan_item_id": "B", "type": "evidence"} for i in range(3)}
     values = {str(i): {"evidence": "2025年100万元 [E1] 来源:定位 " + "长"*120, "score": i} for i in range(3)}
-    result = build_research_context(["B"], manifest, ContextBudget(1700,100,100,100), goal="B", read=values.__getitem__, source_status=lambda _: "valid")
+    result = build_research_context(["B"], manifest, ContextBudget(800,100,100,100), goal="B", read=values.__getitem__, source_status=lambda _: "valid")
     assert result["diagnostics"]["omitted_artifact_ids"]
     assert all(obj["content"]["evidence"].startswith("2025年100万元 [E1] 来源:定位") for obj in result["context"]["artifacts"])
 
@@ -229,11 +230,11 @@ def test_tokenizer_binding_and_unavailability_are_explicit():
     assert all(matched(sample) == len(sample) for sample in samples)
     unmatched = matched.for_model("another-model")
     assert unmatched.kind == "estimated"
-    assert all(unmatched(sample) == len(sample.encode("utf-8")) for sample in samples)
+    assert all(unmatched(sample) == estimate_tokens(sample) for sample in samples)
     def unavailable(text):
         raise LookupError("tokenizer unavailable")
     counter = ModelTokenCounter("test-model", tokenizer_model_id="test-model", encode=unavailable)
-    assert counter(samples[0]) == len(samples[0].encode("utf-8")) and counter.kind == "estimated"
+    assert counter(samples[0]) == estimate_tokens(samples[0]) and counter.kind == "estimated"
     counter = ModelTokenCounter("test-model", tokenizer_model_id="test-model", encode=unavailable)
     result = build_research_context([], {}, ContextBudget(1000,100,100,100), goal="中文", read=lambda _:None,
                                     source_status=lambda _:"valid", count=counter, count_kind="exact")
@@ -248,3 +249,26 @@ def test_corrupt_registry_remains_readable_in_markdown_export():
     turn["research"]["manifest"] = {"broken": {"evidence_uid": []}}
     markdown = conversation_markdown({"id": "conversation", "turns": [turn]})
     assert "checkpoint_invalid" in markdown and "引用登记含损坏" in markdown
+
+def test_estimate_tokens_is_calibrated_and_still_conservative():
+    chinese = "英维克是业内领先的精密温控节能解决方案提供商。" * 10
+    ascii_text = "FY2025 revenue 100.5 million CNY, see section 3." * 10
+    assert estimate_tokens("") == 0
+    assert estimate_tokens("a") == 1
+    # A byte is no longer treated as a token, so text must be cheaper than its
+    # UTF-8 size, while staying above the observed provider ratio (>=2.4 B/t).
+    assert estimate_tokens(chinese) < len(chinese.encode("utf-8"))
+    assert estimate_tokens(ascii_text) < len(ascii_text.encode("utf-8"))
+    assert estimate_tokens(chinese) >= int(len(chinese) * 0.6)
+    assert estimate_tokens(ascii_text) >= int(len(ascii_text) * 0.2)
+
+
+def test_default_window_holds_the_heaviest_recorded_request():
+    # P12 real acceptance measured a 55302-unit summary request that the old
+    # byte counter rejected against its 25600 ceiling. The calibrated token
+    # budget must hold the same envelope with real headroom.
+    request = "x" * 55302
+    budget = ContextBudget(65536, 4096, 1024, 4096)
+    assert budget.available == 56320
+    assert estimate_tokens(request) == 25138
+    assert estimate_tokens(request) <= budget.available * 0.5

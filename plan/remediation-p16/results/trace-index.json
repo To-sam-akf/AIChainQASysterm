@@ -1,0 +1,144 @@
+{
+  "files": {
+    "summary-v2.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/summary-v2.json",
+      "sha256": "de6a6825e358e93274d28e3f43ad550262de10eadcf72aff33e1e07103fcc492"
+    },
+    "verify.log": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/verify.log",
+      "sha256": "e517828fbb41b7f53675d54cb78fe76a89d9977498fbb001a2abb1f9ec89e0cb"
+    },
+    "verify-v3.log": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/verify-v3.log",
+      "sha256": "fdeb6fec85ab3c5ab5aeaef1f449a789df02b07dcd2ce9a65af045bd0edb852d"
+    },
+    "D-web.log": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/D-web.log",
+      "sha256": "78eec28635d70dea7076ac6d42714faa279c4864f41af584cf72cf7dd231e033"
+    },
+    "physical-calls.jsonl": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/physical-calls.jsonl",
+      "sha256": "ac7869ca3d1e26d4a967b592b4e820f93ab0ac5aec60998254919d9d1eb88ae9"
+    },
+    "config.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/config.json",
+      "sha256": "293cb0f4da55e653c3c69dd039948ecb9feb2ee4c1db31b2e02b69fccd708321"
+    },
+    "D-server.log": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/D-server.log",
+      "sha256": "c0458bb1fad567a17d51efb86944aa01a4dc87389629fc9536cd1968d89fce3d"
+    },
+    "verification.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/verification.json",
+      "sha256": "2aa4ee30f7e7801561d80c658ad902de4557cc554f05ac5f3a3202de4e676768"
+    },
+    "C-web.log": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/C-web.log",
+      "sha256": "1892288319bc8ce4ddaed15d3bc6ac29dd0083e3a82676b63da92d2e1c42245c"
+    },
+    "summary.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/summary.json",
+      "sha256": "31d06e17310e7d78aeafffe2ab2051ff4f09a5ff7e149ae1efa2e6ece1f27151"
+    },
+    "drive.log": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/drive.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verify-v2.log": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/verify-v2.log",
+      "sha256": "81e0cb73e24f04e80097d468234b04ffebf1b09fb1856003901793483d99ffbf"
+    },
+    "source-pins.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/source-pins.json",
+      "sha256": "2b1a17e0831901a5498129a23ff9fa123e0b426524817dfa11a8506883fed0e8"
+    },
+    "data-pins.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/data-pins.json",
+      "sha256": "0d7a0ad2470e0fbb6bc87856ae022275119372aabead5b007c5b968db21f3ae2"
+    },
+    "C-server.log": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/C-server.log",
+      "sha256": "c0458bb1fad567a17d51efb86944aa01a4dc87389629fc9536cd1968d89fce3d"
+    },
+    "C/browser.png": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/C/browser.png",
+      "sha256": "6ae7b4cc90446e8900593f031a8bf1b669141a0ae864cf593d08aa75e51bd2e9"
+    },
+    "C/identity.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/C/identity.json",
+      "sha256": "54cd1b9c848a6113b511e4904678ed392d670def5396a2100f7d0db84e0a4926"
+    },
+    "C/process-exit.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/C/process-exit.json",
+      "sha256": "ade7d4ec00814e5bb7faec1e2d0bbcef95da96d56bd0168c994a3da136c5bba3"
+    },
+    "C/trace.jsonl": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/C/trace.jsonl",
+      "sha256": "fba66110cde6573e37969977f517f80ae0404994774fa57f0235fbfcacd176c2"
+    },
+    "C/browser.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/C/browser.json",
+      "sha256": "f8ba7cd12f3ea7352bb91fd138c57f233ee903a8e8a0680fd9fefad0a82dd9e7"
+    },
+    "C/terminal.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/C/terminal.json",
+      "sha256": "be374b6a704f489ec0667b7364b603e2bf52886d11c98e389ab1cc988194c0de"
+    },
+    "C/clock.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/C/clock.json",
+      "sha256": "f76dfed7ee2d00900c5f1c72944b8f9e21d88ec0f2ce3e9cec20a39301c259fa"
+    },
+    "C/http.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/C/http.json",
+      "sha256": "f99570a9bff20f3afbeb0ee802ebc6555156a4940d335c1a7e096b235a818baa"
+    },
+    "D/browser.png": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/D/browser.png",
+      "sha256": "6ae7b4cc90446e8900593f031a8bf1b669141a0ae864cf593d08aa75e51bd2e9"
+    },
+    "D/identity.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/D/identity.json",
+      "sha256": "647dff12e0453d7e0f0b4e2e2096e0ff568c2cde7afbb946fa4f80c4a6bc29dd"
+    },
+    "D/process-exit.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/D/process-exit.json",
+      "sha256": "ade7d4ec00814e5bb7faec1e2d0bbcef95da96d56bd0168c994a3da136c5bba3"
+    },
+    "D/trace.jsonl": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/D/trace.jsonl",
+      "sha256": "2ed252113f1e32f1b87ffd84763db33f92d130b615b2eee472fe295ed19c3446"
+    },
+    "D/browser.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/D/browser.json",
+      "sha256": "1d61cbda020c523dcfd011f9999e3af7d8fee53842be997c72c8143d8ee36906"
+    },
+    "D/terminal.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/D/terminal.json",
+      "sha256": "00be648089d8e4f4c184910633974290aaf6cbbbe29700272022b6f8c84d0d54"
+    },
+    "D/clock.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/D/clock.json",
+      "sha256": "7dd8b37e331dfc675851e82bb06fc6fa678d39b9a7c8ca604a4899417dfd1d33"
+    },
+    "D/http.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v2/D/http.json",
+      "sha256": "50586537c8154fe48789bd3f3f535740bc041bebf6d0def07b850630e45672bf"
+    }
+  },
+  "raw_body_publication": "private experiment root only",
+  "failures": [
+    "epoch1 local readiness timeout, no provider reservation",
+    "C and D output truncation at 1024 token limit",
+    "verify v1 React module export mismatch",
+    "verify v2 nested event-loop mismatch"
+  ],
+  "known_missing": [
+    "successful full report timing",
+    "provider billed currency amount",
+    "sample-server thread count at shutdown",
+    "real embedding",
+    "remote proxy comparison",
+    "dynamic source invalidation",
+    "real model resume execution"
+  ]
+}

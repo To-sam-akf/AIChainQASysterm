@@ -1,0 +1,16 @@
+{
+  "label": "离线复现当前代码缺陷；非历史现场堆栈",
+  "exception": "ResearchPersistenceError",
+  "message": "研究成果保存失败，已停止后续执行",
+  "comparison_outcome": "partial",
+  "unfinished_items": [],
+  "report_chars": 4636,
+  "report_sha256": "e70c8c04df2ba5840bd7c025d7e1ccd6a0b514cb723077f5ee036374b8cf73b0",
+  "conversation_unchanged": true,
+  "guard": {},
+  "original_objects_unchanged": true,
+  "new_unreferenced_objects": [
+    "workspaces/20261206_214823_2e0570e8/15f90aad211b4fb4a992420609b66e4f/objects/6811a238c81a15cd69b5a996e7e51e1a6ca2be6880d077174e2b02db76dfe04e.json",
+    "workspaces/20261206_214823_2e0570e8/15f90aad211b4fb4a992420609b66e4f/objects/e32790ee9ba02fd18b457077a5f1902c3f513d5d405b4791c7ce1bb2cd77b467.json"
+  ]
+}

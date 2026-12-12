@@ -1,9 +1,22 @@
-import { useMemo } from "react";
-import type { ApiStatus } from "../types";
+import { useEffect, useMemo, useState } from "react";
+import { getGraphSummary } from "../api";
+import type { ApiStatus, GraphSummary } from "../types";
 
 function OverviewView(props: { status: ApiStatus | null }) {
   const stats = props.status?.stats;
   const researchStats = stats?.research;
+  const [graphSummary, setGraphSummary] = useState<GraphSummary | null>(null);
+  useEffect(() => {
+    let active = true;
+    getGraphSummary().then(payload => { if (active) setGraphSummary(payload); }).catch(() => undefined);
+    return () => { active = false; };
+  }, []);
+  const companies = graphSummary?.companies ?? stats?.companies;
+  const reports = graphSummary?.reports ?? stats?.reports;
+  const entities = graphSummary?.entities ?? stats?.entities;
+  const relations = graphSummary?.relations ?? stats?.relations;
+  const entityCounts = graphSummary?.entity_counts ?? stats?.entity_counts ?? {};
+  const relationCounts = graphSummary?.relation_counts ?? stats?.relation_counts ?? {};
   return (
     <section className="page-panel">
       <div className="page-header">
@@ -12,10 +25,10 @@ function OverviewView(props: { status: ApiStatus | null }) {
         <p>图谱、RAG、Embedding 和 LLM 状态集中展示，便于演示前快速确认系统健康度。</p>
       </div>
       <div className="metric-grid">
-        <MetricCard label="公司" value={stats?.companies} />
-        <MetricCard label="报告" value={stats?.reports} />
-        <MetricCard label="实体" value={stats?.entities} />
-        <MetricCard label="关系" value={stats?.relations} />
+        <MetricCard label="公司" value={companies} />
+        <MetricCard label="报告" value={reports} />
+        <MetricCard label="实体" value={entities} />
+        <MetricCard label="关系" value={relations} />
         <MetricCard label="Claim" value={researchStats?.claims} />
         <MetricCard label="Dossier" value={researchStats?.dossiers} />
         <MetricCard label="已审校 Claim" value={researchStats?.reviewed_claims} />
@@ -30,8 +43,8 @@ function OverviewView(props: { status: ApiStatus | null }) {
         <StatusPill label="Embedding" value={props.status?.embedding_enabled ? "就绪" : "未启用"} />
       </div>
       <div className="chart-grid">
-        <BarList title="实体分布" data={stats?.entity_counts ?? {}} />
-        <BarList title="关系分布" data={stats?.relation_counts ?? {}} />
+        <BarList title="实体分布" data={entityCounts} />
+        <BarList title="关系分布" data={relationCounts} />
       </div>
     </section>
   );

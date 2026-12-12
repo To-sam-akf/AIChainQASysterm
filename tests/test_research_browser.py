@@ -152,6 +152,38 @@ def test_reducer_duplicate_delta_snapshot_races_and_revision_gap(page):
     assert result == {"text": "新草稿", "final": "核验后报告", "status": "interrupted", "gap": True, "missing": True, "hiddenBudget": True}
 
 
+def test_backend_generation_events_match_actual_reducer_after_replacement(page, tmp_path):
+    from aika.research_protocol import snapshot
+    from tests.support.workspace import query_store, current
+    from tests.support.tails import replace_generation
+    store, cid, state = query_store(tmp_path)
+    base = store.task(cid, 'task')
+    turn = {**base, 'answer': '', 'result': {'answer': ''}, 'research_snapshot': snapshot(base, cid)}
+    cursor = turn['research_snapshot']['last_seq']
+    replace_generation(store, cid, state, 'old-generation')
+    store.merge_research_transition(cid, 'task', attempt_id=state.attempt_id, updates={},
+        events=[{'type': 'answer_delta', 'generation_id': 'old-generation', 'content': '旧草稿'}])
+    replace_generation(store, cid, current(store, cid), 'new-generation')
+    empty = store.task(cid, 'task')
+    empty_events = [event for event in empty['events'] if event['seq'] > cursor]
+    store.merge_research_transition(cid, 'task', attempt_id=state.attempt_id, updates={},
+        events=[{'type': 'answer_delta', 'generation_id': 'new-generation', 'content': '新草稿'}])
+    final = store.task(cid, 'task')
+    events = [event for event in final['events'] if event['seq'] > cursor]
+    mock_api(page, payload())
+    observed = page.evaluate("""async ({turn, emptyEvents, events}) => {
+      const {applyTaskEvent} = await import('/src/researchEvents.ts');
+      const replay = list => list.reduce((value, event) => applyTaskEvent(value, event, true), turn);
+      const empty = replay(emptyEvents);
+      let full = replay(events);
+      for (const event of [...events].reverse()) full = applyTaskEvent(full, event, true);
+      return {empty:empty.answer, answer:full.answer, generation:full.research_snapshot.generation_id,
+        resultAnswer:full.result.answer, seq:full.research_snapshot.last_seq};
+    }""", {'turn': turn, 'emptyEvents': empty_events, 'events': events})
+    assert observed == {'empty': empty['answer'], 'answer': final['answer'], 'generation': 'new-generation',
+        'resultAnswer': final['answer'], 'seq': final['events'][-1]['seq']}
+
+
 def test_page_resume_disconnect_replay_replaces_draft_and_preserves_plan(page):
     """All /api calls intercepted; exercise the page's actual subscription flow."""
     conversation = payload()

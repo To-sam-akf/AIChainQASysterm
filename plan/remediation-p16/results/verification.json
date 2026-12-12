@@ -1,0 +1,46 @@
+{
+  "C": {
+    "status": "interrupted",
+    "reason": "generation_failed",
+    "characters": 1622,
+    "body_sha256": "3064af60a79052b4f1c4067af9b40e67e4efed9e028c383d9122020e4ef9dfb7",
+    "provider_equals_saved_equals_http_equals_snapshot": true,
+    "rendered_dom_sha256": "179261bc12af5ee087e537b281e7fee1e66693ffaf809457b8bd340295d112b8",
+    "rendered_dom_matches": true,
+    "provider_finish_reasons": [
+      "length"
+    ],
+    "manifest_objects": 87,
+    "full_state_sha256": "d5a2a9d07d917c56dedebb9cfa2e9b984246a2f07f7baa7424c1b4d44c7499c4",
+    "original_and_copy_unchanged": true,
+    "replay": {
+      "replayed_ids": 229,
+      "reconnect_after_seq": 115,
+      "reconnect_ids": 114,
+      "disabled_resume_http": 503,
+      "engine_calls": 0
+    }
+  },
+  "D": {
+    "status": "interrupted",
+    "reason": "generation_failed",
+    "characters": 1745,
+    "body_sha256": "04d12c2c964c4019a2fb5f026f3bbfade522dc432115f5b4df46ccdd35a68a66",
+    "provider_equals_saved_equals_http_equals_snapshot": true,
+    "rendered_dom_sha256": "4caf26756b13b93f80b5530b14ad917ea288d089590a0b48d450935ab5a8b008",
+    "rendered_dom_matches": true,
+    "provider_finish_reasons": [
+      "length"
+    ],
+    "manifest_objects": 90,
+    "full_state_sha256": "c35b8348094071e7f0c0f81e92805647930daacbde1ae6f549a231d63d5968f3",
+    "original_and_copy_unchanged": true,
+    "replay": {
+      "replayed_ids": 109,
+      "reconnect_after_seq": 55,
+      "reconnect_ids": 54,
+      "disabled_resume_http": 503,
+      "engine_calls": 0
+    }
+  }
+}

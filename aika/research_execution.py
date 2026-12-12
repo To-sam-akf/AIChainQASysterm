@@ -11,11 +11,21 @@ from aika.research_state import ArtifactEntry, ResearchPlan, ResearchState, revi
 
 class ResearchExecution:
     def require_active(self, allow_completed=False):
+        if self.fatal_error is not None:
+            raise self.fatal_error
         from aika.task_lifecycle import require_execution_active
         require_execution_active()
-        state = self.state()
+        try:
+            state = self.state()
+        except Exception as exc:
+            raise self.persistence_failed(exc) from exc
+        if self.cid in self.store.execution_disabled:
+            from aika.research_errors import ResearchPersistenceError
+            observed = self.store.execution_observation(self.cid, self.tid, self.attempt_id)
+            raise self.persistence_failed(ResearchPersistenceError(kind=observed.get('kind', 'write')))
         if state.attempt_id != self.attempt_id or (state.status not in {'pending','running'} and not (allow_completed and state.status == 'completed')):
-            raise OperationBlocked('checkpoint_invalid', '执行批次已失效，已拒绝迟到执行')
+            from aika.research_operations import ExecutionStopped
+            raise ExecutionStopped('stale_attempt', '执行批次已失效，已拒绝迟到执行')
         return state
 
     def _write_graph(self, state, graph, *, checkpoint_id, next_node, last_completed_node, round_index, initial=False):
@@ -40,7 +50,8 @@ class ResearchExecution:
         content_hash = put(payload)
         key = 'graph-' + checkpoint_id
         entry = ArtifactEntry(artifact_id=key,content_hash=content_hash,type='graph_checkpoint',plan_item_id=None,
-            stage=last_completed_node or 'plan',artifact_dependencies=list(shards))
+            stage=last_completed_node or 'plan',artifact_dependencies=list(shards) +
+            list(dict.fromkeys((graph.get('runtime_metadata') or {}).get('selection_audits', {}).values())))
         self._pending_graph_shards = shards
         return key,entry
 
@@ -95,8 +106,11 @@ class ResearchExecution:
         metadata = graph.get('runtime_metadata') or {}
         self.candidate_uids = dict(metadata.get('candidate_uids') or {})
         self.selected_uids = None if metadata.get('selected_uids') is None else set(metadata['selected_uids'])
+        self.final_materials = metadata.get('final_materials')
         self.review_gaps = dict(metadata.get('review_gaps') or {})
         self.context_reads = list(metadata.get('context_reads') or [])
+        self.audits.refs = dict(metadata.get('selection_audits') or {})
+        self.audits.metrics = list(metadata.get('selection_audit_metrics') or [])
         coordinator = graph.get('coordinator')
         history = metadata.get('coordinator') or {}
         if coordinator:
@@ -158,6 +172,12 @@ class ResearchExecution:
             raise OperationBlocked('checkpoint_invalid','图检查点无法安全解码，请保留文件并导出可读成果') from None
         from aika.research_invalidation import source_invalidation
         recovery=source_invalidation(state,graph,r.source_status)
+        if recovery and state.effective_config.get('selection_audit_version') == 1:
+            # The old source-loss path jumps directly to summarize and cannot
+            # supply a new, live review chain. Never reuse a revoked audit or
+            # fabricate the skipped review under the new contract.
+            raise OperationBlocked(recovery['reason_code'],
+                '阶段审计依赖来源已失效，请保留原任务并选择有效资料另建任务')
         if recovery and (not state.plan.items or 'plan' not in graph or 'task_plan' not in graph):
             raise OperationBlocked(recovery['reason_code'],'初始输入来源已失效，缺少可安全重建的研究计划，请选择有效成果另建任务')
         r._resume_graph = graph
@@ -230,7 +250,8 @@ class ResearchExecution:
         current=self.require_active()
         graph=dict(graph)
         metadata={'candidate_uids':self.candidate_uids,'selected_uids':sorted(self.selected_uids) if self.selected_uids is not None else None,
-                  'review_gaps':self.review_gaps,'context_reads':self.context_reads,
+                  'review_gaps':self.review_gaps,'context_reads':self.context_reads, 'final_materials':self.final_materials,
+                  'selection_audits':dict(self.audits.refs), 'selection_audit_metrics':list(self.audits.metrics),
                   'coordinator':graph['coordinator'].diagnostics() if graph.get('coordinator') else {}}
         graph['runtime_metadata']=metadata
         graph['import_bundle']=self.import_bundle
@@ -264,8 +285,11 @@ class ResearchExecution:
                     registry[f'E{len(registry)+1}'] = artifact.evidence_uid
             changes['import_provenance'] = [{**record, 'local_citations': registry} for record in self._pending_import_provenance]
         events=[e for e in self.pending_events if e['stage']==stage]
+        committed_at = time.perf_counter()
         self.commit(ResearchUpdates(base_checkpoint_id=current.checkpoint_id,base_plan_revision=current.plan.plan_revision,
             research=changes,manifest_additions=additions,evidence_uids=list(dict.fromkeys(e.evidence_uid for e in additions.values() if e.evidence_uid))),events=events)
+        if stage in {'review', 'summarize'} and self.audits.metrics:
+            self.audits.metrics[-1]['checkpoint_commit_ms'] = (time.perf_counter()-committed_at)*1000
         self.pending_events=[e for e in self.pending_events if e['stage']!=stage]
         if plan:
             self.session.plan=plan

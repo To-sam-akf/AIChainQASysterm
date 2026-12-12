@@ -1,0 +1,506 @@
+{
+  "05-20-C-1": {
+    "server-trace.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/05-20-C-1/server-trace.json",
+      "sha256": "ff0382f1b5962b761fc64b8ae18c446eec726b4b6a6f9f97a6097d0671bf9a04"
+    },
+    "client-events.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/05-20-C-1/client-events.json",
+      "sha256": "439b668a4e64a6581f11fac1c133bded42c5574aa4098d483d4da5eb01e4ff6e"
+    },
+    "clock.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/05-20-C-1/clock.json",
+      "sha256": "a69b5173379d14a98175295fca2ee8d41456ccd7d65e7fe5347beb335d2b6a08"
+    },
+    "telemetry.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/05-20-C-1/telemetry.json",
+      "sha256": "aa92259ac1056fc6e73a0b2e4d50cd96a469de36311309b1d4a8683f11e33410"
+    },
+    "health.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/05-20-C-1/health.json",
+      "sha256": "01d71003425487cfce990f4e8e3102ed37ae263150c5887a31dde313f4ad698c"
+    },
+    "call-counts.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/05-20-C-1/call-counts.json",
+      "sha256": "104b159a8865d1dd36b0a59d01121531a8d76d7119c423a904f7ef4734d67391"
+    },
+    "result.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/05-20-C-1/result.json",
+      "sha256": "15f731c7105fb662946d7b04343f4f5016d73bb05275258e61e16fa8e29cbdb5"
+    },
+    "adapter.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/05-20-C-1/adapter.json",
+      "sha256": "59e3140f79dcb8d344b8ba6df61dfd17020cd17a91ceb7155c7cdfc563eeabce"
+    },
+    "received-prefix.txt": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/05-20-C-1/received-prefix.txt",
+      "sha256": "8f4fd0c979ef303afdac349f40aecb757a3b61dc5c851a5060369272676b418f"
+    },
+    "saved-prefix.txt": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/05-20-C-1/saved-prefix.txt",
+      "sha256": "3397f52811652f8ed7ea395937e0617471690a0c3d885e5529f93ba43c8e4ba3"
+    }
+  },
+  "06-20-C-1": {
+    "server-trace.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/06-20-C-1/server-trace.json",
+      "sha256": "92b63f2a5fb91693331e378ab4da74295e6b168decba05000b4fcea5205e24e6"
+    },
+    "client-events.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/06-20-C-1/client-events.json",
+      "sha256": "a7b5b096e6825d50bce4d616ad8b56c954583f330c49046b5b69091b55604e3c"
+    },
+    "clock.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/06-20-C-1/clock.json",
+      "sha256": "5276942091eee39de52489a64c64fd574d748f41a2705ae5329e37393578bf75"
+    },
+    "telemetry.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/06-20-C-1/telemetry.json",
+      "sha256": "cd05b8b325d9948cdbc1caf2f6532a2a9964703a869d10735ce576d6c1e418b5"
+    },
+    "health.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/06-20-C-1/health.json",
+      "sha256": "08fe974ac3054741d7e45c408e8859597c252196c21c0b32305526078562430d"
+    },
+    "call-counts.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/06-20-C-1/call-counts.json",
+      "sha256": "15b561a6f5e60d066f28f1160b409b09d640250ad0156d431c80cdfcc405da56"
+    },
+    "result.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/06-20-C-1/result.json",
+      "sha256": "adfb8ae424c5c6c6680a0ba0e915d6261154d3c4d184049a85040c6f9107bb6f"
+    },
+    "adapter.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/06-20-C-1/adapter.json",
+      "sha256": "960ae99e324df11f6303e22e08db7a7f311514939b27a69e0ef4c2bb634baba9"
+    },
+    "received-prefix.txt": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/06-20-C-1/received-prefix.txt",
+      "sha256": "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+    },
+    "saved-prefix.txt": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/06-20-C-1/saved-prefix.txt",
+      "sha256": "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+    }
+  },
+  "07-20-C-2": {
+    "server-trace.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/07-20-C-2/server-trace.json",
+      "sha256": "cccd2c7a2d11c7392427edd287ff02e88771a4a4d34fed36c024f55110165c8c"
+    },
+    "client-events.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/07-20-C-2/client-events.json",
+      "sha256": "19e72293ef8a89b0e2e0f6782ae2bd736fd5b8b10be7d91b63250abd37e4f691"
+    },
+    "clock.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/07-20-C-2/clock.json",
+      "sha256": "dbb8358b9a6813c98f4ced66041c0043aee7387ce711a9e4d8323ddefbb34944"
+    },
+    "telemetry.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/07-20-C-2/telemetry.json",
+      "sha256": "6fce68a8b634048a4768fe0520cf62551946f2c0d3d62e1ee6955d73bd7b6203"
+    },
+    "health.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/07-20-C-2/health.json",
+      "sha256": "6df2ac9c469df5b6e0bfaa9887f8f6bfe7106521d9b41c01d0247d20dfc005e0"
+    },
+    "call-counts.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/07-20-C-2/call-counts.json",
+      "sha256": "aa0e94eeb88fb7a072e3fa918f82c10407bb0cabf3a91cb2e16a46c87b8d2922"
+    },
+    "result.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/07-20-C-2/result.json",
+      "sha256": "8ab3e30f5a9eb8364c033c5536bde90790a82767d284c746803f8e4617af4694"
+    },
+    "adapter.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/07-20-C-2/adapter.json",
+      "sha256": "a13643d6697a89ce70ae76520ce5c40c21ec5d74f907b1f93bc10242feae2215"
+    },
+    "received-prefix.txt": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/07-20-C-2/received-prefix.txt",
+      "sha256": "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+    },
+    "saved-prefix.txt": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/07-20-C-2/saved-prefix.txt",
+      "sha256": "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+    }
+  },
+  "08-20-C-2": {
+    "server-trace.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/08-20-C-2/server-trace.json",
+      "sha256": "a1fc1a08818d3c95e8d5401ef8015449928f61ea2084b2aa771510b1182cf851"
+    },
+    "client-events.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/08-20-C-2/client-events.json",
+      "sha256": "a2f59edf43d6937c609061a437ab84982aef545c6253ede97a167ed1673b629a"
+    },
+    "clock.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/08-20-C-2/clock.json",
+      "sha256": "57123c3c448105ebb7fe8978aeb5f7bf1372e368ebf0fe41d2bddd4715fa829c"
+    },
+    "telemetry.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/08-20-C-2/telemetry.json",
+      "sha256": "0011c646205e4d6e2f1b7f64b8fcc0d0c7b34ce29706bcbe6a4e70f805ac8349"
+    },
+    "health.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/08-20-C-2/health.json",
+      "sha256": "fc554474cffa0df020299ebc435c6fed4cd777756b9912def78f38a1121e443e"
+    },
+    "call-counts.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/08-20-C-2/call-counts.json",
+      "sha256": "920dcb654a6e3645a85c2c4ddc617a0f970e5f24446d8c89e93d85f6abff8bed"
+    },
+    "result.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/08-20-C-2/result.json",
+      "sha256": "6440a3cbb98c5d52ae375afbbf7389e0696ca00852275b69f825171b1fac7a91"
+    },
+    "adapter.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/08-20-C-2/adapter.json",
+      "sha256": "b02dc325d2775d895e43b9b9755c9265d9160f92953ead5bc54cb1245f2bcc4f"
+    },
+    "received-prefix.txt": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/08-20-C-2/received-prefix.txt",
+      "sha256": "f16e689394de18873ed7978d964594f42ada4527dae0ca81510569de61211658"
+    },
+    "saved-prefix.txt": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/08-20-C-2/saved-prefix.txt",
+      "sha256": "f78de517fbcbd579f559f2b3cfc7164913304e24535ca372100dfe893ee9eb6b"
+    }
+  },
+  "09-20-C-3": {
+    "server-trace.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/09-20-C-3/server-trace.json",
+      "sha256": "aae646dabbd243c43f11284d1d9cbadae3c4ee721a720d878e31066fb0796592"
+    },
+    "client-events.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/09-20-C-3/client-events.json",
+      "sha256": "d75d013325fb3b50032f21a4962d9afb2bb22ba5b93767648d7cdd0abfe2e784"
+    },
+    "clock.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/09-20-C-3/clock.json",
+      "sha256": "6935b5824fc26f83c6cd1c74a04185ab6c7e4393194a6074d3dc5408a0a440c5"
+    },
+    "telemetry.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/09-20-C-3/telemetry.json",
+      "sha256": "54b66c8b0e12486f913d80b6ecf302297cd8ace7e505d98bd9c7bc8c8ff2c564"
+    },
+    "health.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/09-20-C-3/health.json",
+      "sha256": "33f22f50090e56760ce6e4e63b3c6256142de7b2b48271d2a4879fe3c815cea8"
+    },
+    "call-counts.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/09-20-C-3/call-counts.json",
+      "sha256": "de74fa19441ac53e8ffd5f288938cc6543a3c01c9cbb594b53b7e0b7dff226b6"
+    },
+    "result.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/09-20-C-3/result.json",
+      "sha256": "3f5242cdab5dc1aa37e65e253fef5186a51ae4f78e55d22c206def713c7b9ab4"
+    },
+    "adapter.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/09-20-C-3/adapter.json",
+      "sha256": "510258a65030a440fa466dfbdbd71609cf9ca70446f98d5e71e5b6fd0925e018"
+    },
+    "received-prefix.txt": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/09-20-C-3/received-prefix.txt",
+      "sha256": "3397f52811652f8ed7ea395937e0617471690a0c3d885e5529f93ba43c8e4ba3"
+    },
+    "saved-prefix.txt": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/09-20-C-3/saved-prefix.txt",
+      "sha256": "0a31623823a0390fa44eec4144414af4d2b2f4f78c87f811fc070655ac494cf0"
+    }
+  },
+  "10-20-C-3": {
+    "server-trace.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/10-20-C-3/server-trace.json",
+      "sha256": "f9b5fa77c62ccde195ab5b5edc634075f84931fba51c3d9d0a4b573227b41562"
+    },
+    "client-events.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/10-20-C-3/client-events.json",
+      "sha256": "774ea513c1a8368d42d629b0502be07f993b314e2c20cbc22b0b83a62cb2263b"
+    },
+    "clock.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/10-20-C-3/clock.json",
+      "sha256": "7823ccb07e1d73f6029b543e1e5a0c56488ad69d98b958109dd0f1a80aa5c8eb"
+    },
+    "telemetry.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/10-20-C-3/telemetry.json",
+      "sha256": "13c81092c407691fefd2b7ded4d72aee9d9852e303515f092c722a1dd640a823"
+    },
+    "health.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/10-20-C-3/health.json",
+      "sha256": "39ef8e954d3f76bde59abd414c44e701ddd572c189e516d9b79970c83901b93c"
+    },
+    "call-counts.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/10-20-C-3/call-counts.json",
+      "sha256": "493017c9d9bb40d5069c3082ebcb83148bb4b88a3c44c160e3f7e71f643b8305"
+    },
+    "result.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/10-20-C-3/result.json",
+      "sha256": "3bfb848bb3728860122918da46952af39f13eb40979e07b5d07634cbfabab42f"
+    },
+    "adapter.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/10-20-C-3/adapter.json",
+      "sha256": "993f24194c1b8f7ecdaf061fa957982fa9fa683a2657350a501c40800a441634"
+    },
+    "received-prefix.txt": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/10-20-C-3/received-prefix.txt",
+      "sha256": "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+    },
+    "saved-prefix.txt": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/10-20-C-3/saved-prefix.txt",
+      "sha256": "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+    }
+  },
+  "11-5-C-1": {
+    "server-trace.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/11-5-C-1/server-trace.json",
+      "sha256": "178bb755515f47696352a655d1eef1c70b22ac6980db440b44006fe5dd626087"
+    },
+    "client-events.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/11-5-C-1/client-events.json",
+      "sha256": "65dcf116a03f376ef9c89487b30fdaaf2d49e8d2966b2f4e5d4c671ba72d215f"
+    },
+    "clock.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/11-5-C-1/clock.json",
+      "sha256": "2993b1dc928795dfd3116c59d2376272dc2213b52920d7badbc69831c8f49d86"
+    },
+    "telemetry.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/11-5-C-1/telemetry.json",
+      "sha256": "1b2d9104e6cbcb6fcf1a99e8f9379fd0e3060c011cc9611646f8a20ad51e4f2e"
+    },
+    "health.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/11-5-C-1/health.json",
+      "sha256": "53f5df9372860275b1282615d34a98fd1c5efb9fbfd781ced7587ce6fe9dfa6e"
+    },
+    "call-counts.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/11-5-C-1/call-counts.json",
+      "sha256": "a82a9145ed981f29719900baadd5dcc265aac5cebaf88c105457e2b8ffee8afd"
+    },
+    "result.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/11-5-C-1/result.json",
+      "sha256": "a8f0979ad7f61d3a500acfbb71d8d396215f2b48232c6e2fadb1efc4473786a0"
+    },
+    "adapter.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/11-5-C-1/adapter.json",
+      "sha256": "a39c5d2a84a60bf15b1570acc42833d0d71a3e981789c79cba97c5c729440b8a"
+    },
+    "received-prefix.txt": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/11-5-C-1/received-prefix.txt",
+      "sha256": "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+    },
+    "saved-prefix.txt": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/11-5-C-1/saved-prefix.txt",
+      "sha256": "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+    }
+  },
+  "12-5-C-1": {
+    "server-trace.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/12-5-C-1/server-trace.json",
+      "sha256": "6aa1bbf113ed0edbab3670e73168c26d1efc6849d715224f7151b96aa319a85c"
+    },
+    "client-events.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/12-5-C-1/client-events.json",
+      "sha256": "476c4fdaf4a0460dfcca1bc7997cf2e7f4f67e1fdcf873115583ded4b7244d3a"
+    },
+    "clock.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/12-5-C-1/clock.json",
+      "sha256": "5c297a274b50279d3fc25f9a23a8ffbd7d87dac2fcc0b88883f6f2ac87b0e5b3"
+    },
+    "telemetry.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/12-5-C-1/telemetry.json",
+      "sha256": "bea6089f27299508384776bbdc2c7224d021392ba46d99b2e4300104843ae6bf"
+    },
+    "health.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/12-5-C-1/health.json",
+      "sha256": "e990cd9102a3f87685f60b01d7fcdd32edc27d11bdb8b634ddbe0065709701fa"
+    },
+    "call-counts.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/12-5-C-1/call-counts.json",
+      "sha256": "fe799b17ee2a533c4d45ffee329ebde730c5d406f191b678fc6440a3ea75aa2f"
+    },
+    "result.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/12-5-C-1/result.json",
+      "sha256": "dedb0c9383fc1c7e19a0f527eea3a2db712138276365b49b950eeea9527bd61d"
+    },
+    "adapter.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/12-5-C-1/adapter.json",
+      "sha256": "2a2d60f63b3ca367b5beb4fb1ff09e95c30e65430971f114b173774a353745d8"
+    },
+    "received-prefix.txt": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/12-5-C-1/received-prefix.txt",
+      "sha256": "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+    },
+    "saved-prefix.txt": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/12-5-C-1/saved-prefix.txt",
+      "sha256": "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+    }
+  },
+  "13-5-C-2": {
+    "server-trace.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/13-5-C-2/server-trace.json",
+      "sha256": "1bceb4fc02ebd905d21009aac6f934395cb94805f7c622ed5ae6d9d23b21e2af"
+    },
+    "client-events.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/13-5-C-2/client-events.json",
+      "sha256": "51033e72c1ec10be9bb3407de737c42e7f85d3151e3e34a7d2e7ba8bae965943"
+    },
+    "clock.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/13-5-C-2/clock.json",
+      "sha256": "42885bbc863b6cfac395d9150c27c7fbd20bb48f582a3a8a9140c688c364bfef"
+    },
+    "telemetry.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/13-5-C-2/telemetry.json",
+      "sha256": "bdb502b9e255763c1e612b2894f76279a9c12ca7d0662e59351a48eee83abb9d"
+    },
+    "health.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/13-5-C-2/health.json",
+      "sha256": "029ea2e28dbecd4cfda0c38aa2a0b985fbca9c20326f8074614384a7c57adc59"
+    },
+    "call-counts.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/13-5-C-2/call-counts.json",
+      "sha256": "8adc68f3a1b151b0cd3175566b9620741a1c63d3fd339e696ed6e0fb3fc396ec"
+    },
+    "result.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/13-5-C-2/result.json",
+      "sha256": "e7d521b91fdbfcbdb8e024632aa1f7a9258af63337aa27c8d0ef6568bea2df7c"
+    },
+    "adapter.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/13-5-C-2/adapter.json",
+      "sha256": "6c2c4d651edcc545bf35549f728c652a1a2747442910fac6c7bdbae674004277"
+    },
+    "received-prefix.txt": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/13-5-C-2/received-prefix.txt",
+      "sha256": "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+    },
+    "saved-prefix.txt": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/13-5-C-2/saved-prefix.txt",
+      "sha256": "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+    }
+  },
+  "14-5-C-2": {
+    "server-trace.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/14-5-C-2/server-trace.json",
+      "sha256": "7ef720016ec76445908b9860a8e67907614880cfb6191788923be5326ec1ec64"
+    },
+    "client-events.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/14-5-C-2/client-events.json",
+      "sha256": "bd489108051e059957cf85975ecd5fa34fea2797aa67ab960f446c8b2788a4d2"
+    },
+    "clock.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/14-5-C-2/clock.json",
+      "sha256": "5c52268de3b50d34fba85ff25643759fa729d2b642bb1087b742b265d16648f6"
+    },
+    "telemetry.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/14-5-C-2/telemetry.json",
+      "sha256": "5561ae105beeb4cbb2cd1334c86f710b76133201c173f7590359e4037541e302"
+    },
+    "health.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/14-5-C-2/health.json",
+      "sha256": "cf0492f2ac086d97ca05d3a6ff282f721cccaf44285e1263b7523f7ff4ac2297"
+    },
+    "call-counts.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/14-5-C-2/call-counts.json",
+      "sha256": "75ac0fb5b5b903a59a04a2f61bdc675b5724b96ffd81b96dcbf1724e8a357614"
+    },
+    "result.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/14-5-C-2/result.json",
+      "sha256": "7deb87d4216a8f6d60696613a98b1aa470e0d4aa1d81bded4ed1a65b5765f13f"
+    },
+    "adapter.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/14-5-C-2/adapter.json",
+      "sha256": "a39c5d2a84a60bf15b1570acc42833d0d71a3e981789c79cba97c5c729440b8a"
+    },
+    "received-prefix.txt": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/14-5-C-2/received-prefix.txt",
+      "sha256": "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+    },
+    "saved-prefix.txt": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/14-5-C-2/saved-prefix.txt",
+      "sha256": "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+    }
+  },
+  "15-5-C-3": {
+    "server-trace.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/15-5-C-3/server-trace.json",
+      "sha256": "ae9ae78a5301c6394f3a63f0f646ceae0cac79ea9573f8eebf6f3d6a5c555e1b"
+    },
+    "client-events.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/15-5-C-3/client-events.json",
+      "sha256": "d5280a2531e13de4e1024c78b31942ef81f2d2c680d31252e8a86dcb381df026"
+    },
+    "clock.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/15-5-C-3/clock.json",
+      "sha256": "3f7ad2d6a559dd892ffe68bbfa8a547376c01a26de4aed8786697c860c39b1d6"
+    },
+    "telemetry.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/15-5-C-3/telemetry.json",
+      "sha256": "de12854462222af43eaead6a5d667cc4d32e30b70b3280d1208b866dc9471f58"
+    },
+    "health.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/15-5-C-3/health.json",
+      "sha256": "752985d0eaef513413f9e571173681dd3ea607bbc86c57b9e4871da8a24f5bf4"
+    },
+    "call-counts.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/15-5-C-3/call-counts.json",
+      "sha256": "c319f42a7025b52dde0f0447f3ce75d9cecdd9c9d3942427abab05459f2386ae"
+    },
+    "result.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/15-5-C-3/result.json",
+      "sha256": "e2c4f9e71ddc9573ecbc7434eef38117a9f1044d91221a41eced04ad62343d7d"
+    },
+    "adapter.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/15-5-C-3/adapter.json",
+      "sha256": "a39c5d2a84a60bf15b1570acc42833d0d71a3e981789c79cba97c5c729440b8a"
+    },
+    "received-prefix.txt": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/15-5-C-3/received-prefix.txt",
+      "sha256": "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+    },
+    "saved-prefix.txt": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/15-5-C-3/saved-prefix.txt",
+      "sha256": "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+    }
+  },
+  "16-5-C-3": {
+    "server-trace.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/16-5-C-3/server-trace.json",
+      "sha256": "e8bb31269c607f819805332e2e6a5b1b4e481e6c8c3b6538cc2d747c98686a40"
+    },
+    "client-events.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/16-5-C-3/client-events.json",
+      "sha256": "f1ff8ac0f8811a499859b674c194c33c2bfc75d4c9270acc1fe0ca0582ea15d0"
+    },
+    "clock.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/16-5-C-3/clock.json",
+      "sha256": "a304fa63e581f9f27218445141ef8cfa1fb3f36dfe887ceb75a22c9775d9c5f9"
+    },
+    "telemetry.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/16-5-C-3/telemetry.json",
+      "sha256": "bec4706ee2f9d72ccb26c8983e49a9d1936e946b4cf62ca384434629e290597c"
+    },
+    "health.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/16-5-C-3/health.json",
+      "sha256": "394fe8baa68e3fe2205eca4e82cfc5309af8156a9b6762ceaf71828b5883f91b"
+    },
+    "call-counts.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/16-5-C-3/call-counts.json",
+      "sha256": "0745271371544e98fc5ad43d01646d10b68bd5b9348d4b2cc7ae56f875062161"
+    },
+    "result.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/16-5-C-3/result.json",
+      "sha256": "d68ef22f5c5257a70396bd67ab4dc08ea850061d93a3e83d5b0ce03dc0cb9bbc"
+    },
+    "adapter.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/16-5-C-3/adapter.json",
+      "sha256": "0e12b646ed71710de32cedf062ea4ff05b43d31fb8259b09d5ff943bf98c34bc"
+    },
+    "received-prefix.txt": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/16-5-C-3/received-prefix.txt",
+      "sha256": "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+    },
+    "saved-prefix.txt": {
+      "path": "/home/sanmu/.codex/experiments/aika-p13-20261211T141024Z/formal-v2/runs/sse-1796999334379626919/16-5-C-3/saved-prefix.txt",
+      "sha256": "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+    }
+  }
+}

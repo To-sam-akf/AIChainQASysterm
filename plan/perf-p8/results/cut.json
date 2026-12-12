@@ -1,0 +1,29 @@
+{
+  "signal": "SIGKILL",
+  "exit_code": -9,
+  "input_fragments": 64,
+  "input_chars": 99,
+  "saved_prefix_chars": 34,
+  "saved_prefix_sha256": "5722dd4d03886d2e8259c28877a4b6879f56f1e532d8b140b625850028de0f2c",
+  "input_sha256": "cd6808d81a711f0a4fb0c5ad199ccfe0870bf38e81803f4badd3fb69b5822e08",
+  "uncommitted_tail_chars": 65,
+  "sink_pending_lost_chars": 2,
+  "not_yet_sink_accepted_chars": 63,
+  "observed": {
+    "accepted_chars": 36,
+    "sink_pending_chars": 2,
+    "saved_chars": 34,
+    "saved_sha256": "5722dd4d03886d2e8259c28877a4b6879f56f1e532d8b140b625850028de0f2c",
+    "emitted_chars": 47,
+    "guard": {},
+    "ast_sha256": "ceb5e3c6e2e8b4190dfa1a80a290fd46876f79b72a4910d81e02b8ff05cee540"
+  },
+  "producer": {
+    "chars": 99,
+    "fragments": 64,
+    "guard": {}
+  },
+  "state_after": "running",
+  "historical_budget_plan_manifest_unchanged": true,
+  "scope": "controlled consumer hold with original D/sink/store/fsync; no claim of mid-write crash coverage or model recovery"
+}

@@ -1,0 +1,64 @@
+[
+  {
+    "rate": 20,
+    "metric": "drain_s",
+    "complete_n": [
+      0,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete repetitions per group required; censored bounds excluded"
+  },
+  {
+    "rate": 20,
+    "metric": "consumption_s",
+    "complete_n": [
+      0,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete repetitions per group required; censored bounds excluded"
+  },
+  {
+    "rate": 5,
+    "metric": "drain_s",
+    "complete_n": [
+      3,
+      3
+    ],
+    "decision": "candidate",
+    "absolute_reduction_s": 1.86371168,
+    "relative_reduction": 0.643453112641492,
+    "C_range": [
+      2.505747142,
+      3.191206118
+    ],
+    "D_range": [
+      0.541775222,
+      1.039337567
+    ],
+    "heavy_overlap": false,
+    "followup": null
+  },
+  {
+    "rate": 5,
+    "metric": "consumption_s",
+    "complete_n": [
+      3,
+      3
+    ],
+    "decision": "not_met",
+    "absolute_reduction_s": 1.863769667999975,
+    "relative_reduction": 0.005107641165202251,
+    "C_range": [
+      364.513371582,
+      365.194734136
+    ],
+    "D_range": [
+      362.570899601,
+      363.046052975
+    ],
+    "heavy_overlap": false,
+    "followup": null
+  }
+]

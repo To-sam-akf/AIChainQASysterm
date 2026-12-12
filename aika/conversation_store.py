@@ -9,6 +9,7 @@ import logging
 import re
 import uuid
 import threading
+from contextvars import ContextVar
 from functools import wraps
 from dataclasses import dataclass
 from datetime import datetime
@@ -47,6 +48,10 @@ class ResearchRevisionConflict(ConversationConflictError):
     """Only this conflict can be retried without repeating external work."""
 
 
+class InactiveAttemptError(ConversationConflictError):
+    """An obsolete execution must stop, without treating corruption as cancel."""
+
+
 class RecoveryConflict(ConversationConflictError):
     def __init__(self, message, current=None):
         super().__init__(message)
@@ -59,6 +64,47 @@ class InvalidConversationError(ValueError):
 
 _LOCKS: dict[str, threading.RLock] = {}
 _LOCKS_GUARD = threading.Lock()
+_STORE_HEALTH = {}
+_STORE_SCOPE = ContextVar("conversation_store_scope", default=None)
+_STORE_EXTERNAL_CALLS = ContextVar("conversation_store_external_calls", default=0)
+
+
+@dataclass(frozen=True)
+class _ReadHealth:
+    """Detached read fence; never used as a write/verification credential."""
+
+    disabled: bool
+    diagnostics: tuple
+    observations: dict
+    uncertain: dict | None
+
+
+@dataclass
+class _LoadedCommit:
+    """A private, single-use baseline; never a cached workspace verification."""
+
+    scope: object
+    store: object
+    path: Path
+    before: dict
+    current: ResearchState
+    file_identity: tuple
+    external_calls: int
+    active: bool = True
+
+    def take(self, store, path):
+        if (not self.active or self.scope is None or self.store is not store or self.path != path
+                or self.scope != _STORE_SCOPE.get() or self.scope[2] != threading.get_ident()):
+            raise ConversationConflictError("存储局部上下文已失效")
+        self.active = False
+        if _file_identity(path) != self.file_identity:
+            raise ResearchRevisionConflict("锁域内会话文件已变化，必须重新加载")
+        return self.before
+
+
+def _file_identity(path):
+    stat = path.stat()
+    return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns
 
 
 def conversation_locked(method):
@@ -69,8 +115,16 @@ def conversation_locked(method):
         key = str(path.resolve())
         with _LOCKS_GUARD:
             lock = _LOCKS.setdefault(key, threading.RLock())
-        with lock:
-            return method(self, conversation_id, *args, **kwargs)
+        from aika.commit_notifications import defer_notifications
+        with defer_notifications():
+            with lock:
+                token = _STORE_SCOPE.set((self, key, threading.get_ident(), object()))
+                external_token = _STORE_EXTERNAL_CALLS.set(0)
+                try:
+                    return method(self, conversation_id, *args, **kwargs)
+                finally:
+                    _STORE_SCOPE.reset(token)
+                    _STORE_EXTERNAL_CALLS.reset(external_token)
     return wrapped
 
 
@@ -234,16 +288,96 @@ class ConversationStore:
         self.workspace = ResearchWorkspace(self.directory)
         self.recovery_diagnostics: list[dict[str, str]] = []
         self.local_config = local_config
-        self.execution_disabled: set[str] = set()
+        # Multiple wrappers share the same single-process directory authority,
+        # just as they share the session locks. A new wrapper is not a restart.
+        with _LOCKS_GUARD:
+            health = _STORE_HEALTH.setdefault(str(self.directory.resolve()), {
+                'lock': threading.RLock(), 'observations': {}, 'uncertain': {}, 'disabled': set()})
+        self.execution_disabled = health['disabled']
+        self._observation_lock = health['lock']
+        self._execution_observations = health['observations']
+        self._uncertain_commits = health['uncertain']
+        self._tail_observations = health.setdefault('tails', {})
 
-    def _inspect(self, conversation_id, turn):
+    def observe_stream_tail(self, cid, tid, attempt_id, **counts):
+        """Local diagnostics, never an acknowledgement or second progress log."""
+        with self._observation_lock:
+            self._tail_observations[(cid, tid, attempt_id)] = copy.deepcopy(counts)
+
+    def stream_tail_observation(self, cid, tid, attempt_id):
+        with self._observation_lock:
+            return copy.deepcopy(self._tail_observations.get((cid, tid, attempt_id), {}))
+
+    def observe_execution_failure(self, cid, tid, attempt_id, kind, **counts):
+        """Best-effort process-local health, usable even when disk reads fail.
+
+        No text, exception details or second durable progress log is stored.
+        """
+        with self._observation_lock:
+            key = (cid, tid, attempt_id)
+            old = self._execution_observations.get(key, {})
+            rank = {'cancelled': 0, 'stale_attempt': 0, 'read': 1, 'write': 1,
+                    'validation': 1, 'commit_unknown': 2}
+            if rank.get(old.get('kind'), -1) > rank.get(kind, -1):
+                kind = old['kind']
+            self._execution_observations[key] = {**old, 'kind': kind, **counts}
+            if kind not in {'cancelled', 'stale_attempt'}:
+                self.execution_disabled.add(cid)
+
+    def execution_observation(self, cid, tid, attempt_id):
+        with self._observation_lock:
+            return dict(self._execution_observations.get((cid, tid, attempt_id), {}))
+
+    def _mark_uncertain(self, path, before, after):
+        """Install the read/publication fence before releasing the writer lock."""
+        cid = after['id']
+        old = {t.get('task_id'): t for t in (before or {}).get('turns', [])}
+        affected = {t['task_id']: last_seq(old.get(t['task_id'], {}))
+                    for t in after['turns'] if t.get('task_id') and t != old.get(t['task_id'])}
+        with self._observation_lock:
+            self._uncertain_commits[cid] = {
+                'before_bytes': encode_json(before) if before is not None else None,
+                'candidate_hash': hashlib.sha256(encode_json(after)).hexdigest(),
+                'affected': affected, 'readback': 'unreadable'}
+            self.execution_disabled.add(cid)
+        for turn in after['turns']:
+            if turn.get('task_id') in affected:
+                raw = turn.get('research') or {}
+                self.observe_execution_failure(cid, turn['task_id'], raw.get('attempt_id'), 'commit_unknown')
+        # This is observation, never acknowledgement of crash durability.
+        try:
+            visible = self._load_path(path)
+            digest = hashlib.sha256(encode_json(visible)).hexdigest()
+            visibility = ('candidate_visible' if digest == hashlib.sha256(encode_json(after)).hexdigest()
+                          else 'original_visible' if before is not None and visible == before else 'different')
+        except Exception:
+            visibility = 'unreadable'
+        with self._observation_lock:
+            self._uncertain_commits[cid]['readback'] = visibility
+
+    def _atomic_conversation_write(self, path, before, after):
+        from aika.research_workspace import CommitUncertainError
+        from aika.research_errors import PersistenceWriteError
+        from aika.task_lifecycle import require_flush_deadline
+        require_flush_deadline()
+        try:
+            atomic_write(path, encode_json(after))
+            from aika.commit_notifications import committed
+            committed(self.directory, after["id"])
+        except CommitUncertainError:
+            self._mark_uncertain(path, before, after)
+            raise
+        except OSError as exc:
+            raise PersistenceWriteError('会话写入或同步失败') from exc
+
+    def _inspect(self, conversation_id, turn, *, parse_audits=True):
         state, view = inspect_research(turn, conversation_id=conversation_id,
                                       expected_config_fingerprint=self.research_config_fingerprint)
         if state is not None:
             try:
                 validate_component(state.task_id)
                 validate_component(state.workspace_id)
-                self.workspace.verify(state)
+                self.workspace.verify(state, parse_audits=parse_audits)
             except WorkspaceError as exc:
                 from aika.research_state import ResearchView
                 return None, ResearchView(can_resume=False, read_only=True,
@@ -254,6 +388,7 @@ class ConversationStore:
                 reason = local_resume_reason(self, state)
                 if reason is None and self.local_config:
                     try:
+                        _STORE_EXTERNAL_CALLS.set(_STORE_EXTERNAL_CALLS.get() + 1)
                         config = self.local_config()
                         mismatch = any((state.model_id if key == "model_id" else state.effective_config.get(key, value)) != value
                                        for key, value in config.items())
@@ -270,8 +405,18 @@ class ConversationStore:
                         "public_message": "检查点可继续，执行时将核验在线条件", "safe_next_action": "继续研究"})
         return state, view
 
-    def _recovery_view(self, conversation_id, turn):
-        view = self._inspect(conversation_id, turn)[1].model_dump(mode="json")
+    def _read_health(self, conversation_id):
+        with self._observation_lock:
+            return _ReadHealth(
+                conversation_id in self.execution_disabled,
+                tuple(copy.deepcopy(self.recovery_diagnostics)),
+                {key: copy.deepcopy(value) for key, value in self._execution_observations.items()
+                 if key[0] == conversation_id},
+                copy.deepcopy(self._uncertain_commits.get(conversation_id)))
+
+    def _recovery_view(self, conversation_id, turn, *, parse_audits=True, _health=None):
+        health = _health if _health is not None else self._read_health(conversation_id)
+        view = self._inspect(conversation_id, turn, parse_audits=parse_audits)[1].model_dump(mode="json")
         ledger = turn.get("management_ledger")
         operations = ledger.get("operations", []) if isinstance(ledger, dict) else []
         operations = operations if isinstance(operations, list) else []
@@ -296,13 +441,29 @@ class ConversationStore:
                             safe_next_action=ACTIONS["legacy_no_checkpoint"])
         from aika.research_recovery import resume_operations, ACTIONS, MESSAGES
         diagnosed_unreadable = any(item["conversation_id"] == conversation_id and item["reason_code"] == "recovery_read_only"
-            and item.get("task_id", turn.get("task_id")) == turn.get("task_id") for item in self.recovery_diagnostics)
+            and item.get("task_id", turn.get("task_id")) == turn.get("task_id") for item in health.diagnostics)
         if diagnosed_unreadable and turn.get("status") in ("pending", "running") and not view["read_only"]:
             view.update(can_resume=False, read_only=True, reason_code="checkpoint_invalid",
                         public_message=MESSAGES["checkpoint_invalid"], safe_next_action=ACTIONS["checkpoint_invalid"])
-        if conversation_id in self.execution_disabled:
+        if health.disabled:
             view.update(can_resume=False, reason_code="recovery_write_failed",
                         public_message=MESSAGES["recovery_write_failed"], safe_next_action=ACTIONS["recovery_write_failed"])
+        observation = health.observations.get((conversation_id, turn.get('task_id'), raw.get('attempt_id')))
+        uncertain = health.uncertain
+        uncertain = uncertain if uncertain and turn.get('task_id') in uncertain['affected'] else None
+        if observation:
+            view['execution_observation'] = observation
+            if (observation.get('kind') not in {'cancelled', 'stale_attempt'}
+                    and turn.get('status') in {'pending', 'running', 'completed'}):
+                view.update(effective_status='interrupted', stored_status=turn.get('status'), can_resume=False)
+            if observation.get('kind') == 'commit_unknown':
+                view.update(commit_outcome='unknown', can_resume=False,
+                    public_message='提交结果尚未确认，已停止后续执行；回读不代表断电持久性已确认')
+        if uncertain:
+            view.update(effective_status='interrupted', stored_status=turn.get('status'), can_resume=False,
+                reason_code='recovery_write_failed', commit_outcome='unknown', readback=uncertain['readback'],
+                public_message='提交结果尚未确认，已停止执行；回读不代表断电持久性已确认',
+                safe_next_action='保留当前文件，检查存储后重启并核对已有检查点，勿重复提交')
         events = turn.get("events", [])
         if not isinstance(events, list) or any(not isinstance(event, dict) for event in events):
             view.update(can_resume=False, read_only=True, reason_code="checkpoint_invalid",
@@ -324,7 +485,7 @@ class ConversationStore:
                                   "failure_stage": node(last_error.get("stage")), "safe_next_action": ACTIONS[reason]}
         view.update(last_completed_node=node(raw.get("last_completed_node")), next_node=node(raw.get("next_node")),
                     failure_stage=node(view.get("failure_stage")) or node(last_error.get("stage")))
-        if turn.get("status") in ("pending", "running") and (("research" in turn and view["read_only"]) or diagnosed_unreadable or conversation_id in self.execution_disabled):
+        if turn.get("status") in ("pending", "running") and (("research" in turn and view["read_only"]) or diagnosed_unreadable or health.disabled):
             view.update(effective_status="interrupted", stored_status=turn["status"])
         elif view["read_only"] and turn.get("status", "completed") not in ("pending", "running", "interrupted", "blocked", "completed", "failed"):
             view.update(effective_status="interrupted", stored_status="invalid")
@@ -339,6 +500,15 @@ class ConversationStore:
         return view
 
     def task_status(self, conversation_id, turn):
+        raw = turn.get('research') if isinstance(turn.get('research'), dict) else {}
+        observed = self.execution_observation(conversation_id, turn.get('task_id'), raw.get('attempt_id'))
+        if (observed and observed.get('kind') not in {'cancelled', 'stale_attempt'}
+                and turn.get('status') in {'pending', 'running', 'completed'}):
+            return 'interrupted'
+        with self._observation_lock:
+            uncertain = self._uncertain_commits.get(conversation_id)
+            if uncertain and turn.get('task_id') in uncertain['affected']:
+                return 'interrupted'
         if turn.get("status") in ("pending", "running") and (conversation_id in self.execution_disabled or any(
                 item["conversation_id"] == conversation_id and item.get("task_id", turn.get("task_id")) == turn.get("task_id")
                 for item in self.recovery_diagnostics)):
@@ -356,20 +526,51 @@ class ConversationStore:
         return self._recovery_view(conversation_id, turn)
 
     @conversation_locked
+    def _capture_document(self, conversation_id):
+        # get() decodes an owned JSON tree. No writer or process cache holds its
+        # nested containers. Capture health under the same conversation lock,
+        # in the writer's conversation -> observation lock order.
+        return self.get(conversation_id), self._read_health(conversation_id)
+
     def capture(self, conversation_id: str) -> dict[str, Any]:
-        """Capture progress and recovery together; projection may check sources later."""
-        return self.with_research_views(self.get(conversation_id))
+        """Capture one committed prefix, then verify/project without writer locks."""
+        conversation, health = self._capture_document(conversation_id)
+        return self.with_research_views(conversation, parse_audits=False, _health=health)
 
     @staticmethod
     def _deletion_view():
         return {"can_resume": False, "read_only": True, "reason_code": "deletion_pending",
                 "public_message": "会话删除未完成", "safe_next_action": "再次删除以清理残留"}
 
-    def with_research_views(self, conversation):
+    def with_research_views(self, conversation, *, parse_audits=True, _health=None):
         # Work from a caller's already-redacted snapshot. Never read object contents into it.
+        health = _health if _health is not None else self._read_health(conversation['id'])
         turns = []
         for turn in conversation["turns"]:
-            view = self._deletion_view() if conversation.get("deletion") is not None else self._recovery_view(conversation["id"], turn)
+            view = self._deletion_view() if conversation.get("deletion") is not None else self._recovery_view(conversation["id"], turn, parse_audits=parse_audits, _health=health)
+            uncertain = health.uncertain
+            guarded = uncertain and turn.get('task_id') in uncertain['affected']
+            baseline = uncertain['before_bytes'] if guarded else None
+            if guarded:
+                previous = next((t for t in decode_json(baseline)['turns']
+                                 if t.get('task_id') == turn.get('task_id')), None) if baseline else None
+                # Preserve raw disk records; expose only the confirmed prefix.
+                if turn.get('source_redacted') or turn.get('source_unavailable'):
+                    # A baseline is private storage, not authority to undo a
+                    # caller's source redaction. Keep only its redacted prefix.
+                    confirmed = uncertain['affected'][turn['task_id']]
+                    turn = {**turn, 'answer': '', 'result': None,
+                            'events': [event for event in turn.get('events', [])
+                                       if type(event.get('seq')) is int and event['seq'] <= confirmed]}
+                else:
+                    turn = copy.deepcopy(previous or {**turn, 'events': [], 'answer': '', 'result': None})
+                turn = {**turn, 'outcome': None, 'error': view['public_message']}
+            elif view.get('effective_status') == 'interrupted' and turn.get('status') == 'completed':
+                events = turn.get('events', [])
+                stop = next((i for i, e in enumerate(events)
+                    if (e.get('type') == 'task' and e.get('status') == 'completed')
+                    or (e.get('type') == 'research_state' and e.get('state', {}).get('status') == 'completed')), len(events))
+                turn = {**turn, 'events': events[:stop], 'outcome': None, 'result': None, 'error': view['public_message']}
             turns.append({**turn, "recovery": view, "status": view.get("effective_status", turn.get("status", "completed"))})
         return {**conversation, "turns": turns}
 
@@ -466,6 +667,8 @@ class ConversationStore:
         conversation["deletion"] = {"state": "pending", "reason_code": "deletion_pending",
                                     "public_message": "会话删除未完成，请再次删除以清理残留"}
         atomic_write(path, encode_json(conversation))
+        from aika.commit_notifications import committed
+        committed(self.directory, conversation_id)
         try:
             self.workspace.delete_conversation(conversation["id"])
             temporary_name = re.compile(rf"\.{re.escape(path.name)}\.[0-9a-f]{{32}}\.tmp")
@@ -568,7 +771,7 @@ class ConversationStore:
         from aika.task_lifecycle import require_execution_active
         require_execution_active()
         if attempt_id != current.attempt_id or current.status not in ACTIVE:
-            raise ConversationConflictError("研究执行批次已失效")
+            raise InactiveAttemptError("研究执行批次已失效")
         if type(expected_revision) is not int or expected_revision != current.revision:
             raise ResearchRevisionConflict("研究 revision 已失效")
 
@@ -576,6 +779,13 @@ class ConversationStore:
     def commit_research_transition(self, conversation_id: str, task_id: str, *,
                                    expected_revision: int, attempt_id: str,
                                    updates: ResearchUpdates | dict, events: list[dict]) -> dict:
+        path = self._path_for_id(conversation_id)
+        if path is None:
+            raise ConversationNotFoundError(conversation_id)
+        # _ensure_writable may consult externally supplied configuration for a
+        # stopped sibling. Sample before any such callback, not after it.
+        file_identity = _file_identity(path)
+        external_calls = _STORE_EXTERNAL_CALLS.get()
         conversation, path = self._load_with_path(conversation_id)
         turn = next((t for t in conversation["turns"] if t.get("task_id") == task_id), None)
         if turn is None:
@@ -584,9 +794,28 @@ class ConversationStore:
             raise ConversationConflictError("旧任务没有研究检查点")
         current = self._research(conversation_id, turn)
         self._check_revision(current, attempt_id, expected_revision)
+        # Keep an independent original for event-prefix checks. The candidate
+        # below never shares mutable JSON containers with this baseline.
+        loaded = _LoadedCommit(_STORE_SCOPE.get(), self, path,
+                               copy.deepcopy(conversation), current, file_identity, external_calls)
+        try:
+            return self._commit_loaded_transition(loaded, conversation, turn,
+                updates=updates, events=events, attempt_id=attempt_id)
+        finally:
+            loaded.active = False
+            loaded.before = {}
+
+    def _commit_loaded_transition(self, loaded, conversation, turn, *, updates, events, attempt_id):
+        current = loaded.current
+        conversation_id, task_id, path = current.conversation_id, current.task_id, loaded.path
         try:
             patch = ResearchUpdates.model_validate(updates)
             candidate = merge_updates(current, patch)
+            final = None
+            if not patch.source_invalidation:
+                from aika.research_audit_store import validate_audit_transition
+                final = validate_audit_transition(current, candidate, read=lambda key: self.workspace.read(
+                    conversation_id, task_id, candidate.manifest[key].content_hash))
         except (ValidationError, StateConflict, ValueError) as exc:
             raise ConversationConflictError(f"研究增量提交无效: {exc}") from None
         if patch.evidence_uids:
@@ -602,9 +831,28 @@ class ConversationStore:
                         raise ConversationConflictError("证据 UID 与原文不一致")
                 except (TypeError, ValueError, AttributeError) as exc:
                     raise ConversationConflictError("证据 UID 或原文无效") from exc
+        publishes_verified_report = (candidate.status == "completed"
+                                     and candidate.effective_config.get("publication_contract_version") == 1)
         saved_events = turn.setdefault("events", [])
+        generation = next((e.get('generation_id') for e in reversed(saved_events)
+                           if e.get('type') == 'draft_replaced'), None)
         for raw in events:
             event = dict(raw)
+            if publishes_verified_report and (event.get("type") != "task"
+                    or event.get("outcome", candidate.outcome) != candidate.outcome):
+                raise ConversationConflictError("发布事件与已核验报告状态不一致")
+            if event.get('type') == 'draft_replaced':
+                if {'answer', 'result'} & set(patch.turn):
+                    raise ConversationConflictError('草稿替换不能同时覆盖正文或结果')
+                replacement = event.get('generation_id')
+                operation = next((o for o in candidate.budget.operations if o.operation_id == replacement), None)
+                if not replacement or operation is None or operation.kind != 'artifact' or operation.node != 'generate_answer' or operation.attempt_id != attempt_id or operation.status != 'prepared':
+                    raise InactiveAttemptError('新草稿缺少当前执行批次的有效生成操作')
+                if any(e.get('type') == 'draft_replaced' and e.get('generation_id') == replacement for e in saved_events):
+                    raise InactiveAttemptError('不能重新启用历史 generation')
+                generation = replacement
+            if event.get('type') == 'answer_delta' and generation is not None and event.get('generation_id') != generation:
+                raise InactiveAttemptError('正文不属于当前 generation，拒绝迟到片段')
             if event.get("attempt_id", attempt_id) != attempt_id:
                 raise ConversationConflictError("事件属于失效的执行批次")
             if event.get("type") == "task" and event.get("status") != candidate.status:
@@ -638,12 +886,19 @@ class ConversationStore:
             saved_events.append(event)
             if event.get("type") == "draft_replaced":
                 turn["answer"] = ""
+                if isinstance(turn.get("result"), dict):
+                    turn["result"] = {**turn["result"], "answer": ""}
             if event.get("type") == "answer_delta":
                 turn["answer"] = turn.get("answer", "") + event["content"]
         turn.update(patch.turn, research=candidate.model_dump(mode="json"), status=candidate.status,
                     outcome=candidate.outcome)
+        if publishes_verified_report:
+            result = turn.get("result")
+            if (final is None or turn.get("answer") != final["answer"]
+                    or not isinstance(result, dict) or result.get("answer") != final["answer"]):
+                raise ConversationConflictError("待发布正文与已核验最终报告不一致")
         conversation["updated_at"] = now_iso()
-        self._write(path, conversation)
+        self._write(path, conversation, _loaded=loaded)
         return turn
 
     def merge_research_transition(self, conversation_id: str, task_id: str, *, attempt_id: str,
@@ -654,7 +909,7 @@ class ConversationStore:
             turn = self.task(conversation_id, task_id)
             current = self._research(conversation_id, turn)
             if current.attempt_id != attempt_id or current.status not in ACTIVE:
-                raise ConversationConflictError("研究执行批次已失效")
+                raise InactiveAttemptError("研究执行批次已失效")
             try:
                 return self.commit_research_transition(conversation_id, task_id,
                     expected_revision=current.revision, attempt_id=attempt_id, updates=patch,
@@ -671,11 +926,28 @@ class ConversationStore:
             raise ConversationNotFoundError(task_id)
         current = self._research(conversation_id, turn)
         if current.attempt_id != attempt_id or current.status not in ACTIVE:
-            raise ConversationConflictError("研究执行批次已失效")
-        return self.workspace.put(conversation_id, task_id, value)
+            raise InactiveAttemptError("研究执行批次已失效")
+        from aika.research_workspace import CommitUncertainError
+        from aika.research_errors import PersistenceWriteError
+        try:
+            return self.workspace.put(conversation_id, task_id, value)
+        except CommitUncertainError:
+            # An object may be visible, but its reference was not committed.
+            self.observe_execution_failure(conversation_id, task_id, attempt_id, 'commit_unknown', commit_scope='object')
+            raise
+        except OSError as exc:
+            self.observe_execution_failure(conversation_id, task_id, attempt_id, 'write', commit_scope='object')
+            raise PersistenceWriteError('成果写入或同步失败') from exc
+        except WorkspaceError:
+            self.observe_execution_failure(conversation_id, task_id, attempt_id, 'validation', commit_scope='object')
+            raise
 
     @conversation_locked
     def read_research_artifact(self, conversation_id: str, task_id: str, artifact_id: str, *, source_status=None):
+        with self._observation_lock:
+            uncertain = self._uncertain_commits.get(conversation_id)
+            if uncertain and task_id in uncertain['affected']:
+                raise ConversationConflictError('recovery_write_failed: 提交未确认，暂不公开成果')
         turn = self.task(conversation_id, task_id)
         # Targeted artifact reads validate the state and dependency closure only;
         # full workspace verification remains mandatory on recovery and writes.
@@ -722,6 +994,13 @@ class ConversationStore:
             if entry.original_object_hash:
                 self.workspace.read(conversation_id, task_id, entry.original_object_hash)
             objects[key] = self.workspace.read(conversation_id, task_id, entry.content_hash)
+        content = objects[artifact_id]
+        if isinstance(content, dict) and content.get("type") == "coverage_selection_audit_note" and not artifact.origin_task_id:
+            from aika.research_audit_store import resolve_audit_note
+            try:
+                resolve_audit_note(content, state, artifact_id=artifact_id, read=lambda ref: objects[ref])
+            except (ValueError, KeyError, TypeError, IndexError):
+                raise WorkspaceError("audit_invalid", "阶段审计对象或依赖绑定无效") from None
         return objects[artifact_id]
 
     def register_research_evidence(self, conversation_id, task_id, *, attempt_id, evidence_uids, artifacts=None):
@@ -795,6 +1074,9 @@ class ConversationStore:
         Execution/object writes still use the ordinary full validation path. This
         path cannot repair unknown schemas or replace checkpoints and artifacts.
         """
+        with self._observation_lock:
+            if after['id'] in self._uncertain_commits:
+                raise ConversationConflictError('提交结果尚未确认，禁止补偿写入或重放')
         if self._load_path(path) != before:
             raise RecoveryConflict("会话已变化，请刷新后重试")
         if before.get("deletion") is not None:
@@ -833,7 +1115,7 @@ class ConversationStore:
         if not found:
             raise ConversationNotFoundError(task_id)
         self._index_research_events(before, after)
-        atomic_write(path, encode_json(after))
+        self._atomic_conversation_write(path, before, after)
 
     @conversation_locked
     def _recover_conversation(self, conversation_id):
@@ -944,7 +1226,7 @@ class ConversationStore:
         safe_status = lambda value: value if isinstance(value, str) and value in statuses else None
         view = self._recovery_view(conversation_id, turn)
         return {"task_id": identifier(turn.get("task_id")), "attempt_id": identifier(attempt_id),
-            "attempt_status": safe_status(attempt.get("status")), "status": view.get("effective_status", safe_status(turn.get("status"))),
+            "attempt_status": 'interrupted' if view.get('commit_outcome') == 'unknown' else safe_status(attempt.get("status")), "status": view.get("effective_status", safe_status(turn.get("status"))),
             "checkpoint_id": identifier(raw.get("checkpoint_id")), "revision": revision if type(revision) is int and revision >= 0 else None,
             "recovery": view,
             **({"failure": operation["failure"]} if operation and operation.get("failure") else {})}
@@ -958,6 +1240,8 @@ class ConversationStore:
         if turn is None:
             raise ConversationNotFoundError(task_id)
         current = self.resume_response(conversation_id, turn)
+        if conversation_id in self.execution_disabled:
+            raise RecoveryConflict("存储或提交结果未确认，不能继续执行", current)
         params = {"request_id": request_id, "expected_checkpoint_id": expected_checkpoint_id,
                   "expected_revision": expected_revision}
         from aika.research_recovery import resume_operations
@@ -1122,6 +1406,8 @@ class ConversationStore:
         return conversation_messages_from_turns(api_projection.redact_deleted_sources(self.get(conversation_id)).get("turns") or [])
 
     def _load_with_path(self, conversation_id: str) -> tuple[dict[str, Any], Path]:
+        if conversation_id in self.execution_disabled:
+            raise ConversationConflictError('recovery_write_failed: 存储故障后已停止后续写入')
         path = self._path_for_id(conversation_id)
         if path is None:
             raise ConversationNotFoundError(conversation_id)
@@ -1151,6 +1437,9 @@ class ConversationStore:
             if path.is_symlink():
                 raise InvalidConversationError("Conversation path cannot be a symbolic link")
             payload = decode_json(path.read_bytes())
+        except OSError as exc:
+            from aika.research_errors import PersistenceReadError
+            raise PersistenceReadError('会话读取失败') from exc
         except (ValueError, UnicodeError, RecursionError) as exc:
             raise InvalidConversationError(f"Invalid conversation JSON: {path.name}") from exc
         if not isinstance(payload, dict):
@@ -1289,11 +1578,19 @@ class ConversationStore:
                     "created_at": event.get("created_at") or now_iso()})
             turn["events"] = [*prefix, *combined]
 
-    def _write(self, path: Path, conversation: dict[str, Any]) -> None:
+    def _write(self, path: Path, conversation: dict[str, Any], *, _loaded=None) -> None:
         before = None
-        if path.exists():
-            before = self._load_path(path)
+        if _loaded is not None and _loaded.external_calls == _STORE_EXTERNAL_CALLS.get():
+            before = _loaded.take(self, path)
+            # Recheck bytes at the original write boundary. In particular a
+            # matching revision is not evidence that objects remain intact.
             self._ensure_writable(before)
+        else:
+            if _loaded is not None:
+                _loaded.active = False
+            if path.exists():
+                before = self._load_path(path)
+                self._ensure_writable(before)
         self._ensure_writable(conversation)
         for turn in conversation["turns"]:
             if "research" in turn:
@@ -1308,4 +1605,6 @@ class ConversationStore:
                 if turn["status"] == "completed" and not answer.strip():
                     raise InvalidConversationError("研究任务没有可用报告，不能保存为空白成功结果")
         self._index_research_events(before, conversation)
-        atomic_write(path, encode_json(conversation))
+        if _loaded is not None and _file_identity(path) != _loaded.file_identity:
+            raise ResearchRevisionConflict("写入前会话文件已变化，必须重新加载")
+        self._atomic_conversation_write(path, before, conversation)

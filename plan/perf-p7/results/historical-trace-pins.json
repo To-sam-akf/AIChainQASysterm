@@ -1,0 +1,122 @@
+[
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p4-1796627038872483337/04-20-formal-1-B-full/trace.jsonl",
+    "sha256": "5b2c1839751e641800df0a4bd04cabfb9f70cd2810a00b805c831e68812bd3ab"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p4-1796627038872483337/05-20-formal-2-B-full/trace.jsonl",
+    "sha256": "e80565e279f87e8a9820ad9342bf64ee18adbb688cbab8cf18a3531e9342f2fd"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p4-1796627038872483337/08-20-formal-3-B-full/trace.jsonl",
+    "sha256": "dc668dc352935cd64e83fdd1e05d96f00ab22a2ea18c2ff347c57d18c4f22bff"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p4-1796627038872483337/14-5-formal-1-B-full/trace.jsonl",
+    "sha256": "31092dac1d52ba1ace07d897ac25c387857ed844d646429fc81f44a2964863cc"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p4-1796627038872483337/15-5-formal-2-B-full/trace.jsonl",
+    "sha256": "52e3f1d9ffd59bc360078e9192c2cc06087224075d67b46f478e0c93641dc676"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p4-1796627038872483337/18-5-formal-3-B-full/trace.jsonl",
+    "sha256": "7e9c7bd5d711a90c78a9c0f305d6b743e65e741774c99293f086dece6b34dacf"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p5-1796632584156676017/04-20-B-1/server-trace.json",
+    "sha256": "9d9cdaabec8b262287b6179afaa0dd3f8a9ef33680eb2234a7bc14015dee2953"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p5-1796632584156676017/05-20-C-1/server-trace.json",
+    "sha256": "55bfd25288d049ea0569aa33f931a160a76636fd2a2f85412c7b832e90bd2153"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p5-1796632584156676017/06-20-C-2/server-trace.json",
+    "sha256": "a9f7e1a4959d3d920f780c3c1be4bd8c7e7af61f2ee310665a0f0fb070e0bf05"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p5-1796632584156676017/07-20-B-2/server-trace.json",
+    "sha256": "d061817d873746c99af6797a012447bd02da82f6a430b89ff6f673bf72325355"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p5-1796632584156676017/08-20-B-3/server-trace.json",
+    "sha256": "03246dd376eae270c2ddaf402491cae5bc102e5688d956e0c260de0f4243b852"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p5-1796632584156676017/09-20-C-3/server-trace.json",
+    "sha256": "c8bcaebcdbf32e81258a98dd621b1e401811e5b4b222043ed64c1096dbf38ab2"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p5-1796632584156676017/10-5-B-1/server-trace.json",
+    "sha256": "30f50b01bc4ada465d84386daba3c275a5f8ac92ab3cf2c9e2912c7d6a31fc29"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p5-1796632584156676017/11-5-C-1/server-trace.json",
+    "sha256": "ce863713d2974ef33e13b30f2367a9fe40b83793bb00b9cb02a4eba78813e582"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p5-1796632584156676017/12-5-C-2/server-trace.json",
+    "sha256": "173cc1498e7e9c5e3b61b5bf791e103a1c07ff8e8db9cece6718d0d55e9fd860"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p5-1796632584156676017/13-5-B-2/server-trace.json",
+    "sha256": "b840223f5599deded40c028b39d7277a9e08981637bd5c66eee0a06b8cef000a"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p5-1796632584156676017/14-5-B-3/server-trace.json",
+    "sha256": "384633168cac0ea09a3212d79d16b45bba6b156de543a420ebd201e9b30ac903"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p5-1796632584156676017/15-5-C-3/server-trace.json",
+    "sha256": "ddd2a62c108c9fdf69ae0a54cbe6c44b639e6eda9653ebb4bc949635f9223ac7"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p6-1796654032021458733/01-20-C-1/server-trace.json",
+    "sha256": "e3557b57cf0dfcc04b4fc86974a9bc6b488ce9779442e783a54d8450b98502a6"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p6-1796654032021458733/02-20-D-1/server-trace.json",
+    "sha256": "b288655cfd212275f5d081f16a34df4345f286adcf09c47c318cca1937241fa9"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p6-1796654032021458733/03-20-D-2/server-trace.json",
+    "sha256": "2b1f4ede139dab01c1a10d74cd1ad10aff7a7811c29766275ac52622ecd6d703"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p6-1796654032021458733/04-20-C-2/server-trace.json",
+    "sha256": "48a7fdfc1fae254eeedecffdf16081531acb9371a439f949ab04787271f16c62"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p6-1796654032021458733/05-20-C-3/server-trace.json",
+    "sha256": "8d9d1d8c7b3579317f68ce4ec5e31dd54f25acb21c3704af98804028c913c634"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p6-1796654032021458733/06-20-D-3/server-trace.json",
+    "sha256": "16aaedcbf7803d0a0f5af8ee41ae7e8b46b98290bb4ee5b16a5f0dfaced5311d"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p6-1796654032021458733/07-5-C-1/server-trace.json",
+    "sha256": "ea520fc9256612e5ec1feab2dd29d0dd816f15562107431ab452502f5f56a46a"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p6-1796654032021458733/08-5-D-1/server-trace.json",
+    "sha256": "1597f9c2dd62dbeaf2bdffb50b80feb2f4a951cbb2da502a8cf58f03aa33f7d2"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p6-1796654032021458733/09-5-D-2/server-trace.json",
+    "sha256": "6b038c7d1b8eac56ce763739698804c93eb866e74d58ff478e3ee7584938500d"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p6-1796654032021458733/10-5-C-2/server-trace.json",
+    "sha256": "139134b560ab8806e9e733dce2ce0746560de5e9f095e836e204e46f9b7cd613"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p6-1796654032021458733/11-5-C-3/server-trace.json",
+    "sha256": "1bca7441e08fbb78835032789b6eba8ac6b2c709e9ff610311669d20167d1803"
+  },
+  {
+    "path": "/tmp/aika-stream-perf-yUs0ZU/runs/p6-1796654032021458733/12-5-D-3/server-trace.json",
+    "sha256": "4eabe76224f7f68b169558409852e7a8500fd655d7147c9e7b8fded54035c6ac"
+  }
+]

@@ -32,13 +32,19 @@ class CountedIndex(SingleRagIndex):
         return super().search(*args,**kwargs)
 
 
-def setup(directory):
+def setup(directory, *, legacy_audit=False):
     store=ConversationStore(directory);cid=store.create()['id']
     engine=QAEngine(data_version="offline-fixture-v1", rag_index=CountedIndex(),llm_client=CountedModel())
     turn={'task_id':'research','question':'浪潮信息有哪些AI服务器业务？','status':'pending',
           'lead_role_id':'chief','thinking_enabled':False,'reasoning_effort':'',
           'request_id':'request','request_signature':'signature','events':[],'answer':'','result':{}}
     runtime=TaskResearchRuntime.initial(store,cid,turn,engine)
+    if legacy_audit:
+        # Explicit synthetic pre-p3 task, before admission/initial DTO creation.
+        from aika.research_state import ResearchState, revised, config_fingerprint
+        state = ResearchState.model_validate(turn['research'])
+        config = {k: v for k, v in state.effective_config.items() if k not in {'selection_audit_version', 'final_selection_version', 'publication_contract_version'}}
+        turn['research'] = revised(state, effective_config=config, config_fingerprint=config_fingerprint(config)).model_dump(mode='json')
     runtime.initialize_inputs(turn,[])
     store.begin_task(cid,turn);runtime.start()
     return store,cid,engine,runtime

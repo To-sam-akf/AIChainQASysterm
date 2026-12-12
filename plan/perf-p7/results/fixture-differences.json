@@ -1,0 +1,4777 @@
+[
+  {
+    "fixture": "objects-small",
+    "added_manifest": {},
+    "removed_manifest": [],
+    "removed_objects": [],
+    "changes": [
+      "append manifest entries only"
+    ],
+    "retained_state_sha256": "cd966379bf6c6d44eb21d82cacc9e7d53c0a517f5ccf8a45aca102206d468e60"
+  },
+  {
+    "fixture": "objects-medium",
+    "added_manifest": {
+      "p7-synthetic-0000": {
+        "artifact_id": "p7-synthetic-0000",
+        "content_hash": "430611f255454157873f9901b6936d584688da3a36f32d1966fdcfd29a07a369",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0001": {
+        "artifact_id": "p7-synthetic-0001",
+        "content_hash": "ffa275dc89110d96a2082f3243d54079ea34c7cf09ec39aaabe448b70386a9a4",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0002": {
+        "artifact_id": "p7-synthetic-0002",
+        "content_hash": "8d465de98e70cf1d5a028a60eb18a81b96099495718be8121590cd51e8e9e667",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0003": {
+        "artifact_id": "p7-synthetic-0003",
+        "content_hash": "2a95ba83fd616cfba03b902a0d149426ed11f57589634568b0c8fc823b7a8f23",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0004": {
+        "artifact_id": "p7-synthetic-0004",
+        "content_hash": "93fa4865fede64c4ec8c51186dca96527fb2cfad9bc0cd4dc9161b41b0d0df57",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0005": {
+        "artifact_id": "p7-synthetic-0005",
+        "content_hash": "8b38b2eb4f87a2a91a295163cff31c738d6312663881402df7269ec0e2f2f3b7",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0006": {
+        "artifact_id": "p7-synthetic-0006",
+        "content_hash": "91fda0b620c4c57f3d8cec7df001d82f23a2fef429eb035c4b1bcb75a1e3422d",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0007": {
+        "artifact_id": "p7-synthetic-0007",
+        "content_hash": "fab10aa6aa28d6841f7865416d19b8094b138ca12066c0e61e179881cdd433b2",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0008": {
+        "artifact_id": "p7-synthetic-0008",
+        "content_hash": "bc44e28f531695f1a1d98e1eb852d5f962f2da4e0e6f925621cbf66a714185a2",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0009": {
+        "artifact_id": "p7-synthetic-0009",
+        "content_hash": "c4a2f552224799aad762733caaca9f606e974f601e1af770ffc8fea8270995fc",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0010": {
+        "artifact_id": "p7-synthetic-0010",
+        "content_hash": "1b732482d14b67d6de11aa713262dabf9085ade948f8fc975c222191ef0406d2",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0011": {
+        "artifact_id": "p7-synthetic-0011",
+        "content_hash": "838a40081aa2dfc36819660d7645a18dee3c8852596abfe58234badb0cb57f08",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0012": {
+        "artifact_id": "p7-synthetic-0012",
+        "content_hash": "d0ec3aa15273e667e66340b6fbe808b519559bb4d921d87cdeb650a2ac3872f3",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0013": {
+        "artifact_id": "p7-synthetic-0013",
+        "content_hash": "d750dac5aee883ed0840d35ceff1410e9495686fbd016e30bdd74338b7957242",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0014": {
+        "artifact_id": "p7-synthetic-0014",
+        "content_hash": "e11514404cd9b8bf8ffea0497f21e7e32066d3dfcdaca619117e7644166cad05",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0015": {
+        "artifact_id": "p7-synthetic-0015",
+        "content_hash": "9cbdaaae065009d50eb2f48394b5b0298c5f9c112f7d89b496b57f79eebe507a",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0016": {
+        "artifact_id": "p7-synthetic-0016",
+        "content_hash": "929052fb980afaab1b2e5f018eb7512051543282552ccd248f72d0333044951c",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0017": {
+        "artifact_id": "p7-synthetic-0017",
+        "content_hash": "ceec21e7cf393f1192ab2b648d4c9811296c9ef9b8602e3d2e7f1cb713dabf46",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0018": {
+        "artifact_id": "p7-synthetic-0018",
+        "content_hash": "f336ff516f93b222c1a0ea5e1f3dc68eee9cf7e10f88081ffb0eb177a7a67913",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0019": {
+        "artifact_id": "p7-synthetic-0019",
+        "content_hash": "d6384be283188e03dda9d2ea15439f7f5c07115e88d4680503c73dedfd72412c",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0020": {
+        "artifact_id": "p7-synthetic-0020",
+        "content_hash": "fa3e47c5a5290fd1c4ef97a0b5976fdb540df674c96731ef193f09a401f57b5a",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0021": {
+        "artifact_id": "p7-synthetic-0021",
+        "content_hash": "bb17b994ecb7bbe84454552890363e7ba60379ee8724d8edd4d0f21b6a585529",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0022": {
+        "artifact_id": "p7-synthetic-0022",
+        "content_hash": "82afac32abfc212e95bc2a2a44bad48fb1a0a9043bd528c2b687e3f9c744f235",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0023": {
+        "artifact_id": "p7-synthetic-0023",
+        "content_hash": "0bd3ee09b5e863bd09f0ead7f100456faffc97b089210a5c2289b956a6d67887",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0024": {
+        "artifact_id": "p7-synthetic-0024",
+        "content_hash": "e6317de68c1c471353279561b92218452f7d41e3b503cc0982717f99ded1b190",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0025": {
+        "artifact_id": "p7-synthetic-0025",
+        "content_hash": "b656fc1a3b2dad87c300f0ba9af9209ec7568c8f4ca8da5a9e197d3b166e1e88",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0026": {
+        "artifact_id": "p7-synthetic-0026",
+        "content_hash": "a00e9fadbab66122c2a51bf54c9fcdebccee41bbf01a3f30bd2548685ae11d44",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0027": {
+        "artifact_id": "p7-synthetic-0027",
+        "content_hash": "b660cb8789d80a4701e0e146e2579eac082de8ad406c90d88edc2baf0943288a",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0028": {
+        "artifact_id": "p7-synthetic-0028",
+        "content_hash": "43dcc6e9a880000050b08dadd2083f486ae4ec3bfcb2d4fd6fbb6707065d971b",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0029": {
+        "artifact_id": "p7-synthetic-0029",
+        "content_hash": "0812092d847155cac168107f1600c5582f8d2071d4fb2e948d3b89defc6873de",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0030": {
+        "artifact_id": "p7-synthetic-0030",
+        "content_hash": "f4094e41cf2230379bd4287b5ca7a84fb4e745f11e9a821b41f34b24042726c9",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0031": {
+        "artifact_id": "p7-synthetic-0031",
+        "content_hash": "bec187eabc9d69f2230f338aae903c12ed7ac8359293ebf0b2e06c98b901a6bc",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0032": {
+        "artifact_id": "p7-synthetic-0032",
+        "content_hash": "e49d4e8e42a9dc2e7e3ec9ad0d03ab19e19aa7cdf956f724c32080e859665272",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0033": {
+        "artifact_id": "p7-synthetic-0033",
+        "content_hash": "97ef677d78cbf73340d9db6765b9d8419c50d9d7f8ee9bed6d2a42e3fd7f08b4",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0034": {
+        "artifact_id": "p7-synthetic-0034",
+        "content_hash": "91712fc16da0195a5428d0090e76fe19d450d7df1ac8b9ad4b239d6f3007379d",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0035": {
+        "artifact_id": "p7-synthetic-0035",
+        "content_hash": "36a886c8d4cbe8f499aa4c6662ac5f29a1c0a57a67611877c79248321a40b604",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0036": {
+        "artifact_id": "p7-synthetic-0036",
+        "content_hash": "e84e74b8c523748484b352553b2aa09f5e2654aff28f243b80f18b79fc4d7597",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0037": {
+        "artifact_id": "p7-synthetic-0037",
+        "content_hash": "b242209ec54974e0a0c992f9ac46be434800c8ba115d0eebc0ebb7d3eb999489",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0038": {
+        "artifact_id": "p7-synthetic-0038",
+        "content_hash": "c00254e991505733b057046a634a8f75c467e0805f0a30a4087e1843d3eabf14",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0039": {
+        "artifact_id": "p7-synthetic-0039",
+        "content_hash": "42535c7a645e2e59e6b08d31425debf5d4472046ea12c4fe6b0eec5e21ae29cf",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0040": {
+        "artifact_id": "p7-synthetic-0040",
+        "content_hash": "dbf063c695c3d49598bc31fdb2465d308ed1d4fd44e41242da983244ebf9d9b0",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0041": {
+        "artifact_id": "p7-synthetic-0041",
+        "content_hash": "0bb6e6a9212013c086a78b82b14ba1eda1737d93a23d79e06405dff638cbf00c",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0042": {
+        "artifact_id": "p7-synthetic-0042",
+        "content_hash": "09c3ce75681ffabecb15bdf83584bc230a84edcd0f0939ed0e2dc869c36d2823",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0043": {
+        "artifact_id": "p7-synthetic-0043",
+        "content_hash": "cd1c92a7a2e8d8607e601890cc74dfdbece5e6a229ed3abedbe650415dd0c2fa",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0044": {
+        "artifact_id": "p7-synthetic-0044",
+        "content_hash": "7bc4c6a55c9c881a55da449bdfd87caa2ff74c524091e61e14f85d70d2e3a127",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0045": {
+        "artifact_id": "p7-synthetic-0045",
+        "content_hash": "367a6d452040aaa5b409eec4b789a0ee111dd862ea92e51dbc40e748a2fd5d7d",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0046": {
+        "artifact_id": "p7-synthetic-0046",
+        "content_hash": "e173e2b031943ce383bdf35ce8475c2b1d686be44fc9c16397e511c3f4ee86ac",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0047": {
+        "artifact_id": "p7-synthetic-0047",
+        "content_hash": "e4a202e1beb96f0a4b6e68798613720c64364339e3f3a829df078cb88696e2a1",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0048": {
+        "artifact_id": "p7-synthetic-0048",
+        "content_hash": "98d8766d9cbbcc8a722b7168c18ce81eb76f9d7fedc7f94387319a6db3c02fff",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0049": {
+        "artifact_id": "p7-synthetic-0049",
+        "content_hash": "e6036d5019590b27a5e50dbb24a484980a5fce9951c7519685e2c06add89c8d6",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0050": {
+        "artifact_id": "p7-synthetic-0050",
+        "content_hash": "b72fac1e07a7b3c303a9484e5a556b0bb9da7e250180d85a4be58bb31df617e0",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0051": {
+        "artifact_id": "p7-synthetic-0051",
+        "content_hash": "eb1155db835565ae88e01d8645b4faa20daea51435edbad86ce164d6552bb337",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0052": {
+        "artifact_id": "p7-synthetic-0052",
+        "content_hash": "d7a2651a596a5ee4c46522153d3631cc69439a48b859f67d1d6a82cc7fb556be",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0053": {
+        "artifact_id": "p7-synthetic-0053",
+        "content_hash": "0af0c34dd3b829a4938ed53f59dea7f499850f8aa8e09851e91cf7c008273222",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0054": {
+        "artifact_id": "p7-synthetic-0054",
+        "content_hash": "6a4dfad65b0b61f1595126404f65ec166a1cc62672f41d3686837f4d888447dd",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0055": {
+        "artifact_id": "p7-synthetic-0055",
+        "content_hash": "fd85144e092927c6de39a86bbdf589f9b6d613d4543cd37331163926d2b78fe9",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0056": {
+        "artifact_id": "p7-synthetic-0056",
+        "content_hash": "5336566b3f649f637442903e77753aedde41537f3f647110efabbeb829501128",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0057": {
+        "artifact_id": "p7-synthetic-0057",
+        "content_hash": "974d28a8540922709663d93897db68a65cd0a50569e4329c3682d8d9d1c3d2c9",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0058": {
+        "artifact_id": "p7-synthetic-0058",
+        "content_hash": "335536bd81ee406b645dbbaa6f55fd3f8dac4e0b23ee50f821931441658fd5fa",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0059": {
+        "artifact_id": "p7-synthetic-0059",
+        "content_hash": "b60e9a71dde262e49c0eb6d69002334eb635fd8fe0f5e6b27e8addcca588e1a2",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0060": {
+        "artifact_id": "p7-synthetic-0060",
+        "content_hash": "25d122f21ae5be05d182ec2bb9cae8647fb804410a10cd4e1e2f1b6d89bde4ac",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0061": {
+        "artifact_id": "p7-synthetic-0061",
+        "content_hash": "98fc9b2aadc55fe1b69de149580e86cd719f7a09762c140e7287327fe0514f0f",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0062": {
+        "artifact_id": "p7-synthetic-0062",
+        "content_hash": "7c4f896f6a3e12795b2c04b52234d292c6be226ccdc61ec230c697cdf82c4b5c",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0063": {
+        "artifact_id": "p7-synthetic-0063",
+        "content_hash": "543fa3c8608abaa110bf1c4536a25c47a1c30e293636276d7bc9a999492105b9",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0064": {
+        "artifact_id": "p7-synthetic-0064",
+        "content_hash": "70971eef6e801f612bbdea08ecf5321201c200ae9e42459909bdeae61f5b5fae",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0065": {
+        "artifact_id": "p7-synthetic-0065",
+        "content_hash": "e964dc0cbf0828f088effc49510c7a6e32347276566a1587ea39023b4cb4e692",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0066": {
+        "artifact_id": "p7-synthetic-0066",
+        "content_hash": "836a1e6227c2a0c9155b7b76311ec036cd595d9c2fdafdad7c335729b479c739",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0067": {
+        "artifact_id": "p7-synthetic-0067",
+        "content_hash": "4a8cd5b6b4d097c27764bbb01c49fb48984dbe59938c5c6a2f60c87d8429da33",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0068": {
+        "artifact_id": "p7-synthetic-0068",
+        "content_hash": "9e69296fbafe12cb832a2db59962c16e7bb274edba91a4c9cbc2fe1a74f4eccd",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0069": {
+        "artifact_id": "p7-synthetic-0069",
+        "content_hash": "affb3dc606bbbecab1d9ff2ba6aaa05ba5fe6b8bc29fb7d6e52f87348da954f5",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0070": {
+        "artifact_id": "p7-synthetic-0070",
+        "content_hash": "e844bf8efafa56e4f1579f9a42c9064b2d82f86b6c33c7fe3d3bc3cbc04afc42",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0071": {
+        "artifact_id": "p7-synthetic-0071",
+        "content_hash": "bf043082d76fdb1e815242659ecaed1a1f77c74745bb2fd27e4d2aeaf0f1d766",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0072": {
+        "artifact_id": "p7-synthetic-0072",
+        "content_hash": "69b28acc9b295c5ef24296356c7261d359a0e2cb4906fc992db4d9a1ef15b535",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0073": {
+        "artifact_id": "p7-synthetic-0073",
+        "content_hash": "fe3c8c55c529ed162b3d1b2e4f9d25428c40a83d74ef346efa24c7856a5a56fa",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0074": {
+        "artifact_id": "p7-synthetic-0074",
+        "content_hash": "8ec4bae9482812feb29309b2a51cba9fdd09d3861f3e7dfa6297191626ba5332",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0075": {
+        "artifact_id": "p7-synthetic-0075",
+        "content_hash": "e756e7ba00dd973ef0abc18d3a8f767156173a0d1fc1ca462bb3c6221be6cb0b",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0076": {
+        "artifact_id": "p7-synthetic-0076",
+        "content_hash": "ed3eb4f5b395e52fec34947c6174bc6c04fa7947ae55d82ae6c1fa3480d824bf",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0077": {
+        "artifact_id": "p7-synthetic-0077",
+        "content_hash": "c84d9228e004b2bc841654f1b71bf6f070a1cfdb91bbb18ed5f47aeedf1f6c00",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0078": {
+        "artifact_id": "p7-synthetic-0078",
+        "content_hash": "4d36499affff202a4a821115aec7bed35eec0c03d04881e7593437d91fc1d463",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0079": {
+        "artifact_id": "p7-synthetic-0079",
+        "content_hash": "5681dfa8d660e808b9b8c07307f2a17fc70c1e16466cbf2f102110e87abfefa2",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0080": {
+        "artifact_id": "p7-synthetic-0080",
+        "content_hash": "63d1d2f62a5b56cf0eb4484050717efdae553d48d1179362cadf36ab35ab8996",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0081": {
+        "artifact_id": "p7-synthetic-0081",
+        "content_hash": "d0214ddf90986d8c2606ea038d8dc335222ac82458f946899bc64c58952ee427",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0082": {
+        "artifact_id": "p7-synthetic-0082",
+        "content_hash": "d577ce7fbab9679e9a2ea23282c915559860e84c068f9cab183b56c885e021ff",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0083": {
+        "artifact_id": "p7-synthetic-0083",
+        "content_hash": "95c5ebd6906297b709add53d8ca0853c8653007f0e28c4c75832fa2099a5f7f0",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0084": {
+        "artifact_id": "p7-synthetic-0084",
+        "content_hash": "83ebfcebfd7300f64df2e84675b164c949137c9af3774efdd5b290f152648099",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0085": {
+        "artifact_id": "p7-synthetic-0085",
+        "content_hash": "9fbb4b3fae06dba16d907cc3f52e409840b1bbc4931e0bdf8600d00554702721",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0086": {
+        "artifact_id": "p7-synthetic-0086",
+        "content_hash": "45f9e1f1eace47fe5370cc9f022a8de6cae89edc01596f4e64a637d6c38a5c4f",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0087": {
+        "artifact_id": "p7-synthetic-0087",
+        "content_hash": "8659d4a9d336cf5ec6f9c7c4ac229f562382f9c3f0ae9a5cfddc302ba9a40f99",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0088": {
+        "artifact_id": "p7-synthetic-0088",
+        "content_hash": "517fcc4a8ce6d0b27e1908c78ff203133fe81400789452ea31651567d0433e13",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0089": {
+        "artifact_id": "p7-synthetic-0089",
+        "content_hash": "16dcb0464d50895f1a4bac42728b3ebf8984bb85eef7ed0b5fa54f95aa2e31a2",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0090": {
+        "artifact_id": "p7-synthetic-0090",
+        "content_hash": "4c1fc2af8f328efa81ba5feb2f7b8caf4ec357df7ece30debfa7ed6ed895b04d",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0091": {
+        "artifact_id": "p7-synthetic-0091",
+        "content_hash": "d4db6e47b38be15e29dc31de56553227a14198f7d873c184c27b05babfd29baa",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0092": {
+        "artifact_id": "p7-synthetic-0092",
+        "content_hash": "ac340b2acae8d83acca99e83932120e6ced4a5d595d886a30be5aefa94789b20",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0093": {
+        "artifact_id": "p7-synthetic-0093",
+        "content_hash": "2acf4a6d9332649b54c28262e52737860058a3757c7568aac1badcc70b6cfbce",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0094": {
+        "artifact_id": "p7-synthetic-0094",
+        "content_hash": "d4032b1be9b51e5da41766c117e1bce6def29974a5b741b37c0cd6f6b56f0abc",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0095": {
+        "artifact_id": "p7-synthetic-0095",
+        "content_hash": "738724df8c1b76a26a429843fdc49a9f7b04990d5ac606281c8db87a17fd0003",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0096": {
+        "artifact_id": "p7-synthetic-0096",
+        "content_hash": "f933888cd6d1b8805815d0a4196e979515c17a46f36682e0e4df8413b1ba0f7e",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0097": {
+        "artifact_id": "p7-synthetic-0097",
+        "content_hash": "b75adea16f4040723c44cc3a0d37d75aacb89b9ff5e2ebd5174e838c16aadd6f",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0098": {
+        "artifact_id": "p7-synthetic-0098",
+        "content_hash": "ea664537827ffb7cf7f215dcae382cc10301121847fbc59ef3eb02db949bbc6d",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0099": {
+        "artifact_id": "p7-synthetic-0099",
+        "content_hash": "8603ffae2d00c649bd863719fe7956f6e0c70b25a7ca15860e8f797056f9b05d",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0100": {
+        "artifact_id": "p7-synthetic-0100",
+        "content_hash": "5dbe53d7afd3fb50d3dd770303519df3a71c0e3cb21d65bc4dfc7b04a83f3596",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0101": {
+        "artifact_id": "p7-synthetic-0101",
+        "content_hash": "a71794aed3340975efdd9e7ea9f12487d7b5d1392d689b465165580791c52c8b",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0102": {
+        "artifact_id": "p7-synthetic-0102",
+        "content_hash": "d53f348260edac7942e8f7a81bfbba35237a87761907c82302802af8582127d1",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0103": {
+        "artifact_id": "p7-synthetic-0103",
+        "content_hash": "36fcfc567169e750792cbd6db3618af07f0cfe349a24baaa8c32504272f22d8e",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0104": {
+        "artifact_id": "p7-synthetic-0104",
+        "content_hash": "af8e77c65f06409e3926deca7747ce675652bdb172e4fb547ea94d055d13dd9d",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0105": {
+        "artifact_id": "p7-synthetic-0105",
+        "content_hash": "e69921f13e0103ce00ce3f8ffcfa11711b059708c2db388f221dab91e5fd818b",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0106": {
+        "artifact_id": "p7-synthetic-0106",
+        "content_hash": "486345610b1454c640de5349b28e59ca1ed61ec8bdf208fde0735c1cdd7fddec",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0107": {
+        "artifact_id": "p7-synthetic-0107",
+        "content_hash": "196a7f22f8c221de50dfa6c0ae2ebed32ccab794cbcf3da1d044d4f77ea63043",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0108": {
+        "artifact_id": "p7-synthetic-0108",
+        "content_hash": "d1785a01024a4d95bf95d5f0a4560864f41e9ad660d02e5b04f6b18a49e5fa7e",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0109": {
+        "artifact_id": "p7-synthetic-0109",
+        "content_hash": "b888775b397836d8273ffbf10c927282a2c856f439e49f048d4fc080d6dc6b78",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0110": {
+        "artifact_id": "p7-synthetic-0110",
+        "content_hash": "d424e8f0335d545abcd987cef961bbac52cd9138ad2cc3366b0a1c94ddc34c11",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0111": {
+        "artifact_id": "p7-synthetic-0111",
+        "content_hash": "378e54d9706b638b160ed9e9f2bfc093495bcbdd36d9fe94088a9cdf0d63f901",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0112": {
+        "artifact_id": "p7-synthetic-0112",
+        "content_hash": "199311b2c87c23e6dd13ab40cc86d5b5cea01c9eb245161fd6990101abf13ee6",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0113": {
+        "artifact_id": "p7-synthetic-0113",
+        "content_hash": "a2d6afa58879ab0d8ad7f7815b74026f497f79d368c3bfe46384fde7edf039e6",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0114": {
+        "artifact_id": "p7-synthetic-0114",
+        "content_hash": "1d95974861fc5f2bac920ac85a731a8c41b90ca6a6f45b7e5e21df5889e5b087",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0115": {
+        "artifact_id": "p7-synthetic-0115",
+        "content_hash": "11ccb28c176785864cf59e917c674865a246ffb948246f1d979adc9a283f2287",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0116": {
+        "artifact_id": "p7-synthetic-0116",
+        "content_hash": "301a447f4b72e53518bea045e3212673459ff87ed39bb7e10a70e57e5d47cc9a",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0117": {
+        "artifact_id": "p7-synthetic-0117",
+        "content_hash": "9e39a30a2c4f0708694f7687e450d934d565efdbcdac2f68173ca071b649174c",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0118": {
+        "artifact_id": "p7-synthetic-0118",
+        "content_hash": "9b4b5171ef38a54262d76a0038d99a7d84aae11d34abffb04cf1d673354b7261",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0119": {
+        "artifact_id": "p7-synthetic-0119",
+        "content_hash": "00b6ec262dc4b6e77377ce6df678380177d001480d7eef18753889081fba35f1",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0120": {
+        "artifact_id": "p7-synthetic-0120",
+        "content_hash": "de5728728358ae8b760f6c999bd60bfe01662d9ea50df38d4e827bfb897033ac",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0121": {
+        "artifact_id": "p7-synthetic-0121",
+        "content_hash": "297281c51d0aa35c52494f6d5410f42f56d376f61dad75ad9357e46ab87af6e5",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0122": {
+        "artifact_id": "p7-synthetic-0122",
+        "content_hash": "83049e3ce87bceb0c20e9c836f1ee72d2bc720c8e14ca9390437f6a636a2339e",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0123": {
+        "artifact_id": "p7-synthetic-0123",
+        "content_hash": "c647ba4007fe45342c7bb5ae064604926851007c1bf1ada2aa5fc9f89e76853e",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0124": {
+        "artifact_id": "p7-synthetic-0124",
+        "content_hash": "0e2e842cfa6aa83ec58cc3c74781af92d519730154703e531403ebcf5a65a1f8",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0125": {
+        "artifact_id": "p7-synthetic-0125",
+        "content_hash": "06c413de0b4b9e71c93772ec708eacb42e547b0cccee788f0bec27047c089b93",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0126": {
+        "artifact_id": "p7-synthetic-0126",
+        "content_hash": "639c789348d272a4f0a8b3f9853dbb96415cf21d9a0c114a980cb53a5c0a9b37",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0127": {
+        "artifact_id": "p7-synthetic-0127",
+        "content_hash": "1829b042d2684d1c68739697c2135636d011ba33d28ad00d62f9333a4e1c19aa",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0128": {
+        "artifact_id": "p7-synthetic-0128",
+        "content_hash": "b9b476c529840160ec7dee61747747e03013d68fa017799384da7091aa807550",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0129": {
+        "artifact_id": "p7-synthetic-0129",
+        "content_hash": "5bffb655bf5cbb484ba5b0d4d4d0037160e4216de6ee8e8e224778e4f8f69672",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      }
+    },
+    "removed_manifest": [],
+    "removed_objects": [],
+    "changes": [
+      "append manifest entries only"
+    ],
+    "retained_state_sha256": "cd966379bf6c6d44eb21d82cacc9e7d53c0a517f5ccf8a45aca102206d468e60"
+  },
+  {
+    "fixture": "objects-large",
+    "added_manifest": {
+      "p7-synthetic-0000": {
+        "artifact_id": "p7-synthetic-0000",
+        "content_hash": "430611f255454157873f9901b6936d584688da3a36f32d1966fdcfd29a07a369",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0001": {
+        "artifact_id": "p7-synthetic-0001",
+        "content_hash": "ffa275dc89110d96a2082f3243d54079ea34c7cf09ec39aaabe448b70386a9a4",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0002": {
+        "artifact_id": "p7-synthetic-0002",
+        "content_hash": "8d465de98e70cf1d5a028a60eb18a81b96099495718be8121590cd51e8e9e667",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0003": {
+        "artifact_id": "p7-synthetic-0003",
+        "content_hash": "2a95ba83fd616cfba03b902a0d149426ed11f57589634568b0c8fc823b7a8f23",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0004": {
+        "artifact_id": "p7-synthetic-0004",
+        "content_hash": "93fa4865fede64c4ec8c51186dca96527fb2cfad9bc0cd4dc9161b41b0d0df57",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0005": {
+        "artifact_id": "p7-synthetic-0005",
+        "content_hash": "8b38b2eb4f87a2a91a295163cff31c738d6312663881402df7269ec0e2f2f3b7",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0006": {
+        "artifact_id": "p7-synthetic-0006",
+        "content_hash": "91fda0b620c4c57f3d8cec7df001d82f23a2fef429eb035c4b1bcb75a1e3422d",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0007": {
+        "artifact_id": "p7-synthetic-0007",
+        "content_hash": "fab10aa6aa28d6841f7865416d19b8094b138ca12066c0e61e179881cdd433b2",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0008": {
+        "artifact_id": "p7-synthetic-0008",
+        "content_hash": "bc44e28f531695f1a1d98e1eb852d5f962f2da4e0e6f925621cbf66a714185a2",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0009": {
+        "artifact_id": "p7-synthetic-0009",
+        "content_hash": "c4a2f552224799aad762733caaca9f606e974f601e1af770ffc8fea8270995fc",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0010": {
+        "artifact_id": "p7-synthetic-0010",
+        "content_hash": "1b732482d14b67d6de11aa713262dabf9085ade948f8fc975c222191ef0406d2",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0011": {
+        "artifact_id": "p7-synthetic-0011",
+        "content_hash": "838a40081aa2dfc36819660d7645a18dee3c8852596abfe58234badb0cb57f08",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0012": {
+        "artifact_id": "p7-synthetic-0012",
+        "content_hash": "d0ec3aa15273e667e66340b6fbe808b519559bb4d921d87cdeb650a2ac3872f3",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0013": {
+        "artifact_id": "p7-synthetic-0013",
+        "content_hash": "d750dac5aee883ed0840d35ceff1410e9495686fbd016e30bdd74338b7957242",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0014": {
+        "artifact_id": "p7-synthetic-0014",
+        "content_hash": "e11514404cd9b8bf8ffea0497f21e7e32066d3dfcdaca619117e7644166cad05",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0015": {
+        "artifact_id": "p7-synthetic-0015",
+        "content_hash": "9cbdaaae065009d50eb2f48394b5b0298c5f9c112f7d89b496b57f79eebe507a",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0016": {
+        "artifact_id": "p7-synthetic-0016",
+        "content_hash": "929052fb980afaab1b2e5f018eb7512051543282552ccd248f72d0333044951c",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0017": {
+        "artifact_id": "p7-synthetic-0017",
+        "content_hash": "ceec21e7cf393f1192ab2b648d4c9811296c9ef9b8602e3d2e7f1cb713dabf46",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0018": {
+        "artifact_id": "p7-synthetic-0018",
+        "content_hash": "f336ff516f93b222c1a0ea5e1f3dc68eee9cf7e10f88081ffb0eb177a7a67913",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0019": {
+        "artifact_id": "p7-synthetic-0019",
+        "content_hash": "d6384be283188e03dda9d2ea15439f7f5c07115e88d4680503c73dedfd72412c",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0020": {
+        "artifact_id": "p7-synthetic-0020",
+        "content_hash": "fa3e47c5a5290fd1c4ef97a0b5976fdb540df674c96731ef193f09a401f57b5a",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0021": {
+        "artifact_id": "p7-synthetic-0021",
+        "content_hash": "bb17b994ecb7bbe84454552890363e7ba60379ee8724d8edd4d0f21b6a585529",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0022": {
+        "artifact_id": "p7-synthetic-0022",
+        "content_hash": "82afac32abfc212e95bc2a2a44bad48fb1a0a9043bd528c2b687e3f9c744f235",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0023": {
+        "artifact_id": "p7-synthetic-0023",
+        "content_hash": "0bd3ee09b5e863bd09f0ead7f100456faffc97b089210a5c2289b956a6d67887",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0024": {
+        "artifact_id": "p7-synthetic-0024",
+        "content_hash": "e6317de68c1c471353279561b92218452f7d41e3b503cc0982717f99ded1b190",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0025": {
+        "artifact_id": "p7-synthetic-0025",
+        "content_hash": "b656fc1a3b2dad87c300f0ba9af9209ec7568c8f4ca8da5a9e197d3b166e1e88",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0026": {
+        "artifact_id": "p7-synthetic-0026",
+        "content_hash": "a00e9fadbab66122c2a51bf54c9fcdebccee41bbf01a3f30bd2548685ae11d44",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0027": {
+        "artifact_id": "p7-synthetic-0027",
+        "content_hash": "b660cb8789d80a4701e0e146e2579eac082de8ad406c90d88edc2baf0943288a",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0028": {
+        "artifact_id": "p7-synthetic-0028",
+        "content_hash": "43dcc6e9a880000050b08dadd2083f486ae4ec3bfcb2d4fd6fbb6707065d971b",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0029": {
+        "artifact_id": "p7-synthetic-0029",
+        "content_hash": "0812092d847155cac168107f1600c5582f8d2071d4fb2e948d3b89defc6873de",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0030": {
+        "artifact_id": "p7-synthetic-0030",
+        "content_hash": "f4094e41cf2230379bd4287b5ca7a84fb4e745f11e9a821b41f34b24042726c9",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0031": {
+        "artifact_id": "p7-synthetic-0031",
+        "content_hash": "bec187eabc9d69f2230f338aae903c12ed7ac8359293ebf0b2e06c98b901a6bc",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0032": {
+        "artifact_id": "p7-synthetic-0032",
+        "content_hash": "e49d4e8e42a9dc2e7e3ec9ad0d03ab19e19aa7cdf956f724c32080e859665272",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0033": {
+        "artifact_id": "p7-synthetic-0033",
+        "content_hash": "97ef677d78cbf73340d9db6765b9d8419c50d9d7f8ee9bed6d2a42e3fd7f08b4",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0034": {
+        "artifact_id": "p7-synthetic-0034",
+        "content_hash": "91712fc16da0195a5428d0090e76fe19d450d7df1ac8b9ad4b239d6f3007379d",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0035": {
+        "artifact_id": "p7-synthetic-0035",
+        "content_hash": "36a886c8d4cbe8f499aa4c6662ac5f29a1c0a57a67611877c79248321a40b604",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0036": {
+        "artifact_id": "p7-synthetic-0036",
+        "content_hash": "e84e74b8c523748484b352553b2aa09f5e2654aff28f243b80f18b79fc4d7597",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0037": {
+        "artifact_id": "p7-synthetic-0037",
+        "content_hash": "b242209ec54974e0a0c992f9ac46be434800c8ba115d0eebc0ebb7d3eb999489",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0038": {
+        "artifact_id": "p7-synthetic-0038",
+        "content_hash": "c00254e991505733b057046a634a8f75c467e0805f0a30a4087e1843d3eabf14",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0039": {
+        "artifact_id": "p7-synthetic-0039",
+        "content_hash": "42535c7a645e2e59e6b08d31425debf5d4472046ea12c4fe6b0eec5e21ae29cf",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0040": {
+        "artifact_id": "p7-synthetic-0040",
+        "content_hash": "dbf063c695c3d49598bc31fdb2465d308ed1d4fd44e41242da983244ebf9d9b0",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0041": {
+        "artifact_id": "p7-synthetic-0041",
+        "content_hash": "0bb6e6a9212013c086a78b82b14ba1eda1737d93a23d79e06405dff638cbf00c",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0042": {
+        "artifact_id": "p7-synthetic-0042",
+        "content_hash": "09c3ce75681ffabecb15bdf83584bc230a84edcd0f0939ed0e2dc869c36d2823",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0043": {
+        "artifact_id": "p7-synthetic-0043",
+        "content_hash": "cd1c92a7a2e8d8607e601890cc74dfdbece5e6a229ed3abedbe650415dd0c2fa",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0044": {
+        "artifact_id": "p7-synthetic-0044",
+        "content_hash": "7bc4c6a55c9c881a55da449bdfd87caa2ff74c524091e61e14f85d70d2e3a127",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0045": {
+        "artifact_id": "p7-synthetic-0045",
+        "content_hash": "367a6d452040aaa5b409eec4b789a0ee111dd862ea92e51dbc40e748a2fd5d7d",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0046": {
+        "artifact_id": "p7-synthetic-0046",
+        "content_hash": "e173e2b031943ce383bdf35ce8475c2b1d686be44fc9c16397e511c3f4ee86ac",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0047": {
+        "artifact_id": "p7-synthetic-0047",
+        "content_hash": "e4a202e1beb96f0a4b6e68798613720c64364339e3f3a829df078cb88696e2a1",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0048": {
+        "artifact_id": "p7-synthetic-0048",
+        "content_hash": "98d8766d9cbbcc8a722b7168c18ce81eb76f9d7fedc7f94387319a6db3c02fff",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0049": {
+        "artifact_id": "p7-synthetic-0049",
+        "content_hash": "e6036d5019590b27a5e50dbb24a484980a5fce9951c7519685e2c06add89c8d6",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0050": {
+        "artifact_id": "p7-synthetic-0050",
+        "content_hash": "b72fac1e07a7b3c303a9484e5a556b0bb9da7e250180d85a4be58bb31df617e0",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0051": {
+        "artifact_id": "p7-synthetic-0051",
+        "content_hash": "eb1155db835565ae88e01d8645b4faa20daea51435edbad86ce164d6552bb337",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0052": {
+        "artifact_id": "p7-synthetic-0052",
+        "content_hash": "d7a2651a596a5ee4c46522153d3631cc69439a48b859f67d1d6a82cc7fb556be",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0053": {
+        "artifact_id": "p7-synthetic-0053",
+        "content_hash": "0af0c34dd3b829a4938ed53f59dea7f499850f8aa8e09851e91cf7c008273222",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0054": {
+        "artifact_id": "p7-synthetic-0054",
+        "content_hash": "6a4dfad65b0b61f1595126404f65ec166a1cc62672f41d3686837f4d888447dd",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0055": {
+        "artifact_id": "p7-synthetic-0055",
+        "content_hash": "fd85144e092927c6de39a86bbdf589f9b6d613d4543cd37331163926d2b78fe9",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0056": {
+        "artifact_id": "p7-synthetic-0056",
+        "content_hash": "5336566b3f649f637442903e77753aedde41537f3f647110efabbeb829501128",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0057": {
+        "artifact_id": "p7-synthetic-0057",
+        "content_hash": "974d28a8540922709663d93897db68a65cd0a50569e4329c3682d8d9d1c3d2c9",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0058": {
+        "artifact_id": "p7-synthetic-0058",
+        "content_hash": "335536bd81ee406b645dbbaa6f55fd3f8dac4e0b23ee50f821931441658fd5fa",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0059": {
+        "artifact_id": "p7-synthetic-0059",
+        "content_hash": "b60e9a71dde262e49c0eb6d69002334eb635fd8fe0f5e6b27e8addcca588e1a2",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0060": {
+        "artifact_id": "p7-synthetic-0060",
+        "content_hash": "25d122f21ae5be05d182ec2bb9cae8647fb804410a10cd4e1e2f1b6d89bde4ac",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0061": {
+        "artifact_id": "p7-synthetic-0061",
+        "content_hash": "98fc9b2aadc55fe1b69de149580e86cd719f7a09762c140e7287327fe0514f0f",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0062": {
+        "artifact_id": "p7-synthetic-0062",
+        "content_hash": "7c4f896f6a3e12795b2c04b52234d292c6be226ccdc61ec230c697cdf82c4b5c",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0063": {
+        "artifact_id": "p7-synthetic-0063",
+        "content_hash": "543fa3c8608abaa110bf1c4536a25c47a1c30e293636276d7bc9a999492105b9",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0064": {
+        "artifact_id": "p7-synthetic-0064",
+        "content_hash": "70971eef6e801f612bbdea08ecf5321201c200ae9e42459909bdeae61f5b5fae",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0065": {
+        "artifact_id": "p7-synthetic-0065",
+        "content_hash": "e964dc0cbf0828f088effc49510c7a6e32347276566a1587ea39023b4cb4e692",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0066": {
+        "artifact_id": "p7-synthetic-0066",
+        "content_hash": "836a1e6227c2a0c9155b7b76311ec036cd595d9c2fdafdad7c335729b479c739",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0067": {
+        "artifact_id": "p7-synthetic-0067",
+        "content_hash": "4a8cd5b6b4d097c27764bbb01c49fb48984dbe59938c5c6a2f60c87d8429da33",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0068": {
+        "artifact_id": "p7-synthetic-0068",
+        "content_hash": "9e69296fbafe12cb832a2db59962c16e7bb274edba91a4c9cbc2fe1a74f4eccd",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0069": {
+        "artifact_id": "p7-synthetic-0069",
+        "content_hash": "affb3dc606bbbecab1d9ff2ba6aaa05ba5fe6b8bc29fb7d6e52f87348da954f5",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0070": {
+        "artifact_id": "p7-synthetic-0070",
+        "content_hash": "e844bf8efafa56e4f1579f9a42c9064b2d82f86b6c33c7fe3d3bc3cbc04afc42",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0071": {
+        "artifact_id": "p7-synthetic-0071",
+        "content_hash": "bf043082d76fdb1e815242659ecaed1a1f77c74745bb2fd27e4d2aeaf0f1d766",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0072": {
+        "artifact_id": "p7-synthetic-0072",
+        "content_hash": "69b28acc9b295c5ef24296356c7261d359a0e2cb4906fc992db4d9a1ef15b535",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0073": {
+        "artifact_id": "p7-synthetic-0073",
+        "content_hash": "fe3c8c55c529ed162b3d1b2e4f9d25428c40a83d74ef346efa24c7856a5a56fa",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0074": {
+        "artifact_id": "p7-synthetic-0074",
+        "content_hash": "8ec4bae9482812feb29309b2a51cba9fdd09d3861f3e7dfa6297191626ba5332",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0075": {
+        "artifact_id": "p7-synthetic-0075",
+        "content_hash": "e756e7ba00dd973ef0abc18d3a8f767156173a0d1fc1ca462bb3c6221be6cb0b",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0076": {
+        "artifact_id": "p7-synthetic-0076",
+        "content_hash": "ed3eb4f5b395e52fec34947c6174bc6c04fa7947ae55d82ae6c1fa3480d824bf",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0077": {
+        "artifact_id": "p7-synthetic-0077",
+        "content_hash": "c84d9228e004b2bc841654f1b71bf6f070a1cfdb91bbb18ed5f47aeedf1f6c00",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0078": {
+        "artifact_id": "p7-synthetic-0078",
+        "content_hash": "4d36499affff202a4a821115aec7bed35eec0c03d04881e7593437d91fc1d463",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0079": {
+        "artifact_id": "p7-synthetic-0079",
+        "content_hash": "5681dfa8d660e808b9b8c07307f2a17fc70c1e16466cbf2f102110e87abfefa2",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0080": {
+        "artifact_id": "p7-synthetic-0080",
+        "content_hash": "63d1d2f62a5b56cf0eb4484050717efdae553d48d1179362cadf36ab35ab8996",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0081": {
+        "artifact_id": "p7-synthetic-0081",
+        "content_hash": "d0214ddf90986d8c2606ea038d8dc335222ac82458f946899bc64c58952ee427",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0082": {
+        "artifact_id": "p7-synthetic-0082",
+        "content_hash": "d577ce7fbab9679e9a2ea23282c915559860e84c068f9cab183b56c885e021ff",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0083": {
+        "artifact_id": "p7-synthetic-0083",
+        "content_hash": "95c5ebd6906297b709add53d8ca0853c8653007f0e28c4c75832fa2099a5f7f0",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0084": {
+        "artifact_id": "p7-synthetic-0084",
+        "content_hash": "83ebfcebfd7300f64df2e84675b164c949137c9af3774efdd5b290f152648099",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0085": {
+        "artifact_id": "p7-synthetic-0085",
+        "content_hash": "9fbb4b3fae06dba16d907cc3f52e409840b1bbc4931e0bdf8600d00554702721",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0086": {
+        "artifact_id": "p7-synthetic-0086",
+        "content_hash": "45f9e1f1eace47fe5370cc9f022a8de6cae89edc01596f4e64a637d6c38a5c4f",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0087": {
+        "artifact_id": "p7-synthetic-0087",
+        "content_hash": "8659d4a9d336cf5ec6f9c7c4ac229f562382f9c3f0ae9a5cfddc302ba9a40f99",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0088": {
+        "artifact_id": "p7-synthetic-0088",
+        "content_hash": "517fcc4a8ce6d0b27e1908c78ff203133fe81400789452ea31651567d0433e13",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0089": {
+        "artifact_id": "p7-synthetic-0089",
+        "content_hash": "16dcb0464d50895f1a4bac42728b3ebf8984bb85eef7ed0b5fa54f95aa2e31a2",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0090": {
+        "artifact_id": "p7-synthetic-0090",
+        "content_hash": "4c1fc2af8f328efa81ba5feb2f7b8caf4ec357df7ece30debfa7ed6ed895b04d",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0091": {
+        "artifact_id": "p7-synthetic-0091",
+        "content_hash": "d4db6e47b38be15e29dc31de56553227a14198f7d873c184c27b05babfd29baa",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0092": {
+        "artifact_id": "p7-synthetic-0092",
+        "content_hash": "ac340b2acae8d83acca99e83932120e6ced4a5d595d886a30be5aefa94789b20",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0093": {
+        "artifact_id": "p7-synthetic-0093",
+        "content_hash": "2acf4a6d9332649b54c28262e52737860058a3757c7568aac1badcc70b6cfbce",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0094": {
+        "artifact_id": "p7-synthetic-0094",
+        "content_hash": "d4032b1be9b51e5da41766c117e1bce6def29974a5b741b37c0cd6f6b56f0abc",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0095": {
+        "artifact_id": "p7-synthetic-0095",
+        "content_hash": "738724df8c1b76a26a429843fdc49a9f7b04990d5ac606281c8db87a17fd0003",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0096": {
+        "artifact_id": "p7-synthetic-0096",
+        "content_hash": "f933888cd6d1b8805815d0a4196e979515c17a46f36682e0e4df8413b1ba0f7e",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0097": {
+        "artifact_id": "p7-synthetic-0097",
+        "content_hash": "b75adea16f4040723c44cc3a0d37d75aacb89b9ff5e2ebd5174e838c16aadd6f",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0098": {
+        "artifact_id": "p7-synthetic-0098",
+        "content_hash": "ea664537827ffb7cf7f215dcae382cc10301121847fbc59ef3eb02db949bbc6d",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0099": {
+        "artifact_id": "p7-synthetic-0099",
+        "content_hash": "8603ffae2d00c649bd863719fe7956f6e0c70b25a7ca15860e8f797056f9b05d",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0100": {
+        "artifact_id": "p7-synthetic-0100",
+        "content_hash": "5dbe53d7afd3fb50d3dd770303519df3a71c0e3cb21d65bc4dfc7b04a83f3596",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0101": {
+        "artifact_id": "p7-synthetic-0101",
+        "content_hash": "a71794aed3340975efdd9e7ea9f12487d7b5d1392d689b465165580791c52c8b",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0102": {
+        "artifact_id": "p7-synthetic-0102",
+        "content_hash": "d53f348260edac7942e8f7a81bfbba35237a87761907c82302802af8582127d1",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0103": {
+        "artifact_id": "p7-synthetic-0103",
+        "content_hash": "36fcfc567169e750792cbd6db3618af07f0cfe349a24baaa8c32504272f22d8e",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0104": {
+        "artifact_id": "p7-synthetic-0104",
+        "content_hash": "af8e77c65f06409e3926deca7747ce675652bdb172e4fb547ea94d055d13dd9d",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0105": {
+        "artifact_id": "p7-synthetic-0105",
+        "content_hash": "e69921f13e0103ce00ce3f8ffcfa11711b059708c2db388f221dab91e5fd818b",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0106": {
+        "artifact_id": "p7-synthetic-0106",
+        "content_hash": "486345610b1454c640de5349b28e59ca1ed61ec8bdf208fde0735c1cdd7fddec",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0107": {
+        "artifact_id": "p7-synthetic-0107",
+        "content_hash": "196a7f22f8c221de50dfa6c0ae2ebed32ccab794cbcf3da1d044d4f77ea63043",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0108": {
+        "artifact_id": "p7-synthetic-0108",
+        "content_hash": "d1785a01024a4d95bf95d5f0a4560864f41e9ad660d02e5b04f6b18a49e5fa7e",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0109": {
+        "artifact_id": "p7-synthetic-0109",
+        "content_hash": "b888775b397836d8273ffbf10c927282a2c856f439e49f048d4fc080d6dc6b78",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0110": {
+        "artifact_id": "p7-synthetic-0110",
+        "content_hash": "d424e8f0335d545abcd987cef961bbac52cd9138ad2cc3366b0a1c94ddc34c11",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0111": {
+        "artifact_id": "p7-synthetic-0111",
+        "content_hash": "378e54d9706b638b160ed9e9f2bfc093495bcbdd36d9fe94088a9cdf0d63f901",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0112": {
+        "artifact_id": "p7-synthetic-0112",
+        "content_hash": "199311b2c87c23e6dd13ab40cc86d5b5cea01c9eb245161fd6990101abf13ee6",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0113": {
+        "artifact_id": "p7-synthetic-0113",
+        "content_hash": "a2d6afa58879ab0d8ad7f7815b74026f497f79d368c3bfe46384fde7edf039e6",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0114": {
+        "artifact_id": "p7-synthetic-0114",
+        "content_hash": "1d95974861fc5f2bac920ac85a731a8c41b90ca6a6f45b7e5e21df5889e5b087",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0115": {
+        "artifact_id": "p7-synthetic-0115",
+        "content_hash": "11ccb28c176785864cf59e917c674865a246ffb948246f1d979adc9a283f2287",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0116": {
+        "artifact_id": "p7-synthetic-0116",
+        "content_hash": "301a447f4b72e53518bea045e3212673459ff87ed39bb7e10a70e57e5d47cc9a",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0117": {
+        "artifact_id": "p7-synthetic-0117",
+        "content_hash": "9e39a30a2c4f0708694f7687e450d934d565efdbcdac2f68173ca071b649174c",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0118": {
+        "artifact_id": "p7-synthetic-0118",
+        "content_hash": "9b4b5171ef38a54262d76a0038d99a7d84aae11d34abffb04cf1d673354b7261",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0119": {
+        "artifact_id": "p7-synthetic-0119",
+        "content_hash": "00b6ec262dc4b6e77377ce6df678380177d001480d7eef18753889081fba35f1",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0120": {
+        "artifact_id": "p7-synthetic-0120",
+        "content_hash": "de5728728358ae8b760f6c999bd60bfe01662d9ea50df38d4e827bfb897033ac",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0121": {
+        "artifact_id": "p7-synthetic-0121",
+        "content_hash": "297281c51d0aa35c52494f6d5410f42f56d376f61dad75ad9357e46ab87af6e5",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0122": {
+        "artifact_id": "p7-synthetic-0122",
+        "content_hash": "83049e3ce87bceb0c20e9c836f1ee72d2bc720c8e14ca9390437f6a636a2339e",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0123": {
+        "artifact_id": "p7-synthetic-0123",
+        "content_hash": "c647ba4007fe45342c7bb5ae064604926851007c1bf1ada2aa5fc9f89e76853e",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0124": {
+        "artifact_id": "p7-synthetic-0124",
+        "content_hash": "0e2e842cfa6aa83ec58cc3c74781af92d519730154703e531403ebcf5a65a1f8",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0125": {
+        "artifact_id": "p7-synthetic-0125",
+        "content_hash": "06c413de0b4b9e71c93772ec708eacb42e547b0cccee788f0bec27047c089b93",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0126": {
+        "artifact_id": "p7-synthetic-0126",
+        "content_hash": "639c789348d272a4f0a8b3f9853dbb96415cf21d9a0c114a980cb53a5c0a9b37",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0127": {
+        "artifact_id": "p7-synthetic-0127",
+        "content_hash": "1829b042d2684d1c68739697c2135636d011ba33d28ad00d62f9333a4e1c19aa",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0128": {
+        "artifact_id": "p7-synthetic-0128",
+        "content_hash": "b9b476c529840160ec7dee61747747e03013d68fa017799384da7091aa807550",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0129": {
+        "artifact_id": "p7-synthetic-0129",
+        "content_hash": "5bffb655bf5cbb484ba5b0d4d4d0037160e4216de6ee8e8e224778e4f8f69672",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0130": {
+        "artifact_id": "p7-synthetic-0130",
+        "content_hash": "637242a77da806dba653f0f277c4363fb16ff1b9064bb8a22ecd876851eaca51",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0131": {
+        "artifact_id": "p7-synthetic-0131",
+        "content_hash": "70676511001abaa325d7cd6b691483bf4239d9b010c8243435b8cf5f905c5889",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0132": {
+        "artifact_id": "p7-synthetic-0132",
+        "content_hash": "900447e3938003a25df1bf5068b22b05b2acca5ad7aad59fe49990307556d0f7",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0133": {
+        "artifact_id": "p7-synthetic-0133",
+        "content_hash": "d4520008f630a418ed04a7b22eb7234be9fb8fa0423c385a42ca5fa7b2b9be41",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0134": {
+        "artifact_id": "p7-synthetic-0134",
+        "content_hash": "9ea978dbf988017ec56bf323504dd8d24c0a825985f6ccaf2c1d97ebe00649ef",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0135": {
+        "artifact_id": "p7-synthetic-0135",
+        "content_hash": "a7035394b4f4b14c6472d9fc9f8ca6b66eef0d978739ee41a9fb16fb22b4712d",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0136": {
+        "artifact_id": "p7-synthetic-0136",
+        "content_hash": "8013345c4d9d4777c7cd7872d74c4304bf958c9f9bc472f18b7a1df20e4736d1",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0137": {
+        "artifact_id": "p7-synthetic-0137",
+        "content_hash": "aec62f1a40f6f7979eb266886eaf9a8d2be84b329b0ecc20e46e9f553162eb13",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0138": {
+        "artifact_id": "p7-synthetic-0138",
+        "content_hash": "f85810f55a4c3721173d5beeae2e73a06b657e4af8e598d7b4bd6a034a1b0526",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0139": {
+        "artifact_id": "p7-synthetic-0139",
+        "content_hash": "eaa923fd4b3655ae0cbf374bd8807f6a854a123cc2ac9919b0c1a372ec51c9ff",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0140": {
+        "artifact_id": "p7-synthetic-0140",
+        "content_hash": "62e7cbc4528c26d671a7670918b348f1d8d2a149678d02fadb8f837d9c4888bb",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0141": {
+        "artifact_id": "p7-synthetic-0141",
+        "content_hash": "cc6a4513809945a3c4e5d786814738ef517e865c6b43fdcd2fe6972c9805c16f",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0142": {
+        "artifact_id": "p7-synthetic-0142",
+        "content_hash": "79b6852c32e60de261e32320631cc757a2119d42240e8d3d5a17f35599fea2c7",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0143": {
+        "artifact_id": "p7-synthetic-0143",
+        "content_hash": "83f36d5a8c05ed231fd819dc2f354b708d2f24707b7c713af49b3c52eae6dd39",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0144": {
+        "artifact_id": "p7-synthetic-0144",
+        "content_hash": "39a51b800c05f122d11d63ea23ea6b267cecab463158bee5e8bd9537f6c23534",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0145": {
+        "artifact_id": "p7-synthetic-0145",
+        "content_hash": "0a7138a00c0156ed7e52eb12647e886dcfccb80bdaeafa7166ea09867f0aa96b",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0146": {
+        "artifact_id": "p7-synthetic-0146",
+        "content_hash": "40a1138206ceaf8fdc7b0c24446bb9a82cc377e500ff921e9bbbdf030a70947c",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0147": {
+        "artifact_id": "p7-synthetic-0147",
+        "content_hash": "54948973f0e8d9b877ed36dbe49076545a8815f408c4b79811c830d4ca82c2a8",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0148": {
+        "artifact_id": "p7-synthetic-0148",
+        "content_hash": "b4b9626f8cd61455f82a11cd1a8491cf7e1a31f884df687cf3b2572915159cde",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0149": {
+        "artifact_id": "p7-synthetic-0149",
+        "content_hash": "efbd725c0086a3ee8669f7fa59c1622f49dd122042831c4b0cb1345316bb3076",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0150": {
+        "artifact_id": "p7-synthetic-0150",
+        "content_hash": "33fb694624035af98adc33992caa47d4675ea904abb921270ee1cefe2108fc44",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0151": {
+        "artifact_id": "p7-synthetic-0151",
+        "content_hash": "4b5484e1ffab5d9dd0f6b9ba0febeec626dc0c59d5ae8eba85e876fbd7a3defe",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0152": {
+        "artifact_id": "p7-synthetic-0152",
+        "content_hash": "edca62c6967b0fbafebd7e93839e42417538d9ff722e5408b3885d4618c329ac",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0153": {
+        "artifact_id": "p7-synthetic-0153",
+        "content_hash": "213d53aff5ad414ad98abee9ae5a5765b58c59cc066393d2fa42e55db451c79a",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0154": {
+        "artifact_id": "p7-synthetic-0154",
+        "content_hash": "6364022d7797b67e7a7ba2a9c3cecbc55e6b2fae6b21e92f9a300fca8b82e4a6",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0155": {
+        "artifact_id": "p7-synthetic-0155",
+        "content_hash": "c73f8de2c83fd88017779f79c96bd9df1d5364afba8cb576f11c01858737e8e8",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0156": {
+        "artifact_id": "p7-synthetic-0156",
+        "content_hash": "e5d19113de154e0489d6e810314daf20b93318ae5985f912605fe590a51e0113",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0157": {
+        "artifact_id": "p7-synthetic-0157",
+        "content_hash": "d831f3b831e96ac2c0e1aa65cda59d3cb48fb535bce521b004dbe7a9b1885ba6",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0158": {
+        "artifact_id": "p7-synthetic-0158",
+        "content_hash": "782f1a8e58d469883b41684864d6f83f218002a39f44837bf90fa7092af6d3f6",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0159": {
+        "artifact_id": "p7-synthetic-0159",
+        "content_hash": "e50c8c9b7856a2dffd0bd64daa1f939d34d8f83faa3688eeab2a3914a860b326",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0160": {
+        "artifact_id": "p7-synthetic-0160",
+        "content_hash": "fd2d34608ccb5fb075afe6f2a227a762ac4906c964a489b7065feb03f54388a3",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0161": {
+        "artifact_id": "p7-synthetic-0161",
+        "content_hash": "16a16f3d4b54b95e6b3b94176707e499f58b8aba88bfa64147c7b4240692ede5",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0162": {
+        "artifact_id": "p7-synthetic-0162",
+        "content_hash": "cf66b6f40c66031d3d2f85fff10654b752725d77159181b80dc8ebab4ab140d8",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0163": {
+        "artifact_id": "p7-synthetic-0163",
+        "content_hash": "8d979df3a61d8a7ef3248360f107ee871df5ec73bcb91d41014f69663194e25f",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0164": {
+        "artifact_id": "p7-synthetic-0164",
+        "content_hash": "f8c51a1c38ffa522b8dbdebde5a5a5cd78a02ce60e2ed638dfd5acb3d4c481a0",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0165": {
+        "artifact_id": "p7-synthetic-0165",
+        "content_hash": "878ff0946cdf8dad329f9c4fc73a9bf7907caa835643e05220ee0d6e3503e2a7",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0166": {
+        "artifact_id": "p7-synthetic-0166",
+        "content_hash": "ff1d0cce80e03c4914a8797e70d9fc12044af438b87604c09a2a75318c398066",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0167": {
+        "artifact_id": "p7-synthetic-0167",
+        "content_hash": "a03bdc3c8d38d0d909ead299737e87546ec5fe64aa1404a30ce598e3c4bf7f60",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0168": {
+        "artifact_id": "p7-synthetic-0168",
+        "content_hash": "2890169610624d1574c4d9631b519db37ccd050e2d8edbe3cb41d0fe86781d63",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0169": {
+        "artifact_id": "p7-synthetic-0169",
+        "content_hash": "5fbb06befaedc3994687e5161ef25086314971b68fb390381131c52a9de7162f",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0170": {
+        "artifact_id": "p7-synthetic-0170",
+        "content_hash": "3aac1b619b8378e740147352fd29b34bd633f3a231c1b5aabfb106887af355c4",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0171": {
+        "artifact_id": "p7-synthetic-0171",
+        "content_hash": "fb8e61fa67041cfb2faeaacc245b251ce9ef5596ba5d86a6d1f0fd143a837bd0",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0172": {
+        "artifact_id": "p7-synthetic-0172",
+        "content_hash": "849e9fb820e7ce44c18c9fbb6eb86ed5ca1f76ef461f75b0c275c522ed3d46fb",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0173": {
+        "artifact_id": "p7-synthetic-0173",
+        "content_hash": "960a7913dbd218ea0507c4198deda10336185a9eb0bae2c2333536b79ae9d1f3",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0174": {
+        "artifact_id": "p7-synthetic-0174",
+        "content_hash": "b71ea21a357747c3c37f1fc4bd5d44f4c804892c402da74f85dd221a348d429c",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0175": {
+        "artifact_id": "p7-synthetic-0175",
+        "content_hash": "97b68454e238dee8ea652163e0ca895a14c08c700507bd137355e9cf5b7b19e4",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0176": {
+        "artifact_id": "p7-synthetic-0176",
+        "content_hash": "2abf666f6dab267b77b7ce6ef96ba5db5e171dc98239811b92758a957fac06f7",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0177": {
+        "artifact_id": "p7-synthetic-0177",
+        "content_hash": "c82be4f05108bfca7357d6742f58bfce652f7599594bb4cef77fa81ebb171c5f",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0178": {
+        "artifact_id": "p7-synthetic-0178",
+        "content_hash": "c1d2ac8bf8fedfc3c5be035948610b7b648f788d931c3fd0a2f1a8e75e14d4f5",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0179": {
+        "artifact_id": "p7-synthetic-0179",
+        "content_hash": "a56f167941f08eae7563587682d33cb13f5037e17321ac37852cbdaabcca9518",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0180": {
+        "artifact_id": "p7-synthetic-0180",
+        "content_hash": "70de5223e3547d8d49d9384cc5f857c0facf3204f20909a5a44e6808563b30e9",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0181": {
+        "artifact_id": "p7-synthetic-0181",
+        "content_hash": "a53f57732920874d2ed4d923685820abeb949c0f705467060a975e422920c84b",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0182": {
+        "artifact_id": "p7-synthetic-0182",
+        "content_hash": "409ff67882d8da7e92a74d24008c6ca329f26acde25b9b19685129ac7ab61e2b",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0183": {
+        "artifact_id": "p7-synthetic-0183",
+        "content_hash": "53ea4af01e759424721ca8b8c49d4641d1c35c2b4e7559e7d29bbc05f88c0e04",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0184": {
+        "artifact_id": "p7-synthetic-0184",
+        "content_hash": "6578d124415de564ea516fbe01f1128bccaae7bc41d73dba6c01dd7ab47f4b60",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0185": {
+        "artifact_id": "p7-synthetic-0185",
+        "content_hash": "635d5681839fdaf444cc161c060a2a63eba2a6cdf9ed206fdd9a3a424c3163b4",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0186": {
+        "artifact_id": "p7-synthetic-0186",
+        "content_hash": "7585c2c92809ae9547c8a1671ddbb7d4c980fe8bc42314d674684f4e6fe181d8",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0187": {
+        "artifact_id": "p7-synthetic-0187",
+        "content_hash": "2cb67310368826613967447cb800ed9bd5e8c7f74746510ee5a9c23edd104cc4",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0188": {
+        "artifact_id": "p7-synthetic-0188",
+        "content_hash": "da7cd1b33d9e64d63d8dd0299ec4ff261c8cad658aec1035ee7127b7e6303aa6",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0189": {
+        "artifact_id": "p7-synthetic-0189",
+        "content_hash": "3d593cba3810d52331080da65a129d153547e6702a4411283d9168f4a655e61a",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0190": {
+        "artifact_id": "p7-synthetic-0190",
+        "content_hash": "5513b0a7b66361e23684804895a2a645de28161d739971fa9f61e9f506dcda85",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0191": {
+        "artifact_id": "p7-synthetic-0191",
+        "content_hash": "9fc870d5d78a9d5e0d33d651e669ded94f4748ff3ae7291ca2f4186db7b5212e",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0192": {
+        "artifact_id": "p7-synthetic-0192",
+        "content_hash": "a2813f7f097c7aa179ac7632c6853616b4c160f2bf127212330c2c18639def51",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0193": {
+        "artifact_id": "p7-synthetic-0193",
+        "content_hash": "1bf57425bef27ba0b6360bd463ee2c0a8ff4b24a7cd463c6885bde0da82b7f05",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0194": {
+        "artifact_id": "p7-synthetic-0194",
+        "content_hash": "02682c7ef99ca0aa52e0d94f7f02e08be1cda0c74ddc417a56c0f53696f2ecbf",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0195": {
+        "artifact_id": "p7-synthetic-0195",
+        "content_hash": "3f64240a6edf66e12536ce54a84e6726c6cd359d5ec9867065ded2c2d0b8891c",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0196": {
+        "artifact_id": "p7-synthetic-0196",
+        "content_hash": "1436b5b3741121f853b9ed3011db4a888ae5ef94abf6010a8eaac324703aae90",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0197": {
+        "artifact_id": "p7-synthetic-0197",
+        "content_hash": "7c7ac206975d0609ea2e52ac41e1ebeab8c5fc3957c7beffb9b0cc124a6ec849",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0198": {
+        "artifact_id": "p7-synthetic-0198",
+        "content_hash": "2ad073f5ed3c29fbc9c111247a63551073ee37cdbc627682d559e300a3443542",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0199": {
+        "artifact_id": "p7-synthetic-0199",
+        "content_hash": "870e58225c99378c848b6494b148c07474d4940428066df756f9febbfdb9b995",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0200": {
+        "artifact_id": "p7-synthetic-0200",
+        "content_hash": "4b8de353a6606b38e9014fd3291a9eae1d7efd986919d5ce70315aba3994caaf",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0201": {
+        "artifact_id": "p7-synthetic-0201",
+        "content_hash": "d10919b9b7d6ef9c13d3b255aba80ef7575c6b12344a5cc7fac2a2b4c1a3c108",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0202": {
+        "artifact_id": "p7-synthetic-0202",
+        "content_hash": "e86f1d8b66a5b2701ec438b277154e65994c9d9b9067cb098e0206b9e50b0589",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0203": {
+        "artifact_id": "p7-synthetic-0203",
+        "content_hash": "7da629be74e82f045a0b5bcdf7764350bb509eb304f35ef64b5ef09319d2b196",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0204": {
+        "artifact_id": "p7-synthetic-0204",
+        "content_hash": "e45ccf6895cd0875806835856b15f5de7ad612bf50fa9e5d46611fdf1dc35642",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0205": {
+        "artifact_id": "p7-synthetic-0205",
+        "content_hash": "8a834f4bb9e09f7281ed3b22b2961f99a03a00aafbd8a402190f8d9c89e5ebd1",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0206": {
+        "artifact_id": "p7-synthetic-0206",
+        "content_hash": "4cefbd9a7c7d23b84d14b7b267273200447b67ad64b090d4849447272a4ea124",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0207": {
+        "artifact_id": "p7-synthetic-0207",
+        "content_hash": "4bf92512d5a1a80362f67b1de6afb43eae777cc41df238fbd6a0ac6b6a16e111",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0208": {
+        "artifact_id": "p7-synthetic-0208",
+        "content_hash": "6946786299ce69a46100e9930dbf9ca7babecb8ed5acead77f35d030f535de90",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0209": {
+        "artifact_id": "p7-synthetic-0209",
+        "content_hash": "d2ea4b8c13b9a88c5e95e9cf1b7b5591c94470f6bc26fc28ae2f28b401c4b224",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0210": {
+        "artifact_id": "p7-synthetic-0210",
+        "content_hash": "b9c4f23c13b01a18819ab9b9c4b7966eb3fcf708b983ecbfe95558e1e7e38776",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0211": {
+        "artifact_id": "p7-synthetic-0211",
+        "content_hash": "20475a4633b006453782cccbd97cee26251c93f91adc00f63dc3c0042fbeb5e8",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0212": {
+        "artifact_id": "p7-synthetic-0212",
+        "content_hash": "723510a5b595c62a3a637df44f24fe4b75f245ea8c474c1d89508ffae4b1f618",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0213": {
+        "artifact_id": "p7-synthetic-0213",
+        "content_hash": "11a1abceb5537eecfff14297bb51307890d2cb21d39cad220c2aca953c88ef62",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0214": {
+        "artifact_id": "p7-synthetic-0214",
+        "content_hash": "52bada3fb166f07665aba1e925e169841b8603962801c22defc21599b1358839",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0215": {
+        "artifact_id": "p7-synthetic-0215",
+        "content_hash": "9c26bf95d6ae1be0c47861b9543253654ceae605ad993c6bebeb915e1e2a9899",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0216": {
+        "artifact_id": "p7-synthetic-0216",
+        "content_hash": "4e68b5f12684138e84ce5bf4f52762682ba07228b4fffab251fd085b6f0b47b8",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0217": {
+        "artifact_id": "p7-synthetic-0217",
+        "content_hash": "2002542dc475a1e3834f661c13662c641c44a2263664fe5a8f359f0508038d62",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0218": {
+        "artifact_id": "p7-synthetic-0218",
+        "content_hash": "38cb539dd093ad78cd5e0e46e21713bec8e992bcb7aa20ddff75eafb1837d133",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0219": {
+        "artifact_id": "p7-synthetic-0219",
+        "content_hash": "b60443689e6f26417595f971fb0f0cac00e05db190217e7f1d3d9d14c4bdebe9",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0220": {
+        "artifact_id": "p7-synthetic-0220",
+        "content_hash": "c28e878ed36a123e230fe01146906de9163afd7438897630c365920332eec9c9",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0221": {
+        "artifact_id": "p7-synthetic-0221",
+        "content_hash": "de73e8d3464e3ebe3d5edd5471f2d1a2f0b59ac7fdd13d14434e37eea21a79cc",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0222": {
+        "artifact_id": "p7-synthetic-0222",
+        "content_hash": "1aa4c87ce1e3ab4654e8cfecdeaa5a27cd2d49f104a912b672702e9802696cdf",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0223": {
+        "artifact_id": "p7-synthetic-0223",
+        "content_hash": "d2fb1f7fff50e48fa002ffbed77b251fc18c0620bacc79eb2e5ac20ee720412b",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0224": {
+        "artifact_id": "p7-synthetic-0224",
+        "content_hash": "04cf2060080aa298feaa372c4fdd1901fd01b44869387d02517e91c67c5a84e9",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0225": {
+        "artifact_id": "p7-synthetic-0225",
+        "content_hash": "1b3f5757d9b9899631771d7007b01dae23be2391c85e26ca1c3350317ba6f825",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0226": {
+        "artifact_id": "p7-synthetic-0226",
+        "content_hash": "4e7e5c53d7471b35822b19c78e81764ba8dce8a0253c6f7eaf7e568b9a7c8338",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0227": {
+        "artifact_id": "p7-synthetic-0227",
+        "content_hash": "5b81c0906d52c7b96f232421d1a4af2305eb7e62d2e354bef980c26f33c01b6f",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0228": {
+        "artifact_id": "p7-synthetic-0228",
+        "content_hash": "55a69ba410806f69eec3efe7695c550966f72142969e8963a41a36343f63dbd2",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0229": {
+        "artifact_id": "p7-synthetic-0229",
+        "content_hash": "5c59e211b41733e1fab650c2bccaca97d3a816eec7ef1f14d13d7ce5e7c01063",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0230": {
+        "artifact_id": "p7-synthetic-0230",
+        "content_hash": "f39b937c3b699a925111044d3dd4f9b72fbf0f4487714a995fe00739f4d090fb",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0231": {
+        "artifact_id": "p7-synthetic-0231",
+        "content_hash": "cd97dcba79ac7d0dd90bf835b3fb7cb927d5e53e1c8eaf98b03d5ee146bbc1c3",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0232": {
+        "artifact_id": "p7-synthetic-0232",
+        "content_hash": "da43a2bad1b8ccc71b612e706bd7aa5272d663bdc63629118839761c96aadae3",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0233": {
+        "artifact_id": "p7-synthetic-0233",
+        "content_hash": "c81cc9b5e6e790127c6094e4930ed8693df6596b44dbe61f9f14a379aa26d779",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0234": {
+        "artifact_id": "p7-synthetic-0234",
+        "content_hash": "4fffcec24f5fc53f8fd94b175a1fca373baa4c822ec655f394eadc77e588d190",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0235": {
+        "artifact_id": "p7-synthetic-0235",
+        "content_hash": "79c62c95c37af10a704b8b808566c3fded75f669ce77d409e2ee8e67f140e669",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0236": {
+        "artifact_id": "p7-synthetic-0236",
+        "content_hash": "c5d00619ac0328a38e1208a1a1bcf44d31ee2e63189f6a5307402a4f11e09d97",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0237": {
+        "artifact_id": "p7-synthetic-0237",
+        "content_hash": "50242a54e794dd2286f323aaf7f4cb4dc8d9909b66269770e0e05e1617be6828",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0238": {
+        "artifact_id": "p7-synthetic-0238",
+        "content_hash": "a5ca4652b8d1efd0dfb67e3291430e598225f4578a2d1d99f49ac77afc93a5b5",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0239": {
+        "artifact_id": "p7-synthetic-0239",
+        "content_hash": "cc72548794114ce238921c9f96fa6521e88dca1622161474985907ed211ee6ca",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0240": {
+        "artifact_id": "p7-synthetic-0240",
+        "content_hash": "eeb70c7f4cc7fba9e3f798898343e6b8d8face768ebdba50a5d70fdd2710ef17",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0241": {
+        "artifact_id": "p7-synthetic-0241",
+        "content_hash": "7cd27d31e28728d77403efc5eda4519d5fd714248b455ef84924aa090314291f",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0242": {
+        "artifact_id": "p7-synthetic-0242",
+        "content_hash": "157e78db5205fedb5e29eb815edc0d78b9c30a56eeb2d3492523e20bf30ffbfc",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0243": {
+        "artifact_id": "p7-synthetic-0243",
+        "content_hash": "30283774b8de4e9ed78d86bf36e2584feb687b0eaeaeaed68b8fe3ae2d0dd74f",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0244": {
+        "artifact_id": "p7-synthetic-0244",
+        "content_hash": "97b1756460a2d5c0d363eb535030f9477a7c04dfb122b8c9441c507592d4ef7a",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0245": {
+        "artifact_id": "p7-synthetic-0245",
+        "content_hash": "0823ce739a51caabfa7d20454efcda0699df9a4e0ecddb0d0dd3f8c51ea43244",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0246": {
+        "artifact_id": "p7-synthetic-0246",
+        "content_hash": "002fcefbc1bbc0165332b5e04b9332b9b5844e6baf1a44abe79308298c5b338a",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0247": {
+        "artifact_id": "p7-synthetic-0247",
+        "content_hash": "ca918e1456c5ddfc5b1ab870bb4c1cc3f3b3d4d4c36747dc8d613d7b4cddb6c7",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0248": {
+        "artifact_id": "p7-synthetic-0248",
+        "content_hash": "61546667b7e280946298b5e2ab44577a0263fc0afeecee906b55b19619de9d0a",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0249": {
+        "artifact_id": "p7-synthetic-0249",
+        "content_hash": "15c9bb8fb6b70273435d170bd829181b5fbea85d621f5895b89bd25404e3fd17",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0250": {
+        "artifact_id": "p7-synthetic-0250",
+        "content_hash": "ba2fe275dfa636ea4044e307f5334610ff5584b8734376585d42ab65c3b81225",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0251": {
+        "artifact_id": "p7-synthetic-0251",
+        "content_hash": "19150cc2046ba25f82f4bb25cddc29fa414aa2d4817ad17774eef36bbbff3274",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0252": {
+        "artifact_id": "p7-synthetic-0252",
+        "content_hash": "e076732ced485e9ab2a6ee4461555a7187ed75a417dd41bd394f9062cb6d58e1",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0253": {
+        "artifact_id": "p7-synthetic-0253",
+        "content_hash": "d7d5ec2a8036d8021a985b6336ec2adfd8da33d735375c5c3f980c65ac7163a7",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0254": {
+        "artifact_id": "p7-synthetic-0254",
+        "content_hash": "332fba06e54aff44e3c9ffc70e2c722c9c06d1e4af24d1dda1dad4baee4247ad",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0255": {
+        "artifact_id": "p7-synthetic-0255",
+        "content_hash": "698ebf17e3fa419afc0b713117f8d8513f09130db96474c636471fe4e2a7bffb",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0256": {
+        "artifact_id": "p7-synthetic-0256",
+        "content_hash": "e5ad211ec677b3194271f4f7f0573720f7c952df6222effe30f9501e1affc43c",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0257": {
+        "artifact_id": "p7-synthetic-0257",
+        "content_hash": "9b52ed874fe01300213f998fb4b055208837c5933591db2496c6d2655528002d",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0258": {
+        "artifact_id": "p7-synthetic-0258",
+        "content_hash": "3f4ca062275eb9689ceae503ed9807b0649528716773d044de122d9fbde52df0",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0259": {
+        "artifact_id": "p7-synthetic-0259",
+        "content_hash": "be9dd5b9d45eff551be1eae1c49847fa6be2af33acac864503562f4b4bb77582",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0260": {
+        "artifact_id": "p7-synthetic-0260",
+        "content_hash": "761c911921aaf8e957245b335e12d510f7c110e9c6447399babdf818228ea4c5",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0261": {
+        "artifact_id": "p7-synthetic-0261",
+        "content_hash": "60e2e0a0b8d0b035b2401d0deb0aa59bf7b4a86e2c01b1f5d6c29f4e96498ac4",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0262": {
+        "artifact_id": "p7-synthetic-0262",
+        "content_hash": "194a3a6ae83534da465ed958bdb414e8a07696273ad49e1adf22441ec028f603",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0263": {
+        "artifact_id": "p7-synthetic-0263",
+        "content_hash": "338e548e077b4b485294dad444e10f39f736aca7bf68739aece4b019cb0a347b",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0264": {
+        "artifact_id": "p7-synthetic-0264",
+        "content_hash": "ea01bc25da9a0df8b27252a1f1f3d6e28ce084628275421297708e41229ddfcc",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0265": {
+        "artifact_id": "p7-synthetic-0265",
+        "content_hash": "39181e770e6ac7ceae7cd70b2c13e34d2a9cb9eef0f40d1372b49b31f8828ac1",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0266": {
+        "artifact_id": "p7-synthetic-0266",
+        "content_hash": "dd309e1bab3d8ca71dffa092e27ef98a808b8dc80d32949076585dcb8b489967",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0267": {
+        "artifact_id": "p7-synthetic-0267",
+        "content_hash": "0f169103fb3fcc870c676204066fb36b250a56f8c0267c4641294124e3d41e2c",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0268": {
+        "artifact_id": "p7-synthetic-0268",
+        "content_hash": "0ebe88771a5be9ebf2ca9a7c5e07da4d67d20ba3a4a88ff95c1ad2b82e49f733",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0269": {
+        "artifact_id": "p7-synthetic-0269",
+        "content_hash": "6623fde9b8a025902ad79149c31b72994664fa3bfd18a5a7a7f2f2a84c9929dd",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0270": {
+        "artifact_id": "p7-synthetic-0270",
+        "content_hash": "c324b832f3fe0563e849d65cd0a7a6d16788861360b98c4e535706685dcca311",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0271": {
+        "artifact_id": "p7-synthetic-0271",
+        "content_hash": "f8286a06e3d68830722d61f90b1a67080daa7b3034cd55603f104808ac4d72a0",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0272": {
+        "artifact_id": "p7-synthetic-0272",
+        "content_hash": "2b382c33100a8f90c656d811b5d3fe8edc3630121be681a7271f7b1b773124c2",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0273": {
+        "artifact_id": "p7-synthetic-0273",
+        "content_hash": "e4e209d8d5573a052a3832264ddcbd43d4229d114309c6e22043fbc88020ca80",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0274": {
+        "artifact_id": "p7-synthetic-0274",
+        "content_hash": "9feb9825c52da44766b22e895381a9b7796a0b6e2bc6fcce297b50cb228d679d",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0275": {
+        "artifact_id": "p7-synthetic-0275",
+        "content_hash": "8cf6fd85886efd2c285f9a85fed364f2dfd3d465750013c86cd1627e5db3220a",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0276": {
+        "artifact_id": "p7-synthetic-0276",
+        "content_hash": "cbe36d52fb1886a433d2ddd15ea0ded8357c418a0ac7293d7f02793d8b82db56",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0277": {
+        "artifact_id": "p7-synthetic-0277",
+        "content_hash": "1ab6d5a7d0f8cb1b2fce8e5ccc4aecd20ebd8135f880075ff43caf13e3b37bc5",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0278": {
+        "artifact_id": "p7-synthetic-0278",
+        "content_hash": "50602344c8dd581693de1e2f7e63a7fd1659b03a75cc115ece832507f6b6ce59",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0279": {
+        "artifact_id": "p7-synthetic-0279",
+        "content_hash": "36018f9648cbc2f29968d87b2bcc47ec806900e90a387976cb7ef026e99aa976",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0280": {
+        "artifact_id": "p7-synthetic-0280",
+        "content_hash": "7969cf0329ef264187fc08ab8bbdf9324ce61435e07b4a0d50315a123053887e",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0281": {
+        "artifact_id": "p7-synthetic-0281",
+        "content_hash": "e8288641aa101d96222ce3e5841dfe22b7bc64c157671e66d961f45faacd6d0a",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0282": {
+        "artifact_id": "p7-synthetic-0282",
+        "content_hash": "dd5a2aa725a0b690e8ce989eb1d8f84bcd4054cdab185c6a47eb45246443771d",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0283": {
+        "artifact_id": "p7-synthetic-0283",
+        "content_hash": "aa74c288bc128a04753fa533b2317249a25e03abe08df790bc95c5a1d574347a",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0284": {
+        "artifact_id": "p7-synthetic-0284",
+        "content_hash": "0550161d45419e3e76b46b96bf7e6cc3d750e95017827b39ae5bfe62fe27e976",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0285": {
+        "artifact_id": "p7-synthetic-0285",
+        "content_hash": "5eb85943c8dc53388ca2989d603535adc871023268b5320979a36d66d0a4676b",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0286": {
+        "artifact_id": "p7-synthetic-0286",
+        "content_hash": "71f22a68b229ef8057d956aaeb861c694b3e643f926a438e1c6d565eba76a763",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0287": {
+        "artifact_id": "p7-synthetic-0287",
+        "content_hash": "0ac3cb1e8a6e23f2c349fb3f1d48fde7d01cfff71dc884e9ae5d1f6fba29bdaa",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0288": {
+        "artifact_id": "p7-synthetic-0288",
+        "content_hash": "10cf4c19d7927766e3d8f6afef00b05c8b7f9289b7c270f138cd90dca003ebbc",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0289": {
+        "artifact_id": "p7-synthetic-0289",
+        "content_hash": "d512146ac9be0cf7f2a20678320d629bbaab640e016ebedea0013161defea14c",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0290": {
+        "artifact_id": "p7-synthetic-0290",
+        "content_hash": "f761ce6e0f13e6801f3351ace982147fe6b5216c8a7a308977eb39de75ab24bb",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0291": {
+        "artifact_id": "p7-synthetic-0291",
+        "content_hash": "880bf315b238f6ff4719b1d1bc8cb4871b01ef2173003565be51c5d714813b05",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0292": {
+        "artifact_id": "p7-synthetic-0292",
+        "content_hash": "70878a72d4c5cba58fdefb22ee1b510bc46d5f9ed4bc4c0b439b70464352afca",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0293": {
+        "artifact_id": "p7-synthetic-0293",
+        "content_hash": "f6bffa4b854e564d051208e2dbafec1638955dbbb4eeea2d35a300aa722df96c",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0294": {
+        "artifact_id": "p7-synthetic-0294",
+        "content_hash": "cdacc421455d1eae01d0d82bf014ac766d7de91183f8dc09e7733f1bb73ef7ea",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0295": {
+        "artifact_id": "p7-synthetic-0295",
+        "content_hash": "34790d696c997b408ce686d155a7fd212dddf5ddb2516104adb0c608ae9d0709",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0296": {
+        "artifact_id": "p7-synthetic-0296",
+        "content_hash": "986bbe150bc076da158c4dfc0f96e90a874f066158d476f2194ac73a0b5c1aac",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0297": {
+        "artifact_id": "p7-synthetic-0297",
+        "content_hash": "94b3cad3b29f56d1dd098153761f9e4b6632878040b3b13b49a2e152f0c19738",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0298": {
+        "artifact_id": "p7-synthetic-0298",
+        "content_hash": "152c8ccdff0ff95697e35e14558f9399dfe28a51b31a24c2177a7420be8e88ef",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0299": {
+        "artifact_id": "p7-synthetic-0299",
+        "content_hash": "8fb4d33418bad68e5bf2a41f0db9368d98d40a77dbe68b0929d8c8a2ce54798b",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0300": {
+        "artifact_id": "p7-synthetic-0300",
+        "content_hash": "cfdec337a8dd7252cf0adef099626b7110b25d1303d8b202aab3aec4562aec9f",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0301": {
+        "artifact_id": "p7-synthetic-0301",
+        "content_hash": "99f33831fa3b1242d89f8aaa674bf28771978c2c7b2fbdee6784c06116fd1007",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0302": {
+        "artifact_id": "p7-synthetic-0302",
+        "content_hash": "449624e6ad049939119ef2d024c28b420206fc95707bc78857d03ada1511f9cf",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0303": {
+        "artifact_id": "p7-synthetic-0303",
+        "content_hash": "b215d4f1c59f7944ea964293ff1ea68d958bc1b92878296844c4a0015f43e861",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0304": {
+        "artifact_id": "p7-synthetic-0304",
+        "content_hash": "ff10bb93c322ea1c8bab0567b759434982afcf996d2f676c67d15f2faaa8bcc7",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0305": {
+        "artifact_id": "p7-synthetic-0305",
+        "content_hash": "24803b60f29e7201711181abbc65fd0a06715655e08402beddaa778219b15462",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0306": {
+        "artifact_id": "p7-synthetic-0306",
+        "content_hash": "0e899e6bd560b42e457cd896364302c7c9b0e7bc301dd114da84081c9b9b3b82",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0307": {
+        "artifact_id": "p7-synthetic-0307",
+        "content_hash": "ce38ea689fb03fbed0f0ec0ab285657c0a2d8df03e24396a264ea47adffc6d37",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0308": {
+        "artifact_id": "p7-synthetic-0308",
+        "content_hash": "c7cdd7d7f1afb9c7e522fb6a7781990f60e1ffd61b3fce9b9e7c552ea856c894",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0309": {
+        "artifact_id": "p7-synthetic-0309",
+        "content_hash": "b24b0f1b4ca1a6da6e123a53338158024cb0a5b252f1d567115bd47d0fd4f6a4",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0310": {
+        "artifact_id": "p7-synthetic-0310",
+        "content_hash": "6d3d7cbd6ad326f2162cef83c5d8d95b085a724e1559f6d62a5743993c748de2",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0311": {
+        "artifact_id": "p7-synthetic-0311",
+        "content_hash": "8bad171eddcdbee7aa590249ac02b2e08ea7e2e20b56bf9f751b81306d4e3987",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0312": {
+        "artifact_id": "p7-synthetic-0312",
+        "content_hash": "7adf819d73e1d84f81681c6db42bf39931c7dc9ec43b2e753f8e069896d96b21",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0313": {
+        "artifact_id": "p7-synthetic-0313",
+        "content_hash": "4ba9a4cf63b7ae91b6832a18d8e1bba68b9d74f4762eab6fbeeb85e4a48463be",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0314": {
+        "artifact_id": "p7-synthetic-0314",
+        "content_hash": "932cbb5bb90168021fe8c92d9373d61dd56eaca5c4624c54cb681ce22c962393",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0315": {
+        "artifact_id": "p7-synthetic-0315",
+        "content_hash": "d9a908bcfdd150f6b237b48d2d9622379057cf01621b70e109547132e2ef1cea",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0316": {
+        "artifact_id": "p7-synthetic-0316",
+        "content_hash": "50f68518aba6a2f7e8fc04742af07f65aea28269a53fc879f415f3b0c33786c9",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0317": {
+        "artifact_id": "p7-synthetic-0317",
+        "content_hash": "269438e5fb57b893fd70f64d414719696a60b9dab8da30f5af5183b76f04ed67",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0318": {
+        "artifact_id": "p7-synthetic-0318",
+        "content_hash": "56d9c8f8c0330474dc4f3c3bf94826349dbddd06b6f51253134bfa7c987e0d09",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0319": {
+        "artifact_id": "p7-synthetic-0319",
+        "content_hash": "d6493d6f5a43afc2e19518b3679d1b0f927a816b230f4fe589ca3354676cbafd",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0320": {
+        "artifact_id": "p7-synthetic-0320",
+        "content_hash": "c81268344e9d3980651eae1e3278d42e485de731c5bd642153f1ba048fca60aa",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0321": {
+        "artifact_id": "p7-synthetic-0321",
+        "content_hash": "087bda266f35a31c3ae8cda940e0cea1435e371b3786bb279888c1f8c883cd2c",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0322": {
+        "artifact_id": "p7-synthetic-0322",
+        "content_hash": "f2b44ea6a44dea7beccbd85ac820325fff16769118f739af18b2171a34f93e39",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0323": {
+        "artifact_id": "p7-synthetic-0323",
+        "content_hash": "cf6b45c03c9ec54623e5a3589a84fdcb250a18c2102a3477c603c5d8c650f250",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0324": {
+        "artifact_id": "p7-synthetic-0324",
+        "content_hash": "dcd3e6c2483cbdfb8ef4b3a4ca92532802f2d830010c2e410ec32b3c8af63f21",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0325": {
+        "artifact_id": "p7-synthetic-0325",
+        "content_hash": "b51f593be1a132cd4d859fdb87557b11a8d8af54b88d7d0e1b9f91d4c1a31185",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0326": {
+        "artifact_id": "p7-synthetic-0326",
+        "content_hash": "eb597a08bdbfed8d874652ec0666baaaefc3c4e5b1a093daec04591ce10d3864",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0327": {
+        "artifact_id": "p7-synthetic-0327",
+        "content_hash": "be4e159e483f841e1b715a282c0c4f2f5a11fbaecdbe8e287f062ab34f745d68",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0328": {
+        "artifact_id": "p7-synthetic-0328",
+        "content_hash": "871608097091c901bf83bc5603109f72c9d8cbc1e8e8e2a6ccf6b5c73142c3d9",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0329": {
+        "artifact_id": "p7-synthetic-0329",
+        "content_hash": "02a7823b2087552f8062f5ed2f0557d0fc7c30843cd2c576274690b762786c46",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0330": {
+        "artifact_id": "p7-synthetic-0330",
+        "content_hash": "63169c0f368a75ecb2fe00dcf17fe33862a782635c487f98f9978cadd896cb0d",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0331": {
+        "artifact_id": "p7-synthetic-0331",
+        "content_hash": "80bda1abe5256ad21acbdb1a31c0c2de74577901aa88cc17500509f71ef19875",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0332": {
+        "artifact_id": "p7-synthetic-0332",
+        "content_hash": "d0dac32805969d704c82e8c38dbebd3815b76da855e33d822e48b8a4250ae7e4",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0333": {
+        "artifact_id": "p7-synthetic-0333",
+        "content_hash": "cd383e4e731d8c56c5d49837536f7dedff611c0840898df18f5b3275be4503a6",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0334": {
+        "artifact_id": "p7-synthetic-0334",
+        "content_hash": "80772e4c147d6ade801c58263d0fc426b98ed9fac5255a086393f649e3a33594",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0335": {
+        "artifact_id": "p7-synthetic-0335",
+        "content_hash": "e7b29c1bc5d373cc81bcf1a03ef2e973b29a04a929bd59c28aee2a7dc8ba41ae",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0336": {
+        "artifact_id": "p7-synthetic-0336",
+        "content_hash": "72b2393a80ffd8cbdadf4992c75e766df4c89086c25693e56e2c600acc294a71",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0337": {
+        "artifact_id": "p7-synthetic-0337",
+        "content_hash": "84d95cf7f4cac03e6d0a4f8e56da66efac9e7dbd3c4f14627e66f45937b36d2d",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0338": {
+        "artifact_id": "p7-synthetic-0338",
+        "content_hash": "6a9f9c0ff525368cbe40ba388e87890d6dc6fad6badd288a32b8562776b017d4",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0339": {
+        "artifact_id": "p7-synthetic-0339",
+        "content_hash": "3ced8a170c2e3af7ec19eccb9ddb2e014693e8dfbfc04e286fd43b2b5d5710c8",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0340": {
+        "artifact_id": "p7-synthetic-0340",
+        "content_hash": "46db7174ea953a07e67befb696ea6ec786cf64bee302a54c803bd541900efba2",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0341": {
+        "artifact_id": "p7-synthetic-0341",
+        "content_hash": "2b4fe4ebe9ca84c62d55996e8972a5a71dd2e79845a23e723d192d7ceacddfd2",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0342": {
+        "artifact_id": "p7-synthetic-0342",
+        "content_hash": "815022bbb3c6a8c86810391f8b8aeaeee35d0aa2c3dc23ba8f5593491e014981",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0343": {
+        "artifact_id": "p7-synthetic-0343",
+        "content_hash": "802d7c2626cd7ab6d64f9528e3e91b10821693ce718cb2a3e6cf6303a62dc2aa",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0344": {
+        "artifact_id": "p7-synthetic-0344",
+        "content_hash": "8645d748be6bce3e0ca96b2b3685050854d8facad2ab70250f9e01b8012ccdce",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0345": {
+        "artifact_id": "p7-synthetic-0345",
+        "content_hash": "5f493fc9a89a4654a30c8e6f82d9feefe85a1c4918d8665d469421abd2fa9188",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0346": {
+        "artifact_id": "p7-synthetic-0346",
+        "content_hash": "675afce9dde227c5a0f0d874c8f8f4e55c9957aa7b67b4a99b297a6d66e31af7",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0347": {
+        "artifact_id": "p7-synthetic-0347",
+        "content_hash": "8ab0f56980d985184350643b257b89042809014a24f507fd8a5496eb02cc417c",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0348": {
+        "artifact_id": "p7-synthetic-0348",
+        "content_hash": "b66b21fcb1d16d7efbd07218e865d1022b5343038823e4c6fb8a3df5ab2216c6",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0349": {
+        "artifact_id": "p7-synthetic-0349",
+        "content_hash": "a93fd14fbcd923cbf0bd282a4510caca512367e6d5e466abd47b55b267cb7651",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0350": {
+        "artifact_id": "p7-synthetic-0350",
+        "content_hash": "8a462bff9cbb4425fec4055cc55e5f579b285de9d91e79e4c6ce015245ae4904",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0351": {
+        "artifact_id": "p7-synthetic-0351",
+        "content_hash": "f51ef79041caf60006fc5d314f47fed4846df089c667cc8e26013540a0ac0616",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0352": {
+        "artifact_id": "p7-synthetic-0352",
+        "content_hash": "3d2335f043f2715ba14b677ae5cdbbb882c43b48f8af5d6ae115f16f4f59370f",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0353": {
+        "artifact_id": "p7-synthetic-0353",
+        "content_hash": "16bb554b5cce05a0f269ca5c934d906aed11ed1a109b379b73250a21dad0cc54",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0354": {
+        "artifact_id": "p7-synthetic-0354",
+        "content_hash": "9e296ad48ab88d700b6b593926dc1f925e7074e2e408e82955d55a538a6de120",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0355": {
+        "artifact_id": "p7-synthetic-0355",
+        "content_hash": "6791b6c50591252d61b0558875c58154b067ac98ff206bbe1bfeb4f91399eca3",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0356": {
+        "artifact_id": "p7-synthetic-0356",
+        "content_hash": "9ddd1efdc1c65a95462728ac75d0729e3f22fa87513fb04ddc4a2dcc13db29eb",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0357": {
+        "artifact_id": "p7-synthetic-0357",
+        "content_hash": "c4a9c51ba8405d4acaeaf7980239dbf8c62cde05165fdbaf2765ffcb8fd9da08",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0358": {
+        "artifact_id": "p7-synthetic-0358",
+        "content_hash": "396aae89c54b0f445a2012ccdd92c8756c31cfc2c21604b816c48856b6aab6a1",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0359": {
+        "artifact_id": "p7-synthetic-0359",
+        "content_hash": "ee8477597e4724c915b73341a0c7e5157b5122753f18b22e447d16833beaaf0b",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0360": {
+        "artifact_id": "p7-synthetic-0360",
+        "content_hash": "9756fc1fe624a8b4df889d01b28b34a1e4ba27a86b05b9d65f95bb9e46b30f8b",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0361": {
+        "artifact_id": "p7-synthetic-0361",
+        "content_hash": "24a6a9f02603307c9f99e4862aa293000b4a49d3a9cc00590e553b00f20ae3f9",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0362": {
+        "artifact_id": "p7-synthetic-0362",
+        "content_hash": "a0e7646f14d360645960f1dbe08c7e56be7a17769bcb9fc53a499c7c404af2b7",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0363": {
+        "artifact_id": "p7-synthetic-0363",
+        "content_hash": "75769c2517e2f10aabdc39e136b1b0a0e736acc0efed038a8c063b317be14946",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0364": {
+        "artifact_id": "p7-synthetic-0364",
+        "content_hash": "55b61b19257b91da2f23d0996c8846ac8d2ba323205078d2fac023b8d364daf6",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0365": {
+        "artifact_id": "p7-synthetic-0365",
+        "content_hash": "7238c2a16a41d218a85020afaf74017527554ba0109c90e2cfb0b9df243e968c",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0366": {
+        "artifact_id": "p7-synthetic-0366",
+        "content_hash": "ec969a2d14fa036b2ef70bec720d33c90be9e48e8dc10e752e7b55c2e500ecb4",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0367": {
+        "artifact_id": "p7-synthetic-0367",
+        "content_hash": "f0733da653fca0e5506d7500bfd3e59f78db332847de4d0af4356fd66b41a826",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0368": {
+        "artifact_id": "p7-synthetic-0368",
+        "content_hash": "c4f09175e1a111ea513a8d521eeda1d44cee4f2c15efd7abaf73d434418e3ec8",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0369": {
+        "artifact_id": "p7-synthetic-0369",
+        "content_hash": "5712e580e94728234da86af45498de94d2c25643c268e21a56378ea7ac27635a",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0370": {
+        "artifact_id": "p7-synthetic-0370",
+        "content_hash": "12e793750c83cc16123fa428c06f7296e27f1732bbe0dbc4869a4acd09831b14",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0371": {
+        "artifact_id": "p7-synthetic-0371",
+        "content_hash": "3d68a5ea56ffe9263094d0f1b6dd8ed936957ae759bfcb49c0a77272985fb2dc",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0372": {
+        "artifact_id": "p7-synthetic-0372",
+        "content_hash": "e3193a6fff89ee7a2195456daa6966c938228f4a472a48c5038a11194f5bf548",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0373": {
+        "artifact_id": "p7-synthetic-0373",
+        "content_hash": "80494b2cb863d5fbc005ba9fa8a59b3f3c3424c133f27879a16399efcdbc8392",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0374": {
+        "artifact_id": "p7-synthetic-0374",
+        "content_hash": "13d6cae7864e1f2d7cb13aacf73c029947da0574c6f9a9701282f1ba52db17d7",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0375": {
+        "artifact_id": "p7-synthetic-0375",
+        "content_hash": "ed9572c3b9372eff7313c8722ec0e3b5a86bb0a457c4e8ca6fae4a40066a9678",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0376": {
+        "artifact_id": "p7-synthetic-0376",
+        "content_hash": "dcf1839467d287d8b3107b7ba0ad28159134486db0c0ef4eb14f6bc995d6d282",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0377": {
+        "artifact_id": "p7-synthetic-0377",
+        "content_hash": "b65c4bcee75d18a6cf95f261e014615a5c64feba035e0c5c6debdd3d9ba0d0f6",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0378": {
+        "artifact_id": "p7-synthetic-0378",
+        "content_hash": "95ea86a0c0727caf64b721ac92b228922b1569c6c42c786adca460ee3c5816df",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0379": {
+        "artifact_id": "p7-synthetic-0379",
+        "content_hash": "f10637824538fde50d4c69e6b8c97bb24db920e4ddd5c2a90f6f0bc015aae7c8",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0380": {
+        "artifact_id": "p7-synthetic-0380",
+        "content_hash": "dd500dbcc1530b51d8fd6412569029faf759ad1e357c2141fafe9af659f92f10",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0381": {
+        "artifact_id": "p7-synthetic-0381",
+        "content_hash": "d1601e77ed2221507aad1acd85e4491499a893e1a1ca49b39e045faf4f20de1d",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0382": {
+        "artifact_id": "p7-synthetic-0382",
+        "content_hash": "7d5caa7f9dfe240c1b138405b18fedcbff0281ec1a57749a6920561c2fe3977d",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0383": {
+        "artifact_id": "p7-synthetic-0383",
+        "content_hash": "d698439c98652e708b75874866a7cb2029f8cadaa41456e7b76127a107813f57",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0384": {
+        "artifact_id": "p7-synthetic-0384",
+        "content_hash": "d15dfa9d683da11a937beff7f0f3ba552707e0ccb16bcf423045b37de6478b5f",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0385": {
+        "artifact_id": "p7-synthetic-0385",
+        "content_hash": "5a642e0cbcd5bacbc0006b138f37311a961ace6df33f04f73d5745d27b51ab0a",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0386": {
+        "artifact_id": "p7-synthetic-0386",
+        "content_hash": "7560eb38f2f83980b5ff05acc22f1abe57f1e86d52362d01167f26339ee348fc",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0387": {
+        "artifact_id": "p7-synthetic-0387",
+        "content_hash": "cfa606a30faba5ec65d459acbdcebaff23dfc86555c2c29f06ffd858eeeedbc4",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0388": {
+        "artifact_id": "p7-synthetic-0388",
+        "content_hash": "0300975d02df9ac4bf1b58b0db734d403fa754997cfd2572228811072fa010a8",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      },
+      "p7-synthetic-0389": {
+        "artifact_id": "p7-synthetic-0389",
+        "content_hash": "0d1a08fc647c840d486f8dc665cf9459ded689d8423a84f735855062364f2338",
+        "type": "operation_output",
+        "plan_item_id": null,
+        "stage": "generate_answer",
+        "source_dependencies": [],
+        "artifact_dependencies": []
+      }
+    },
+    "removed_manifest": [],
+    "removed_objects": [],
+    "changes": [
+      "append manifest entries only"
+    ],
+    "retained_state_sha256": "cd966379bf6c6d44eb21d82cacc9e7d53c0a517f5ccf8a45aca102206d468e60"
+  },
+  {
+    "fixture": "events-small",
+    "added_events": 0,
+    "exact_template": {
+      "attempt_id": "e96b8b261bca4a2bb077f116af710a77",
+      "base_revision": 702,
+      "conversation_id": "20261206_214823_2e0570e8",
+      "created_at": "2026-12-06T23:47:52",
+      "event_id": "7498814215d14948a1072512fef5424d",
+      "message": "研究执行失败，已保留已提交成果",
+      "revision": 703,
+      "seq": 1383,
+      "task_id": "15f90aad211b4fb4a992420609b66e4f",
+      "type": "error"
+    },
+    "sequence_rule": "original last seq + i + 1; i=0..added_events-1",
+    "removed_events": [],
+    "changes": [
+      "append synthetic copies of last event; no research changes"
+    ]
+  },
+  {
+    "fixture": "events-medium",
+    "added_events": 1383,
+    "exact_template": {
+      "attempt_id": "e96b8b261bca4a2bb077f116af710a77",
+      "base_revision": 702,
+      "conversation_id": "20261206_214823_2e0570e8",
+      "created_at": "2026-12-06T23:47:52",
+      "event_id": "7498814215d14948a1072512fef5424d",
+      "message": "研究执行失败，已保留已提交成果",
+      "revision": 703,
+      "seq": 1383,
+      "task_id": "15f90aad211b4fb4a992420609b66e4f",
+      "type": "error"
+    },
+    "sequence_rule": "original last seq + i + 1; i=0..added_events-1",
+    "removed_events": [],
+    "changes": [
+      "append synthetic copies of last event; no research changes"
+    ]
+  },
+  {
+    "fixture": "events-large",
+    "added_events": 4149,
+    "exact_template": {
+      "attempt_id": "e96b8b261bca4a2bb077f116af710a77",
+      "base_revision": 702,
+      "conversation_id": "20261206_214823_2e0570e8",
+      "created_at": "2026-12-06T23:47:52",
+      "event_id": "7498814215d14948a1072512fef5424d",
+      "message": "研究执行失败，已保留已提交成果",
+      "revision": 703,
+      "seq": 1383,
+      "task_id": "15f90aad211b4fb4a992420609b66e4f",
+      "type": "error"
+    },
+    "sequence_rule": "original last seq + i + 1; i=0..added_events-1",
+    "removed_events": [],
+    "changes": [
+      "append synthetic copies of last event; no research changes"
+    ]
+  }
+]

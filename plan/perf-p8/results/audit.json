@@ -1,0 +1,16 @@
+{
+  "passed_checks": true,
+  "cases": 60,
+  "full_original_text": {
+    "chars": 2903,
+    "sha256": "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+  },
+  "verified_report": {
+    "chars": 4636,
+    "sha256": "e70c8c04df2ba5840bd7c025d7e1ccd6a0b514cb723077f5ee036374b8cf73b0",
+    "object_hash": "e61936e82adc666269ca029efa3850a1d075f9862f1083b9039b0c3214d89963"
+  },
+  "guard": {},
+  "P1_before_after_original_hashes": true,
+  "limits": "unfinished prefix is not full correctness; A only historical recorded memory acceptance; micro or short probes do not establish full 1811-fragment C/D delivery"
+}

@@ -1,0 +1,1286 @@
+{
+  "execution_root": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z",
+  "run_root": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730",
+  "rounds": [
+    {
+      "run_id": "01-20-B-0",
+      "variant": "baseline",
+      "phase": "warmup",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/01-20-B-0",
+      "files": {
+        "server-trace.json": {
+          "sha256": "4bfa8516adbed7ff0d0d453fea18ee70339b5fd3eaeeda85000f289d9a51e83c",
+          "bytes": 9646
+        },
+        "call-counts.json": {
+          "sha256": "a781917d2245e06d36191369d046ec355ad5d8c6cba9966bce1861d32102844c",
+          "bytes": 1198
+        },
+        "clock.json": {
+          "sha256": "fe1f932753af05222cb0b633d35d655980c8bd211c1b5bd1ebf74f461315f9e6",
+          "bytes": 2185
+        },
+        "telemetry.json": {
+          "sha256": "0d7d028db9cd759b1daa0edbde79c319ffa6fcf5353bfc864a52d25d812eb2d9",
+          "bytes": 273
+        },
+        "result.json": {
+          "sha256": "996bf280ba3aee24755ad4f634081b205af90dda1953707990801506b79e6c9c",
+          "bytes": 806
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        }
+      }
+    },
+    {
+      "run_id": "02-20-B-0",
+      "variant": "candidate",
+      "phase": "warmup",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/02-20-B-0",
+      "files": {
+        "server-trace.json": {
+          "sha256": "508f9c003a301e665baaa8a4c058f0082695e1043fd86f7627bd7b979f7c2533",
+          "bytes": 9156
+        },
+        "call-counts.json": {
+          "sha256": "ae1fed0d998cd7cae8e8f596d62c16b6ace6e738eca1176f4c14cb24073fb409",
+          "bytes": 1198
+        },
+        "clock.json": {
+          "sha256": "e7772693e47d76a52027beb9b5c7c3961b6db05c0653444c803445f534add136",
+          "bytes": 2184
+        },
+        "telemetry.json": {
+          "sha256": "52f25e17a9e78bf03ee804be5521d96468a438cf4e523f3adb126f6bdbb3b5e1",
+          "bytes": 273
+        },
+        "result.json": {
+          "sha256": "41587af835b22333f2ae2bfcb0bd16665c2f692ef4b2216881cec05c408ceb3f",
+          "bytes": 807
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        }
+      }
+    },
+    {
+      "run_id": "03-20-C-0",
+      "variant": "baseline",
+      "phase": "warmup",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/03-20-C-0",
+      "files": {
+        "server-trace.json": {
+          "sha256": "6a804cc419ae183ef02160ba74216652842b5b8fc7f0499bb1078c29e1a576d9",
+          "bytes": 183298
+        },
+        "call-counts.json": {
+          "sha256": "9acdfbff7a1a1af79fff65cdf85c33faf490dbecbe126ea96cbef75bbfb1e283",
+          "bytes": 1894
+        },
+        "clock.json": {
+          "sha256": "4c3349284e125cc7e831ace18ec6ed5ca5dc6de462c3df82296cb8b8491edbfe",
+          "bytes": 4366
+        },
+        "telemetry.json": {
+          "sha256": "5a604f7f42c03c16a39520c0fab5ac9702aa6f1f070bbbee1aa7b22df3e16d97",
+          "bytes": 1589
+        },
+        "result.json": {
+          "sha256": "3a7998ac95ce25ee4622b6d7b7b15f2242a40b63df849f82600858a134b6681d",
+          "bytes": 811
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        },
+        "client-guard.json": {
+          "sha256": "8c39e0d24aa463e8e4f23cb21720d21a175bc109cbfad4b2707a8ab73b14c00e",
+          "bytes": 165
+        },
+        "client-events.json": {
+          "sha256": "2c85b20c0dc9c74fc9a3907704f11383e5929ce2187c16a11324234a9d72d5d7",
+          "bytes": 89435
+        },
+        "client-timing.json": {
+          "sha256": "6172fd91ffdcbbe0b051e895342d892dbeddc857b80f089f852ba0e2da3408a2",
+          "bytes": 160
+        },
+        "client-anomalies.json": {
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        }
+      }
+    },
+    {
+      "run_id": "04-20-C-0",
+      "variant": "candidate",
+      "phase": "warmup",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/04-20-C-0",
+      "files": {
+        "server-trace.json": {
+          "sha256": "e1abe76744339bfd0864d4c0108069efd5149866426fa60c614fe7d393ba4e5a",
+          "bytes": 182010
+        },
+        "call-counts.json": {
+          "sha256": "9a2caf661349687406835517db26ab001545f62ffb15ad9b6b1c94028840a21b",
+          "bytes": 1894
+        },
+        "clock.json": {
+          "sha256": "bccc46714516404112771bb09fbab04923766e331815a2b3830ce1d595069c6e",
+          "bytes": 4364
+        },
+        "telemetry.json": {
+          "sha256": "b339c47e34515a4455c1822a84243b55b03c61495ee36bd09d2a2f49bb593c29",
+          "bytes": 1627
+        },
+        "result.json": {
+          "sha256": "3b46f4e6d39cbc5a256f0dde074357d7b1799fd6fd8eb7ce431b30abe6d4330e",
+          "bytes": 812
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        },
+        "client-guard.json": {
+          "sha256": "2c782b369fadc2ca38529af06d53decd68a500e7140e90f5a578d4855496bb83",
+          "bytes": 165
+        },
+        "client-events.json": {
+          "sha256": "a0f8937015e625010d8e06b49e80fba49cb1e600bd16138a8b1843aa1a8104b9",
+          "bytes": 89435
+        },
+        "client-timing.json": {
+          "sha256": "7b83de366ea2ecd6e9207a60cae0d7939f1cd96c11d05c2e1fcc73fd8d829bd2",
+          "bytes": 160
+        },
+        "client-anomalies.json": {
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        }
+      }
+    },
+    {
+      "run_id": "05-5-B-0",
+      "variant": "baseline",
+      "phase": "warmup",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/05-5-B-0",
+      "files": {
+        "server-trace.json": {
+          "sha256": "270794b3000a579e3f7a21082de492917628178acafbb5a6d0daba956e211763",
+          "bytes": 12055
+        },
+        "call-counts.json": {
+          "sha256": "ad6189df3d2b3777e71f830bf199c71682460f01d77f9aa4c0333405b1d69747",
+          "bytes": 1200
+        },
+        "clock.json": {
+          "sha256": "3672bc1aa2844b49c22d46cd3c24323b40e718f57f950ea1c9554788ab62f36b",
+          "bytes": 2181
+        },
+        "telemetry.json": {
+          "sha256": "e6e2dd50798ddf21d66e6ecf02065d195e4c38bdda04fd9f2624514ce40de535",
+          "bytes": 417
+        },
+        "result.json": {
+          "sha256": "da31f238f4dd6ddf893db802e87edb31edb3bf67ed04eeaef98fba8e815fde47",
+          "bytes": 805
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        }
+      }
+    },
+    {
+      "run_id": "06-5-B-0",
+      "variant": "candidate",
+      "phase": "warmup",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/06-5-B-0",
+      "files": {
+        "server-trace.json": {
+          "sha256": "2dae6b1b5e73c3e28ae4238e6d25b70f8b01af5619433813099e9208221a01a0",
+          "bytes": 11257
+        },
+        "call-counts.json": {
+          "sha256": "7e2c5f9a5525001b57d34c423ecf1beb2020f0ebc9fef60d1b24ff188fecf023",
+          "bytes": 1200
+        },
+        "clock.json": {
+          "sha256": "834a865f0cf77519d9e6ee4c8dc9fd9dc076013831a9095e3a57fc953510213f",
+          "bytes": 2183
+        },
+        "telemetry.json": {
+          "sha256": "9e83e0b9ac39c7f3cb6d7c8abd8fbd4833cecd374c173c8507f0091c2fcc18a0",
+          "bytes": 275
+        },
+        "result.json": {
+          "sha256": "f06cb45b5e9c9d714814a69ae3e5bde20dc5fca595c99fbe6a4e6f343188dad2",
+          "bytes": 806
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        }
+      }
+    },
+    {
+      "run_id": "07-5-C-0",
+      "variant": "baseline",
+      "phase": "warmup",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/07-5-C-0",
+      "files": {
+        "server-trace.json": {
+          "sha256": "9d82c1c813b85255ae8b08e924497d11a6eaf96c62159a6849aedcc3133e3109",
+          "bytes": 185555
+        },
+        "call-counts.json": {
+          "sha256": "1b3c31e8f0de6028cda58563c6214b9a1c55a748aaf966a0b0805afd7a5d9b8a",
+          "bytes": 1894
+        },
+        "clock.json": {
+          "sha256": "58ee08be4881bd68cc13cb7f00f037e3ab63ba394e2b60a2f75205f28a3fde6f",
+          "bytes": 4363
+        },
+        "telemetry.json": {
+          "sha256": "ae635fc1e0374b552bb0b47b5d3c9632b0741cfe651c802d9b732ecc01771c5b",
+          "bytes": 2133
+        },
+        "result.json": {
+          "sha256": "d226b4869b01be40e31cdad0d21cb9a4b1d6d257e79861815479a72f41cea51f",
+          "bytes": 809
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        },
+        "client-guard.json": {
+          "sha256": "1b7061ddfd0abb57d275f0ca712bfc9348c8b99a0dfe1f51701c412f746a1ff0",
+          "bytes": 165
+        },
+        "client-events.json": {
+          "sha256": "226bcf296509adf5547caa3e719f1bc5711d787a09355c31af8420cd1983fee5",
+          "bytes": 89565
+        },
+        "client-timing.json": {
+          "sha256": "28ef9797148e370bda59637a54cd92c4a56fe2bf87f17848ce15907fa87fec53",
+          "bytes": 160
+        },
+        "client-anomalies.json": {
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        }
+      }
+    },
+    {
+      "run_id": "08-5-C-0",
+      "variant": "candidate",
+      "phase": "warmup",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/08-5-C-0",
+      "files": {
+        "server-trace.json": {
+          "sha256": "a113a3741ae1bb38da273655c084ccf71aacd0b7c359106a09e45a0c0eae7dda",
+          "bytes": 182073
+        },
+        "call-counts.json": {
+          "sha256": "9a2caf661349687406835517db26ab001545f62ffb15ad9b6b1c94028840a21b",
+          "bytes": 1894
+        },
+        "clock.json": {
+          "sha256": "f0a5ebb2c99c63ce56a27bcd4a23581f01471099c56b233e25d95abca0297d47",
+          "bytes": 4364
+        },
+        "telemetry.json": {
+          "sha256": "1d7a14d1281181dd376f038abddf04498de068be98eda3635348d5473174b328",
+          "bytes": 1625
+        },
+        "result.json": {
+          "sha256": "87470425901e74948faba6c23e82fb1d3fcabfa7cce3b94c2e3a57f148867147",
+          "bytes": 809
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        },
+        "client-guard.json": {
+          "sha256": "4944812d92ad41773fa27225470ae9c7c8ef49dcef83e9ec463e7428badd161c",
+          "bytes": 165
+        },
+        "client-events.json": {
+          "sha256": "782049d3c5b410e45413f61e0e5df16eb93ba7f77ad915b29de9f8e1547fed17",
+          "bytes": 89435
+        },
+        "client-timing.json": {
+          "sha256": "65310a472e164dffffba76185d1ba3b767b9da7c3c9e29d421ed702b5039ec13",
+          "bytes": 160
+        },
+        "client-anomalies.json": {
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        }
+      }
+    },
+    {
+      "run_id": "09-20-B-1",
+      "variant": "baseline",
+      "phase": "short_replay",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/09-20-B-1",
+      "files": {
+        "server-trace.json": {
+          "sha256": "08df720c9478a90f320d95ab4f38ca42bfdb0c56c0303d5bbd7dc76b1fbfdc1a",
+          "bytes": 9709
+        },
+        "call-counts.json": {
+          "sha256": "a781917d2245e06d36191369d046ec355ad5d8c6cba9966bce1861d32102844c",
+          "bytes": 1198
+        },
+        "clock.json": {
+          "sha256": "d3396b64281966e9bb27bbf3e98c81871915c68a2561560e8deadf9aa55cf3d0",
+          "bytes": 2183
+        },
+        "telemetry.json": {
+          "sha256": "34f0df2f342276ccb476e8531457e97a6ea9771ee23a17388ff9a198127130ca",
+          "bytes": 277
+        },
+        "result.json": {
+          "sha256": "80a617068a0ef1d682b93aec1a86b5f556e71e48f3324993796bfcc710639e64",
+          "bytes": 813
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        }
+      }
+    },
+    {
+      "run_id": "10-20-B-1",
+      "variant": "candidate",
+      "phase": "short_replay",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/10-20-B-1",
+      "files": {
+        "server-trace.json": {
+          "sha256": "40e427f9a3c12ef3cccedc2b7954fc20a7d9b0563c1cc13c29a48d9dda7addc4",
+          "bytes": 9156
+        },
+        "call-counts.json": {
+          "sha256": "ae1fed0d998cd7cae8e8f596d62c16b6ace6e738eca1176f4c14cb24073fb409",
+          "bytes": 1198
+        },
+        "clock.json": {
+          "sha256": "7a292b8d771b773f1592ab09669bb80b07a8ddc0989aeb4502249527c39c01d5",
+          "bytes": 2184
+        },
+        "telemetry.json": {
+          "sha256": "1063ece79f031028aaa3ebd1ca5ef59b6d959cccc97ca2e6ae443d59f92bc123",
+          "bytes": 281
+        },
+        "result.json": {
+          "sha256": "81752f536e4e1fa94f2acea90456fb8ce916d76d31f635905a6b32f2411b6d26",
+          "bytes": 813
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        }
+      }
+    },
+    {
+      "run_id": "11-20-B-2",
+      "variant": "candidate",
+      "phase": "short_replay",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/11-20-B-2",
+      "files": {
+        "server-trace.json": {
+          "sha256": "20d39237a4c4c10f73ff53949c3c223ca8aeda2a2d50dcaadc7144e940bdd538",
+          "bytes": 9156
+        },
+        "call-counts.json": {
+          "sha256": "ae1fed0d998cd7cae8e8f596d62c16b6ace6e738eca1176f4c14cb24073fb409",
+          "bytes": 1198
+        },
+        "clock.json": {
+          "sha256": "542f6e02014fc3d3e9b1b679e3c0c503bf65897c3f7430472251c9fd6719a2b4",
+          "bytes": 2184
+        },
+        "telemetry.json": {
+          "sha256": "87e1e07cdd2830527d8d9854c4d8bd74382795dbcd8796ceabc4957752213d8a",
+          "bytes": 275
+        },
+        "result.json": {
+          "sha256": "13a1cb19cb9a5ba1fa0c6f1265ead079a51cbb531c786c99656c5ff16b8bd532",
+          "bytes": 814
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        }
+      }
+    },
+    {
+      "run_id": "12-20-B-2",
+      "variant": "baseline",
+      "phase": "short_replay",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/12-20-B-2",
+      "files": {
+        "server-trace.json": {
+          "sha256": "322edb86760d7fbdad742eb01136b1340d4fd99b845a36542b99a7eda5a5a8ae",
+          "bytes": 9772
+        },
+        "call-counts.json": {
+          "sha256": "a781917d2245e06d36191369d046ec355ad5d8c6cba9966bce1861d32102844c",
+          "bytes": 1198
+        },
+        "clock.json": {
+          "sha256": "1f93a9eafdf14dfd0d8658faff50c88b749a3e9b4f3100fddbfaa5edde01c3c8",
+          "bytes": 2183
+        },
+        "telemetry.json": {
+          "sha256": "2a2368d2721195adb34bca61aaa7f05228ad1966323811b665709eb64c32453a",
+          "bytes": 273
+        },
+        "result.json": {
+          "sha256": "71e15fe0f5dd918cd5c2a72e7d12bb498dba76f7eb8e100da79b2fad5ace2b08",
+          "bytes": 812
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        }
+      }
+    },
+    {
+      "run_id": "13-20-B-3",
+      "variant": "baseline",
+      "phase": "short_replay",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/13-20-B-3",
+      "files": {
+        "server-trace.json": {
+          "sha256": "0f6e4c4b96d0a1ca7704d80df0ca5a8ba774fd5aafb63e54481b8d45e0d00830",
+          "bytes": 9646
+        },
+        "call-counts.json": {
+          "sha256": "a781917d2245e06d36191369d046ec355ad5d8c6cba9966bce1861d32102844c",
+          "bytes": 1198
+        },
+        "clock.json": {
+          "sha256": "33b6f324285be6edf6f38c734ca7e4c6f5590dc08a24cd32e95db14641a1cdb9",
+          "bytes": 2183
+        },
+        "telemetry.json": {
+          "sha256": "c968f59efeb9b6db2fd34f670d1d29e2694429400f90286a283679825b292e0d",
+          "bytes": 285
+        },
+        "result.json": {
+          "sha256": "8476947d29d66ea8b25494b86a7019cba8a78025ad342c2af2fa7a0df05c1660",
+          "bytes": 812
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        }
+      }
+    },
+    {
+      "run_id": "14-20-B-3",
+      "variant": "candidate",
+      "phase": "short_replay",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/14-20-B-3",
+      "files": {
+        "server-trace.json": {
+          "sha256": "1bd1aa12558777254f42fb46cbac74328598b0162e3a3884064061d172ea9eab",
+          "bytes": 9156
+        },
+        "call-counts.json": {
+          "sha256": "ae1fed0d998cd7cae8e8f596d62c16b6ace6e738eca1176f4c14cb24073fb409",
+          "bytes": 1198
+        },
+        "clock.json": {
+          "sha256": "820cadc6482d3b680093f664670f8592a95e7dcac404dd132ddd466b0909220f",
+          "bytes": 2183
+        },
+        "telemetry.json": {
+          "sha256": "0d1224a0c1879d19c2b3f10554e12eda52f0ad81400b751434fd895148cb34f1",
+          "bytes": 279
+        },
+        "result.json": {
+          "sha256": "0d54a782e5d21f292b2a07b6009feee33a2f8c4bc1d953650025f580de19448e",
+          "bytes": 813
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        }
+      }
+    },
+    {
+      "run_id": "15-20-C-1",
+      "variant": "baseline",
+      "phase": "short_replay",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/15-20-C-1",
+      "files": {
+        "server-trace.json": {
+          "sha256": "5041b237bce6950c3a0dc124fbb66bc7af44de6a455d8b6203dd3c35e8c8bfac",
+          "bytes": 183298
+        },
+        "call-counts.json": {
+          "sha256": "9acdfbff7a1a1af79fff65cdf85c33faf490dbecbe126ea96cbef75bbfb1e283",
+          "bytes": 1894
+        },
+        "clock.json": {
+          "sha256": "a36ffa2cd9f4a3f9ec10587297c5ba891e9c33591bebfed6d58f01871c505406",
+          "bytes": 4364
+        },
+        "telemetry.json": {
+          "sha256": "84bcee4ff7c29279f50e41be806ec41921f822512aa0dbda5536091d05c20aea",
+          "bytes": 1631
+        },
+        "result.json": {
+          "sha256": "ce136a6d275b2bba3a79a19fe50a3060b85647c45de98a6dd32674e93df4ee45",
+          "bytes": 816
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        },
+        "client-guard.json": {
+          "sha256": "95112f651249d929ee3fcccad088f3a8f4b982e4a310bad14d3c831491b4c5ec",
+          "bytes": 165
+        },
+        "client-events.json": {
+          "sha256": "fbd901b54cc84499fca256f5a232d72810ee221b511ce12048959f9806969be0",
+          "bytes": 89435
+        },
+        "client-timing.json": {
+          "sha256": "ba74aa2c1daa6383bd0a15eb83838defe7fc721f97aefb68482be031529e3464",
+          "bytes": 160
+        },
+        "client-anomalies.json": {
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        }
+      }
+    },
+    {
+      "run_id": "16-20-C-1",
+      "variant": "candidate",
+      "phase": "short_replay",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/16-20-C-1",
+      "files": {
+        "server-trace.json": {
+          "sha256": "52c67f4e0287345fdc3dfc56d0a91c65b93399d5f35aebf969d65e0557e72811",
+          "bytes": 184330
+        },
+        "call-counts.json": {
+          "sha256": "f40574606d306dad17aef7f6973df316e5c33feb94fd08fcda751b9783580b77",
+          "bytes": 1894
+        },
+        "clock.json": {
+          "sha256": "8680e945f80165e18577832b9043556833637254d8745f0cd50b4188e479194a",
+          "bytes": 4364
+        },
+        "telemetry.json": {
+          "sha256": "b335239b1f126ffaeee6bded1174d0fc7d8cae62cc4f8f9f26c6f3e27c863c74",
+          "bytes": 1934
+        },
+        "result.json": {
+          "sha256": "4f2238d4620f9089053d2843630cbb1c598c0bf77c56b18720f7edb4b3f46987",
+          "bytes": 818
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        },
+        "client-guard.json": {
+          "sha256": "a2a32ec2a4db008241670d1c707ef3c9dce7badb792b2f51f9ed9eeaaf837756",
+          "bytes": 165
+        },
+        "client-events.json": {
+          "sha256": "0386f41706184fd8ae4f412f34080ad15eabab39236513b769f63585e943e8a2",
+          "bytes": 89565
+        },
+        "client-timing.json": {
+          "sha256": "b1272cf27294f03640e3edd529b51509a10f2278d418aef6abb366711e17c7e1",
+          "bytes": 160
+        },
+        "client-anomalies.json": {
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        }
+      }
+    },
+    {
+      "run_id": "17-20-C-2",
+      "variant": "candidate",
+      "phase": "short_replay",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/17-20-C-2",
+      "files": {
+        "server-trace.json": {
+          "sha256": "7ece430318f3b9f41a2f0317781944a99b95059e7710d8daf46fd6f6f60ca2b1",
+          "bytes": 182073
+        },
+        "call-counts.json": {
+          "sha256": "9a2caf661349687406835517db26ab001545f62ffb15ad9b6b1c94028840a21b",
+          "bytes": 1894
+        },
+        "clock.json": {
+          "sha256": "439650b74352c904b6844e0f90ceb82ca7f4c41f9e4d193e5630f1bf2ab4f5b4",
+          "bytes": 4362
+        },
+        "telemetry.json": {
+          "sha256": "4c0e28355a4eb2c0a909e95b85afbc5077dbe790cb07e5a5ce39223ee975bce0",
+          "bytes": 1659
+        },
+        "result.json": {
+          "sha256": "fcdf1ef7dcdeb31d83cba809528a1e6b44776b096ed794f5369ab291a67acd34",
+          "bytes": 817
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        },
+        "client-guard.json": {
+          "sha256": "fd44ffc92e0c2e6d0d19b99c35f6c2e51bb2f6d76a8dccdd2f0b281ec4ecb676",
+          "bytes": 165
+        },
+        "client-events.json": {
+          "sha256": "02819c939907791c993fe8580003ce350a994cf038f42f1205da1c1ad4f17654",
+          "bytes": 89435
+        },
+        "client-timing.json": {
+          "sha256": "d585b80fbd752e641c031dcfae59360c40c7ab78a36803947413f56c506919b1",
+          "bytes": 160
+        },
+        "client-anomalies.json": {
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        }
+      }
+    },
+    {
+      "run_id": "18-20-C-2",
+      "variant": "baseline",
+      "phase": "short_replay",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/18-20-C-2",
+      "files": {
+        "server-trace.json": {
+          "sha256": "cd8d93b1d27c665a14eda9f42b114350888a67c551e9267918b60e6782d9daa0",
+          "bytes": 185681
+        },
+        "call-counts.json": {
+          "sha256": "1b3c31e8f0de6028cda58563c6214b9a1c55a748aaf966a0b0805afd7a5d9b8a",
+          "bytes": 1894
+        },
+        "clock.json": {
+          "sha256": "26bb84390614caa1f3a17630ae438d073dcf154ecff064ec839db3a3434f074c",
+          "bytes": 4363
+        },
+        "telemetry.json": {
+          "sha256": "e40f5fbe765a0e8fac987abe2e93785039196feb8e152efccdf8c8ed1febd1f7",
+          "bytes": 1939
+        },
+        "result.json": {
+          "sha256": "f43f484a5f835e8205948721df3e7d00e5117c2e5677819d10015beda23fe5b4",
+          "bytes": 817
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        },
+        "client-guard.json": {
+          "sha256": "57a845813df2ead7d0e504d58572525cfb27c418129f156bb88fa923a00cbb4e",
+          "bytes": 165
+        },
+        "client-events.json": {
+          "sha256": "e885280cc7d4c733876983ecb5c4bda0e8829ec1ae37018bceb6afca65c350ae",
+          "bytes": 89565
+        },
+        "client-timing.json": {
+          "sha256": "688e787e11bf5be5042d9025c110d1898919242b19786bdc7bbbd253b0595463",
+          "bytes": 160
+        },
+        "client-anomalies.json": {
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        }
+      }
+    },
+    {
+      "run_id": "19-20-C-3",
+      "variant": "baseline",
+      "phase": "short_replay",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/19-20-C-3",
+      "files": {
+        "server-trace.json": {
+          "sha256": "b74619de1c63dd69925f2cc5e0c58c8c7d1a1187f2c5afa40e1663f349a6d6ac",
+          "bytes": 183298
+        },
+        "call-counts.json": {
+          "sha256": "9acdfbff7a1a1af79fff65cdf85c33faf490dbecbe126ea96cbef75bbfb1e283",
+          "bytes": 1894
+        },
+        "clock.json": {
+          "sha256": "de3c3ec7526f5ae38647c7a3c8ce74dad8422df3325de991ac8026325da63a14",
+          "bytes": 4365
+        },
+        "telemetry.json": {
+          "sha256": "90d19a2648dd96f1a57200573d4ff1c3279905a72277c0f15ae96b6b87229fe9",
+          "bytes": 1659
+        },
+        "result.json": {
+          "sha256": "fc80740d8c07e3e0bfd66a0d04ce7f935304a0b35703d79b454a8d1781b46f64",
+          "bytes": 817
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        },
+        "client-guard.json": {
+          "sha256": "43443e0efed710d72ad23e52affbb66cd94e82685e8d770cb2853bfe418028fc",
+          "bytes": 165
+        },
+        "client-events.json": {
+          "sha256": "8cdbd555a6682b7bfc8f7b5de098395fddc8107454c834a1e3b988c9ed99e49b",
+          "bytes": 89435
+        },
+        "client-timing.json": {
+          "sha256": "d512288d6d018386152516b93cf1207d7b544da5e67e12bea2fb260bb64e09c2",
+          "bytes": 160
+        },
+        "client-anomalies.json": {
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        }
+      }
+    },
+    {
+      "run_id": "20-20-C-3",
+      "variant": "candidate",
+      "phase": "short_replay",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/20-20-C-3",
+      "files": {
+        "server-trace.json": {
+          "sha256": "7c2ac710b4ca3a20a6e530db340cdfa9bea525c4e8d0d3e1ccda79a4e919d039",
+          "bytes": 184330
+        },
+        "call-counts.json": {
+          "sha256": "f40574606d306dad17aef7f6973df316e5c33feb94fd08fcda751b9783580b77",
+          "bytes": 1894
+        },
+        "clock.json": {
+          "sha256": "9b6a909122312e900d3cd220acd8f2a32a8a4d6d1d8df4d2bcd3c2dd8ba54acf",
+          "bytes": 4365
+        },
+        "telemetry.json": {
+          "sha256": "003b2311d45ba80031bb65b44f74cc717bf565d501d5227e961ccbef28b56dd3",
+          "bytes": 2197
+        },
+        "result.json": {
+          "sha256": "cfdbdf8e19bc966ede25b65d7d382bc99d71ca94dacc8168d1a6c6e5a9e5c5e2",
+          "bytes": 818
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        },
+        "client-guard.json": {
+          "sha256": "136b1dffdc7ddfd5f1379dcf010af93891fc668b3cd580cbb2eeada85fe55cde",
+          "bytes": 165
+        },
+        "client-events.json": {
+          "sha256": "8d8b8842e9b31dd124b119714bdfb0d9b52b69dd5de9b79a637b0b7eeb02d059",
+          "bytes": 89565
+        },
+        "client-timing.json": {
+          "sha256": "c897b7728ee3aa1e51571dfe870f8752b9e5f5b1f2e9651e5ed6e7b5f17c5c69",
+          "bytes": 160
+        },
+        "client-anomalies.json": {
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        }
+      }
+    },
+    {
+      "run_id": "21-5-B-1",
+      "variant": "baseline",
+      "phase": "short_replay",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/21-5-B-1",
+      "files": {
+        "server-trace.json": {
+          "sha256": "a7c4b2786f87e0a4d9d4d42108dc29ebe698ab0df1c53b8f7e5a81e8c2654ba9",
+          "bytes": 12055
+        },
+        "call-counts.json": {
+          "sha256": "ad6189df3d2b3777e71f830bf199c71682460f01d77f9aa4c0333405b1d69747",
+          "bytes": 1200
+        },
+        "clock.json": {
+          "sha256": "e0daee7d078907f7516f5906603a1c32140cdff83611f99f462d43c1627fb3e7",
+          "bytes": 2184
+        },
+        "telemetry.json": {
+          "sha256": "1be383cef12bf238dc94a82f2f1dea5db60c7434fb32bb425f043564d4a13795",
+          "bytes": 283
+        },
+        "result.json": {
+          "sha256": "dfd005a85bbce42cbeae81819c28d1b58ca3f090b889695db05199599a06e5c1",
+          "bytes": 810
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        }
+      }
+    },
+    {
+      "run_id": "22-5-B-1",
+      "variant": "candidate",
+      "phase": "short_replay",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/22-5-B-1",
+      "files": {
+        "server-trace.json": {
+          "sha256": "7189a3dadbab7e09d5c66f800f09c6c51a2c2cdffc5247db7e038ae1dda1337e",
+          "bytes": 11320
+        },
+        "call-counts.json": {
+          "sha256": "7e2c5f9a5525001b57d34c423ecf1beb2020f0ebc9fef60d1b24ff188fecf023",
+          "bytes": 1200
+        },
+        "clock.json": {
+          "sha256": "ed7c5f74e2c5176db70fd60906477c65483b4f0b259c132bba81bd01c6b65715",
+          "bytes": 2184
+        },
+        "telemetry.json": {
+          "sha256": "e2e0901711ac649b31b7ee92d2508f91e175890ab06080cce593f780201b42ff",
+          "bytes": 278
+        },
+        "result.json": {
+          "sha256": "1316bd750337d420ad42128eed6fe164568029d0299c4a9fb241ae8cb5c9cfc7",
+          "bytes": 811
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        }
+      }
+    },
+    {
+      "run_id": "23-5-B-2",
+      "variant": "candidate",
+      "phase": "short_replay",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/23-5-B-2",
+      "files": {
+        "server-trace.json": {
+          "sha256": "f3707b420a913cdbb381a57092885adbb10978c10850d168af3aab1349450ebd",
+          "bytes": 11383
+        },
+        "call-counts.json": {
+          "sha256": "7e2c5f9a5525001b57d34c423ecf1beb2020f0ebc9fef60d1b24ff188fecf023",
+          "bytes": 1200
+        },
+        "clock.json": {
+          "sha256": "e031f2897f14bf1667c6c5d80ad677dcd277395b3723ede22485ee03b8838b13",
+          "bytes": 2180
+        },
+        "telemetry.json": {
+          "sha256": "d0673bf383728870df2857c1d2f4d575c0b6d89c7565e8bb011d815c849f0dc6",
+          "bytes": 405
+        },
+        "result.json": {
+          "sha256": "ddf54afbabd64916728d871202a1a2edceb9ed71d74b125f89356ea65930d20d",
+          "bytes": 812
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        }
+      }
+    },
+    {
+      "run_id": "24-5-B-2",
+      "variant": "baseline",
+      "phase": "short_replay",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/24-5-B-2",
+      "files": {
+        "server-trace.json": {
+          "sha256": "3629164a954fed588633bff8ca7199394872943d8d38602db02286532f3fa2db",
+          "bytes": 12118
+        },
+        "call-counts.json": {
+          "sha256": "ad6189df3d2b3777e71f830bf199c71682460f01d77f9aa4c0333405b1d69747",
+          "bytes": 1200
+        },
+        "clock.json": {
+          "sha256": "04c8e659d14623baa4d90f373d1568ec250a4529da13414666e05d521f4d99c8",
+          "bytes": 2184
+        },
+        "telemetry.json": {
+          "sha256": "b37047143c94254e45fde75130bf67a0b90cf5e41147d1a3c5ba57a73e52b510",
+          "bytes": 417
+        },
+        "result.json": {
+          "sha256": "539b09c96be9999ef4b4aa0095f53cfa9f46894fdde8dd9fe51b77c4db2e080d",
+          "bytes": 811
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        }
+      }
+    },
+    {
+      "run_id": "25-5-B-3",
+      "variant": "baseline",
+      "phase": "short_replay",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/25-5-B-3",
+      "files": {
+        "server-trace.json": {
+          "sha256": "2a5909afc28dc8caf906fb8276987bffe5a315f9dd3823dcdc1e9aaf2b3b3953",
+          "bytes": 12055
+        },
+        "call-counts.json": {
+          "sha256": "ad6189df3d2b3777e71f830bf199c71682460f01d77f9aa4c0333405b1d69747",
+          "bytes": 1200
+        },
+        "clock.json": {
+          "sha256": "ac5d25d15dc994ae38c2dcbdf81ab1af86409ffc083b19de2cd017f9612fe965",
+          "bytes": 2184
+        },
+        "telemetry.json": {
+          "sha256": "959c731ab0c6215cdb052a0cd4f9ea95377c254069c04f46bb2beadd1500f2b5",
+          "bytes": 416
+        },
+        "result.json": {
+          "sha256": "c81896b3e7a56cca34d6c3730e6cbea65daa6cb8cf0244096aaf1da15f16dc85",
+          "bytes": 811
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        }
+      }
+    },
+    {
+      "run_id": "26-5-B-3",
+      "variant": "candidate",
+      "phase": "short_replay",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/26-5-B-3",
+      "files": {
+        "server-trace.json": {
+          "sha256": "884ea1507ccbc717577623a6032dcd095d907c51a4f43a6d65e81dba338716ed",
+          "bytes": 11320
+        },
+        "call-counts.json": {
+          "sha256": "7e2c5f9a5525001b57d34c423ecf1beb2020f0ebc9fef60d1b24ff188fecf023",
+          "bytes": 1200
+        },
+        "clock.json": {
+          "sha256": "078dccffae9db92ddd70114ab4a48a1f595548657f9d7bf536cae8030a8b612f",
+          "bytes": 2184
+        },
+        "telemetry.json": {
+          "sha256": "6dc9bea5545df2ec89660fb66cea1ed050a3996f756d7b8708f000676061248f",
+          "bytes": 279
+        },
+        "result.json": {
+          "sha256": "b5ec10e229d3277ca7fb61c7606cb6b2705a115b787e166ffbbe88c9c6bee266",
+          "bytes": 812
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        }
+      }
+    },
+    {
+      "run_id": "27-5-C-1",
+      "variant": "baseline",
+      "phase": "short_replay",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/27-5-C-1",
+      "files": {
+        "server-trace.json": {
+          "sha256": "c3f7e3a2bea5c41077777d167e1b44653feaa27ec4e63bad8c0f4c1922c851d2",
+          "bytes": 182990
+        },
+        "call-counts.json": {
+          "sha256": "d211a5139d3dff918ea928c4b550422f988d7b78577fa256d67b06d9df317551",
+          "bytes": 1894
+        },
+        "clock.json": {
+          "sha256": "ae1cb1e991485ce894144f1cc9f699aacbc0413dee96f534001df8afd72093b5",
+          "bytes": 4365
+        },
+        "telemetry.json": {
+          "sha256": "e6d15684d193e972591be6c2d61560adbbd540215ce890f189eed5005c1c8b9e",
+          "bytes": 1651
+        },
+        "result.json": {
+          "sha256": "feeafec43ea25029e553e6d384e4efad2fac191d5247364080a4fd4ba128c8b4",
+          "bytes": 815
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        },
+        "client-guard.json": {
+          "sha256": "5e1e35af848bd074c6c9610f333753a9ed5fb7225625482254abdd9d24aa3208",
+          "bytes": 165
+        },
+        "client-events.json": {
+          "sha256": "3b28a5684f3363a41d949dd8bbbb11a68fc4cb0072804ef3e974cdaf6324146b",
+          "bytes": 89435
+        },
+        "client-timing.json": {
+          "sha256": "0da4c5882c7fba981c64f668be61ebc302cfeee616d91e0803427eecfeac6b53",
+          "bytes": 160
+        },
+        "client-anomalies.json": {
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        }
+      }
+    },
+    {
+      "run_id": "28-5-C-1",
+      "variant": "candidate",
+      "phase": "short_replay",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/28-5-C-1",
+      "files": {
+        "server-trace.json": {
+          "sha256": "89598a1723fe875851c3e7714cd41088e82f0e8ef2173df6107f4e4a41e109c8",
+          "bytes": 184085
+        },
+        "call-counts.json": {
+          "sha256": "c79d0e44ea1bc138e1553861680e368cf7dbaff4384bd51f1f281fa3a83c15d8",
+          "bytes": 1894
+        },
+        "clock.json": {
+          "sha256": "5a847ac9cca8055b1a4fb2711e916a658735dbe0b0e0548dd1d8e0ec17c42d49",
+          "bytes": 4363
+        },
+        "telemetry.json": {
+          "sha256": "3965c8278fba1d792d0393b4e420a9259d53242558650dc25743f05dfa4cfc36",
+          "bytes": 1832
+        },
+        "result.json": {
+          "sha256": "d15831a80ef733f2fe367490291d12cd1634df0b4eda4cb721b1a0c25ee68a27",
+          "bytes": 816
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        },
+        "client-guard.json": {
+          "sha256": "a9a2d63361244af19f522c586ea91d8031f0a85f974fb4d7b24fc06206a3280f",
+          "bytes": 165
+        },
+        "client-events.json": {
+          "sha256": "a5d5d3311df9e9458b264b925c2a98f67b394c74505f5b434cfae422ce475aee",
+          "bytes": 89565
+        },
+        "client-timing.json": {
+          "sha256": "5c7c58e9e3f7c953694a6e9d9dcf8d14a0d63e217147bbb8f000523b6d0c54c9",
+          "bytes": 160
+        },
+        "client-anomalies.json": {
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        }
+      }
+    },
+    {
+      "run_id": "29-5-C-2",
+      "variant": "candidate",
+      "phase": "short_replay",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/29-5-C-2",
+      "files": {
+        "server-trace.json": {
+          "sha256": "d3f86b3fdfb1a0287132e74f734af0d496bf1e55263630e33e64100112d04f0a",
+          "bytes": 182073
+        },
+        "call-counts.json": {
+          "sha256": "9a2caf661349687406835517db26ab001545f62ffb15ad9b6b1c94028840a21b",
+          "bytes": 1894
+        },
+        "clock.json": {
+          "sha256": "add95a8fb8a919340c339756a5b65d56b4ece91bfef9277a9ca3bda6197346ce",
+          "bytes": 4363
+        },
+        "telemetry.json": {
+          "sha256": "d7594b13d7cfb7c6dfb9546ea5fcfe13351282bf47d2c9279d039d99e1432ef0",
+          "bytes": 1635
+        },
+        "result.json": {
+          "sha256": "41b517f4e864bacd2542d105746479793b8ab9e1f1f0595d2aba80e8068ca156",
+          "bytes": 815
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        },
+        "client-guard.json": {
+          "sha256": "57a845813df2ead7d0e504d58572525cfb27c418129f156bb88fa923a00cbb4e",
+          "bytes": 165
+        },
+        "client-events.json": {
+          "sha256": "1bcd9f4f6855d527326ecec5858dd7edb30d22e8319d11dc474586fa8996c8ef",
+          "bytes": 89435
+        },
+        "client-timing.json": {
+          "sha256": "46eb108408025f9607f7f4d4302a7bd9f4627daa14d15deb47423d8193c901d1",
+          "bytes": 160
+        },
+        "client-anomalies.json": {
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        }
+      }
+    },
+    {
+      "run_id": "30-5-C-2",
+      "variant": "baseline",
+      "phase": "short_replay",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/30-5-C-2",
+      "files": {
+        "server-trace.json": {
+          "sha256": "d30f21a21c2cb26c6bbfdb87205e53439342f78e59f9076a7b40d9bd667e8a32",
+          "bytes": 185555
+        },
+        "call-counts.json": {
+          "sha256": "1b3c31e8f0de6028cda58563c6214b9a1c55a748aaf966a0b0805afd7a5d9b8a",
+          "bytes": 1894
+        },
+        "clock.json": {
+          "sha256": "b1470925f5c895d5254f970294be2d3ab7aa6a0f17264f28b0cf4bb21ad6714f",
+          "bytes": 4363
+        },
+        "telemetry.json": {
+          "sha256": "34d62b6fe7f0c7979ff84b2ee9c269edfdbbfbe8798b20d609d1f7c23cb4f7e4",
+          "bytes": 1910
+        },
+        "result.json": {
+          "sha256": "c947fae5d8bbb172c92398e439c859927bfe68accc7ee07b407556eff61d1822",
+          "bytes": 814
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        },
+        "client-guard.json": {
+          "sha256": "079f3a389a16cca59666e9e828e85de4b55058816790d437dde54a4e53580f8a",
+          "bytes": 165
+        },
+        "client-events.json": {
+          "sha256": "1e21e09723d1ebbdf2a12ac70205a862c322ab57648eb8233e0cc25dad641c5a",
+          "bytes": 89565
+        },
+        "client-timing.json": {
+          "sha256": "bf6161f88e3496d76294e3621b6da38d841eaf0ce1ca0f729efddaa87f6e3dcb",
+          "bytes": 160
+        },
+        "client-anomalies.json": {
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        }
+      }
+    },
+    {
+      "run_id": "31-5-C-3",
+      "variant": "baseline",
+      "phase": "short_replay",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/31-5-C-3",
+      "files": {
+        "server-trace.json": {
+          "sha256": "7be7558d9c2c5d1688805c183be8e1daa8991297fa58661c40c3dc471e0471d4",
+          "bytes": 183298
+        },
+        "call-counts.json": {
+          "sha256": "9acdfbff7a1a1af79fff65cdf85c33faf490dbecbe126ea96cbef75bbfb1e283",
+          "bytes": 1894
+        },
+        "clock.json": {
+          "sha256": "1f0ee1dff28505319df9f7ee03fa269aeb01f3d1614d7ab819a38ee7a9c8d685",
+          "bytes": 4366
+        },
+        "telemetry.json": {
+          "sha256": "ac2985a5c20b9df7ad804b1b87695183ec16d49173782d756471b5e6dca440a1",
+          "bytes": 1652
+        },
+        "result.json": {
+          "sha256": "ef796d6d104372e7989a8c65180908729d09b0db0722e60c60799361d7a14309",
+          "bytes": 815
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        },
+        "client-guard.json": {
+          "sha256": "cd9684c3bf50be048e81ac837d0c3840495c52e1c33ed86faca8903349a00b00",
+          "bytes": 165
+        },
+        "client-events.json": {
+          "sha256": "3e4b02af4a26ddc8b86f3b56ec054ef637eae87c6a0cfd5c62dd2c94b359e4b7",
+          "bytes": 89435
+        },
+        "client-timing.json": {
+          "sha256": "e3043e66eb28129b2bb1ad1309e0fac2fd09489189090b7af04519e73a3c7ad4",
+          "bytes": 160
+        },
+        "client-anomalies.json": {
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        }
+      }
+    },
+    {
+      "run_id": "32-5-C-3",
+      "variant": "candidate",
+      "phase": "short_replay",
+      "directory": "/home/sanmu/.codex/experiments/aika-persistence-p6-20261209T025923180691Z/runs/p6-probe-1796785461581442730/32-5-C-3",
+      "files": {
+        "server-trace.json": {
+          "sha256": "0fd878a9ad5350d43259da3f3aa78d6c50d01705cf9a3b66877753935dee0a26",
+          "bytes": 182073
+        },
+        "call-counts.json": {
+          "sha256": "9a2caf661349687406835517db26ab001545f62ffb15ad9b6b1c94028840a21b",
+          "bytes": 1894
+        },
+        "clock.json": {
+          "sha256": "b97491bdcf7732f4a8f18a974d07fdae868c3be5ea048912541d70af0a73e6eb",
+          "bytes": 4362
+        },
+        "telemetry.json": {
+          "sha256": "d7c0a6f85d02e57e102b8d8700c516adf5dc0d23ad3045fd7cc7b854cc42eb8b",
+          "bytes": 1629
+        },
+        "result.json": {
+          "sha256": "705c0875a8e12459d6aa905e0bc03955400a84d0936997310498780c6e0dedd6",
+          "bytes": 816
+        },
+        "server-guard.json": {
+          "sha256": "9a0331ead4e2b494c4ae30b15238ea76a89a50f756b92109ce70b378075e7d37",
+          "bytes": 42
+        },
+        "client-guard.json": {
+          "sha256": "a337aa17ed038985851676135ea992e9f8c130832f6cfb018375c5a1f104857f",
+          "bytes": 165
+        },
+        "client-events.json": {
+          "sha256": "15084fbfef848b476e12492e4c04f295dd668c771ed26294dd952be9dff767f1",
+          "bytes": 89435
+        },
+        "client-timing.json": {
+          "sha256": "f685038a8675dfb3d4268d2a0d79b1122d577e46e0fcde1495a4ea286bad8ce3",
+          "bytes": 160
+        },
+        "client-anomalies.json": {
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        }
+      }
+    }
+  ]
+}

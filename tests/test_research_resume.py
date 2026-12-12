@@ -26,6 +26,7 @@ class RoutingRuntime:
         return self._state
     def require_active(self, allow_completed=False):
         assert self._state.status == 'running' or allow_completed
+        return self._state
     def resume_graph_state(self):
         return {'question':'frozen question','timings_ms':{'total':10.0},'errors':[],
             'result':{'answer':'saved final'},'answer':'saved draft'}
@@ -76,6 +77,42 @@ def test_graph_rejects_unknown_entry_without_running_nodes():
     runner=RoutingRunner(SimpleNamespace(llm_client=None),research_runtime=runtime)
     with pytest.raises(ValueError,match='checkpoint_invalid'):
         runner.run('q')
+    assert runtime.visited == []
+
+
+def test_invoke_uses_active_config_but_keeps_later_state_reads(monkeypatch):
+    runtime = RoutingRuntime("publish")
+    runtime._state.effective_config.update(thinking_enabled=True, reasoning_effort="high")
+    active, later = runtime._state, SimpleNamespace(**vars(runtime._state))
+    later.effective_config = {"thinking_enabled": False, "reasoning_effort": "low"}
+    original = runtime.require_active
+    def require_active(allow_completed=False):
+        result = original(allow_completed)
+        # A later read is still needed after dependency construction. Its
+        # config must not replace the configuration returned by this guard.
+        runtime._state = later
+        return result
+    monkeypatch.setattr(runtime, "require_active", require_active)
+    captured = {}
+    runner = RoutingRunner(SimpleNamespace(llm_client=None), research_runtime=runtime)
+    runner._graph = SimpleNamespace(invoke=lambda state: captured.update(state) or state)
+    runner.run("q", thinking_enabled=False, reasoning_effort="low")
+    assert captured["thinking_enabled"] is True
+    assert captured["reasoning_effort"] == "high"
+    assert captured["llm_options"]["thinking_enabled"] is True
+    assert runtime._state is later
+    assert active is not later
+
+
+def test_invoke_active_guard_stops_before_graph_or_config_use(monkeypatch):
+    from aika.research_operations import OperationBlocked
+    runtime = RoutingRuntime("publish")
+    def stopped(*args, **kwargs):
+        raise OperationBlocked("checkpoint_invalid", "执行批次已失效")
+    monkeypatch.setattr(runtime, "require_active", stopped)
+    runner = RoutingRunner(SimpleNamespace(llm_client=None), research_runtime=runtime)
+    with pytest.raises(OperationBlocked, match="执行批次已失效"):
+        runner.run("q")
     assert runtime.visited == []
 
 

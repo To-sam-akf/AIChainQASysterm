@@ -1,0 +1,169 @@
+{
+  "roots": [
+    "/home/sanmu/.codex/experiments/aika-p16-20261212-v2",
+    "/home/sanmu/.codex/experiments/aika-p16-20261212-v3"
+  ],
+  "inherited_ledger_prefix_bytes": 5189,
+  "inherited_ledger_prefix_sha256": "ac7869ca3d1e26d4a967b592b4e820f93ab0ac5aec60998254919d9d1eb88ae9",
+  "original_ledger_unchanged": true,
+  "frozen_measurement_tools_verified": true,
+  "all_config_limits_and_deadline_inherited": true,
+  "files": {
+    "verify.log": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/verify.log",
+      "sha256": "4cfd3b604658b01d25a6afaf1f44bbc2ffaca970a3bd13c5578218e8a78f9c18"
+    },
+    "summary-final.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/summary-final.json",
+      "sha256": "9ff8657157273c9d9df4f396af48f14b8045a578b2e5205fbb44b9e6308cd238"
+    },
+    "D-web.log": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/D-web.log",
+      "sha256": "50c03527e11131d8c118ec490e49b6219ab19e1992c2ad9c551efde199ed0faf"
+    },
+    "physical-calls.jsonl": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/physical-calls.jsonl",
+      "sha256": "6db46456e292ed1afd51bc3359fdb2c4da33d4970bdaaaaa77b97d737fda686f"
+    },
+    "config.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/config.json",
+      "sha256": "338f9ef2b635a8525347b29eb9938ac447701cdc86cd06d0cc88f3d33025403f"
+    },
+    "D-server.log": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/D-server.log",
+      "sha256": "7bfa2eaa1a71389ce10b0f52cdaa2d0977fdb0cb93f091d70d4a69edda379054"
+    },
+    "verification.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/verification.json",
+      "sha256": "fef2f304bbb3dda11d86916768451174d2d9e8d8712d82477e2c936507dddc11"
+    },
+    "verification-final.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/verification-final.json",
+      "sha256": "6eae52d178f55360b6244610e97977e419f23f59e95154f9161fa49a9ec00de6"
+    },
+    "analyze.log": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/analyze.log",
+      "sha256": "72a38615c14a2040bdb64c280c4a680dca355e3b38e77a2793e5f227ec1e8035"
+    },
+    "C-web.log": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/C-web.log",
+      "sha256": "144acd6f8f40a2ba5adfefaf4a771b5dc0ada0f5e2114bc5e65c795c315d198e"
+    },
+    "continuation.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/continuation.json",
+      "sha256": "448c2fd95c1fe76f4a3cda7d777a4846eb4f4a24e070253c9096923e81459527"
+    },
+    "summary.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/summary.json",
+      "sha256": "f19cf3fb8eaffd1baed247a53d486a83f16ced6fe0de6a48909829ff082d5ce7"
+    },
+    "drive.log": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/drive.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source-pins.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/source-pins.json",
+      "sha256": "2b1a17e0831901a5498129a23ff9fa123e0b426524817dfa11a8506883fed0e8"
+    },
+    "data-pins.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/data-pins.json",
+      "sha256": "0d7a0ad2470e0fbb6bc87856ae022275119372aabead5b007c5b968db21f3ae2"
+    },
+    "C-server.log": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/C-server.log",
+      "sha256": "7bfa2eaa1a71389ce10b0f52cdaa2d0977fdb0cb93f091d70d4a69edda379054"
+    },
+    "frozen-tools/budget.py": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/frozen-tools/budget.py",
+      "sha256": "a1ec202981978ec7b6796481e8a5c81369bb17b36f3d5058cb61e98eec4fc159"
+    },
+    "frozen-tools/analyze.py": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/frozen-tools/analyze.py",
+      "sha256": "e1c47fdc6f15ba30ffef4025cbfd75bf6b8bc552136f7bcb64a5c8993472f09a"
+    },
+    "frozen-tools/server.py": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/frozen-tools/server.py",
+      "sha256": "db5699d4c7eec2798d3fe4d8b79795cdb87439da33c53ee7bf0747979254348f"
+    },
+    "frozen-tools/test_budget.py": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/frozen-tools/test_budget.py",
+      "sha256": "743f8de49cef222b7e624f6e4f8d7141df9354059366bdf26d47bdee3a58269c"
+    },
+    "frozen-tools/verify.py": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/frozen-tools/verify.py",
+      "sha256": "0a61a70d4dc9c519bdaed0a9b045deac4325d78a954d39c8c3cf8f63d5ba31b8"
+    },
+    "frozen-tools/drive.py": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/frozen-tools/drive.py",
+      "sha256": "a497ad5d7c111ad5ebdc6281a25b47eeb4b5e41db034b0893a046bcaa55d4c02"
+    },
+    "frozen-tools/extra_analysis.py": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/frozen-tools/extra_analysis.py",
+      "sha256": "04f7c574d3a4ef3788a9a0cc2f8376a5b016ed7be66a8d4324fd4627bbfea6c7"
+    },
+    "C/browser.png": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/C/browser.png",
+      "sha256": "ad7163246a8a14ddd5567fecb0616fb035c37f24d1d69a344794edccd900e970"
+    },
+    "C/identity.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/C/identity.json",
+      "sha256": "4cd8497ce8e8596d1e5c3bdb7d8f3f8e4cd438533a280fb6b70ab77311afa120"
+    },
+    "C/process-exit.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/C/process-exit.json",
+      "sha256": "ade7d4ec00814e5bb7faec1e2d0bbcef95da96d56bd0168c994a3da136c5bba3"
+    },
+    "C/trace.jsonl": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/C/trace.jsonl",
+      "sha256": "e0cecd2abc2bee5ed9eebadf945ce23e366480b4ce98c4a61e4a70d221f6bc71"
+    },
+    "C/browser.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/C/browser.json",
+      "sha256": "9145e9ca52d449ebbc3bdd26664c079ca42f75265a1fd0e394579234c96f8be0"
+    },
+    "C/terminal.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/C/terminal.json",
+      "sha256": "7a64ba605824335cfa11609e4b10df5b09fc9e7427fd77966c6394f5c1dc4d39"
+    },
+    "C/clock.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/C/clock.json",
+      "sha256": "2fa90b1d03dbf883e659b1114406db796354fc9b0c1cea9b6c2747a5cbb0f131"
+    },
+    "C/http.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/C/http.json",
+      "sha256": "11e2d35db54d0620be0925020671a8f1a619e0918d04056afec4bec173f481e2"
+    },
+    "D/browser.png": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/D/browser.png",
+      "sha256": "ad7163246a8a14ddd5567fecb0616fb035c37f24d1d69a344794edccd900e970"
+    },
+    "D/identity.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/D/identity.json",
+      "sha256": "359ee8c7fb4271b7586514feb29272d4ea3d8cab79fad6618d8af6b80f516e3f"
+    },
+    "D/process-exit.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/D/process-exit.json",
+      "sha256": "ade7d4ec00814e5bb7faec1e2d0bbcef95da96d56bd0168c994a3da136c5bba3"
+    },
+    "D/trace.jsonl": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/D/trace.jsonl",
+      "sha256": "3894c5d6136919cd6bb15929ff2e308421f141d47e5d7a6ef07c0f8abe55aef1"
+    },
+    "D/browser.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/D/browser.json",
+      "sha256": "871e406943d041022445c927c14bdde433fd205f19e240690ccfecbce22cd020"
+    },
+    "D/terminal.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/D/terminal.json",
+      "sha256": "a0f7e2cbf64c88c924b2ceffe3ec7f906e48d13f0482477b857a926f4d0ea8d8"
+    },
+    "D/clock.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/D/clock.json",
+      "sha256": "81f6b54d79ce54002a4015371138536ea7e7a97b164733c3def5b5a37ebdc2c8"
+    },
+    "D/http.json": {
+      "path": "/home/sanmu/.codex/experiments/aika-p16-20261212-v3/D/http.json",
+      "sha256": "f7aead050fd7925b4d84e0f0330cd8bd5112ff659ffd18ae556687c5ea159fb4"
+    }
+  }
+}

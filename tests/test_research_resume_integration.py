@@ -91,10 +91,10 @@ def test_changed_engine_config_refuses_resume_without_model_or_budget_reset(tmp_
     assert runtime.state().budget==saved.budget and engine.llm_client.counts==before
 
 
-def sourced_setup(directory):
+def sourced_setup(directory, *, legacy_audit=False):
     from dataclasses import replace
     from aika.llm_client import ChatTextResult
-    store,cid,engine,runtime=setup(directory)
+    store,cid,engine,runtime=setup(directory, legacy_audit=legacy_audit)
     class Index(CountedIndex):
         def search(self,*args,**kwargs):
             original=super().search(*args,**kwargs)[0]
@@ -127,13 +127,25 @@ def sourced_setup(directory):
     return store,cid,engine,runtime
 
 
-def test_deleted_source_revokes_completion_and_generates_safe_limited_report(tmp_path):
-    store,cid,engine,runtime=sourced_setup(tmp_path)
+@pytest.mark.parametrize('legacy_audit', [True, False])
+def test_deleted_source_revokes_completion_and_generates_safe_limited_report(tmp_path, legacy_audit):
+    store,cid,engine,runtime=sourced_setup(tmp_path, legacy_audit=legacy_audit)
     run_until(store,cid,engine,runtime,'summarize')
     before=runtime.state();assert any(item.status=='completed' for item in before.plan.items)
     store.recover_tasks();saved=runtime.state()
     engine.llm_client.reject_deleted=True
     reads=engine.rag_index.count
+    if not legacy_audit:
+        from aika.research_operations import OperationBlocked
+        model_before = engine.llm_client.counts.copy()
+        with pytest.raises(OperationBlocked) as error:
+            ConversationTaskRuntime().execute_research_checkpoint(store,cid,'research',engine,
+                expected_checkpoint_id=saved.checkpoint_id,expected_revision=saved.revision,
+                source_status=lambda source:'deleted' if (source.source_id if hasattr(source,'source_id') else source['source_id'])=='a'*32 else 'valid')
+        assert error.value.reason_code == 'source_deleted'
+        assert runtime.state() == saved
+        assert engine.llm_client.counts == model_before and engine.rag_index.count == reads
+        return
     result=ConversationTaskRuntime().execute_research_checkpoint(store,cid,'research',engine,
         expected_checkpoint_id=saved.checkpoint_id,expected_revision=saved.revision,
         source_status=lambda source:'deleted' if (source.source_id if hasattr(source,'source_id') else source['source_id'])=='a'*32 else 'valid')
@@ -149,7 +161,7 @@ def test_deleted_source_revokes_completion_and_generates_safe_limited_report(tmp
 
 
 def test_source_recovery_write_failure_never_strands_running_attempt(tmp_path,monkeypatch):
-    store,cid,engine,runtime=sourced_setup(tmp_path)
+    store,cid,engine,runtime=sourced_setup(tmp_path, legacy_audit=True)
     run_until(store,cid,engine,runtime,'summarize');store.recover_tasks();saved=runtime.state()
     original=TaskResearchRuntime._graph_object
     def broken(self,*args,**kwargs):
@@ -212,9 +224,10 @@ def test_malformed_graph_reference_stops_before_new_attempt(tmp_path,damage):
     assert runtime.state().attempt_id==state.attempt_id and engine.llm_client.counts==before
 
 
-def test_deleted_source_before_review_saves_gaps_without_publishing(tmp_path):
+@pytest.mark.parametrize('legacy_audit', [True, False])
+def test_deleted_source_before_review_saves_gaps_without_publishing(tmp_path, legacy_audit):
     from aika.research_operations import OperationBlocked
-    store,cid,engine,runtime=sourced_setup(tmp_path)
+    store,cid,engine,runtime=sourced_setup(tmp_path, legacy_audit=legacy_audit)
     run_until(store,cid,engine,runtime,'query_wave');store.recover_tasks();state=runtime.state()
     before=engine.llm_client.counts.copy()
     with pytest.raises(OperationBlocked) as error:
@@ -223,6 +236,9 @@ def test_deleted_source_before_review_saves_gaps_without_publishing(tmp_path):
             source_status=lambda _:'deleted')
     assert error.value.reason_code=='source_deleted'
     after=runtime.state()
+    if not legacy_audit:
+        assert after == state and engine.llm_client.counts == before
+        return
     assert after.status=='blocked' and after.invalidated_artifacts
     assert any(item.gap_refs for item in after.plan.items)
     assert after.report_artifact_id is None and engine.llm_client.counts==before

@@ -1,0 +1,18 @@
+{
+  "pid": 32428,
+  "pgid": 32428,
+  "sid": 32428,
+  "started_ns": 1797044857170450598,
+  "status": "complete",
+  "phase": "complete",
+  "stage": "/home/sanmu/.codex/experiments/aika-p14-20261211T155718Z/epoch2-5s",
+  "process_start_ticks": "6250344",
+  "boot_id": "93742768-4ac5-4041-b0bb-b921aebae954",
+  "formal_rounds": 57,
+  "warmups": 19,
+  "primary_20_preserved": 57,
+  "primary_total": 114,
+  "child_pid": null,
+  "run_directory": "/home/sanmu/.codex/experiments/aika-p14-20261211T155718Z/epoch2-5s/runs/p14-1797044861297667853",
+  "finished_ns": 1797067226494308284
+}

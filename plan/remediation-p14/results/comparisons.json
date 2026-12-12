@@ -1,0 +1,1002 @@
+[
+  {
+    "rate": 20,
+    "variant": "p1",
+    "metric": "drain_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      3,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 20,
+    "variant": "p1",
+    "metric": "consumption_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      3,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 20,
+    "variant": "correctness",
+    "metric": "drain_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      3,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 20,
+    "variant": "correctness",
+    "metric": "consumption_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      3,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 20,
+    "variant": "local",
+    "metric": "drain_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 3,
+      "median": 87.00770238,
+      "min": 86.656393346,
+      "max": 88.80311744
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      0,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 20,
+    "variant": "local",
+    "metric": "consumption_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 3,
+      "median": 177.5092499,
+      "min": 177.161811005,
+      "max": 179.32697362
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      0,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 20,
+    "variant": "store",
+    "metric": "drain_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      3,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 20,
+    "variant": "store",
+    "metric": "consumption_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      3,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 20,
+    "variant": "safety",
+    "metric": "drain_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      3,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 20,
+    "variant": "safety",
+    "metric": "consumption_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      3,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 20,
+    "variant": "threads",
+    "metric": "drain_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      3,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 20,
+    "variant": "threads",
+    "metric": "consumption_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      3,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 20,
+    "variant": "snapshot",
+    "metric": "drain_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      3,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 20,
+    "variant": "snapshot",
+    "metric": "consumption_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      3,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 20,
+    "variant": "combined_poll",
+    "metric": "drain_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      3,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 20,
+    "variant": "combined_poll",
+    "metric": "consumption_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      3,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 20,
+    "variant": "combined",
+    "metric": "drain_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      3,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 20,
+    "variant": "combined",
+    "metric": "consumption_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      3,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 20,
+    "variant": "combined C/D",
+    "metric": "drain_s",
+    "kind": "D_vs_C",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 3,
+      "median": 0.774064414,
+      "min": 0.724077089,
+      "max": 0.897050517
+    },
+    "censored_counts": [
+      3,
+      0
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 20,
+    "variant": "combined C/D",
+    "metric": "consumption_s",
+    "kind": "D_vs_C",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 3,
+      "median": 91.277033942,
+      "min": 91.22780685,
+      "max": 91.398410421
+    },
+    "censored_counts": [
+      3,
+      0
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 5,
+    "variant": "p1",
+    "metric": "drain_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 3,
+      "median": 0.899878107,
+      "min": 0.736713582,
+      "max": 0.905314278
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      0,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 5,
+    "variant": "p1",
+    "metric": "consumption_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 3,
+      "median": 362.899894971,
+      "min": 362.737103578,
+      "max": 362.910670252
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      0,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 5,
+    "variant": "correctness",
+    "metric": "drain_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 3,
+      "median": 0.85081203,
+      "min": 0.728200629,
+      "max": 0.90044929
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      0,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 5,
+    "variant": "correctness",
+    "metric": "consumption_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 3,
+      "median": 362.858351885,
+      "min": 362.733567554,
+      "max": 362.909339358
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      0,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 5,
+    "variant": "local",
+    "metric": "drain_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 3,
+      "median": 0.691867288,
+      "min": 0.488795921,
+      "max": 0.844198775
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      0,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 5,
+    "variant": "local",
+    "metric": "consumption_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 3,
+      "median": 362.69591456,
+      "min": 362.512679502,
+      "max": 362.844684297
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      0,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 5,
+    "variant": "store",
+    "metric": "drain_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 3,
+      "median": 0.758790137,
+      "min": 0.616805284,
+      "max": 0.891104337
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      0,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 5,
+    "variant": "store",
+    "metric": "consumption_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 3,
+      "median": 362.759781358,
+      "min": 362.618030044,
+      "max": 362.894827657
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      0,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 5,
+    "variant": "safety",
+    "metric": "drain_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 3,
+      "median": 0.560801706,
+      "min": 0.509229232,
+      "max": 0.764575361
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      0,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 5,
+    "variant": "safety",
+    "metric": "consumption_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 3,
+      "median": 362.574328755,
+      "min": 362.565985055,
+      "max": 362.765977304
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      0,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 5,
+    "variant": "threads",
+    "metric": "drain_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 3,
+      "median": 0.86750149,
+      "min": 0.540023515,
+      "max": 0.882513843
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      0,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 5,
+    "variant": "threads",
+    "metric": "consumption_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 3,
+      "median": 362.883269783,
+      "min": 362.567200131,
+      "max": 362.885732763
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "censored_counts": [
+      0,
+      3
+    ],
+    "decision": "not_evaluable",
+    "reason": "three complete samples required; bounds excluded"
+  },
+  {
+    "rate": 5,
+    "variant": "snapshot",
+    "metric": "drain_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 3,
+      "median": 0.576978384,
+      "min": 0.568563107,
+      "max": 0.821877499
+    },
+    "new": {
+      "n": 3,
+      "median": 5.433980335,
+      "min": 3.44553424,
+      "max": 7.011434744
+    },
+    "censored_counts": [
+      0,
+      0
+    ],
+    "decision": "candidate",
+    "absolute_s": 4.857001951,
+    "relative": 8.417996385459043,
+    "heavy_overlap": false,
+    "any_range_overlap": false,
+    "followup": null,
+    "official_D_metric": true
+  },
+  {
+    "rate": 5,
+    "variant": "snapshot",
+    "metric": "consumption_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 3,
+      "median": 362.582336096,
+      "min": 362.580798019,
+      "max": 362.822355783
+    },
+    "new": {
+      "n": 3,
+      "median": 367.452376053,
+      "min": 365.446639517,
+      "max": 369.113271322
+    },
+    "censored_counts": [
+      0,
+      0
+    ],
+    "decision": "not_met",
+    "absolute_s": 4.870039957000017,
+    "relative": 0.013431542224137992,
+    "heavy_overlap": false,
+    "any_range_overlap": false,
+    "followup": null,
+    "official_D_metric": true
+  },
+  {
+    "rate": 5,
+    "variant": "combined_poll",
+    "metric": "drain_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 3,
+      "median": 0.881248929,
+      "min": 0.721657287,
+      "max": 0.895212189
+    },
+    "new": {
+      "n": 3,
+      "median": 5.728365108,
+      "min": 4.063110722,
+      "max": 6.789250925
+    },
+    "censored_counts": [
+      0,
+      0
+    ],
+    "decision": "candidate",
+    "absolute_s": 4.847116179,
+    "relative": 5.500280362893923,
+    "heavy_overlap": false,
+    "any_range_overlap": false,
+    "followup": null,
+    "official_D_metric": true
+  },
+  {
+    "rate": 5,
+    "variant": "combined_poll",
+    "metric": "consumption_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 3,
+      "median": 362.886028161,
+      "min": 362.736569759,
+      "max": 362.900629475
+    },
+    "new": {
+      "n": 3,
+      "median": 367.729699025,
+      "min": 366.066328463,
+      "max": 368.795865517
+    },
+    "censored_counts": [
+      0,
+      0
+    ],
+    "decision": "not_met",
+    "absolute_s": 4.843670863999989,
+    "relative": 0.0133476366906334,
+    "heavy_overlap": false,
+    "any_range_overlap": false,
+    "followup": null,
+    "official_D_metric": true
+  },
+  {
+    "rate": 5,
+    "variant": "combined",
+    "metric": "drain_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 3,
+      "median": 0.839986309,
+      "min": 0.591755733,
+      "max": 0.89758319
+    },
+    "new": {
+      "n": 3,
+      "median": 7.163341554,
+      "min": 6.774586241,
+      "max": 10.178648018
+    },
+    "censored_counts": [
+      0,
+      0
+    ],
+    "decision": "candidate",
+    "absolute_s": 6.323355244999999,
+    "relative": 7.527926559336336,
+    "heavy_overlap": false,
+    "any_range_overlap": false,
+    "followup": null,
+    "official_D_metric": true
+  },
+  {
+    "rate": 5,
+    "variant": "combined",
+    "metric": "consumption_s",
+    "kind": "C_vs_B",
+    "base": {
+      "n": 3,
+      "median": 362.842954933,
+      "min": 362.593019844,
+      "max": 362.900067648
+    },
+    "new": {
+      "n": 3,
+      "median": 369.193227317,
+      "min": 368.777753304,
+      "max": 372.183513358
+    },
+    "censored_counts": [
+      0,
+      0
+    ],
+    "decision": "not_met",
+    "absolute_s": 6.350272383999993,
+    "relative": 0.01750143498079655,
+    "heavy_overlap": false,
+    "any_range_overlap": false,
+    "followup": null,
+    "official_D_metric": true
+  },
+  {
+    "rate": 5,
+    "variant": "combined C/D",
+    "metric": "drain_s",
+    "kind": "D_vs_C",
+    "base": {
+      "n": 3,
+      "median": 7.163341554,
+      "min": 6.774586241,
+      "max": 10.178648018
+    },
+    "new": {
+      "n": 3,
+      "median": 0.611751361,
+      "min": 0.611709221,
+      "max": 1.323698786
+    },
+    "censored_counts": [
+      0,
+      0
+    ],
+    "decision": "candidate",
+    "absolute_s": 6.551590192999999,
+    "relative": 0.9145997218772293,
+    "heavy_overlap": false,
+    "any_range_overlap": false,
+    "followup": null,
+    "official_D_metric": true
+  },
+  {
+    "rate": 5,
+    "variant": "combined C/D",
+    "metric": "consumption_s",
+    "kind": "D_vs_C",
+    "base": {
+      "n": 3,
+      "median": 369.193227317,
+      "min": 368.777753304,
+      "max": 372.183513358
+    },
+    "new": {
+      "n": 3,
+      "median": 362.645241101,
+      "min": 362.618854029,
+      "max": 363.328651934
+    },
+    "censored_counts": [
+      0,
+      0
+    ],
+    "decision": "not_met",
+    "absolute_s": 6.54798621599997,
+    "relative": 0.01773593265398035,
+    "heavy_overlap": false,
+    "any_range_overlap": false,
+    "followup": null,
+    "official_D_metric": false
+  }
+]

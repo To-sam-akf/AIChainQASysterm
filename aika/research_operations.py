@@ -13,6 +13,14 @@ class OperationBlocked(RuntimeError):
         self.reason_code, self.safe_next_action = reason_code, safe_next_action
 
 
+class ExecutionStopped(OperationBlocked):
+    """Cancellation/stale attempt, distinct from damaged checkpoints."""
+
+    def __init__(self, kind, message):
+        super().__init__('transient_error' if kind == 'cancelled' else 'checkpoint_invalid', message)
+        self.kind = kind
+
+
 def operation_key(task_id, owner_id, node, round_index, input_hash, kind):
     return digest([task_id, owner_id, node, round_index, input_hash, kind])
 
@@ -38,6 +46,8 @@ class DurableOperationAdapter:
         require_execution_active()
         r = self.runtime
         with r.lock:
+            if r.fatal_error is not None:
+                raise r.fatal_error
             state = r.state()
             if state.attempt_id != r.attempt_id or state.status not in {"pending", "running"}:
                 raise OperationBlocked("checkpoint_invalid", "执行批次已失效")
@@ -77,6 +87,8 @@ class DurableOperationAdapter:
         try:
             return r.store.read_research_artifact(r.cid, r.tid, operation.artifact_refs[0], source_status=r.source_status)
         except Exception as exc:
+            from aika.research_errors import propagate_persistence_control
+            propagate_persistence_control(exc, r)
             from aika.research_workspace import WorkspaceError
             code = "checkpoint_invalid" if isinstance(exc, WorkspaceError) else ("source_deleted" if "source_deleted" in str(exc) else "source_unavailable")
             raise OperationBlocked(code, "已保存成果损坏或来源无法核验") from None
@@ -85,6 +97,8 @@ class DurableOperationAdapter:
         require_execution_active()
         r = self.runtime
         with r.lock:
+            if r.fatal_error is not None:
+                raise r.fatal_error
             current = r.state()
             if current.attempt_id != r.attempt_id or current.status not in {"pending", "running"}:
                 raise OperationBlocked("checkpoint_invalid", "执行批次已失效，拒绝迟到成果")
@@ -121,6 +135,8 @@ class DurableOperationAdapter:
         require_execution_active()
         r = self.runtime
         with r.lock:
+            if r.fatal_error is not None:
+                raise r.fatal_error
             current = r.state()
             if current.attempt_id != r.attempt_id or current.status not in {"pending", "running"}:
                 raise OperationBlocked("checkpoint_invalid", "执行批次已失效，拒绝迟到结算")

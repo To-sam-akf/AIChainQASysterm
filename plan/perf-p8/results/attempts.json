@@ -1,0 +1,17 @@
+[
+  {
+    "root": "/tmp/aika-p8-1796696083296835608",
+    "status": "assertion_failed_after_expected_publish_wrapper",
+    "authoritative": false
+  },
+  {
+    "root": "/tmp/aika-p8-1796696107102928156",
+    "status": "intermediate_pass_before_original_object_census_added",
+    "authoritative": false
+  },
+  {
+    "root": "/tmp/aika-p8-1796696187831176923",
+    "status": "passed",
+    "authoritative": true
+  }
+]

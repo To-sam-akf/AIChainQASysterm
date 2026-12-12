@@ -1,0 +1,193 @@
+{
+  "legacy": {
+    "files": 1,
+    "tree_sha256": "70961c3f18399bd9efacaaf5d0e1a1899d60c4d927d423ea3b19d02286d51b93",
+    "records": [
+      {
+        "legacy_read_export": true
+      }
+    ]
+  },
+  "baseline": {
+    "files": 182,
+    "tree_sha256": "073a63373f170327c1f15788f3719ef8a7acaa4450240db75c55bf9d616d0cad",
+    "records": [
+      {
+        "research_sha256": "ef95bbca065c8cddf68bdbbd453ed2488ef109799331877f5cfc4f08de20c698",
+        "identity": {
+          "schema_version": 3,
+          "runner_version": 2,
+          "config_fingerprint": "df5a3d3a421f11f169014cd0e9d71e10b149c1d006849e7ecf2dd7afcd42bbcd"
+        },
+        "plan_sha256": "82a0b19ebe4a853f28724291978cf7c0fb37815f3556fd113221ca141304d84b",
+        "budget_sha256": "d2a99a7626ea1f2c9e52d1fd10153a781a7867f87b3578adfb9b13e13e5cd658",
+        "receipt_sha256": "4bc4d5cde64c9e59f974c7397ae3790c1e6fb47d77b0767defbee4a34573fbe1",
+        "events_sha256": "2d89df040dbe4cc8516a81b9a5cd433754bceebd61071c92ba408e370e202eb0",
+        "objects": 130
+      }
+    ]
+  },
+  "audited": {
+    "files": 43,
+    "tree_sha256": "e575ecfdad44fc4cfad7bdcb8cbc3054921b57882b87521666bb09ec84f24217",
+    "records": [
+      {
+        "research_sha256": "22363da1950d63242996dea6a20f1a6e3e65e07ca9eed85438bc939f64dcca4c",
+        "identity": {
+          "schema_version": 3,
+          "runner_version": 2,
+          "config_fingerprint": "5afeeb469958adbba614804b8b069f3b9c7bebf3f309329dbe2f56456d3cf0a1"
+        },
+        "plan_sha256": "07097eb6dcdf27833126b385c55a89330d6d3112f020fa8847b55e677c6273ae",
+        "budget_sha256": "fd4facb574fbc582bf92dec949b73cfdd8ba7dcc0645135df3af8349bdb1a4ad",
+        "receipt_sha256": "e78eb50cb025f6aec48f0141dcec8140b300c9b6dabfa0e9ba5fb57f8dfa37c7",
+        "events_sha256": "98c0d8d3dace27abf67969be2d53834680d94fd213c105902f67c4f74335e80e",
+        "objects": 41,
+        "contract_sha256": "4a63a8d56c602b9226b1c3ed1c0e45addaf58d7af75039600ffef03216028101"
+      }
+    ]
+  },
+  "old_reader_new_contract": {
+    "files": 43,
+    "tree_sha256": "e575ecfdad44fc4cfad7bdcb8cbc3054921b57882b87521666bb09ec84f24217",
+    "records": [
+      {
+        "recovery_reason": "checkpoint_invalid",
+        "export_sha256": {
+          "json": "f5b7f4fc9b99c0cae58a899a1a8f0dc1eb947276c089ac238b53a38282055a78",
+          "md": "0be70aba8d58aba4a984117e4b25afedc18c9d5691d3a41865bf40639e58a93b"
+        },
+        "refused_title_write": true,
+        "startup_writes": 0
+      }
+    ]
+  },
+  "switch_restarts": [
+    {
+      "files": 43,
+      "tree_sha256": "e575ecfdad44fc4cfad7bdcb8cbc3054921b57882b87521666bb09ec84f24217",
+      "records": [
+        {
+          "research_sha256": "22363da1950d63242996dea6a20f1a6e3e65e07ca9eed85438bc939f64dcca4c",
+          "identity": {
+            "schema_version": 3,
+            "runner_version": 2,
+            "config_fingerprint": "5afeeb469958adbba614804b8b069f3b9c7bebf3f309329dbe2f56456d3cf0a1"
+          },
+          "plan_sha256": "07097eb6dcdf27833126b385c55a89330d6d3112f020fa8847b55e677c6273ae",
+          "budget_sha256": "fd4facb574fbc582bf92dec949b73cfdd8ba7dcc0645135df3af8349bdb1a4ad",
+          "receipt_sha256": "e78eb50cb025f6aec48f0141dcec8140b300c9b6dabfa0e9ba5fb57f8dfa37c7",
+          "events_sha256": "98c0d8d3dace27abf67969be2d53834680d94fd213c105902f67c4f74335e80e",
+          "objects": 41,
+          "contract_sha256": "4a63a8d56c602b9226b1c3ed1c0e45addaf58d7af75039600ffef03216028101",
+          "notifications_enabled": true,
+          "merge_enabled": true,
+          "replay_sha256": "c4e433036f46cc60e0e6d481e24e59f8cfa79040b672657d1f0c06eef05f2179",
+          "worker_stats_after_shutdown": {
+            "running": 0,
+            "queued": 0,
+            "connections": 0,
+            "submitted": 1,
+            "completed": 1,
+            "threads": 0
+          }
+        }
+      ]
+    },
+    {
+      "files": 43,
+      "tree_sha256": "e575ecfdad44fc4cfad7bdcb8cbc3054921b57882b87521666bb09ec84f24217",
+      "records": [
+        {
+          "research_sha256": "22363da1950d63242996dea6a20f1a6e3e65e07ca9eed85438bc939f64dcca4c",
+          "identity": {
+            "schema_version": 3,
+            "runner_version": 2,
+            "config_fingerprint": "5afeeb469958adbba614804b8b069f3b9c7bebf3f309329dbe2f56456d3cf0a1"
+          },
+          "plan_sha256": "07097eb6dcdf27833126b385c55a89330d6d3112f020fa8847b55e677c6273ae",
+          "budget_sha256": "fd4facb574fbc582bf92dec949b73cfdd8ba7dcc0645135df3af8349bdb1a4ad",
+          "receipt_sha256": "e78eb50cb025f6aec48f0141dcec8140b300c9b6dabfa0e9ba5fb57f8dfa37c7",
+          "events_sha256": "98c0d8d3dace27abf67969be2d53834680d94fd213c105902f67c4f74335e80e",
+          "objects": 41,
+          "contract_sha256": "4a63a8d56c602b9226b1c3ed1c0e45addaf58d7af75039600ffef03216028101",
+          "notifications_enabled": false,
+          "merge_enabled": true,
+          "replay_sha256": "c4e433036f46cc60e0e6d481e24e59f8cfa79040b672657d1f0c06eef05f2179",
+          "worker_stats_after_shutdown": {
+            "running": 0,
+            "queued": 0,
+            "connections": 0,
+            "submitted": 1,
+            "completed": 1,
+            "threads": 0
+          }
+        }
+      ]
+    },
+    {
+      "files": 43,
+      "tree_sha256": "e575ecfdad44fc4cfad7bdcb8cbc3054921b57882b87521666bb09ec84f24217",
+      "records": [
+        {
+          "research_sha256": "22363da1950d63242996dea6a20f1a6e3e65e07ca9eed85438bc939f64dcca4c",
+          "identity": {
+            "schema_version": 3,
+            "runner_version": 2,
+            "config_fingerprint": "5afeeb469958adbba614804b8b069f3b9c7bebf3f309329dbe2f56456d3cf0a1"
+          },
+          "plan_sha256": "07097eb6dcdf27833126b385c55a89330d6d3112f020fa8847b55e677c6273ae",
+          "budget_sha256": "fd4facb574fbc582bf92dec949b73cfdd8ba7dcc0645135df3af8349bdb1a4ad",
+          "receipt_sha256": "e78eb50cb025f6aec48f0141dcec8140b300c9b6dabfa0e9ba5fb57f8dfa37c7",
+          "events_sha256": "98c0d8d3dace27abf67969be2d53834680d94fd213c105902f67c4f74335e80e",
+          "objects": 41,
+          "contract_sha256": "4a63a8d56c602b9226b1c3ed1c0e45addaf58d7af75039600ffef03216028101",
+          "notifications_enabled": true,
+          "merge_enabled": false,
+          "replay_sha256": "c4e433036f46cc60e0e6d481e24e59f8cfa79040b672657d1f0c06eef05f2179",
+          "worker_stats_after_shutdown": {
+            "running": 0,
+            "queued": 0,
+            "connections": 0,
+            "submitted": 1,
+            "completed": 1,
+            "threads": 0
+          }
+        }
+      ]
+    },
+    {
+      "files": 43,
+      "tree_sha256": "e575ecfdad44fc4cfad7bdcb8cbc3054921b57882b87521666bb09ec84f24217",
+      "records": [
+        {
+          "research_sha256": "22363da1950d63242996dea6a20f1a6e3e65e07ca9eed85438bc939f64dcca4c",
+          "identity": {
+            "schema_version": 3,
+            "runner_version": 2,
+            "config_fingerprint": "5afeeb469958adbba614804b8b069f3b9c7bebf3f309329dbe2f56456d3cf0a1"
+          },
+          "plan_sha256": "07097eb6dcdf27833126b385c55a89330d6d3112f020fa8847b55e677c6273ae",
+          "budget_sha256": "fd4facb574fbc582bf92dec949b73cfdd8ba7dcc0645135df3af8349bdb1a4ad",
+          "receipt_sha256": "e78eb50cb025f6aec48f0141dcec8140b300c9b6dabfa0e9ba5fb57f8dfa37c7",
+          "events_sha256": "98c0d8d3dace27abf67969be2d53834680d94fd213c105902f67c4f74335e80e",
+          "objects": 41,
+          "contract_sha256": "4a63a8d56c602b9226b1c3ed1c0e45addaf58d7af75039600ffef03216028101",
+          "notifications_enabled": false,
+          "merge_enabled": false,
+          "replay_sha256": "c4e433036f46cc60e0e6d481e24e59f8cfa79040b672657d1f0c06eef05f2179",
+          "worker_stats_after_shutdown": {
+            "running": 0,
+            "queued": 0,
+            "connections": 0,
+            "submitted": 1,
+            "completed": 1,
+            "threads": 0
+          }
+        }
+      ]
+    }
+  ],
+  "originals_backups_and_restores_unchanged": true,
+  "old_source_commit": "3b6c532ca06a703da866b3585c60872b41eb2ba6"
+}

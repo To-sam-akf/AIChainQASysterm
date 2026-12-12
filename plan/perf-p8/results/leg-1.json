@@ -1,0 +1,114 @@
+[
+  {
+    "seq": 1384,
+    "type": "research_state",
+    "data": {
+      "attempt_id": "e96b8b261bca4a2bb077f116af710a77",
+      "base_revision": 703,
+      "conversation_id": "20261206_214823_2e0570e8",
+      "created_at": "2026-12-07T22:36:57",
+      "event_id": "bcf86a9bf74845ada9cbc3d0f63166f4",
+      "revision": 704,
+      "seq": 1384,
+      "state": {
+        "attempt_id": "e96b8b261bca4a2bb077f116af710a77",
+        "budget": {
+          "calls_reserved": 10,
+          "calls_used": 10,
+          "context": {
+            "context_count_mode": "estimated",
+            "context_margin": 4096,
+            "context_output_reserve": 4096,
+            "context_overhead": 1024,
+            "context_window": 65536
+          },
+          "limits": {
+            "max_calls": 20,
+            "max_retries": 40,
+            "max_retrieval_rounds": 4,
+            "reserved_final_calls": 2
+          },
+          "remaining_calls": 10,
+          "retries_started": 0,
+          "retrieval_rounds_started": 1
+        },
+        "can_resume": false,
+        "checkpoint_id": "1461e70ff1bd4b74b1c424b908ea3c8d",
+        "last_completed_node": "verify_answer",
+        "next_node": "publish",
+        "outcome": null,
+        "public_message": "P3 experimental fixture; not a real resumed task",
+        "reason_code": "running",
+        "revision": 704,
+        "round_index": 0,
+        "safe_next_action": "Offline event replay only; do not run graph or publish",
+        "status": "running"
+      },
+      "task_id": "15f90aad211b4fb4a992420609b66e4f"
+    }
+  },
+  {
+    "seq": 1385,
+    "type": "answer_delta",
+    "data": {
+      "attempt_id": "e96b8b261bca4a2bb077f116af710a77",
+      "base_revision": 703,
+      "content": "## ",
+      "conversation_id": "20261206_214823_2e0570e8",
+      "created_at": "2026-12-07T22:36:56",
+      "event_id": "9ad9809409b64a29a4734ad147049520",
+      "generation_id": "923c3aec8a4afbe2fd49ace75befc84ee138a20e70e087b0b64a2de5abe9119f.r0",
+      "revision": 704,
+      "seq": 1385,
+      "task_id": "15f90aad211b4fb4a992420609b66e4f"
+    }
+  },
+  {
+    "seq": 1386,
+    "type": "research_state",
+    "data": {
+      "attempt_id": "e96b8b261bca4a2bb077f116af710a77",
+      "base_revision": 704,
+      "conversation_id": "20261206_214823_2e0570e8",
+      "created_at": "2026-12-07T22:36:58",
+      "event_id": "24387ef77acb481baa2fbbaaf3c01f63",
+      "revision": 705,
+      "seq": 1386,
+      "state": {
+        "attempt_id": "e96b8b261bca4a2bb077f116af710a77",
+        "budget": {
+          "calls_reserved": 10,
+          "calls_used": 10,
+          "context": {
+            "context_count_mode": "estimated",
+            "context_margin": 4096,
+            "context_output_reserve": 4096,
+            "context_overhead": 1024,
+            "context_window": 65536
+          },
+          "limits": {
+            "max_calls": 20,
+            "max_retries": 40,
+            "max_retrieval_rounds": 4,
+            "reserved_final_calls": 2
+          },
+          "remaining_calls": 10,
+          "retries_started": 0,
+          "retrieval_rounds_started": 1
+        },
+        "can_resume": false,
+        "checkpoint_id": "1461e70ff1bd4b74b1c424b908ea3c8d",
+        "last_completed_node": "verify_answer",
+        "next_node": "publish",
+        "outcome": null,
+        "public_message": "P3 experimental fixture; not a real resumed task",
+        "reason_code": "running",
+        "revision": 705,
+        "round_index": 0,
+        "safe_next_action": "Offline event replay only; do not run graph or publish",
+        "status": "running"
+      },
+      "task_id": "15f90aad211b4fb4a992420609b66e4f"
+    }
+  }
+]

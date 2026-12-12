@@ -308,6 +308,7 @@ class RoleLLMClient:
                 kwargs = runtime.prepare_call(kwargs)
             self._budget.check_context(self._role, name, args, kwargs)
             if runtime:
+                runtime.audits.context(args, kwargs, role=self._role, method=name)
                 from aika.research_operations import pack_output, unpack_output
                 operation = runtime.model_operation({"args": list(args), "kwargs": kwargs}, role=self._role, method=name)
                 if operation.status == "succeeded":
@@ -326,8 +327,12 @@ class RoleLLMClient:
             with request_role(self._role):
                 try:
                     require_execution_active()
+                    if runtime and runtime.fatal_error is not None:
+                        raise runtime.fatal_error
                     result = method(*args, **kwargs)
-                except Exception:
+                except Exception as exc:
+                    from aika.research_errors import propagate_persistence_control
+                    propagate_persistence_control(exc, runtime)
                     if runtime:
                         runtime.operations.fail(operation, reason_code="operation_outcome_unknown", unknown=True)
                     raise
@@ -337,6 +342,11 @@ class RoleLLMClient:
                         try:
                             with request_role(self._role):
                                 for chunk in result:
+                                    if runtime:
+                                        runtime.observe_model_fragment(chunk)
+                                    require_execution_active()
+                                    if runtime and runtime.fatal_error is not None:
+                                        raise runtime.fatal_error
                                     chunks.append(pack_output(chunk) if runtime else chunk)
                                     yield chunk
                                     reason = getattr(chunk, "finish_reason", "")
@@ -345,7 +355,9 @@ class RoleLLMClient:
                                     finished = finished or reason in {"stop", "[DONE]"}
                                 if not finished:
                                     raise RuntimeError("模型流未确认完整结束")
-                        except BaseException:
+                        except BaseException as exc:
+                            from aika.research_errors import propagate_persistence_control
+                            propagate_persistence_control(exc, runtime)
                             if runtime:
                                 runtime.operations.fail(operation, reason_code="operation_outcome_unknown", unknown=True)
                             raise
@@ -509,6 +521,8 @@ class CentralizedCoordinator:
             try:
                 by_id[assignment.assignment_id] = future.result()
             except Exception as exc:
+                from aika.research_errors import propagate_persistence_control
+                propagate_persistence_control(exc, self.llm_budget.research_runtime)
                 by_id[assignment.assignment_id] = AgentResult(
                     assignment=assignment,
                     status="error",
@@ -749,9 +763,12 @@ class CentralizedCoordinator:
         plan: QuestionPlan,
         candidates: list[EvidenceCandidate],
         accepted_ids: list[str],
+        task_plan=None,
+        conflicts=(),
     ) -> tuple[list[EvidenceCard], list[EvidenceCard], list[EvidenceCardDraft], dict[str, Any]]:
         by_id = {candidate.candidate_id: candidate for candidate in candidates}
-        accepted = [by_id[item] for item in accepted_ids if item in by_id]
+        conflicted = {item for conflict in conflicts for item in conflict.get("candidate_ids", [])}
+        accepted = [by_id[item] for item in accepted_ids if item in by_id and item not in conflicted]
         raw_cards = [
             replace(
                 candidate.card,
@@ -809,13 +826,28 @@ class CentralizedCoordinator:
             degraded = True
 
         cards: list[EvidenceCard] = []
+        selection_trace = []
+        draft_rows = []
+        draft_seen = set()
+        for draft in drafts:
+            primary = next((item for item in draft.candidate_ids if item in by_id), "")
+            if primary and primary not in draft_seen:
+                draft_rows.append({"candidate_ids": list(draft.candidate_ids)})
+                draft_seen.add(primary)
+        selection_trace.append({"reason": "归纳器已校验的初选", "cards": draft_rows})
         seen: set[str] = set()
+        seen_uids: set[str] = set()
         for draft in drafts:
             primary_id = next((item for item in draft.candidate_ids if item in by_id), "")
             if not primary_id or primary_id in seen:
                 continue
             seen.add(primary_id)
             candidate = by_id[primary_id]
+            from aika.research_context import evidence_uid
+            uid = evidence_uid(candidate.card.to_dict())
+            if uid in seen_uids:
+                continue
+            seen_uids.add(uid)
             cards.append(
                 replace(
                     candidate.card,
@@ -825,68 +857,33 @@ class CentralizedCoordinator:
                     retrieval_agent=candidate.retrieval_agent,
                 )
             )
-            if len(cards) >= int(getattr(self.engine, "evidence_top_n", 6)):
-                break
-        if plan.answer_type == "risk_analysis" and not any(card.relation == "DISCLOSES_RISK" or card.claim_type == "risk" for card in cards):
-            risk_candidate = next(
-                (
-                    candidate
-                    for candidate in accepted
-                    if candidate.card.relation == "DISCLOSES_RISK" or candidate.card.claim_type == "risk"
-                ),
-                None,
-            )
-            if risk_candidate is not None:
-                risk_card = replace(
-                    risk_candidate.card,
-                    candidate_ids=[risk_candidate.candidate_id],
-                    retrieval_agent=risk_candidate.retrieval_agent,
-                )
-                if len(cards) >= int(getattr(self.engine, "evidence_top_n", 6)):
-                    cards[-1] = risk_card
-                else:
-                    cards.append(risk_card)
-        coverage_selection = []
-        rd_selection = []
-        if comparison_requirements(plan):
-            original = list(cards)
-            # Use accepted, unchanged original cards only; never insert benchmark evidence.
-            pool = [*cards, *[replace(c.card, candidate_ids=[c.candidate_id], retrieval_agent=c.retrieval_agent)
-                            for c in accepted if c.candidate_id not in seen]]
-            cards = coverage_cards(pool, plan, int(getattr(self.engine, 'evidence_top_n', 6)))
-            coverage_selection = [c.candidate_ids[0] for c in cards if c not in original and c.candidate_ids]
-        if rd_requirements(plan):
-            original = list(cards)
-            pool = [*cards, *[replace(c.card, candidate_ids=[c.candidate_id], retrieval_agent=c.retrieval_agent)
-                            for c in accepted if c.candidate_id not in seen]]
-            cards = rd_coverage_cards(pool, plan, int(getattr(self.engine, 'evidence_top_n', 6)))
-            rd_selection = [c.candidate_ids[0] for c in cards if c not in original and c.candidate_ids]
-        company_selection = []
-        if plan.needs_comparison and len(plan.companies) > 1:
-            limit = int(getattr(self.engine, 'evidence_top_n', 6))
-            for company in plan.companies:
-                if any(card.company == company for card in cards):
-                    continue
-                pool = [replace(candidate.card, candidate_ids=[candidate.candidate_id],
-                                retrieval_agent=candidate.retrieval_agent)
-                        for candidate in accepted if candidate.card.company == company]
-                if not pool:
-                    continue  # A missing company remains an explicit gap.
-                chosen = max(pool, key=lambda card: float(card.score or 0))
-                if len(cards) < limit:
-                    cards.append(chosen)
-                else:
-                    removable = [index for index, card in enumerate(cards)
-                        if card.company not in plan.companies or sum(other.company == card.company for other in cards) > 1]
-                    if not removable:
-                        continue
-                    cards[removable[-1]] = chosen
-                company_selection.extend(chosen.candidate_ids or [])
+        selection_trace.append({"reason": "按原文 UID 去重后再检查容量", "cards": [
+            {"candidate_ids": list(c.candidate_ids or [])} for c in cards]})
+        attempted = len(cards)
+        cards = cards[:max(0, int(getattr(self.engine, "evidence_top_n", 6)))]
+        selection_trace.append({"reason": "现有卡片上限截断", "cards": [{"candidate_ids": list(c.candidate_ids or [])} for c in cards],
+            "attempted": attempted, "limit": int(getattr(self.engine, "evidence_top_n", 6))})
+        from aika.agents.planner import TaskPlanner
+        from aika.research_plan import requested_cells, requested_cutoff
+        from aika.research_selection import select_final_evidence
+        pool = [replace(c.card, candidate_ids=[c.candidate_id], retrieval_agent=c.retrieval_agent)
+                for c in accepted]
+        result = select_final_evidence(pool, cards, requested_cells(plan, task_plan or TaskPlanner().plan(question, plan)),
+            plan, requested_cutoff(plan.question), int(getattr(self.engine, "evidence_top_n", 6)))
+        cards = result.cards
+        selection_trace.extend(result.trace)
+        selection_trace.append({"reason": "统一最终选证复核", "cards": [
+            {"candidate_ids": list(c.candidate_ids or [])} for c in cards]})
+        coverage_selection = [c.candidate_ids[0] for c in cards if c.candidate_ids and c.candidate_ids[0] not in seen]
+        rd_selection = list(coverage_selection)
+        company_selection = list(coverage_selection)
         return (
             raw_cards,
             (self.llm_budget.research_runtime.citations(cards) if self.llm_budget.research_runtime else assign_citation_ids(cards)),
             drafts,
             {"source": source, "degraded": degraded, "drafts": [draft.to_dict() for draft in drafts],
+             "selection_trace": selection_trace, "selection_gaps": result.gaps,
+             "final_selection": result.diagnostics,
              "comparison_coverage_selection": coverage_selection,
              "company_coverage_selection": company_selection,
              'rd_coverage_selection': rd_selection, 'rd_matrix': rd_matrix(plan, cards),
@@ -985,6 +982,8 @@ class CentralizedCoordinator:
                     self._settled_assignments[assignment.assignment_id] = result
             return result
         except Exception as exc:
+            from aika.research_errors import propagate_persistence_control
+            propagate_persistence_control(exc, runtime)
             with self._runtime_lock:
                 if assignment.assignment_id not in self._expired_assignments:
                     if runtime and operation is not None:
@@ -1098,6 +1097,8 @@ class CentralizedCoordinator:
             else:
                 raise ValueError(f"unsupported query agent: {assignment.agent_type}")
         except Exception as exc:
+            from aika.research_errors import propagate_persistence_control
+            propagate_persistence_control(exc, self.llm_budget.research_runtime)
             local_errors.append(str(exc))
             from aika.retrieval_errors import RetrievalFailure
             if isinstance(exc, RetrievalFailure):
@@ -1169,6 +1170,8 @@ class CentralizedCoordinator:
             if hasattr(client, "chat_text"):
                 return parse_json_object(str(client.chat_text(**kwargs)))
         except Exception as exc:
+            from aika.research_errors import propagate_persistence_control
+            propagate_persistence_control(exc, self.llm_budget.research_runtime)
             self.llm_budget.note_fallback(role, str(exc))
         return None
 

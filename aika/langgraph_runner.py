@@ -159,8 +159,10 @@ class LangGraphAgentRunner:
             if self.research_runtime and event.get("type") != "final":
                 try:
                     self.research_runtime.require_active()
-                except Exception:
-                    if self.research_runtime.state().status == "completed":
+                except Exception as exc:
+                    from aika.research_operations import ExecutionStopped
+                    if (isinstance(exc, ExecutionStopped) and self.research_runtime.fatal_error is None
+                            and self.research_runtime.state().status == "completed"):
                         continue
                     thread.join()
                     raise
@@ -184,8 +186,7 @@ class LangGraphAgentRunner:
         runtime = self.research_runtime
         restored = runtime.resume_graph_state() if runtime else None
         if runtime:
-            runtime.require_active()
-            frozen = runtime.state().effective_config
+            frozen = runtime.require_active().effective_config
             if self.answer_generator is not None or self.verify_final_answer != frozen.get("verify_final_answer", True):
                 from aika.research_operations import OperationBlocked
                 raise OperationBlocked("config_incompatible", "检查点不支持自定义生成回调或变更核验配置")
@@ -511,6 +512,8 @@ class LangGraphAgentRunner:
                 owner = next(item.id for item in session.plan.items if item.kind == "comparison")
                 self.research_runtime.original_cards(generic, [owner])
         round_index = int(state.get("round_index") or 0)
+        if self.research_runtime:
+            self.research_runtime.audits.decision_input()
         report = state["coordinator"].review(
             question=str(state.get("contextual_question") or ""),
             plan=state["plan"],
@@ -588,12 +591,17 @@ class LangGraphAgentRunner:
     def _summarize_node(self, state: LangGraphAgentState) -> dict[str, Any]:
         started_at = time.perf_counter()
         report = state["review_report"]
+        if self.research_runtime:
+            self.research_runtime.audits.decision_input()
         raw_cards, evidence_cards, drafts, metadata = state["coordinator"].summarize(
             question=str(state.get("contextual_question") or ""),
             plan=state["plan"],
             candidates=list(state.get("candidates") or []),
-            accepted_ids=report.accepted_ids,
+            accepted_ids=[cid for cid in report.accepted_ids if cid not in report.rejected_ids],
+            task_plan=state["task_plan"], conflicts=report.conflicts,
         )
+        if self.research_runtime and self.research_runtime.state().effective_config.get("final_selection_version") == 1:
+            evidence_cards, metadata = self.research_runtime.select_final_materials(state, evidence_cards, metadata)
         missing_comparison = [cell for cell in metadata.get('comparison_matrix', []) if not cell['matched']]
         if missing_comparison and 'comparison_evidence' not in report.coverage.missing:
             coverage = replace(report.coverage, status='warn', stop_reason='selected_evidence_incomplete',
@@ -793,7 +801,11 @@ class LangGraphAgentRunner:
         ]
         if verify_call is not None:
             tool_calls.append(verify_call)
-        if verification.get("status") == "fail" and not refused_metric:
+        coverage_only_failure = False
+        if self.research_runtime and self.research_runtime.state().effective_config.get("publication_contract_version") == 1:
+            from aika.research_publication import claims_safe
+            coverage_only_failure = claims_safe(verification, answer)
+        if verification.get("status") == "fail" and not refused_metric and not coverage_only_failure:
             answer = build_evidence_limited_answer(state["plan"], evidence_cards, verification, coverage, answer=answer)
             reasoning_content = ""
             verification, second_verify_call = answer_tools.verify_answer_support(
@@ -808,6 +820,21 @@ class LangGraphAgentRunner:
                 result_count=1 if answer else 0,
             ))
             tool_calls.append(second_verify_call)
+
+        if self.research_runtime and self.research_runtime.state().effective_config.get("publication_contract_version") == 1:
+            from aika.research_plan import requested_cells
+            from aika.research_publication import answer_cell_coverage
+            cells = requested_cells(state["plan"], state["task_plan"])
+            answer_coverage = answer_cell_coverage(answer, cells, state["plan"], evidence_cards, session.cutoff)
+            missing_answer = set(answer_coverage["missing_cell_keys"])
+            if missing_answer:
+                answer += "\n\n最终覆盖限制：\n" + "\n".join(
+                    f"- 答案尚未实质回答 {cell.company or '主题'} 对应请求时期的{cell.condition}；具体时期、原因及材料边界见对应缺口。"
+                    for cell in cells if cell.key in missing_answer)
+                # This is the existing deterministic verifier, not a model call.
+                verification, final_verify_call = answer_tools.verify_answer_support(
+                    answer, state["plan"], evidence_cards, raw_cards, str(state.get("contextual_question") or ""))
+                tool_calls.append(final_verify_call)
 
         trace = list(state.get("trace") or [])
         trace.append(
@@ -862,11 +889,13 @@ class LangGraphAgentRunner:
             fact_checks.get(key, {}).get("status") == "pass" for key in
             ("citation_validity", "numeric_support", "accounting_consistency", "semantic_support", "temporal_consistency",
              "metric_support", "exposure_support", "risk_support")))
+        audit_options = self.research_runtime.audits.before_finalize(answer, verification) if self.research_runtime else {}
         session.finalize(answer, evidence_cards,
-                         verified=verification.get("status") in {"pass", "warn"} or safe_partial)
+                         verified=verification.get("status") in {"pass", "warn"} or safe_partial, **audit_options)
         diagnostics["research_plan"] = session.plan.model_dump(mode="json")
         if self.research_runtime:
             diagnostics["research_context"] = list(self.research_runtime.context_reads)
+            diagnostics["selection_audit_metrics"] = list(self.research_runtime.audits.metrics)
             diagnostics["citation_registry"] = self.research_runtime.state().citation_registry
         diagnostics["research_progress"] = session.progress()
         diagnostics["answer_generation"] = state.get("generation_diagnostics") or []
@@ -900,7 +929,19 @@ class LangGraphAgentRunner:
     def _callback(state: LangGraphAgentState, event: dict[str, Any]) -> None:
         runtime = state.get("research_runtime")
         if runtime:
+            if (event.get('type') == 'answer_delta'
+                    and getattr(runtime.delivery_sink, 'coalescing', False)):
+                # D binds producer identity immediately. Disk activity checks
+                # occur at each merged emission and the normal stage flush.
+                runtime.delivery_sink(event)
+                return
             runtime.require_active()
+            event = runtime.bind_event(event)
+            if runtime.delivery_sink is not None:
+                # Synchronous acceptance retains the existing 250ms sink. No
+                # research body can remain queued behind a completed graph.
+                runtime.delivery_sink(event)
+                return
         callback = state.get("progress_callback")
         if callback is not None:
             callback(event)

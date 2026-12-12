@@ -1,0 +1,88 @@
+{
+  "eight_events": {
+    "setup": {},
+    "observed_through_dump": {
+      "TaskResearchRuntime.require_active.started": 8,
+      "TaskResearchRuntime.state.started": 16,
+      "ConversationStore.task.started": 24,
+      "ConversationStore.get.started": 24,
+      "ConversationStore._load_path.started": 40,
+      "session.decode_json.started": 40,
+      "session.decode_json.completed": 40,
+      "ConversationStore._load_path.completed": 40,
+      "ConversationStore.get.completed": 24,
+      "ConversationStore.task.completed": 24,
+      "TaskResearchRuntime.state.completed": 16,
+      "TaskResearchRuntime.require_active.completed": 8,
+      "TaskResearchRuntime.commit.started": 8,
+      "ResearchWorkspace.verify.started": 40,
+      "ResearchWorkspace.verify.completed": 40,
+      "ConversationStore._write.started": 8,
+      "os.fsync.started": 32,
+      "os.fsync.completed": 32,
+      "ConversationStore._write.completed": 8,
+      "TaskResearchRuntime.commit.completed": 8
+    },
+    "boundary": "counter snapshot at post-measurement dump; may include cutoff-to-termination work"
+  },
+  "invoke_result": {
+    "entry_node": "plan",
+    "thinking_enabled": false,
+    "reasoning_effort": null
+  },
+  "invoke_setup": {
+    "setup": {
+      "TaskResearchRuntime.require_active.started": 8,
+      "TaskResearchRuntime.state.started": 16,
+      "ConversationStore.task.started": 24,
+      "ConversationStore.get.started": 24,
+      "ConversationStore._load_path.started": 40,
+      "session.decode_json.started": 40,
+      "session.decode_json.completed": 40,
+      "ConversationStore._load_path.completed": 40,
+      "ConversationStore.get.completed": 24,
+      "ConversationStore.task.completed": 24,
+      "TaskResearchRuntime.state.completed": 16,
+      "TaskResearchRuntime.require_active.completed": 8,
+      "TaskResearchRuntime.commit.started": 8,
+      "ResearchWorkspace.verify.started": 40,
+      "ResearchWorkspace.verify.completed": 40,
+      "ConversationStore._write.started": 8,
+      "os.fsync.started": 32,
+      "os.fsync.completed": 32,
+      "ConversationStore._write.completed": 8,
+      "TaskResearchRuntime.commit.completed": 8
+    },
+    "observed_through_dump": {
+      "TaskResearchRuntime.require_active.started": 1,
+      "TaskResearchRuntime.state.started": 5,
+      "ConversationStore.task.started": 5,
+      "ConversationStore.get.started": 5,
+      "ConversationStore._load_path.started": 5,
+      "session.decode_json.started": 5,
+      "session.decode_json.completed": 5,
+      "ConversationStore._load_path.completed": 5,
+      "ConversationStore.get.completed": 5,
+      "ConversationStore.task.completed": 5,
+      "TaskResearchRuntime.state.completed": 5,
+      "TaskResearchRuntime.require_active.completed": 1,
+      "TaskResearchRuntime.commit.started": 0,
+      "ResearchWorkspace.verify.started": 0,
+      "ResearchWorkspace.verify.completed": 0,
+      "ConversationStore._write.started": 0,
+      "os.fsync.started": 0,
+      "os.fsync.completed": 0,
+      "ConversationStore._write.completed": 0,
+      "TaskResearchRuntime.commit.completed": 0
+    },
+    "boundary": "counter snapshot at post-measurement dump; may include cutoff-to-termination work"
+  },
+  "guard_denied": {},
+  "source_sha256": {
+    "probe.py": "d064814c045c0c615f3b8647ebb3ae8b4f825235a3c4e0844dc9d093a3436aa9",
+    "counts.py": "4201a9e385bfb4acb8f4b417f1311296a8079ef905def5e1b07740d78caab7bc",
+    "aika/research_runtime.py": "47e105f76236d2cd18351a66dacf1f9335c7d8f2e081051230f8484d01158d01",
+    "aika/langgraph_runner.py": "ceb36af815d89a7b9414183e97a401c27f268dfa3c22dc59470bef5d95104a53"
+  },
+  "boundary": "synthetic event and real _invoke setup; graph replaced, no research/model execution"
+}

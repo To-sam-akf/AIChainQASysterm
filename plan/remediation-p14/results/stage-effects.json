@@ -1,0 +1,1730 @@
+[
+  {
+    "rate": 20,
+    "group": "B",
+    "before": "p1",
+    "after": "correctness",
+    "metric": "drain_s",
+    "scope": "correctness bridge; no pure performance attribution",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "B",
+    "before": "p1",
+    "after": "correctness",
+    "metric": "consumption_s",
+    "scope": "correctness bridge; no pure performance attribution",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "C",
+    "before": "p1",
+    "after": "correctness",
+    "metric": "drain_s",
+    "scope": "correctness bridge; no pure performance attribution",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "C",
+    "before": "p1",
+    "after": "correctness",
+    "metric": "consumption_s",
+    "scope": "correctness bridge; no pure performance attribution",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "B",
+    "before": "correctness",
+    "after": "local",
+    "metric": "drain_s",
+    "scope": "runtime local reuse",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 3,
+      "median": 87.00770238,
+      "min": 86.656393346,
+      "max": 88.80311744
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "B",
+    "before": "correctness",
+    "after": "local",
+    "metric": "consumption_s",
+    "scope": "runtime local reuse",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 3,
+      "median": 177.5092499,
+      "min": 177.161811005,
+      "max": 179.32697362
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "C",
+    "before": "correctness",
+    "after": "local",
+    "metric": "drain_s",
+    "scope": "runtime local reuse",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "C",
+    "before": "correctness",
+    "after": "local",
+    "metric": "consumption_s",
+    "scope": "runtime local reuse",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "B",
+    "before": "local",
+    "after": "store",
+    "metric": "drain_s",
+    "scope": "Store local reuse",
+    "base": {
+      "n": 3,
+      "median": 87.00770238,
+      "min": 86.656393346,
+      "max": 88.80311744
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "B",
+    "before": "local",
+    "after": "store",
+    "metric": "consumption_s",
+    "scope": "Store local reuse",
+    "base": {
+      "n": 3,
+      "median": 177.5092499,
+      "min": 177.161811005,
+      "max": 179.32697362
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "C",
+    "before": "local",
+    "after": "store",
+    "metric": "drain_s",
+    "scope": "Store local reuse",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "C",
+    "before": "local",
+    "after": "store",
+    "metric": "consumption_s",
+    "scope": "Store local reuse",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "B",
+    "before": "store",
+    "after": "safety",
+    "metric": "drain_s",
+    "scope": "failure propagation bridge; not attributed as optimization",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "B",
+    "before": "store",
+    "after": "safety",
+    "metric": "consumption_s",
+    "scope": "failure propagation bridge; not attributed as optimization",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "C",
+    "before": "store",
+    "after": "safety",
+    "metric": "drain_s",
+    "scope": "failure propagation bridge; not attributed as optimization",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "C",
+    "before": "store",
+    "after": "safety",
+    "metric": "consumption_s",
+    "scope": "failure propagation bridge; not attributed as optimization",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "B",
+    "before": "safety",
+    "after": "threads",
+    "metric": "drain_s",
+    "scope": "SSE threading",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "B",
+    "before": "safety",
+    "after": "threads",
+    "metric": "consumption_s",
+    "scope": "SSE threading",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "C",
+    "before": "safety",
+    "after": "threads",
+    "metric": "drain_s",
+    "scope": "SSE threading",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "C",
+    "before": "safety",
+    "after": "threads",
+    "metric": "consumption_s",
+    "scope": "SSE threading",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "B",
+    "before": "threads",
+    "after": "snapshot",
+    "metric": "drain_s",
+    "scope": "lock-outside snapshot",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "B",
+    "before": "threads",
+    "after": "snapshot",
+    "metric": "consumption_s",
+    "scope": "lock-outside snapshot",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "C",
+    "before": "threads",
+    "after": "snapshot",
+    "metric": "drain_s",
+    "scope": "lock-outside snapshot",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "C",
+    "before": "threads",
+    "after": "snapshot",
+    "metric": "consumption_s",
+    "scope": "lock-outside snapshot",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "B",
+    "before": "snapshot",
+    "after": "combined_poll",
+    "metric": "drain_s",
+    "scope": "tail/generation lifecycle bridge",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "B",
+    "before": "snapshot",
+    "after": "combined_poll",
+    "metric": "consumption_s",
+    "scope": "tail/generation lifecycle bridge",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "C",
+    "before": "snapshot",
+    "after": "combined_poll",
+    "metric": "drain_s",
+    "scope": "tail/generation lifecycle bridge",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "C",
+    "before": "snapshot",
+    "after": "combined_poll",
+    "metric": "consumption_s",
+    "scope": "tail/generation lifecycle bridge",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "B",
+    "before": "combined_poll",
+    "after": "combined",
+    "metric": "drain_s",
+    "scope": "notification subscription + 1s catchup; writer hooks shared",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "B",
+    "before": "combined_poll",
+    "after": "combined",
+    "metric": "consumption_s",
+    "scope": "notification subscription + 1s catchup; writer hooks shared",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "C",
+    "before": "combined_poll",
+    "after": "combined",
+    "metric": "drain_s",
+    "scope": "notification subscription + 1s catchup; writer hooks shared",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "C",
+    "before": "combined_poll",
+    "after": "combined",
+    "metric": "consumption_s",
+    "scope": "notification subscription + 1s catchup; writer hooks shared",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "C",
+    "before": "combined",
+    "after": "coalesced",
+    "metric": "drain_s",
+    "scope": "64 characters/100ms merge",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 3,
+      "median": 0.774064414,
+      "min": 0.724077089,
+      "max": 0.897050517
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "C",
+    "before": "combined",
+    "after": "coalesced",
+    "metric": "consumption_s",
+    "scope": "64 characters/100ms merge",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 3,
+      "median": 91.277033942,
+      "min": 91.22780685,
+      "max": 91.398410421
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "B",
+    "before": "p1",
+    "after": "combined",
+    "metric": "drain_s",
+    "scope": "combined C versus P1, includes correctness changes",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "B",
+    "before": "p1",
+    "after": "combined",
+    "metric": "consumption_s",
+    "scope": "combined C versus P1, includes correctness changes",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "C",
+    "before": "p1",
+    "after": "combined",
+    "metric": "drain_s",
+    "scope": "combined C versus P1, includes correctness changes",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "C",
+    "before": "p1",
+    "after": "combined",
+    "metric": "consumption_s",
+    "scope": "combined C versus P1, includes correctness changes",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "C",
+    "before": "p1",
+    "after": "coalesced",
+    "metric": "drain_s",
+    "scope": "combined D versus P1, includes correctness changes",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 3,
+      "median": 0.774064414,
+      "min": 0.724077089,
+      "max": 0.897050517
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 20,
+    "group": "C",
+    "before": "p1",
+    "after": "coalesced",
+    "metric": "consumption_s",
+    "scope": "combined D versus P1, includes correctness changes",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 3,
+      "median": 91.277033942,
+      "min": 91.22780685,
+      "max": 91.398410421
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 5,
+    "group": "B",
+    "before": "p1",
+    "after": "correctness",
+    "metric": "drain_s",
+    "scope": "correctness bridge; no pure performance attribution",
+    "base": {
+      "n": 3,
+      "median": 0.899878107,
+      "min": 0.736713582,
+      "max": 0.905314278
+    },
+    "new": {
+      "n": 3,
+      "median": 0.85081203,
+      "min": 0.728200629,
+      "max": 0.90044929
+    },
+    "decision": "descriptive",
+    "reduction_s": 0.049066076999999986,
+    "relative_reduction": 0.05452524805117854
+  },
+  {
+    "rate": 5,
+    "group": "B",
+    "before": "p1",
+    "after": "correctness",
+    "metric": "consumption_s",
+    "scope": "correctness bridge; no pure performance attribution",
+    "base": {
+      "n": 3,
+      "median": 362.899894971,
+      "min": 362.737103578,
+      "max": 362.910670252
+    },
+    "new": {
+      "n": 3,
+      "median": 362.858351885,
+      "min": 362.733567554,
+      "max": 362.909339358
+    },
+    "decision": "descriptive",
+    "reduction_s": 0.041543085999990126,
+    "relative_reduction": 0.00011447533211137995
+  },
+  {
+    "rate": 5,
+    "group": "C",
+    "before": "p1",
+    "after": "correctness",
+    "metric": "drain_s",
+    "scope": "correctness bridge; no pure performance attribution",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 5,
+    "group": "C",
+    "before": "p1",
+    "after": "correctness",
+    "metric": "consumption_s",
+    "scope": "correctness bridge; no pure performance attribution",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 5,
+    "group": "B",
+    "before": "correctness",
+    "after": "local",
+    "metric": "drain_s",
+    "scope": "runtime local reuse",
+    "base": {
+      "n": 3,
+      "median": 0.85081203,
+      "min": 0.728200629,
+      "max": 0.90044929
+    },
+    "new": {
+      "n": 3,
+      "median": 0.691867288,
+      "min": 0.488795921,
+      "max": 0.844198775
+    },
+    "decision": "descriptive",
+    "reduction_s": 0.15894474200000008,
+    "relative_reduction": 0.18681534392502663
+  },
+  {
+    "rate": 5,
+    "group": "B",
+    "before": "correctness",
+    "after": "local",
+    "metric": "consumption_s",
+    "scope": "runtime local reuse",
+    "base": {
+      "n": 3,
+      "median": 362.858351885,
+      "min": 362.733567554,
+      "max": 362.909339358
+    },
+    "new": {
+      "n": 3,
+      "median": 362.69591456,
+      "min": 362.512679502,
+      "max": 362.844684297
+    },
+    "decision": "descriptive",
+    "reduction_s": 0.16243732499998487,
+    "relative_reduction": 0.00044766042770173254
+  },
+  {
+    "rate": 5,
+    "group": "C",
+    "before": "correctness",
+    "after": "local",
+    "metric": "drain_s",
+    "scope": "runtime local reuse",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 5,
+    "group": "C",
+    "before": "correctness",
+    "after": "local",
+    "metric": "consumption_s",
+    "scope": "runtime local reuse",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 5,
+    "group": "B",
+    "before": "local",
+    "after": "store",
+    "metric": "drain_s",
+    "scope": "Store local reuse",
+    "base": {
+      "n": 3,
+      "median": 0.691867288,
+      "min": 0.488795921,
+      "max": 0.844198775
+    },
+    "new": {
+      "n": 3,
+      "median": 0.758790137,
+      "min": 0.616805284,
+      "max": 0.891104337
+    },
+    "decision": "descriptive",
+    "reduction_s": -0.066922849,
+    "relative_reduction": -0.0967278698685925
+  },
+  {
+    "rate": 5,
+    "group": "B",
+    "before": "local",
+    "after": "store",
+    "metric": "consumption_s",
+    "scope": "Store local reuse",
+    "base": {
+      "n": 3,
+      "median": 362.69591456,
+      "min": 362.512679502,
+      "max": 362.844684297
+    },
+    "new": {
+      "n": 3,
+      "median": 362.759781358,
+      "min": 362.618030044,
+      "max": 362.894827657
+    },
+    "decision": "descriptive",
+    "reduction_s": -0.06386679799999229,
+    "relative_reduction": -0.0001760891022924024
+  },
+  {
+    "rate": 5,
+    "group": "C",
+    "before": "local",
+    "after": "store",
+    "metric": "drain_s",
+    "scope": "Store local reuse",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 5,
+    "group": "C",
+    "before": "local",
+    "after": "store",
+    "metric": "consumption_s",
+    "scope": "Store local reuse",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 5,
+    "group": "B",
+    "before": "store",
+    "after": "safety",
+    "metric": "drain_s",
+    "scope": "failure propagation bridge; not attributed as optimization",
+    "base": {
+      "n": 3,
+      "median": 0.758790137,
+      "min": 0.616805284,
+      "max": 0.891104337
+    },
+    "new": {
+      "n": 3,
+      "median": 0.560801706,
+      "min": 0.509229232,
+      "max": 0.764575361
+    },
+    "decision": "descriptive",
+    "reduction_s": 0.19798843099999996,
+    "relative_reduction": 0.2609264687898809
+  },
+  {
+    "rate": 5,
+    "group": "B",
+    "before": "store",
+    "after": "safety",
+    "metric": "consumption_s",
+    "scope": "failure propagation bridge; not attributed as optimization",
+    "base": {
+      "n": 3,
+      "median": 362.759781358,
+      "min": 362.618030044,
+      "max": 362.894827657
+    },
+    "new": {
+      "n": 3,
+      "median": 362.574328755,
+      "min": 362.565985055,
+      "max": 362.765977304
+    },
+    "decision": "descriptive",
+    "reduction_s": 0.18545260299998745,
+    "relative_reduction": 0.0005112270227579837
+  },
+  {
+    "rate": 5,
+    "group": "C",
+    "before": "store",
+    "after": "safety",
+    "metric": "drain_s",
+    "scope": "failure propagation bridge; not attributed as optimization",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 5,
+    "group": "C",
+    "before": "store",
+    "after": "safety",
+    "metric": "consumption_s",
+    "scope": "failure propagation bridge; not attributed as optimization",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 5,
+    "group": "B",
+    "before": "safety",
+    "after": "threads",
+    "metric": "drain_s",
+    "scope": "SSE threading",
+    "base": {
+      "n": 3,
+      "median": 0.560801706,
+      "min": 0.509229232,
+      "max": 0.764575361
+    },
+    "new": {
+      "n": 3,
+      "median": 0.86750149,
+      "min": 0.540023515,
+      "max": 0.882513843
+    },
+    "decision": "descriptive",
+    "reduction_s": -0.306699784,
+    "relative_reduction": -0.546895240721682
+  },
+  {
+    "rate": 5,
+    "group": "B",
+    "before": "safety",
+    "after": "threads",
+    "metric": "consumption_s",
+    "scope": "SSE threading",
+    "base": {
+      "n": 3,
+      "median": 362.574328755,
+      "min": 362.565985055,
+      "max": 362.765977304
+    },
+    "new": {
+      "n": 3,
+      "median": 362.883269783,
+      "min": 362.567200131,
+      "max": 362.885732763
+    },
+    "decision": "descriptive",
+    "reduction_s": -0.30894102799999246,
+    "relative_reduction": -0.000852076397854276
+  },
+  {
+    "rate": 5,
+    "group": "C",
+    "before": "safety",
+    "after": "threads",
+    "metric": "drain_s",
+    "scope": "SSE threading",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 5,
+    "group": "C",
+    "before": "safety",
+    "after": "threads",
+    "metric": "consumption_s",
+    "scope": "SSE threading",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 5,
+    "group": "B",
+    "before": "threads",
+    "after": "snapshot",
+    "metric": "drain_s",
+    "scope": "lock-outside snapshot",
+    "base": {
+      "n": 3,
+      "median": 0.86750149,
+      "min": 0.540023515,
+      "max": 0.882513843
+    },
+    "new": {
+      "n": 3,
+      "median": 0.576978384,
+      "min": 0.568563107,
+      "max": 0.821877499
+    },
+    "decision": "descriptive",
+    "reduction_s": 0.290523106,
+    "relative_reduction": 0.33489637695031504
+  },
+  {
+    "rate": 5,
+    "group": "B",
+    "before": "threads",
+    "after": "snapshot",
+    "metric": "consumption_s",
+    "scope": "lock-outside snapshot",
+    "base": {
+      "n": 3,
+      "median": 362.883269783,
+      "min": 362.567200131,
+      "max": 362.885732763
+    },
+    "new": {
+      "n": 3,
+      "median": 362.582336096,
+      "min": 362.580798019,
+      "max": 362.822355783
+    },
+    "decision": "descriptive",
+    "reduction_s": 0.300933686999997,
+    "relative_reduction": 0.0008292850953970732
+  },
+  {
+    "rate": 5,
+    "group": "C",
+    "before": "threads",
+    "after": "snapshot",
+    "metric": "drain_s",
+    "scope": "lock-outside snapshot",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 3,
+      "median": 5.433980335,
+      "min": 3.44553424,
+      "max": 7.011434744
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 5,
+    "group": "C",
+    "before": "threads",
+    "after": "snapshot",
+    "metric": "consumption_s",
+    "scope": "lock-outside snapshot",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 3,
+      "median": 367.452376053,
+      "min": 365.446639517,
+      "max": 369.113271322
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 5,
+    "group": "B",
+    "before": "snapshot",
+    "after": "combined_poll",
+    "metric": "drain_s",
+    "scope": "tail/generation lifecycle bridge",
+    "base": {
+      "n": 3,
+      "median": 0.576978384,
+      "min": 0.568563107,
+      "max": 0.821877499
+    },
+    "new": {
+      "n": 3,
+      "median": 0.881248929,
+      "min": 0.721657287,
+      "max": 0.895212189
+    },
+    "decision": "descriptive",
+    "reduction_s": -0.30427054499999995,
+    "relative_reduction": -0.5273517231106528
+  },
+  {
+    "rate": 5,
+    "group": "B",
+    "before": "snapshot",
+    "after": "combined_poll",
+    "metric": "consumption_s",
+    "scope": "tail/generation lifecycle bridge",
+    "base": {
+      "n": 3,
+      "median": 362.582336096,
+      "min": 362.580798019,
+      "max": 362.822355783
+    },
+    "new": {
+      "n": 3,
+      "median": 362.886028161,
+      "min": 362.736569759,
+      "max": 362.900629475
+    },
+    "decision": "descriptive",
+    "reduction_s": -0.303692065000007,
+    "relative_reduction": -0.0008375809706284181
+  },
+  {
+    "rate": 5,
+    "group": "C",
+    "before": "snapshot",
+    "after": "combined_poll",
+    "metric": "drain_s",
+    "scope": "tail/generation lifecycle bridge",
+    "base": {
+      "n": 3,
+      "median": 5.433980335,
+      "min": 3.44553424,
+      "max": 7.011434744
+    },
+    "new": {
+      "n": 3,
+      "median": 5.728365108,
+      "min": 4.063110722,
+      "max": 6.789250925
+    },
+    "decision": "descriptive",
+    "reduction_s": -0.294384773,
+    "relative_reduction": -0.05417479542645418
+  },
+  {
+    "rate": 5,
+    "group": "C",
+    "before": "snapshot",
+    "after": "combined_poll",
+    "metric": "consumption_s",
+    "scope": "tail/generation lifecycle bridge",
+    "base": {
+      "n": 3,
+      "median": 367.452376053,
+      "min": 365.446639517,
+      "max": 369.113271322
+    },
+    "new": {
+      "n": 3,
+      "median": 367.729699025,
+      "min": 366.066328463,
+      "max": 368.795865517
+    },
+    "decision": "descriptive",
+    "reduction_s": -0.277322971999979,
+    "relative_reduction": -0.0007547181351195806
+  },
+  {
+    "rate": 5,
+    "group": "B",
+    "before": "combined_poll",
+    "after": "combined",
+    "metric": "drain_s",
+    "scope": "notification subscription + 1s catchup; writer hooks shared",
+    "base": {
+      "n": 3,
+      "median": 0.881248929,
+      "min": 0.721657287,
+      "max": 0.895212189
+    },
+    "new": {
+      "n": 3,
+      "median": 0.839986309,
+      "min": 0.591755733,
+      "max": 0.89758319
+    },
+    "decision": "descriptive",
+    "reduction_s": 0.04126261999999992,
+    "relative_reduction": 0.046822888110426196
+  },
+  {
+    "rate": 5,
+    "group": "B",
+    "before": "combined_poll",
+    "after": "combined",
+    "metric": "consumption_s",
+    "scope": "notification subscription + 1s catchup; writer hooks shared",
+    "base": {
+      "n": 3,
+      "median": 362.886028161,
+      "min": 362.736569759,
+      "max": 362.900629475
+    },
+    "new": {
+      "n": 3,
+      "median": 362.842954933,
+      "min": 362.593019844,
+      "max": 362.900067648
+    },
+    "decision": "descriptive",
+    "reduction_s": 0.043073228000025665,
+    "relative_reduction": 0.0001186962976180377
+  },
+  {
+    "rate": 5,
+    "group": "C",
+    "before": "combined_poll",
+    "after": "combined",
+    "metric": "drain_s",
+    "scope": "notification subscription + 1s catchup; writer hooks shared",
+    "base": {
+      "n": 3,
+      "median": 5.728365108,
+      "min": 4.063110722,
+      "max": 6.789250925
+    },
+    "new": {
+      "n": 3,
+      "median": 7.163341554,
+      "min": 6.774586241,
+      "max": 10.178648018
+    },
+    "decision": "descriptive",
+    "reduction_s": -1.4349764459999994,
+    "relative_reduction": -0.2505036636013249
+  },
+  {
+    "rate": 5,
+    "group": "C",
+    "before": "combined_poll",
+    "after": "combined",
+    "metric": "consumption_s",
+    "scope": "notification subscription + 1s catchup; writer hooks shared",
+    "base": {
+      "n": 3,
+      "median": 367.729699025,
+      "min": 366.066328463,
+      "max": 368.795865517
+    },
+    "new": {
+      "n": 3,
+      "median": 369.193227317,
+      "min": 368.777753304,
+      "max": 372.183513358
+    },
+    "decision": "descriptive",
+    "reduction_s": -1.4635282919999781,
+    "relative_reduction": -0.003979902346425602
+  },
+  {
+    "rate": 5,
+    "group": "C",
+    "before": "combined",
+    "after": "coalesced",
+    "metric": "drain_s",
+    "scope": "64 characters/100ms merge",
+    "base": {
+      "n": 3,
+      "median": 7.163341554,
+      "min": 6.774586241,
+      "max": 10.178648018
+    },
+    "new": {
+      "n": 3,
+      "median": 0.611751361,
+      "min": 0.611709221,
+      "max": 1.323698786
+    },
+    "decision": "descriptive",
+    "reduction_s": 6.551590192999999,
+    "relative_reduction": 0.9145997218772293
+  },
+  {
+    "rate": 5,
+    "group": "C",
+    "before": "combined",
+    "after": "coalesced",
+    "metric": "consumption_s",
+    "scope": "64 characters/100ms merge",
+    "base": {
+      "n": 3,
+      "median": 369.193227317,
+      "min": 368.777753304,
+      "max": 372.183513358
+    },
+    "new": {
+      "n": 3,
+      "median": 362.645241101,
+      "min": 362.618854029,
+      "max": 363.328651934
+    },
+    "decision": "descriptive",
+    "reduction_s": 6.54798621599997,
+    "relative_reduction": 0.01773593265398035
+  },
+  {
+    "rate": 5,
+    "group": "B",
+    "before": "p1",
+    "after": "combined",
+    "metric": "drain_s",
+    "scope": "combined C versus P1, includes correctness changes",
+    "base": {
+      "n": 3,
+      "median": 0.899878107,
+      "min": 0.736713582,
+      "max": 0.905314278
+    },
+    "new": {
+      "n": 3,
+      "median": 0.839986309,
+      "min": 0.591755733,
+      "max": 0.89758319
+    },
+    "decision": "descriptive",
+    "reduction_s": 0.059891797999999996,
+    "relative_reduction": 0.0665554562713681
+  },
+  {
+    "rate": 5,
+    "group": "B",
+    "before": "p1",
+    "after": "combined",
+    "metric": "consumption_s",
+    "scope": "combined C versus P1, includes correctness changes",
+    "base": {
+      "n": 3,
+      "median": 362.899894971,
+      "min": 362.737103578,
+      "max": 362.910670252
+    },
+    "new": {
+      "n": 3,
+      "median": 362.842954933,
+      "min": 362.593019844,
+      "max": 362.900067648
+    },
+    "decision": "descriptive",
+    "reduction_s": 0.056940037999993365,
+    "relative_reduction": 0.00015690287814644737
+  },
+  {
+    "rate": 5,
+    "group": "C",
+    "before": "p1",
+    "after": "combined",
+    "metric": "drain_s",
+    "scope": "combined C versus P1, includes correctness changes",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 3,
+      "median": 7.163341554,
+      "min": 6.774586241,
+      "max": 10.178648018
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 5,
+    "group": "C",
+    "before": "p1",
+    "after": "combined",
+    "metric": "consumption_s",
+    "scope": "combined C versus P1, includes correctness changes",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 3,
+      "median": 369.193227317,
+      "min": 368.777753304,
+      "max": 372.183513358
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 5,
+    "group": "C",
+    "before": "p1",
+    "after": "coalesced",
+    "metric": "drain_s",
+    "scope": "combined D versus P1, includes correctness changes",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 3,
+      "median": 0.611751361,
+      "min": 0.611709221,
+      "max": 1.323698786
+    },
+    "decision": "not_evaluable"
+  },
+  {
+    "rate": 5,
+    "group": "C",
+    "before": "p1",
+    "after": "coalesced",
+    "metric": "consumption_s",
+    "scope": "combined D versus P1, includes correctness changes",
+    "base": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "new": {
+      "n": 3,
+      "median": 362.645241101,
+      "min": 362.618854029,
+      "max": 363.328651934
+    },
+    "decision": "not_evaluable"
+  }
+]

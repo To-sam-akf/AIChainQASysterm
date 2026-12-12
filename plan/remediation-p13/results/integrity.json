@@ -1,0 +1,586 @@
+{
+  "status": "passed",
+  "rounds": [
+    {
+      "stage": "smoke-v2",
+      "run": "01-20-C-0",
+      "status": "completed",
+      "variant": "baseline",
+      "raw_fragments": 8,
+      "input_characters": 14,
+      "persisted_characters": 14,
+      "received_characters": 14,
+      "three_way_sha256": [
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "smoke-v2",
+      "run": "02-20-C-0",
+      "status": "completed",
+      "variant": "candidate",
+      "raw_fragments": 8,
+      "input_characters": 14,
+      "persisted_characters": 14,
+      "received_characters": 14,
+      "three_way_sha256": [
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "smoke-v2",
+      "run": "03-5-C-0",
+      "status": "completed",
+      "variant": "baseline",
+      "raw_fragments": 8,
+      "input_characters": 14,
+      "persisted_characters": 14,
+      "received_characters": 14,
+      "three_way_sha256": [
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "smoke-v2",
+      "run": "04-5-C-0",
+      "status": "completed",
+      "variant": "candidate",
+      "raw_fragments": 8,
+      "input_characters": 14,
+      "persisted_characters": 14,
+      "received_characters": 14,
+      "three_way_sha256": [
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "smoke-v2",
+      "run": "05-20-C-1",
+      "status": "completed",
+      "variant": "baseline",
+      "raw_fragments": 8,
+      "input_characters": 14,
+      "persisted_characters": 14,
+      "received_characters": 14,
+      "three_way_sha256": [
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "smoke-v2",
+      "run": "06-20-C-1",
+      "status": "completed",
+      "variant": "candidate",
+      "raw_fragments": 8,
+      "input_characters": 14,
+      "persisted_characters": 14,
+      "received_characters": 14,
+      "three_way_sha256": [
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "smoke-v2",
+      "run": "07-20-C-2",
+      "status": "completed",
+      "variant": "candidate",
+      "raw_fragments": 8,
+      "input_characters": 14,
+      "persisted_characters": 14,
+      "received_characters": 14,
+      "three_way_sha256": [
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "smoke-v2",
+      "run": "08-20-C-2",
+      "status": "completed",
+      "variant": "baseline",
+      "raw_fragments": 8,
+      "input_characters": 14,
+      "persisted_characters": 14,
+      "received_characters": 14,
+      "three_way_sha256": [
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "smoke-v2",
+      "run": "09-20-C-3",
+      "status": "completed",
+      "variant": "baseline",
+      "raw_fragments": 8,
+      "input_characters": 14,
+      "persisted_characters": 14,
+      "received_characters": 14,
+      "three_way_sha256": [
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "smoke-v2",
+      "run": "10-20-C-3",
+      "status": "completed",
+      "variant": "candidate",
+      "raw_fragments": 8,
+      "input_characters": 14,
+      "persisted_characters": 14,
+      "received_characters": 14,
+      "three_way_sha256": [
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "smoke-v2",
+      "run": "11-5-C-1",
+      "status": "completed",
+      "variant": "baseline",
+      "raw_fragments": 8,
+      "input_characters": 14,
+      "persisted_characters": 14,
+      "received_characters": 14,
+      "three_way_sha256": [
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "smoke-v2",
+      "run": "12-5-C-1",
+      "status": "completed",
+      "variant": "candidate",
+      "raw_fragments": 8,
+      "input_characters": 14,
+      "persisted_characters": 14,
+      "received_characters": 14,
+      "three_way_sha256": [
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "smoke-v2",
+      "run": "13-5-C-2",
+      "status": "completed",
+      "variant": "candidate",
+      "raw_fragments": 8,
+      "input_characters": 14,
+      "persisted_characters": 14,
+      "received_characters": 14,
+      "three_way_sha256": [
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "smoke-v2",
+      "run": "14-5-C-2",
+      "status": "completed",
+      "variant": "baseline",
+      "raw_fragments": 8,
+      "input_characters": 14,
+      "persisted_characters": 14,
+      "received_characters": 14,
+      "three_way_sha256": [
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "smoke-v2",
+      "run": "15-5-C-3",
+      "status": "completed",
+      "variant": "baseline",
+      "raw_fragments": 8,
+      "input_characters": 14,
+      "persisted_characters": 14,
+      "received_characters": 14,
+      "three_way_sha256": [
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "smoke-v2",
+      "run": "16-5-C-3",
+      "status": "completed",
+      "variant": "candidate",
+      "raw_fragments": 8,
+      "input_characters": 14,
+      "persisted_characters": 14,
+      "received_characters": 14,
+      "three_way_sha256": [
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "formal-v2",
+      "run": "01-20-C-0",
+      "status": "completed",
+      "variant": "baseline",
+      "raw_fragments": 8,
+      "input_characters": 14,
+      "persisted_characters": 14,
+      "received_characters": 14,
+      "three_way_sha256": [
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "formal-v2",
+      "run": "02-20-C-0",
+      "status": "completed",
+      "variant": "candidate",
+      "raw_fragments": 8,
+      "input_characters": 14,
+      "persisted_characters": 14,
+      "received_characters": 14,
+      "three_way_sha256": [
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "formal-v2",
+      "run": "03-5-C-0",
+      "status": "completed",
+      "variant": "baseline",
+      "raw_fragments": 8,
+      "input_characters": 14,
+      "persisted_characters": 14,
+      "received_characters": 14,
+      "three_way_sha256": [
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "formal-v2",
+      "run": "04-5-C-0",
+      "status": "completed",
+      "variant": "candidate",
+      "raw_fragments": 8,
+      "input_characters": 14,
+      "persisted_characters": 14,
+      "received_characters": 14,
+      "three_way_sha256": [
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2",
+        "37c94a5dd82ae904603b222f3989703d0de78b4155289577352fa4c257bb80a2"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "formal-v2",
+      "run": "05-20-C-1",
+      "status": "unfinished",
+      "variant": "baseline",
+      "raw_fragments": 1811,
+      "input_characters": 2903,
+      "persisted_characters": 1948,
+      "received_characters": 1939,
+      "three_way_sha256": null,
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "formal-v2",
+      "run": "06-20-C-1",
+      "status": "completed",
+      "variant": "candidate",
+      "raw_fragments": 1811,
+      "input_characters": 2903,
+      "persisted_characters": 2903,
+      "received_characters": 2903,
+      "three_way_sha256": [
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf",
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf",
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "formal-v2",
+      "run": "07-20-C-2",
+      "status": "completed",
+      "variant": "candidate",
+      "raw_fragments": 1811,
+      "input_characters": 2903,
+      "persisted_characters": 2903,
+      "received_characters": 2903,
+      "three_way_sha256": [
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf",
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf",
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "formal-v2",
+      "run": "08-20-C-2",
+      "status": "unfinished",
+      "variant": "baseline",
+      "raw_fragments": 1811,
+      "input_characters": 2903,
+      "persisted_characters": 1999,
+      "received_characters": 1984,
+      "three_way_sha256": null,
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "formal-v2",
+      "run": "09-20-C-3",
+      "status": "unfinished",
+      "variant": "baseline",
+      "raw_fragments": 1811,
+      "input_characters": 2903,
+      "persisted_characters": 1956,
+      "received_characters": 1948,
+      "three_way_sha256": null,
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "formal-v2",
+      "run": "10-20-C-3",
+      "status": "completed",
+      "variant": "candidate",
+      "raw_fragments": 1811,
+      "input_characters": 2903,
+      "persisted_characters": 2903,
+      "received_characters": 2903,
+      "three_way_sha256": [
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf",
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf",
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "formal-v2",
+      "run": "11-5-C-1",
+      "status": "completed",
+      "variant": "baseline",
+      "raw_fragments": 1811,
+      "input_characters": 2903,
+      "persisted_characters": 2903,
+      "received_characters": 2903,
+      "three_way_sha256": [
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf",
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf",
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "formal-v2",
+      "run": "12-5-C-1",
+      "status": "completed",
+      "variant": "candidate",
+      "raw_fragments": 1811,
+      "input_characters": 2903,
+      "persisted_characters": 2903,
+      "received_characters": 2903,
+      "three_way_sha256": [
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf",
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf",
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "formal-v2",
+      "run": "13-5-C-2",
+      "status": "completed",
+      "variant": "candidate",
+      "raw_fragments": 1811,
+      "input_characters": 2903,
+      "persisted_characters": 2903,
+      "received_characters": 2903,
+      "three_way_sha256": [
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf",
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf",
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "formal-v2",
+      "run": "14-5-C-2",
+      "status": "completed",
+      "variant": "baseline",
+      "raw_fragments": 1811,
+      "input_characters": 2903,
+      "persisted_characters": 2903,
+      "received_characters": 2903,
+      "three_way_sha256": [
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf",
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf",
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "formal-v2",
+      "run": "15-5-C-3",
+      "status": "completed",
+      "variant": "baseline",
+      "raw_fragments": 1811,
+      "input_characters": 2903,
+      "persisted_characters": 2903,
+      "received_characters": 2903,
+      "three_way_sha256": [
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf",
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf",
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    },
+    {
+      "stage": "formal-v2",
+      "run": "16-5-C-3",
+      "status": "completed",
+      "variant": "candidate",
+      "raw_fragments": 1811,
+      "input_characters": 2903,
+      "persisted_characters": 2903,
+      "received_characters": 2903,
+      "three_way_sha256": [
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf",
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf",
+        "2a599ff2a3779207d74bc6504c2b3b999ef728865a4913568fc4123cbcc90edf"
+      ],
+      "full_research_except_revision": true,
+      "history_event_ids_seq_attempt_generation_revision": true,
+      "original_objects": true
+    }
+  ],
+  "restores": [
+    {
+      "directory": "conversations",
+      "files": 182,
+      "turns": 1,
+      "manifest_entries": 130
+    },
+    {
+      "directory": "restore-1797002433752860168",
+      "files": 182,
+      "turns": 1,
+      "manifest_entries": 130
+    }
+  ],
+  "protected_files": 1706,
+  "source_matches_frozen": true,
+  "scope": "byte visibility and committed prefix correctness; not power-loss durability or external integration"
+}

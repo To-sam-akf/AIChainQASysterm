@@ -1,0 +1,30 @@
+{
+  "request_limits": {
+    "model": 24,
+    "embedding": 2
+  },
+  "max_reserved_tokens": 400000,
+  "max_cost_micros": 10000000,
+  "reserved_cny_micros_per_token": 33,
+  "deadline_unix": 1797084984.7530289,
+  "models": {
+    "model": "deepseek-chat"
+  },
+  "model_endpoint": "https://api.deepseek.com/v1/chat/completions",
+  "question": "请依据2025年度资料，说明英维克的主营业务及其与AI服务器液冷应用的关系，保留证据引用和资料缺口。",
+  "price_basis": "CNY 33 per million reserved input/output tokens, conservative reserve; no refunds for unknown",
+  "price_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "variants": [
+    "C",
+    "D"
+  ],
+  "postgres_enabled": false,
+  "embedding_enabled": false,
+  "source": "frozen real curated CSV; real model API; two new tasks",
+  "scripts_sha256": {
+    "budget.py": "cc2ae4698c8bad6d350a77b02360b970cb5c7b394ba33ff6295181274e773a2f",
+    "server.py": "3e289b6cf4e4560a85d856fb6830f38dbb1798ab418b5b00dd6ecc5bc8be5746",
+    "test_budget.py": "e75457f26ba005fed4903f41cc5a7622bf476964cb8e027ef667373f531e4b9d",
+    "drive.py": "6ae1e2819de26690ded5c8b9559526f51c254823c7d6402b76e01ec6a5a986c3"
+  }
+}

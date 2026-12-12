@@ -5,7 +5,7 @@ import asyncio
 from typing import Any
 from urllib.parse import quote
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, model_validator
 
@@ -173,27 +173,17 @@ async def append_message(conversation_id: str, request: MessageCreateRequest,
 
 
 @router.post("/conversations/{conversation_id}/messages/stream")
-async def append_message_stream(conversation_id: str, request: MessageCreateRequest,
+async def append_message_stream(conversation_id: str, request: MessageCreateRequest, http_request: Request,
                                 store: ConversationStore = Depends(api_deps.get_conversation_store),
                                 engine: QAEngine = Depends(api_deps.get_qa_engine)) -> StreamingResponse:
     turn = start_conversation_task(conversation_id, request, store, engine)
-    return StreamingResponse(api_streaming.conversation_task_events(store, conversation_id, turn["task_id"]),
-                             media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+    return await api_streaming.stream_response(store, conversation_id, turn["task_id"], request=http_request)
 
 
 @router.get("/conversations/{conversation_id}/tasks/{task_id}/events")
-async def subscribe_conversation_task_events(conversation_id: Identifier, task_id: Identifier, after_seq: int = Query(0, ge=0),
+async def subscribe_conversation_task_events(conversation_id: Identifier, task_id: Identifier, request: Request, after_seq: int = Query(0, ge=0),
                                    store: ConversationStore = Depends(api_deps.get_conversation_store)):
-    try:
-        if store.get(conversation_id).get("deletion"):
-            raise ConversationNotFoundError(task_id)
-        turn = store.task(conversation_id, task_id)
-    except Exception as exc:
-        raise api_deps.http_error_from_store(exc) from exc
-    if after_seq > last_seq(turn):
-        raise HTTPException(status_code=422, detail="事件游标超出范围")
-    return StreamingResponse(api_streaming.conversation_task_events(store, conversation_id, task_id, after_seq),
-                             media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+    return await api_streaming.stream_response(store, conversation_id, task_id, after_seq, request=request)
 
 
 @router.get("/conversations/{conversation_id}/tasks/{task_id}/research")

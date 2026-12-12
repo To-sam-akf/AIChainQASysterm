@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "python_ast_files": 12,
+  "json_files": 16,
+  "markdown_local_links": 92,
+  "new_files_whitespace": "passed",
+  "delivery_source_set_matches_frozen": true,
+  "body_complete_primary": 45,
+  "body_three_way_complete": 15,
+  "primary_rows": 114,
+  "censored_rows": 69,
+  "integrity_records": 194,
+  "primary_trace_files": 1326,
+  "primary_trace_missing": 0,
+  "interrupted_trace_missing": 9,
+  "default_check_exit": 2,
+  "default_check_reason": "pre-existing six CSV whitespace errors; pytest not reached",
+  "task_gate": "passed as part of check",
+  "harness_tests": "8 passed in 0.03s",
+  "scope": "P14 experiment/report only; no business edits, paid services, shared DB writes, commits or push"
+}

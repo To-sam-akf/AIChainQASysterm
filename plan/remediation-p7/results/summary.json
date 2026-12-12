@@ -1,0 +1,365 @@
+{
+  "phase": "p7",
+  "rounds": 56,
+  "aggregates": [
+    {
+      "phase": "short_replay",
+      "rate": 20,
+      "group": "B",
+      "variant": "baseline",
+      "attempted": 3,
+      "completed": 3,
+      "unfinished": 0,
+      "drain_s": {
+        "n": 3,
+        "median": 0.751216686,
+        "min": 0.745045401,
+        "max": 0.763067623
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 1.1096651,
+        "min": 1.105360384,
+        "max": 1.118670457
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.007382276,
+        "min": 0.006305362,
+        "max": 0.007911986
+      }
+    },
+    {
+      "phase": "short_replay",
+      "rate": 20,
+      "group": "B",
+      "variant": "candidate",
+      "attempted": 3,
+      "completed": 3,
+      "unfinished": 0,
+      "drain_s": {
+        "n": 3,
+        "median": 0.787635793,
+        "min": 0.772352617,
+        "max": 0.794809958
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 1.138071256,
+        "min": 1.127584787,
+        "max": 1.147672425
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.010890669,
+        "min": 0.006269227,
+        "max": 0.011674855
+      }
+    },
+    {
+      "phase": "short_replay",
+      "rate": 20,
+      "group": "C",
+      "variant": "baseline",
+      "attempted": 3,
+      "completed": 3,
+      "unfinished": 0,
+      "drain_s": {
+        "n": 3,
+        "median": 4.056194402,
+        "min": 3.12275774,
+        "max": 4.058134398
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 4.411586513,
+        "min": 3.584131444,
+        "max": 4.528374628
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.906399553,
+        "min": 0.881901255,
+        "max": 0.909066841
+      }
+    },
+    {
+      "phase": "short_replay",
+      "rate": 20,
+      "group": "C",
+      "variant": "candidate",
+      "attempted": 3,
+      "completed": 3,
+      "unfinished": 0,
+      "drain_s": {
+        "n": 3,
+        "median": 4.131648813,
+        "min": 3.224525605,
+        "max": 4.141664457
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 4.481908024,
+        "min": 3.660012525,
+        "max": 4.49229666
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.871164815,
+        "min": 0.867835979,
+        "max": 0.908248831
+      }
+    },
+    {
+      "phase": "short_replay",
+      "rate": 5,
+      "group": "B",
+      "variant": "baseline",
+      "attempted": 3,
+      "completed": 3,
+      "unfinished": 0,
+      "drain_s": {
+        "n": 3,
+        "median": 0.472079353,
+        "min": 0.463678561,
+        "max": 0.48217347
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 1.872423179,
+        "min": 1.863761278,
+        "max": 1.882778695
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.013782743,
+        "min": 0.007496306,
+        "max": 0.024566241
+      }
+    },
+    {
+      "phase": "short_replay",
+      "rate": 5,
+      "group": "B",
+      "variant": "candidate",
+      "attempted": 3,
+      "completed": 3,
+      "unfinished": 0,
+      "drain_s": {
+        "n": 3,
+        "median": 0.494777019,
+        "min": 0.490584641,
+        "max": 0.550465468
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 1.89859708,
+        "min": 1.894860183,
+        "max": 1.951568172
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.008736688,
+        "min": 0.006511375,
+        "max": 0.014069923
+      }
+    },
+    {
+      "phase": "short_replay",
+      "rate": 5,
+      "group": "C",
+      "variant": "baseline",
+      "attempted": 3,
+      "completed": 3,
+      "unfinished": 0,
+      "drain_s": {
+        "n": 3,
+        "median": 3.005684071,
+        "min": 2.977298002,
+        "max": 3.914536312
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 4.550523115,
+        "min": 4.534314557,
+        "max": 5.319812272
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.87029634,
+        "min": 0.838155263,
+        "max": 0.873283449
+      }
+    },
+    {
+      "phase": "short_replay",
+      "rate": 5,
+      "group": "C",
+      "variant": "candidate",
+      "attempted": 3,
+      "completed": 3,
+      "unfinished": 0,
+      "drain_s": {
+        "n": 3,
+        "median": 3.068767044,
+        "min": 3.025720349,
+        "max": 3.071014951
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 4.474130885,
+        "min": 4.430970855,
+        "max": 4.6308795
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.876079036,
+        "min": 0.872976584,
+        "max": 0.909934579
+      }
+    },
+    {
+      "phase": "full_replay",
+      "rate": 20,
+      "group": "B",
+      "variant": "baseline",
+      "attempted": 3,
+      "completed": 2,
+      "unfinished": 1,
+      "drain_s": {
+        "n": 2,
+        "median": 84.597231506,
+        "min": 84.11485544,
+        "max": 85.079607572
+      },
+      "consumption_s": {
+        "n": 2,
+        "median": 175.100242936,
+        "min": 174.615354022,
+        "max": 175.58513185
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 2,
+        "median": 0.0141744635,
+        "min": 0.013544803,
+        "max": 0.014804124
+      }
+    },
+    {
+      "phase": "full_replay",
+      "rate": 20,
+      "group": "B",
+      "variant": "candidate",
+      "attempted": 3,
+      "completed": 0,
+      "unfinished": 3,
+      "drain_s": null,
+      "consumption_s": null,
+      "heartbeat_delay_p95_s": null
+    },
+    {
+      "phase": "full_replay",
+      "rate": 20,
+      "group": "C",
+      "variant": "baseline",
+      "attempted": 3,
+      "completed": 0,
+      "unfinished": 3,
+      "drain_s": null,
+      "consumption_s": null,
+      "heartbeat_delay_p95_s": null
+    },
+    {
+      "phase": "full_replay",
+      "rate": 20,
+      "group": "C",
+      "variant": "candidate",
+      "attempted": 3,
+      "completed": 0,
+      "unfinished": 3,
+      "drain_s": null,
+      "consumption_s": null,
+      "heartbeat_delay_p95_s": null
+    },
+    {
+      "phase": "full_replay",
+      "rate": 5,
+      "group": "B",
+      "variant": "baseline",
+      "attempted": 3,
+      "completed": 3,
+      "unfinished": 0,
+      "drain_s": {
+        "n": 3,
+        "median": 0.51509169,
+        "min": 0.474591043,
+        "max": 0.669523335
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 362.520452657,
+        "min": 362.474677378,
+        "max": 362.674810485
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.011318783,
+        "min": 0.011312791,
+        "max": 0.011702087
+      }
+    },
+    {
+      "phase": "full_replay",
+      "rate": 5,
+      "group": "B",
+      "variant": "candidate",
+      "attempted": 3,
+      "completed": 3,
+      "unfinished": 0,
+      "drain_s": {
+        "n": 3,
+        "median": 0.689756884,
+        "min": 0.686276277,
+        "max": 0.689787249
+      },
+      "consumption_s": {
+        "n": 3,
+        "median": 362.691514135,
+        "min": 362.689895721,
+        "max": 362.695458011
+      },
+      "heartbeat_delay_p95_s": {
+        "n": 3,
+        "median": 0.01116452,
+        "min": 0.008833955,
+        "max": 0.011902036
+      }
+    },
+    {
+      "phase": "full_replay",
+      "rate": 5,
+      "group": "C",
+      "variant": "baseline",
+      "attempted": 3,
+      "completed": 0,
+      "unfinished": 3,
+      "drain_s": null,
+      "consumption_s": null,
+      "heartbeat_delay_p95_s": null
+    },
+    {
+      "phase": "full_replay",
+      "rate": 5,
+      "group": "C",
+      "variant": "candidate",
+      "attempted": 3,
+      "completed": 0,
+      "unfinished": 3,
+      "drain_s": null,
+      "consumption_s": null,
+      "heartbeat_delay_p95_s": null
+    }
+  ],
+  "source_sha256": "d34db0dcd455ea0dd973e68494fa6fea67f25ce1cb69c6feb685e0efe50d63f9",
+  "completion_policy": "censored timings excluded; unfinished prefix/counts retained; short/full separated"
+}

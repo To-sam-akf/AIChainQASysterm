@@ -114,7 +114,18 @@ def atomic_write(path: Path, data: bytes) -> None:
         os.fsync(handle.fileno())
     if temporary.read_bytes() != data:
         raise WorkspaceError("write_verification_failed", "临时文件写入校验失败")
-    os.replace(temporary, path)
+    try:
+        os.replace(temporary, path)
+    except OSError as exc:
+        # Some wrappers/filesystems can report failure after replacement. A
+        # visible candidate is still not confirmation of directory durability.
+        try:
+            candidate_visible = path.read_bytes() == data
+        except OSError:
+            candidate_visible = False
+        if candidate_visible:
+            raise CommitUncertainError("replace 报错但候选已可见；请重新读取核对，不能确认目录持久性") from exc
+        raise
     try:
         sync_directory(path.parent)
     except OSError as exc:
@@ -156,6 +167,13 @@ class ResearchWorkspace:
         return digest
 
     def read(self, conversation_id: str, task_id: str, digest: str):
+        data = self._verified_bytes(conversation_id, task_id, digest)
+        try:
+            return decode_json(data)
+        except (ValueError, UnicodeError, RecursionError):
+            raise WorkspaceError("object_invalid_json", "成果文件 JSON 损坏") from None
+
+    def _verified_bytes(self, conversation_id: str, task_id: str, digest: str) -> bytes:
         path = self.object_path(conversation_id, task_id, digest)
         try:
             data = path.read_bytes()
@@ -165,12 +183,9 @@ class ResearchWorkspace:
             raise WorkspaceError("object_unreadable", "检查点引用的成果文件无法读取") from None
         if hashlib.sha256(data).hexdigest() != digest:
             raise WorkspaceError("object_hash_mismatch", "成果文件哈希不匹配")
-        try:
-            return decode_json(data)
-        except (ValueError, UnicodeError, RecursionError):
-            raise WorkspaceError("object_invalid_json", "成果文件 JSON 损坏") from None
+        return data
 
-    def verify(self, state) -> None:
+    def verify(self, state, *, parse_audits=True) -> None:
         # Even unavailable artifacts remain referenced bytes until explicit deletion.
         seen = set()
         for artifact in state.manifest.values():
@@ -178,7 +193,11 @@ class ResearchWorkspace:
                 self.read(state.conversation_id, state.task_id, artifact.original_object_hash)
                 seen.add(artifact.original_object_hash)
             if artifact.content_hash not in seen:
-                self.read(state.conversation_id, state.task_id, artifact.content_hash)
+                # Ordinary projections retain byte integrity checks, without
+                # decoding or resolving audit bodies. Writes/recovery and
+                # explicit reads retain full JSON validation.
+                reader = self._verified_bytes if not parse_audits and artifact.type == "note" and artifact.purpose == "coverage" else self.read
+                reader(state.conversation_id, state.task_id, artifact.content_hash)
                 seen.add(artifact.content_hash)
 
     def delete_conversation(self, conversation_id: str) -> None:

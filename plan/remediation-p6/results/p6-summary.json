@@ -1,0 +1,13 @@
+{
+  "rounds": 32,
+  "short_replays": 24,
+  "completed": 32,
+  "pairs": 12,
+  "all_persistence_complete": true,
+  "protection_limits": [
+    180,
+    422
+  ],
+  "scope": "8 fragments; no full-workload tail claim; replay overrides _invoke",
+  "protected_unchanged": true
+}

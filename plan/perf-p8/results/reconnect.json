@@ -1,0 +1,39 @@
+{
+  "source": "/tmp/aika-stream-perf-yUs0ZU/runs/p6-1796654032021458733/02-20-D-1/conversations",
+  "saved_new_chars": 1424,
+  "hash": "3056e04d1563a077051e13a6d179bf0f194a980a577d64f084e3dda9a14013b8",
+  "first_cursor": 1386,
+  "second_start": 1387,
+  "last_cursor": 1713,
+  "hash_equal": true,
+  "GET": {
+    "GET_bytes_unchanged": true,
+    "execution_attempts": [],
+    "guard": {}
+  },
+  "client": {
+    "rows": 330,
+    "last_cursor": 1713,
+    "sha256": "3056e04d1563a077051e13a6d179bf0f194a980a577d64f084e3dda9a14013b8",
+    "guard": {},
+    "allowed_local": [
+      [
+        "socket.getaddrinfo",
+        "47079"
+      ],
+      [
+        "socket.connect",
+        "('127.0.0.1', 47079)"
+      ],
+      [
+        "socket.getaddrinfo",
+        "47079"
+      ],
+      [
+        "socket.connect",
+        "('127.0.0.1', 47079)"
+      ]
+    ]
+  },
+  "scope": "saved D prefix, no active production; not complete original input delivery"
+}

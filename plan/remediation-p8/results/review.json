@@ -1,0 +1,44 @@
+{
+  "status": "no remaining blockers",
+  "p7_review": {
+    "reviewer": "strict_p7_review",
+    "source_sha256": "1e1d2d7481f17c0b2652cadb3da7bf8bf474a38738aaf89e23f7f1df290fd6ce",
+    "result": "no remaining blockers",
+    "tests": {
+      "passed": 48,
+      "elapsed_seconds": 5.02
+    },
+    "fixed_findings": [
+      "reentrant local_config overwrites progress",
+      "copied ContextVar crosses actual thread"
+    ]
+  },
+  "p8_review": {
+    "reviewer": "strict_p8_review",
+    "result": "no remaining blockers",
+    "runs": [
+      {
+        "passed": 51,
+        "seconds": 21.72
+      },
+      {
+        "passed": 7,
+        "deselected": 18,
+        "seconds": 1.63
+      }
+    ],
+    "overlap": true,
+    "source_pins": "p8-source-pins.json",
+    "fixed_findings": [
+      "typed storage failure converted to fallback",
+      "cancellation precedence",
+      "cached output loss of category",
+      "new wrapper bypass",
+      "executor tail counts",
+      "completed observation/task_status consistency"
+    ]
+  },
+  "final_followup": "Audited cancellation classification, final-exit guard and source-redaction baseline protection; no additional test process in final read-only followup",
+  "final_store_sha256": "e2e6f4fadb81dd650cb4c37fbd1b448f29e95d48aae4cf5bdf3a914e6217ce73",
+  "test_runs_overlap": true
+}

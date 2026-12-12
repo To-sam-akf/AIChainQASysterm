@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "/home/sanmu/AIQASYS/aika/research_runtime.py", line 260, in commit
+    return self.store.merge_research_transition(self.cid, self.tid, attempt_id=self.attempt_id,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sanmu/AIQASYS/aika/conversation_store.py", line 659, in merge_research_transition
+    return self.commit_research_transition(conversation_id, task_id,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sanmu/AIQASYS/aika/conversation_store.py", line 73, in wrapped
+    return method(self, conversation_id, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sanmu/AIQASYS/aika/conversation_store.py", line 591, in commit_research_transition
+    raise ConversationConflictError(f"研究增量提交无效: {exc}") from None
+aika.conversation_store.ConversationConflictError: 研究增量提交无效: 1 validation error for ResearchState
+  Value error, Partial outcome requires blocked items with explicit gaps [type=value_error, input_value={'schema_version': 3, 'ru..., 'resume_requests': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/sanmu/AIQASYS/plan/perf-p8/worker.py", line 89, in main
+    try:rt.publish(final)
+        ^^^^^^^^^^^^^^^^^
+  File "/home/sanmu/AIQASYS/aika/research_runtime.py", line 994, in publish
+    self.commit(ResearchUpdates(base_checkpoint_id=state.checkpoint_id,
+  File "/home/sanmu/AIQASYS/aika/research_runtime.py", line 267, in commit
+    raise ResearchPersistenceError("研究成果保存失败，已停止后续执行") from exc
+aika.research_runtime.ResearchPersistenceError: 研究成果保存失败，已停止后续执行
