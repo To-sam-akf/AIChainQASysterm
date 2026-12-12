@@ -107,6 +107,11 @@ def get_qa_engine_factory():
 def _cached_knowledge_graph() -> LocalKnowledgeGraph:
     from aika.qa_config import csv_data_dir
     from aika.qa_services import csv_identity, QAReadinessError
+    if os.getenv("QA_GRAPH_BACKEND", "csv").strip().casefold() == "neo4j":
+        try:
+            return LocalKnowledgeGraph.from_neo4j()
+        except Exception as exc:
+            raise QAReadinessError({"graph": f"Neo4j 图谱不可用：{exc}"}) from None
     data_dir = csv_data_dir(os.getenv("KG_DATA_DIR"))
     try:
         csv_identity(data_dir)

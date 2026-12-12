@@ -290,3 +290,8 @@ adapter→sink接受即转移所有权，不以随后提交是否返回决定是
 意外中断须核实真实进程身份，不能凭旧running或观察超时重启。本次保留全部旧20/s主块，5/s整块在新epoch重采，旧5/s不论结果一律补充，规则先冻结；中断无收尾样本单列，不捏造422秒截尾。原结果保留，派生元数据更正另存v2。
 
 P14的5/s D拖尾达到候选、完整消费仅1.77%改善，20/s C均截尾，不能宣称总体30%提速。D保持默认关闭，64字符/100ms及原250ms sink、来源核验/fsync不变。详见[P14报告](../../plan/remediation-p14/report.md)。
+
+
+## D-052：Store发布正文与终态绑定核验成果（2026-12-12）
+
+publication_contract_version=1 的完成提交复用同次审计校验解析出的最终成果对象，要求实际可见 answer 与 result.answer 均等于 final.answer。发布只接受与候选状态一致的 task 事件，拒绝混入额外正文或伪造 outcome。拒绝发生在会话写入前，合法complete/partial路径继续可用。独立反例与兼容回滚证据见[P15报告](../../plan/remediation-p15/report.md)。

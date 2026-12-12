@@ -811,9 +811,10 @@ class ConversationStore:
         try:
             patch = ResearchUpdates.model_validate(updates)
             candidate = merge_updates(current, patch)
+            final = None
             if not patch.source_invalidation:
                 from aika.research_audit_store import validate_audit_transition
-                validate_audit_transition(current, candidate, read=lambda key: self.workspace.read(
+                final = validate_audit_transition(current, candidate, read=lambda key: self.workspace.read(
                     conversation_id, task_id, candidate.manifest[key].content_hash))
         except (ValidationError, StateConflict, ValueError) as exc:
             raise ConversationConflictError(f"研究增量提交无效: {exc}") from None
@@ -830,11 +831,16 @@ class ConversationStore:
                         raise ConversationConflictError("证据 UID 与原文不一致")
                 except (TypeError, ValueError, AttributeError) as exc:
                     raise ConversationConflictError("证据 UID 或原文无效") from exc
+        publishes_verified_report = (candidate.status == "completed"
+                                     and candidate.effective_config.get("publication_contract_version") == 1)
         saved_events = turn.setdefault("events", [])
         generation = next((e.get('generation_id') for e in reversed(saved_events)
                            if e.get('type') == 'draft_replaced'), None)
         for raw in events:
             event = dict(raw)
+            if publishes_verified_report and (event.get("type") != "task"
+                    or event.get("outcome", candidate.outcome) != candidate.outcome):
+                raise ConversationConflictError("发布事件与已核验报告状态不一致")
             if event.get('type') == 'draft_replaced':
                 if {'answer', 'result'} & set(patch.turn):
                     raise ConversationConflictError('草稿替换不能同时覆盖正文或结果')
@@ -886,6 +892,11 @@ class ConversationStore:
                 turn["answer"] = turn.get("answer", "") + event["content"]
         turn.update(patch.turn, research=candidate.model_dump(mode="json"), status=candidate.status,
                     outcome=candidate.outcome)
+        if publishes_verified_report:
+            result = turn.get("result")
+            if (final is None or turn.get("answer") != final["answer"]
+                    or not isinstance(result, dict) or result.get("answer") != final["answer"]):
+                raise ConversationConflictError("待发布正文与已核验最终报告不一致")
         conversation["updated_at"] = now_iso()
         self._write(path, conversation, _loaded=loaded)
         return turn

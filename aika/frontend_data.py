@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import html
+import json
 import math
 import re
 from collections import Counter, defaultdict
@@ -11,7 +12,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from aika.extraction_schema import normalize_name
+from aika.extraction_schema import ENTITY_TYPES, normalize_name
 
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
@@ -149,6 +150,83 @@ class LocalKnowledgeGraph:
     @classmethod
     def from_dir(cls, data_dir: Path) -> "LocalKnowledgeGraph":
         return cls.from_csvs(data_dir / "entities.csv", data_dir / "relations.csv")
+    @classmethod
+    def from_neo4j(cls) -> "LocalKnowledgeGraph":
+        """Load the imported project graph through the read-only Neo4j client."""
+        from aika.neo4j_client import Neo4jReadClient
+
+        labels = list(ENTITY_TYPES)
+        client = Neo4jReadClient()
+        try:
+            node_rows = client.run_read_query(
+                "MATCH (n) WHERE any(label IN labels(n) WHERE label IN $labels) "
+                "RETURN labels(n) AS labels, properties(n) AS props",
+                {"labels": labels}, limit=10000,
+            )
+            relation_rows = client.run_read_query(
+                "MATCH (h)-[r]->(t) "
+                "WHERE any(label IN labels(h) WHERE label IN $labels) "
+                "AND any(label IN labels(t) WHERE label IN $labels) "
+                "RETURN labels(h) AS head_labels, h.name AS head_name, "
+                "h.normalized_name AS head_norm, type(r) AS relation, "
+                "labels(t) AS tail_labels, t.name AS tail_name, "
+                "t.normalized_name AS tail_norm, properties(r) AS props",
+                {"labels": labels}, limit=10000,
+            )
+        finally:
+            client.close()
+
+        entities: list[dict[str, str]] = []
+        for row in node_rows:
+            node_labels = row.get("labels") or []
+            label = next((value for value in node_labels if value in labels), "")
+            props = row.get("props") if isinstance(row.get("props"), dict) else {}
+            if not label:
+                continue
+            name = str(props.get("name") or props.get("normalized_name") or "")
+            normalized = str(props.get("normalized_name") or normalize_name(name, label))
+            if not name or not normalized:
+                continue
+            entities.append({
+                "entity_id": str(props.get("entity_id") or ""),
+                "type": label,
+                "name": name,
+                "normalized_name": normalized,
+                "properties": json.dumps({k: v for k, v in props.items() if k not in {
+                    "entity_id", "name", "normalized_name", "source_report_ids", "review_status"}},
+                    ensure_ascii=False),
+                "source_report_ids": json.dumps(props.get("source_report_ids") or [], ensure_ascii=False),
+                "review_status": str(props.get("review_status") or ""),
+                "is_core_company": "true" if props.get("is_core_company") is True else "false",
+            })
+
+        relations: list[dict[str, str]] = []
+        for row in relation_rows:
+            head_labels = row.get("head_labels") or []
+            tail_labels = row.get("tail_labels") or []
+            head_label = next((value for value in head_labels if value in labels), "")
+            tail_label = next((value for value in tail_labels if value in labels), "")
+            props = row.get("props") if isinstance(row.get("props"), dict) else {}
+            if not head_label or not tail_label:
+                continue
+            relations.append({
+                "relation_id": str(props.get("relation_id") or ""),
+                "head_type": head_label,
+                "head_name": str(row.get("head_name") or row.get("head_norm") or ""),
+                "relation": str(row.get("relation") or ""),
+                "tail_type": tail_label,
+                "tail_name": str(row.get("tail_name") or row.get("tail_norm") or ""),
+                "evidence": str(props.get("evidence") or ""),
+                "source_report_id": str(props.get("source_report_id") or ""),
+                "source_title": str(props.get("source_title") or ""),
+                "page": str(props.get("page") or ""),
+                "section": str(props.get("section") or ""),
+                "source_tier": str(props.get("source_tier") or ""),
+                "confidence": str(props.get("confidence") or ""),
+                "review_status": str(props.get("review_status") or ""),
+            })
+        return cls(entities, relations)
+
 
     def entity_counts(self) -> Counter:
         return Counter(row["type"] for row in self.entities)

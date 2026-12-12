@@ -7,7 +7,7 @@ from dataclasses import replace
 import pytest
 
 from aika.agents.roles import role_context
-from aika.conversation_store import ConversationStore
+from aika.conversation_store import ConversationConflictError, ConversationStore
 from aika.conversation_tasks import ConversationTaskRuntime
 from aika.qa_engine import QAEngine
 from aika.rag_index import RagHit
@@ -107,6 +107,41 @@ def test_completed_partial_is_idempotent_and_never_calls_a_model(sample):
     assert result == before["result"]
     assert store.task(cid, "research") == before
     assert runtime.state().budget == state.budget
+
+
+def test_store_publication_binds_visible_answer_to_verified_artifact(tmp_path, monkeypatch):
+    with offline_scope(tmp_path):
+        store, cid, engine, runtime = setup(tmp_path / "sessions")
+        try:
+            run_until(store, cid, engine, runtime, "verify_answer")
+            saved = runtime.state()
+            graph = read_graph_checkpoint(store, saved)
+            conversation_path = store._new_path(cid)
+            before = conversation_path.read_bytes()
+            original = store.commit_research_transition
+
+            def alter_publication(*args, updates, events, **kwargs):
+                substituted = copy.deepcopy(updates.turn)
+                substituted["answer"] = substituted["result"]["answer"] = "未核验的正文"
+                missing = copy.deepcopy(updates.turn)
+                del missing["result"]["answer"]
+                for turn in (substituted, missing):
+                    with pytest.raises(ConversationConflictError, match="待发布正文与已核验最终报告不一致"):
+                        original(*args, updates=updates.model_copy(update={"turn": turn}), events=events, **kwargs)
+                assert updates.research["outcome"] == "partial"
+                for event in ({**events[0], "outcome": "complete"},
+                              {"type": "answer_delta", "content": "未核验的片段"}):
+                    with pytest.raises(ConversationConflictError, match="发布事件与已核验报告状态不一致"):
+                        original(*args, updates=updates, events=[event], **kwargs)
+                assert conversation_path.read_bytes() == before
+                assert runtime.state() == saved
+                return original(*args, updates=updates, events=events, **kwargs)
+
+            monkeypatch.setattr(store, "commit_research_transition", alter_publication)
+            assert runtime.publish(graph["result"])["answer"] == graph["result"]["answer"]
+            assert runtime.state().status == "completed"
+        finally:
+            engine.close()
 
 
 def test_only_qualified_visible_context_observations_contribute_to_publication(sample):

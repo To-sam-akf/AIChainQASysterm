@@ -1,0 +1,43 @@
+{
+  "mode": "Strict",
+  "directed": {
+    "passed": 467,
+    "elapsed_s": 216.95,
+    "log": "/home/sanmu/.codex/experiments/aika-p15-AmG8AA19/directed-final-v3.log"
+  },
+  "tcp": {
+    "passed": 11,
+    "elapsed_s": 83.25,
+    "log": "/home/sanmu/.codex/experiments/aika-p15-AmG8AA19/http-final.log"
+  },
+  "publication_audit_selection": {
+    "passed": 92,
+    "elapsed_s": 45.63
+  },
+  "default_check": {
+    "exit": 2,
+    "reason": "six existing data CSV trailing whitespace; pytest not reached"
+  },
+  "frontend": "lint/build passed; large chunk warning retained",
+  "initial_failures": {
+    "directed": [
+      435,
+      3
+    ],
+    "publication_intermediate": [
+      7,
+      14
+    ],
+    "rollback_tool_attempts": 2
+  },
+  "independent_review": "no remaining blocker in pinned scope",
+  "rollback": true,
+  "browser_final": {
+    "passed": 12,
+    "elapsed_s": 31.34
+  },
+  "legacy_schema_projections": [
+    1,
+    2
+  ]
+}

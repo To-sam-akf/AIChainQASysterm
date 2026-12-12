@@ -213,7 +213,7 @@ def query_selection_audits(store, cid, tid, *, stage=None, cell_key=None, source
 
 
 def validate_audit_transition(current, candidate, *, read):
-    """Local structural gate at checkpoint/publication boundaries, without I/O services."""
+    """Validate the local audit chain and return the final object at publication."""
     if current.effective_config.get("selection_audit_version") != 1 or candidate.checkpoint_id == current.checkpoint_id:
         return
     stage = candidate.last_completed_node
@@ -252,6 +252,7 @@ def validate_audit_transition(current, candidate, *, read):
             raise ValueError("Stage checkpoint mixes generations")
     if final is not None:
         validate_final_audits(final, candidate, read=read, refs=refs)
+    return final
 
 
 def validate_final_audits(final, state, *, read, refs):

@@ -1,0 +1,7 @@
+{
+  "evidence_spans.csv": "cc0e31d775d26aefb5739589182dbcc7e08bd9e50fdca6edb5cd0b1ac0a80fd4",
+  "claims.csv": "95f4630883c937320a6fad5a987ce952c3bbf5c337285d474c03bdb6d65469bb",
+  "entities.csv": "8b3cab271857f909ee7943ad8547031fc37f19d5c4f05b72f20306fbba124c6b",
+  "relations.csv": "efca87e520e53bd2f97ceb5634fe3057bc76bb5c9415d0d2d284d7fc6e68cd96",
+  "segment_dossiers.jsonl": "f9477592a5102d4438ddffbbbaf42bb47c39ddc5c365c39a39c1136f3a211686"
+}

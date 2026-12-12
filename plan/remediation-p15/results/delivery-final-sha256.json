@@ -1,0 +1,22 @@
+{
+  "rollback.py": "0ea3bc4d9891d625b5fb60a496bc6d82f091793c04996ecae761cad3b203c3fc",
+  "legacy_formats.py": "45ab697a7af555e4ae407f6d605e529d7c2b1cecc304e7944fc7b958c274cb24",
+  "report.md": "3eaa6388cd5d7db1fee2ed667d7586be231dc2909ba910475b5d1a9f4f1f0a92",
+  "results/validation.json": "1f2ffde0802a4a72cd9a36c5cba46b41e78b89205a13daefdfa9eacae36fe94d",
+  "results/review-outcome-fixed.json": "469aeb91cda7b644de971b0d2fcccd309531c491e105da7a3afe23e858d1158c",
+  "results/review-publication-outcome-final-v2.json": "469aeb91cda7b644de971b0d2fcccd309531c491e105da7a3afe23e858d1158c",
+  "results/independent-review.md": "a11b7f10e8d100ea985e41693f1d81e9dd491655a835468e419ff4b9d8410a1a",
+  "results/legacy-formats.json": "06cfd480189f50e517b38f1e2d82d50ccdb9ec663bf578123844eda2d5ac7e3b",
+  "results/sha256.json": "6f40be6b412b12518b049ff3e733201d7b5bd753be5c640d39b2fa3c09b731ef",
+  "results/independent-review-v3.md": "6b1dd016ffc384c160bfe045a27ed230089337c62b4cc4fcde23a44f45d90215",
+  "results/final-sha256.json": "7c96fcf00b0700f9552958453d4a788c56ecea2a114535f939d992a5eaef2a86",
+  "results/review-before.json": "67035f266ea637bdd8e6d0d23babacf844bcec91932c27cea95950032c8bcfd8",
+  "results/review-publication-delta-final-v2.json": "469aeb91cda7b644de971b0d2fcccd309531c491e105da7a3afe23e858d1158c",
+  "results/review-body-fixed.json": "469aeb91cda7b644de971b0d2fcccd309531c491e105da7a3afe23e858d1158c",
+  "results/review-delta-fixed.json": "469aeb91cda7b644de971b0d2fcccd309531c491e105da7a3afe23e858d1158c",
+  "results/rollback.json": "e9ff476c7cf5af982ebee03f5d5f4437e29c97e7e5ea12e04ac56d90789e6bab",
+  "results/review-valid-publication-final-v2.log": "791bf979183d4a6a19b5c347f6fa39beff4548b4cdbc5caa693c7f31b4933717",
+  "results/review-publication-body-final-v2.json": "469aeb91cda7b644de971b0d2fcccd309531c491e105da7a3afe23e858d1158c",
+  "results/review-boundaries.log": "2c9dd816a5dafdf94b08058f36a8d008ed0e897540317776e4ef5f42b3d1ac1a",
+  "results/review-source-pins.txt": "57ffd61b11500144b2fcc1d1d10a433130e1df76d141b11383f6af13976bc9e6"
+}
