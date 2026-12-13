@@ -206,7 +206,7 @@ Web 每轮展示计划摘要、状态与继续入口；详情侧栏“投研”�
 
 `QA_RESEARCH_RESUME_ENABLED` 默认 false，独立于任务状态和配置指纹；只控制新恢复执行，环境配置经受控重启生效。公开 recovery 和 snapshot.can_resume 反映当前准入，关闭时提供 resume_disabled，原失败/不兼容原因保留；已受理请求和 completed 按原幂等规则返回。拒绝恢复不新增 attempt 或研究失败，错误响应不执行在线来源检查。普通读取、导出和 GET 事件重放保留原来源安全约束。
 
-`CONVERSATION_DATA_DIR` 默认 data/conversations；回退前完整备份会话目录到新路径并核对哈希。新格式只由兼容版本读取/执行，旧执行器使用独立目录，禁止旧备份覆盖新增用户数据。当前离线机制已验证，真实集成待验收；配置、工具和操作见 [P12 交接](../plan/p0/p12真实验收与回滚交接.md)。
+`CONVERSATION_DATA_DIR` 默认 data/conversations；回退前完整备份会话目录到新路径并核对哈希。新格式只由兼容版本读取/执行，旧执行器使用独立目录，禁止旧备份覆盖新增用户数据。当前离线机制已验证，真实集成待验收；配置、工具和操作见 [P12 交接](../plan/archive/p0/p12真实验收与回滚交接.md)。
 
 
 ## P11/P12 提交通知与恢复承诺（2026-12-11）
@@ -223,7 +223,7 @@ Web 每轮展示计划摘要、状态与继续入口；详情侧栏“投研”�
 
 `TaskEventSink.report_tail()` 与 Store 的 `stream_tail_observation()` 是进程内只读诊断，并输出无正文的 `stream_tail` 数量日志：分别记录接受量、sink 待提交量、成功提交时观察到的 seq/正文长度、拒绝量，以及按 generation 观察到的模型流量和未接受字符差值。各层片段口径不同，不能相加当原始 token 数；未观察的上游尾部明确为 unknown。数据按锁内深复制保存，`durable=false` 表明诊断不是持久接收凭据。SIGKILL 后只保证磁盘已提交前缀，内存数量不会凭空恢复；隔离测试可在杀进程前外部记录已知缓冲，下次启动仍把其余量标为未知。若要求每个后端收到的原始片段都可恢复，须另立 Strict 持久追加日志设计。
 
-配置、独立审查、恢复与验证范围见 [P11/P12 实施报告](../plan/remediation-p11-p12/report.md)。schema v3 / runner v2 / codec v1、既有 HTTP 路由与状态枚举保持。回退仅使用独立数据目录，不能用旧备份覆盖新增成果；本轮无真实模型、embedding、数据库或部署验收。
+配置、独立审查、恢复与验证范围见 [P11/P12 实施报告](../plan/archive/remediation-p11-p12/report.md)。schema v3 / runner v2 / codec v1、既有 HTTP 路由与状态枚举保持。回退仅使用独立数据目录，不能用旧备份覆盖新增成果；本轮无真实模型、embedding、数据库或部署验收。
 
 
 ## P13 独立小片段合并（2026-12-11）
@@ -232,4 +232,4 @@ Web 每轮展示计划摘要、状态与继续入口；详情侧栏“投研”�
 
 片段先绑定生产上下文中的 attempt/generation，发射仍执行原 sink、Store 与来源/对象检查。旧片段不能改标为新 generation；正常阶段完成、发布及非正文事件先刷 adapter，再刷原 sink。任何发射/提交失败继续按原优先级锁存，unknown 不重试。sink 接受后即转交缓冲所有权，即使随后的自动提交因关闭取消，也不重复发送同一批正文。关闭冻结新片段后，原固定期限 flusher 可刷两层已接受有效尾部；定时线程真实退出后才释放任务资源。异常尾部按 raw adapter 与 merged sink 分层记录数量，不加总为持久进度，不新增追加日志。
 
-格式仍为 schema v3 / runner v2 / codec v1，事件先保存后公开；切换开关不抹掉已提交事件或改变恢复检查点。实验配置单独冻结，不改变研究语义指纹。当前验收进度与性能结论见 [P13 记录](../plan/remediation-p13/report.md)；实际模型、数据库和生产启用另行验收。
+格式仍为 schema v3 / runner v2 / codec v1，事件先保存后公开；切换开关不抹掉已提交事件或改变恢复检查点。实验配置单独冻结，不改变研究语义指纹。当前验收进度与性能结论见 [P13 记录](../plan/archive/remediation-p13/report.md)；实际模型、数据库和生产启用另行验收。
