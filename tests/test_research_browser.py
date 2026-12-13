@@ -413,7 +413,7 @@ def test_research_switch_default_request_history_and_refresh(page):
         body = json.loads(route.request.post_data)
         submitted.append(body)
         turn = {**copy.deepcopy(conversation["turns"][0]), "task_id": "ordinary", "question": body["question"],
-                "research_enabled": body["research_enabled"], "status": "completed", "answer": "本轮未执行研究"}
+                "research_enabled": body["research_enabled"], "status": "completed", "answer": "你好，我是 AIKA 的 AI 助手。"}
         turn.pop("research_snapshot", None)
         conversation["turns"].append(turn)
         route.fulfill(content_type="text/event-stream", body="event: final\ndata: " + json.dumps({"conversation": conversation, "turn": turn}) + "\n\n")
@@ -423,8 +423,11 @@ def test_research_switch_default_request_history_and_refresh(page):
     assert switch.get_attribute("aria-pressed") == "false"
     page.locator("textarea").fill("你好")
     page.get_by_role("button", name="发送问题", exact=True).click()
-    page.locator(".turn").last.get_by_text("普通会话 · 未执行研究", exact=True).wait_for()
+    page.locator(".turn").last.get_by_text("普通对话 · 未检索/核验", exact=True).wait_for()
     assert submitted[0]["research_enabled"] is False
+    assert page.locator(".turn").last.locator(".role-workspace").count() == 0
+    assert page.locator(".turn").last.get_by_text("查看证据与诊断", exact=True).count() == 0
+    assert page.locator(".turn").last.get_by_text("你好，我是 AIKA 的 AI 助手。", exact=True).count() == 1
     assert page.locator(".turn").last.locator(".research-summary").count() == 0
     switch.click()
     page.reload(wait_until="networkidle")
@@ -452,3 +455,38 @@ def test_research_switch_during_submission_freezes_inflight_request(page):
     turn = {**conversation["turns"][0], "research_enabled": True, "status": "completed", "question": "测试研究"}
     pending[0][0].fulfill(content_type="text/event-stream", body="event: final\ndata: " + json.dumps({"conversation": {**conversation, "turns": [turn]}, "turn": turn}) + "\n\n")
     page.get_by_role("button", name="发送问题", exact=True).wait_for()
+
+
+def test_ordinary_error_retry_keeps_mode_when_switch_is_on(page):
+    conversation = payload()
+    submitted = []
+    def special(route, path):
+        if not path.endswith("messages/stream"):
+            return False
+        body = json.loads(route.request.post_data)
+        submitted.append(body)
+        failed = len(submitted) == 1
+        turn = {**copy.deepcopy(conversation["turns"][0]), "task_id": "ordinary-" + str(len(submitted)),
+                "question": body["question"], "research_enabled": body["research_enabled"],
+                "status": "failed" if failed else "completed", "answer": "" if failed else "我是 AIKA 的 AI 助手。",
+                "error": "普通模型响应超时，请稍后重试。" if failed else ""}
+        turn.pop("research_snapshot", None)
+        conversation["turns"].append(turn)
+        conversation["unfinished_tasks"] = [{"task_id": turn["task_id"], "research_enabled": False,
+            "status": "failed", "reason_code": "model_timeout", "public_message": turn["error"]}] if failed else []
+        route.fulfill(content_type="text/event-stream", body="event: final\ndata: " + json.dumps({"conversation": conversation, "turn": turn}) + "\n\n")
+        return True
+    mock_api(page, conversation, special)
+    page.locator("textarea").fill("Who are you?")
+    page.get_by_role("button", name="发送问题", exact=True).click()
+    page.locator(".turn").last.get_by_role("alert").filter(has_text="普通模型响应超时").wait_for()
+    assert page.locator(".turn").last.get_by_text("回答失败", exact=True).count() == 1
+    page.locator(".history-open small").filter(has_text="回答失败：普通模型响应超时").wait_for()
+    assert page.locator(".history-open small").filter(has_text="研究失败").count() == 0
+    assert page.locator(".turn").last.get_by_text("查看证据与诊断", exact=True).count() == 0
+    page.get_by_role("button", name="研究流程：关", exact=True).click()
+    page.locator(".turn").last.get_by_role("button", name="重新提问", exact=True).click()
+    page.locator(".turn").last.get_by_text("我是 AIKA 的 AI 助手。", exact=True).wait_for()
+    assert [request["research_enabled"] for request in submitted] == [False, False]
+    assert submitted[0]["request_id"] != submitted[1]["request_id"]
+    assert page.get_by_role("button", name="研究流程：开", exact=True).get_attribute("aria-pressed") == "true"

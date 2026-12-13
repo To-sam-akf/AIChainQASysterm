@@ -8,7 +8,7 @@ export interface ConversationSummary {
   turn_count: number;
   preview: string;
   pinned: boolean;
-  unfinished_tasks?: { task_id: string; status: TaskStatus; reason_code: string; public_message: string }[];
+  unfinished_tasks?: { research_enabled?: boolean; task_id: string; status: TaskStatus; reason_code: string; public_message: string }[];
 }
 
 export interface Conversation {

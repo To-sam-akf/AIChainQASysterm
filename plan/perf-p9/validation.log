@@ -1,0 +1,22 @@
+P9 validation
+Mode: Explore
+PASS: 45 original cases; frozen thresholds; six censored comparisons; raw trace and P1-P8 evidence hashes checked
+test_C_requires_both_absolute_and_relative (test_thresholds.Thresholds.test_C_requires_both_absolute_and_relative) ... ok
+test_D_requires_correctness_and_both_thresholds (test_thresholds.Thresholds.test_D_requires_correctness_and_both_thresholds) ... ok
+test_censoring_does_not_create_complete_median (test_thresholds.Thresholds.test_censoring_does_not_create_complete_median) ... ok
+test_overlap_flags_need_for_more_repeats (test_thresholds.Thresholds.test_overlap_flags_need_for_more_repeats) ... ok
+test_tail_boundaries_are_strict (test_thresholds.Thresholds.test_tail_boundaries_are_strict) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+
+45 source cases / 36 formal; 6 comparisons right-censored and not evaluable.
+Raw trace paths present: 45/45. Metric-level gaps retained in report.
+Syntax, whitespace and report links: passed.
+Frozen config unchanged: 467a11a7ac744e7aa1b2a8d98c64de559ce9d92550bdbf7f0ec07bcb892ac5e2
+init.sh check: exit 2, pre-existing data whitespace before pytest; no tests run by check.
+Full check log: /tmp/aika-p9-check.log
+Check raw SHA256: 5fe9a3bac479cb143858a0b53b3cf04b856616abc33711695047d7c155f34fce
+No new end-to-end/model/embedding/database/external calls; P1/P7/P8 pins checked.

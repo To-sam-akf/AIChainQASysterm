@@ -325,20 +325,7 @@ class ConversationTaskRuntime:
         if request.get("research_enabled") is False:
             if request.get("source_task_id") or request.get("artifact_ids"):
                 raise ValueError("请打开研究流程后引用成果")
-            from aika.session_memory import ordinary_answer, build_session_memory
-            conversation = store.get(conversation_id)
-            memory = build_session_memory(conversation, (conversation.get("turns") or [{}])[-1].get("session_memory"))
-            answer = ordinary_answer(question, memory)
-            turn = {"created_at": now_iso(), "task_id": uuid.uuid4().hex,
-                    "request_id": request.get("request_id") or uuid.uuid4().hex,
-                    "request_signature": signature, "question": question, "answer": answer,
-                    "research_enabled": False, "status": "completed", "lead_role_id": lead,
-                    "thinking_enabled": request["thinking_enabled"], "reasoning_effort": request["reasoning_effort"],
-                    "events": [], "result": {**empty_result(question, answer), "answer_type": "conversation",
-                        "diagnostics": {"ordinary_answered": not answer.startswith("本轮未执行研究")}},
-                    "session_memory": memory}
-            turn["session_memory"] = build_session_memory({**conversation, "turns": [*conversation["turns"], turn]}, memory)
-            return store.begin_task(conversation_id, turn)[0]
+            return self._submit_ordinary(store, conversation_id, question, lead, request, signature)
         from aika import api_knowledge
         if lead != "librarian" and not api_knowledge.is_knowledge_command(question) and hasattr(engine, "require_ready"):
             engine.require_ready()
@@ -409,6 +396,99 @@ class ConversationTaskRuntime:
                             store._diagnose(store._path_for_id(conversation_id), "recovery_write_failed", "线程失败状态保存失败，请检查存储", turn["task_id"])
                     raise RecoveryServiceError(payload) from None
         return turn
+
+    def _submit_ordinary(self, store, cid, question, lead, request, signature):
+        turn = {"created_at": now_iso(), "task_id": uuid.uuid4().hex,
+                "request_id": request.get("request_id") or uuid.uuid4().hex,
+                "request_signature": signature, "question": question, "answer": "",
+                "research_enabled": False, "status": "pending", "lead_role_id": lead,
+                "thinking_enabled": request.get("thinking_enabled", False),
+                "reasoning_effort": request.get("reasoning_effort", ""), "events": [],
+                "result": {**empty_result(question), "answer_type": "conversation"}}
+        with self._lock:
+            if self._closed:
+                raise ConversationConflictError("服务正在关闭，请稍后重试")
+            turn, created = store.begin_task(cid, turn)
+            if created:
+                key = (str(store.directory.resolve()), cid, turn["task_id"])
+                try:
+                    self._start_worker(key, store, self._execute_ordinary, (store, cid, turn))
+                except Exception:
+                    store.fail_task(cid, turn["task_id"], "普通对话启动失败，请重试。")
+        return turn
+
+    def _execute_ordinary(self, store, cid, turn):
+        from aika import ordinary_chat
+        from aika.task_lifecycle import require_execution_active, current_lifecycle
+        observations, diagnostics = [], {}
+        tid = turn["task_id"]
+        def observe(row):
+            # Only retain usage/transport metadata, never prompts or secrets.
+            observations.append({"http_status": row.get("http_status"), "usage": ordinary_chat.usage_metadata(row.get("usage")),
+                "timeout": "timed out" in str(row.get("error", "")).lower()
+                    or "timeout" in str(row.get("error", "")).lower()})
+            import logging
+            logging.getLogger(__name__).info("ordinary_model_request", extra={
+                "conversation_id": cid, "task_id": tid, "physical_requests": len(observations),
+                "http_status": row.get("http_status"), "usage": ordinary_chat.usage_metadata(row.get("usage")),
+                "elapsed_ms": row.get("elapsed_ms")})
+        def result(answer="", **extra):
+            return {**empty_result(turn["question"], answer), "answer_type": "conversation",
+                    "diagnostics": {**diagnostics, "llm_calls": len(observations),
+                        "llm_requests": observations, "request_in_flight": False,
+                        "usage_status": "known" if diagnostics.get("usage") else "unknown", **extra}}
+        try:
+            require_execution_active()
+            if store.update_task(cid, tid, status="running", event={"type": "task", "status": "running"})["status"] != "running":
+                return
+            store.update_task(cid, tid, event={"type": "progress", "stage": "ordinary_model", "message": "普通模型正在生成回答"})
+            client = ordinary_chat.create_client(observe)
+            conversation = store.get(cid)
+            conversation["turns"] = [t for t in conversation["turns"] if t.get("task_id") != tid]
+            messages, diagnostics = ordinary_chat.build_messages(conversation, turn["question"], client)
+            require_execution_active()
+            store.update_task(cid, tid, result=result(llm_calls=None, usage_status="unknown", request_in_flight=True))
+            response = client.chat_messages(messages=messages, thinking_enabled=turn["thinking_enabled"],
+                reasoning_effort=turn["reasoning_effort"] or None)
+            require_execution_active()
+            diagnostics.update(model=response.model, usage=ordinary_chat.usage_metadata(response.usage), finish_reason=response.finish_reason)
+            if response.finish_reason != "stop":
+                store.update_task(cid, tid, answer=response.content, result=result(response.content))
+                code = "output_truncated" if response.finish_reason == "length" else "incomplete_response"
+                raise ordinary_chat.OrdinaryChatError(code, "普通模型回答未完成" +
+                    ("（达到输出上限）" if code == "output_truncated" else "（未收到正常结束状态）") + "，请缩小问题后重试。")
+            if not response.content.strip():
+                raise ordinary_chat.OrdinaryChatError("empty_response", "普通模型返回了空回答，请稍后重试。")
+            # Non-streaming provider call; SSE only replays committed events.
+            store.update_task(cid, tid, event={"type": "answer_delta", "content": response.content})
+            store.update_task(cid, tid, status="completed", result=result(response.content, ordinary_answered=True),
+                              event={"type": "task", "status": "completed"})
+        except Exception as exc:
+            scope = current_lifecycle.get()
+            if scope and scope.stopping.is_set():
+                return  # shutdown/cancel owns the terminal commit
+            code, message = ordinary_chat.failure(observations, exc)
+            try:
+                saved = store.task(cid, tid)
+                store.update_task(cid, tid, status="failed", error=message,
+                    result=result(saved.get("answer", ""), reason_code=code),
+                    event={"type": "error", "message": message, "reason_code": code,
+                           "safe_next_action": "核对配置后重新提交；原请求 ID 只重放已有结果"})
+            except (ValueError, OSError, KeyError):
+                store.execution_disabled.add(cid)
+                store._diagnose(store._new_path(cid), "ordinary_write_failed", "普通对话保存失败，请检查本地存储", tid)
+
+    def cancel_ordinary(self, store, cid, tid):
+        key = (str(store.directory.resolve()), cid, tid)
+        with self._lock:
+            turn = store.task(cid, tid)
+            if turn.get("research_enabled") is not False:
+                raise ValueError("此接口仅用于取消普通对话")
+            scope = self._scopes.get(key)
+            if scope:
+                scope.stop()
+            store.interrupt_task(cid, tid, "用户取消普通对话")
+        return store.task(cid, tid)
 
     def _execute(self, store, conversation_id, turn, engine, knowledge_handler, redact, key, research=None):
         from aika.task_lifecycle import require_execution_active

@@ -1,0 +1,17 @@
+fixed session_read
+fixed session_decode
+fixed state_model_validate
+fixed workspace_verify
+fixed atomic_write
+Traceback (most recent call last):
+  File "/home/sanmu/AIQASYS/plan/perf-p7/probe.py", line 187, in <module>
+    main(args.root, args.out)
+  File "/home/sanmu/AIQASYS/plan/perf-p7/probe.py", line 134, in main
+    ws.object_path(cid, tid, digest).write_bytes(obj)
+  File "/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/pathlib.py", line 1067, in write_bytes
+    with self.open(mode='wb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/home/sanmu/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/tmp/aika-p7-20261208-a/synthetic/workspaces/20261206_214823_2e0570e8/15f90aad211b4fb4a992420609b66e4f/objects/430611f255454157873f9901b6936d584688da3a36f32d1966fdcfd29a07a369.json'

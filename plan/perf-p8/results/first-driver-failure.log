@@ -1,0 +1,9 @@
+/tmp/aika-p8-1796696083296835608
+Traceback (most recent call last):
+  File "/home/sanmu/AIQASYS/plan/perf-p8/run.py", line 74, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/sanmu/AIQASYS/plan/perf-p8/run.py", line 62, in main
+    publish=out/'publish';publish.mkdir();proc,log=spawn('publish',publish);proc.wait(timeout=60);log.close();assert proc.returncode==0
+                                                                                                                     ^^^^^^^^^^^^^^^^^^
+AssertionError

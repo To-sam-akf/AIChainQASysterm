@@ -3,6 +3,7 @@ import { Bot, CheckCircle2, ChevronRight, CircleSlash, Download, FileText, Loade
 import { ResearchSummary, researchStatusLabels } from "../ResearchWorkspace";
 import { RoleWorkspace } from "../RoleWorkspace";
 import type { ArtifactSelection, Conversation, ConversationTurn, DetailTab, FeedbackCreateRequest, ResearchRole } from "../types";
+import { cancelOrdinaryTask } from "../api";
 import { renderAnswerMarkdown } from "./markdown";
 
 function ChatView(props: {
@@ -24,7 +25,7 @@ function ChatView(props: {
   reasoningEffort: string;
   reasoningEfforts: string[];
   onInput: (value: string) => void;
-  onSubmit: (question?: string) => void;
+  onSubmit: (question?: string, researchOverride?: boolean) => void;
   onThinkingChange: (value: boolean) => void;
   onReasoningChange: (value: string) => void;
   onOpenDetails: (turn: ConversationTurn, citation?: string, tab?: DetailTab) => void;
@@ -88,7 +89,7 @@ function ChatView(props: {
                 index={index}
                 turn={turn}
                 roles={props.roles}
-                onRetry={props.onSubmit}
+                onRetry={(question) => props.onSubmit(question, turn.research_enabled === false ? false : undefined)}
                 onContinue={() => props.onContinue(turn)}
                 resumeBusy={props.resuming[turn.task_id || ""]}
                 resumeConflict={Boolean(props.conversation?.turns.some(other => other.task_id !== turn.task_id && ["pending", "running"].includes(other.status || "")))}
@@ -103,7 +104,7 @@ function ChatView(props: {
                 index={props.conversation?.turns.length ?? 0}
                 turn={props.streamingTurn}
                 roles={props.roles}
-                onRetry={props.onSubmit}
+                onRetry={(question) => props.onSubmit(question, props.streamingTurn?.research_enabled === false ? false : undefined)}
                 isStreaming
                 progressItems={props.streamingProgress}
                 conversationId={props.conversation?.id ?? ""}
@@ -157,7 +158,7 @@ function Composer(props: {
   placeholder: string;
   compact?: boolean;
   onChange: (value: string) => void;
-  onSubmit: (question?: string) => void;
+  onSubmit: (question?: string, researchOverride?: boolean) => void;
   onThinkingChange: (value: boolean) => void;
   onReasoningChange: (value: string) => void;
 }) {
@@ -268,6 +269,7 @@ function MessagePair(props: {
   onOpenDetails: (turn: ConversationTurn, citation?: string, tab?: DetailTab) => void;
   onFeedback: (payload: FeedbackCreateRequest) => Promise<void>;
 }) {
+  const [cancelError, setCancelError] = useState("");
   return (
     <article className="turn">
       <div className="message user-message" aria-label="用户问题">
@@ -285,9 +287,9 @@ function MessagePair(props: {
         <div className="bubble answer">
           <div className="answer-meta">
             <span>第 {props.index + 1} 轮</span>
-            <span>{props.turn.research_enabled === false ? "普通会话 · 未执行研究" : "研究流程：开"}</span>
+            <span>{props.turn.research_enabled === false ? "普通对话 · 未检索/核验" : "研究流程：开"}</span>
             <span>{props.turn.thinking_enabled ? `思考 ${props.turn.reasoning_effort}` : "快速回答"}</span>
-            {props.isStreaming ? <span>{props.turn.research_enabled === false ? "正在回复" : "草稿，待核查"}</span> : <span>{props.turn.status && props.turn.status !== "completed" ? `${researchStatusLabels[props.turn.status]}，以下为未完成内容` : props.turn.outcome === "partial" ? "部分研究报告，存在覆盖缺口" : "最终回答"}</span>}
+            {props.isStreaming ? <span>{props.turn.research_enabled === false ? "正在回复" : "草稿，待核查"}</span> : <span>{props.turn.research_enabled === false ? (props.turn.status === "completed" ? "回答完成" : props.turn.status === "interrupted" ? "回答已中断" : "回答失败") : props.turn.status && props.turn.status !== "completed" ? `${researchStatusLabels[props.turn.status]}，以下为未完成内容` : props.turn.outcome === "partial" ? "部分研究报告，存在覆盖缺口" : "最终回答"}</span>}
           </div>
           {props.turn.thinking_enabled && Boolean(props.progressItems?.length) && (
             <ThoughtProgress items={props.progressItems ?? []} />
@@ -304,10 +306,18 @@ function MessagePair(props: {
                 <span>正在生成答案</span>
               </div>
             ) : (
-              <div className="stream-placeholder">本轮未生成答案，请重试；可在证据与诊断中查看详情。</div>
+              <div className="stream-placeholder">{props.turn.research_enabled === false ? "本轮未生成答案，请查看错误后重试。" : "本轮未生成答案，请重试；可在证据与诊断中查看详情。"}</div>
             )}
           </div>
-          {!props.isStreaming && (
+          {props.turn.research_enabled === false && props.turn.error && <p role="alert">{props.turn.error}</p>}
+          {props.isStreaming && props.turn.research_enabled === false && props.turn.task_id && (
+            <button type="button" onClick={() => { void cancelOrdinaryTask(props.conversationId, props.turn.task_id!).catch(() => setCancelError("取消失败，请稍后重试。")); }}>取消回答</button>
+          )}
+          {cancelError && <p role="alert">{cancelError}</p>}
+          {!props.isStreaming && props.turn.research_enabled === false && props.turn.status !== "completed" && (
+            <button type="button" onClick={() => props.onRetry(props.turn.question)}>重新提问</button>
+          )}
+          {!props.isStreaming && props.turn.research_enabled !== false && (
             <>
               <div className="answer-action-row">
                 <button className="details-button" type="button" onClick={() => props.onOpenDetails(props.turn)}>

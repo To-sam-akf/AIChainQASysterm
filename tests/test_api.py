@@ -363,6 +363,7 @@ def test_api_route_table_and_domain_modules_are_stable():
         ("GET", "/api/conversations/{conversation_id}/tasks/{task_id}/research"),
         ("GET", "/api/conversations/{conversation_id}/tasks/{task_id}/artifacts/{artifact_id}"),
         ("POST", "/api/conversations/{conversation_id}/tasks/{task_id}/resume"),
+        ("POST", "/api/conversations/{conversation_id}/tasks/{task_id}/cancel"),
         ("GET", "/api/conversations/{conversation_id}/export"),
         ("GET", "/api/knowledge/documents"),
         ("POST", "/api/knowledge/documents"),
@@ -382,7 +383,7 @@ def test_api_route_table_and_domain_modules_are_stable():
         if getattr(route, "path", "").startswith("/api")
         for method in getattr(route, "methods", set()) or set()
     ]
-    assert len(pairs) == len(expected) == 35
+    assert len(pairs) == len(expected) == 36
     assert set(pairs) == expected
     assert api.api_status.__module__ == "aika.api_routes.system"
     assert api.append_message.__module__ == "aika.api_routes.conversations"

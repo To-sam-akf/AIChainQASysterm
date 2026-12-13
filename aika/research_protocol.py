@@ -205,6 +205,8 @@ def snapshot(turn, conversation_id):
 
 
 def _turn_policy(source, visible, *, source_checks=True):
+    if source.get("research_enabled") is False:
+        return visible, {}, {}, False, False, False
     hidden = bool(visible.get("source_redacted"))
     raw = source.get("research") if isinstance(source.get("research"), dict) else {}
     try:
@@ -243,6 +245,9 @@ def public_increment(store, conversation, task_id, after_seq):
     """Check all sources, but publicly project only the newly committed events."""
     from aika import api_projection
     source = next(turn for turn in conversation['turns'] if turn.get('task_id') == task_id)
+    if source.get("research_enabled") is False:
+        return [public_event(event, research=False) for event in source.get("events", [])
+                if isinstance(event, dict) and type(event.get("seq")) is int and event["seq"] > after_seq], None, False
     visible = dict(source)
     try:
         deleted, active = api_projection.source_policy_inputs(conversation)
@@ -275,13 +280,13 @@ def public_conversation(store, conversation, *, source_checks=True):
         else:
             redacted = copy.deepcopy(original)
             for turn in redacted["turns"]:
-                if api_projection.has_dynamic_source(turn):
+                if turn.get("research_enabled") is not False and api_projection.has_dynamic_source(turn):
                     turn.update(source_unavailable=True, source_redacted=True)
     except Exception:
         # Still expose readable recovery metadata, but never unchecked content.
         redacted = copy.deepcopy(original)
         for turn in redacted["turns"]:
-            if api_projection.has_dynamic_source(turn):
+            if turn.get("research_enabled") is not False and api_projection.has_dynamic_source(turn):
                 turn.update(source_unavailable=True, source_redacted=True)
     result = {key: safe_json(original[key]) for key in ("id", "title", "created_at", "updated_at", "pinned", "deletion") if key in original}
     result["turns"] = []

@@ -1,0 +1,3 @@
+exit 2: pre-existing data whitespace; pytest not reached
+Full raw log: check.log.gz
+Raw SHA256: 5fe9a3bac479cb143858a0b53b3cf04b856616abc33711695047d7c155f34fce

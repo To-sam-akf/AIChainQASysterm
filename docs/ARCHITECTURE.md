@@ -5,7 +5,7 @@
 ## 入口和职责
 
 - `main.py` → `aika.cli`：本地 API、Web、独立研究 Agent、demo 和评测入口。React/Vite 在 `web/src`，通过 `/api` 访问 `aika.api` 装配的 FastAPI 路由；领域路由位于 `aika/api_routes/`。
-- API 中的 `ConversationStore` 和 `conversation_tasks` 管理会话、后台任务、角色事件和 SSE 重放；显式开启研究后，知识管理意图经 `knowledge_base`，研究问题经 `QAEngine`；关闭时只做本地普通会话处理。任务状态和事件持久化到 `data/conversations`；当前设计为单用户、单后端进程。
+- API 中的 `ConversationStore` 和 `conversation_tasks` 管理会话、后台任务、角色事件和 SSE 重放；显式开启研究后，知识管理意图经 `knowledge_base`，研究问题经 `QAEngine`；关闭时由 `ordinary_chat` 独立轻量客户端调用已配置 LLM，复用现有消息存储与受管普通任务，不装配研究引擎或工具。任务状态和事件持久化到 `data/conversations`；当前设计为单用户、单后端进程。
 - `QAEngine` 的研究同步/流式请求统一通过 `agents/qa_agent.py` 进入 `LangGraphAgentRunner`，集中协调器调度检索。`agent_state.py` 唯一定义共享 DTO，`agent_support.py` 提供共享规划、结果组装和合并；`agent_runner.py` 仅保留兼容重导出，legacy/fixed workflow 执行逻辑已退役。独立任务调用 QAEngine 公共入口。
 - `qa_config.py` 集中解析模式、选择与能力配置，`qa_services.py` 分离本地装配和研究准入。`QA_MODE=research|demo` 默认 research，离线 CLI 显式 demo；启动/状态读取不构造研究客户端，必要服务在新任务或显式继续时装配并执行只读就绪检查。历史来源核验通过独立数据库 reader，不构造生成或 embedding 模型。
 - CLI 的 `agents/research_agent.py` 是另一条独立研究任务路径，组织研究结果和报告；不应与会话 QA 的角色展示视为同一执行器。
@@ -16,6 +16,8 @@
 ## 问答、检索和核验
 
 开启研究的会话消息 → API 创建/恢复任务 → 角色上下文 → `QAEngine` → 规划及上下文处理 → 图谱、原文 RAG、结构化研究和语义检索工具 → 证据排序及必要时补检 → 生成答案 → `agents/verification.py` 核对答案与引用，必要时修订或收缩到证据摘录 → 保存事件并推送 SSE。LangGraph 中包含对应的检索和 `verify_answer` 节点，工具封装见 `agent_tools.py`；具体分支随配置及数据可用性变化。图谱由配置明确选择 CSV 或 Neo4j，空结果与故障不触发后端或数据目录切换；PostgreSQL 检索实现位于 `postgres_retrieval.py`，语义检索依赖 embedding 配置。离线 CSV 演示不证明 PostgreSQL、模型或语义检索有效。
+
+普通对话使用 `OpenAICompatibleClient` 与同一 `.env` 模型配置；只有当前问题、近期同会话 user/assistant 对话及明确纠正进入普通提示，不读取研究报告正文、不传 tools。上下文使用现有显式窗口、输出预留和 token 计数器，窗口未知或当前内容超限则失败。首版 provider 非流式，受管线程先保存等待进度，生成后保存 answer_delta 与终态，SSE 只重放；request_id 按原合同幂等。`POST /api/conversations/{cid}/tasks/{tid}/cancel` 仅取消普通轮，停止后续尝试、拒绝迟到结果，已经发出的 HTTP 请求等待原连接超时/返回后排空；不保证撤销 provider 消费。重启将普通活动轮标为 interrupted，不接研究恢复接口。普通轮的投影不会根据文字中的旧来源标识触发来源查询，研究轮保留来源核验及脱敏。
 
 动态资料在 `knowledge_base.py` 管理接收、处理、索引、重试和删除；正文及检索块使用 PostgreSQL，关键词与语义状态分开。会话存储、资料删除和历史引用脱敏逻辑分别见 `conversation_store.py`、`knowledge_base.py`、`api_projection.py`。数据导入/迁移由 README 中显式脚本操作，Harness 不自动执行。默认研究数据路径为 `data/curated/`（`aika/aika_core/data_paths.py`）；该目录所需私有资料的完整性应在集成环境另行确认。
 

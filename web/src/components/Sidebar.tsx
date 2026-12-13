@@ -93,7 +93,7 @@ function Sidebar(props: {
                 <button className="history-open" title={item.title} type="button" onClick={() => props.onLoadConversation(item.id)}>
                   <strong>{item.pinned ? "📌 " : ""}{item.title}</strong>
                   <span>{item.preview}</span>
-                  {item.unfinished_tasks?.map(task => <small key={task.task_id}>{researchStatusLabels[task.status]}：{task.public_message}</small>)}
+                  {item.unfinished_tasks?.map(task => <small key={task.task_id}>{task.research_enabled === false ? ({ pending: "等待回答", running: "正在回复", interrupted: "回答已中断", blocked: "回答未完成", failed: "回答失败", completed: "回答完成" })[task.status] : researchStatusLabels[task.status]}：{task.public_message}</small>)}
                 </button>
               )}
               </ContextMenu><div className="history-actions">

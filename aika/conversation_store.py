@@ -419,6 +419,15 @@ class ConversationStore:
     def _recovery_view(self, conversation_id, turn, *, parse_audits=True, _health=None):
         health = _health if _health is not None else self._read_health(conversation_id)
         view = self._inspect(conversation_id, turn, parse_audits=parse_audits)[1].model_dump(mode="json")
+        if turn.get("research_enabled") is False and "research" not in turn:
+            status = turn.get("status") or "completed"
+            result = turn.get("result")
+            diagnostics = result.get("diagnostics") if isinstance(result, dict) else None
+            code = diagnostics.get("reason_code") if isinstance(diagnostics, dict) else None
+            view.update(can_resume=False, read_only=False,
+                reason_code=code or "ordinary_" + str(status),
+                public_message=turn.get("error") or ("普通模型正在回复" if status in {"pending", "running"} else "普通对话已保存"),
+                safe_next_action="继续普通对话" if status == "completed" else "需要时重新提交普通对话")
         ledger = turn.get("management_ledger")
         operations = ledger.get("operations", []) if isinstance(ledger, dict) else []
         operations = operations if isinstance(operations, list) else []
@@ -1171,6 +1180,11 @@ class ConversationStore:
         if "research" not in turn:
             if turn.get("status") not in ("pending", "running"):
                 return
+            if turn.get("research_enabled") is False:
+                self.update_task(conversation_id, task_id, status="interrupted", error=message,
+                    event={"type": "task", "status": "interrupted", "reason_code": "ordinary_interrupted",
+                           "public_message": message, "safe_next_action": "重新提交普通对话；此轮不会自动续跑"})
+                return
             if "management_ledger" in turn:
                 from aika.research_management import ManagementLedger, UNKNOWN_ACTION
                 ManagementLedger(self, conversation_id, task_id).interrupt()
@@ -1429,6 +1443,7 @@ class ConversationStore:
             pinned=conversation.get("pinned") is True,
             deletion=conversation.get("deletion"),
             unfinished_tasks=[{"task_id": turn.get("task_id"), "status": self.task_status(conversation["id"], turn),
+                "research_enabled": turn.get("research_enabled", True),
                 "reason_code": self._recovery_view(conversation["id"], turn)["reason_code"],
                 "public_message": self._recovery_view(conversation["id"], turn)["public_message"]}
                 for turn in turns if turn.get("task_id") and self.task_status(conversation["id"], turn) != "completed"],

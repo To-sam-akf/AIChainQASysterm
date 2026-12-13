@@ -193,6 +193,17 @@ async def subscribe_conversation_task_events(conversation_id: Identifier, task_i
     return await api_streaming.stream_response(store, conversation_id, task_id, after_seq, request=request)
 
 
+@router.post("/conversations/{conversation_id}/tasks/{task_id}/cancel")
+async def cancel_ordinary_task(conversation_id: Identifier, task_id: Identifier,
+                               store: ConversationStore = Depends(api_deps.get_conversation_store)):
+    from aika.conversation_tasks import runtime
+    try:
+        turn = runtime.cancel_ordinary(store, conversation_id, task_id)
+        return {"task_id": turn["task_id"], "status": turn["status"]}
+    except Exception as exc:
+        raise api_deps.http_error_from_store(exc) from None
+
+
 @router.get("/conversations/{conversation_id}/tasks/{task_id}/research")
 def get_task_research(conversation_id: Identifier, task_id: Identifier,
                       store: ConversationStore = Depends(api_deps.get_conversation_store)):

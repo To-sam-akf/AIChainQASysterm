@@ -42,6 +42,8 @@ def has_dynamic_source(value):
 
 def source_policy_inputs(conversation):
     """Scan all legacy locators without JSON-encoding the historical events."""
+    conversation = {"turns": [turn for turn in conversation.get("turns", [])
+                              if turn.get("research_enabled") is not False]}
     ids = {match for text in _strings(conversation)
            for match in re.findall(r'knowledge:([0-9a-f]{32})', text)}
     dynamic_ids = set(ids)
@@ -87,6 +89,8 @@ def redact_deleted_sources(conversation: dict[str, Any]) -> dict[str, Any]:
     deleted, active_versions = source_policy_inputs(conversation)
     result = copy.deepcopy(conversation)
     for turn in result.get("turns", []):
+        if turn.get("research_enabled") is False:
+            continue
         _, stale = legacy_turn_policy(turn, deleted, active_versions)
         affected = False
         def scrub(value):

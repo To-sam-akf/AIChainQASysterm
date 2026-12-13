@@ -1,0 +1,1 @@
+PASS: 290 timings / 29 operations; seven valid state+object closures; isolated event/object axes; I/O census; source hashes; 30 historical closures; atomic sync checks in execution verification.

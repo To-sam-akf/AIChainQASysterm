@@ -319,12 +319,12 @@ export function useResearchWorkspace(ui: ResearchWorkspaceUi) {
     }
   }
 
-  async function submit(question: string) {
+  async function submit(question: string, researchOverride?: boolean) {
     const epoch = navigationEpoch.current;
     const trimmed = question.trim();
     if (!trimmed || sending || activeTask || followingTask?.cid === current?.id && followingTask) return;
-    if (artifactSelection && !researchEnabled) { ui.setToast("请打开研究流程后引用成果"); return; }
-    const submittedResearchEnabled = researchEnabled;
+    if (artifactSelection && !(researchOverride ?? researchEnabled)) { ui.setToast("请打开研究流程后引用成果"); return; }
+    const submittedResearchEnabled = researchOverride ?? researchEnabled;
     setSending(true);
     ui.setToast("");
     const controller = new AbortController();

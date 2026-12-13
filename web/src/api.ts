@@ -261,3 +261,8 @@ export function reviewClaim(claimId: string, payload: ClaimReviewRequest): Promi
     body: JSON.stringify(payload)
   });
 }
+
+export async function cancelOrdinaryTask(conversationId: string, taskId: string): Promise<void> {
+  const response = await fetch(`/api/conversations/${encodeURIComponent(conversationId)}/tasks/${encodeURIComponent(taskId)}/cancel`, { method: "POST" });
+  if (!response.ok) throw new Error("取消普通对话失败");
+}

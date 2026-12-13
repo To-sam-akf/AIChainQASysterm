@@ -1,0 +1,827 @@
+
+# 初轮定向（夹具导入及路由断言失败）
+# 原始路径：/tmp/aika-ordinary-targeted.log
+EEEEEEEEEEEEEEEEE.......................................F............... [ 97%]
+..                                                                       [100%]
+==================================== ERRORS ====================================
+____ ERROR at setup of test_model_prompt_and_usage_zero_tools[\u4f60\u597d] ____
+
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-1026/test_model_prompt_and_usage_ze0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73ef8fb786d0>
+
+    @pytest.fixture
+    def setup(tmp_path, monkeypatch):
+        runtime = ConversationTaskRuntime()
+        store = ConversationStore(tmp_path / "conversations")
+        cid = store.create()["id"]
+        monkeypatch.setattr(conversation_tasks, "runtime", runtime)
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_WINDOW", "65536")
+        monkeypatch.setenv("QA_RESEARCH_OUTPUT_RESERVE", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_MARGIN", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_OVERHEAD", "128")
+        client = OrdinaryLLM()
+        def factory(observer):
+            client.observer = observer
+            return client
+        monkeypatch.setattr(ordinary_chat, "create_client", factory)
+        def forbidden(*args, **kwargs):
+            pytest.fail("ordinary path touched a research dependency")
+        for name in ("_cached_qa_engine", "_cached_source_store", "source_reader", "knowledge_base", "_cached_knowledge_graph"):
+            monkeypatch.setattr(api_deps, name, forbidden)
+        monkeypatch.setattr(runtime, "_execute", forbidden)
+        from aika.research_runtime import TaskResearchRuntime
+        from aika.session_artifacts import SessionArtifactReader
+>       from aika.agents.verification import final_answer_check
+E       ImportError: cannot import name 'final_answer_check' from 'aika.agents.verification' (/home/sanmu/AIQASYS/aika/agents/verification.py)
+
+tests/test_ordinary_chat.py:41: ImportError
+____ ERROR at setup of test_model_prompt_and_usage_zero_tools[Who are you?] ____
+
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-1026/test_model_prompt_and_usage_ze1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73ef8fb960d0>
+
+    @pytest.fixture
+    def setup(tmp_path, monkeypatch):
+        runtime = ConversationTaskRuntime()
+        store = ConversationStore(tmp_path / "conversations")
+        cid = store.create()["id"]
+        monkeypatch.setattr(conversation_tasks, "runtime", runtime)
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_WINDOW", "65536")
+        monkeypatch.setenv("QA_RESEARCH_OUTPUT_RESERVE", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_MARGIN", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_OVERHEAD", "128")
+        client = OrdinaryLLM()
+        def factory(observer):
+            client.observer = observer
+            return client
+        monkeypatch.setattr(ordinary_chat, "create_client", factory)
+        def forbidden(*args, **kwargs):
+            pytest.fail("ordinary path touched a research dependency")
+        for name in ("_cached_qa_engine", "_cached_source_store", "source_reader", "knowledge_base", "_cached_knowledge_graph"):
+            monkeypatch.setattr(api_deps, name, forbidden)
+        monkeypatch.setattr(runtime, "_execute", forbidden)
+        from aika.research_runtime import TaskResearchRuntime
+        from aika.session_artifacts import SessionArtifactReader
+>       from aika.agents.verification import final_answer_check
+E       ImportError: cannot import name 'final_answer_check' from 'aika.agents.verification' (/home/sanmu/AIQASYS/aika/agents/verification.py)
+
+tests/test_ordinary_chat.py:41: ImportError
+_ ERROR at setup of test_model_prompt_and_usage_zero_tools[\u89e3\u91ca\u6db2\u51b7] _
+
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-1026/test_model_prompt_and_usage_ze2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73efca72b250>
+
+    @pytest.fixture
+    def setup(tmp_path, monkeypatch):
+        runtime = ConversationTaskRuntime()
+        store = ConversationStore(tmp_path / "conversations")
+        cid = store.create()["id"]
+        monkeypatch.setattr(conversation_tasks, "runtime", runtime)
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_WINDOW", "65536")
+        monkeypatch.setenv("QA_RESEARCH_OUTPUT_RESERVE", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_MARGIN", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_OVERHEAD", "128")
+        client = OrdinaryLLM()
+        def factory(observer):
+            client.observer = observer
+            return client
+        monkeypatch.setattr(ordinary_chat, "create_client", factory)
+        def forbidden(*args, **kwargs):
+            pytest.fail("ordinary path touched a research dependency")
+        for name in ("_cached_qa_engine", "_cached_source_store", "source_reader", "knowledge_base", "_cached_knowledge_graph"):
+            monkeypatch.setattr(api_deps, name, forbidden)
+        monkeypatch.setattr(runtime, "_execute", forbidden)
+        from aika.research_runtime import TaskResearchRuntime
+        from aika.session_artifacts import SessionArtifactReader
+>       from aika.agents.verification import final_answer_check
+E       ImportError: cannot import name 'final_answer_check' from 'aika.agents.verification' (/home/sanmu/AIQASYS/aika/agents/verification.py)
+
+tests/test_ordinary_chat.py:41: ImportError
+_ ERROR at setup of test_model_prompt_and_usage_zero_tools[\u6700\u65b0\u6570\u636e\u53ca\u53ef\u6838\u9a8c\u6765\u6e90\u662f\u4ec0\u4e48\uff1f] _
+
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-1026/test_model_prompt_and_usage_ze3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73ef8f757890>
+
+    @pytest.fixture
+    def setup(tmp_path, monkeypatch):
+        runtime = ConversationTaskRuntime()
+        store = ConversationStore(tmp_path / "conversations")
+        cid = store.create()["id"]
+        monkeypatch.setattr(conversation_tasks, "runtime", runtime)
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_WINDOW", "65536")
+        monkeypatch.setenv("QA_RESEARCH_OUTPUT_RESERVE", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_MARGIN", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_OVERHEAD", "128")
+        client = OrdinaryLLM()
+        def factory(observer):
+            client.observer = observer
+            return client
+        monkeypatch.setattr(ordinary_chat, "create_client", factory)
+        def forbidden(*args, **kwargs):
+            pytest.fail("ordinary path touched a research dependency")
+        for name in ("_cached_qa_engine", "_cached_source_store", "source_reader", "knowledge_base", "_cached_knowledge_graph"):
+            monkeypatch.setattr(api_deps, name, forbidden)
+        monkeypatch.setattr(runtime, "_execute", forbidden)
+        from aika.research_runtime import TaskResearchRuntime
+        from aika.session_artifacts import SessionArtifactReader
+>       from aika.agents.verification import final_answer_check
+E       ImportError: cannot import name 'final_answer_check' from 'aika.agents.verification' (/home/sanmu/AIQASYS/aika/agents/verification.py)
+
+tests/test_ordinary_chat.py:41: ImportError
+_ ERROR at setup of test_followup_and_explicit_correction_do_not_include_research_body _
+
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-1026/test_followup_and_explicit_cor0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73ef8f212c90>
+
+    @pytest.fixture
+    def setup(tmp_path, monkeypatch):
+        runtime = ConversationTaskRuntime()
+        store = ConversationStore(tmp_path / "conversations")
+        cid = store.create()["id"]
+        monkeypatch.setattr(conversation_tasks, "runtime", runtime)
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_WINDOW", "65536")
+        monkeypatch.setenv("QA_RESEARCH_OUTPUT_RESERVE", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_MARGIN", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_OVERHEAD", "128")
+        client = OrdinaryLLM()
+        def factory(observer):
+            client.observer = observer
+            return client
+        monkeypatch.setattr(ordinary_chat, "create_client", factory)
+        def forbidden(*args, **kwargs):
+            pytest.fail("ordinary path touched a research dependency")
+        for name in ("_cached_qa_engine", "_cached_source_store", "source_reader", "knowledge_base", "_cached_knowledge_graph"):
+            monkeypatch.setattr(api_deps, name, forbidden)
+        monkeypatch.setattr(runtime, "_execute", forbidden)
+        from aika.research_runtime import TaskResearchRuntime
+        from aika.session_artifacts import SessionArtifactReader
+>       from aika.agents.verification import final_answer_check
+E       ImportError: cannot import name 'final_answer_check' from 'aika.agents.verification' (/home/sanmu/AIQASYS/aika/agents/verification.py)
+
+tests/test_ordinary_chat.py:41: ImportError
+_ ERROR at setup of test_failures_are_terminal_safe_and_idempotent[empty-empty_response] _
+
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-1026/test_failures_are_terminal_saf0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73ef8f317d50>
+
+    @pytest.fixture
+    def setup(tmp_path, monkeypatch):
+        runtime = ConversationTaskRuntime()
+        store = ConversationStore(tmp_path / "conversations")
+        cid = store.create()["id"]
+        monkeypatch.setattr(conversation_tasks, "runtime", runtime)
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_WINDOW", "65536")
+        monkeypatch.setenv("QA_RESEARCH_OUTPUT_RESERVE", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_MARGIN", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_OVERHEAD", "128")
+        client = OrdinaryLLM()
+        def factory(observer):
+            client.observer = observer
+            return client
+        monkeypatch.setattr(ordinary_chat, "create_client", factory)
+        def forbidden(*args, **kwargs):
+            pytest.fail("ordinary path touched a research dependency")
+        for name in ("_cached_qa_engine", "_cached_source_store", "source_reader", "knowledge_base", "_cached_knowledge_graph"):
+            monkeypatch.setattr(api_deps, name, forbidden)
+        monkeypatch.setattr(runtime, "_execute", forbidden)
+        from aika.research_runtime import TaskResearchRuntime
+        from aika.session_artifacts import SessionArtifactReader
+>       from aika.agents.verification import final_answer_check
+E       ImportError: cannot import name 'final_answer_check' from 'aika.agents.verification' (/home/sanmu/AIQASYS/aika/agents/verification.py)
+
+tests/test_ordinary_chat.py:41: ImportError
+_ ERROR at setup of test_failures_are_terminal_safe_and_idempotent[length-output_truncated] _
+
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-1026/test_failures_are_terminal_saf1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73ef8f33a650>
+
+    @pytest.fixture
+    def setup(tmp_path, monkeypatch):
+        runtime = ConversationTaskRuntime()
+        store = ConversationStore(tmp_path / "conversations")
+        cid = store.create()["id"]
+        monkeypatch.setattr(conversation_tasks, "runtime", runtime)
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_WINDOW", "65536")
+        monkeypatch.setenv("QA_RESEARCH_OUTPUT_RESERVE", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_MARGIN", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_OVERHEAD", "128")
+        client = OrdinaryLLM()
+        def factory(observer):
+            client.observer = observer
+            return client
+        monkeypatch.setattr(ordinary_chat, "create_client", factory)
+        def forbidden(*args, **kwargs):
+            pytest.fail("ordinary path touched a research dependency")
+        for name in ("_cached_qa_engine", "_cached_source_store", "source_reader", "knowledge_base", "_cached_knowledge_graph"):
+            monkeypatch.setattr(api_deps, name, forbidden)
+        monkeypatch.setattr(runtime, "_execute", forbidden)
+        from aika.research_runtime import TaskResearchRuntime
+        from aika.session_artifacts import SessionArtifactReader
+>       from aika.agents.verification import final_answer_check
+E       ImportError: cannot import name 'final_answer_check' from 'aika.agents.verification' (/home/sanmu/AIQASYS/aika/agents/verification.py)
+
+tests/test_ordinary_chat.py:41: ImportError
+_ ERROR at setup of test_failures_are_terminal_safe_and_idempotent[missing_stop-incomplete_response] _
+
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-1026/test_failures_are_terminal_saf2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73ef8f3daed0>
+
+    @pytest.fixture
+    def setup(tmp_path, monkeypatch):
+        runtime = ConversationTaskRuntime()
+        store = ConversationStore(tmp_path / "conversations")
+        cid = store.create()["id"]
+        monkeypatch.setattr(conversation_tasks, "runtime", runtime)
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_WINDOW", "65536")
+        monkeypatch.setenv("QA_RESEARCH_OUTPUT_RESERVE", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_MARGIN", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_OVERHEAD", "128")
+        client = OrdinaryLLM()
+        def factory(observer):
+            client.observer = observer
+            return client
+        monkeypatch.setattr(ordinary_chat, "create_client", factory)
+        def forbidden(*args, **kwargs):
+            pytest.fail("ordinary path touched a research dependency")
+        for name in ("_cached_qa_engine", "_cached_source_store", "source_reader", "knowledge_base", "_cached_knowledge_graph"):
+            monkeypatch.setattr(api_deps, name, forbidden)
+        monkeypatch.setattr(runtime, "_execute", forbidden)
+        from aika.research_runtime import TaskResearchRuntime
+        from aika.session_artifacts import SessionArtifactReader
+>       from aika.agents.verification import final_answer_check
+E       ImportError: cannot import name 'final_answer_check' from 'aika.agents.verification' (/home/sanmu/AIQASYS/aika/agents/verification.py)
+
+tests/test_ordinary_chat.py:41: ImportError
+_ ERROR at setup of test_failures_are_terminal_safe_and_idempotent[provider-provider_error] _
+
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-1026/test_failures_are_terminal_saf3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73ef8fb71f90>
+
+    @pytest.fixture
+    def setup(tmp_path, monkeypatch):
+        runtime = ConversationTaskRuntime()
+        store = ConversationStore(tmp_path / "conversations")
+        cid = store.create()["id"]
+        monkeypatch.setattr(conversation_tasks, "runtime", runtime)
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_WINDOW", "65536")
+        monkeypatch.setenv("QA_RESEARCH_OUTPUT_RESERVE", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_MARGIN", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_OVERHEAD", "128")
+        client = OrdinaryLLM()
+        def factory(observer):
+            client.observer = observer
+            return client
+        monkeypatch.setattr(ordinary_chat, "create_client", factory)
+        def forbidden(*args, **kwargs):
+            pytest.fail("ordinary path touched a research dependency")
+        for name in ("_cached_qa_engine", "_cached_source_store", "source_reader", "knowledge_base", "_cached_knowledge_graph"):
+            monkeypatch.setattr(api_deps, name, forbidden)
+        monkeypatch.setattr(runtime, "_execute", forbidden)
+        from aika.research_runtime import TaskResearchRuntime
+        from aika.session_artifacts import SessionArtifactReader
+>       from aika.agents.verification import final_answer_check
+E       ImportError: cannot import name 'final_answer_check' from 'aika.agents.verification' (/home/sanmu/AIQASYS/aika/agents/verification.py)
+
+tests/test_ordinary_chat.py:41: ImportError
+_ ERROR at setup of test_failures_are_terminal_safe_and_idempotent[timeout-model_timeout] _
+
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-1026/test_failures_are_terminal_saf4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73ef8f755450>
+
+    @pytest.fixture
+    def setup(tmp_path, monkeypatch):
+        runtime = ConversationTaskRuntime()
+        store = ConversationStore(tmp_path / "conversations")
+        cid = store.create()["id"]
+        monkeypatch.setattr(conversation_tasks, "runtime", runtime)
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_WINDOW", "65536")
+        monkeypatch.setenv("QA_RESEARCH_OUTPUT_RESERVE", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_MARGIN", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_OVERHEAD", "128")
+        client = OrdinaryLLM()
+        def factory(observer):
+            client.observer = observer
+            return client
+        monkeypatch.setattr(ordinary_chat, "create_client", factory)
+        def forbidden(*args, **kwargs):
+            pytest.fail("ordinary path touched a research dependency")
+        for name in ("_cached_qa_engine", "_cached_source_store", "source_reader", "knowledge_base", "_cached_knowledge_graph"):
+            monkeypatch.setattr(api_deps, name, forbidden)
+        monkeypatch.setattr(runtime, "_execute", forbidden)
+        from aika.research_runtime import TaskResearchRuntime
+        from aika.session_artifacts import SessionArtifactReader
+>       from aika.agents.verification import final_answer_check
+E       ImportError: cannot import name 'final_answer_check' from 'aika.agents.verification' (/home/sanmu/AIQASYS/aika/agents/verification.py)
+
+tests/test_ordinary_chat.py:41: ImportError
+_ ERROR at setup of test_failures_are_terminal_safe_and_idempotent[rate-rate_limited] _
+
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-1026/test_failures_are_terminal_saf5')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73ef8f271c90>
+
+    @pytest.fixture
+    def setup(tmp_path, monkeypatch):
+        runtime = ConversationTaskRuntime()
+        store = ConversationStore(tmp_path / "conversations")
+        cid = store.create()["id"]
+        monkeypatch.setattr(conversation_tasks, "runtime", runtime)
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_WINDOW", "65536")
+        monkeypatch.setenv("QA_RESEARCH_OUTPUT_RESERVE", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_MARGIN", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_OVERHEAD", "128")
+        client = OrdinaryLLM()
+        def factory(observer):
+            client.observer = observer
+            return client
+        monkeypatch.setattr(ordinary_chat, "create_client", factory)
+        def forbidden(*args, **kwargs):
+            pytest.fail("ordinary path touched a research dependency")
+        for name in ("_cached_qa_engine", "_cached_source_store", "source_reader", "knowledge_base", "_cached_knowledge_graph"):
+            monkeypatch.setattr(api_deps, name, forbidden)
+        monkeypatch.setattr(runtime, "_execute", forbidden)
+        from aika.research_runtime import TaskResearchRuntime
+        from aika.session_artifacts import SessionArtifactReader
+>       from aika.agents.verification import final_answer_check
+E       ImportError: cannot import name 'final_answer_check' from 'aika.agents.verification' (/home/sanmu/AIQASYS/aika/agents/verification.py)
+
+tests/test_ordinary_chat.py:41: ImportError
+_ ERROR at setup of test_failures_are_terminal_safe_and_idempotent[config-model_unavailable] _
+
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-1026/test_failures_are_terminal_saf6')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73ef8ffbf010>
+
+    @pytest.fixture
+    def setup(tmp_path, monkeypatch):
+        runtime = ConversationTaskRuntime()
+        store = ConversationStore(tmp_path / "conversations")
+        cid = store.create()["id"]
+        monkeypatch.setattr(conversation_tasks, "runtime", runtime)
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_WINDOW", "65536")
+        monkeypatch.setenv("QA_RESEARCH_OUTPUT_RESERVE", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_MARGIN", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_OVERHEAD", "128")
+        client = OrdinaryLLM()
+        def factory(observer):
+            client.observer = observer
+            return client
+        monkeypatch.setattr(ordinary_chat, "create_client", factory)
+        def forbidden(*args, **kwargs):
+            pytest.fail("ordinary path touched a research dependency")
+        for name in ("_cached_qa_engine", "_cached_source_store", "source_reader", "knowledge_base", "_cached_knowledge_graph"):
+            monkeypatch.setattr(api_deps, name, forbidden)
+        monkeypatch.setattr(runtime, "_execute", forbidden)
+        from aika.research_runtime import TaskResearchRuntime
+        from aika.session_artifacts import SessionArtifactReader
+>       from aika.agents.verification import final_answer_check
+E       ImportError: cannot import name 'final_answer_check' from 'aika.agents.verification' (/home/sanmu/AIQASYS/aika/agents/verification.py)
+
+tests/test_ordinary_chat.py:41: ImportError
+_ ERROR at setup of test_context_budget_preserves_current_and_rejects_oversize _
+
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-1026/test_context_budget_preserves_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73ef8f330550>
+
+    @pytest.fixture
+    def setup(tmp_path, monkeypatch):
+        runtime = ConversationTaskRuntime()
+        store = ConversationStore(tmp_path / "conversations")
+        cid = store.create()["id"]
+        monkeypatch.setattr(conversation_tasks, "runtime", runtime)
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_WINDOW", "65536")
+        monkeypatch.setenv("QA_RESEARCH_OUTPUT_RESERVE", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_MARGIN", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_OVERHEAD", "128")
+        client = OrdinaryLLM()
+        def factory(observer):
+            client.observer = observer
+            return client
+        monkeypatch.setattr(ordinary_chat, "create_client", factory)
+        def forbidden(*args, **kwargs):
+            pytest.fail("ordinary path touched a research dependency")
+        for name in ("_cached_qa_engine", "_cached_source_store", "source_reader", "knowledge_base", "_cached_knowledge_graph"):
+            monkeypatch.setattr(api_deps, name, forbidden)
+        monkeypatch.setattr(runtime, "_execute", forbidden)
+        from aika.research_runtime import TaskResearchRuntime
+        from aika.session_artifacts import SessionArtifactReader
+>       from aika.agents.verification import final_answer_check
+E       ImportError: cannot import name 'final_answer_check' from 'aika.agents.verification' (/home/sanmu/AIQASYS/aika/agents/verification.py)
+
+tests/test_ordinary_chat.py:41: ImportError
+______ ERROR at setup of test_concurrent_idempotency_http_sse_get_export _______
+
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-1026/test_concurrent_idempotency_ht0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73ef8fb71cd0>
+
+    @pytest.fixture
+    def setup(tmp_path, monkeypatch):
+        runtime = ConversationTaskRuntime()
+        store = ConversationStore(tmp_path / "conversations")
+        cid = store.create()["id"]
+        monkeypatch.setattr(conversation_tasks, "runtime", runtime)
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_WINDOW", "65536")
+        monkeypatch.setenv("QA_RESEARCH_OUTPUT_RESERVE", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_MARGIN", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_OVERHEAD", "128")
+        client = OrdinaryLLM()
+        def factory(observer):
+            client.observer = observer
+            return client
+        monkeypatch.setattr(ordinary_chat, "create_client", factory)
+        def forbidden(*args, **kwargs):
+            pytest.fail("ordinary path touched a research dependency")
+        for name in ("_cached_qa_engine", "_cached_source_store", "source_reader", "knowledge_base", "_cached_knowledge_graph"):
+            monkeypatch.setattr(api_deps, name, forbidden)
+        monkeypatch.setattr(runtime, "_execute", forbidden)
+        from aika.research_runtime import TaskResearchRuntime
+        from aika.session_artifacts import SessionArtifactReader
+>       from aika.agents.verification import final_answer_check
+E       ImportError: cannot import name 'final_answer_check' from 'aika.agents.verification' (/home/sanmu/AIQASYS/aika/agents/verification.py)
+
+tests/test_ordinary_chat.py:41: ImportError
+_ ERROR at setup of test_managed_wait_stop_fences_late_response_and_replay[cancel] _
+
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-1026/test_managed_wait_stop_fences_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73ef8f311790>
+
+    @pytest.fixture
+    def setup(tmp_path, monkeypatch):
+        runtime = ConversationTaskRuntime()
+        store = ConversationStore(tmp_path / "conversations")
+        cid = store.create()["id"]
+        monkeypatch.setattr(conversation_tasks, "runtime", runtime)
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_WINDOW", "65536")
+        monkeypatch.setenv("QA_RESEARCH_OUTPUT_RESERVE", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_MARGIN", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_OVERHEAD", "128")
+        client = OrdinaryLLM()
+        def factory(observer):
+            client.observer = observer
+            return client
+        monkeypatch.setattr(ordinary_chat, "create_client", factory)
+        def forbidden(*args, **kwargs):
+            pytest.fail("ordinary path touched a research dependency")
+        for name in ("_cached_qa_engine", "_cached_source_store", "source_reader", "knowledge_base", "_cached_knowledge_graph"):
+            monkeypatch.setattr(api_deps, name, forbidden)
+        monkeypatch.setattr(runtime, "_execute", forbidden)
+        from aika.research_runtime import TaskResearchRuntime
+        from aika.session_artifacts import SessionArtifactReader
+>       from aika.agents.verification import final_answer_check
+E       ImportError: cannot import name 'final_answer_check' from 'aika.agents.verification' (/home/sanmu/AIQASYS/aika/agents/verification.py)
+
+tests/test_ordinary_chat.py:41: ImportError
+_ ERROR at setup of test_managed_wait_stop_fences_late_response_and_replay[shutdown] _
+
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-1026/test_managed_wait_stop_fences_1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73ef8f2224d0>
+
+    @pytest.fixture
+    def setup(tmp_path, monkeypatch):
+        runtime = ConversationTaskRuntime()
+        store = ConversationStore(tmp_path / "conversations")
+        cid = store.create()["id"]
+        monkeypatch.setattr(conversation_tasks, "runtime", runtime)
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_WINDOW", "65536")
+        monkeypatch.setenv("QA_RESEARCH_OUTPUT_RESERVE", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_MARGIN", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_OVERHEAD", "128")
+        client = OrdinaryLLM()
+        def factory(observer):
+            client.observer = observer
+            return client
+        monkeypatch.setattr(ordinary_chat, "create_client", factory)
+        def forbidden(*args, **kwargs):
+            pytest.fail("ordinary path touched a research dependency")
+        for name in ("_cached_qa_engine", "_cached_source_store", "source_reader", "knowledge_base", "_cached_knowledge_graph"):
+            monkeypatch.setattr(api_deps, name, forbidden)
+        monkeypatch.setattr(runtime, "_execute", forbidden)
+        from aika.research_runtime import TaskResearchRuntime
+        from aika.session_artifacts import SessionArtifactReader
+>       from aika.agents.verification import final_answer_check
+E       ImportError: cannot import name 'final_answer_check' from 'aika.agents.verification' (/home/sanmu/AIQASYS/aika/agents/verification.py)
+
+tests/test_ordinary_chat.py:41: ImportError
+_ ERROR at setup of test_restart_marks_ordinary_interrupted_without_reexecution _
+
+tmp_path = PosixPath('/tmp/pytest-of-sanmu/pytest-1026/test_restart_marks_ordinary_in0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73ef8f29b950>
+
+    @pytest.fixture
+    def setup(tmp_path, monkeypatch):
+        runtime = ConversationTaskRuntime()
+        store = ConversationStore(tmp_path / "conversations")
+        cid = store.create()["id"]
+        monkeypatch.setattr(conversation_tasks, "runtime", runtime)
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_WINDOW", "65536")
+        monkeypatch.setenv("QA_RESEARCH_OUTPUT_RESERVE", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_MARGIN", "128")
+        monkeypatch.setenv("QA_RESEARCH_CONTEXT_OVERHEAD", "128")
+        client = OrdinaryLLM()
+        def factory(observer):
+            client.observer = observer
+            return client
+        monkeypatch.setattr(ordinary_chat, "create_client", factory)
+        def forbidden(*args, **kwargs):
+            pytest.fail("ordinary path touched a research dependency")
+        for name in ("_cached_qa_engine", "_cached_source_store", "source_reader", "knowledge_base", "_cached_knowledge_graph"):
+            monkeypatch.setattr(api_deps, name, forbidden)
+        monkeypatch.setattr(runtime, "_execute", forbidden)
+        from aika.research_runtime import TaskResearchRuntime
+        from aika.session_artifacts import SessionArtifactReader
+>       from aika.agents.verification import final_answer_check
+E       ImportError: cannot import name 'final_answer_check' from 'aika.agents.verification' (/home/sanmu/AIQASYS/aika/agents/verification.py)
+
+tests/test_ordinary_chat.py:41: ImportError
+=================================== FAILURES ===================================
+______________ test_api_route_table_and_domain_modules_are_stable ______________
+
+    def test_api_route_table_and_domain_modules_are_stable():
+        from aika import api
+        expected = {
+            ("GET", "/api/status"),
+            ("GET", "/api/examples"),
+            ("GET", "/api/eval/runs"),
+            ("GET", "/api/eval/runs/{run_id}"),
+            ("GET", "/api/feedback"),
+            ("POST", "/api/feedback"),
+            ("GET", "/api/agent/tasks"),
+            ("POST", "/api/agent/tasks"),
+            ("GET", "/api/agent/tasks/{task_id}"),
+            ("GET", "/api/agent/tasks/{task_id}/export"),
+            ("GET", "/api/conversations"),
+            ("POST", "/api/conversations"),
+            ("GET", "/api/conversations/{conversation_id}"),
+            ("PATCH", "/api/conversations/{conversation_id}"),
+            ("DELETE", "/api/conversations/{conversation_id}"),
+            ("PATCH", "/api/conversations/{conversation_id}/pin"),
+            ("GET", "/api/agent/roles"),
+            ("POST", "/api/conversations/{conversation_id}/messages"),
+            ("POST", "/api/conversations/{conversation_id}/messages/stream"),
+            ("GET", "/api/conversations/{conversation_id}/tasks/{task_id}/events"),
+            ("GET", "/api/conversations/{conversation_id}/tasks/{task_id}/research"),
+            ("GET", "/api/conversations/{conversation_id}/tasks/{task_id}/artifacts/{artifact_id}"),
+            ("POST", "/api/conversations/{conversation_id}/tasks/{task_id}/resume"),
+            ("GET", "/api/conversations/{conversation_id}/export"),
+            ("GET", "/api/knowledge/documents"),
+            ("POST", "/api/knowledge/documents"),
+            ("GET", "/api/knowledge/documents/{document_id}"),
+            ("PATCH", "/api/knowledge/documents/{document_id}"),
+            ("POST", "/api/knowledge/documents/{document_id}/retry"),
+            ("DELETE", "/api/knowledge/documents/{document_id}"),
+            ("GET", "/api/graph/summary"),
+            ("GET", "/api/graph/subgraph"),
+            ("GET", "/api/graph/entities"),
+            ("GET", "/api/graph/entities/{node_id}/neighbors"),
+            ("POST", "/api/research/claims/{claim_id}/review"),
+        }
+        pairs = [
+            (method, route.path)
+            for route in app.routes
+            if getattr(route, "path", "").startswith("/api")
+            for method in getattr(route, "methods", set()) or set()
+        ]
+>       assert len(pairs) == len(expected) == 35
+E       AssertionError: assert 36 == 35
+E        +  where 36 = len([('GET', '/api/status'), ('GET', '/api/examples'), ('GET', '/api/eval/runs'), ('GET', '/api/eval/runs/{run_id}'), ('GET', '/api/feedback'), ('POST', '/api/feedback'), ...])
+E        +  and   35 = len({('DELETE', '/api/conversations/{conversation_id}'), ('DELETE', '/api/knowledge/documents/{document_id}'), ('GET', '/a... ('GET', '/api/agent/tasks'), ('GET', '/api/agent/tasks/{task_id}'), ('GET', '/api/agent/tasks/{task_id}/export'), ...})
+
+tests/test_api.py:385: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_api.py::test_api_route_table_and_domain_modules_are_stable
+ERROR tests/test_ordinary_chat.py::test_model_prompt_and_usage_zero_tools[\u4f60\u597d]
+ERROR tests/test_ordinary_chat.py::test_model_prompt_and_usage_zero_tools[Who are you?]
+ERROR tests/test_ordinary_chat.py::test_model_prompt_and_usage_zero_tools[\u89e3\u91ca\u6db2\u51b7]
+ERROR tests/test_ordinary_chat.py::test_model_prompt_and_usage_zero_tools[\u6700\u65b0\u6570\u636e\u53ca\u53ef\u6838\u9a8c\u6765\u6e90\u662f\u4ec0\u4e48\uff1f]
+ERROR tests/test_ordinary_chat.py::test_followup_and_explicit_correction_do_not_include_research_body
+ERROR tests/test_ordinary_chat.py::test_failures_are_terminal_safe_and_idempotent[empty-empty_response]
+ERROR tests/test_ordinary_chat.py::test_failures_are_terminal_safe_and_idempotent[length-output_truncated]
+ERROR tests/test_ordinary_chat.py::test_failures_are_terminal_safe_and_idempotent[missing_stop-incomplete_response]
+ERROR tests/test_ordinary_chat.py::test_failures_are_terminal_safe_and_idempotent[provider-provider_error]
+ERROR tests/test_ordinary_chat.py::test_failures_are_terminal_safe_and_idempotent[timeout-model_timeout]
+ERROR tests/test_ordinary_chat.py::test_failures_are_terminal_safe_and_idempotent[rate-rate_limited]
+ERROR tests/test_ordinary_chat.py::test_failures_are_terminal_safe_and_idempotent[config-model_unavailable]
+ERROR tests/test_ordinary_chat.py::test_context_budget_preserves_current_and_rejects_oversize
+ERROR tests/test_ordinary_chat.py::test_concurrent_idempotency_http_sse_get_export
+ERROR tests/test_ordinary_chat.py::test_managed_wait_stop_fences_late_response_and_replay[cancel]
+ERROR tests/test_ordinary_chat.py::test_managed_wait_stop_fences_late_response_and_replay[shutdown]
+ERROR tests/test_ordinary_chat.py::test_restart_marks_ordinary_interrupted_without_reexecution
+1 failed, 56 passed, 17 errors in 35.06s
+
+
+# 普通幂等探针初轮（默认请求字段未归一）
+# 原始路径：/tmp/aika-ordinary-new.log
+.............F....                                                       [100%]
+=================================== FAILURES ===================================
+_______________ test_concurrent_idempotency_http_sse_get_export ________________
+
+setup = (<aika.conversation_tasks.ConversationTaskRuntime object at 0x70582cd7a410>, <aika.conversation_store.ConversationStore object at 0x70582cd7a210>, '20261213_111241_1227b79d', <tests.support.ordinary.OrdinaryLLM object at 0x70582cd79f10>)
+
+    def test_concurrent_idempotency_http_sse_get_export(setup):
+        runtime, store, cid, client = setup
+        with concurrent.futures.ThreadPoolExecutor(4) as pool:
+            turns = list(pool.map(lambda _: submit(setup), range(4)))
+        assert len({t["task_id"] for t in turns}) == 1
+        turn = wait(store, cid, turns[0]["task_id"])
+        assert len(client.calls) == 1
+        before = store._new_path(cid).read_bytes()
+        http = TestClient(api.app)
+        assert http.get(f"/api/conversations/{cid}").json()["turns"][0]["answer"] == turn["answer"]
+        for fmt in ("md", "json"):
+            assert http.get(f"/api/conversations/{cid}/export?format={fmt}").status_code == 200
+        for cursor in (0, turn["events"][0]["seq"]):
+            response = http.get(f"/api/conversations/{cid}/tasks/{turn['task_id']}/events?after_seq={cursor}")
+            assert response.status_code == 200 and "event: final" in response.text
+>       assert http.post(f"/api/conversations/{cid}/messages/stream", json={"question": "你好", "request_id": "request",
+            "thinking_enabled": False, "reasoning_effort": "low"}).status_code == 200
+E       AssertionError: assert 409 == 200
+E        +  where 409 = <Response [409 Conflict]>.status_code
+E        +    where <Response [409 Conflict]> = post('/api/conversations/20261213_111241_1227b79d/messages/stream', json={'question': '你好', 'reasoning_effort': 'low', 'request_id': 'request', 'thinking_enabled': False})
+E        +      where post = <starlette.testclient.TestClient object at 0x70582d5e6490>.post
+
+tests/test_ordinary_chat.py:160: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_ordinary_chat.py::test_concurrent_idempotency_http_sse_get_export
+1 failed, 17 passed in 1.66s
+
+
+# TCP探针初轮（环境代理502）
+# 原始路径：/tmp/aika-ordinary-http-process.log
+...................F..                                                   [100%]
+=================================== FAILURES ===================================
+__________ test_live_http_disconnect_reconnect_does_not_reissue_model __________
+
+setup = (<aika.conversation_tasks.ConversationTaskRuntime object at 0x7596b519b350>, <aika.conversation_store.ConversationStore object at 0x7596b519b950>, '20261213_111625_0015facc', <tests.support.ordinary.OrdinaryLLM object at 0x7596b5192f90>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7596b519b550>
+
+    def test_live_http_disconnect_reconnect_does_not_reissue_model(setup, monkeypatch):
+        import socket
+        import requests
+        import uvicorn
+        runtime, store, cid, client = setup
+        entered, release = threading.Event(), threading.Event()
+        original = client.chat_messages
+        def blocking(**kwargs):
+            entered.set()
+            assert release.wait(10)
+            return original(**kwargs)
+        monkeypatch.setattr(client, "chat_messages", blocking)
+        sock = socket.socket()
+        sock.bind(("127.0.0.1", 0))
+        sock.listen(128)
+        port = sock.getsockname()[1]
+        server = uvicorn.Server(uvicorn.Config(api.app, lifespan="off", log_level="error"))
+        thread = threading.Thread(target=lambda: server.run(sockets=[sock]), daemon=True)
+        thread.start()
+        deadline = time.monotonic() + 5
+        while not server.started and time.monotonic() < deadline:
+            time.sleep(.01)
+        assert server.started
+        base = f"http://127.0.0.1:{port}/api/conversations/{cid}"
+        request = {"question": "你好", "request_id": "tcp", "thinking_enabled": False, "reasoning_effort": "low"}
+        try:
+            cursor = 0
+            with requests.post(base + "/messages/stream", json=request, stream=True, timeout=5) as response:
+>               assert response.status_code == 200 and entered.wait(3)
+E               assert (502 == 200)
+E                +  where 502 = <Response [502]>.status_code
+
+tests/test_ordinary_chat.py:278: AssertionError
+=============================== warnings summary ===============================
+tests/test_ordinary_chat.py::test_live_http_disconnect_reconnect_does_not_reissue_model
+  /home/sanmu/AIQASYS/.venv/lib/python3.11/site-packages/websockets/legacy/__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+    warnings.warn(  # deprecated in 14.0 - 2024-11-09
+
+tests/test_ordinary_chat.py::test_live_http_disconnect_reconnect_does_not_reissue_model
+  /home/sanmu/AIQASYS/.venv/lib/python3.11/site-packages/uvicorn/protocols/websockets/websockets_impl.py:17: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+    from websockets.server import WebSocketServerProtocol
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_ordinary_chat.py::test_live_http_disconnect_reconnect_does_not_reissue_model
+1 failed, 21 passed, 2 warnings in 3.02s
+
+
+# 最终源码七文件定向
+# 原始路径：/tmp/aika-ordinary-final-delivery.log
+........................................................................ [ 73%]
+..........................                                               [100%]
+=============================== warnings summary ===============================
+tests/test_ordinary_chat.py::test_live_http_disconnect_reconnect_does_not_reissue_model
+  /home/sanmu/AIQASYS/.venv/lib/python3.11/site-packages/websockets/legacy/__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+    warnings.warn(  # deprecated in 14.0 - 2024-11-09
+
+tests/test_ordinary_chat.py::test_live_http_disconnect_reconnect_does_not_reissue_model
+  /home/sanmu/AIQASYS/.venv/lib/python3.11/site-packages/uvicorn/protocols/websockets/websockets_impl.py:17: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+    from websockets.server import WebSocketServerProtocol
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+98 passed, 2 warnings in 43.06s
+
+
+# 最终浏览器
+# 原始路径：/tmp/aika-ordinary-browser-delivery.log
+...............                                                          [100%]
+=============================== warnings summary ===============================
+tests/test_research_browser.py::test_real_http_resume_waits_for_final_and_preserves_call_counts
+  /home/sanmu/AIQASYS/.venv/lib/python3.11/site-packages/websockets/legacy/__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+    warnings.warn(  # deprecated in 14.0 - 2024-11-09
+
+tests/test_research_browser.py::test_real_http_resume_waits_for_final_and_preserves_call_counts
+  /home/sanmu/AIQASYS/.venv/lib/python3.11/site-packages/uvicorn/protocols/websockets/websockets_impl.py:17: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+    from websockets.server import WebSocketServerProtocol
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+15 passed, 2 warnings in 40.25s
+
+
+# 默认check，工具确认exit_code=0
+# 原始路径：/tmp/aika-ordinary-check.log
+Task gate: OK
+........................................................................ [  7%]
+........................................................................ [ 15%]
+........................................................................ [ 23%]
+........................................................................ [ 31%]
+........................................................................ [ 39%]
+........................................................................ [ 47%]
+........................................................................ [ 55%]
+........................................................................ [ 63%]
+........................................................................ [ 71%]
+........................................................................ [ 79%]
+........................................................................ [ 87%]
+.................................s...................................... [ 95%]
+.......................................                                  [100%]
+902 passed, 1 skipped in 637.12s (0:10:37)
+检测到状态/预算/生命周期相关改动，追加完整 fault 类别。
+........................................................................ [ 34%]
+........................................................................ [ 68%]
+.................................................................        [100%]
+209 passed, 1148 deselected in 354.71s (0:05:54)
+
+> aiqasys-web@0.1.0 lint
+> eslint src
+
+
+> aiqasys-web@0.1.0 build
+> tsc -b && vite build
+
+vite v8.0.16 building client environment for production...
+[2K
+transforming...✓ 1713 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                             0.43 kB │ gzip:   0.32 kB
+dist/assets/GraphExplorer-CExiAxIb.css      7.84 kB │ gzip:   2.16 kB
+dist/assets/index-BLbB66G7.css             49.99 kB │ gzip:  10.93 kB
+dist/assets/KnowledgeView-wvhhDuHA.js      10.38 kB │ gzip:   3.66 kB
+dist/assets/index-DWhoaAGY.js             242.13 kB │ gzip:  77.22 kB
+dist/assets/GraphExplorer-C1cloUug.js   1,509.01 kB │ gzip: 404.05 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 522ms
+
+
+# 独立前端lint，exit_code=0
+# 原始路径：/tmp/aika-ordinary-lint-final.log
+
+> aiqasys-web@0.1.0 lint
+> eslint src
+
+
+
+# 独立前端build，exit_code=0
+# 原始路径：/tmp/aika-ordinary-build-final.log
+
+> aiqasys-web@0.1.0 build
+> tsc -b && vite build
+
+vite v8.0.16 building client environment for production...
+[2K
+transforming...✓ 1713 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                             0.43 kB │ gzip:   0.32 kB
+dist/assets/GraphExplorer-CExiAxIb.css      7.84 kB │ gzip:   2.16 kB
+dist/assets/index-BLbB66G7.css             49.99 kB │ gzip:  10.93 kB
+dist/assets/KnowledgeView-wvhhDuHA.js      10.38 kB │ gzip:   3.66 kB
+dist/assets/index-DWhoaAGY.js             242.13 kB │ gzip:  77.22 kB
+dist/assets/GraphExplorer-C1cloUug.js   1,509.01 kB │ gzip: 404.05 kB
+
+✓ built in 619ms
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+
+# 本地只读就绪检查
+# 原始路径：/tmp/aika-ordinary-readiness.log
+http://127.0.0.1:8000/openapi.json 200
+http://127.0.0.1:8000/api/conversations 200
+http://127.0.0.1:5173/ 200
+http://127.0.0.1:5173/api/conversations 200
+Read-only readiness only; no model message submitted
+

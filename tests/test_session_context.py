@@ -22,6 +22,11 @@ from tests.support.workspace import query_store, current
 
 @pytest.fixture(autouse=True)
 def isolated(tmp_path, monkeypatch):
+    from aika import ordinary_chat
+    from tests.support.ordinary import OrdinaryLLM
+    monkeypatch.setenv("QA_RESEARCH_CONTEXT_WINDOW", "65536")
+    monkeypatch.setenv("QA_RESEARCH_OUTPUT_RESERVE", "128")
+    monkeypatch.setattr(ordinary_chat, "create_client", lambda observer: OrdinaryLLM(observer))
     runtime = ConversationTaskRuntime()
     monkeypatch.setattr(conversation_tasks, "runtime", runtime)
     with offline_scope(tmp_path):
@@ -65,7 +70,7 @@ def test_ordinary_default_never_constructs_services_or_workers_with_dynamic_hist
     monkeypatch.setattr(api_deps, "_cached_qa_engine", forbidden)
     monkeypatch.setattr(api_deps, "source_reader", forbidden)
     monkeypatch.setattr(api_deps, "knowledge_base", forbidden)
-    monkeypatch.setattr(isolated, "_start_worker", forbidden)
+    monkeypatch.setattr(isolated, "_execute", forbidden)
     client = TestClient(api.app)
     endpoint = f"/api/conversations/{cid}/messages" + ("/stream" if stream else "")
     payload = {"question": "浪潮信息收入多少？", "request_id": "ordinary"}
@@ -74,8 +79,8 @@ def test_ordinary_default_never_constructs_services_or_workers_with_dynamic_hist
     assert report not in response.text and "| A公司 | 20 |" not in response.text
     saved = store.get(cid)["turns"][-1]
     assert saved["research_enabled"] is False and "research" not in saved
-    assert saved["status"] == "completed" and saved["events"] == []
-    assert "未执行研究" in saved["answer"] and not isolated._all_workers
+    assert saved["status"] == "completed" and any(e["type"] == "answer_delta" for e in saved["events"])
+    assert "AIKA" in saved["answer"] and saved["result"]["diagnostics"]["llm_calls"] == 1
     before = store._new_path(cid).read_bytes()
     repeated = client.post(endpoint, json=payload)
     assert repeated.status_code == 200 and store._new_path(cid).read_bytes() == before

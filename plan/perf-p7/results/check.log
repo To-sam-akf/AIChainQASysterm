@@ -1,0 +1,6 @@
+init.sh check: exit 2; git diff --check rejected pre-existing data whitespace before pytest.
+Full unmodified log: check.log.gz
+Raw log bytes: 11409342
+Raw SHA-256: 5fe9a3bac479cb143858a0b53b3cf04b856616abc33711695047d7c155f34fce
+
+Task gate: OK

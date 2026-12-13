@@ -113,8 +113,8 @@ function App() {
     if (await workspace.renameConversation(id, title)) setEditingId("");
   }
 
-  function handleSubmit(question = input) {
-    void workspace.submit(question);
+  function handleSubmit(question = input, researchOverride?: boolean) {
+    void workspace.submit(question, researchOverride);
   }
 
   async function handleClaimReview(claimId: string, payload: ClaimReviewRequest) {

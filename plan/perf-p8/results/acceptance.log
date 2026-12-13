@@ -1,0 +1,1 @@
+PASS: real HTTP cursor continuity/content/revision; cut disk prefix and exact tail; historical invariants; independent partial defect; P1 pins unchanged; external attempts 0.
