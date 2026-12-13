@@ -103,3 +103,8 @@ Standard：新增 `scripts/README.md` 分组入口说明；仅给 `migrate_postg
 ## 2026-12-06 重构 p20/p21 完成
 
 p20（Strict，离线）：最终 check 599 passed+1 skipped（358.39s）+风险触发 fault 90 passed（201.86s）+web build；全量离线 1033 passed、12 skipped（335.79s）；隔离 Vite/Chrome e2e 11 passed（30.40s）；备份恢复 2 passed；恢复/查询复用/来源失效/重复请求定向 61 passed（53.50s）。真实模型/数据库/Neo4j/部署未授权、未运行，整体保持待验证。p21：README/ARCHITECTURE/QUALITY/DECISIONS/HANDOFF/PROGRESS/操作步骤同步；S1/S2 与真实集成列为未完成项，未提交或推送。
+
+
+## 2026-12-13 显式研究模式、短期记忆与成果读取完成（离线）
+
+Strict：完成今日操作文档p1～p9；Web/API逐轮研究开关默认关闭，来源约束记忆与全会话成果身份冻结接入研究图，模型有界选节读取及原始证据/引用复用，完整请求预算与旧策略只读门槛保持。默认check884 passed/1 skipped、自动fault207 passed、全量离线1318 passed/15 skipped，Chrome14 passed，新专项29 passed，机制+TCP36 passed；集合重叠。独立只读审查无剩余阻断，隔离三目录恢复/已提交结果复用与原件字节保持通过。真实模型/embedding质量和费用对照未另行授权、未运行；未提交推送或替换主服务。配置、失败日志、回滚及限制见[实施记录](../../plan/session-memory-and-answer-style/实施记录.md)、D-053与HANDOFF。

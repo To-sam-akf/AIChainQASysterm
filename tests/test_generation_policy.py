@@ -197,7 +197,8 @@ def test_resume_generation_checks_current_operation_key_and_retry_budget(monkeyp
     # A previous input exhausted its retry. A later input has a separate key.
     operations = [NS(kind='artifact', node='generate_answer', operation_key='old-input', retry_index=1, status='unknown'),
                   NS(kind='artifact', node='generate_answer', operation_key='current-input', retry_index=latest_retry, status='unknown')]
-    state = NS(graph_checkpoint_ref='checkpoint', effective_config={'mode': 'research', 'graph_backend': 'csv', 'data_version': 'fixture'},
+    state = NS(graph_checkpoint_ref='checkpoint', effective_config={'mode': 'research', 'graph_backend': 'csv', 'data_version': 'fixture',
+               'answer_style_version': 1, 'session_context_version': 1},
                next_node='generate_answer', reason_code='generation_failed',
                budget=NS(remaining_calls=5, retries_started=used, limits=NS(max_retries=3), operations=operations))
     assert local_resume_reason(None, state) == expected

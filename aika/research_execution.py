@@ -76,6 +76,11 @@ class ResearchExecution:
                  'thinking_enabled':state.effective_config.get('thinking_enabled',False),
                  'reasoning_effort':state.effective_config.get('reasoning_effort',''),
                  'import_bundle':self.import_bundle,'timings_ms':{},'errors':[]}
+        if turn.get('session_memory') is not None:
+            graph['session_memory'] = turn['session_memory']
+            self.session_memory = turn['session_memory']
+        if turn.get('session_catalog') is not None:
+            graph['session_catalog'] = turn['session_catalog']
         key,entry = self._write_graph(state,graph,checkpoint_id=state.checkpoint_id,next_node='plan',
                                      last_completed_node=None,round_index=0,initial=True)
         additions = {**self._pending_graph_shards,key:entry}
@@ -181,6 +186,13 @@ class ResearchExecution:
         if recovery and (not state.plan.items or 'plan' not in graph or 'task_plan' not in graph):
             raise OperationBlocked(recovery['reason_code'],'初始输入来源已失效，缺少可安全重建的研究计划，请选择有效成果另建任务')
         r._resume_graph = graph
+        if graph.get('session_memory') is not None:
+            from aika.session_memory import validate_frozen_memory
+            try:
+                validate_frozen_memory(graph['session_memory'], store.get(cid))
+            except (ValueError, TypeError, KeyError):
+                raise OperationBlocked('checkpoint_invalid', '冻结记忆与原消息不匹配，请保留原任务并另建研究') from None
+            r.session_memory = graph['session_memory']
         r._source_recovery = recovery
         return r
 

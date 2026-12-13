@@ -85,6 +85,9 @@ export function useResearchWorkspace(ui: ResearchWorkspaceUi) {
   const [researchRoles, setResearchRoles] = useState<ResearchRole[]>([]);
   const [conversations, setConversations] = useState<ConversationSummary[]>(EMPTY_CONVERSATIONS);
   const [current, setCurrent] = useState<Conversation | null>(null);
+  const [researchEnabled, setResearchEnabled] = useState(() => {
+    try { return localStorage.getItem("aika.research.enabled") === "true"; } catch { return false; }
+  });
   const [thinkingEnabled, setThinkingEnabled] = useState(false);
   const [reasoningEffort, setReasoningEffort] = useState("low");
   const [sending, setSending] = useState(false);
@@ -115,6 +118,10 @@ export function useResearchWorkspace(ui: ResearchWorkspaceUi) {
     void listResearchRoles().then(payload => setResearchRoles(payload.roles)).catch(() => ui.setToast("角色资料暂不可用，请重试加载"));
     // Bootstrap data is loaded once; refresh actions are explicit.
   }, []);
+
+  useEffect(() => {
+    try { localStorage.setItem("aika.research.enabled", String(researchEnabled)); } catch { /* memory preference remains visible */ }
+  }, [researchEnabled]);
 
   useEffect(() => () => { submissionAbort.current?.abort(); }, []);
 
@@ -316,6 +323,8 @@ export function useResearchWorkspace(ui: ResearchWorkspaceUi) {
     const epoch = navigationEpoch.current;
     const trimmed = question.trim();
     if (!trimmed || sending || activeTask || followingTask?.cid === current?.id && followingTask) return;
+    if (artifactSelection && !researchEnabled) { ui.setToast("请打开研究流程后引用成果"); return; }
+    const submittedResearchEnabled = researchEnabled;
     setSending(true);
     ui.setToast("");
     const controller = new AbortController();
@@ -332,7 +341,7 @@ export function useResearchWorkspace(ui: ResearchWorkspaceUi) {
       conversationId = conversation.id;
       const requestId = crypto.randomUUID();
       setStreamingTurn({ ...createPendingTurn(trimmed, thinkingEnabled, thinkingEnabled ? reasoningEffort : ""),
-        request_id: requestId, status: "running", lead_role_id: "chief", events: [] });
+        research_enabled: submittedResearchEnabled, request_id: requestId, status: "running", lead_role_id: "chief", events: [] });
       setStreamingProgress([]);
       ui.setSelectedTurn(null);
       ui.setInput("");
@@ -349,7 +358,7 @@ export function useResearchWorkspace(ui: ResearchWorkspaceUi) {
             if (event.type === "progress") setStreamingProgress(items => nextProgressItems(items, event.message));
             if (event.type === "error") ui.setToast(event.message);
           }
-        }, requestId, controller.signal, artifactSelection);
+        }, requestId, controller.signal, artifactSelection, submittedResearchEnabled);
       if (currentIdRef.current === conversationId && epoch === navigationEpoch.current) {
         setArtifactSelection(undefined);
         setCurrent(updated);
@@ -388,6 +397,8 @@ export function useResearchWorkspace(ui: ResearchWorkspaceUi) {
     conversations,
     current,
     setCurrent,
+    researchEnabled,
+    setResearchEnabled,
     thinkingEnabled,
     setThinkingEnabled,
     reasoningEffort,

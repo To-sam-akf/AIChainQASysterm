@@ -100,6 +100,7 @@ def test_plan_lazy_artifacts_citation_and_selected_followup(page):
     workspace.get_by_role("checkbox", name="选择成果 note", exact=True).check()
     page.get_by_text("基于选中成果创建新研究", exact=True).wait_for()
     page.locator("textarea").fill("核对选中成果的风险")
+    page.get_by_role("button", name="研究流程：关", exact=True).click()
     page.get_by_role("button", name="发送问题", exact=True).click()
     page.get_by_text("后续研究受阻", exact=True).wait_for()
     assert submitted[0]["source_task_id"] == "task" and submitted[0]["artifact_ids"] == ["note"]
@@ -401,3 +402,53 @@ def test_switching_conversations_is_read_only(page):
     assert ("GET", "conversations/second", None) in requests
     assert not [row for row in requests if row[0] == "POST"]
     assert not [row for row in requests if row[1].endswith("/resume")]
+
+
+def test_research_switch_default_request_history_and_refresh(page):
+    conversation = payload()
+    submitted = []
+    def special(route, path):
+        if not path.endswith("messages/stream"):
+            return False
+        body = json.loads(route.request.post_data)
+        submitted.append(body)
+        turn = {**copy.deepcopy(conversation["turns"][0]), "task_id": "ordinary", "question": body["question"],
+                "research_enabled": body["research_enabled"], "status": "completed", "answer": "本轮未执行研究"}
+        turn.pop("research_snapshot", None)
+        conversation["turns"].append(turn)
+        route.fulfill(content_type="text/event-stream", body="event: final\ndata: " + json.dumps({"conversation": conversation, "turn": turn}) + "\n\n")
+        return True
+    requests = mock_api(page, conversation, special)
+    switch = page.get_by_role("button", name="研究流程：关", exact=True)
+    assert switch.get_attribute("aria-pressed") == "false"
+    page.locator("textarea").fill("你好")
+    page.get_by_role("button", name="发送问题", exact=True).click()
+    page.locator(".turn").last.get_by_text("普通会话 · 未执行研究", exact=True).wait_for()
+    assert submitted[0]["research_enabled"] is False
+    assert page.locator(".turn").last.locator(".research-summary").count() == 0
+    switch.click()
+    page.reload(wait_until="networkidle")
+    assert page.get_by_role("button", name="研究流程：开", exact=True).get_attribute("aria-pressed") == "true"
+    assert len(submitted) == 1 and not [row for row in requests if row[1].endswith("/resume")]
+
+
+def test_research_switch_during_submission_freezes_inflight_request(page):
+    conversation = payload()
+    pending = []
+    def special(route, path):
+        if path.endswith("messages/stream"):
+            pending.append((route, json.loads(route.request.post_data)))
+            return True
+        return False
+    mock_api(page, conversation, special)
+    page.get_by_role("button", name="研究流程：关", exact=True).click()
+    page.locator("textarea").fill("测试研究")
+    page.get_by_role("button", name="发送问题", exact=True).click()
+    page.wait_for_timeout(100)
+    assert len(pending) == 1 and pending[0][1]["research_enabled"] is True
+    page.get_by_role("button", name="研究流程：开", exact=True).click()
+    assert page.get_by_role("button", name="研究流程：关", exact=True).get_attribute("aria-pressed") == "false"
+    assert pending[0][1]["research_enabled"] is True
+    turn = {**conversation["turns"][0], "research_enabled": True, "status": "completed", "question": "测试研究"}
+    pending[0][0].fulfill(content_type="text/event-stream", body="event: final\ndata: " + json.dumps({"conversation": {**conversation, "turns": [turn]}, "turn": turn}) + "\n\n")
+    page.get_by_role("button", name="发送问题", exact=True).wait_for()

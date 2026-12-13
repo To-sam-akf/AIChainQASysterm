@@ -236,7 +236,7 @@ async def test_api_stream_replay_cursor_role_catalog_and_failed_task(tmp_path):
         roles = (await client.get('/api/agent/roles')).json()['roles']
         assert len(roles) == 5
         cid = (await client.post('/api/conversations', json={})).json()['id']
-        response = await client.post(f'/api/conversations/{cid}/messages/stream', json={'question': '@研报分析师 液冷是什么', 'request_id': 'req'})
+        response = await client.post(f'/api/conversations/{cid}/messages/stream', json={'research_enabled': True, 'question': '@研报分析师 液冷是什么', 'request_id': 'req'})
         assert response.status_code == 200
         assert 'event: role_event' in response.text
         conversation = (await client.get(f'/api/conversations/{cid}')).json()
@@ -249,9 +249,9 @@ async def test_api_stream_replay_cursor_role_catalog_and_failed_task(tmp_path):
         assert 'id: 1\n' not in replay.text
         assert 'event: final' in replay.text
         assert (await client.get(f'/api/conversations/{cid}/tasks/{turn["task_id"]}/events?after_seq=999')).status_code == 422
-        again = await client.post(f'/api/conversations/{cid}/messages', json={'question': '@研报分析师 液冷是什么', 'request_id': 'req'})
+        again = await client.post(f'/api/conversations/{cid}/messages', json={'research_enabled': True, 'question': '@研报分析师 液冷是什么', 'request_id': 'req'})
         assert len(again.json()['conversation']['turns']) == 1
-        bad = await client.post(f'/api/conversations/{cid}/messages', json={'question': 'q', 'role_id': 'invalid'})
+        bad = await client.post(f'/api/conversations/{cid}/messages', json={'research_enabled': True, 'question': 'q', 'role_id': 'invalid'})
         assert bad.status_code == 400
     finally:
         await client.aclose()

@@ -33,12 +33,13 @@ def plan_research(
     conversation_history: list[dict[str, str]] | None,
     tools: AgentTools,
     timings_ms: dict[str, float],
+    *, prepared_history: bool = False,
 ) -> tuple[list[dict[str, str]], dict[str, Any], str, QuestionPlan, AgentTaskPlan, str, Any, Any, list[AgentTraceStep]]:
     from aika.qa_generation import describe_plan_progress
 
     trace: list[AgentTraceStep] = []
     stage_start = time.perf_counter()
-    history, history_memory = engine.prepare_conversation_history(
+    history, history_memory = (list(conversation_history or []), {"strategy": "source_bound_v1"}) if prepared_history else engine.prepare_conversation_history(
         conversation_history,
         errors=tools.errors,
         llm_options=tools.llm_options,
@@ -47,7 +48,13 @@ def plan_research(
     record_timing(timings_ms, "history", stage_start)
 
     stage_start = time.perf_counter()
-    contextual_question, contextualize_call = tools.contextualize_question(question, history)
+    if prepared_history:
+        # The source-bound memory path already resolved objects and scope;
+        # legacy rewriting can re-expand an ordinal to all historical companies.
+        contextual_question = question
+        contextualize_call = AgentToolCall("contextualize_question", {"strategy": "source_bound_v1"}, result_count=1)
+    else:
+        contextual_question, contextualize_call = tools.contextualize_question(question, history)
     record_timing(timings_ms, "contextualize", stage_start)
 
     stage_start = time.perf_counter()

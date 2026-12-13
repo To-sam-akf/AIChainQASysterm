@@ -215,6 +215,8 @@ function App() {
         )}
         {view === "chat" && (
           <ChatView
+            researchEnabled={workspace.researchEnabled}
+            onResearchChange={workspace.setResearchEnabled}
             selection={artifactSelection}
             onSelection={setArtifactSelection}
             onContinue={workspace.continueTask}

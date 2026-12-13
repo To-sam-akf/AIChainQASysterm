@@ -73,6 +73,8 @@ aika mcp install --host claude-code --scope user --with-skill
 
 重启宿主后，可尝试：`使用 $aika-research 分析液冷产业链，要求保留 citation id。` 示例知识包仅用于功能体验，不代表完整投研覆盖。
 
+Web 聊天输入区提供“研究流程：关/开”，首次默认关闭。普通消息只在本地保存；需要检索、引用和核验时打开后提交。研究模式按问题组织答案，简单追问不再固定生成七栏目。会话记忆、同会话成果按需读取及验证边界见[实施记录](plan/session-memory-and-answer-style/实施记录.md)。
+
 ## 安装边界
 
 - **轻量 MCP/CLI**：`pip install aika-research-mcp` 安装 `jinja2`、`mcp`、`pydantic` 等核心依赖，使用 SQLite/CSV，不需要 FastAPI、PostgreSQL、Neo4j、模型或 embedding。

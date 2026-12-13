@@ -198,11 +198,13 @@ def conversation_markdown(conversation: dict[str, Any], *, research_config_finge
                 "",
                 f"**用户问题**：{turn.get('question', '')}",
                 "",
+                "**研究流程**：" + ("关（普通会话，未执行研究）" if turn.get("research_enabled") is False else "开"),
+                "",
             ]
         )
         if contextual_question and contextual_question != turn.get("question"):
             lines.extend([f"**上下文改写**：{contextual_question}", ""])
-        if turn.get("task_id"):
+        if turn.get("task_id") and turn.get("research_enabled") is not False:
             lines.extend([f"**任务状态**：{turn.get('status', 'completed')}", ""])
             _, recovery = inspect_research(turn, conversation_id=conversation.get("id"),
                                            expected_config_fingerprint=research_config_fingerprint)

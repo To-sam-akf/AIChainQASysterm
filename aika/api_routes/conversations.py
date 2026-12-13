@@ -7,7 +7,7 @@ from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel, ConfigDict, model_validator
+from pydantic import BaseModel, ConfigDict, StrictBool, model_validator
 
 from aika import api_deps, api_knowledge, api_projection, api_streaming
 from aika.conversation_store import (
@@ -44,6 +44,7 @@ class ResearchResumeRequest(BaseModel):
 
 class MessageCreateRequest(BaseModel):
     question: str
+    research_enabled: StrictBool = False
     thinking_enabled: bool | None = None
     reasoning_effort: str | None = None
     role_id: str | None = None
@@ -55,6 +56,8 @@ class MessageCreateRequest(BaseModel):
     def validate_artifact_selection(self):
         if (self.source_task_id is None) != (self.artifact_ids is None) or self.artifact_ids == []:
             raise ValueError("source_task_id 与非空 artifact_ids 必须同时提供")
+        if self.artifact_ids and not self.research_enabled:
+            raise ValueError("请打开研究流程后引用成果")
         return self
 
 
@@ -64,6 +67,7 @@ router = APIRouter()
 def start_conversation_task(conversation_id, request, store, engine):
     from aika.conversation_tasks import runtime, RecoveryServiceError
     from aika.research_runtime import SourceUnavailable, SourceDeleted
+    from aika.research_operations import OperationBlocked
     if not request.question.strip():
         raise HTTPException(status_code=400, detail="Question cannot be empty")
     if request.reasoning_effort and request.reasoning_effort not in api_deps.REASONING_EFFORTS:
@@ -79,6 +83,9 @@ def start_conversation_task(conversation_id, request, store, engine):
         raise HTTPException(status_code=404, detail="所选成果来源已删除，未创建后续研究任务") from None
     except SourceUnavailable as exc:
         raise HTTPException(status_code=503, detail="来源无法核验，未创建后续研究任务") from exc
+    except OperationBlocked as exc:
+        raise HTTPException(status_code=409 if exc.reason_code == "config_incompatible" else 503,
+            detail={"reason_code": exc.reason_code, "public_message": str(exc)}) from None
     except (ConversationNotFoundError, InvalidConversationError, ConversationConflictError) as exc:
         raise api_deps.http_error_from_store(exc) from exc
     except ValueError as exc:
@@ -167,7 +174,7 @@ async def append_message(conversation_id: str, request: MessageCreateRequest,
     turn = start_conversation_task(conversation_id, request, store, engine)
     while store.task_status(conversation_id, store.task(conversation_id, turn["task_id"])) in {"pending", "running"}:
         await asyncio.sleep(0.05)
-    conversation = public_conversation(store, store.capture(conversation_id))
+    conversation = public_conversation(store, store.capture(conversation_id), source_checks=request.research_enabled)
     turn = next(t for t in conversation["turns"] if t.get("task_id") == turn["task_id"])
     return {"conversation": conversation, "turn": turn}
 

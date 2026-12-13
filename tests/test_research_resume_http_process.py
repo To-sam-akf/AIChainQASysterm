@@ -167,7 +167,7 @@ def start_task(client):
     assert response.status_code == 201, response.text
     cid = response.json()["id"]
     with client.stream("POST", f"/api/conversations/{cid}/messages/stream", json={
-        "question": "浪潮信息有哪些AI服务器业务？", "request_id": "initial", "thinking_enabled": False}) as response:
+        "research_enabled": True, "question": "浪潮信息有哪些AI服务器业务？", "request_id": "initial", "thinking_enabled": False}) as response:
         assert response.status_code == 200
         # Deliberately disconnect: the server-owned execution must continue.
         next(response.iter_lines())

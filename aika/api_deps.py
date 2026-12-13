@@ -12,7 +12,7 @@ import os
 from functools import lru_cache
 from pathlib import Path
 
-from fastapi import HTTPException, status
+from fastapi import HTTPException, Request, status
 
 from aika.agents.store import AgentTaskNotFoundError, AgentTaskStore, InvalidAgentTaskError
 from aika.conversation_store import (
@@ -136,7 +136,16 @@ async def get_feedback_store() -> FeedbackStore:
     return _cached_feedback_store()
 
 
-async def get_qa_engine() -> QAEngine:
+async def get_qa_engine(request: Request) -> QAEngine | None:
+    # Message admission must precede client construction, including malformed
+    # or ordinary requests. Other QA endpoints retain their existing engine.
+    if request.url.path.endswith(("/messages", "/messages/stream")):
+        try:
+            body = await request.json()
+        except ValueError:
+            return None
+        if not isinstance(body, dict) or body.get("research_enabled") is not True:
+            return None
     return _cached_qa_engine()
 
 

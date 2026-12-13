@@ -40,7 +40,7 @@ async def test_api_conversation_lifecycle_and_multiturn_history(tmp_path: Path) 
 
         first = await client.post(
             f"/api/conversations/{conversation_id}/messages",
-            json={"question": "中际旭创和新易盛在光模块业务上的差异是什么？", "thinking_enabled": False},
+            json={"research_enabled": True, "question": "中际旭创和新易盛在光模块业务上的差异是什么？", "thinking_enabled": False},
         )
         assert first.status_code == 200
         assert first.json()["conversation"]["turns"][0]["answer"].startswith("回答：")
@@ -48,7 +48,7 @@ async def test_api_conversation_lifecycle_and_multiturn_history(tmp_path: Path) 
 
         second = await client.post(
             f"/api/conversations/{conversation_id}/messages",
-            json={"question": "继续说它们的主要风险", "thinking_enabled": True, "reasoning_effort": "medium"},
+            json={"research_enabled": True, "question": "继续说它们的主要风险", "thinking_enabled": True, "reasoning_effort": "medium"},
         )
         assert second.status_code == 200
         assert engine.calls[1]["history"] == [
@@ -86,7 +86,7 @@ async def test_api_rejects_empty_question_and_missing_conversation(tmp_path: Pat
     engine = FakeEngine()
     client = make_test_client(tmp_path, engine)
     try:
-        empty = await client.post("/api/conversations/missing/messages", json={"question": "   "})
+        empty = await client.post("/api/conversations/missing/messages", json={"research_enabled": True, "question": "   "})
         missing = await client.get("/api/conversations/missing")
 
         assert empty.status_code == 400
@@ -173,7 +173,7 @@ async def test_api_eval_runs_and_feedback_endpoints(tmp_path: Path) -> None:
         listed_feedback = await client.get("/api/feedback")
         invalid_feedback = await client.post(
             "/api/feedback",
-            json={"question": "液冷有哪些证据？", "citation_ids": []},
+            json={"research_enabled": True, "question": "液冷有哪些证据？", "citation_ids": []},
         )
 
         assert listed_runs.status_code == 200
@@ -298,8 +298,8 @@ async def test_missing_research_services_block_sync_stream_and_independent_tasks
     try:
         cid = (await client.post("/api/conversations", json={})).json()["id"]
         for path, body in (
-            (f"/api/conversations/{cid}/messages", {"question": "浪潮信息有哪些产品？"}),
-            (f"/api/conversations/{cid}/messages/stream", {"question": "浪潮信息有哪些产品？"}),
+            (f"/api/conversations/{cid}/messages", {"research_enabled": True, "question": "浪潮信息有哪些产品？"}),
+            (f"/api/conversations/{cid}/messages/stream", {"research_enabled": True, "question": "浪潮信息有哪些产品？"}),
             ("/api/agent/tasks", {"goal": "液冷产业链", "task_type": "research_brief"}),
         ):
             response = await client.post(path, json=body)

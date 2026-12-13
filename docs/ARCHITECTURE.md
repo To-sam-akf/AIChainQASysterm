@@ -5,8 +5,8 @@
 ## 入口和职责
 
 - `main.py` → `aika.cli`：本地 API、Web、独立研究 Agent、demo 和评测入口。React/Vite 在 `web/src`，通过 `/api` 访问 `aika.api` 装配的 FastAPI 路由；领域路由位于 `aika/api_routes/`。
-- API 中的 `ConversationStore` 和 `conversation_tasks` 管理会话、后台任务、角色事件和 SSE 重放；知识管理意图经 `knowledge_base`，其他问题经 `QAEngine`。任务状态和事件持久化到 `data/conversations`；当前设计为单用户、单后端进程。
-- `QAEngine` 的普通同步/流式请求统一通过 `agents/qa_agent.py` 进入 `LangGraphAgentRunner`，集中协调器调度检索。`agent_state.py` 唯一定义共享 DTO，`agent_support.py` 提供共享规划、结果组装和合并；`agent_runner.py` 仅保留兼容重导出，legacy/fixed workflow 执行逻辑已退役。独立任务调用 QAEngine 公共入口。
+- API 中的 `ConversationStore` 和 `conversation_tasks` 管理会话、后台任务、角色事件和 SSE 重放；显式开启研究后，知识管理意图经 `knowledge_base`，研究问题经 `QAEngine`；关闭时只做本地普通会话处理。任务状态和事件持久化到 `data/conversations`；当前设计为单用户、单后端进程。
+- `QAEngine` 的研究同步/流式请求统一通过 `agents/qa_agent.py` 进入 `LangGraphAgentRunner`，集中协调器调度检索。`agent_state.py` 唯一定义共享 DTO，`agent_support.py` 提供共享规划、结果组装和合并；`agent_runner.py` 仅保留兼容重导出，legacy/fixed workflow 执行逻辑已退役。独立任务调用 QAEngine 公共入口。
 - `qa_config.py` 集中解析模式、选择与能力配置，`qa_services.py` 分离本地装配和研究准入。`QA_MODE=research|demo` 默认 research，离线 CLI 显式 demo；启动/状态读取不构造研究客户端，必要服务在新任务或显式继续时装配并执行只读就绪检查。历史来源核验通过独立数据库 reader，不构造生成或 embedding 模型。
 - CLI 的 `agents/research_agent.py` 是另一条独立研究任务路径，组织研究结果和报告；不应与会话 QA 的角色展示视为同一执行器。
 - `aika/aika_mcp/server.py` 注册 MCP 工具，`aika/aika_mcp/tools.py` 通过 `aika_core` 的 SQLite/CSV 等后端提供证据、公司和图谱研究能力；`aika/aika_cli.py` 提供安装、索引等公开 CLI。它不是 Web 请求的必经代理。Skill 在 `skills/aika-research`，打包配置包含示例知识包和 Skill。
@@ -15,7 +15,7 @@
 
 ## 问答、检索和核验
 
-会话消息 → API 创建/恢复任务 → 角色上下文 → `QAEngine` → 规划及上下文处理 → 图谱、原文 RAG、结构化研究和语义检索工具 → 证据排序及必要时补检 → 生成答案 → `agents/verification.py` 核对答案与引用，必要时修订或收缩到证据摘录 → 保存事件并推送 SSE。LangGraph 中包含对应的检索和 `verify_answer` 节点，工具封装见 `agent_tools.py`；具体分支随配置及数据可用性变化。图谱由配置明确选择 CSV 或 Neo4j，空结果与故障不触发后端或数据目录切换；PostgreSQL 检索实现位于 `postgres_retrieval.py`，语义检索依赖 embedding 配置。离线 CSV 演示不证明 PostgreSQL、模型或语义检索有效。
+开启研究的会话消息 → API 创建/恢复任务 → 角色上下文 → `QAEngine` → 规划及上下文处理 → 图谱、原文 RAG、结构化研究和语义检索工具 → 证据排序及必要时补检 → 生成答案 → `agents/verification.py` 核对答案与引用，必要时修订或收缩到证据摘录 → 保存事件并推送 SSE。LangGraph 中包含对应的检索和 `verify_answer` 节点，工具封装见 `agent_tools.py`；具体分支随配置及数据可用性变化。图谱由配置明确选择 CSV 或 Neo4j，空结果与故障不触发后端或数据目录切换；PostgreSQL 检索实现位于 `postgres_retrieval.py`，语义检索依赖 embedding 配置。离线 CSV 演示不证明 PostgreSQL、模型或语义检索有效。
 
 动态资料在 `knowledge_base.py` 管理接收、处理、索引、重试和删除；正文及检索块使用 PostgreSQL，关键词与语义状态分开。会话存储、资料删除和历史引用脱敏逻辑分别见 `conversation_store.py`、`knowledge_base.py`、`api_projection.py`。数据导入/迁移由 README 中显式脚本操作，Harness 不自动执行。默认研究数据路径为 `data/curated/`（`aika/aika_core/data_paths.py`）；该目录所需私有资料的完整性应在集成环境另行确认。
 
@@ -51,6 +51,18 @@ ResearchState 与 Store 提交共同使用版本化发布合同；允许研究�
 [P12 工具与回滚交接](../plan/p0/p12真实验收与回滚交接.md)提供本地冻结、离线演练和单独授权后的真实验收进程。真实进程只读专用数据库，验证冻结三公司检索块及数据库快照，物理调用预占日志跨重启保留。[真实结果](../plan/p0/p12真实集成验收结果.md)已覆盖实际浏览器→API→LangGraph→专用PostgreSQL/模型的两处中断恢复及服务故障；首轮报告warn/partial。[后续补验](../plan/p0/p12最终报告后追问补验.md)已完成父报告后的成果追问、同任务真实语义共享原文去重后发布及显式恢复；本次约定P0核心行为闭环已验收，研究质量仍warn/partial。验收工具prepare冻结另授累计额度并接续原账本（默认48/24，本次60/24、实际54/3），真实启动不能覆盖；不改变生产调度、HTTP或状态格式。动态资料完整写入生命周期、Neo4j、生产部署未验收。
 
 真实验收修正将静态原文的时期、发布/下载时间及PDF版本从登记清单按report/chunk身份绑定，未知或冲突保持未知。补检在持久预占前按原预算选择波次，优先完全缺证公司；综合摘要保留已接受的公司代表原文。模型上下文使用无损JSON序列化及当前请求重复字段的位置投影，来源检查与最终请求硬计数保留，原对象不改写。
+
+## 会话模式、短期记忆与同会话成果读取（2026-12-13）
+
+Web 输入区显式提交 `research_enabled`，新客户端默认关闭并保存本机选择；这是逐轮研究准入开关，与部署 `QA_MODE`、思考模式和回答篇幅分开。关闭时 `api_deps.get_qa_engine` 不构造研究引擎，`ConversationTaskRuntime.submit` 同步保存普通问答，不创建研究状态或 worker；普通响应/SSE 用 `source_checks=False` 隐藏未经在线核验的历史动态成果，数据库、模型和检索调用为零。查看既有研究的独立 GET 仍沿用来源核验。
+
+`session_memory.py` 在提交时从用户原消息构建版本化派生记忆；原消息和成果工作区仍是权威。相同源摘要与有效缓存直接复用提取字段；新增/变化的消息重新提取，不调用模型。公司别名按原消息顺序解析，年份/单位/纠正保留原文定位，假设性冲突留作歧义；只有完整研究且核验通过才关闭整题。长助手正文只保留成果 ID、哈希、状态和原核验标记。当前消息也先纳入记忆，再冻结输入；恢复只检查被覆盖原消息，不吸收后续消息。损坏缓存由原记录重建，损坏冻结输入拒绝续跑。
+
+`session_artifacts.py` 从现有报告对象重建同会话章节定位，目录不另存报告正文；节保留标题、时期、单位和整张表格。首期关键词/元数据搜索，不新增 embedding。新任务冻结候选 ID/哈希，规划阶段由受原调用账本约束的模型选择受控章节；搜索、读取经持久操作输出复用，规范序列化保证恢复身份一致。每次读核验会话、manifest、哈希及完整来源依赖。单次4096、累计8192 token、4轮读循环写入冻结配置；重复节在成功receipt之前拒绝，轮数/额度结束有明确诊断。旧结论带原任务引用范围，只有所读节实际引用的原始证据重新进入现有审核/选证路径，最终本轮E编号独立分配。`import_provenance.artifact_mapping` 是多父完整血缘权威；manifest的单个`origin_*`只代表一个稳定来源，同内容来源依赖冲突拒绝覆盖。
+
+`ContextBudget`/`ModelTokenCounter` 继续在每次物理请求前检查完整装配并持久预占。有效条件以固定来源原文加入所有请求，最终选证预检与实际调用使用相同装配；不能靠删关键历史满足额度。真实模型客户端必须显式配置窗口。`QA_SESSION_MEMORY_HIGH_TOKENS`/`LOW_TOKENS` 可配置高低水位，仅越高水位才移除无关已回答原文；默认二者都取有效硬输入上限，未把80%/60%固化为产品参数，也未加入摘要模型调用。关键材料过大明确拒绝，保持现有length/半稿/unknown预算规则。
+
+新任务冻结 `answer_style_version=1`、`session_context_version=1` 和模式/读取额度/水位，旧任务缺策略版本只能读取与导出，不能套新版提示续跑。新同步和流式生成共用按问题组织的提示策略；引用、覆盖核验和发布合同继续生效。新增行为的离线/浏览器验收见 [实施记录](../plan/session-memory-and-answer-style/实施记录.md)，真实模型/embedding质量验收未在本轮运行。
 
 ## 实现演进与阶段边界
 

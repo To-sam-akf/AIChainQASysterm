@@ -253,7 +253,7 @@ def test_bad_requests_and_same_session_import_validation(tmp_path):
                   {"source_task_id": "research", "artifact_ids": ["/tmp/path"]}):
         assert client.post(f"/api/conversations/{cid}/messages", json={"question": "new", **extra}).status_code == 422
     other = store.create()["id"]
-    result = client.post(f"/api/conversations/{other}/messages", json={"question": "new", "source_task_id": "research", "artifact_ids": ["missing"]})
+    result = client.post(f"/api/conversations/{other}/messages", json={"research_enabled": True, "question": "new", "source_task_id": "research", "artifact_ids": ["missing"]})
     assert result.status_code == 404 and not store.get(other)["turns"]
 
 
@@ -273,6 +273,7 @@ def test_completed_parent_selected_followup_preserves_parent_and_provenance(tmp_
     old_objects = {path: path.read_bytes() for path in store.workspace.object_path(
         cid, "research", state["manifest"][selected]["content_hash"]).parent.iterdir() if path.is_file()}
     response = client.post(f"/api/conversations/{cid}/messages", json={
+        "research_enabled": True,
         "question": "基于选中成果说明浪潮信息的AI服务器业务，保留原文引用与资料不足。",
         "request_id": "post-completion-followup", "thinking_enabled": False,
         "source_task_id": "research", "artifact_ids": [selected]})

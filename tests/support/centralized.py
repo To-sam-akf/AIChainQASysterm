@@ -71,6 +71,8 @@ class StructuredMultiAgentLLM:
     def chat_json(self, *, system_prompt, user_prompt, temperature=0.0, **kwargs):
         del temperature, kwargs
         payload = json.loads(user_prompt)
+        if "你正在读取同会话旧研究成果" in system_prompt:
+            return {"action": "done"}
         if "中心调度 Agent" in system_prompt:
             return {
                 "assignments": [

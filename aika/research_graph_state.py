@@ -29,7 +29,7 @@ PERSISTENT_FIELDS = frozenset({
     "raw_cards", "evidence_cards", "summary_metadata", "answer", "reasoning_content",
     "generation_diagnostics", "answer_call", "refused_metric", "generation_context",
     "retrieval_outputs", "result", "planned_assignments", "generation_id",
-    "runtime_metadata", "import_bundle", "source_recovery",
+    "runtime_metadata", "import_bundle", "source_recovery", "session_memory", "session_catalog",
 })
 
 _PLAN = {"question", "history", "history_memory", "contextual_question", "plan",
@@ -82,6 +82,7 @@ def _field_types():
         "result": dict[str, Any], "planned_assignments": list[types["AgentAssignment"]],
         "generation_id": str | None, "runtime_metadata": dict[str, Any],
         "import_bundle": dict[str, Any] | None, "source_recovery": bool,
+        "session_memory": dict[str, Any], "session_catalog": list[dict[str, Any]],
     }
 
 

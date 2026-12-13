@@ -131,6 +131,8 @@ def local_resume_reason(store, state):
     """Return a local obstacle; online source validity is deliberately deferred."""
     if state.effective_config.get("p7_execution_enabled") or state.graph_checkpoint_ref:
         config = state.effective_config
+        if config.get("answer_style_version") != 1 or config.get("session_context_version") != 1:
+            return "config_incompatible"
         if config.get("selection_audit_version") == 1 and (
                 config.get("final_selection_version") != 1 or config.get("publication_contract_version") != 1):
             return "config_incompatible"

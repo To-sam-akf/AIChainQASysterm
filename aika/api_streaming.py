@@ -67,7 +67,7 @@ def read_batch(store, conversation_id, task_id, cursor, source_state=None):
     else:
         observed_sources = source_state
     if last_seq(turn) > cursor or terminal or observed_sources != source_state:
-        conversation = public_conversation(store, captured)
+        conversation = public_conversation(store, captured, source_checks=turn.get("research_enabled") is not False)
         turn = next(t for t in conversation["turns"] if t.get("task_id") == task_id)
         if turn.get("source_redacted") or observed_sources != source_state:
             frames.append(sse_event("research_snapshot", {"snapshot": turn["research_snapshot"]}))

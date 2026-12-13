@@ -306,6 +306,9 @@ class ConversationTaskRuntime:
 
     def submit(self, store: ConversationStore, conversation_id: str, request: dict[str, Any],
                engine: Any, knowledge_handler: Callable, redact: Callable) -> dict[str, Any]:
+        request = {"research_enabled": False, **request}
+        if type(request["research_enabled"]) is not bool:
+            raise ValueError("research_enabled 必须为布尔值")
         with self._lock:
             if self._closed or conversation_id in store.execution_disabled:
                 raise ConversationConflictError("服务正在关闭或存储不可用，请稍后重试")
@@ -319,12 +322,30 @@ class ConversationTaskRuntime:
                     if existing.get("request_signature") != signature:
                         raise ConversationConflictError("相同请求 ID 的内容不一致")
                     return existing
+        if request.get("research_enabled") is False:
+            if request.get("source_task_id") or request.get("artifact_ids"):
+                raise ValueError("请打开研究流程后引用成果")
+            from aika.session_memory import ordinary_answer, build_session_memory
+            conversation = store.get(conversation_id)
+            memory = build_session_memory(conversation, (conversation.get("turns") or [{}])[-1].get("session_memory"))
+            answer = ordinary_answer(question, memory)
+            turn = {"created_at": now_iso(), "task_id": uuid.uuid4().hex,
+                    "request_id": request.get("request_id") or uuid.uuid4().hex,
+                    "request_signature": signature, "question": question, "answer": answer,
+                    "research_enabled": False, "status": "completed", "lead_role_id": lead,
+                    "thinking_enabled": request["thinking_enabled"], "reasoning_effort": request["reasoning_effort"],
+                    "events": [], "result": {**empty_result(question, answer), "answer_type": "conversation",
+                        "diagnostics": {"ordinary_answered": not answer.startswith("本轮未执行研究")}},
+                    "session_memory": memory}
+            turn["session_memory"] = build_session_memory({**conversation, "turns": [*conversation["turns"], turn]}, memory)
+            return store.begin_task(conversation_id, turn)[0]
         from aika import api_knowledge
         if lead != "librarian" and not api_knowledge.is_knowledge_command(question) and hasattr(engine, "require_ready"):
             engine.require_ready()
         turn = {"created_at": now_iso(), "task_id": uuid.uuid4().hex,
                 "request_id": request.get("request_id") or uuid.uuid4().hex,
                 "request_signature": signature, "question": question, "answer": "",
+                "research_enabled": True,
                 "status": "pending", "lead_role_id": lead, "events": [],
                 "thinking_enabled": request["thinking_enabled"], "reasoning_effort": request["reasoning_effort"],
                 "result": empty_result(question)}
@@ -346,10 +367,19 @@ class ConversationTaskRuntime:
             turn["import_selection"] = {"source_task_id": request["source_task_id"], "artifact_ids": list(dict.fromkeys(request["artifact_ids"]))}
         if research:
             # Freeze the inputs before the turn becomes visible or a worker starts.
-            history = [{"role": "user", "content": previous["question"]}
-                for previous in store.get(conversation_id)["turns"]
-                if previous.get("status") == "completed" and not api_knowledge.is_knowledge_command(previous.get("question", ""))][-1:]
-            research.initialize_inputs(turn, [] if research.import_bundle else history)
+            from aika.session_memory import build_session_memory, memory_history, select_memory_context
+            conversation = store.get(conversation_id)
+            memory = build_session_memory({**conversation, "turns": [*conversation["turns"], turn]},
+                (conversation.get("turns") or [{}])[-1].get("session_memory"))
+            config = turn["research"]["effective_config"]
+            memory = select_memory_context(memory, question, count=research.counter,
+                high_water=config["memory_high_water_tokens"], low_water=config["memory_low_water_tokens"])
+            turn["session_memory"] = memory
+            if not research.import_bundle:
+                from aika.session_artifacts import SessionArtifactReader
+                turn["session_catalog"] = SessionArtifactReader(store, conversation_id, source_status=research.source_status,
+                    counter=research.counter).freeze_catalog()
+            research.initialize_inputs(turn, memory_history(memory))
         with self._lock:
             if self._closed:
                 raise ConversationConflictError("服务正在关闭，请稍后重试")

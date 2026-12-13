@@ -127,13 +127,14 @@ export async function streamMessage(
   onEvent: (event: MessageStreamEvent) => void,
   requestId = crypto.randomUUID(),
   signal?: AbortSignal,
-  selection?: ArtifactSelection
+  selection?: ArtifactSelection,
+  researchEnabled = false
 ): Promise<Conversation> {
   const response = await fetch(`/api/conversations/${encodeURIComponent(id)}/messages/stream`, {
     method: "POST", signal,
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ question, thinking_enabled: thinkingEnabled, reasoning_effort: reasoningEffort,
-      request_id: requestId, ...selection })
+      request_id: requestId, research_enabled: researchEnabled, ...selection })
   });
   return consumeMessageStream(response, onEvent);
 }

@@ -33,6 +33,9 @@ NODE_EDGES = {None: {"plan"}, "plan": {"dispatch"}, "dispatch": {"query_wave"},
               "generate_answer": {"verify_answer"}, "verify_answer": {"publish", None},
               "publish": {None}}
 SAFE_CONFIG_KEYS = {
+    "session_context_version", "answer_style_version", "research_enabled",
+    "artifact_read_max_tokens", "artifact_read_total_tokens", "artifact_read_max_rounds",
+    "memory_high_water_tokens", "memory_low_water_tokens",
     "mode",
     "agent_runner", "enable_agent", "agent_max_steps", "enable_hyde", "enable_llm_planner",
     "enable_llm_cypher", "contextualizer_mode", "rerank_mode", "rag_top_k", "semantic_top_k",
@@ -70,6 +73,14 @@ def freeze_effective_config(raw: dict) -> dict[str, JsonValue]:
 def _validate_config(config):
     if set(config) - SAFE_CONFIG_KEYS:
         raise ValueError("Effective config contains non-public settings")
+    for key in ("answer_style_version", "session_context_version"):
+        if key in config and (type(config[key]) is not int or config[key] != 1):
+            raise ValueError("Unsupported " + key)
+    for key in ("artifact_read_max_tokens", "artifact_read_total_tokens", "artifact_read_max_rounds", "memory_high_water_tokens", "memory_low_water_tokens"):
+        if key in config and (type(config[key]) is not int or config[key] <= 0):
+            raise ValueError("Invalid " + key)
+    if "research_enabled" in config and config["research_enabled"] is not True:
+        raise ValueError("Research execution must freeze research_enabled=true")
     if "selection_audit_version" in config and (type(config["selection_audit_version"]) is not int or config["selection_audit_version"] != 1):
         raise ValueError("Unsupported selection audit version")
     for key in ("final_selection_version", "publication_contract_version"):

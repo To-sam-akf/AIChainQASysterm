@@ -133,7 +133,7 @@ def test_real_runtime_reserves_before_handler_and_does_not_repeat_unknown_write(
         saved = store.get(cid)['turns'][0]
         assert saved['management_ledger']['operations'][0]['status'] == 'prepared'
         raise RuntimeError('api_key=secret response after accepted write')
-    turn = runtime.submit(store, cid, {'question': '收录知识库资料“内容”', 'thinking_enabled': False,
+    turn = runtime.submit(store, cid, {'research_enabled': True, 'question': '收录知识库资料“内容”', 'thinking_enabled': False,
                           'reasoning_effort': ''}, SimpleNamespace(), handler, lambda c: c)
     deadline = time.monotonic() + 5
     while store.task(cid, turn['task_id'])['status'] in {'pending', 'running'} and time.monotonic() < deadline:

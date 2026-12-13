@@ -10,7 +10,7 @@ export function ResearchSummary({ turn, onOpen, onResume, busy, conflict }: {
   turn: ConversationTurn; onOpen: () => void; onResume?: () => void; busy?: boolean; conflict?: boolean;
 }) {
   const state = turn.research_snapshot;
-  if (!state) return null;
+  if (!state || turn.research_enabled === false) return null;
   const items = state.plan.items || [];
   const complete = items.filter(item => item.status === "completed").length;
   return <section className="research-summary" aria-label="研究进度">

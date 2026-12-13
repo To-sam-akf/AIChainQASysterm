@@ -34,6 +34,8 @@ ProgressCallback = Callable[[dict[str, Any]], None]
 
 
 class LangGraphAgentState(TypedDict, total=False):
+    session_memory: dict[str, Any]
+    session_catalog: list[dict[str, Any]]
     question: str
     conversation_history: list[dict[str, str]] | None
     thinking_enabled: bool | None
@@ -385,14 +387,21 @@ class LangGraphAgentRunner:
 
     def _plan_node(self, state: LangGraphAgentState) -> dict[str, Any]:
         self._progress(state, "agent_plan", "中心调度 Agent 正在规划问题和证据目标")
+        from aika.session_memory import contextual_question
+        memory = state.get("session_memory")
+        question = contextual_question(str(state.get("question") or ""), memory) if memory else str(state.get("question") or "")
         history, history_memory, contextual_question, plan, task_plan, planner_source, generated, hyde_query, trace = plan_research(
             self.engine, self.max_steps,
-            str(state.get("question") or ""),
+            question,
             state.get("conversation_history"),
             state["tools"],
             state["timings_ms"],
+            prepared_history=bool(memory),
         )
         task_plan = replace(task_plan, budgets=replace(task_plan.budgets, max_llm_calls=state["llm_budget"].max_calls))
+        if self.research_runtime and memory:
+            from aika.session_artifacts import run_session_reads
+            run_session_reads(self.research_runtime, state, contextual_question)
         session = (self.research_runtime.attach(plan, task_plan) if self.research_runtime
                    else ResearchPlanSession(plan, task_plan))
         return {

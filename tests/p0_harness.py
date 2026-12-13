@@ -295,6 +295,7 @@ def run_baseline(output_dir):
         try:
             cid = store.create()["id"]
             turn = runtime.submit(store, cid, {
+                "research_enabled": True,
                 "question": config["question"], "request_id": "p0-baseline-v1",
                 "thinking_enabled": config["request"]["thinking_enabled"],
                 "reasoning_effort": config["request"]["reasoning_effort"],

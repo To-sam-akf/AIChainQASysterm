@@ -82,7 +82,7 @@ async def verify(output, max_http_requests, *, question, task_max_calls, rag_onl
             response.raise_for_status()
             cid = response.json()["id"]
             response = await asyncio.wait_for(client.post(f"/api/conversations/{cid}/messages", json={
-                "question": question,
+                "research_enabled": True, "question": question,
                 "thinking_enabled": False, "request_id": "p5-real-first"}), timeout=600)
             response.raise_for_status()
             parent = response.json()["turn"]
@@ -99,7 +99,7 @@ async def verify(output, max_http_requests, *, question, task_max_calls, rag_onl
             owner = entries[selection]["plan_item_id"]
             company = next(item["company"] for item in original["research"]["plan"]["items"] if item["id"] == owner)
             response = await asyncio.wait_for(client.post(f"/api/conversations/{cid}/messages", json={
-                "question": f"基于选中成果进一步说明{company}已获原文支持的产品业务，保留引用与原资料适用时期。",
+                "research_enabled": True, "question": f"基于选中成果进一步说明{company}已获原文支持的产品业务，保留引用与原资料适用时期。",
                 "source_task_id": parent["task_id"], "artifact_ids": [selection],
                 "thinking_enabled": False, "request_id": "p5-real-followup"}), timeout=600)
             response.raise_for_status()

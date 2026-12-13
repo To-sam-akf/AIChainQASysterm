@@ -19,7 +19,7 @@ def wait_for(store, conversation_id, task_id, predicate=lambda t: t['status'] no
 
 
 def request(question="液冷是什么", **kwargs):
-    return {"question": question, "thinking_enabled": False, "reasoning_effort": "", **kwargs}
+    return {"question": question, "research_enabled": True, "thinking_enabled": False, "reasoning_effort": "", **kwargs}
 
 
 class GatedEngine(FakeEngine):

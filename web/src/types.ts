@@ -58,6 +58,7 @@ export interface KnowledgeDocument {
 }
 
 export interface ConversationTurn {
+  research_enabled?: boolean;
   task_id?: string;
   request_id?: string;
   lead_role_id?: string;

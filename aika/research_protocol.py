@@ -66,7 +66,7 @@ def public_manifest(raw):
     return result
 
 
-def artifact_validity(raw):
+def artifact_validity(raw, *, source_checks=True):
     """Check source/dependency closure independently for each immutable artifact.
 
     Historical invalidated objects must not poison independent current outputs.
@@ -93,7 +93,7 @@ def artifact_validity(raw):
             identity = (source.get("source_id"), source.get("version"))
             if identity not in sources:
                 try:
-                    sources[identity] = live_source_status(source, retrieval_store=api_deps.source_reader().store)
+                    sources[identity] = live_source_status(source, retrieval_store=api_deps.source_reader().store) if source_checks else "unavailable"
                 except Exception:
                     sources[identity] = "unavailable"
             statuses.append(sources[identity])
@@ -204,7 +204,7 @@ def snapshot(turn, conversation_id):
         "source_unavailable": bool(turn.get("source_unavailable"))}
 
 
-def _turn_policy(source, visible):
+def _turn_policy(source, visible, *, source_checks=True):
     hidden = bool(visible.get("source_redacted"))
     raw = source.get("research") if isinstance(source.get("research"), dict) else {}
     try:
@@ -212,7 +212,7 @@ def _turn_policy(source, visible):
         raw = readable_research(raw).model_dump(mode="json") if raw else {}
     except (ValueError, TypeError):
         raw = {}
-    validity = artifact_validity(raw)
+    validity = artifact_validity(raw, source_checks=source_checks)
     bad_sources = any(status != "valid" for status in validity.values())
     mask_events = hidden or bad_sources
     report_valid = raw.get("report_artifact_id") and validity.get(raw["report_artifact_id"]) == "valid"
@@ -265,12 +265,18 @@ def public_increment(store, conversation, task_id, after_seq):
     return events, _source_state(visible, validity, hidden, mask_events), hidden
 
 
-def public_conversation(store, conversation):
+def public_conversation(store, conversation, *, source_checks=True):
     """Use one captured JSON document; online checks never reread task progress."""
     from aika import api_projection
     original = conversation if all("recovery" in turn for turn in conversation["turns"]) else store.with_research_views(conversation)
     try:
-        redacted = api_projection.redact_deleted_sources(copy.deepcopy(original))
+        if source_checks:
+            redacted = api_projection.redact_deleted_sources(copy.deepcopy(original))
+        else:
+            redacted = copy.deepcopy(original)
+            for turn in redacted["turns"]:
+                if api_projection.has_dynamic_source(turn):
+                    turn.update(source_unavailable=True, source_redacted=True)
     except Exception:
         # Still expose readable recovery metadata, but never unchecked content.
         redacted = copy.deepcopy(original)
@@ -279,9 +285,9 @@ def public_conversation(store, conversation):
                 turn.update(source_unavailable=True, source_redacted=True)
     result = {key: safe_json(original[key]) for key in ("id", "title", "created_at", "updated_at", "pinned", "deletion") if key in original}
     result["turns"] = []
-    turn_fields = {"task_id", "request_id", "created_at", "question", "answer", "status", "outcome", "error", "lead_role_id", "thinking_enabled", "reasoning_effort", "result", "recovery", "import_selection", "source_redacted", "source_unavailable", "source_stale", "source_versions"}
+    turn_fields = {"task_id", "request_id", "created_at", "question", "answer", "status", "outcome", "error", "lead_role_id", "thinking_enabled", "reasoning_effort", "research_enabled", "result", "recovery", "import_selection", "source_redacted", "source_unavailable", "source_stale", "source_versions"}
     for source, visible in zip(original["turns"], redacted["turns"]):
-        visible, raw, validity, hidden, mask_events, report_valid = _turn_policy(source, visible)
+        visible, raw, validity, hidden, mask_events, report_valid = _turn_policy(source, visible, source_checks=source_checks)
         turn = safe_json({k: v for k, v in visible.items() if k in turn_fields})
         if hidden or (report_valid and mask_events):
             # Retain the legacy result interface without its derived content.

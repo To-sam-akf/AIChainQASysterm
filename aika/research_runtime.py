@@ -215,9 +215,17 @@ class TaskResearchRuntime(ResearchExecution):
 
     @classmethod
     def initial(cls, store, cid, turn, engine):
+        from aika.llm_client import OpenAICompatibleClient
+        if isinstance(engine.llm_client, OpenAICompatibleClient) and getattr(engine, "research_context_budget", None) is None:
+            raise ValueError("请显式配置 QA_RESEARCH_CONTEXT_WINDOW 及有效输出预留后启动研究")
         budget = getattr(engine, "research_context_budget", None) or ContextBudget(65536,
             max(4096, int(getattr(engine.llm_client, "max_tokens", 4096))), 1024, 4096)
         budget.available
+        import os
+        high_water = int(os.getenv("QA_SESSION_MEMORY_HIGH_TOKENS", str(budget.available)))
+        low_water = int(os.getenv("QA_SESSION_MEMORY_LOW_TOKENS", str(high_water)))
+        if not 0 < low_water <= high_water <= budget.available:
+            raise ValueError("Invalid session memory watermarks")
         model_id = str(getattr(engine.llm_client, "model", None) or getattr(engine.llm_client, "model_id", "offline"))
         counter = getattr(engine, "research_token_counter", None) or ModelTokenCounter(model_id)
         if isinstance(counter, ModelTokenCounter):
@@ -227,6 +235,9 @@ class TaskResearchRuntime(ResearchExecution):
             model_id=model_id,
             effective_config={**{key: value for key, value in vars(engine).items() if key in SAFE_CONFIG_KEYS},
                               "agent_runner": "langgraph", "multi_agent_max_llm_calls": engine.multi_agent_max_llm_calls,
+                              "session_context_version": 1, "answer_style_version": 1, "research_enabled": True,
+                              "artifact_read_max_tokens": 4096, "artifact_read_total_tokens": 8192, "artifact_read_max_rounds": 4,
+                              "memory_high_water_tokens": high_water, "memory_low_water_tokens": low_water,
                               "max_retrieval_rounds": engine.agent_max_steps, "max_retries": retry_limit,
                               "reserved_final_calls": 2,
                               "thinking_enabled": bool(turn["thinking_enabled"]), "reasoning_effort": turn["reasoning_effort"] or "",
@@ -551,10 +562,10 @@ class TaskResearchRuntime(ResearchExecution):
         if self.import_bundle and not session.cutoff:
             session.cutoff = self.import_bundle["cutoff_date"]
         self.save_plan(session)
-        if self.import_bundle:
+        for bundle in ([self.import_bundle] if self.import_bundle else getattr(self, "session_import_bundles", [])):
             from aika.professional_qa import EvidenceCard
             copied = {}
-            for imported in self.import_bundle["artifacts"]:
+            for imported in bundle["artifacts"]:
                 old_entry, payload = imported["entry"], imported["payload"]
                 inherited_sources = source_dependencies(payload)
                 kind = old_entry.type
@@ -569,12 +580,21 @@ class TaskResearchRuntime(ResearchExecution):
                              next(i for i in session.plan.items if i.kind == "comparison"))
                 if isinstance(payload, dict) and kind == "note":
                     payload = {**payload, "status": "unverified", "import_requires_reverification": True}
+                previous_entries = dict(session.artifacts.manifest)
                 key = session.artifacts.add(owner.id, kind, "plan", payload,
                     [copied[ref] for ref in old_entry.artifact_dependencies])
-                session.artifacts.manifest[key] = ArtifactEntry.model_validate({**session.artifacts.manifest[key].model_dump(),
-                    "origin_task_id": self.import_bundle["source_task_id"], "origin_artifact_id": imported["artifact_id"],
+                imported_entry = ArtifactEntry.model_validate({**session.artifacts.manifest[key].model_dump(),
+                    "origin_task_id": bundle["source_task_id"], "origin_artifact_id": imported["artifact_id"],
                     "source_dependencies": list({s.model_dump_json(): s for s in
                         [*session.artifacts.manifest[key].source_dependencies, *old_entry.source_dependencies, *inherited_sources]}.values())})
+                previous = previous_entries.get(key)
+                if previous is not None and previous.origin_task_id:
+                    if {s.model_dump_json() for s in previous.source_dependencies} != {s.model_dump_json() for s in imported_entry.source_dependencies}:
+                        raise SourceUnavailable("相同成果的来源依赖冲突，不能覆盖已提交血缘")
+                    # One representative stays immutable; the multi-parent
+                    # authority is import_provenance.artifact_mapping below.
+                    imported_entry = previous
+                session.artifacts.manifest[key] = imported_entry
                 copied[imported["artifact_id"]] = key
                 if kind == "evidence":
                     self.imported_cards.append(EvidenceCard(**{"citation_id": "", **{key: value for key, value in payload.items()
@@ -582,14 +602,27 @@ class TaskResearchRuntime(ResearchExecution):
             self.save_artifacts()
             registry = self.state().citation_registry
             provenance = [{
-                "source_task_id": self.import_bundle["source_task_id"],
-                "selected_ids": self.import_bundle["selected_ids"], "artifact_mapping": copied,
-                "original_citations": self.import_bundle["citation_registry"],
-                "local_citations": registry, "cutoff_date": session.cutoff}]
+                "source_task_id": bundle["source_task_id"],
+                "selected_ids": bundle["selected_ids"], "artifact_mapping": copied,
+                "original_citations": bundle["citation_registry"],
+                "local_citations": registry, "cutoff_date": bundle["cutoff_date"]}]
             if self._stage_base is not None:
-                self._pending_import_provenance = provenance
+                self._pending_import_provenance = [*(getattr(self, "_pending_import_provenance", None) or []), *provenance]
             else:
-                self.commit(ResearchUpdates(research={"import_provenance": provenance}))
+                self.commit(ResearchUpdates(research={"import_provenance": [*self.state().import_provenance, *provenance]}))
+        for page in getattr(self, "session_read_pages", []):
+            # Old citation labels are scoped to their source task; they must
+            # never collide with this task's independently assigned E numbers.
+            page = json.loads(json.dumps(page))
+            for section in page["sections"]:
+                section["text"] = re.sub(r"\[(E\d+)\]", lambda m: "[" + page["task_id"] + ":" + m[1] + "]", section["text"])
+            owner = next(i for i in session.plan.items if i.kind == "comparison")
+            session.artifacts.add(owner.id, "note", "plan", {
+                "status": "unverified", "import_requires_reverification": True,
+                "source_task_id": page["task_id"], "artifact_read": page,
+                "read_cycle": getattr(self, "session_read_diagnostics", {})}, [])
+        if getattr(self, "session_read_pages", []):
+            self.save_artifacts()
         return session
 
     def finish_stage(self, stage, state):
@@ -805,6 +838,7 @@ class TaskResearchRuntime(ResearchExecution):
             kwargs = build_generation_request(str(graph.get("question") or ""),
                 lead_question(str(graph.get("contextual_question") or "")), graph.get("history") or [],
                 graph["plan"], [], cards, graph["llm_options"], messages=messages, current_date=generation_date)
+            kwargs = self._pin_session_memory(kwargs)
             return pack_final_request(kwargs, records=records, representations=representations,
                 artifacts=artifacts, cells=cells, plan=graph["plan"], cutoff=self.session.cutoff,
                 budget=self.budget, count=self.counter, goal=state.research_goal)
@@ -861,6 +895,7 @@ class TaskResearchRuntime(ResearchExecution):
         for message in kwargs.get("messages", []):
             if message.get("role") == "system" and message.get("content") == answer_system_prompt():
                 message["content"] = answer_system_prompt(materials["generation_date"])
+        kwargs = self._pin_session_memory(kwargs)
         records, artifacts = self._final_records(materials["candidate_refs"], materials["context_refs"])
         self.context_input_revision = self.state().revision
         packed, diagnostics = pack_final_request(kwargs, records=records,
@@ -1043,6 +1078,26 @@ class TaskResearchRuntime(ResearchExecution):
             self.store.commit_research(self.cid, self.tid, stopped, attempt_id=self.attempt_id,
                 expected_revision=state.revision, event={"type": "error", "message": message}, error=message, result=result)
 
+    def _pin_session_memory(self, kwargs):
+        kwargs = dict(kwargs)
+        memory = getattr(self, "session_memory", None)
+        if memory and memory.get("sources"):
+            from aika.session_memory import memory_history, MEMORY_PREFIX
+            pinned = memory_history(memory)[0]["content"]
+            if kwargs.get("messages"):
+                messages = [dict(message) for message in kwargs["messages"]]
+                messages = [message for message in messages if not (
+                    message.get("role") != "system" and message.get("content", "").startswith(MEMORY_PREFIX))]
+                system = next((message for message in messages if message.get("role") == "system"), None)
+                if system is None:
+                    messages.insert(0, {"role": "system", "content": pinned})
+                elif MEMORY_PREFIX not in system.get("content", ""):
+                    system["content"] += "\n" + pinned
+                kwargs["messages"] = messages
+            elif MEMORY_PREFIX not in kwargs.get("system_prompt", ""):
+                kwargs["system_prompt"] = kwargs.get("system_prompt", "") + "\n" + pinned
+        return kwargs
+
     def prepare_call(self, kwargs, _context_penalty=0, _packing_attempt=0):
         if self.fatal_error:
             raise self.fatal_error
@@ -1054,7 +1109,7 @@ class TaskResearchRuntime(ResearchExecution):
                 self.audits.context((), kwargs, failure=exc)
                 raise
         estimate_tokens = self.counter
-        kwargs = dict(kwargs)
+        kwargs = self._pin_session_memory(kwargs)
         # Budget the same lossless JSON representation that is sent. Whitespace
         # in large structured prompts otherwise consumes room twice: in the
         # initial reservation and again when workspace context is attached.

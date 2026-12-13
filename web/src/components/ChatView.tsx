@@ -18,6 +18,8 @@ function ChatView(props: {
   sending: boolean;
   streamingTurn: ConversationTurn | null;
   streamingProgress: string[];
+  researchEnabled: boolean;
+  onResearchChange: (value: boolean) => void;
   thinkingEnabled: boolean;
   reasoningEffort: string;
   reasoningEfforts: string[];
@@ -40,6 +42,8 @@ function ChatView(props: {
           <Composer
             value={props.input}
             sending={props.sending}
+            researchEnabled={props.researchEnabled}
+            onResearchChange={props.onResearchChange}
             thinkingEnabled={props.thinkingEnabled}
             reasoningEffort={props.reasoningEffort}
             reasoningEfforts={props.reasoningEfforts}
@@ -125,6 +129,8 @@ function ChatView(props: {
             compact
             value={props.input}
             sending={props.sending}
+            researchEnabled={props.researchEnabled}
+            onResearchChange={props.onResearchChange}
             thinkingEnabled={props.thinkingEnabled}
             reasoningEffort={props.reasoningEffort}
             reasoningEfforts={props.reasoningEfforts}
@@ -143,6 +149,8 @@ function ChatView(props: {
 function Composer(props: {
   value: string;
   sending: boolean;
+  researchEnabled: boolean;
+  onResearchChange: (value: boolean) => void;
   thinkingEnabled: boolean;
   reasoningEffort: string;
   reasoningEfforts: string[];
@@ -201,6 +209,10 @@ function Composer(props: {
       />
       <div className="composer-footer">
         <div className="composer-controls">
+          <button className={props.researchEnabled ? "pill active" : "pill"} type="button"
+            aria-pressed={props.researchEnabled} onClick={() => props.onResearchChange(!props.researchEnabled)}>
+            研究流程：{props.researchEnabled ? "开" : "关"}
+          </button>
           <button
             className={props.thinkingEnabled ? "pill active" : "pill"}
             type="button"
@@ -263,7 +275,7 @@ function MessagePair(props: {
           <p>{props.turn.question}</p>
         </div>
       </div>
-      <RoleWorkspace turn={props.turn} roles={props.roles} onEvidence={props.onOpenDetails} onCollaboration={() => props.onOpenDetails(props.turn, "", "collaboration")} onRetry={props.onRetry} />
+      {props.turn.research_enabled !== false && <RoleWorkspace turn={props.turn} roles={props.roles} onEvidence={props.onOpenDetails} onCollaboration={() => props.onOpenDetails(props.turn, "", "collaboration")} onRetry={props.onRetry} />}
       <ResearchSummary turn={props.turn} onOpen={() => props.onOpenDetails(props.turn, "", "research")}
         onResume={props.onContinue} busy={props.resumeBusy} conflict={props.resumeConflict} />
       <div className="message assistant-message">
@@ -273,8 +285,9 @@ function MessagePair(props: {
         <div className="bubble answer">
           <div className="answer-meta">
             <span>第 {props.index + 1} 轮</span>
+            <span>{props.turn.research_enabled === false ? "普通会话 · 未执行研究" : "研究流程：开"}</span>
             <span>{props.turn.thinking_enabled ? `思考 ${props.turn.reasoning_effort}` : "快速回答"}</span>
-            {props.isStreaming ? <span>草稿，待核查</span> : <span>{props.turn.status && props.turn.status !== "completed" ? `${researchStatusLabels[props.turn.status]}，以下为未完成内容` : props.turn.outcome === "partial" ? "部分研究报告，存在覆盖缺口" : "最终回答"}</span>}
+            {props.isStreaming ? <span>{props.turn.research_enabled === false ? "正在回复" : "草稿，待核查"}</span> : <span>{props.turn.status && props.turn.status !== "completed" ? `${researchStatusLabels[props.turn.status]}，以下为未完成内容` : props.turn.outcome === "partial" ? "部分研究报告，存在覆盖缺口" : "最终回答"}</span>}
           </div>
           {props.turn.thinking_enabled && Boolean(props.progressItems?.length) && (
             <ThoughtProgress items={props.progressItems ?? []} />
