@@ -155,3 +155,8 @@ pytest 分类由 `tests/conftest.py` 的单一映射在收集阶段附加，标�
 普通链路定向运行 `tests/test_ordinary_chat.py`、`tests/test_session_context.py`、`tests/test_api.py`、`tests/test_research_protocol.py`，普通模型测试纳入默认 check。使用 fake-client 或拦截 requests 的离线配置，不读取付费模型来判断自然度；研究引擎、来源服务、数据库、embedding、成果读取与核验使用 fail-fast 替身。覆盖上下文/输出预算、配置缺失、provider/429/超时、空答/截断、并发幂等、GET/导出/SSE 重放、本地真实 TCP 断线续订和真实 SIGTERM/SIGKILL 后的普通轮终态。普通请求含动态研究历史时，旧研究来源未经查询即隐藏；独立读取研究历史仍保留既有来源保护。
 
 前端在独立 5179 Vite 实例运行研究/工作区浏览器用例，验证普通标签、无研究面板、错误、安全新请求重试、开关按轮冻结与刷新。API 全部拦截或接本地假模型服务，不能替代真实 provider 质量/费用验收。本次用户明确选择仅离线验证，P10 不执行；真实模型请求数为 0。最终数字与原始日志见 `plan/archive/ordinary-chat/实施记录.md`。
+
+
+## 聊天内研究清单（2026-12-13）
+
+清单从现有研究 snapshot 派生，沿用原 reducer 的版本/attempt/seq 规则。隔离 Vite/Chromium e2e 最终 20 项通过，补齐依赖展示后定向 5 项通过；覆盖折叠真实隐藏、状态计数、补检增删、成果跳转、不可用证据、普通/旧任务兼容与刷新。默认 check 907 passed、1 真实 PostgreSQL skipped，前端 lint/build 通过。浏览器使用 API 拦截及既有本地 HTTP 假引擎；没有真实 provider/数据库或人工屏幕阅读器验收。失败、修正及门禁首轮中断见 [实施记录](../plan/inline-research-todo/聊天内可折叠研究任务清单-操作文档.md) 和同目录 validation.log。

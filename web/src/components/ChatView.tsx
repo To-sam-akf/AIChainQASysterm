@@ -278,8 +278,6 @@ function MessagePair(props: {
         </div>
       </div>
       {props.turn.research_enabled !== false && <RoleWorkspace turn={props.turn} roles={props.roles} onEvidence={props.onOpenDetails} onCollaboration={() => props.onOpenDetails(props.turn, "", "collaboration")} onRetry={props.onRetry} />}
-      <ResearchSummary turn={props.turn} onOpen={() => props.onOpenDetails(props.turn, "", "research")}
-        onResume={props.onContinue} busy={props.resumeBusy} conflict={props.resumeConflict} />
       <div className="message assistant-message">
         <div className="avatar">
           <Bot size={18} />
@@ -309,6 +307,9 @@ function MessagePair(props: {
               <div className="stream-placeholder">{props.turn.research_enabled === false ? "本轮未生成答案，请查看错误后重试。" : "本轮未生成答案，请重试；可在证据与诊断中查看详情。"}</div>
             )}
           </div>
+          <ResearchSummary key={props.turn.task_id} turn={props.turn}
+            onOpen={(target) => props.onOpenDetails(props.turn, target || "", "research")}
+            onResume={props.onContinue} busy={props.resumeBusy} conflict={props.resumeConflict} />
           {props.turn.research_enabled === false && props.turn.error && <p role="alert">{props.turn.error}</p>}
           {props.isStreaming && props.turn.research_enabled === false && props.turn.task_id && (
             <button type="button" onClick={() => { void cancelOrdinaryTask(props.conversationId, props.turn.task_id!).catch(() => setCancelError("取消失败，请稍后重试。")); }}>取消回答</button>

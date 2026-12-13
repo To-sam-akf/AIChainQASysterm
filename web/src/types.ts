@@ -321,6 +321,7 @@ export interface ResearchArtifact {
 }
 export interface ResearchPlanItem {
   id: string; goal: string; kind: string; status: string; company?: string; dimension?: string;
+  parent_item_id?: string | null; created_revision?: number;
   dependencies: string[]; reason?: string; outcome?: "complete" | "partial";
   result_refs: string[]; evidence_refs: string[]; gap_refs: string[];
   coverage_cells?: { company: string; period?: string; dimension?: string; status: string; reason?: string }[];

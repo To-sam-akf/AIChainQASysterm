@@ -7,7 +7,7 @@
 | 目录 | 状态 | 内容 |
 | --- | --- | --- |
 | [`dynamic-knowledge-graph/`](dynamic-knowledge-graph/动态知识库增量图谱建设需求.md) | 待实施 | 动态资料的实体/关系抽取、证据绑定、增量图写入与撤销。 |
-| [`inline-research-todo/`](inline-research-todo/聊天内可折叠研究任务清单需求.md) | 待实施 | 聊天内显示可折叠、以真实研究计划驱动的任务清单。 |
+| [`inline-research-todo/`](inline-research-todo/聊天内可折叠研究任务清单需求.md) | 已实施，离线验证完成 | 聊天内可折叠真实计划清单；见[实施记录](inline-research-todo/聊天内可折叠研究任务清单-操作文档.md)。 |
 | [`need-driven-document-capture/`](need-driven-document-capture/需求驱动的资料发现与入库需求.md) | 待实施 | 按需发现公开资料、候选确认及资料生命周期治理。 |
 | [`ordinary-chat/`](archive/ordinary-chat/实施记录.md) | 已完成，已归档 | 普通聊天模型回答。离线实现完成；真实 provider 验收未执行。 |
 | [`session-memory-and-answer-style/`](archive/session-memory-and-answer-style/实施记录.md) | 已完成，已归档 | 会话记忆、研究成果按需读取和回答风格调整。 |

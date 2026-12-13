@@ -280,7 +280,7 @@ def test_disabled_resume_keeps_plan_and_artifacts_visible(page):
     workspace = page.get_by_role("region", name="研究工作区")
     assert workspace.get_by_text("A公司", exact=True).is_visible()
     workspace.locator(".research-artifact").filter(has_text="研究笔记").get_by_role("button", name="读取成果").click()
-    workspace.get_by_text("研究笔记 ", exact=False).wait_for()
+    workspace.locator(".research-artifact-content").get_by_text("研究笔记 ", exact=False).wait_for()
     assert not [r for r in requests if r[1].endswith("/resume")]
 
 
@@ -490,3 +490,112 @@ def test_ordinary_error_retry_keeps_mode_when_switch_is_on(page):
     assert [request["research_enabled"] for request in submitted] == [False, False]
     assert submitted[0]["request_id"] != submitted[1]["request_id"]
     assert page.get_by_role("button", name="研究流程：开", exact=True).get_attribute("aria-pressed") == "true"
+
+
+def test_inline_plan_snapshot_navigation_accessibility_and_mobile(page):
+    conversation = payload('completed')
+    state = conversation['turns'][0]['research_snapshot']
+    state['outcome'] = 'partial'
+    state['plan']['items'][1].update(gap_refs=['gap'], reason='缺少原始资料')
+    state['manifest']['evidence'].update(available=False, reason_code='source_deleted')
+    state['manifest']['gap'] = {'artifact_id': 'gap', 'type': 'gap', 'content_hash': 'g', 'plan_item_id': 'B', 'available': True}
+    requests = mock_api(page, conversation)
+    card = page.get_by_role('region', name='研究进度')
+    toggle = card.get_by_role('button', name='研究任务')
+    assert toggle.get_attribute('aria-expanded') == 'false'
+    assert not card.locator('.research-todo-list').is_visible()
+    assert card.get_by_text('部分覆盖', exact=True).is_visible()
+    assert card.get_by_text('缺口引用 1 项', exact=True).is_visible()
+    toggle.focus()
+    page.keyboard.press('Enter')
+    assert toggle.get_attribute('aria-expanded') == 'true'
+    assert page.locator('#' + toggle.get_attribute('aria-controls').replace(':', '\\:')).is_visible()
+    assert card.locator('progress').get_attribute('value') == '1'
+    assert card.locator('progress').get_attribute('max') == '3'
+    assert card.get_by_text('缺少原始资料', exact=True).is_visible()
+    assert card.get_by_role('button', name='成果不可用：source_deleted', exact=True).is_disabled()
+    assert page.evaluate("document.querySelector('.answer-text').compareDocumentPosition(document.querySelector('.research-summary')) & Node.DOCUMENT_POSITION_FOLLOWING")
+    card.get_by_role('button', name='查看缺口', exact=True).click()
+    workspace = page.get_by_role('region', name='研究工作区')
+    workspace.locator('.research-artifact-content').wait_for()
+    assert any('/artifacts/gap' in request[1] for request in requests)
+    page.set_viewport_size({'width': 390, 'height': 844})
+    page.emulate_media(reduced_motion='reduce')
+    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+    assert not [r for r in requests if r[0] == 'POST']
+    page.reload(wait_until='networkidle')
+    assert page.get_by_role('region', name='研究进度').get_by_role('button', name='研究任务').get_attribute('aria-expanded') == 'false'
+    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+
+
+def test_inline_plan_live_reducer_and_manual_preference(page):
+    turn = payload('running')['turns'][0]
+    mock_api(page, payload())
+    # Mount the real component and feed the real reducer: no alternate UI/state model.
+    page.evaluate('''async turn => {
+      const {default:React} = await import('/node_modules/.vite/deps/react.js');
+      const {default:ReactDOM} = await import('/node_modules/.vite/deps/react-dom_client.js');
+      const {ResearchSummary} = await import('/src/ResearchWorkspace.tsx');
+      const {applyTaskEvent, mergeResearchSnapshot} = await import('/src/researchEvents.ts');
+      const host = document.createElement('div'); host.id = 'inline-harness'; document.body.append(host);
+      const root = ReactDOM.createRoot(host); let current = turn;
+      const render = () => root.render(React.createElement(ResearchSummary, {key:current.task_id, turn:current, onOpen:()=>{}}));
+      window.inlineEvent = event => {current=applyTaskEvent(current,event,true); render();};
+      window.inlineSnapshot = snapshot => {current=mergeResearchSnapshot(current,snapshot); render();};
+      window.inlineState = () => current.research_snapshot;
+      window.inlineTask = snapshot => { current = {...current, task_id:snapshot.task_id, research_snapshot:snapshot}; render(); };
+      render();
+    }''', turn)
+    card = page.locator('#inline-harness')
+    toggle = card.get_by_role('button', name='研究任务')
+    assert toggle.get_attribute('aria-expanded') == 'true'
+    toggle.click()
+    item = copy.deepcopy(turn['research_snapshot']['plan']['items'][0])
+    item.update(id='supplement:A', parent_item_id='A', kind='supplement', status='running', goal='补充原文', dependencies=['A'])
+    event = {'type': 'plan_updated', 'task_id': 'task', 'attempt_id': 'a1', 'revision': 2, 'base_revision': 1,
+             'seq': 3, 'plan_revision': 2, 'items': [item], 'removed_ids': ['C']}
+    page.evaluate('event => window.inlineEvent(event)', event)
+    page.wait_for_function("document.querySelector('#inline-harness progress').max === 3 && document.querySelector('#inline-harness [data-item-id=\"supplement:A\"]')")
+    assert toggle.get_attribute('aria-expanded') == 'false'
+    assert not card.locator('.research-todo-list').is_visible()
+    page.evaluate('event => window.inlineEvent(event)', event)  # duplicate
+    toggle.click()
+    assert card.locator('.research-todo-item').count() == 3
+    assert card.locator('[data-item-id="C"]').count() == 0
+    assert card.locator('.research-todo-child').get_by_text('补检 · A公司', exact=True).is_visible()
+    assert card.locator('.research-todo-child').get_by_text('依赖：A公司', exact=True).is_visible()
+    assert card.locator('[data-item-id="supplement:A"]').get_by_text('执行中', exact=True).is_visible()
+    old = {**event, 'revision': 1, 'seq': 2, 'items': [], 'removed_ids': ['A']}
+    page.evaluate('event => window.inlineEvent(event)', old)
+    assert card.locator('[data-item-id="A"]').count() == 1
+    snapshot = page.evaluate('window.inlineState()')
+    snapshot.update(revision=4, last_seq=6, attempt_id='a2', status='completed', outcome='partial')
+    for entry in snapshot['plan']['items']:
+        entry['status'] = 'completed'
+    page.evaluate('snapshot => window.inlineSnapshot(snapshot)', snapshot)
+    assert toggle.get_attribute('aria-expanded') == 'true'  # manual choice survives terminal/attempt
+    assert card.get_by_text('部分覆盖', exact=True).is_visible()
+    assert card.locator('progress').get_attribute('value') == '3'
+    late = {**event, 'attempt_id': 'a1', 'revision': 4, 'seq': 7, 'items': [], 'removed_ids': ['A']}
+    page.evaluate('event => window.inlineEvent(event)', late)
+    assert card.locator('[data-item-id="A"]').count() == 1
+    page.evaluate('''snapshot => { const next={...window.inlineState(), ...snapshot}; next.task_id='task'; window.inlineSnapshot(next); }''', {'status': 'failed', 'revision': 5, 'last_seq': 7})
+    assert card.get_by_text('研究失败', exact=True).is_visible()
+    snapshot.update(task_id='other', status='completed', revision=1, last_seq=1)
+    page.evaluate('snapshot => window.inlineTask(snapshot)', snapshot)
+    assert toggle.get_attribute('aria-expanded') == 'false'
+
+
+@pytest.mark.parametrize('variant', ['empty', 'ordinary', 'legacy'])
+def test_inline_plan_hidden_without_plan_or_in_ordinary_chat(page, variant):
+    conversation = payload()
+    turn = conversation['turns'][0]
+    if variant == 'empty':
+        turn['research_snapshot']['plan']['items'] = []
+    elif variant == 'ordinary':
+        turn['research_enabled'] = False
+    else:
+        turn.pop('research_snapshot')
+    mock_api(page, conversation)
+    assert page.get_by_role('button', name='研究任务').count() == 0
+    assert page.locator('.answer-text').is_visible()

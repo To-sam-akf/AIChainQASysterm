@@ -14,3 +14,28 @@
 .research-artifact-content pre, .research-workspace pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; line-height: 1.65; max-width: 100%; }
 .research-selection { overflow-wrap: anywhere; }
 .research-selection span { flex-basis: 100%; font-size: 12px; }
+
+/* Inline plan: data comes from the persisted snapshot, preferences stay local. */
+.research-summary { background: #fff; min-width: 0; max-width: 100%; }
+.research-todo-toggle { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; width: 100%; padding: 4px 0 10px; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.research-todo-toggle strong { margin-right: auto; }
+.research-todo-toggle span { font-size: 12px; }
+.research-todo-toggle:focus-visible, .research-todo-item button:focus-visible { outline: 2px solid #3978cd; outline-offset: 3px; }
+.research-todo-progress { display: block; width: 100%; height: 6px; margin-bottom: 12px; accent-color: #3978cd; }
+.research-todo-list { list-style: none; padding: 0; margin: 0; }
+.research-todo-item { padding: 10px 0; border-bottom: 1px solid #eef0f2; overflow-wrap: anywhere; }
+.research-todo-row { display: flex; align-items: baseline; gap: 8px; }
+.research-todo-title { flex: 1; min-width: 0; }
+.research-todo-status { flex-shrink: 0; font-size: 12px; }
+.research-todo-child { margin-left: 18px; padding-left: 10px; border-left: 2px solid #e2e8f0; }
+.research-todo-item small { display: block; margin: 5px 0; color: #52616b; }
+.research-todo-item p { margin: 5px 0; }
+.research-todo-state { margin-top: 10px; font-size: 12px; }
+@media (max-width: 480px) {
+  .research-summary { padding: 12px; }
+  .research-todo-row { flex-wrap: wrap; }
+  .research-todo-status { margin-left: auto; }
+  .research-todo-child { margin-left: 8px; }
+}
+
+.research-summary [hidden] { display: none; }
