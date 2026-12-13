@@ -15,5 +15,6 @@
 | [`remediation-p6/`](remediation-p6/)～[`remediation-p16/`](remediation-p16/) | 持久化、正确性、SSE、发布及实测阶段已收尾；各阶段的部分完成、性能限制和未验证项以报告为准。 | [P11/P12](remediation-p11-p12/report.md)、[P14](remediation-p14/report.md)、[P15](remediation-p15/report.md)、[P16](remediation-p16/report.md) |
 | [`session-memory-and-answer-style/`](session-memory-and-answer-style/) | 会话记忆、成果按需读取与回答风格实施完成。 | [实施记录](session-memory-and-answer-style/实施记录.md) |
 | [`ordinary-chat/`](ordinary-chat/) | 普通聊天 P1～P9 已离线实施验证；P10真实provider验收按用户决定未执行。 | [实施记录](ordinary-chat/实施记录.md)、[验证记录](ordinary-chat/validation.log) |
+| [`long-time-research/`](long-time-research/恢复与持久化性能验证操作方案.md) | 长期研究与持久化优化阶段已收尾，用户接受部分链路未完整闭环，后续不再继续执行。P1～P9离线诊断和既有前后端改进保留；P10真实全链路未运行，改进方案p1～p16不代表全部步骤均已执行。 | [性能验证方案](long-time-research/恢复与持久化性能验证操作方案.md)、[改进方案](long-time-research/持久化性能与研究正确性改进方案.md)、[执行步骤](long-time-research/持久化性能与研究正确性改进执行步骤.md) |
 
 归档前后都不删除结果数据。根目录索引与项目文档中的链接已同步到新位置。
