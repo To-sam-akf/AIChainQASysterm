@@ -23,6 +23,12 @@ def _doc(report_id, text, *, title="AI服务器行业统计季报", source_type=
             "page": page, "section": section}
 
 
+def _industry_section(answer):
+    """Isolate the industry section; later deterministic sections may state a direction."""
+    assert "## 行业景气" in answer
+    return answer.split("## 行业景气", 1)[1].split("\n## ", 1)[0]
+
+
 def _company_doc(text=BUSINESS_TEXT):
     return _doc("annual_000977_2025", text, title="2025年年度报告",
                 source_type="company_annual_report", period="2025",
@@ -105,9 +111,9 @@ def test_single_period_keeps_the_fact_and_reports_a_trend_gap(build_session):
     answer = turn["answer"]
     assert "2025年第三季度 1,200万台" in answer
     assert "趋势缺口" in answer and "单期数据不能推出趋势" in answer
-    assert "方向：" not in answer
+    assert "方向：" not in _industry_section(answer)
     assert "景气总分" in answer
-    assert "增长" not in answer.split("## 行业景气")[1].split("## ")[0]
+    assert "增长" not in _industry_section(answer)
 
 
 def test_caliber_change_keeps_both_facts_and_gives_no_direction(build_session):
@@ -122,7 +128,7 @@ def test_caliber_change_keeps_both_facts_and_gives_no_direction(build_session):
     assert "2025年第三季度 1,200万台" in answer
     assert "2025年第四季度 1,500万台" in answer
     assert "未给出方向" in answer
-    assert "方向：" not in answer
+    assert "方向：" not in _industry_section(answer)
     assert "两期可用事实已保留" in answer
 
 
@@ -137,7 +143,7 @@ def test_indicator_without_publisher_is_kept_as_a_fact_but_not_verified(build_se
     assert "未列入可核验指标" in answer
     assert "缺少发布机构" in answer
     assert "1,200万台" in answer
-    assert "方向：" not in answer
+    assert "方向：" not in _industry_section(answer)
     assert turn["result"]["diagnostics"]["industry_analysis"]["unattributed_count"] == 1
 
 
@@ -152,7 +158,7 @@ def test_third_party_publisher_is_a_lead_and_never_sets_the_direction(build_sess
     answer = turn["answer"]
     assert "第三方线索" in answer
     assert "未经机构统计确认" in answer
-    assert "方向：" not in answer
+    assert "方向：" not in _industry_section(answer)
     assert turn["result"]["diagnostics"]["industry_analysis"]["third_party_lead_count"] == 1
 
 

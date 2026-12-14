@@ -809,6 +809,8 @@ class LangGraphAgentRunner:
         growth_claims_removed = 0
         valuation_analysis = None
         valuation_claims_removed = 0
+        judgment_analysis = None
+        judgment_claims_removed = 0
         retrieval_outcomes = [{"tool": call.tool, **call.args}
                               for call in state.get("all_tool_calls", [])
                               if "retrieval_outcome" in call.args]
@@ -830,6 +832,9 @@ class LangGraphAgentRunner:
                 from aika.valuation_analysis import (analyze_valuation,
                                                      append_valuation_section,
                                                      strip_valuation_claims)
+                from aika.judgment_analysis import (analyze_judgment,
+                                                    append_judgment_section,
+                                                    strip_judgment_claims)
                 ai_association = analyze_ai_business(
                     str(scope.get("company") or ""), evidence_cards,
                     full_name=str(scope.get("full_name") or ""),
@@ -873,8 +878,24 @@ class LangGraphAgentRunner:
                 # sections are appended, so their own boundary notes survive.
                 answer, valuation_claims_removed = strip_valuation_claims(
                     answer, valuation_analysis)
+                judgment_analysis = analyze_judgment(
+                    str(scope.get("company") or ""), evidence_cards,
+                    full_name=str(scope.get("full_name") or ""),
+                    stock_code=str(scope.get("stock_code") or ""),
+                    as_of=str(scope.get("as_of") or ""),
+                    ai_business=ai_association,
+                    market_analysis=market_analysis,
+                    industry_analysis=industry_analysis,
+                    financial_analysis=financial_analysis,
+                    growth_analysis=growth_analysis,
+                    valuation_analysis=valuation_analysis)
+                # Strip model conclusions before the deterministic sections are
+                # appended, so their own boundary notes survive.
+                answer, judgment_claims_removed = strip_judgment_claims(
+                    answer, judgment_analysis)
                 answer = append_growth_section(answer, growth_analysis)
                 answer = append_valuation_section(answer, valuation_analysis)
+                answer = append_judgment_section(answer, judgment_analysis)
         reasons = []
         for gap in coverage.gaps:
             citations = [card.citation_id for card in evidence_cards if card.citation_id
@@ -923,6 +944,8 @@ class LangGraphAgentRunner:
                 answer = append_growth_section(answer, growth_analysis)
             if valuation_analysis is not None and "## 估值依据" not in answer:
                 answer = append_valuation_section(answer, valuation_analysis)
+            if judgment_analysis is not None and "## 投资研究结论与多空情景" not in answer:
+                answer = append_judgment_section(answer, judgment_analysis)
             verification, second_verify_call = answer_tools.verify_answer_support(
                 answer,
                 state["plan"],
@@ -1090,6 +1113,39 @@ class LangGraphAgentRunner:
                 "excluded_count": valuation_analysis.get("excluded_count"),
                 "gaps": list(valuation_analysis.get("gaps") or []),
                 "model_claims_removed": valuation_claims_removed,
+            }
+        if judgment_analysis is not None:
+            result["judgment_analysis"] = judgment_analysis
+            horizons = judgment_analysis.get("horizons") or {}
+            long_term = horizons.get("long_term") or {}
+            short_term = horizons.get("short_term") or {}
+            diagnostics["judgment_analysis"] = {
+                "version": judgment_analysis.get("version"),
+                "long_term": {
+                    "status": long_term.get("status"),
+                    "direction": long_term.get("direction"),
+                    "confidence": long_term.get("confidence"),
+                    "conflict": (long_term.get("conflict") or {}).get("code", ""),
+                    "fact_count": len(long_term.get("facts") or []),
+                    "counter_evidence_count": len(long_term.get("counter_evidence") or []),
+                    "gap_count": len(long_term.get("gaps") or []),
+                },
+                "short_term": {
+                    "status": short_term.get("status"),
+                    "direction": short_term.get("direction"),
+                    "confidence": short_term.get("confidence"),
+                    "conflict": (short_term.get("conflict") or {}).get("code", ""),
+                    "positive_event_count": len(
+                        (short_term.get("events") or {}).get("positive") or []),
+                    "negative_event_count": len(
+                        (short_term.get("events") or {}).get("negative") or []),
+                    "third_party_event_count": len(
+                        (short_term.get("events") or {}).get("third_party") or []),
+                    "gap_count": len(short_term.get("gaps") or []),
+                },
+                "cycle_relation": (judgment_analysis.get("cycle_relation") or {}).get("status"),
+                "gaps": list(judgment_analysis.get("gaps") or []),
+                "model_claims_removed": judgment_claims_removed,
             }
         diagnostics["retrieval_outcomes"] = retrieval_outcomes
         # Preserve source-specific failures alongside usable evidence and gaps.

@@ -329,6 +329,64 @@ def test_investment_valuation_section_is_visible_and_survives_refresh(page):
     assert not [row for row in requests if row[0] == "POST"]
 
 
+def test_investment_judgment_section_is_visible_and_survives_refresh(page):
+    conversation = payload("completed")
+    section = (
+        "## 投资研究结论与多空情景\n\n"
+        "本节分别给出中长期基本面与短期事件的有条件判断，逐项列出依据、反证、"
+        "触发与失效条件；关键证据缺失或冲突时标为证据不足并省略受影响的方向与信心。\n\n"
+        "### 中长期基本面\n\n"
+        "- 方向：偏多；研究信心：中。\n"
+        "- 研究信心依据：已核验覆盖行业需求方向、营业收入同期方向、归母净利润同期方向；"
+        "存在与总体方向相反的已核验信号，研究信心为中。\n"
+        "- 依据（事实/计算）：行业景气指标方向上升（见“行业景气”小节）；"
+        "营业收入同期方向增长（见“财务与确定性计算”小节）[E1]；"
+        "归母净利润同期方向下降（见“财务与确定性计算”小节）[E1]。\n"
+        "- 反证：归母净利润同期方向下降，与总体方向相反。\n"
+        "- 触发条件：后续正式披露的营业收入或归母净利润延续下降。\n"
+        "- 失效条件：后续正式披露的营业收入或归母净利润转为下降。\n\n"
+        "### 短期事件\n\n"
+        "- 方向：偏空；研究信心：中。\n"
+        "- 研究信心依据：仅有一项公司正式披露的同向事件，研究信心为中。\n"
+        "- 事实（公司正式披露的负面事件）：部分在手订单被取消 [E1]（来源：2026年临时公告）。\n"
+        "- 偏多情景（条件性）：依据：缺少公司正式披露的正面事件。；触发条件："
+        "出现新的公司正式披露订单、中标、回购或业绩预增等正面事件。\n"
+        "- 偏空情景（条件性）：依据：部分在手订单被取消 [E1]（来源：2026年临时公告）。"
+        "；触发条件：出现新的公司正式披露订单取消、减值、处罚或业绩预亏等负面事件。\n"
+        "- 事件背景（事实）：上证指数在分析时点前有已发生的区间变化，方向为上升"
+        "（见“大盘环境”小节）。\n\n"
+        "### 周期关系\n\n"
+        "- 短期利空与长期改善并存：中长期基本面方向为偏多，短期事件方向为偏空；"
+        "两个周期分属不同维度，不互相抵消，也不合并为单一评分。\n\n"
+        "- 方法边界：本节只综合前文已核验的确定性分析：方向与研究信心为定性描述，"
+        "不表示经历史校准的概率；不生成跨维度总分、目标价、交易建议或独立大盘预测。"
+    )
+    conversation["turns"][0].update(
+        question="投资研究结论与多空情景", answer=section, outcome="partial",
+        investment_research={"stock_code": "000977", "company": "浪潮信息",
+            "full_name": "浪潮电子信息产业股份有限公司", "market": "SZ",
+            "as_of": "2026-06-01T12:00:00+08:00",
+            "fundamental_months": {"min": 12, "max": 36},
+            "event_months": {"min": 1, "max": 3}, "template_version": 1})
+    requests = mock_api(page, conversation)
+    answer = page.locator(".answer-text")
+    assert answer.get_by_text("投资研究结论与多空情景", exact=True).is_visible()
+    assert answer.get_by_text("中长期基本面", exact=True).is_visible()
+    assert answer.get_by_text("短期事件", exact=True).is_visible()
+    assert answer.get_by_text("方向：偏多；研究信心：中", exact=False).is_visible()
+    assert answer.get_by_text("方向：偏空；研究信心：中", exact=False).is_visible()
+    assert answer.get_by_text("反证：", exact=False).first.is_visible()
+    assert answer.get_by_text("触发条件：", exact=False).first.is_visible()
+    assert answer.get_by_text("失效条件：", exact=False).first.is_visible()
+    assert answer.get_by_text("偏多情景（条件性）", exact=False).first.is_visible()
+    assert answer.get_by_text("偏空情景（条件性）", exact=False).first.is_visible()
+    assert answer.get_by_text("短期利空与长期改善并存", exact=False).first.is_visible()
+    assert answer.get_by_text("不表示经历史校准的概率", exact=False).is_visible()
+    page.reload(wait_until="networkidle")
+    assert page.locator(".answer-text").get_by_text("投资研究结论与多空情景", exact=True).is_visible()
+    assert not [row for row in requests if row[0] == "POST"]
+
+
 def test_plan_lazy_artifacts_citation_and_selected_followup(page):
     conversation = payload()
     submitted = []
