@@ -68,8 +68,9 @@ def source_policy_inputs(conversation):
 
 
 def legacy_turn_policy(turn, deleted, active_versions):
-    versions = {match for text in _strings(turn)
-                for match in re.findall(r'knowledge:([0-9a-f]{32}):(\d+)', text)}
+    from aika.research_runtime import source_dependencies
+    versions = {(source.source_id,source.version) for source in source_dependencies(turn)
+                if source.source_id in active_versions}
     affected = False
     for node in _nodes(turn):
         source, version = node.get('source_id'), node.get('version')
@@ -91,8 +92,27 @@ def redact_deleted_sources(conversation: dict[str, Any]) -> dict[str, Any]:
     for turn in result.get("turns", []):
         if turn.get("research_enabled") is False:
             continue
-        _, stale = legacy_turn_policy(turn, deleted, active_versions)
-        affected = False
+        graph_dependencies = [node for node in _nodes(turn) if node.get('graph_source_dependency') is not None
+                              or str(node.get('source_id','')).startswith('dg_')]
+        graph_invalid = False
+        if graph_dependencies:
+            try:
+                from aika.research_runtime import live_source_status,source_dependencies
+                dependencies=[source.model_dump() for source in source_dependencies(turn)
+                              if source.source_id.startswith('dg_')]
+                source_store = api_deps.source_reader().store
+                graph_invalid = any(live_source_status(source, retrieval_store=source_store) != 'valid'
+                                    for source in dependencies)
+            except Exception:
+                graph_invalid = True
+        try:
+            _, stale = legacy_turn_policy(turn, deleted, active_versions)
+        except Exception:
+            if not graph_dependencies:
+                raise
+            stale = []
+            graph_invalid = True
+        affected = graph_invalid
         def scrub(value):
             nonlocal affected
             if isinstance(value, list):
@@ -122,11 +142,11 @@ def redact_deleted_sources(conversation: dict[str, Any]) -> dict[str, Any]:
                 if isinstance(value, dict):
                     return {key: hide(item) for key, item in value.items()}
                 if isinstance(value, str):
-                    return "[来源已删除]"
+                    return "[图谱来源已失效或暂无法核验]" if graph_invalid else "[来源已删除]"
                 if isinstance(value, (int, float)) and not isinstance(value, bool):
                     return None
                 return value
-            turn["answer"] = "[来源已删除，相关研究成果已隐藏]"
+            turn["answer"] = "[图谱来源已失效或暂无法核验，相关研究成果已隐藏]" if graph_invalid else "[来源已删除，相关研究成果已隐藏]"
             if turn.get("error"):
                 turn["error"] = "[来源已删除，相关研究成果已隐藏]"
             if isinstance(turn.get("result"), dict):
@@ -137,6 +157,8 @@ def redact_deleted_sources(conversation: dict[str, Any]) -> dict[str, Any]:
             # Plan items and manifests can themselves contain derived text.
             turn.pop("research", None)
             turn["source_redacted"] = True
+            if graph_invalid:
+                turn["source_unavailable"] = True
         elif stale:
             turn["source_stale"] = True
             turn["source_versions"] = stale

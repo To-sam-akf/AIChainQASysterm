@@ -125,8 +125,9 @@ class QAConfig:
     def from_env(cls, *, mode: str | None = None, use_embedding: bool | None = None,
                  environment: Mapping[str, str] | None = None) -> "QAConfig":
         if environment is None:
-            from aika.llm_client import load_dotenv
-            load_dotenv()
+            if str(mode or os.environ.get('QA_MODE', 'research')).strip().casefold() != 'demo':
+                from aika.llm_client import load_dotenv
+                load_dotenv()
             environment = os.environ
         env = environment
         selected_mode = normalize_mode(mode if mode is not None else env.get("QA_MODE", "research"))
@@ -176,7 +177,15 @@ class QAConfig:
         embedding = bool(env.get("EMBEDDING_MODEL", "").strip()) if use_embedding is None else use_embedding
         services = {name: env.get(name, "") for name in (
             "LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL", "DATABASE_URL", "EMBEDDING_MODEL",
-            "EMBEDDING_API_KEY", "EMBEDDING_BASE_URL", "NEO4J_URI", "NEO4J_USER", "NEO4J_PASSWORD", "NEO4J_DATABASE")}
+            "EMBEDDING_API_KEY", "EMBEDDING_BASE_URL", "NEO4J_URI", "NEO4J_USER", "NEO4J_PASSWORD", "NEO4J_DATABASE",
+            "QA_DYNAMIC_GRAPH_ENABLED", "QA_DYNAMIC_GRAPH_URI", "QA_DYNAMIC_GRAPH_USER", "QA_DYNAMIC_GRAPH_PASSWORD",
+            "QA_DYNAMIC_GRAPH_DATABASE", "QA_DYNAMIC_GRAPH_NAMESPACE", "QA_DYNAMIC_GRAPH_DATA_VERSION")}
+        dynamic_enabled = parse_bool(services['QA_DYNAMIC_GRAPH_ENABLED'] or 'false', 'QA_DYNAMIC_GRAPH_ENABLED')
+        if dynamic_enabled:
+            required = ('QA_DYNAMIC_GRAPH_URI', 'QA_DYNAMIC_GRAPH_USER', 'QA_DYNAMIC_GRAPH_PASSWORD',
+                        'QA_DYNAMIC_GRAPH_DATABASE', 'QA_DYNAMIC_GRAPH_NAMESPACE', 'QA_DYNAMIC_GRAPH_DATA_VERSION')
+            if not postgres or any(not services[name].strip() for name in required):
+                raise QAConfigurationError('Dynamic graph queries require PostgreSQL, explicit read credentials, namespace and data version')
         key = services["LLM_API_KEY"].strip()
         model = services["LLM_MODEL"] if key and key.casefold() not in {"replace-me", "changeme", "your-api-key"} and services["LLM_BASE_URL"] else "offline"
         return cls("research", backend, csv_data_dir(env.get("KG_DATA_DIR")), postgres, embedding, settings, model, services, output_reserve,
@@ -197,5 +206,13 @@ class QAConfig:
                 identity = csv_identity(self.graph_data_dir)
             except (OSError, ValueError):
                 identity = ""
+        if self.services.get('QA_DYNAMIC_GRAPH_ENABLED', '').strip().lower() in TRUE:
+            import hashlib
+            import json
+            descriptor = {name:self.services[name] for name in (
+                'QA_DYNAMIC_GRAPH_URI','QA_DYNAMIC_GRAPH_DATABASE','QA_DYNAMIC_GRAPH_NAMESPACE','QA_DYNAMIC_GRAPH_DATA_VERSION')}
+            descriptor['policy'] = 'dynamic-query-v3'
+            values['dynamic_graph_enabled'] = True
+            values['dynamic_graph_identity'] = hashlib.sha256(json.dumps(descriptor,sort_keys=True).encode()).hexdigest()
         values["data_version"] = identity
         return values

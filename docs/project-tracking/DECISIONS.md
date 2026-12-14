@@ -311,3 +311,30 @@ publication_contract_version=1 的完成提交复用同次审计校验解析出�
 研究开关仍是唯一准入依据。关闭时所有普通消息经独立 `ordinary_chat` 提示与轻量客户端调用现有模型，不使用问候白名单、研究 QAEngine 或任何工具 schema。客户端每轮创建，复用现有 provider 参数及重试，不新增模型配置、摘要调用或数据库 schema。上下文只保留同会话必要对话与明确纠正，不以研究正文作为事实；显式窗口缺失、输出预留无效或当前内容放不下时拒绝生成。
 
 首版采用非流式 provider 与现有受管任务生命周期：先持久化普通轮和进度，再调用模型，保存正文事件与真实终态；幂等/订阅不重复生成。普通取消接口只标记 interrupted、停止后续尝试并拒绝迟到正文，网络请求按既有超时排空；中断时 usage 未知就保留 unknown，不伪造零消费。普通轮跳过来源识别和研究 UI，研究轮的来源保护与恢复协议不变。离线测试与真实质量验收分开；本次用户选择仅离线。实施与验证见 [记录](../../plan/archive/ordinary-chat/实施记录.md)。
+
+
+## D-055：动态资料增量图谱的双存储与来源边界（2026-12-14）
+
+动态上传不写入 `data/curated` 或静态 CSV/`kg_loader` 路径，也不扩大 `neo4j_client.py` 只读研究客户端的权限。图谱任务、实体目录、断言、多来源证据、版本原文留存、预算/操作快照、head 与 outbox 以 PostgreSQL 为权威；Neo4j 使用独立 namespace 和独立写适配器，写入前要求唯一约束存在，按批幂等 upsert，全部批次成功后交回执。回执核对后才切换该文档 head 并撤销旧版本证据链接；跨 PostgreSQL/Neo4j 不宣称原子事务，未确认 outbox 按原 payload/generation 重放，中断保留旧 active 图。删除来源先撤销证据并取消待投递，再清快照；仅当有效证据为零时关系不可查，其他来源支持的关系保留。
+
+抽取候选只接受能在该文档版本原文中回查的精确 quote，服务端计算哈希；模型不计算哈希，重复片段无明确索引时拒绝。实体只按外部标识、类型内规范名和登记别名精确复用，歧义/新实体待审，不按模糊名称自动合并；合并/撤销作为独立可审计操作，保留历史断言与目录修订。研究查询使用独立只读凭证，先读 PostgreSQL 当前 head 与已确认清单，再限量查 Neo4j，并逐条复核审核、来源撤销和原文区间哈希；能力关闭、服务故障与空结果分别报告。`003_dynamic_graph.sql` 仅为 additive，`db/rollback/003_dynamic_graph_rollback.sql` 是显式运维回滚，只删除 003 对象，文本资料与 `rag_chunks` 保留；迁移和回滚均不自动执行。
+
+默认关闭，启用需显式 `KNOWLEDGE_GRAPH_*`/`QA_DYNAMIC_GRAPH_*` 配置与独立权限。隔离 Neo4j Community 5.26 权限探针显示 `GRANT ROLE` 不受支持、无角色用户仍可写，只有客户端 `READ` 会话拒绝写；因此生产读隔离需 Enterprise RBAC 或独立只读实例/网络策略，不能仅靠独立账号字段。真实模型抽取质量、生产账号/网络隔离、规模性能、完整研究执行与回滚演练未验收；已授权探针额度用尽，不据合成样本宣称质量达标。详见 `plan/dynamic-knowledge-graph/evaluation/runs/20261214-auth-probe/`。
+
+
+## D-056：回滚脚本与迁移目录隔离（2026-12-14）
+
+`db/migrations/` 只放前向、可重复执行的迁移；运维回滚脚本改放 `db/rollback/`。原因是 `migrate_database` 会按文件名顺序执行目录内全部 `*.sql`，若回滚脚本与 `003_dynamic_graph.sql` 同目录，标准迁移命令会在建表后立刻删表。迁移运行器现在在连接数据库前拒绝文件名含 `rollback` 或以 `_down` 结尾的脚本，并新增仓库目录守卫测试。回滚仍不自动执行，需显式运行并先备份。
+
+## D-057：动态图自动接受策略默认关闭（2026-12-14）
+
+模型抽取候选仍默认 `pending_review`，人工审核后才进入默认图查询。新增 `KNOWLEDGE_GRAPH_AUTO_ACCEPT=true` 作为显式策略：`persist_candidates(..., auto_accept=True)` 在同一实体表锁事务内接受已通过版本原文、页码、区间哈希校验的候选，实体提升为 resolved，并写入 actor=`policy:auto-accept-v1` 的审核审计；同一 generation 重复执行幂等，不重复审计；显式 `auto_accept_candidates` 仅用于恢复/重跑。默认关闭，原因是现有真实探针仅为 5 份合成样本、关系精确率 66.7%，不足以证明自动接受质量；启用前须用冻结样本评测并接受误报风险。界面仍可撤销/拒绝自动接受的候选。抽取模型可用独立的 `KNOWLEDGE_GRAPH_LLM_*` 覆盖，未配置时回退全局 `LLM_*`，避免为了抽取质量/成本改变研究问答模型。
+
+
+## D-058：抽取结果默认自动接受（2026-12-14）
+
+面向普通用户不会逐条审核抽取结果的实际使用方式，`KNOWLEDGE_GRAPH_AUTO_ACCEPT` 改为默认 `true`：`persist_candidates(auto_accept=True)` 在同一实体锁事务内接受通过版本原文、页码、区间哈希和实体目录校验的候选，实体提升为 resolved，并写 actor=`policy:auto-accept-v1` 的 `knowledge_graph_reviews` 审计。可用 `KNOWLEDGE_GRAPH_AUTO_ACCEPT_PREDICATES` 把自动接受限制到低风险谓词，其余保持 `pending_review`；设 `false` 恢复人工审核。自动接受不改变原文证据、来源撤销、版本切换和研究引用核验，也不是无审计写库；现有真实探针质量不足以证明所有谓词都可靠，因此白名单是推荐的收紧手段。
+
+## D-059：动态图谱进入统一只读图谱视图（2026-12-14）
+
+图谱浏览不再只显示 `data/curated` CSV：`aika/dynamic_graph_view.py` 在 `KNOWLEDGE_GRAPH_ENABLED`（或独立 `KNOWLEDGE_GRAPH_VIEW_ENABLED`）开启时，从 PostgreSQL 当前 head 读取已确认、已接受、未撤销、文档未删除的动态关系，按端点+谓词去重后追加到 curated 行之后，并标记 `origin=dynamic`/`source_tier=dynamic`。`GET /api/graph/summary` 返回 `dynamic_view` 状态与计数；动态行不参与 curated 的 `is_core_company` 等静态质量过滤，不写回 `data/curated`，也不改变静态只读 Neo4j 路径。研究问答仍通过 `QA_DYNAMIC_GRAPH_*` 的独立只读 reader，避免把展示视图当成授权或证据来源；动态视图故障只降级为 curated 图并报告 unavailable，不伪造空图。

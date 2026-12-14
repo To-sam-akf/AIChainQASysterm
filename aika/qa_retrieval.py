@@ -343,19 +343,38 @@ def query_graph(
     graph_backend: Any,
     graph_client: Any,
     graph_limit: Any,
+    dynamic_graph_query: Any = None,
 ) -> list[dict[str, Any]]:
-    """Query exactly the selected backend; empty results never select another source."""
+    """Read the selected static graph plus an explicitly supplied dynamic source."""
     from aika.retrieval_errors import RetrievalFailure, retrieve
     if graph_backend == "csv":
         if csv_graph is None:
             raise RetrievalFailure("service_unavailable", "csv")
-        return retrieve("csv", lambda: search_csv_graph(csv_graph, plan, limit=graph_limit))
-    if graph_backend == "neo4j":
+        rows = retrieve("csv", lambda: search_csv_graph(csv_graph, plan, limit=graph_limit))
+    elif graph_backend == "neo4j":
         if graph_client is None:
             raise RetrievalFailure("service_unavailable", "neo4j")
-        return retrieve("neo4j", lambda: graph_client.run_read_query(
+        rows = retrieve("neo4j", lambda: graph_client.run_read_query(
             generated.cypher, generated.params, limit=graph_limit))
-    raise RetrievalFailure("capability_disabled", "graph")
+    else:
+        raise RetrievalFailure("capability_disabled", "graph")
+    if dynamic_graph_query is not None:
+        names = list(dict.fromkeys([*plan.companies, *plan.topics, *plan.expanded_topics]))[:20]
+        if names:
+            try:
+                from aika.research_plan import requested_cutoff
+                dynamic = dynamic_graph_query.search(names, limit=min(100, graph_limit),
+                    max_hops=2 if plan.needs_chain else 1, as_of=requested_cutoff(plan.question),
+                    predicates=tuple(dict.fromkeys([*plan.relations,'SUPPLIES','CUSTOMER_OF','DEPENDS_ON'])) if plan.needs_chain else ())
+                for row in dynamic:
+                    rows.append(dict(row, company=row['subject'], target=row['object'],
+                        relation=(row['predicate'] if row['polarity'] == 'supports'
+                                  else '否认:' + row['predicate']),
+                        evidence=row['text'], source=row['source_title'], report_id=row['document_id'],
+                        semantic_ref_id=row['ref_id'], version=str(row['document_version'])))
+            except RetrievalFailure as exc:
+                errors.append(str(exc))
+    return rows
 
 def search_rag(
     question: str,

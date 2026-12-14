@@ -36,6 +36,9 @@ def evidence_uid(card: Mapping[str, Any]) -> str:
                 "version": str(card.get("version") or card.get("content_hash") or UNKNOWN),
                 "page": str(card.get("page") or UNKNOWN), "section": str(card.get("section") or UNKNOWN),
                 "passage_hash": hashlib.sha256(text.encode("utf-8")).hexdigest()}
+    if card.get('graph_source_dependency') is not None:
+        from aika.research_state import SourceDependency
+        identity['graph_source_dependency']=SourceDependency.model_validate(card['graph_source_dependency']).model_dump(mode='json')
     return hashlib.sha256(encode_json(identity)).hexdigest()
 
 
@@ -61,6 +64,8 @@ def evidence_record(card: Mapping[str, Any], *, original_object: str) -> dict[st
             "source_url": url,
             "page": field("page"), "section": field("section"),
             "version": field("version", "content_hash") if card.get("version") or card.get("content_hash") else (match[2] or UNKNOWN) if match else UNKNOWN,
+            **({'graph_source_dependency':dict(card['graph_source_dependency'])}
+               if card.get('graph_source_dependency') is not None else {}),
             "published_at": field("published_at"),
             "period": field("period"), "as_of_date": field("as_of_date"), "fetched_at": field("fetched_at")}
 

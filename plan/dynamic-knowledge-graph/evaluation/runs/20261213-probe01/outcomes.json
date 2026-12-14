@@ -1,0 +1,204 @@
+{
+  "corpus_hash": "43b32227f709f0e02ccfe60b3f6b8f9fcdf003db93d57a5349a84adf2a5b8f82",
+  "sample_count": 5,
+  "max_calls": 5,
+  "max_input_characters": 200000,
+  "max_output_tokens": 4096,
+  "context_window": 65536,
+  "required_chunk_calls": 5,
+  "estimated_input_characters": 18886,
+  "max_request_utf8_bytes": 4134,
+  "schema": "dg_probe_b3400d4c6e6b46d1aebcf59b425b0772",
+  "samples": [
+    {
+      "sample_id": "graph-1",
+      "status": "partial",
+      "snapshot": {
+        "identity": {
+          "document_id": "00000000000000000000000000000001",
+          "document_version": 1,
+          "extractor_version": "dynamic-graph-v3"
+        },
+        "input_hash": "7516b0fc6c3e56bb053774b258bb6e66c46d08b28fde01af78f4729f5496b76d",
+        "candidates": [
+          {
+            "subject": {
+              "name": "甲公司",
+              "entity_type": "Company",
+              "external_id": "",
+              "aliases": []
+            },
+            "predicate": "HAS_PRODUCT",
+            "object": {
+              "name": "冷板",
+              "entity_type": "Product",
+              "external_id": "",
+              "aliases": []
+            },
+            "polarity": "supports",
+            "valid_from": null,
+            "valid_to": null,
+            "disclosed_at": "2024-03-01",
+            "review_status": "pending_review",
+            "evidence": {
+              "document_id": "00000000000000000000000000000001",
+              "document_version": 1,
+              "chunk_id": "knowledge:00000000000000000000000000000001:1:0",
+              "page": "1",
+              "start": 16,
+              "end": 24,
+              "quote": "甲公司生产冷板。",
+              "quote_hash": "62858fc5d239de4d1efaf565f350b78d2e98fbb53d90abea1ff2301957cc3a75"
+            }
+          }
+        ],
+        "rejected_count": 0,
+        "chunk_count": 1,
+        "policy_version": "dynamic-graph-v3"
+      },
+      "physical_calls": 1,
+      "total_tokens": 1241,
+      "elapsed_seconds": 1.2202921359998982
+    },
+    {
+      "sample_id": "graph-2",
+      "status": "partial",
+      "snapshot": {
+        "identity": {
+          "document_id": "00000000000000000000000000000002",
+          "document_version": 1,
+          "extractor_version": "dynamic-graph-v3"
+        },
+        "input_hash": "db0eecff5af963f021bf9dd3ffab5a6ed3cc1706991b5935fd2a9d20022dde6e",
+        "candidates": [
+          {
+            "subject": {
+              "name": "甲股份",
+              "entity_type": "Company",
+              "external_id": "",
+              "aliases": [
+                "甲公司"
+              ]
+            },
+            "predicate": "HAS_PRODUCT",
+            "object": {
+              "name": "冷板",
+              "entity_type": "Product",
+              "external_id": "",
+              "aliases": []
+            },
+            "polarity": "supports",
+            "valid_from": null,
+            "valid_to": null,
+            "disclosed_at": "2024-04-01",
+            "review_status": "pending_review",
+            "evidence": {
+              "document_id": "00000000000000000000000000000002",
+              "document_version": 1,
+              "chunk_id": "knowledge:00000000000000000000000000000002:1:0",
+              "page": "1",
+              "start": 16,
+              "end": 31,
+              "quote": "甲股份（简称甲公司）生产冷板。",
+              "quote_hash": "eb56ce9bf42c80715e7c236aabfa93df8937990ecbb00460bb43fb7782f024d0"
+            }
+          }
+        ],
+        "rejected_count": 0,
+        "chunk_count": 1,
+        "policy_version": "dynamic-graph-v3"
+      },
+      "physical_calls": 1,
+      "total_tokens": 1260,
+      "elapsed_seconds": 1.2497198529999878
+    },
+    {
+      "sample_id": "graph-3",
+      "status": "partial",
+      "snapshot": {
+        "identity": {
+          "document_id": "00000000000000000000000000000003",
+          "document_version": 1,
+          "extractor_version": "dynamic-graph-v3"
+        },
+        "input_hash": "5215bed465f0d3e64272956f0f18bdc8fee18313e1b7e85126a7970dc85ec656",
+        "candidates": [],
+        "rejected_count": 0,
+        "chunk_count": 1,
+        "policy_version": "dynamic-graph-v3"
+      },
+      "physical_calls": 1,
+      "total_tokens": 1089,
+      "elapsed_seconds": 1.4195822179999595
+    },
+    {
+      "sample_id": "graph-4",
+      "status": "partial",
+      "snapshot": {
+        "identity": {
+          "document_id": "00000000000000000000000000000004",
+          "document_version": 1,
+          "extractor_version": "dynamic-graph-v3"
+        },
+        "input_hash": "5033e718e28d13e33c50676d5878b83ae911e56cb4bb18fa752e1776fc5c1611",
+        "candidates": [
+          {
+            "subject": {
+              "name": "甲公司",
+              "entity_type": "Company",
+              "external_id": "",
+              "aliases": []
+            },
+            "predicate": "HAS_PRODUCT",
+            "object": {
+              "name": "冷板",
+              "entity_type": "Product",
+              "external_id": "",
+              "aliases": []
+            },
+            "polarity": "supports",
+            "valid_from": null,
+            "valid_to": null,
+            "disclosed_at": "2025-01-01",
+            "review_status": "pending_review",
+            "evidence": {
+              "document_id": "00000000000000000000000000000004",
+              "document_version": 1,
+              "chunk_id": "knowledge:00000000000000000000000000000004:1:0",
+              "page": "1",
+              "start": 16,
+              "end": 24,
+              "quote": "甲公司生产冷板。",
+              "quote_hash": "62858fc5d239de4d1efaf565f350b78d2e98fbb53d90abea1ff2301957cc3a75"
+            }
+          }
+        ],
+        "rejected_count": 0,
+        "chunk_count": 1,
+        "policy_version": "dynamic-graph-v3"
+      },
+      "physical_calls": 1,
+      "total_tokens": 1241,
+      "elapsed_seconds": 1.2692442100001244
+    },
+    {
+      "sample_id": "graph-5",
+      "status": "partial",
+      "snapshot": {
+        "identity": {
+          "document_id": "11111111111111111111111111111111",
+          "document_version": 2,
+          "extractor_version": "dynamic-graph-v3"
+        },
+        "input_hash": "55e7aab2291375fe61839df436dcd5c553cfcaa507181db88ff7a1bc02ead582",
+        "candidates": [],
+        "rejected_count": 0,
+        "chunk_count": 1,
+        "policy_version": "dynamic-graph-v3"
+      },
+      "physical_calls": 1,
+      "total_tokens": 1090,
+      "elapsed_seconds": 1.0432693039997503
+    }
+  ]
+}

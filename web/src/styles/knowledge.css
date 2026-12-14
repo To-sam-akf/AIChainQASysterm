@@ -11,3 +11,5 @@
 @media (max-width: 750px) { .knowledge-grid { grid-template-columns: 1fr; } }
 
 /* Durable research-role events in the conversation. */
+
+.knowledge-status small { display: block; font-size: 11px; line-height: 1.5; color: var(--secondary); }

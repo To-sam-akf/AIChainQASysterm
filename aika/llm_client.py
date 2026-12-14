@@ -241,6 +241,10 @@ class OpenAICompatibleClient:
                 payload["reasoning_effort"] = effort
         else:
             payload["temperature"] = temperature
+            if "siliconflow" in self.base_url.casefold():
+                # SiliconFlow's Qwen reasoning models can default to thinking
+                # mode; omitting the flag is not the same as disabling it.
+                payload["enable_thinking"] = False
         if response_format is not None:
             payload["response_format"] = response_format
         return payload

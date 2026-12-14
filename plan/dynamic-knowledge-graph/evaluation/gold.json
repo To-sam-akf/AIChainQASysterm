@@ -1,0 +1,172 @@
+{
+  "scoring_version": "dynamic-graph-exact-v1",
+  "corpus_hash": "43b32227f709f0e02ccfe60b3f6b8f9fcdf003db93d57a5349a84adf2a5b8f82",
+  "annotation_status": "synthetic_development_labels_not_independently_reviewed",
+  "samples": [
+    {
+      "sample_id": "graph-1",
+      "entities": [
+        {
+          "mention": "甲公司",
+          "entity_type": "Company",
+          "canonical_id": "company-a"
+        },
+        {
+          "mention": "冷板",
+          "entity_type": "Product",
+          "canonical_id": "coldplate"
+        }
+      ],
+      "relations": [
+        {
+          "subject_id": "company-a",
+          "predicate": "HAS_PRODUCT",
+          "object_id": "coldplate",
+          "polarity": "supports",
+          "valid_from": null,
+          "valid_to": null,
+          "disclosed_at": "2024-03-01",
+          "evidence": {
+            "chunk_id": "knowledge:00000000000000000000000000000001:1:0",
+            "page": "1",
+            "start": 0,
+            "end": 24,
+            "quote_hash": "77631ec1ac7486c54e3fdd77ff3ddeefc64ef972ff20f978ed9559367bee81d6"
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "graph-2",
+      "entities": [
+        {
+          "mention": "甲公司",
+          "entity_type": "Company",
+          "canonical_id": "company-a"
+        },
+        {
+          "mention": "冷板",
+          "entity_type": "Product",
+          "canonical_id": "coldplate"
+        }
+      ],
+      "relations": [
+        {
+          "subject_id": "company-a",
+          "predicate": "HAS_PRODUCT",
+          "object_id": "coldplate",
+          "polarity": "supports",
+          "valid_from": null,
+          "valid_to": null,
+          "disclosed_at": "2024-04-01",
+          "evidence": {
+            "chunk_id": "knowledge:00000000000000000000000000000002:1:0",
+            "page": "1",
+            "start": 0,
+            "end": 31,
+            "quote_hash": "bd68930ad10f90bcded6db977ea0cd82f250e89d966746b4323818b7a257cb3e"
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "graph-3",
+      "entities": [
+        {
+          "mention": "甲公司",
+          "entity_type": "Company",
+          "canonical_id": "company-a"
+        },
+        {
+          "mention": "冷板",
+          "entity_type": "Product",
+          "canonical_id": "coldplate"
+        }
+      ],
+      "relations": [
+        {
+          "subject_id": "company-a",
+          "predicate": "HAS_PRODUCT",
+          "object_id": "coldplate",
+          "polarity": "denies",
+          "valid_from": null,
+          "valid_to": null,
+          "disclosed_at": "2024-05-01",
+          "evidence": {
+            "chunk_id": "knowledge:00000000000000000000000000000003:1:0",
+            "page": "1",
+            "start": 0,
+            "end": 25,
+            "quote_hash": "2a958439c983b55db52e3b9937049e5d75547beb9ee780ce51897d81a6b58654"
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "graph-4",
+      "entities": [
+        {
+          "mention": "甲公司",
+          "entity_type": "Company",
+          "canonical_id": "company-a"
+        },
+        {
+          "mention": "冷板",
+          "entity_type": "Product",
+          "canonical_id": "coldplate"
+        }
+      ],
+      "relations": [
+        {
+          "subject_id": "company-a",
+          "predicate": "HAS_PRODUCT",
+          "object_id": "coldplate",
+          "polarity": "supports",
+          "valid_from": null,
+          "valid_to": null,
+          "disclosed_at": "2025-01-01",
+          "evidence": {
+            "chunk_id": "knowledge:00000000000000000000000000000004:1:0",
+            "page": "1",
+            "start": 0,
+            "end": 24,
+            "quote_hash": "69bc4842578f8ec181d5dd75e8bb21caf0a831ab74a55c2a562776c496e59d6d"
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "graph-5",
+      "entities": [
+        {
+          "mention": "甲公司",
+          "entity_type": "Company",
+          "canonical_id": "company-a"
+        },
+        {
+          "mention": "冷板",
+          "entity_type": "Product",
+          "canonical_id": "coldplate"
+        }
+      ],
+      "relations": [
+        {
+          "subject_id": "company-a",
+          "predicate": "HAS_PRODUCT",
+          "object_id": "coldplate",
+          "polarity": "denies",
+          "valid_from": null,
+          "valid_to": null,
+          "disclosed_at": "2025-02-01",
+          "evidence": {
+            "chunk_id": "knowledge:11111111111111111111111111111111:2:0",
+            "page": "1",
+            "start": 0,
+            "end": 27,
+            "quote_hash": "ad5b4e1ef3fca7f234fa4932f75b3e1f1f3f5a287fa47116cf3b29d37efd8fbb"
+          }
+        }
+      ]
+    }
+  ]
+}

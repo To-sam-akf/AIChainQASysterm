@@ -37,6 +37,10 @@ async def graph_summary(graph: LocalKnowledgeGraph = Depends(api_deps.get_knowle
         "companies_options": graph.names_by_type("Company"),
         "technologies_options": graph.names_by_type("Technology"),
         "relation_options": relation_label_options(),
+        # Read-only capability/status for the optional uploaded-document overlay.
+        # Counts are view rows, not an authorization signal.
+        "dynamic_view": graph.dynamic_state or {"enabled": False, "state": "disabled",
+                                                "entities": 0, "relations": 0},
     }
 
 

@@ -86,19 +86,35 @@ def parse_source(kind: str, data: bytes) -> tuple[list[tuple[str, str]], str]:
 
 
 class KnowledgeBase:
-    def __init__(self, store, embedding_client=None):
+    def __init__(self, store, embedding_client=None, graph_service=None):
         self.store = store
+        self.graph_service = graph_service
+        self.graph_recovery_error = False
         self.embedding_client = embedding_client
         self._lifecycle = ExecutionLifecycle()
 
     def shutdown(self):
+        if self.graph_service is not None:
+            self.graph_service.shutdown()
         self._lifecycle.stop()
         self._lifecycle.drain()
 
     def list(self, query="", include_deleted=False):
         with self.store.pool.connection() as c:
-            return [dict(r) for r in c.execute("""SELECT * FROM knowledge_documents WHERE (%s OR deleted_at IS NULL)
+            documents = [dict(r) for r in c.execute("""SELECT * FROM knowledge_documents WHERE (%s OR deleted_at IS NULL)
                 AND (title ILIKE %s OR source_url ILIKE %s) ORDER BY created_at DESC""", (include_deleted, f"%{query}%", f"%{query}%")).fetchall()]
+        state = 'not_configured' if self.graph_service is None else 'unavailable' if self.graph_recovery_error else 'configured'
+        statuses = {}
+        if state == 'configured':
+            try:
+                statuses = self.graph_service.store.document_states(
+                    [doc['document_id'] for doc in documents], self.graph_service.extractor_version)
+            except Exception:
+                state = 'unavailable'
+        for doc in documents:
+            doc['graph_service_state'] = state
+            doc.update(statuses.get(doc['document_id'], {}))
+        return documents
 
     def get(self, doc_id, *, include_deleted=False, version=None):
         with self.store.pool.connection() as c:
@@ -126,9 +142,11 @@ class KnowledgeBase:
                    WHERE v.content_hash=%s AND d.deleted_at IS NULL
                    ORDER BY d.document_id, v.version""", (content_hash,)).fetchall()]
 
-    def create(self, kind, content, title="", filename="", duplicate_action="check", document_id=None):
+    def create(self, kind, content, title="", filename="", duplicate_action="check", document_id=None, *, graph_requested=False):
         require_execution_active()
         self._lifecycle.require_active()
+        if graph_requested and self.graph_service is None:
+            raise ValueError('图谱服务未配置，无法受理图谱处理')
         if kind not in ("text", "pdf", "url"):
             raise ValueError("不支持的资料类型")
         data = content.encode() if isinstance(content, str) else content
@@ -154,6 +172,9 @@ class KnowledgeBase:
                 doc_id, version = uuid.uuid4().hex, 1
                 c.execute("INSERT INTO knowledge_documents(document_id,title,source_type,source_url,filename,pending_version) VALUES (%s,%s,%s,%s,%s,%s)", (doc_id, title.strip() or filename or (data.decode()[:80] if kind == 'url' else '未命名资料'), kind, data.decode() if kind == 'url' else '', filename, version))
             c.execute("INSERT INTO knowledge_versions(document_id,version,source_data,content_hash) VALUES (%s,%s,%s,%s)", (doc_id, version, data, digest))
+            if graph_requested:
+                c.execute('UPDATE knowledge_versions SET graph_requested=true WHERE document_id=%s AND version=%s',
+                          (doc_id, version))
         self.start(doc_id, version)
         return self.get(doc_id)
 
@@ -177,6 +198,10 @@ class KnowledgeBase:
             if not version:
                 version = c.execute("SELECT COALESCE(MAX(version),0)+1 AS n FROM knowledge_versions WHERE document_id=%s", (doc_id,)).fetchone()['n']
                 c.execute("INSERT INTO knowledge_versions(document_id,version,source_data,content_hash) SELECT document_id,%s,source_data,content_hash FROM knowledge_versions WHERE document_id=%s AND version=%s", (version, doc_id, doc['active_version']))
+                if self.graph_service is not None:
+                    c.execute("""UPDATE knowledge_versions SET graph_requested=(SELECT graph_requested
+                        FROM knowledge_versions WHERE document_id=%s AND version=%s)
+                        WHERE document_id=%s AND version=%s""", (doc_id,doc['active_version'],doc_id,version))
             c.execute("UPDATE knowledge_documents SET pending_version=%s,status='received',error='',updated_at=now() WHERE document_id=%s", (version, doc_id))
         self.start(doc_id, version)
         return self.get(doc_id)
@@ -227,6 +252,9 @@ class KnowledgeBase:
                 c.execute("UPDATE knowledge_documents SET title=%s,content_hash=%s,active_version=%s,pending_version=NULL,status='ready',semantic_status=%s,error='',updated_at=now() WHERE document_id=%s", (title, hashlib.sha256(data).hexdigest(), version, semantic_status, doc_id))
             from aika.commit_notifications import sources_changed
             sources_changed()
+            if self.graph_service is not None:
+                # Graph enqueue failures must not change the completed text state.
+                self.graph_service.document_ready(doc_id, version)
         except Exception as exc:
             scope = current_lifecycle.get()
             if scope and scope.stopping.is_set():
@@ -252,11 +280,19 @@ class KnowledgeBase:
                 raise KeyError(doc_id)
             c.execute("DELETE FROM rag_chunks WHERE report_id=%s AND kind='user_knowledge'", (doc_id,))
             c.execute("UPDATE knowledge_versions SET source_data=NULL,raw_text='' WHERE document_id=%s", (doc_id,))
+            from aika.dynamic_graph_lifecycle import revoke_graph_source
+            revoke_graph_source(c, doc_id)
 
         from aika.commit_notifications import sources_changed
         sources_changed()
 
     def recover(self):
+        if self.graph_service is not None:
+            try:
+                self.graph_service.recover()
+            except Exception:
+                # Failed graph reconciliation cannot misreport text RAG as failed.
+                self.graph_recovery_error = True
         with self.store.pool.connection() as c, c.transaction():
             rows = c.execute("UPDATE knowledge_documents SET status='failed',error='处理因服务重启中断，请重试' WHERE status IN ('received','processing') AND deleted_at IS NULL RETURNING document_id").fetchall()
         return len(rows)

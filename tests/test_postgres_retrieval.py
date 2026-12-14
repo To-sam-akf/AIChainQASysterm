@@ -187,3 +187,21 @@ def test_keyword_readiness_does_not_require_disabled_vector_capabilities():
     store.ensure_ready(require_semantic=False)
     with pytest.raises(PostgresRetrievalError):
         store.ensure_ready(require_semantic=True)
+
+
+def test_migration_runner_refuses_rollback_scripts_before_connecting(tmp_path):
+    from aika.postgres_retrieval import PostgresRetrievalError
+    (tmp_path / '001_forward.sql').write_text('SELECT 1')
+    (tmp_path / '999_rollback.sql').write_text('DROP TABLE example')
+    with pytest.raises(PostgresRetrievalError):
+        migrate_database(None, migrations_dir=tmp_path)
+
+
+def test_repo_migrations_are_forward_only_and_rollback_is_separate():
+    from pathlib import Path
+    from aika.postgres_retrieval import MIGRATIONS_DIR
+    names = sorted(path.name for path in MIGRATIONS_DIR.glob('*.sql'))
+    assert names == ['001_postgres_retrieval.sql', '002_dynamic_knowledge.sql', '003_dynamic_graph.sql']
+    assert all('rollback' not in name and not name.endswith('_down.sql') for name in names)
+    root = Path(__file__).resolve().parents[1]
+    assert (root / 'db/rollback/003_dynamic_graph_rollback.sql').is_file()

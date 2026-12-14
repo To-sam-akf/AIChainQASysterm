@@ -40,3 +40,15 @@
 ```
 
 轻量安装只需要核心依赖；完整 Web、开发和可选 PDF 的安装边界见根 README 的“安装边界”一节。
+
+### 动态图谱维护
+
+`dynamic_graph_admin.py --help` 不初始化数据库或模型。`init-constraints` 显式创建动态图专用库的唯一约束；`collect-obsolete --limit 20` 在 PostgreSQL 文档锁下复核旧投影再清理 Neo4j，保留仍有引用的实体。两项写操作均须按项目规则取得目标库授权，只在专用隔离库验收后使用；不由服务启动或研究查询触发。
+
+`dynamic_graph_catalog.py --help` 提供实体目录 `show|correct|revert`；`correct` 明确指定完整别名列表、外部标识、expected-revision 与理由，`revert` 只允许撤销当前修订，保留新的反向审计记录。命令不连接 Neo4j、不调用模型；数据库写入仍需按项目授权边界执行。别名修订不等于实体合并/拆分。
+
+实体目录命令另支持 `merge --entity-id <来源> --target-id <目标> --expected-revision <来源修订> --target-revision <目标修订> --reason <依据>` 与 `revert-merge --merge-id <记录ID> --reason <依据>`。合并保留历史身份，不覆写既有断言和证据；受影响任务须显式重建并审核新的实体解析结果。后续目录修订会阻止旧合并被直接撤销，以免覆盖新操作。
+
+`export_dynamic_graph_audit.py --output <新文件> [--document-id <ID>] [--limit 5000]` 只读导出一份脱敏审计快照（任务/head/证据/断言/实体/outbox 状态/预算/操作/审核/目录修订/合并/版本原文块计数）。默认拒绝覆盖已有文件，需显式 `--force`；省略 `--document-id` 时导出全部任务并受 `--limit` 限制，超限在 `limits.truncated` 标出。导出不含抽取快照、outbox payload、模型响应、版本原文和证据引用原文；它不是 `pg_dump` 的替代，回滚前仍须备份数据库与图 namespace。脚本不连接 Neo4j、不调用模型、不写数据库。
+
+`benchmark_dynamic_graph_query.py` 是查询延迟诊断：只接受本机 `aika_test_*` PostgreSQL、固定 `bolt://127.0.0.1:57687` 与显式 `--allow-destructive`，在独立 schema/namespace 发布少量合成关系后测量 1/2 跳查询，结束删除自建对象，输出拒绝覆盖。当前带结果的一次运行见 `plan/dynamic-knowledge-graph/evaluation/runs/20261214-query01/`；它不代表生产规模或并发性能。

@@ -1,14 +1,330 @@
 # 当前交接
 
-## 2026-12-13 聊天内研究任务清单实施完成
+## 2026-12-14 动态图谱与硅基流动抽取模型配置
 
-- 模式：Standard。按用户授权完成[操作文档 P1～P8](../../plan/inline-research-todo/聊天内可折叠研究任务清单-操作文档.md)：回答正文下方可折叠真实计划、完成比例、补检父项/依赖、部分覆盖/失败/中断/来源提示、缺口/证据直接定位成果。复用现有 snapshot 与 reducer，无后端协议或研究执行变更；用户手动选择按当前任务保持，完成态默认摘要，普通/无计划不展示空清单。
-- 验证：最终默认 check 退出 0（907 passed、1 真实 PostgreSQL skipped，615.29 秒；lint/build 通过）；隔离 Vite/Chromium e2e 20 passed，最后补齐依赖展示后定向 5 passed。集合重叠不累加；完整 pytest 未单独运行。保留既有图谱大 chunk、websockets 告警。首轮 check 143 中断及两次测试失败/修正原输出见同目录 validation.log，未冒称通过。
-- 本轮为离线 UI/事件与既有本地 HTTP 假引擎验证，未运行真实模型/embedding/共享数据库，未做人工屏幕阅读器验收。保留原文档差异，无提交或推送。测试 Vite 5179 已停止，原有 5173 前端与 8000 后端保持，无需重启业务后端。
+- 模式：Strict。按用户要求补齐本机 `.env`（不提交、不回显密钥）：启用 `KNOWLEDGE_GRAPH_ENABLED`，动态图复用现有 Neo4j 连接但使用独立 `dynamic_knowledge` namespace；配置 `KNOWLEDGE_GRAPH_VIEW_ENABLED=true`、`KNOWLEDGE_GRAPH_AUTO_ACCEPT=true`，读库写入独立 `QA_DYNAMIC_GRAPH_*`。预算设为每任务 100 次调用/1,200,000 输入字符/4,096 输出 token，provider window 262,144、margin 8,192。
+- 抽取模型改为硅基流动 `Qwen/Qwen3.8-27B`（`https://api.siliconflow.cn/v1`），通过 `KNOWLEDGE_GRAPH_LLM_*` 只覆盖抽取，不改变研究问答的 DeepSeek 配置。用该 key 调用 `/v1/models` 验证模型在账号可用；未发起付费 chat completion。模型文档标注 256K 上下文、默认 thinking 模式，因此 `llm_client` 在 SiliconFlow 且 thinking 关闭时显式发送 `enable_thinking=false`，避免抽取请求进入默认推理模式；新增 `tests/test_llm_client.py` 用例。
+- 因本机 `.env` 已启用动态图/QA 动态读取，`init.sh offline` 显式清空 `KNOWLEDGE_GRAPH_ENABLED`、`KNOWLEDGE_GRAPH_VIEW_ENABLED`、`QA_DYNAMIC_GRAPH_ENABLED`，并使用 `setdefault` 不会覆盖这些空值，避免真实配置泄漏进离线测试。
+- 最终默认 check 退出 0：定向 992 passed/29 skipped（597.06s）、完整 fault 209 passed/1266 deselected（333.70s）、前端 lint/build 通过；原始日志归档 `plan/dynamic-knowledge-graph/evaluation/runs/20261214-check02/`。
+- 本轮无真实模型调用、无数据库迁移、无提交/推送。启用仍待本机 PostgreSQL/Neo4j 启动后执行 `scripts/migrate_postgres.py`、`scripts/dynamic_graph_admin.py init-constraints` 并重启后端。20～50 份真实文档质量评测按用户决定暂缓。
+
+## 2026-12-14 默认自动接受与统一图谱视图
+
+- 模式：Strict。按“普通用户不会逐条审核”和“上传文档的图谱应在现有图谱里可见”的决定：`KNOWLEDGE_GRAPH_AUTO_ACCEPT` 改为默认 `true`，在 `persist_candidates` 同一实体锁事务内接受通过版本原文/页码/区间哈希校验的候选，写 `policy:auto-accept-v1` 审计；新增 `KNOWLEDGE_GRAPH_AUTO_ACCEPT_PREDICATES` 谓词白名单（未知谓词构造时拒绝），设 `false` 可恢复全人工审核。
+- 新增 `aika/dynamic_graph_view.py`：`GET /api/graph/*` 在动态图服务启用时把当前 head 的已确认、已接受、未撤销动态关系去重合并到 curated CSV 之后（`origin=dynamic`），`/api/graph/summary` 返回 `dynamic_view` 状态与计数；不修改 `data/curated`，动态视图故障只降级 curated 并报告 unavailable。研究问答仍用 `QA_DYNAMIC_GRAPH_*` 独立只读 reader。
+- 验证：离线动态图+检索专项 93 passed/29 skipped（1.24s），新增 view/factory/execution 定向 20 passed（0.52s）；前端 GraphExplorer 增加 Institution/Person/Standard 标签。代码冻结后默认 check 退出 0：定向 992 passed/29 skipped（597.06s）、完整 fault 209 passed/1266 deselected（333.70s）、前端 eslint/tsc/build 通过。`test_dynamic_graph_postgres.py` 已补白名单与统一视图真实 PG 用例，但本机临时 PG/Neo4j 已清理，**本轮未执行真实双库测试**，需重建隔离服务后补跑；未调用真实模型/embedding、未写共享数据库、未提交或推送。
+- 仍未验收：真实模型抽取质量/用量（额度用尽）、生产账号/网络隔离、更大规模/并发性能、完整研究执行与独立人工复核。目标保持 active。
+
+## 2026-12-14 自动接受策略与迁移回滚脚本隔离
+
+- 模式：Strict。发现并修复一个真实缺陷：`003_dynamic_graph_rollback.sql` 原先与 `003_dynamic_graph.sql` 同在 `db/migrations/`，标准 `migrate_database` 会按序执行全部 `*.sql`，导致建表后立即删表。现回滚脚本移至 `db/rollback/`，迁移运行器在连接数据库前拒绝文件名含 rollback/`_down` 的脚本，并新增仓库目录守卫测试；历史文档引用同步。
+- 新增显式策略 `KNOWLEDGE_GRAPH_AUTO_ACCEPT=true`（默认 false）：`persist_candidates(auto_accept=True)` 在同一实体锁事务内接受通过版本原文/页码/区间哈希校验的候选，实体提升 resolved，写 actor=`policy:auto-accept-v1` 审计；同 generation 幂等，合并实体/原文不匹配仍拒绝；界面保留撤销/拒绝。真实 PG 测试验证无需人工审核即可投影 ready；离线测试验证默认关闭与调用顺序。策略不代表抽取质量达标，启用前仍需冻结样本评测。
+- 验证：真实双库专项 23 passed（10.14s），离线动态图专项 81 passed/26 skipped（1.60s）；代码冻结后默认 check 退出 0：定向 985 passed/27 skipped（672.04s）、完整 fault 209 passed（375.37s）、前端 lint/build 通过。未调用真实模型/embedding、未写共享数据库、未提交或推送。
+- 说明：`.env` 中的 `NEO4J_*` 是静态研究图谱/Neo4j 通用连接，不会自动用于动态图写入；动态图需要单独的 `KNOWLEDGE_GRAPH_*` 与只读查询 `QA_DYNAMIC_GRAPH_*`，且当前本机 5432/7687 未监听。
+
+## 2026-12-14 按用户决定收尾（隔离验收）
+
+- 模式：Strict。用户明确“以当前范围收尾”：代码实现与离线/隔离环境验收以现有记录为准；P1 生产图数据/独立标注、P3/P9 真实模型质量与用量、P10 生产双库/账号网络权限/完整回滚演练、独立人工复核保留为未验收，不再在本次范围推进。功能默认关闭，迁移与 Neo4j 唯一约束需显式执行。
+- 最近冻结源码默认 check 退出 0：定向 978 passed/26 skipped（619.20s）、完整 fault 209 passed（348.58s）、前端 lint/build 通过；隔离 PG+Neo4j 真实专项 22 passed、浏览器 5 passed、离线动态图 76 passed/25 skipped；评分重算与归档报告字节一致。详细证据与验收对照见 `plan/dynamic-knowledge-graph/实施记录.md`。
+- 收尾处理：停止本次使用的隔离 PostgreSQL（127.0.0.1:55439）与 Neo4j（bolt://127.0.0.1:57687）进程，保留 `/tmp/aika-graph-services-hMDAKU` 下数据与探针报告供复查；测试 Vite 已停止。未提交、未推送、未写共享/生产数据库，未调用真实模型/embedding。
+- 后续若继续：需用户另行授权模型额度或提供生产类 PG/Enterprise Neo4j 环境、独立人工复核与回滚演练窗口；恢复时从隔离目录重启服务并复跑真实专项。
+
+## 2026-12-14 评分可复现与评测文档更正
+
+- 模式：Strict。`aika/eval/dynamic_graph.py` 的 `score()` 现统一输出 `alignment_policy` 与 `annotation_status`（后者取 gold 冻结标注状态），使文档记录的 `score_dynamic_graph.py` 命令可直接复现探针报告，不再依赖 `score_dynamic_graph_probe.py` 事后补字段。用 `corpus.json`、`gold.json`、`20261213-probe01/scored/predictions.json` 重算，输出与归档 `report.json` **字节一致**（实体 P=5/6、R=5/10，关系 P=2/3、R=2/5，证据 P/R=0，待审 100%，5 次调用/5,921 tokens 均一致）。
+- 修正 [`evaluation/README.md`](../../plan/dynamic-knowledge-graph/evaluation/README.md) 中“当前没有真实预测结果”的过期表述，改为记录已授权的 5 次真实探针基线、合成标注与不可外推边界。新增评分字段测试。
+- 验证：离线动态图专项 76 passed/25 skipped（1.38s）；代码冻结后默认 check 退出 0：定向 978 passed/26 skipped（619.20s）、完整 fault 209 passed（348.58s）、前端 lint/build 通过；未调用模型、未写共享库、未提交推送。
+
+## 2026-12-14 Neo4j Community 权限隔离探针
+
+- 模式：Strict。在隔离的 Neo4j Community 5.26 副本启用 auth（独立 conf/data/logs/run，bolt://127.0.0.1:57688，密码仅本机设置）验证权限边界：`CREATE USER` 可用，`GRANT ROLE` 返回 `UnsupportedAdministrationCommand`；新建用户 `roles=null`，普通会话仍可写；只有客户端 `default_access_mode='READ'` 的写尝试被 `Neo.ClientError.Statement.AccessMode` 拒绝。结论：Community 无服务器端 RBAC，生产只读隔离需 Enterprise RBAC 或独立只读实例/网络策略；应用已使用 READ 会话和独立只读配置，但不能宣称数据库强制只读。探针后已删除临时用户并停止该实例，报告见 `plan/dynamic-knowledge-graph/evaluation/runs/20261214-auth-probe/`。
+- 本轮未改业务代码与测试；未调用真实模型/embedding、未写共享数据库、未提交或推送。默认 check 最近一次仍为本轮开始前的冻结源码 exit 0（978 passed/26 skipped、fault 209 passed、web 通过）；文档改动不触及代码。目标保持 active。
+
+## 2026-12-14 隔离读写权限边界
+
+- 模式：Strict。新增真实双库用例：在隔离 PostgreSQL 创建仅 `USAGE`+`SELECT` 的登录角色，`DynamicGraphQuery` 可完成 head/证据/原文核验查询，而 `INSERT`/`UPDATE` 均被数据库以 `InsufficientPrivilege` 拒绝；结束时清理角色与 schema。Neo4j 查询会话均显式 `default_access_mode='READ'`，但测试实例仍关闭 auth，因此 Neo4j 角色级权限、生产网络/账号隔离未验收。
+- 验证：真实双库专项 22 passed（9.24s），离线动态图专项 76 passed/25 skipped（1.18s）。代码冻结后默认 check 退出 0：定向 978 passed/26 skipped（623.48s）、完整 fault 209 passed（347.99s）、前端 lint/build 通过；仍未调用真实模型/embedding、未写共享库、未提交推送。
+- 目标保持 active：真实模型质量（额度用尽）、生产权限/网络隔离、更大规模与并发性能、完整研究执行和独立人工复核仍未完成。
+
+## 2026-12-14 审计导出、真实 QA 证据卡与查询延迟诊断
+
+- 模式：Strict。新增 `aika/dynamic_graph_export.py` 与 `scripts/export_dynamic_graph_audit.py`：按资料或全量导出任务/head/证据/断言/实体/outbox 状态/预算/操作/审核/目录修订/合并/版本原文块计数，显式省略抽取快照、outbox payload、模型响应、版本原文和证据引用原文；默认拒绝覆盖输出，超限标 `limits.truncated`，不替代 `pg_dump`。真实 PG 测试验证脱敏、按文档范围、limit 截断与非法 limit 拒绝。
+- 新增真实双库 QA 证据卡用例：在隔离 PG+Neo4j 上发布已审核关系后，经真实 `query_graph` → `cards_from_graph_records` → `graph_source_status`，核对 document/version/chunk 原文引用与来源有效性。新增 `scripts/benchmark_dynamic_graph_query.py`（只接受本机 `aika_test_*`、固定 57687、显式 `--allow-destructive`），4 文档 3 轮：1 跳中位 36.4 ms/轮（9.1 ms/文档）、2 跳 124.8 ms/轮（31.2 ms/文档），原始结果在 `evaluation/runs/20261214-query01/`。
+- 验证：真实双库专项 21 passed（9.03s），离线动态图专项 76 passed/24 skipped（1.12s）；查询诊断与回滚/审计导出均只在本机隔离合成数据运行。代码冻结后默认 check 退出 0：定向 978 passed/25 skipped（639.33s）、完整 fault 209 passed（348.03s）、前端 lint/build 通过；未调用真实模型/embedding，未写共享数据库、未提交或推送。
+- 新增后仍未验收：真实模型质量（额度用尽）、生产权限隔离、更大规模/并发/真实网络延迟、完整研究执行与独立人工复核。目标保持 active。
+
+## 2026-12-14 增量图谱收尾：回滚、真实双库、浏览器与最终门槛
+
+- 模式：Strict。新增 `db/rollback/003_dynamic_graph_rollback.sql`（显式运维回滚，只删除 003 创建的任务/证据/outbox/目录等对象与 `knowledge_versions` 两列，不触碰文本资料、版本原文和 `rag_chunks`），并在真实 PostgreSQL 测试中执行 002→003→回滚→重新 003，确认资料行、原文块和检索块保持，删除钩子在未迁移 schema 退化为 no-op。补资料列表原文/语义/图谱三状态浏览器用例。
+- 验证：冻结源码默认 check 退出 0（`init.sh` sha256 `e3fecb52…`）：定向 978 passed/22 skipped（640.25s），风险触发完整 fault 209 passed/375.81s，前端 eslint/tsc/build 通过；首轮同源码因后台 shell 解析到 Windows `npm` 在 web-check 失败 exit 1，固定 Linux nvm PATH 后重跑，未把环境失败当代码失败。隔离临时 PG14.2+Neo4j5.26 真实专项 18 passed（9.94s，含回滚、批次事务回滚、丢回执、SIGKILL 恢复、删除/撤审过滤）；隔离 Vite/Chrome 浏览器 5 passed（13.48s，含 390px）；离线动态图专项 76 passed/21 skipped（1.31s）。
+- 文档同步：实施记录按 P1～P10 更新证据与未验边界；ARCHITECTURE 新增动态图谱边界，QUALITY 新增测试/真实环境边界，DECISIONS D-055 记录双存储与来源协议，features.json 新增 F11，plan 索引与 README 更新启用/回滚说明。
+- 未完成/未验收：真实模型结构化抽取质量与精确用量（已授权探针额度用完，本轮零模型调用）、生产 PG/Neo4j 读写权限隔离、扩大规模与查询/研究性能、完整研究执行/恢复端到端、独立人工标注复核、完整生产回滚演练。目标保持 active；下一步需用户就模型额度或生产类双库授权后继续，不以离线/合成结果宣称业务验收。
+- 本轮临时双库仅本机合成测试，未写共享数据库、未提交或推送；真实服务与浏览器链路均非生产验收。隔离 PG（127.0.0.1:55439）与 Neo4j（bolt://127.0.0.1:57687）仍在 `/tmp/aika-graph-services-hMDAKU` 运行供后续复用，测试 Vite 5187 已停止；停止服务时用该目录下 `pg_ctl -D pgdata stop` 与 `neo4j-community-5.26.0/bin/neo4j stop`。
+
+## 2026-12-13 增量/全量写入成本实测
+
+- 模式：Strict。新增benchmark_dynamic_graph显式命令，仅允许专用本机57687与aika_test命名空间，限制2～10文档/1～10轮；独立图初始化后交替测量一文档增量和同规模全量重建，直接观察实际Cypher执行次数，清理仅限自建namespace。
+- 实际4文档/3轮，v2逐轮核对当前有效断言集合均4条；增量每轮5条Cypher，全量21条，中位耗时约0.0226/0.1013秒。仅Neo4j writer microbenchmark，初始化/核验读不在测量内，不代表端到端/生产收益。原始v1和补有效集合核验的v2结果均保留在evaluation/runs/20261213-restore01，未覆盖历史结果。
+- 当前模型额度已用完，本轮零模型调用。默认check session53587进入fault追加阶段，仍无整体退出码；目标active，完整验收核对与回滚/文档收尾尚未完成。
+
+## 2026-12-13 真进程终止与 PostgreSQL 副本恢复
+
+- 模式：Strict。新增真实worker SIGKILL验收：子进程执行实际Neo4j写入，观察REMOTE_COMMITTED后终止；PG仍writing，启动标记后按原outbox/generation恢复ready，原文查询与关系数=1，禁止重调抽取。真实dual专项6 passed（3.84秒），日志real-worker-kill.log。
+- 专用临时PG通过pg_dump生成独立归档，恢复到新aika_test_graph_restore_20261213_01数据库，未覆盖源库。实际比较付费探针schema中16张表的规范化行哈希全部相等，含5个预算/5个操作及模型快照；报告evaluation/runs/20261213-restore01/postgres-restore.json。只证明逻辑恢复，不冒称断电持久性/生产扩展验收。
+- 付费额度已用完，本轮零模型调用。默认check session53587仍须核对终态及入口校验；目标active，完整验收/文档状态与独立收尾仍有工作。
+
+## 2026-12-13 授权真实模型探针与首轮基线
+
+- 模式：Strict。用户已单独授权5次物理模型请求/合计输入≤20万字符/每次输出≤4096token/零embedding。本轮一次执行完成，session95536终态成功；deepseek-chat实际5次、输入18,886字符、total tokens5,921，额度已用完，不得自动重试或重跑。
+- 新增run_dynamic_graph_probe与probe_sample，复用PG任务预算/操作快照；默认preview零请求，运行须显式--run与专用本地TEST_DATABASE_URL。probe语料不读gold；原始结果后读标注评分。PG替身专项9 passed（3.35秒），真实探针5份均partial，候选数1/1/0/1/0。
+- 严格冻结评分：实体P83.3%/R50%，关系P66.7%/R40%，精确证据区间P/R0%，待审100%，耗时中位约1.25秒。否认缺召回、简称未自动对齐、完整区间不匹配均如实保留；不据此开启自动接受或宣称质量达标。
+- 原始产物已复制到plan/dynamic-knowledge-graph/evaluation/runs/20261213-probe01及hash清单；未覆盖历史结果。额外评分工具只在模型结束后对齐reference ID，不将gold传回模型。
+- 默认check session53587仍需核对，入口冻结未改。完整目标active，真实质量/权限与最终验收仍有边界，不将5份合成测试视为业务验收完成。
+
+## 2026-12-13 投资属性 Agent 助手需求梳理
+
+- 模式：Explore。按用户确认的方向新增 [`投资属性 Agent 助手需求开发文档`](../../plan/investment-agent/投资属性Agent助手-需求开发文档.md)，并在 plan 索引登记。愿景为以证据研究 A 为基础，逐步发展策略评估 B 与投资建议 C；首期聚焦中国 A 股的 AI 产业链和红利。
+- 投资体系由用户主导，Agent 协助整理、审查和提出候选改进；外部策略经修改、规则审查、历史回测及用户确认后才可正式纳入。策略可独立选择或显式组合，冲突并列呈现；是否纸面跟踪逐策略决定。红利规则尚未预设。
+- 市场分析需覆盖多个期限，以多空情景加当前证据偏向表达；每套策略声明自身投资周期。首阶段 C 仅为关注/回避机会判断，说明逻辑、风险和触发条件，买卖区间/持有/组合建议后置。
+- 本轮仅新增需求文档、索引和交接；未改业务代码、功能状态或历史实验，未运行测试/服务，未调用模型或数据库，未提交推送。策略 schema、数据源与口径、标的池、期限、回测指标及首版规则仍待方案设计。
+
+## 2026-12-13 业务本体与附加服务降级
+
+- 模式：Strict。动态schema显式枚举允许的实体/关系类型；新增Company供应商/客户、Institution发布/开发、Person任职等受控方向签名，不改静态CSV本体。抽取策略dynamic-graph-v3、查询策略v3，避免旧缓存混用。QA非供应链查询不再用静态推断谓词误筛动态图新类型。
+- 动态查询改为独立惰性只读能力；附加动态图失败不会使已就绪静态图/PG RAG准入整体失败。能力状态明确unavailable，检索时返回脱敏RetrievalFailure并记录缺口，不冒充空图、不启用写客户端。核心必需服务原准入保持。
+- 验证：本体/抽取/query/QA/config17 passed（0.45秒）；config/query/offline21 passed（0.73秒）；全动态图71 passed/15 skipped（0.97秒，含需显式的PG/双库/浏览器）。diff空白与bash-n通过。
+- 新默认check已启动：session53587，/tmp/aika-graph-stable-check-f3jma9/check.log；wrapper保存exit_code、入口sha256及结束校验。本轮不修改入口，先核对活句柄再继续。目标active，真实provider质量与完整权限/生产检索/回滚验收仍未完成。
+
+## 2026-12-13 模型窗口预检与合并恢复分支保护
+
+- 模式：Strict。GraphCallLimits新增可冻结context_window/context_margin，正式factory要求显式KNOWLEDGE_GRAPH_CONTEXT_WINDOW，按完整消息UTF8字节+输出预留+margin做保守输入预检，不宣称精确tokenizer。超窗在预占/物理调用前拒绝；预算表保存策略，重试不能换窗口。budget/factory6 passed（0.10秒）。
+- 独立复核重新核对后撤回旧锁环判断；但发现catalog merge可与写图发布/失败outbox重放竞态。现_ensure_idle在目录锁下拒绝active任务和当前可恢复pending/delivering/failed outbox，防止旧payload合并后发布ready。merge/revert同用该边界，不改历史事实。
+- 真实PG专项8 passed（2.95秒），参数化正常writing及failed_delivery分支，合并被拒且目录/审计保持；日志/tmp/aika-graph-services-hMDAKU/real-merge-replay-guard.log。离线merge/budget9 passed（0.20秒）。已请求独立确认恢复分支，暂无最终结论。
+- 目标active。完整check需冻结入口重跑，真实provider质量、生产扩展/权限、完整回滚等未完成；未调用模型或写共享库。
+
+## 2026-12-13 真实合并/查询反例与检查退出结果
+
+- 模式：Strict。默认check最终exit_code=2；日志/tmp/aika-graph-final-check-jsxbdp/check.log：定向969 passed/1 skipped（600.70秒）、fault209 passed（352.73秒）、前端lint/tsc/build通过，最后报init.sh unexpected EOF。运行期间入口脚本曾被修改，当前bash -n通过；不把组件成功当整轮通过，不推测其他失败原因。后续冻结入口重跑最终门槛。
+- 新增真实PG反例验证：合并使旧dg失效，审核旧断言不能复活merged实体；显式撤销合并恢复目录，catalog revision递增且历史断言数不变。PG专项6 passed（2.07秒），日志real-merge.log。
+- 新增真实Neo查询反例：已确认commit旁注入排序更靠前的未发布邻边，limit=1仍返回正确已确认原文关系。双库专项5 passed（3.48秒），日志/tmp/aika-graph-services-hMDAKU/real-limit.log。
+- 已请求独立复核上一轮5项修复，尚未收到新结论。目标active，真实provider质量与最终检查/回滚等仍未完成。
+
+## 2026-12-13 独立复核追加缺陷修复
+
+- 模式：Strict。独立只读复核发现5项阻断并逐项修复：evidence_uid与evidence_record纳入dg独立依赖；source_dependencies识别裸dg列表，历史投影统一收集；graph_source_status核对两端resolved状态，避免合并源历史证据仍valid；人工接受拒绝merged实体复活；查询在PG端先筛已确认清单、主体/别名、审核、谓词与时期，再将精确断言ID交Neo4j限量，避免邻边抢占LIMIT导致误报空图。
+- 验证：source/history/context/invalidation29 passed（1.39秒）；真实PG+双库9 passed（4.16秒），日志/tmp/aika-graph-services-hMDAKU/review-fixes-real.log。新增UID差异/裸依赖继承断言通过；真实全故障/所有新增反例覆盖仍需扩大，不能仅据回归称独立复核通过。
+- 默认check session34945尚未取得退出码，且源模块已进一步修改；最终须验证最新树。目标active，真实provider质量、生产扩展/权限和最终验收仍有缺口。
+
+## 2026-12-13 有界分批与真实事务回滚
+
+- 模式：Strict。Neo4j writer增加1～1000可配置batch_size（默认256），实体/关系批次共享单事务提交标记；默认文档总记录上限4000，覆盖现有1000候选最多2000实体的受限规模。回执仅全部批次成功后完成；仍按不可变outbox/generation重放。
+- 离线projection6 passed（0.04秒）；真实双库专项3 passed（1.86秒），每批强制1条，包括真实实体写后关系写前注入异常、事务回滚后namespace零对象、相同清单重试成功，以及原有幂等/回执丢失恢复。
+- 日志/tmp/aika-graph-services-hMDAKU/real-batching.log；PG/Neo隔离实例继续保留。默认check session34945的fault部分进度34%以上，尚无总体退出码；新增批次代码不在旧定向模块加载快照，最终须补对应验证。
+- 目标active，真实provider质量/完整API链路/生产检索扩展与权限、回滚演练及最终复核尚未完成。未调用模型或写共享数据库。
+
+## 2026-12-13 抽取原文对齐策略修正
+
+- 模式：Strict。移除让模型计算SHA256的要求；模型只给精确quote，服务端计算hash，缺索引时仅在原文唯一匹配下定位，重复片段无明确索引则拒绝。提供了索引仍严格验证，不静默修正错误定位。抽取/快照策略升级dynamic-graph-v2，避免旧操作缓存混用。
+- 验证：extraction/execution/factory10 passed（0.11秒）；最终动态图集合64 passed/9 skipped（0.94秒，7真实数据库+2浏览器需显式环境）。此前真实双库7项结果仍保留，不将本轮skip当新真实验收。
+- 默认check定向969 passed/1 skipped（600.70秒），随后追加完整fault仍在运行（session34945、PID6535）；未取得总体退出码。启动后源码变化，最终将按source_hashes核对并补定向，不提前报最终通过。
+- 目标active，真实provider输出质量仍未运行/未授权；独立复核、完整验收与回滚等仍待完成。PG/Neo隔离服务保持供后续测试，未调用模型。
+
+## 2026-12-13 真实双库写入/查询/丢回执恢复
+
+- 模式：Strict。在既有临时隔离目录解压Java17与Neo4j Community5.26.0，console session46116；127.0.0.1:57687，HTTP关闭，128～256MiB堆/64MiB页缓存。仅合成测试数据，测试实例auth关闭，不代表生产读写权限隔离验收。首次配置重复项启动失败，修复临时配置后Bolt就绪。未系统安装或接触原数据库。
+- 真实PG专项扩至5项通过（1.77秒），新增真实query SQL/source核验、多来源删一留一、撤审失效和文本新版本待审保留旧图。
+- 新增dual_store真实Neo4j测试及单独端口/显式测试授权门槛。最终PG+双库7 passed（3.16秒）：实际唯一约束、幂等写入、真实查询原文、保留远端边时来源撤销过滤、显式GC，以及真实Neo成功后模拟回执丢失，按原outbox/generation恢复且零模型调用。
+- 日志/tmp/aika-graph-services-hMDAKU/real-combined.log。PG PID4993、Neo4j session46116保留用于后续验收；后续先核对存活。默认check session34945尚需等待；目标active，真实provider质量、完整生产检索扩展/权限隔离、独立复核与回滚仍未完成。
+
+## 2026-12-13 隔离 PostgreSQL 真实 SQL 验证
+
+- 模式：Strict。在/tmp/aika-graph-services-hMDAKU下载并解压Ubuntu PostgreSQL14.2基础包（缓存更新包下载404，基础包成功），未系统安装。临时pgdata在同目录，仅127.0.0.1:55439，测试用户graph_test、专用aika_test_dynamic_graph数据库；未接触现有/共享数据库。服务通过pg_ctl启动，后续用该目录pg_ctl status核对，不重复创建。
+- 新增真实SQL专项，沿用destructive_postgres_url及显式--allow-destructive-postgres安全门槛，每例独立schema并清理；执行002/003迁移两遍验证幂等，rag_chunks仅建必要测试表，不代表生产BM25/vector迁移通过。
+- 实际结果：3 passed（0.92秒），覆盖真实PG任务/快照/证据/人工审核后投影确认、unknown预算不重复物理调用、删除后迟到generation拒绝。Neo4j仍为独立待验边界，无真实模型调用。首轮pool open默认告警已改为显式open=True，后续组合重跑。
+- 日志/tmp/aika-graph-services-hMDAKU/postgres-tests.log；默认check session34945仍需后续核对。目标active，隔离PG保留供后续故障矩阵使用；真实双库/模型质量及最终门槛未完成。
+
+## 2026-12-13 资料列表三状态与浏览器定向
+
+- 模式：Strict。列表批量读取当前文档版本的图任务状态（不读快照/不逐份发查询），独立显示原文/语义/图谱状态。图谱来源表不可用或恢复失败时只标图谱不可用，不影响原文ready。缺任务但存在请求意图显示可重试失败。
+- 新增dynamic_graph_browser，纳入browser分类和显式e2e入口。隔离Vite5187/Chrome拦截API，审核理由/原文查看/预期状态提交/同版本显式重试与390px宽度无横向溢出2 passed（4.56秒）；本轮Vite已停止，不影响其他服务。初次写测试误在web工作目录导致文件未创建，已在根目录创建并实际执行通过。
+- lifecycle/资料8 passed（0.82秒）；web-check eslint/tsc/build通过，既有图谱大chunk告警保留。均离线/fake API，非真实双库浏览器验收。
+- 默认check session34945仍活跃，/tmp/aika-graph-final-check-jsxbdp/check.log进展22%以上；本轮修改发生在启动后，最终须核对源码差异，不能将其无条件视为最终源码全通过。
+- 目标active，真实模型与双库质量/故障/回滚和最终完整审查仍未完成。
+
+## 2026-12-13 动态图谱评分工具与最终门槛重跑
+
+- 模式：Strict。新增aika/eval/dynamic_graph.py、只读score_dynamic_graph CLI和evaluation corpus/gold/manifest。语料与开发标注分文件；loader拒绝嵌入gold，比较须同语料哈希/评分版本/完整样本集合。实体、关系（含极性和时间）、证据定位单独评分；用量未知保持null、结果须显式状态。不调用模型/数据库，不覆盖既有报告。
+- 样本为合成开发标注，未独立人工复核；披露日期明确在原文中，不能作为真实抽取准确率报告。当前没有真实预测或质量基线，未伪造模型结果。
+- 验证：新增eval4 passed（0.14秒）；全动态图专项62 passed（1.09秒，后续对eval增加显式结果/有限数值校验后再跑eval4通过）；diff空白检查通过。
+- 默认check重新启动：session34945，/tmp/aika-graph-final-check-jsxbdp/check.log；结束时wrapper保存exit_code。source_hashes.json记录业务/测试/前端/迁移等源码身份，尚未取得最终结果。后续先核对该handle，不能无故重启重复检查。
+- 目标active，真实模型/双库、独立样本审核、浏览器/回滚与最终检查结果仍未完成。
+
+## 2026-12-13 实体合并与撤销的数据边界
+
+- 模式：Strict。新增dynamic_graph_merges与合并审计表：同类型且外部ID无冲突的人工等价合并、来源实体保留merged身份、目标登记来源别名；拒绝链式合并，旧历史断言/证据保持。撤销恢复原目录状态但修订号继续递增，后续目录修改时拒绝覆盖式回退。CLI新增merge/revert-merge；本轮只运行帮助，不写数据库。
+- 新增task_assertions(task,generation,assertion)成员表，构建投影只使用当前generation实体解析产生的断言，防止合并/撤销后旧断言混进新投影。解析、审核、合并统一先取实体目录锁再取任务锁；锁顺序尚需真实PG并发验证。
+- 验证：merge/store/resolution11 passed，补回滚保护后merge/store/catalog11 passed；最终全动态图专项58 passed（1.05秒），diff空白检查通过。均为离线验证，不证明数据库事务、Cypher或真实质量。
+- 目标active，真实合并/回滚/并发、质量冻结评测、浏览器/双库验收与最终默认check仍待完成。未执行迁移/模型调用/提交推送。
+
+## 2026-12-13 目录审计与中断检查核对
+
+- 模式：Strict。新增/补齐 GraphCatalog 权威别名及外部ID修订审计、CAS修订号、当前修订撤销；不改写历史断言/证据。aliases_normalized索引接入查询，Neo4j使用PG解析出的稳定entity_id过滤，避免权威别名被节点显示名称过滤掉。新增catalog维护CLI，实际只运行--help。
+- 验证：恢复后重新运行全动态图专项52 passed（1.15秒）；随后catalog/query/resolution11 passed（0.27秒），包含过期修订撤销拒绝。集合重叠不累加。diff空白检查通过；数据库SQL/实际目录写入未验。
+- 上轮默认check的原handle6287已缺失，ps也无运行进程；原日志停约71%且无总结/退出码，不能记通过或继续声称仍运行。未据此伪造失败原因。后续最终工作树须重新完成默认门槛。
+- 独立复核followup因工具返回usage limit而未完成，上一批已出具的缺陷仍按记录处理；本次没有新的独立通过结论。
+- 目标active。实体合并/拆分、质量冻结评测、真实服务/浏览器/回滚等尚未完成；目录修订不代表实体治理全闭环。
+
+## 2026-12-13 动态图谱显式远端清理
+
+- 模式：Strict。新增writer.collect_projection与store.collect_obsolete：限定旧/撤销且非当前head的confirmed/cancelled投影，锁住文档并复核generation/namespace后远端幂等删除。共享实体有任何连接即保留，孤立清理限1000；PG仅成功后记录collected_at，远端结果未知可重试。未由查询/启动自动触发。
+- 新增scripts/dynamic_graph_admin.py，提供显式init-constraints与collect-obsolete命令；本轮只运行--help（无服务初始化），未运行实际维护/迁移。
+- 验证：store/projection8 passed（0.10秒），覆盖head变化拒绝、namespace隔离、远端失败不记GC完成；diff空白通过，真实Cypher/并发和GC恢复未验。
+- 默认check handle6287仍运行，日志已到63%以上；过程源码持续变化，不作为最终工作树完整验收。目标active，实体合并回滚/质量基线/真实双库等仍未完成。
+
+## 2026-12-13 图谱请求恢复状态与配置说明
+
+- 模式：Strict。mark_interrupted包含queued任务；丢入队但版本graph_requested=true时，状态读取显示queued阶段可重试失败，不自动创建worker或调用模型。图谱恢复故障独立标记，图谱接口拒绝服务，文本资料恢复仍可继续。
+- 定向service/store/资料14 passed（0.80秒）。默认check handle6287仍存活（PID12923/12931），日志已进展至23%以上；启动后源码变化，仅作过程回归，不作最终源码验收。
+- 新增同目录实施记录，按P1～P10列出现有代码与未完成/未验证事项；.env.example列出独立写库/只读查询和明确额度，默认关闭。本机.env保持。
+- 目标active，实体治理/GC/质量基线、真实故障/浏览器/回滚及最终check尚未完成。
+
+## 2026-12-13 图谱历史来源展示与交付检查启动
+
+- 模式：Strict。历史公开投影增加动态图源实时核验，撤审/不可用时隐藏回答、证据与事件派生内容；仍有效的旧图谱按独立来源身份判断，避免文本active_version变化触发错误stale提示。文本重试新建版本在启用服务时继承graph_requested。
+- 验证：history/资料/protocol定向24 passed（19.31秒）；新增动态图测试纳入init.sh check默认集合，dynamic_graph路径纳入完整fault风险触发。
+- 默认check已启动，实际运行handle为6287，日志/tmp/aika-dynamic-graph-check.log，尚未完成；它启动时尚无本轮后续投影/重试和门禁更新，最终结果只能作为过程中基线。最终源码仍需完成对应定向及完整交付检查，不预报通过。
+- 目标active，尚缺重启请求衔接、实体治理/GC/质量基线和真实双库验收。现有工作树与历史结果保持。
+
+## 2026-12-13 动态图谱截止日与有界扩展
+
+- 模式：Strict。关系候选日期限定 ISO YYYY-MM-DD，拒绝含糊日期/倒置有效区间。reader 支持谓词过滤、截止日与1～3跳有界扩展；披露时间未知/晚于截止日的关系不用于该截止日回答，否认关系保留但不作正向扩展。每跳最多20实体前沿、总证据数受limit限制，Neo4j/PG有查询超时并检查遍历时限；无跨请求缓存。
+- QA供应链查询最多2跳，复用 requested_cutoff 解析显式截至日期与计划谓词过滤；配置身份的查询策略版本升为dynamic-query-v2。关系方向仍逐边保留，不将多跳路径伪装成直接关系。
+- 验证：query/models/dynamic QA10 passed（0.30秒），随后补hydration/总遍历时限检查待下轮组合回归。尚未验证真实SQL/Cypher时间语义/规模性能，目标保持active。
+
+## 2026-12-13 上传图谱处理显式选择
+
+- 模式：Strict。上传请求/UI 新增 graph_requested（默认 false），按 knowledge_versions 保存请求意图。文本索引事务完成后独立提交图任务；队列失败记录 graph_schedule_error/独立任务 queued 阶段失败，不将文本 ready 改成失败。未配置服务的显式图谱上传在写文档前拒绝。
+- 验证：服务/资料/API 21 passed（1.27 秒），补配置边界后服务专项7 passed（0.64秒）；web-check eslint/tsc/build通过，既有GraphExplorer大chunk告警保留。集合重叠不相加，未做真实上传/模型/数据库集成。
+- 仍待：文本重试中新建版本的图谱请求继承、重启时已完成文本但尚未图谱入队的状态核对、完整列表状态整合；时期多跳、实体治理、来源全链路验证及质量/真实双库/完整门槛也未完成。目标保持active，未执行迁移/付费调用/提交推送。
+
+## 2026-12-13 动态查询正式装配与配置身份
+
+- 模式：Strict。QAConfig 支持显式 QA_DYNAMIC_GRAPH_ENABLED，启用要求 PostgreSQL、独立 QA_DYNAMIC_GRAPH_URI/USER/PASSWORD/DATABASE、NAMESPACE、DATA_VERSION；不复用写账号。QA services 正式装配只读 reader，读连接及来源表检查不调用模型/写库；后续准入重复检查，关闭时释放 reader。
+- 数据源 endpoint/database/namespace/data version/策略版本的脱敏哈希纳入 public_values 与 SAFE_CONFIG_KEYS，恢复配置比较可观察数据源切换；默认关闭时不新增指纹键。未更改本机启用配置。
+- 验证：配置/查询/能力8 passed；首轮命令引用不存在test_qa_services未运行。扩大offline demo后1 failed/20 passed，暴露显式demo加载dotenv改变环境；改为demo不加载dotenv后四文件21 passed（0.83秒）。无真实服务验收。
+- 完整目标仍active；真实双库环境不可用，时期/多跳、全链路来源投影、实体治理、评测/回滚、完整check与独立复核仍有工作。
+
+## 2026-12-13 动态图谱证据独立来源协议
+
+- 模式：Strict。新增 dynamic_graph_sources.py 与 evidence.source_id，稳定 dg_ 身份绑定 task/assertion/evidence；动态图证据卡携带独立 graph_source_dependency（已确认清单哈希/原文哈希）。研究 source_dependencies 与 live_source_status 接通图来源，不再把旧 active 图错误等同于旧文本 active_version；读取仍核对图 head、实时审核/删除状态及原文哈希。
+- 修复独立审查追加问题：query hydration 只返回 confirmed outbox payload 的 assertion/evidence 清单成员，防止接受新证据却未提交图版本时提前可查；审核提交后发送 sources_changed 通知。选定成果额外来源核验统一使用 source_dependencies，以保留图来源身份。
+- 验证：source/query/dynamic QA/研究失效/context 五文件 30 passed（1.57 秒），覆盖文本版本独立性、撤审失效、删除、清单外新证据拒绝。均离线 fake/Mock，尚不证明真实数据库/历史浏览器完整投影安全。迁移未执行。
+- 完整目标 active。正式 reader 装配与配置冻结、全链路来源审计、时期/多跳、实体治理、质量评测与真实隔离双库验收/完整check仍待完成。
+
+## 2026-12-13 Strict 独立审查与一致性修复
+
+- 模式：Strict。按仓库要求启动独立只读审查。修复三项阻断：KnowledgeBase.recover 接通图任务中断标记（不自动执行）；writer 写入前检查三项 Neo4j 唯一约束（缺少即拒绝，不自动建约束）；无已接受关系且仍有待审证据的新版本只标 partial，不切换 head 或撤销旧来源。
+- 验证：projection/service/资料/API 23 passed（1.34 秒）；新增 source/store/约束/启动扫描定向最终11 passed（0.61 秒，集合重叠不相加），diff 空白检查通过。均为离线 fake/Mock；不把 SQL 分支断言当真实事务验证。
+- 独立审查另外确认两项未解决阻断：动态图旧 head 版本会被现有 live_source_status(active_version) 拒绝；同版本撤销审核未进入持久来源依赖检查/变更通知，历史证据可能继续 valid。下一步优先修改图谱证据来源身份和核验协议，再做正式装配。
+- 环境只读检查：无 postgres/initdb 可执行文件；docker 客户端存在但 /var/run/docker.sock 不存在，daemon不可用。未创建/修改数据库，也未调用模型；真实隔离双库验证条件尚缺，尚有代码工作可继续，目标保持 active。
+
+## 2026-12-13 动态关系进入研究证据卡
+
+- 模式：Strict。QAEngine 支持显式注入 dynamic_graph_query，qa_retrieval 在所选静态图谱之外读取动态原文关系，动态故障记录 errors 缺口而不伪报空图；不切换静态后端。动态记录映射为现有 graph cards，保留 document_id/chunk_id/semantic_ref_id/version/source_url，供统一证据与引用核验消费；否认极性用显式否认关系标签避免作为正向事实展示。
+- 本步仅完成注入边界，正式环境 reader 装配、配置指纹/数据版本冻结、研究来源状态（尤其旧 active 图版本）仍需闭环。当前不自动启用额外研究服务或外部调用。
+- 验证：dynamic QA/专业QA/能力回归最终 25 passed（1.40 秒）；首轮2 failed/23 passed，新增测试缺 QuestionPlan.answer_type，修正夹具后通过。diff 空白检查通过；未验真实服务或最终投研质量。
+- 目标保持 active，仍有正式装配/来源协议、时期多跳查询、实体治理、全量要求审计与真实隔离验收、独立审查及完整check未完成。
+
+## 2026-12-13 动态图谱有界查询与来源复核
+
+- 模式：Strict。新增 dynamic_graph_query.py：PostgreSQL 选择当前已确认 head 的候选 commit、Neo4j 只读有界一跳召回，再查询当前来源/审核/撤销状态并复核原文区间哈希；结果携带 chunk ref_id、文档版本和引用原文。错误经既有 RetrievalFailure 脱敏分类，不冒充空图。投影节点增加规范化名称用于实体过滤。
+- 验证：query/projection 7 passed（0.21 秒）。查询首轮2 failed/1 passed，原因是 Mock 不支持上下文管理器，改用 MagicMock 后通过；均为离线替身，不代 SQL/Cypher 真实服务验收。
+- 尚未装配查询到研究工具/统一证据流；时期过滤、多跳、缓存和历史来源投影仍待完成。真实双库、独立审查与完整门槛未运行；目标保持 active。
+
+## 2026-12-13 动态图谱候选审核入口
+
+- 模式：Strict。新增候选证据只读与人工审核 API（graph/candidates、graph/review），以及对应详情 UI。展示主体/谓词/客体、页码和原文引用；接受/拒绝/撤销审核须填写理由并带预期状态。当前本地单用户 actor=local-user，不代表多用户身份认证。
+- Store 在当前来源/generation 锁下回查原文哈希，保存 knowledge_graph_reviews 审计；接受显式确认对应实体与来源证据，未知模型别名/外部 ID 不提升为权威。审核后任务 stale，显式重试复用快照重建投影；审核时拒绝运行中任务。实体合并/拆分及完整撤销回滚仍待补，不把本步称为完整实体治理。
+- 验证：API/服务 14 passed（1.07 秒），含先核对资料可见性、预期审核状态传递与删除来源404；web-check eslint/tsc/build通过，既有图谱大chunk告警保留。审核 SQL 尚未真实数据库验证，浏览器交互未验。
+- 目标保持 active：仍须来源保护的动态图查询/研究证据接入、版本切换细节、上传选项、真实数据库故障矩阵、质量评测与独立审查；未执行迁移或模型调用。
+
+## 2026-12-13 动态图谱版本原文留存与删除
+
+- 模式：Strict。迁移草案新增 knowledge_graph_source_chunks，图谱任务入队时在来源锁下复制对应版本原文块；抽取/候选复核改查此版本化留存，避免文本新版本替换 rag_chunks 后丢失图谱证据定位。仍需补新旧版本查询可见性与异步切换的完整验收。
+- 新增 dynamic_graph_lifecycle.revoke_graph_source，接入 KnowledgeBase.delete 的同一事务：先撤销 head/evidence 并取消待投递，再清除抽取快照、模型缓存响应与留存 chunk；已有数据库未迁移时只检查表存在并跳过图表操作。图谱服务关闭后仍执行已存在图谱来源撤销。Neo4j 异步 GC 尚待实现，默认查询必须用来源过滤，不能信任留存远端投影。
+- 详情图谱状态绑定当前所读 document version，避免历史版本原文旁错显示 active_version 的图谱状态。
+- 验证：生命周期/资料/API/factory 19 passed（1.21 秒）。SQL 行为使用 mock 验证，不代真实数据库并发/删除验收；前端版本字段修正尚未单独重跑 web-check。目标保持 active，未执行迁移/付费调用/提交推送。
+
+## 2026-12-13 动态图谱服务装配与详情状态
+
+- 模式：Strict。新增 `dynamic_graph_factory.py`，显式 KNOWLEDGE_GRAPH_ENABLED 开启后才创建独立写库 driver，要求 KNOWLEDGE_GRAPH_NEO4J_URI/USER/PASSWORD/DATABASE、NAMESPACE、MAX_CALLS/MAX_INPUT_CHARACTERS/MAX_OUTPUT_TOKENS。模型沿用 LLM 配置但每物理请求限制1次，关闭 thinking、固定输出上限、仅 stop 接受完整响应；构造不执行迁移/模型调用。配置失败保留独立文本资料服务，图谱接口报告未配置。
+- 知识库依赖装配 graph_service，shutdown 先停止新执行并排空后关闭 driver。新增 DocumentGraphStatus，资料详情按文档版本轮询独立图谱状态/数量，提供显式构建与失败重试。默认关闭；本轮未修改本机启用配置。
+- 验证：factory/service/资料/API 20 passed（1.19 秒）；web-check 的 eslint、TypeScript 和 Vite build 通过，既有 GraphExplorer 大 chunk 告警保留。未做浏览器真实交互或真实模型/双库集成。
+- 剩余仍有审核与回滚、上传选择/版本删除并发闭环、统一研究检索和来源核验、真实数据库故障测试/完整check/独立审查。目标保持 active，未迁移数据库、未付费调用、未提交推送。
+
+## 2026-12-13 动态图谱显式 API 与有界调度
+
+- 模式：Strict。新增 `dynamic_graph_service.py`：显式请求入队、受限线程/队列、同任务在途去重、shutdown 排空、公开状态白名单。KnowledgeBase 支持注入 graph_service 并关闭排空；默认尚未装配图谱服务。
+- 知识库新增 GET/POST `/api/knowledge/documents/{document_id}/graph`，版本必须显式且为正；先检查资料可见性，未配置返回 graph_not_configured 503，队列满/关闭返回可重试 503。未启动默认图谱付费调用，上传选择和前端仍待接入。
+- 验证：七文件图谱专项 24 passed（0.93 秒）；既有资料/API 首轮 14 passed/1 failed，原因是新增两路由需更新精确路由集合断言。补齐集合为38条后，资料/API/服务专项 18 passed（1.21 秒，集合重叠不相加）；diff 空白检查通过。
+- 尚缺：实际服务/provider/预算装配、审核、版本/删除并发与来源保护闭环、前端和研究检索、真实隔离双库验收及独立审查。数据库迁移未执行，目标保持 active。
+
+## 2026-12-13 动态图谱持久调用预占
+
+- 模式：Strict。新增 `dynamic_graph_budget.py` 与迁移草案中的 graph budgets/operations 表：任务级模型和预算冻结、物理调用前预占、按输入哈希复用成功响应、unknown/reserved 禁止自动重发、异常不退额度、usage 数字白名单。图谱任务没有 conversation 身份，采用 PostgreSQL 图任务账本，不伪造会话研究任务或修改历史会话账本。
+- Executor 增加按当前 task/generation 构造预算调用器的工厂接口；尚未装配实际 provider 与后台服务。预算采用调用数、输入字符数及输出 token 上限，输入字符不是精确 token 计数；后续需补模型窗口/token 策略和真实 provider 单物理请求约束。
+- 验证：六文件专项累计 21 passed（0.12 秒），编译及 diff 空白检查通过；新增预算测试验证缓存零调用、先预占后调用及 unknown 不重试。数据库并发/崩溃和真实 provider 尚未验证；未执行迁移或真实模型调用。
+- 目标继续 active：仍需审核及实体合并回滚、后台装配/生命周期/API/前端/检索、数据库故障验证与真实集成、独立审查。未提交推送。
+
+## 2026-12-13 动态图谱任务执行与投递恢复
+
+- 模式：Strict。新增 `dynamic_graph_execution.py` 显式任务体，串联抽取、快照、候选持久化、投影准备、outbox 投递与回执确认。未确认 outbox 优先使用原 payload/generation 重放，不重新抽取；完整快照重试不再调用模型。实际 budgeted_call 尚需接入持久预算执行器，后台调度与 API 尚未接入。
+- Store 增加任务读取、可恢复 outbox 读取、投递计数、安全失败分类，以及仅从 accepted evidence + resolved 实体构造投影。SQL 尚未在数据库运行，不能宣称完整生命周期可用。
+- 验证：五文件专项累计 18 passed（0.12 秒），覆盖丢回执重放、不重复模型、失败不切换 head、停止后零执行、先准备后投递，以及既有合同/抽取/消歧/投影；使用 Mock/fake，不替代真实 PostgreSQL/Neo4j 验收。编译与 diff 空白检查通过。
+- 剩余：持久模型调用账本、实体/来源审核与回滚、后台调度、版本/删除并发、API/前端和统一研究证据查询、真实隔离双库/预算授权与独立审查。目标保持 active，未迁移数据库、未调用真实模型、未提交推送。
+
+## 2026-12-13 动态图谱实体解析与证据持久化
+
+- 模式：Strict。新增 `dynamic_graph_resolution.py`，仅从已解决的权威实体目录按外部 ID/精确名称/登记别名复用；拒绝跨类型、外部 ID 冲突和模型自报别名合并。歧义/新实体以来源范围 ID 保留待审，后续须通过审阅进入权威目录才能跨文档复用。
+- Store 新增 `persist_candidates`：锁住来源与 generation、读取持久快照、回查当前原始 chunk 的版本/页码/区间哈希，再持久实体、断言和 evidence links。实体目录变更显式序列化；实际 SQL 尚未在 PostgreSQL 验证。
+- 自检补上每份 evidence 的独立 review_status，避免旧断言已接受导致新来源未经审阅进入投影；存在待审证据的提交显示 partial。迁移草案尚未执行，无历史数据库改写。
+- 验证：四个动态模块专项累计 14 passed（0.06 秒），Python 编译与 diff 空白检查通过。实体审核/合并回滚、持久预算、运行时/API/前端/查询以及真实双库验收和独立审查仍待完成，目标保持 active。
+
+## 2026-12-13 动态图谱投影与 outbox 基础
+
+- 模式：Strict。新增 `dynamic_graph_projection.py`：不可变写入清单、namespace/实体引用校验、提交哈希/回执校验及独立 Neo4j 写适配器。显式初始化唯一约束；写入不切换查询可见性，需 PostgreSQL head 与来源核验配合。事务标记用于重复投递/丢回执后核对，未复用只读研究客户端或静态 CSV 装载。
+- `dynamic_graph_store.py` 新增 outbox 准备、已接受断言的证据检查、回执确认后 head 切换及按文档撤销逻辑。尚未接入实体消歧、资料生命周期及查询，数据库 SQL/真实 Neo4j 一致性尚未验收。
+- 验证：合同、抽取、投影专项累计 10 passed（0.05 秒）；模块编译与 diff 空白检查通过。投影测试使用 fake transaction，仅证明参数和重放分支，不证明真实事务/约束。未迁移数据库，未调用模型或真实图服务。
+- 后续继续：实体解析/证据持久化与审核、预算抽取执行、outbox 执行与故障恢复、生命周期/API/前端/研究检索、真实隔离集成及独立审查；完整目标保持 active。
+
+## 2026-12-13 动态图谱抽取与持久任务基础
+
+- 模式：Strict。新增 `dynamic_graph_extraction.py`：按文档版本冻结输入、chunk/响应/候选数量限额、稳定物理操作键、页码和原文定位校验、重复候选去重，模型输出无权自行接受关系。调用器须由后续持久预算执行器提供，本轮没有模型调用。
+- 新增 `dynamic_graph_store.py`：PostgreSQL 任务入队、领取 generation、来源行锁与 active version 核对、快照提交及启动中断标记。尚未接入运行服务；未执行迁移，存储 SQL 未做真实数据库验证，不将语法编译通过作为数据库正确性证据。
+- 验证：模型合同与抽取专项 6 passed（0.12 秒），新增模块 Python 编译及 git diff --check 通过。尚需实现并验证 outbox/Neo4j、预算与抽取执行器、实体消歧、生命周期、查询/API/前端及完整故障矩阵；完整目标继续 active。
+
+## 2026-12-13 动态知识库增量图谱实施启动
+
+- 模式：Strict（双存储一致性、来源撤销及研究边界）。用户已授权完成需求和操作文档的开发目标，目标保持 active。
+- 已新增 `aika/dynamic_graph_models.py`：稳定任务/断言/证据身份、类型方向校验、版本绑定及原文位置/哈希核验。新增 additive 迁移草案 `db/migrations/003_dynamic_graph.sql`，覆盖任务、active head、实体、断言、多来源证据和 outbox；尚未执行数据库迁移，尚无运行时接入。
+- 定向验证：`tests/test_dynamic_graph_models.py` 首轮 1 failed/2 passed，暴露超出原文长度的切片边界；补显式范围校验后重跑结果见本轮工具输出。此基础阶段不能作为完整图谱功能交付。
+- 后续：实现持久任务与 outbox 协议、受控抽取与消歧、独立 Neo4j 适配器、生命周期和来源过滤、API/前端及查询整合，完成故障测试和独立审查。真实模型额度与共享数据库迁移遵循单独授权要求。未调用模型或数据库、未提交推送，已有工作树差异保留。
+
+## 2026-12-13 动态知识库增量图谱操作文档
+
+- 模式：Explore（基于需求与当前实现设计操作方案）。新增[动态知识库增量图谱建设操作文档](../../plan/dynamic-knowledge-graph/动态知识库增量图谱建设-操作文档.md)，将需求 G0～G6 展开为 P1～P10，覆盖现状基线、数据合同、版本化抽取、实体消歧、PostgreSQL outbox/Neo4j 幂等投影、更新/删除撤销、API/界面、研究查询、分层质量评测与隔离双库验收/回滚。
+- 现状边界：动态资料当前写 PostgreSQL RAG；图谱研究侧显式选择 CSV 或只读 Neo4j；动态写图状态和协议尚未实现。文档明确不改写 curated CSV、不把图谱失败伪装成 RAG 失败、不宣称跨库原子事务。
+- 本轮仅新增操作文档及本交接记录；保留开工前工作树中的既有改动。未改业务代码/功能状态/历史实验，未运行测试或服务，未调用模型/数据库，未提交或推送。文档章节与链接做静态自检。
+
+## 2026-12-13 聊天内研究任务清单归档
+
+- 模式：Standard。按用户授权完成[操作文档 P1～P8](../../plan/archive/inline-research-todo/聊天内可折叠研究任务清单-操作文档.md)：回答正文下方可折叠真实计划、完成比例、补检父项/依赖、部分覆盖/失败/中断/来源提示、缺口/证据直接定位成果。复用现有 snapshot 与 reducer，无后端协议或研究执行变更；用户手动选择按当前任务保持，完成态默认摘要，普通/无计划不展示空清单。
+- 验证：最终默认 check 退出 0（907 passed、1 真实 PostgreSQL skipped，615.29 秒；lint/build 通过）；隔离 Vite/Chromium e2e 20 passed，最后补齐依赖展示后定向 5 passed。集合重叠不累加；完整 pytest 未单独运行。保留既有图谱大 chunk、websockets 告警。首轮 check 143 中断及两次测试失败/修正原输出见归档目录 validation.log，未冒称通过。
+- 用户确认 Inline Research To Do 已完成，需求、操作文档和验证日志整体移入 `plan/archive/inline-research-todo/`；同步更新 plan、QUALITY 和交接索引。原验证边界和历史日志保持。
 
 ## 2026-12-13 聊天内研究任务清单操作文档
 
-- 模式：Explore（需求拆解与实施设计）。在 `plan/inline-research-todo/聊天内可折叠研究任务清单-操作文档.md` 编写 P1～P8 操作步骤，补充业务背景、当前前后端状态链路、字段核对、组件交互、实时事件/恢复、可访问性、定向验证与交付边界。
+- 模式：Explore（需求拆解与实施设计）。编写 P1～P8 操作步骤，补充业务背景、当前前后端状态链路、字段核对、组件交互、实时事件/恢复、可访问性、定向验证与交付边界；文档现位于归档目录。
 - 设计遵循 `turn.research_snapshot.plan.items` 为任务清单唯一来源，复用 `ResearchSummary`、`researchEvents.ts` reducer 与现有研究工作区导航；progress/role 事件只有在可稳定映射到计划项时才用于辅助描述，不改变真实计划状态。
 - 本轮仅新增操作文档和本交接记录；工作树起始干净。未改业务代码、未运行测试或服务、未调用模型/数据库、未提交或推送。
 
@@ -81,7 +397,7 @@
 
 ## 2026-12-12 聊天内研究任务清单需求
 
-- 模式：Standard（本轮仅 UI 需求文档，实施时复用现有持久研究状态）。新增[聊天内可折叠研究任务清单需求](../../plan/inline-research-todo/聊天内可折叠研究任务清单需求.md)，定义聊天回答下方的可折叠研究清单、真实计划状态/计数、补检子项、缺口跳转、完成后摘要、无计划时隐藏及可访问性。
+- 模式：Standard（本轮仅 UI 需求文档，实施时复用现有持久研究状态）。新增[聊天内可折叠研究任务清单需求](../../plan/archive/inline-research-todo/聊天内可折叠研究任务清单需求.md)，定义聊天回答下方的可折叠研究清单、真实计划状态/计数、补检子项、缺口跳转、完成后摘要、无计划时隐藏及可访问性。
 - 设计约束：以 `turn.research_snapshot.plan.items` 为唯一任务清单来源，沿用 `plan_updated` 与现有 reducer 的 attempt/revision/seq 防回退；角色事件只作细节，不伪造待办或进度。
 - 本轮只新增文档，未改前端或协议。7 条文档本地链接和空白检查通过；未运行测试、lint/build 或真实 API/SSE 验收。
 

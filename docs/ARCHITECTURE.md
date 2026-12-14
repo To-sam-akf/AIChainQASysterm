@@ -21,6 +21,20 @@
 
 动态资料在 `knowledge_base.py` 管理接收、处理、索引、重试和删除；正文及检索块使用 PostgreSQL，关键词与语义状态分开。会话存储、资料删除和历史引用脱敏逻辑分别见 `conversation_store.py`、`knowledge_base.py`、`api_projection.py`。数据导入/迁移由 README 中显式脚本操作，Harness 不自动执行。默认研究数据路径为 `data/curated/`（`aika/aika_core/data_paths.py`）；该目录所需私有资料的完整性应在集成环境另行确认。
 
+## 动态知识库增量图谱（2026-12-14）
+
+动态资料仍是先完成解析、切块和文本写入 PostgreSQL，再由 `dynamic_graph_service.py` 的有界 worker 按 `(document_id, version, extractor_version)` 异步处理图谱；上传请求不等待模型或 Neo4j。`003_dynamic_graph.sql` 以 additive 方式新增任务/head/实体/断言/多来源证据/outbox/预算/操作快照/版本原文留存/审核/目录审计/合并记录，不改写 `data/curated`、历史实验或已存在的资料行。`db/rollback/003_dynamic_graph_rollback.sql` 是显式运维回滚，只删除 003 创建的对象；文本资料、版本原文与 `rag_chunks` 不受影响，回滚前须先导出图审计与 outbox 并暂停新任务。
+
+抽取在 `dynamic_graph_extraction.py` 内按 chunk 批次限流，模型只输出候选与精确 quote，服务端计算哈希并核对版本、页码和区间；没有可回查原文的候选不入库。快照不可变，重试优先复用，物理模型调用经 `dynamic_graph_budget.py` 的持久预占与操作键去重。`dynamic_graph_resolution.py` 只按权威目录的外部标识、类型内规范名和登记别名精确复用，歧义实体和新实体保留待审，不由模糊名称自动合并；`dynamic_graph_merges.py` 的合并/撤销保留历史身份与目录修订审计。
+
+投影先写 PostgreSQL outbox（不可变清单、generation、payload hash），再由独立的 `Neo4jDynamicWriter` 在专用 namespace 幂等 upsert；写入前要求唯一约束存在，分批提交全部成功后才交回执。`dynamic_graph_store.py` 在回执核对后才切换该文档 head，再撤销旧版本证据；跨 PostgreSQL/Neo4j 不宣称原子事务，未确认 outbox 按原 payload/generation 重放，中断保留旧 active 图。研究查询走独立只读 `DynamicGraphQuery`，先读 PostgreSQL 当前 head 与已确认清单，再限量查 Neo4j，并逐条复核审核状态、来源撤销和原文区间哈希；`qa_retrieval.query_graph` 的接入把关系映射为现有证据卡并携带独立 `graph_source_dependency`，图谱服务故障记录为检索缺口，不伪报空图。资料删除在同一文本事务中撤销 head/证据、取消待投递 outbox、清除快照和版本原文留存。
+
+抽取结果默认自动接受（`KNOWLEDGE_GRAPH_AUTO_ACCEPT=true`）：`persist_candidates` 在同一实体锁事务内由 `policy:auto-accept-v1` 接受通过版本原文、页码和区间哈希校验的候选，避免跨文档并发产生重复待审实体，仍写 `knowledge_graph_reviews` 审计并保留界面撤销/拒绝。可用 `KNOWLEDGE_GRAPH_AUTO_ACCEPT_PREDICATES` 限定自动接受谓词，其余候选保持待审；设 `KNOWLEDGE_GRAPH_AUTO_ACCEPT=false` 恢复全人工审核。该策略只改变接受方式，不改变证据、来源撤销或版本切换规则。
+
+图谱浏览使用只读统一视图：`dynamic_graph_view.py` 从 PostgreSQL 当前 head 读取已确认、已接受、未撤销且文档未删除的动态关系，按端点+谓词去重后追加到 curated CSV 行之后，并标记 `origin=dynamic`、`source_tier=dynamic`。`GET /api/graph/summary` 返回 `dynamic_view` 的 available/unavailable/disabled 状态与计数；视图查询失败时仍返回 curated 图，不把故障伪装成空图。curated 文件与静态只读 Neo4j 不改写；研究问答仍走 `QA_DYNAMIC_GRAPH_*` 的独立只读接入。
+
+运维侧另有只读脱敏工具：`dynamic_graph_export.py`/`scripts/export_dynamic_graph_audit.py` 导出任务、证据、审核、目录修订和合并等审计元数据，显式排除原文、抽取快照、outbox payload 与模型响应；`scripts/benchmark_dynamic_graph_query.py` 只在显式授权的本机隔离双库测量 1/2 跳查询延迟。两者都不替代 `pg_dump`、Neo4j 备份或生产性能验收。
+
 ## 当前恢复与发布行为
 
 2026-12-11 改进 P11/P12：提交成功并释放全部会话锁后，进程内版本通知唤醒订阅；通知无正文且失败不改变提交结果。订阅先登记再按 cursor 读盘，原子比较版本与等待，独立 1 秒补读和心跳兜底丢通知及同 revision 来源变化。通知和等待回调随连接清理，工作池容量保持。

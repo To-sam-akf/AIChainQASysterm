@@ -38,6 +38,7 @@
 ## 不可放宽的验证安全边界
 
 - 离线命令显式清空 `TEST_DATABASE_URL`、`DATABASE_URL`、模型与 embedding 配置，防止 `.env` 把真实库带回来。直接跑 pytest 时，未显式启用破坏性测试也会清空数据库地址并禁用 PostgreSQL。
+- 离线命令同时清空 `KNOWLEDGE_GRAPH_ENABLED`、`KNOWLEDGE_GRAPH_VIEW_ENABLED`、`QA_DYNAMIC_GRAPH_ENABLED`，防止本机 `.env` 的动态图/QA 动态读取开关泄漏进测试；`.env` 的其他键由 `setdefault` 保留，不会覆盖显式空值。
 - 破坏性 PostgreSQL 测试默认跳过：只有显式 `--allow-destructive-postgres`，且启动前 `TEST_DATABASE_URL` 为本机、无 URL 参数、库名 `aika_test_*`，并显式提供名称不同且可解析的 `DATABASE_URL` 时才运行；普通目标未知或同名一律拒绝，即使主机或端口不同。名称检查不能证明库是空的，执行者仍须确认是专用临时库。本轮未连接真实数据库。
 - QA CLI `--mode diagnostic` 只检查报告完整性，不把 fail/warn 当运行失败；`regression` 要求无 fail 且总分不低于 0.35，可保留 warn；`acceptance` 还要求无 warn、完整题集（无 limit）和可读取的持久报告。空、缺失、不一致或未识别结果均失败；其他套件仅支持诊断模式。smoke/full 是诊断，退出 0 不代表质量验收。
 - 真实集成、正式对照实验和付费模型调用需要单独授权；正式对照必须冻结配置、数据与评分口径，并防止评测数据泄漏。
@@ -159,4 +160,23 @@ pytest 分类由 `tests/conftest.py` 的单一映射在收集阶段附加，标�
 
 ## 聊天内研究清单（2026-12-13）
 
-清单从现有研究 snapshot 派生，沿用原 reducer 的版本/attempt/seq 规则。隔离 Vite/Chromium e2e 最终 20 项通过，补齐依赖展示后定向 5 项通过；覆盖折叠真实隐藏、状态计数、补检增删、成果跳转、不可用证据、普通/旧任务兼容与刷新。默认 check 907 passed、1 真实 PostgreSQL skipped，前端 lint/build 通过。浏览器使用 API 拦截及既有本地 HTTP 假引擎；没有真实 provider/数据库或人工屏幕阅读器验收。失败、修正及门禁首轮中断见 [实施记录](../plan/inline-research-todo/聊天内可折叠研究任务清单-操作文档.md) 和同目录 validation.log。
+清单从现有研究 snapshot 派生，沿用原 reducer 的版本/attempt/seq 规则。隔离 Vite/Chromium e2e 最终 20 项通过，补齐依赖展示后定向 5 项通过；覆盖折叠真实隐藏、状态计数、补检增删、成果跳转、不可用证据、普通/旧任务兼容与刷新。默认 check 907 passed、1 真实 PostgreSQL skipped，前端 lint/build 通过。浏览器使用 API 拦截及既有本地 HTTP 假引擎；没有真实 provider/数据库或人工屏幕阅读器验收。失败、修正及门禁首轮中断见 [实施记录](../plan/archive/inline-research-todo/聊天内可折叠研究任务清单-操作文档.md) 和同目录 validation.log。
+
+
+## 动态知识库增量图谱（2026-12-14）
+
+离线专项由 `tests/test_dynamic_graph_*.py` 与 `tests/test_dynamic_knowledge.py` 组成，默认 check 直接执行；真实 PostgreSQL/Neo4j 与浏览器用例按文件映射为 integration/browser，需显式门槛。定向覆盖模型候选合同、原文定位/哈希、快照复用、预算预占与 unknown、实体精确解析/合并/撤销、outbox 幂等、回执丢失重放、head/generation 切换、来源撤销、查询过滤与 QA 证据卡、历史投影、配置惰性装配、评测评分和 CLI 边界。
+
+真实集成只在隔离实例运行：`test_dynamic_graph_postgres.py` 需 `--allow-destructive-postgres`、本机专用 `aika_test_*` 库和名称不同的 `DATABASE_URL`，每例独立 schema，重复执行 002/003 验证 additive 幂等，并用 `db/rollback/003_dynamic_graph_rollback.sql` 验证回滚只删除图对象、文本资料/版本原文/`rag_chunks` 保持且可重新迁移；`test_dynamic_graph_dual_store.py` 另需 `AIKA_TEST_NEO4J_URI` 指向 `bolt://127.0.0.1:57687` 的专用测试实例，覆盖真实 Cypher 唯一约束/批次回滚/幂等/丢回执/SIGKILL 后恢复/查询原文核验。两者都不是生产权限、规模或持久性验收。
+
+浏览器用例 `test_dynamic_graph_browser.py` 需要隔离 Vite 与 Chrome，API 全部拦截：详情三状态、审核理由/原文、同版本重试、390px 无横向溢出，以及资料列表原文/语义/图谱三状态独立显示。没有真实 provider、数据库、屏幕阅读器或生产部署验收。
+
+质量评测语料/标注在 `plan/dynamic-knowledge-graph/evaluation/`，评分工具只读原始预测、不把 gold 回传模型；已授权的 5 次真实模型探针额度已用完，实体/关系准确率基线仅是合成样本、不得当作业务质量结论。真实模型结构化质量、生产只读/写权限隔离、完整研究执行性能与回滚演练仍需单独授权和专用环境。
+
+动态图运维工具单独验证：`scripts/export_dynamic_graph_audit.py` 与 `aika/dynamic_graph_export.py` 在真实 PG 测试中确认只导出元数据、拒绝覆盖与非法 limit、按文档过滤并正确标记截断；`scripts/benchmark_dynamic_graph_query.py` 只能在显式 `--allow-destructive`、本机 `aika_test_*` 与固定测试 Neo4j 端口运行，结果写入新文件并附范围说明。审计导出不是备份替代，延迟诊断不是生产性能承诺。
+
+权限边界在隔离环境单独验证：真实双库测试创建仅 SELECT 的 PostgreSQL 登录角色，确认动态查询可用而写入被拒；Neo4j 读客户端全部使用 `READ` 访问模式。另在隔离 Neo4j Community 5.26 启用 auth 的探针中确认 `GRANT ROLE` 不受支持、无角色用户仍可写，`READ` 拒绝写只发生在客户端会话层；该探针证明 Community 无法提供服务器端只读隔离，生产需 Enterprise RBAC 或独立只读实例/网络策略。测试 Neo4j 主实例仍关闭 auth，生产网络隔离和凭证管理未验收。
+
+自动接受策略单独验证：`test_real_postgres_auto_accept_projects_without_manual_review` 在真实 PG 确认策略接受后无需人工审核即可投影为 ready、重复执行不重复审计、实体提升为 resolved；`test_dynamic_graph_execution.py` 确认开关默认关闭，启用时把 `auto_accept=True` 传入 `persist_candidates` 的同一事务。该测试不证明真实模型抽取质量；启用前仍需冻结样本评测。迁移目录守卫测试确认 `db/migrations` 只含前向迁移、回滚脚本在 `db/rollback`，且运行器在连接前拒绝 rollback 命名脚本。
+
+自动接受与统一视图（2026-12-14）：`test_dynamic_graph_execution.py`/`test_dynamic_graph_factory.py` 离线验证自动接受默认开启、可被环境关闭、谓词白名单去重且未知谓词在构造时拒绝。`test_dynamic_graph_view.py` 离线验证精确原文切片、curated 与动态关系去重、`origin=dynamic`、视图开关默认跟随动态图服务、数据库故障降级为 curated 且状态 unavailable。`test_dynamic_graph_postgres.py` 新增白名单只接受 `HAS_PRODUCT`/保留 `SUPPLIES` 待审、统一视图只投影当前 head 已接受关系的真实 PG 用例，但本机隔离 PostgreSQL/Neo4j 已被清理、本轮未执行，不能声称真实双库通过；需按记录重建隔离服务后补跑。离线动态图+检索专项 93 passed/29 skipped（1.24s）；代码冻结后默认 check 退出 0：定向 992 passed/29 skipped（597.06s）、完整 fault 209 passed/1266 deselected（333.70s）、前端 lint/build 通过。自动接受策略不代表真实模型质量达标；生产启用前仍需冻结样本评测。

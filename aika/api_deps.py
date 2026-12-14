@@ -161,7 +161,13 @@ def _cached_knowledge_base():
     if config.embedding_enabled:
         from aika.embedding_client import OpenAICompatibleEmbeddingClient
         embedding = OpenAICompatibleEmbeddingClient()
-    service = KnowledgeBase(store, embedding)
+    from aika.dynamic_graph_factory import build_graph_service
+    # Configuration failures must not take down the independent text RAG service.
+    try:
+        graph_service = build_graph_service(store)
+    except Exception:
+        graph_service = None
+    service = KnowledgeBase(store, embedding, graph_service=graph_service)
     _initialized_knowledge_bases.append(service)
     from aika.task_lifecycle import require_execution_active
     require_execution_active()
@@ -196,8 +202,17 @@ def _cached_source_store():
     return store
 
 
-async def get_knowledge_graph() -> LocalKnowledgeGraph:
-    return _cached_knowledge_graph()
+def get_knowledge_graph() -> LocalKnowledgeGraph:
+    # Sync dependency: FastAPI runs it in the thread pool, so the optional
+    # PostgreSQL overlay query never blocks the event loop.
+    from aika.dynamic_graph_view import graph_with_dynamic_view
+    try:
+        store = _cached_source_store()
+    except Exception:
+        # A graph view must not become unavailable because optional Postgres is
+        # configured but unreachable; curated CSV remains readable.
+        store = None
+    return graph_with_dynamic_view(_cached_knowledge_graph(), store)
 
 
 def knowledge_error(exc: Exception) -> HTTPException:

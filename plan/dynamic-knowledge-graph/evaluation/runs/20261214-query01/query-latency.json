@@ -1,0 +1,58 @@
+{
+  "method_version": "v1_query_latency",
+  "scope": "isolated local PostgreSQL+Neo4j synthetic data; per round searches every document sequentially; includes PostgreSQL head/evidence checks and Neo4j reads; excludes fixture setup and publication; no model call; not a production latency claim",
+  "documents": 4,
+  "rounds": 3,
+  "rows": [
+    {
+      "round": 1,
+      "mode": "hops1",
+      "seconds": 0.069341,
+      "rows": 4,
+      "documents": 4
+    },
+    {
+      "round": 1,
+      "mode": "hops2",
+      "seconds": 0.218464,
+      "rows": 8,
+      "documents": 4
+    },
+    {
+      "round": 2,
+      "mode": "hops2",
+      "seconds": 0.12476,
+      "rows": 8,
+      "documents": 4
+    },
+    {
+      "round": 2,
+      "mode": "hops1",
+      "seconds": 0.035073,
+      "rows": 4,
+      "documents": 4
+    },
+    {
+      "round": 3,
+      "mode": "hops1",
+      "seconds": 0.036396,
+      "rows": 4,
+      "documents": 4
+    },
+    {
+      "round": 3,
+      "mode": "hops2",
+      "seconds": 0.095664,
+      "rows": 8,
+      "documents": 4
+    }
+  ],
+  "median_seconds": {
+    "hops1": 0.036396,
+    "hops2": 0.12476
+  },
+  "median_ms_per_document": {
+    "hops1": 9.099,
+    "hops2": 31.19
+  }
+}

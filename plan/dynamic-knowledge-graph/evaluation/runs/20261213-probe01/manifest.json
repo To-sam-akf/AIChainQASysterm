@@ -1,0 +1,12 @@
+{
+  "corpus_hash": "43b32227f709f0e02ccfe60b3f6b8f9fcdf003db93d57a5349a84adf2a5b8f82",
+  "sample_count": 5,
+  "max_calls": 5,
+  "max_input_characters": 200000,
+  "max_output_tokens": 4096,
+  "context_window": 65536,
+  "required_chunk_calls": 5,
+  "estimated_input_characters": 18886,
+  "max_request_utf8_bytes": 4134,
+  "model": "deepseek-chat"
+}

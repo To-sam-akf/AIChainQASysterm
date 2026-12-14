@@ -1,0 +1,147 @@
+{
+  "corpus_hash": "43b32227f709f0e02ccfe60b3f6b8f9fcdf003db93d57a5349a84adf2a5b8f82",
+  "scoring_version": "dynamic-graph-exact-v1",
+  "samples": [
+    {
+      "sample_id": "graph-1",
+      "status": "partial",
+      "entities": [
+        {
+          "mention": "甲公司",
+          "entity_type": "Company",
+          "canonical_id": "company-a"
+        },
+        {
+          "mention": "冷板",
+          "entity_type": "Product",
+          "canonical_id": "coldplate"
+        }
+      ],
+      "relations": [
+        {
+          "subject_id": "company-a",
+          "object_id": "coldplate",
+          "predicate": "HAS_PRODUCT",
+          "polarity": "supports",
+          "valid_from": null,
+          "valid_to": null,
+          "disclosed_at": "2024-03-01",
+          "evidence": {
+            "document_id": "00000000000000000000000000000001",
+            "document_version": 1,
+            "chunk_id": "knowledge:00000000000000000000000000000001:1:0",
+            "page": "1",
+            "start": 16,
+            "end": 24,
+            "quote": "甲公司生产冷板。",
+            "quote_hash": "62858fc5d239de4d1efaf565f350b78d2e98fbb53d90abea1ff2301957cc3a75"
+          },
+          "review_status": "pending_review"
+        }
+      ],
+      "physical_calls": 1,
+      "total_tokens": 1241,
+      "elapsed_seconds": 1.2202921359998982
+    },
+    {
+      "sample_id": "graph-2",
+      "status": "partial",
+      "entities": [
+        {
+          "mention": "甲股份",
+          "entity_type": "Company",
+          "canonical_id": "unresolved:Company:甲股份"
+        },
+        {
+          "mention": "冷板",
+          "entity_type": "Product",
+          "canonical_id": "coldplate"
+        }
+      ],
+      "relations": [
+        {
+          "subject_id": "unresolved:Company:甲股份",
+          "object_id": "coldplate",
+          "predicate": "HAS_PRODUCT",
+          "polarity": "supports",
+          "valid_from": null,
+          "valid_to": null,
+          "disclosed_at": "2024-04-01",
+          "evidence": {
+            "document_id": "00000000000000000000000000000002",
+            "document_version": 1,
+            "chunk_id": "knowledge:00000000000000000000000000000002:1:0",
+            "page": "1",
+            "start": 16,
+            "end": 31,
+            "quote": "甲股份（简称甲公司）生产冷板。",
+            "quote_hash": "eb56ce9bf42c80715e7c236aabfa93df8937990ecbb00460bb43fb7782f024d0"
+          },
+          "review_status": "pending_review"
+        }
+      ],
+      "physical_calls": 1,
+      "total_tokens": 1260,
+      "elapsed_seconds": 1.2497198529999878
+    },
+    {
+      "sample_id": "graph-3",
+      "status": "partial",
+      "entities": [],
+      "relations": [],
+      "physical_calls": 1,
+      "total_tokens": 1089,
+      "elapsed_seconds": 1.4195822179999595
+    },
+    {
+      "sample_id": "graph-4",
+      "status": "partial",
+      "entities": [
+        {
+          "mention": "甲公司",
+          "entity_type": "Company",
+          "canonical_id": "company-a"
+        },
+        {
+          "mention": "冷板",
+          "entity_type": "Product",
+          "canonical_id": "coldplate"
+        }
+      ],
+      "relations": [
+        {
+          "subject_id": "company-a",
+          "object_id": "coldplate",
+          "predicate": "HAS_PRODUCT",
+          "polarity": "supports",
+          "valid_from": null,
+          "valid_to": null,
+          "disclosed_at": "2025-01-01",
+          "evidence": {
+            "document_id": "00000000000000000000000000000004",
+            "document_version": 1,
+            "chunk_id": "knowledge:00000000000000000000000000000004:1:0",
+            "page": "1",
+            "start": 16,
+            "end": 24,
+            "quote": "甲公司生产冷板。",
+            "quote_hash": "62858fc5d239de4d1efaf565f350b78d2e98fbb53d90abea1ff2301957cc3a75"
+          },
+          "review_status": "pending_review"
+        }
+      ],
+      "physical_calls": 1,
+      "total_tokens": 1241,
+      "elapsed_seconds": 1.2692442100001244
+    },
+    {
+      "sample_id": "graph-5",
+      "status": "partial",
+      "entities": [],
+      "relations": [],
+      "physical_calls": 1,
+      "total_tokens": 1090,
+      "elapsed_seconds": 1.0432693039997503
+    }
+  ]
+}

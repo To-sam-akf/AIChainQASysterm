@@ -50,6 +50,21 @@ def test_deepseek_chat_disables_thinking_by_default(monkeypatch) -> None:
 
     assert "thinking" not in payload
     assert "reasoning_effort" not in payload
+
+
+def test_siliconflow_disabled_thinking_sends_explicit_flag(monkeypatch) -> None:
+    monkeypatch.setattr("aika.llm_client.load_dotenv", lambda path=None: None)
+    monkeypatch.setenv("LLM_THINKING_ENABLED", "false")
+    client = OpenAICompatibleClient(
+        api_key="test-key",
+        base_url="https://api.siliconflow.cn/v1",
+        model="Qwen/Qwen3.8-27B",
+    )
+
+    payload = client._build_payload(messages=[{"role": "user", "content": "hi"}], temperature=0.2)
+
+    assert payload["enable_thinking"] is False
+    assert "thinking" not in payload and "reasoning_effort" not in payload
     assert payload["temperature"] == 0.2
 
 

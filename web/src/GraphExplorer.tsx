@@ -9,7 +9,7 @@ type Branch = { node: Node; count: number };
 type Selection = { node?: Node; edge?: Relation };
 type Snapshot = { branches: Branch[]; selected: Selection; detailOpen: boolean; hidden: string[] };
 type Page = { node: Node; items: Relation[]; total: number; offset: number };
-const labels: Record<string, string> = { Company: '公司', Technology: '技术', Product: '产品', IndustryChain: '产业链', ValueChainSegment: '产业链环节', IndustryConcept: '产业概念', Metric: '指标', Risk: '风险', Report: '报告' };
+const labels: Record<string, string> = { Company: '公司', Technology: '技术', Product: '产品', IndustryChain: '产业链', ValueChainSegment: '产业链环节', IndustryConcept: '产业概念', Metric: '指标', Risk: '风险', Institution: '机构', Person: '人物', Standard: '标准', Report: '报告' };
 const typeName = (t: string) => labels[t] || t;
 async function getJSON<T>(path: string): Promise<T> {
   const response = await fetch(path);

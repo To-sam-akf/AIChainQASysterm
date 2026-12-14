@@ -62,11 +62,13 @@ def capability_status(engine) -> dict[str, Any]:
                 "ready": getattr(engine, "llm_client", None) is not None or getattr(engine, "mode", "") == "demo"}
     requested = {"graph": True, "llm": config.mode == "research", "postgres": config.postgres_enabled,
                  "embedding": config.embedding_enabled}
+    requested['dynamic_graph']=config.services.get('QA_DYNAMIC_GRAPH_ENABLED','').strip().lower() in ('1','true','yes','on','enabled')
     errors = dict(getattr(engine, "_readiness_errors", {}))
     return {"mode": config.mode, "ready": engine._services_ready and not errors,
         "errors": errors,
         "capabilities": {name: {"enabled": enabled, "state": "disabled" if not enabled else
-                               "unavailable" if name in errors or "services" in errors else
+                               "unavailable" if name in errors or "services" in errors or (name=='dynamic_graph' and getattr(engine,'_dynamic_graph_available',None) is False) else
+                               "not_checked" if name=='dynamic_graph' and getattr(engine,'_dynamic_graph_available',None) is None else
                                "ready" if engine._services_ready else "not_checked"}
                          for name, enabled in requested.items()}}
 
@@ -98,6 +100,12 @@ def prepare_services(engine):
                     engine.retrieval_store.ensure_ready(require_semantic=config.embedding_enabled)
                 except Exception:
                     missing["postgres"] = "PostgreSQL 检索连接或所选索引不可用"
+            if engine.dynamic_graph_query is not None:
+                try:
+                    engine.dynamic_graph_query.check_connection()
+                    engine._dynamic_graph_available=True
+                except Exception:
+                    engine._dynamic_graph_available=False
             if missing:
                 raise QAReadinessError(missing)
             return
@@ -137,6 +145,11 @@ def prepare_services(engine):
                 store = PostgresRetrievalStore(database_url=secrets["DATABASE_URL"], require_semantic=config.embedding_enabled)
                 created.append(store)
                 store.ensure_ready(require_semantic=config.embedding_enabled)
+            dynamic_query = None
+            if secrets.get('QA_DYNAMIC_GRAPH_ENABLED', '').strip().lower() in ('1','true','yes','on','enabled'):
+                from aika.dynamic_graph_query import LazyDynamicGraphQuery
+                dynamic_query = LazyDynamicGraphQuery(store, secrets)
+                created.append(dynamic_query)
             if config.embedding_enabled:
                 from aika.embedding_client import OpenAICompatibleEmbeddingClient
                 embedding = OpenAICompatibleEmbeddingClient(model=secrets["EMBEDDING_MODEL"],
@@ -152,6 +165,7 @@ def prepare_services(engine):
             raise QAReadinessError({"services": "所选研究服务配置、连接或索引不可用"}) from None
         engine.llm_client = model
         engine.graph_client = graph
+        engine.dynamic_graph_query = dynamic_query
         engine.retrieval_store = store
         engine.rag_index = PostgresRagIndex(store) if store is not None else None
         engine.research_memory = PostgresResearchMemory(store) if store is not None else None

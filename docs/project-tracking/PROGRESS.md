@@ -109,3 +109,15 @@ p20（Strict，离线）：最终 check 599 passed+1 skipped（358.39s）+风险
 ## 2026-12-13 显式研究模式、短期记忆与成果读取完成（离线）
 
 Strict：完成今日操作文档p1～p9；Web/API逐轮研究开关默认关闭，来源约束记忆与全会话成果身份冻结接入研究图，模型有界选节读取及原始证据/引用复用，完整请求预算与旧策略只读门槛保持。默认check884 passed/1 skipped、自动fault207 passed、全量离线1318 passed/15 skipped，Chrome14 passed，新专项29 passed，机制+TCP36 passed；集合重叠。独立只读审查无剩余阻断，隔离三目录恢复/已提交结果复用与原件字节保持通过。真实模型/embedding质量和费用对照未另行授权、未运行；未提交推送或替换主服务。配置、失败日志、回滚及限制见[实施记录](../../plan/archive/session-memory-and-answer-style/实施记录.md)、D-053与HANDOFF。
+
+## 2026-12-14 动态知识库增量图谱收尾（隔离验收）
+
+Strict：功能代码与隔离环境验收完成，用户决定按当前范围收尾。默认 check exit 0（定向 978 passed/26 skipped 619.20s、fault 209 passed 348.58s、web lint/build 通过）；隔离 PG14.2+Neo4j5.26 真实专项 22 passed（迁移/回滚/审计导出/批次回滚/丢回执/SIGKILL/删除撤审过滤/QA 证据卡/PG 只读角色）；浏览器 5 passed（列表三状态、390px）；离线动态图 76 passed/25 skipped；真实探针评分可复现（与归档报告字节一致）。真实模型质量、生产权限/网络、完整回滚演练与独立人工复核明确列为未验收，需另行授权。详见 HANDOFF 与 `plan/dynamic-knowledge-graph/实施记录.md`。
+
+## 2026-12-14 自动接受策略、迁移回滚脚本隔离与独立抽取模型
+
+Strict：修复回滚脚本误入 `db/migrations` 导致标准迁移会建表后立即删表的缺陷；回滚脚本移至 `db/rollback/`，迁移运行器在连接前拒绝 rollback 命名脚本并加目录守卫测试。新增 `KNOWLEDGE_GRAPH_AUTO_ACCEPT=true`（默认 false）在同一实体锁事务内自动接受通过原文校验的候选并写审计；新增 `KNOWLEDGE_GRAPH_LLM_*` 可单独指定抽取模型（回退 `LLM_*`）。默认 check exit 0（985 passed/27 skipped 672.04s、fault 209 passed 375.37s、web 通过）；真实双库 23 passed、离线动态图 81 passed/26 skipped。未调用真实模型/embedding，未提交或推送。
+
+## 2026-12-14 动态图谱默认自动接受与统一视图
+
+Strict：`KNOWLEDGE_GRAPH_AUTO_ACCEPT` 默认开启，通过原文/页码/区间哈希校验的候选在同一实体锁事务内自动接受并写 `policy:auto-accept-v1` 审计，支持 `KNOWLEDGE_GRAPH_AUTO_ACCEPT_PREDICATES` 白名单与 `false` 回退人工审核。新增 `aika/dynamic_graph_view.py`，图谱浏览把当前 head 的已接受动态关系去重合并到 curated 视图（`origin=dynamic`），summary 报告 `dynamic_view` 状态；不修改 curated 文件。默认 check 退出 0：定向 992 passed/29 skipped（597.06s）、完整 fault 209 passed/1266 deselected（333.70s）、web lint/build 通过；离线动态图+检索专项 93 passed/29 skipped（1.24s）。新增真实 PG 白名单/统一视图用例因本机隔离服务已清理未执行。未调用真实模型/embedding，未提交或推送。

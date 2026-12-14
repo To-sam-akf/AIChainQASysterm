@@ -50,6 +50,7 @@ class EvidenceCard:
     reviewer_note: str = ""
     semantic_score: float = 0.0
     semantic_ref_id: str = ""
+    graph_source_dependency: dict[str, str] | None = None
     candidate_ids: list[str] | None = None
     retrieval_agent: str = ""
     published_at: str = ""
@@ -261,6 +262,14 @@ def cards_from_graph_records(records: list[dict[str, Any]], plan: QuestionPlan) 
                 source_tier=str(record.get("source_tier", "")),
                 score=round(score_row(row, plan), 4),
                 reason="图谱结构化关系",
+                graph_source_dependency=record.get("graph_source_dependency"),
+                document_id=str(record.get("document_id", "")),
+                report_id=str(record.get("report_id", "")),
+                chunk_id=str(record.get("chunk_id", "")),
+                semantic_ref_id=str(record.get("semantic_ref_id", "")),
+                version=str(record.get("version", "")),
+                source_title=str(record.get("source_title", "")),
+                source_url=str(record.get("source_url", "")),
             )
         )
     return cards

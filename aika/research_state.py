@@ -43,6 +43,7 @@ SAFE_CONFIG_KEYS = {
     "multi_agent_max_llm_calls", "multi_agent_task_timeout_seconds", "history_max_turns",
     "history_max_chars", "history_summary_max_chars", "history_compression_enabled",
     "max_retrieval_rounds", "max_retries", "model_id", "embedding_model_id", "graph_backend",
+    "dynamic_graph_enabled", "dynamic_graph_identity",
     "data_version", "temperature", "thinking_enabled", "reasoning_effort",
     "context_window", "context_output_reserve", "context_overhead", "context_margin", "context_count_mode",
     "p5_workspace_enabled", "reserved_final_calls", "p7_execution_enabled", "verify_final_answer", "selection_audit_version", "final_selection_version", "publication_contract_version",

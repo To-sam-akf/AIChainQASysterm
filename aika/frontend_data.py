@@ -38,6 +38,13 @@ RELATION_LABELS = {
     "HAS_EXPOSURE": "具有敞口",
     "HAS_INDICATOR": "跟踪指标",
     "BENEFITS_FROM": "受益于",
+    # Dynamic-document graph predicates (kept separate from curated CSV rows).
+    "SUPPLIES": "供应",
+    "CUSTOMER_OF": "客户",
+    "DEVELOPS": "研发",
+    "PUBLISHES": "发布",
+    "LEADS": "领导",
+    "AFFILIATED_WITH": "任职于",
 }
 
 QUESTION_RELATIONS = {
@@ -72,6 +79,8 @@ ENTITY_ORDER = [
     "CompanyExposure",
     "Policy",
     "Standard",
+    "Institution",
+    "Person",
     "Report",
 ]
 
@@ -93,6 +102,8 @@ ENTITY_COLORS = {
     "CompanyExposure": "#0f766e",
     "Policy": "#4f5f9f",
     "Standard": "#8a4f9f",
+    "Institution": "#6b7280",
+    "Person": "#9a3412",
     "Report": "#64748b",
 }
 
@@ -118,6 +129,9 @@ def unique_sorted(values: list[str]) -> list[str]:
 class LocalKnowledgeGraph:
     entities: list[dict[str, str]]
     relations: list[dict[str, str]]
+    # Read-only status of the optional dynamic-document overlay. Empty for a pure
+    # curated CSV graph; never used to authorize queries.
+    dynamic_state: dict[str, Any] = field(default_factory=dict)
     _relations_by_company: dict[str, list[dict[str, str]]] = field(init=False, repr=False)
     _relations_by_relation: dict[str, list[dict[str, str]]] = field(init=False, repr=False)
     _relations_by_relation_company: dict[tuple[str, str], list[dict[str, str]]] = field(init=False, repr=False)

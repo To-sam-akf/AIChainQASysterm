@@ -73,8 +73,8 @@ def selected_artifacts(store, cid, source_task_id, artifact_ids, *, source_statu
             if "source_unavailable" in str(exc):
                 raise SourceUnavailable("source_unavailable") from None
             raise
-        for doc, version in set(re.findall(r"knowledge:([0-9a-f]{32}):(\d+)", json.dumps(data, ensure_ascii=False))):
-            if checker({"source_id": doc, "version": version}) != "valid":
+        for dependency in source_dependencies(data):
+            if checker(dependency.model_dump()) != "valid":
                 raise SourceUnavailable("source_unavailable")
         owner = next(item for item in state.plan.items if item.id == entry.plan_item_id)
         ordered.append({"artifact_id": key, "entry": entry, "payload": data, "company": owner.company})
@@ -93,6 +93,19 @@ def source_dependencies(payload):
             for item in value:
                 visit(item)
         elif isinstance(value, dict):
+            if str(value.get('source_id','')).startswith('dg_'):
+                source=SourceDependency.model_validate(value)
+                if not re.fullmatch(r'dg_[0-9a-f]{64}',source.source_id):
+                    raise ValueError('invalid graph source identity')
+                sources[(source.source_id,source.version)]=source
+                return
+            graph_dependency = value.get('graph_source_dependency')
+            if graph_dependency is not None:
+                graph_source = SourceDependency.model_validate(graph_dependency)
+                if not re.fullmatch(r'dg_[0-9a-f]{64}', graph_source.source_id):
+                    raise ValueError('invalid graph source identity')
+                sources[(graph_source.source_id, graph_source.version)] = graph_source
+                return
             ref = " ".join(str(value.get(key) or "") for key in ("semantic_ref_id", "chunk_id", "source", "source_title", "source_url", "report_id"))
             matches = list(re.finditer(r"knowledge:([0-9a-f]{32})(?::(\d+))?", ref))
             explicit_docs = {str(value.get(key) or "") for key in ("document_id", "source_id")}
@@ -131,6 +144,9 @@ def live_source_status(source, *, retrieval_store=_UNSET_STORE):
         store = api_deps._cached_qa_engine().retrieval_store if retrieval_store is _UNSET_STORE else retrieval_store
         if store is None:
             return "unavailable"
+        if str(source['source_id']).startswith('dg_'):
+            from aika.dynamic_graph_sources import graph_source_status
+            return graph_source_status(store, source)
         with store.pool.connection() as connection:
             document = connection.execute("SELECT active_version, deleted_at, status FROM knowledge_documents WHERE document_id=%s",
                                           (source["source_id"],)).fetchone()

@@ -1,0 +1,74 @@
+{
+  "source_database": "aika_test_dynamic_graph",
+  "restored_database": "aika_test_graph_restore_20261213_01",
+  "schema": "dg_probe_b3400d4c6e6b46d1aebcf59b425b0772",
+  "tables": {
+    "knowledge_documents": {
+      "rows": 5,
+      "sha256": "a7068a49bd34a0db471df2817c7d038389def8cfa7e790afb0dff4b3487752a3"
+    },
+    "knowledge_graph_assertions": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "knowledge_graph_budgets": {
+      "rows": 5,
+      "sha256": "07786582b18698e26ad4046437e8565e39debd2354d8c27ab650b543e25d5147"
+    },
+    "knowledge_graph_catalog_audits": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "knowledge_graph_entities": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "knowledge_graph_entity_merges": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "knowledge_graph_evidence": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "knowledge_graph_heads": {
+      "rows": 5,
+      "sha256": "2afa479d1620553e235fb4e137ed5261dd36c67d954ad9fdce804688e99850a0"
+    },
+    "knowledge_graph_operations": {
+      "rows": 5,
+      "sha256": "50375b90001e9633f3e810993a5a43dd0e191514e66f548768b11f077acf6cc6"
+    },
+    "knowledge_graph_outbox": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "knowledge_graph_reviews": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "knowledge_graph_source_chunks": {
+      "rows": 5,
+      "sha256": "743a348e1a2fc96a901777826eb1ec6ec65490f5e5e704ce2aac039d9d3f988b"
+    },
+    "knowledge_graph_task_assertions": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "knowledge_graph_tasks": {
+      "rows": 5,
+      "sha256": "019a9e941a4872f184d572d54b9884727987eeb6d640026953b6e32e2608e122"
+    },
+    "knowledge_versions": {
+      "rows": 5,
+      "sha256": "87ac0eba0c027b2134a2daff94e33149290e5dd2d9299c005313da3542ce039e"
+    },
+    "rag_chunks": {
+      "rows": 5,
+      "sha256": "f4afac70b929f7177dd11e8024ce760a880e4d6bb2f97993f53d78e25f29676a"
+    }
+  },
+  "matching_tables": 16,
+  "original_not_overwritten": true,
+  "scope": "logical row equality; not crash-durability or production extension validation"
+}

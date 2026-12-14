@@ -1,0 +1,60 @@
+{
+  "method_version": "v2_active_view_equality",
+  "scope": "Neo4j writer microbenchmark only; excludes setup/verification reads; no model/PostgreSQL/production quality inference",
+  "documents": 4,
+  "rounds": 3,
+  "rows": [
+    {
+      "round": 1,
+      "mode": "incremental",
+      "statements": 5,
+      "seconds": 0.021309719000328187,
+      "documents_written": 1,
+      "active_assertions": 4
+    },
+    {
+      "round": 1,
+      "mode": "full",
+      "statements": 21,
+      "seconds": 0.10130397800003266,
+      "documents_written": 4,
+      "active_assertions": 4
+    },
+    {
+      "round": 2,
+      "mode": "full",
+      "statements": 21,
+      "seconds": 0.10220902800028853,
+      "documents_written": 4,
+      "active_assertions": 4
+    },
+    {
+      "round": 2,
+      "mode": "incremental",
+      "statements": 5,
+      "seconds": 0.022605311999996047,
+      "documents_written": 1,
+      "active_assertions": 4
+    },
+    {
+      "round": 3,
+      "mode": "incremental",
+      "statements": 5,
+      "seconds": 0.024139150999872072,
+      "documents_written": 1,
+      "active_assertions": 4
+    },
+    {
+      "round": 3,
+      "mode": "full",
+      "statements": 21,
+      "seconds": 0.09498808299986194,
+      "documents_written": 4,
+      "active_assertions": 4
+    }
+  ],
+  "median_seconds": {
+    "incremental": 0.022605311999996047,
+    "full": 0.10130397800003266
+  }
+}

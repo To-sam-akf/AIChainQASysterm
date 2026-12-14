@@ -67,10 +67,16 @@ def require_database_url(value: str | None = None) -> str:
 def migrate_database(database_url: str | None = None, migrations_dir: Path = MIGRATIONS_DIR) -> list[str]:
     """Apply versioned SQL migrations once, in filename order."""
 
-    conninfo = require_database_url(database_url)
     migration_paths = sorted(migrations_dir.glob("*.sql"))
     if not migration_paths:
         raise PostgresRetrievalError(f"No SQL migrations found in {migrations_dir}")
+    # Rollback scripts are operational and must never be applied by the forward runner.
+    unsafe = [path.name for path in migration_paths
+              if "rollback" in path.stem.lower() or path.stem.lower().endswith("_down")]
+    if unsafe:
+        raise PostgresRetrievalError(
+            f"Rollback scripts must live outside the migrations directory: {', '.join(unsafe)}")
+    conninfo = require_database_url(database_url)
     applied: list[str] = []
     with psycopg.connect(conninfo, autocommit=False) as connection:
         connection.execute(

@@ -153,6 +153,7 @@ class QAEngine:
         *,
         llm_client: Any | None = None,
         graph_client: Any | None = None,
+        dynamic_graph_query: Any | None = None,
         csv_graph: LocalKnowledgeGraph | None = None,
         rag_index: Any | None = None,
         research_memory: Any | None = None,
@@ -243,6 +244,7 @@ class QAEngine:
         self.data_version = data_version
         self.llm_client = llm_client
         self.graph_client = graph_client
+        self.dynamic_graph_query = dynamic_graph_query
         self.csv_graph = csv_graph
         self.rag_index = rag_index
         self.research_memory = research_memory
@@ -317,6 +319,8 @@ class QAEngine:
         """释放资源：关闭图数据库连接和 PostgreSQL 连接。"""
         if self.graph_client is not None and hasattr(self.graph_client, "close"):
             self.graph_client.close()
+        if self.dynamic_graph_query is not None and hasattr(self.dynamic_graph_query, "close"):
+            self.dynamic_graph_query.close()
         if self.retrieval_store is not None:
             self.retrieval_store.close()
 
@@ -553,6 +557,7 @@ class QAEngine:
             graph_backend=self.graph_backend,
             graph_client=self.graph_client,
             graph_limit=self.graph_limit,
+            dynamic_graph_query=self.dynamic_graph_query,
         )
 
     def _query_graph(

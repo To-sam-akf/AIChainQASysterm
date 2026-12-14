@@ -85,7 +85,7 @@
       "verification_status": "partially_verified",
       "acceptance_criteria": "页面可构建且浏览器交互正常",
       "verification_command": "init.sh web-check; init.sh e2e",
-      "verification_evidence": "2026-12-05最终报告后补验：已完成父报告→三家公司summary笔记选择→同会话新追问→人工中断后从generate_answer显式恢复发布，completed/partial、warn原文摘录及缺口保留。正常semantic8条结果进入候选合并，共享原文经规范候选/审核/摘要至E4；7条独有语义候选未最终采用，不证明独立增量贡献。25父依赖去重24子对象，193对象/35引用可查，父任务和原会话保持；5receipt/成功操作/摘要复用，unknown半稿及消费保留。累计54模型/3embedding（新10/1，上限60/24，子任务10/12）；check493 passed315.16s、定向63、独立审查及799文件关闭恢复开关回滚通过。精确范围见plan/archive/p0/p12最终报告后追问补验.md。历史：lint 和 build 成功；图谱 chunk 大于 500 kB 的告警作为技术债务保留。 2026-12-05 P12实际Chromium连接真实FastAPI/LangGraph/模型/专用库，查询和完整草稿中断恢复、故障原因/下一步、原文回查、完成只读重放及flag关闭副本读取导出已运行；e2e9项假服务测试另记录，最终lint/build通过。 2026-12-11：实际后端generation事件交给现有TypeScript reducer重放，替换后空草稿/新正文、重复乱序与后端answer一致；本轮浏览器12 passed、前端lint/build通过（保留大chunk/弃用告警），仅本地假服务，见plan/archive/remediation-p11-p12/report.md。 2026-12-13聊天内清单：真实snapshot计划、折叠/进度/补检/缺口证据定位已实现；隔离Vite/Chromium最终e2e20 passed，补齐依赖展示后定向5 passed。重放与旧attempt通过原reducer；普通/无计划隐藏，partial与来源提示保留。最终默认check退出0（907 passed/1真实PG skipped，lint/build通过）；仅离线假服务，见plan/inline-research-todo/聊天内可折叠研究任务清单-操作文档.md及validation.log。",
+      "verification_evidence": "2026-12-05最终报告后补验：已完成父报告→三家公司summary笔记选择→同会话新追问→人工中断后从generate_answer显式恢复发布，completed/partial、warn原文摘录及缺口保留。正常semantic8条结果进入候选合并，共享原文经规范候选/审核/摘要至E4；7条独有语义候选未最终采用，不证明独立增量贡献。25父依赖去重24子对象，193对象/35引用可查，父任务和原会话保持；5receipt/成功操作/摘要复用，unknown半稿及消费保留。累计54模型/3embedding（新10/1，上限60/24，子任务10/12）；check493 passed315.16s、定向63、独立审查及799文件关闭恢复开关回滚通过。精确范围见plan/archive/p0/p12最终报告后追问补验.md。历史：lint 和 build 成功；图谱 chunk 大于 500 kB 的告警作为技术债务保留。 2026-12-05 P12实际Chromium连接真实FastAPI/LangGraph/模型/专用库，查询和完整草稿中断恢复、故障原因/下一步、原文回查、完成只读重放及flag关闭副本读取导出已运行；e2e9项假服务测试另记录，最终lint/build通过。 2026-12-11：实际后端generation事件交给现有TypeScript reducer重放，替换后空草稿/新正文、重复乱序与后端answer一致；本轮浏览器12 passed、前端lint/build通过（保留大chunk/弃用告警），仅本地假服务，见plan/archive/remediation-p11-p12/report.md。 2026-12-13聊天内清单：真实snapshot计划、折叠/进度/补检/缺口证据定位已实现；隔离Vite/Chromium最终e2e20 passed，补齐依赖展示后定向5 passed。重放与旧attempt通过原reducer；普通/无计划隐藏，partial与来源提示保留。最终默认check退出0（907 passed/1真实PG skipped，lint/build通过）；仅离线假服务，见plan/archive/inline-research-todo/聊天内可折叠研究任务清单-操作文档.md及validation.log。",
       "blocker": "最终报告后成果追问已真实验收；流式性能/关闭等待保留，生产部署与多用户未验。"
     },
     {
@@ -143,6 +143,21 @@
       "verification_command": "init.sh check; AIKA_WEB_TEST_URL=<isolated-vite> init.sh e2e",
       "verification_evidence": "2026-12-13 Strict：逐轮开关、问题相关风格、当前条件/来源记忆、全会话身份冻结与关键词目录、模型选节读取、完整请求预算与原始证据血缘已接通。最终check884 passed/1 skipped619.20s、自动fault207 passed351.19s，全量离线1318 passed/15 skipped640.73s、Chrome14 passed35.77s、新专项29 passed、机制+TCP36 passed，集合重叠。独立只读审查无剩余阻断，三目录恢复及提交结果复用通过。失败原日志保留，未调用真实模型/embedding或共享数据库。详见plan/archive/session-memory-and-answer-style/实施记录.md与HANDOFF。",
       "blocker": "真实模型/embedding同配置质量与费用对照未另行授权、未运行；高低水位和读取上限尚无真实质量/性能最优结论。"
+    },
+    {
+      "id": "F11",
+      "name": "动态知识库增量图谱",
+      "priority": "P0",
+      "dependencies": [
+        "F03",
+        "F04"
+      ],
+      "implementation_status": "implemented",
+      "verification_status": "partially_verified",
+      "acceptance_criteria": "动态资料按文档版本产出带原文证据的实体/关系候选；通过原文/页码/区间哈希校验的直接关系默认自动接受并写审计，可用谓词白名单收紧，歧义实体与非白名单关系待审；实体按权威标识/精确名称合并；PostgreSQL outbox 与独立 Neo4j 写适配器幂等投影，回执后切换版本；删除/撤审只撤销本来源；图谱状态与原文/语义状态独立；已接受动态关系合并进现有图谱浏览视图（不改写 curated 文件），研究查询可追溯 document/version/chunk 原文且故障不伪报空图",
+      "verification_command": "init.sh check; init.sh web-check; AIKA_WEB_TEST_URL=<isolated-vite> init.sh e2e; TEST_DATABASE_URL=<isolated> AIKA_TEST_NEO4J_URI=bolt://127.0.0.1:57687 pytest --allow-destructive-postgres tests/test_dynamic_graph_postgres.py tests/test_dynamic_graph_dual_store.py",
+      "verification_evidence": "2026-12-14 补充：自动接受改为默认开启并支持 `KNOWLEDGE_GRAPH_AUTO_ACCEPT_PREDICATES` 白名单；新增 `aika/dynamic_graph_view.py` 把当前 head 的已接受动态关系去重合并到 curated 图谱浏览视图，`/api/graph/summary` 返回 `dynamic_view` 状态。离线动态图+检索专项 93 passed/29 skipped（1.24s）；新增 view/factory/execution 定向 20 passed（0.52s）。隔离 PG 白名单与统一视图用例已写入 `test_dynamic_graph_postgres.py`，但本机临时 PG/Neo4j 已清理，本轮未执行，不能声称真实双库通过。代码冻结后默认 check 退出 0：定向 992 passed/29 skipped（597.06s）、完整 fault 209 passed/1266 deselected（333.70s）、前端 lint/build 通过；此前 2026-12-14 记录：默认 check 985 passed/27 skipped、fault 209 passed；隔离 PG+Neo4j 真实专项 23 passed；浏览器 5 passed。真实模型探针额度已用完，合成样本基线不构成质量结论。详见 plan/dynamic-knowledge-graph/实施记录.md 与 HANDOFF。",
+      "blocker": "真实模型结构化抽取质量/用量（额度已用完）、生产账号/网络隔离（Neo4j Community 无服务器端 RBAC）、更大规模/并发/真实网络性能、完整研究执行与独立人工复核未验收；隔离 PG/Neo4j 已清理，白名单与统一视图真实双库用例待重建服务后补跑。"
     }
   ],
   "tasks": [

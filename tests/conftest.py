@@ -20,6 +20,9 @@ TEST_CATEGORIES: dict[str, str | tuple[str, ...]] = {
     # Browser suites are explicitly opt-in and need a running Vite server.
     "test_research_browser.py": "browser",
     "test_workspace_browser.py": "browser",
+    "test_dynamic_graph_browser.py": "browser",
+    "test_dynamic_graph_postgres.py": "integration",
+    "test_dynamic_graph_dual_store.py": "integration",
     # Real process/signal/lifecycle fault coverage.
     "test_service_recovery_process.py": "fault",
     "test_research_resume_http_process.py": "fault",

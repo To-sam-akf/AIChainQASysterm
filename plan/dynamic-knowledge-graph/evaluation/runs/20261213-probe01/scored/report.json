@@ -1,0 +1,43 @@
+{
+  "scoring_version": "dynamic-graph-exact-v1",
+  "corpus_hash": "43b32227f709f0e02ccfe60b3f6b8f9fcdf003db93d57a5349a84adf2a5b8f82",
+  "gold_hash": "957f3f39c5addaea472cfce74668e8e02b412caad9c81727239c9a7c474df039",
+  "predictions_hash": "99d88a5269dbaa179021ab21d37d2099e6fdf18ce1d6a389d73fd0f121f63405",
+  "entity": {
+    "correct": 5,
+    "expected": 10,
+    "predicted": 6,
+    "precision": 0.8333333333333334,
+    "recall": 0.5,
+    "f1": 0.625
+  },
+  "relation": {
+    "correct": 2,
+    "expected": 5,
+    "predicted": 3,
+    "precision": 0.6666666666666666,
+    "recall": 0.4,
+    "f1": 0.5
+  },
+  "evidence": {
+    "correct": 0,
+    "expected": 5,
+    "predicted": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+  },
+  "alignment_errors": 0,
+  "pending_review_ratio": 1.0,
+  "physical_calls": 5,
+  "total_tokens": 5921,
+  "median_elapsed_seconds": 1.2497198529999878,
+  "outcomes": {
+    "ready": 0,
+    "partial": 5,
+    "failed": 0,
+    "not_run": 0
+  },
+  "alignment_policy": "exact_same_type_reference_mentions_after_extraction; model_aliases_untrusted",
+  "annotation_status": "synthetic_development_labels_not_independently_reviewed"
+}
