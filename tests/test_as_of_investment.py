@@ -12,106 +12,9 @@ from aika.conversation_store import ConversationStore
 from aika.frontend_data import LocalKnowledgeGraph
 from aika.professional_qa import EvidenceCard
 from aika.qa_engine import QAEngine
-from aika.rag_index import RagHit
 from aika.research_context import evidence_uid
-
-
-BASE_TEXT = "BASE_FACT：浪潮信息主营业务为AI服务器，位于服务器整机环节。"
-FUTURE_TEXT = "FUTURE_FACT：浪潮信息2025年度AI服务器收入100亿元。"
-GRAPH_FUTURE = "GRAPH_FUTURE_FACT：浪潮信息新增AI服务器产品。"
-BASE_REPORT = "research_AP202507161709977534"       # published 2025-07-16
-FUTURE_REPORT = "annual_000977_2025"                 # published 2026-04-11, period 2025
-
-
-class Index:
-    def __init__(self, documents=None):
-        self.documents = list(documents or [
-            {"report_id": BASE_REPORT, "text": BASE_TEXT},
-            {"report_id": FUTURE_REPORT, "text": FUTURE_TEXT},
-        ])
-        self.calls = 0
-
-    def search(self, question, *, top_k, filters):
-        del question, top_k, filters
-        self.calls += 1
-        hits = []
-        for row in self.documents:
-            hits.append(RagHit(chunk_id=row.get("chunk_id", row["report_id"]),
-                report_id=row["report_id"], source_title=row.get("title", "浪潮信息研究报告"),
-                source_tier="1", source_type=row.get("source_type", "annual_report"),
-                page=str(row.get("page", 1)), section="主营业务", content_type="text",
-                table_id="", company="浪潮信息", text=row["text"], snippet=row["text"],
-                score=10.0, published_at=row.get("published_at", ""), period=row.get("period", "")))
-        return hits
-
-
-class CapturingLLM:
-    def __init__(self, agents=("rag",), missing_first=False):
-        self.agents = tuple(agents)
-        self.missing_first = missing_first
-        self.review_calls = 0
-        self.requests: list[str] = []
-
-    def _record(self, method, **kwargs):
-        self.requests.append(json.dumps({"method": method, **kwargs}, ensure_ascii=False, default=str))
-
-    def chat_json(self, *, system_prompt, user_prompt, temperature=0.0, **kwargs):
-        del temperature, kwargs
-        self._record("chat_json", system_prompt=system_prompt, user_prompt=user_prompt)
-        payload = json.loads(user_prompt)
-        if "你正在读取同会话旧研究成果" in system_prompt:
-            return {"action": "done"}
-        if "中心调度 Agent" in system_prompt:
-            return {"assignments": [
-                {"agent_type": agent, "query": payload["question"], "filters": {},
-                 "coverage_goals": payload["required_coverage"]}
-                for agent in self.agents if agent in payload["available_agents"]]}
-        if "查询 Agent" in system_prompt:
-            return {"query": payload["question"], "filters": {}}
-        if "证据审核 Agent" in system_prompt:
-            self.review_calls += 1
-            ids = [item["candidate_id"] for item in payload["candidates"]]
-            missing = list(payload.get("required_coverage", [])) if self.missing_first and self.review_calls == 1 else []
-            return {"accepted_ids": ids, "rejected_ids": [], "missing_coverage": missing, "conflicts": []}
-        if "证据归纳 Agent" in system_prompt:
-            return {"cards": [{"candidate_ids": [c["candidate_id"]], "title": c["title"],
-                               "reason": "可核验原文"} for c in payload["candidates"]]}
-        return {}
-
-    def _answer(self, text):
-        start = text.find("{")
-        if start < 0:
-            return "当前证据不足，无法确认。"
-        try:
-            payload = json.loads(text[start:])
-        except ValueError:
-            return "当前证据不足，无法确认。"
-        lines = []
-        for card in payload.get("evidence_cards") or []:
-            evidence = card.get("evidence") or card.get("text")
-            citation = card.get("citation_id")
-            if evidence and citation:
-                lines.append(f"{evidence} [{citation}]")
-        if not lines:
-            for artifact in (payload.get("research_context") or {}).get("artifacts") or []:
-                content = artifact.get("content") if isinstance(artifact, dict) else None
-                if isinstance(content, dict):
-                    evidence = content.get("evidence") or content.get("text")
-                    citation = content.get("citation_id")
-                    if evidence and citation:
-                        lines.append(f"{evidence} [{citation}]")
-        return "\n\n".join(lines) if lines else "当前证据不足，无法确认。"
-
-    def chat_text(self, *, system_prompt, user_prompt, temperature=0.2, **kwargs):
-        del temperature, kwargs
-        self._record("chat_text", system_prompt=system_prompt, user_prompt=user_prompt)
-        return self._answer(user_prompt)
-
-    def chat_messages(self, *, messages, temperature=0.2, **kwargs):
-        del temperature, kwargs
-        self._record("chat_messages", messages=messages)
-        return __import__("aika.llm_client", fromlist=["ChatTextResult"]).ChatTextResult(
-            content=self._answer(str(messages[-1].get("content", ""))))
+from tests.support.as_of import (AsOfIndex, BASE_REPORT, BASE_TEXT, CapturingLLM,
+                                FUTURE_REPORT, FUTURE_TEXT, GRAPH_FUTURE)
 
 
 def stock_request(as_of, question="单股研究"):
@@ -130,7 +33,7 @@ def make_session(tmp_path, monkeypatch):
         store = ConversationStore(tmp_path / f"conversations-{len(created)}")
         cid = store.create()["id"]
         model = CapturingLLM(agents=agents, missing_first=missing_first)
-        engine = QAEngine(data_version="offline-fixture-v1", rag_index=Index(documents),
+        engine = QAEngine(data_version="offline-fixture-v1", rag_index=AsOfIndex(documents),
                           llm_client=model, csv_graph=graph)
         created.append(engine)
         monkeypatch.setitem(api.app.dependency_overrides, api.get_conversation_store, lambda: store)
@@ -190,6 +93,26 @@ def test_cutoff_boundaries_and_metadata_unit():
     assert cutoff_within("2026-04-11T08:00:00+08:00", "2026-04-11T09:00:00+08:00")
     assert not cutoff_within("2026-04-11T10:00:00+08:00", "2026-04-11T09:00:00+08:00")
     assert not cutoff_within("2026-04-11", "2026-04-11T09:00:00+08:00")
+    from aika.as_of import filter_hits
+    from aika.research_claims import ResearchHit
+    claim = ResearchHit(kind="claim", title="研报线索", text="未来研报正文", topic="算力",
+                        source="2025年年度报告")
+    kept, excluded = filter_hits([claim], "2026-04-11T09:00:00+08:00",
+                                 stage="query_wave", agent="research")
+    assert not kept and excluded[0]["reason_code"] == "publication_time_unknown"
+
+
+def test_ordinary_conversation_turns_are_not_reported_as_cutoff_exclusions(tmp_path):
+    from aika.session_artifacts import SessionArtifactReader
+    store = ConversationStore(tmp_path / "conversations")
+    cid = store.create()["id"]
+    store.append_turn(cid, {"task_id": "ordinary", "question": "你好", "status": "completed",
+                            "research_enabled": False, "answer": "你好",
+                            "result": {"answer_type": "conversation"}})
+    reader = SessionArtifactReader(store, cid, source_status=lambda _: "valid",
+                                   cutoff="2026-04-11T12:00:00+08:00")
+    assert reader.freeze_catalog() == []
+    assert reader.catalog_exclusions == []
 
 
 def test_conversation_before_after_and_same_day_visibility(make_session):
@@ -283,18 +206,14 @@ def test_old_results_session_and_explicit_import_do_not_leak_future_facts(make_s
                for row in imported["result"]["diagnostics"]["research_as_of"]["excluded"])
 
 
-def test_publish_rechecks_manifest_evidence_against_cutoff(tmp_path):
-    from aika.as_of import item_eligible as eligible
-    from aika.research_checkpoint import ResearchUpdates
+def _stop_before_publish(tmp_path):
     from aika.research_recovery import read_graph_checkpoint
-    from aika.research_runtime import ReportNotVerified, TaskResearchRuntime
-    from aika.research_state import ArtifactEntry
+    from aika.research_runtime import TaskResearchRuntime
     from aika.agents.roles import role_context
     from tests.support.resume import StopAfterCommit
-
     store = ConversationStore(tmp_path / "conversations")
     cid = store.create()["id"]
-    engine = QAEngine(data_version="offline-fixture-v1", rag_index=Index(), llm_client=CapturingLLM())
+    engine = QAEngine(data_version="offline-fixture-v1", rag_index=AsOfIndex(), llm_client=CapturingLLM())
     turn = {"task_id": "research", "question": "截至2026-04-10，浪潮信息主营业务是什么",
             "research_question": "截至2026-04-10，浪潮信息主营业务是什么",
             "status": "pending", "lead_role_id": "chief", "thinking_enabled": False,
@@ -320,18 +239,46 @@ def test_publish_rechecks_manifest_evidence_against_cutoff(tmp_path):
                 engine.answer_question(runtime.state().original_question, thinking_enabled=False,
                                        research_runtime=runtime)
         state = runtime.state()
-        graph = read_graph_checkpoint(store, state)
-        payload = {"kind": "rag", "title": "注入的未来证据", "company": "浪潮信息",
-                   "evidence": "INJECTED_FUTURE", "text": "INJECTED_FUTURE",
-                   "source": "未来公告", "published_at": "2026-04-11", "period": "2025",
-                   "version": "v1"}
-        content_hash = store.save_research_object(cid, state.task_id, attempt_id=state.attempt_id, value=payload)
-        assert not eligible(payload, state.cutoff_date)[0]
-        entry = ArtifactEntry(artifact_id="injected-future", content_hash=content_hash, type="evidence",
-                              plan_item_id=state.plan.items[0].id, stage="verify_answer")
-        store.merge_research_transition(cid, state.task_id, attempt_id=state.attempt_id,
-                                        updates=ResearchUpdates(manifest_additions={entry.artifact_id: entry}))
+        return store, cid, runtime, read_graph_checkpoint(store, state), state, engine
+    except Exception:
+        engine.close()
+        raise
+
+
+def _inject_manifest(tmp_path, key, kind, payload):
+    from aika.research_checkpoint import ResearchUpdates
+    from aika.research_state import ArtifactEntry
+    store, cid, runtime, graph, state, engine = _stop_before_publish(tmp_path)
+    content_hash = store.save_research_object(cid, state.task_id, attempt_id=state.attempt_id, value=payload)
+    entry = ArtifactEntry(artifact_id=key, content_hash=content_hash, type=kind,
+                          plan_item_id=state.plan.items[0].id, stage="verify_answer")
+    store.merge_research_transition(cid, state.task_id, attempt_id=state.attempt_id,
+                                    updates=ResearchUpdates(manifest_additions={key: entry}))
+    return runtime, graph, engine
+
+
+def test_publish_rechecks_manifest_evidence_against_cutoff(tmp_path):
+    from aika.research_runtime import ReportNotVerified
+    payload = {"kind": "rag", "title": "注入的未来证据", "company": "浪潮信息",
+               "evidence": "INJECTED_FUTURE", "text": "INJECTED_FUTURE",
+               "source": "未来公告", "published_at": "2026-04-11", "period": "2025",
+               "version": "v1"}
+    runtime, graph, engine = _inject_manifest(tmp_path, "injected-future", "evidence", payload)
+    try:
         with pytest.raises(ReportNotVerified, match="分析时点"):
+            runtime.publish(graph["result"])
+    finally:
+        engine.close()
+
+
+def test_publish_rechecks_summary_scope_against_cutoff(tmp_path):
+    from aika.research_runtime import ReportNotVerified
+    payload = {"statement": "摘要包含未来事实", "status": "verified", "evidence_refs": [],
+               "source_scope": [{"evidence_uid": "a" * 64, "period": "2025",
+                                 "published_at": "2026-04-11", "as_of_date": "unknown"}]}
+    runtime, graph, engine = _inject_manifest(tmp_path, "injected-summary", "note", payload)
+    try:
+        with pytest.raises(ReportNotVerified, match="摘要"):
             runtime.publish(graph["result"])
     finally:
         engine.close()

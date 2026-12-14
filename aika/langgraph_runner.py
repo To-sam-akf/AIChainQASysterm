@@ -475,13 +475,6 @@ class LangGraphAgentRunner:
             existing_entries=list(state.get("candidate_entries") or []),
             cutoff=getattr(session, "cutoff", None),
         )
-        from aika.as_of import filter_entries
-        entries, excluded_entries = filter_entries(entries, getattr(session, "cutoff", None), stage="query_wave")
-        if excluded_entries:
-            if self.research_runtime:
-                self.research_runtime.record_as_of_exclusions(excluded_entries)
-            else:
-                session.as_of_exclusions = [*getattr(session, "as_of_exclusions", []), *excluded_entries]
         state["errors"].extend(errors)
         if self.research_runtime:
             entries = self.research_runtime.canonical_entries(entries)
@@ -520,7 +513,7 @@ class LangGraphAgentRunner:
                 in_scope.append(candidate)
             else:
                 from aika.as_of import exclusion
-                allowed, reason = session.candidate_cutoff_reason(candidate.card)
+                allowed, reason = session.candidate_cutoff_status(candidate.card)
                 out_of_scope.append(exclusion(candidate.card, reason, stage="review",
                                               agent=candidate.retrieval_agent))
         candidates = in_scope

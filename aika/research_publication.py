@@ -320,8 +320,8 @@ def validate_publication_contract(final, state, *, read):
         cards.append(EvidenceCard(**{**{k: v for k, v in data.items() if k in EvidenceCard.__dataclass_fields__},
                                     "citation_id": registry[by_id[cid]["evidence_uid"]]}))
     if state.cutoff_date is not None:
-        from aika.as_of import item_eligible, parse_cutoff
-        allow_unknown = not parse_cutoff(state.cutoff_date).precise
+        from aika.as_of import item_eligible, unknown_allowed
+        allow_unknown = unknown_allowed(state.cutoff_date)
         for card in cards:
             allowed, reason = item_eligible(card, state.cutoff_date, allow_unknown=allow_unknown)
             if not allowed:

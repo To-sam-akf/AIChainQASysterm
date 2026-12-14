@@ -209,10 +209,15 @@ def exclusion(item: Any, reason: str, *, stage: str, agent: str = "", metadata: 
     return record
 
 
-def _unknown_allowed(cutoff: str | None) -> bool:
+def unknown_allowed(cutoff: str | None) -> bool:
     """Legacy date-only cutoffs keep their historical unknown-date candidate handling."""
     parsed = parse_cutoff(cutoff)
     return parsed is not None and not parsed.precise
+
+
+def precise_cutoff(cutoff: str | None) -> bool:
+    parsed = parse_cutoff(cutoff)
+    return bool(parsed and parsed.precise)
 
 
 def item_eligible(item: Any, cutoff: str | None, *, metadata: bool = False,
@@ -229,7 +234,7 @@ def item_eligible(item: Any, cutoff: str | None, *, metadata: bool = False,
 def filter_items(items: Iterable[Any], cutoff: str | None, *, stage: str, agent: str = "",
                  metadata: bool = False, allow_unknown: bool | None = None) -> tuple[list[Any], list[dict[str, Any]]]:
     if allow_unknown is None:
-        allow_unknown = _unknown_allowed(cutoff)
+        allow_unknown = unknown_allowed(cutoff)
     kept, excluded = [], []
     for item in items:
         allowed, reason = item_eligible(item, cutoff, metadata=metadata, allow_unknown=allow_unknown)
@@ -241,7 +246,7 @@ def filter_items(items: Iterable[Any], cutoff: str | None, *, stage: str, agent:
 
 
 def filter_entries(entries: Iterable[tuple[Any, str]], cutoff: str | None, *, stage: str) -> tuple[list[tuple[Any, str]], list[dict[str, Any]]]:
-    allow_unknown = _unknown_allowed(cutoff)
+    allow_unknown = unknown_allowed(cutoff)
     kept, excluded = [], []
     for card, agent in entries:
         allowed, reason = item_eligible(card, cutoff, allow_unknown=allow_unknown)
@@ -259,7 +264,7 @@ def filter_records(records: Iterable[Any], cutoff: str | None, *, stage: str) ->
 def filter_hits(hits: Iterable[Any], cutoff: str | None, *, stage: str, agent: str = "") -> tuple[list[Any], list[dict[str, Any]]]:
     if cutoff is None:
         return list(hits), []
-    allow_unknown = _unknown_allowed(cutoff)
+    allow_unknown = unknown_allowed(cutoff)
     kept, excluded = [], []
     for hit in hits:
         allowed, reason = item_eligible(hit, cutoff, metadata=True, allow_unknown=allow_unknown)

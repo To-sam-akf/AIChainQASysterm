@@ -338,8 +338,8 @@ class ConversationTaskRuntime:
                 "thinking_enabled": request["thinking_enabled"], "reasoning_effort": request["reasoning_effort"],
                 "result": empty_result(question)}
         if investment:
-            from aika.stock_entry import summary, research_question as stock_question
-            frozen, _ = summary(investment)
+            from aika.stock_entry import freeze, research_question as stock_question
+            frozen = freeze(investment)
             research_question = stock_question(question, frozen)
             turn.update(investment_research=frozen, research_question=research_question,
                         result=empty_result(research_question))

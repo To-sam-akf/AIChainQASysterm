@@ -165,3 +165,11 @@ pytest 分类由 `tests/conftest.py` 的单一映射在收集阶段附加，标�
 自动接受策略单独验证：`test_real_postgres_auto_accept_projects_without_manual_review` 在真实 PG 确认策略接受后无需人工审核即可投影为 ready、重复执行不重复审计、实体提升为 resolved；`test_dynamic_graph_execution.py` 确认开关默认关闭，启用时把 `auto_accept=True` 传入 `persist_candidates` 的同一事务。该测试不证明真实模型抽取质量；启用前仍需冻结样本评测。迁移目录守卫测试确认 `db/migrations` 只含前向迁移、回滚脚本在 `db/rollback`，且运行器在连接前拒绝 rollback 命名脚本。
 
 自动接受与统一视图（2026-12-14）：`test_dynamic_graph_execution.py`/`test_dynamic_graph_factory.py` 离线验证自动接受默认开启、可被环境关闭、谓词白名单去重且未知谓词在构造时拒绝。`test_dynamic_graph_view.py` 离线验证精确原文切片、curated 与动态关系去重、`origin=dynamic`、视图开关默认跟随动态图服务、数据库故障降级为 curated 且状态 unavailable。`test_dynamic_graph_postgres.py` 新增白名单只接受 `HAS_PRODUCT`/保留 `SUPPLIES` 待审、统一视图只投影当前 head 已接受关系的真实 PG 用例，但本机隔离 PostgreSQL/Neo4j 已被清理、本轮未执行，不能声称真实双库通过；需按记录重建隔离服务后补跑。离线动态图+检索专项 93 passed/29 skipped（1.24s）；代码冻结后默认 check 退出 0：定向 992 passed/29 skipped（597.06s）、完整 fault 209 passed/1266 deselected（333.70s）、前端 lint/build 通过。自动接受策略不代表真实模型质量达标；生产启用前仍需冻结样本评测。
+
+## 单股研究时点与证据过滤（2026-12-14）
+
+`tests/test_as_of_investment.py`、`tests/test_stock_entry.py` 纳入默认 check，覆盖会话消息入口按冻结 `as_of` 启动研究、同一公告披露前后与当日先后不明边界、证据所属期/公开时间/来源版本/定位保留、更正版本不覆盖旧证据、图谱与补检、会话旧成果与显式成果导入、发布前证据及摘要时点复核。受控假模型记录全部物理请求文本，确认未来原文不进入请求/答案/诊断；测试使用本地合成语料与离线服务替身，不连接真实模型、数据库或外部数据源。
+
+`AIKA_WEB_TEST_URL=http://127.0.0.1:5179` 隔离 Vite 验证新增浏览器用例 `test_investment_stock_scope_is_visible_in_session_entry` 通过，页面显示冻结标的、北京时间时点、双周期、模板及研究答案；该用例拦截 API，不替代真实后端浏览器验收。`npm --prefix web run lint` 与 `npm --prefix web run build` 通过（保留 GraphExplorer 大 chunk 告警）。
+
+最终离线 `init.sh test`：1431 passed，50 skipped（2 个既有 websockets 弃用告警）；`tests/test_as_of_investment.py` 单列通过。过程记录：一次全量运行中 `test_research_runtime.py::test_raw_graph_records_cannot_bypass_scoped_model_context` 因既有 5 秒等待超时失败一次，单独重跑及后续最终全量均通过；另有 `test_rd_evidence.py`、`test_source_metadata.py` 的旧日期截止兼容回归在实现中途暴露并已修正。相关测试首次全量运行中的两次失败均保留在提交前修正记录中，不计为通过。未验证真实数据源历史版本库、真实模型请求边界或模型预训练知识无未来信息。

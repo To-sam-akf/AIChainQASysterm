@@ -16,6 +16,7 @@ from pathlib import Path
 # One place for test-level risk categories; unknown modules default to the fast core set.
 TEST_CATEGORIES: dict[str, str | tuple[str, ...]] = {
     "test_session_context.py": "offline",
+    "test_stock_entry.py": "offline",
     "test_as_of_investment.py": "offline",
     "test_ordinary_chat.py": "offline",
     # Browser suites are explicitly opt-in and need a running Vite server.

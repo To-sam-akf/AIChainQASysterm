@@ -4,18 +4,8 @@ import pytest
 from aika import api, api_deps, conversation_tasks
 from aika.conversation_store import ConversationStore
 from aika.qa_engine import QAEngine
-from aika.rag_index import RagHit
+from tests.support.as_of import AsOfIndex, FUTURE_REPORT
 from tests.support.centralized import StructuredMultiAgentLLM
-
-
-class Index:
-    def search(self, question, *, top_k, filters):
-        del question, top_k, filters
-        return [RagHit(chunk_id="entry-1", report_id="annual_000977_2025",
-            source_title="浪潮信息2025年年度报告", source_tier="1", source_type="annual_report",
-            page="1", section="主营业务", content_type="text", table_id="", company="浪潮信息",
-            text="浪潮信息主营业务为AI服务器。", snippet="浪潮信息主营业务为AI服务器。", score=10,
-            published_at="2026-04-11", period="2025")]
 
 
 @pytest.fixture
@@ -23,7 +13,9 @@ def session(tmp_path, monkeypatch):
     store = ConversationStore(tmp_path)
     cid = store.create()["id"]
     monkeypatch.setitem(api.app.dependency_overrides, api.get_conversation_store, lambda: store)
-    engine = QAEngine(data_version="offline-fixture-v1", rag_index=Index(),
+    engine = QAEngine(data_version="offline-fixture-v1", rag_index=AsOfIndex([
+        {"report_id": FUTURE_REPORT, "text": "浪潮信息主营业务为AI服务器。",
+         "title": "浪潮信息2025年年度报告"}]),
                       llm_client=StructuredMultiAgentLLM())
     monkeypatch.setattr(api_deps, "_cached_qa_engine", lambda: engine)
     runtime = conversation_tasks.ConversationTaskRuntime()

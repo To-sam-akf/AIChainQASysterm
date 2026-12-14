@@ -16,7 +16,7 @@ from aika.comparison_evidence import requirements as comparison_requirements, su
 from aika.rd_evidence import requirements as rd_requirements, supports as rd_supports
 from aika.metric_evidence import METRIC_GROUPS, has_numeric_disclosure
 from aika.numeric_evidence import quantities, metric_label
-from aika.as_of import item_eligible, parse_cutoff
+from aika.as_of import item_eligible, precise_cutoff, unknown_allowed
 from aika.research_state import ArtifactEntry, CoverageCell, PlanItem, ResearchPlan
 from aika.research_workspace import encode_json
 
@@ -293,13 +293,13 @@ class ResearchPlanSession:
     def candidate_in_scope(self, card):
         if self.cutoff:
             allowed, _ = item_eligible(card, self.cutoff,
-                allow_unknown=not parse_cutoff(self.cutoff).precise)
+                allow_unknown=unknown_allowed(self.cutoff))
             return allowed
         return True
 
-    def candidate_cutoff_reason(self, card):
+    def candidate_cutoff_status(self, card):
         return item_eligible(card, self.cutoff,
-            allow_unknown=self.cutoff is not None and not parse_cutoff(self.cutoff).precise)
+            allow_unknown=unknown_allowed(self.cutoff))
 
     def _revise(self, items, reason, *, gaps=(), stop_reason=...):
         if stop_reason is ...:
@@ -484,7 +484,7 @@ class ResearchPlanSession:
         self._revise(items, "停止扩展/执行，保留缺口", stop_reason=reason)
 
     def finalize(self, answer, cards, *, verified, audit_dependencies=(), audit_gap_refs=(), publication=None):
-        if self.cutoff is not None and parse_cutoff(self.cutoff).precise:
+        if precise_cutoff(self.cutoff):
             from aika.as_of import item_eligible
             import re
             cited = set(re.findall(r"\[(E[1-9][0-9]*)\]", answer))

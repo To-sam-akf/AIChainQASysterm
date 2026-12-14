@@ -554,15 +554,6 @@ class TaskResearchRuntime(ResearchExecution):
         from aika.as_of import unique_exclusions
         self.as_of_exclusions = unique_exclusions([*self.as_of_exclusions, *records])
 
-    def investment_header(self):
-        """Deterministic frozen task parameters for the report opening."""
-        turn = self.store.task(self.cid, self.tid)
-        stock = turn.get("investment_research")
-        if not isinstance(stock, dict):
-            return ""
-        from aika.stock_entry import research_header
-        return research_header(stock)
-
     def save_plan(self, session):
         if self._stage_base is not None:
             return
@@ -1424,8 +1415,8 @@ class TaskResearchRuntime(ResearchExecution):
             if final_object.get("answer") != result["answer"]:
                 raise ResearchPersistenceError("最终报告与待发布回答不一致")
             if state.cutoff_date is not None:
-                from aika.as_of import item_eligible, parse_cutoff
-                allow_unknown = not parse_cutoff(state.cutoff_date).precise
+                from aika.as_of import item_eligible, unknown_allowed
+                allow_unknown = unknown_allowed(state.cutoff_date)
                 for key, entry in state.manifest.items():
                     if key in state.invalidated_artifacts or not entry.available:
                         continue

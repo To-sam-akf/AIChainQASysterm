@@ -70,6 +70,14 @@ class SessionArtifactReader:
             return True, ""
         return False, "old_result_cutoff"
 
+    @staticmethod
+    def _report_entries(raw):
+        manifest = raw.get("manifest") if isinstance(raw.get("manifest"), dict) else {}
+        report = raw.get("report_artifact_id")
+        return [(aid, entry) for aid, entry in manifest.items()
+                if isinstance(entry, dict) and entry.get("type") in {"draft", "final_result"}
+                and (not report or aid == report)]
+
     def freeze_catalog(self):
         """Freeze the entire identity scope, not the top N lexical hits.
 
@@ -85,15 +93,15 @@ class SessionArtifactReader:
             if turn.get("status") in {"pending", "running"}:
                 continue
             raw = turn.get("research") or {}
-            report = raw.get("report_artifact_id")
+            entries = self._report_entries(raw)
+            if not entries:
+                continue
             if self.cutoff is not None and not self._cutoff_safe(raw)[0]:
                 self.catalog_exclusions.append({"stage": "session_read",
                     "reason_code": "old_result_cutoff", "task_id": turn.get("task_id"),
                     "cutoff_date": raw.get("cutoff_date") or "unknown"})
                 continue
-            for aid, entry in raw.get("manifest", {}).items():
-                if entry.get("type") not in {"draft", "final_result"} or (report and aid != report):
-                    continue
+            for aid, entry in entries:
                 rows.append({"task_id": _id(turn["task_id"]), "artifact_id": _id(aid), "content_hash": entry["content_hash"]})
         return rows
 
@@ -103,11 +111,11 @@ class SessionArtifactReader:
         if self.store.get(self.cid).get("deletion"):
             raise OperationBlocked("source_deleted", "会话正在删除")
         raw = turn.get("research") or {}
-        if self.cutoff is not None and not self._cutoff_safe(raw)[0]:
-            raise OperationBlocked("checkpoint_invalid", "旧成果的分析时点晚于当前分析时点，不能读取")
         entry = raw.get("manifest", {}).get(artifact_id)
         if not entry or entry.get("type") not in {"draft", "final_result"}:
             raise ValueError("Not a report artifact")
+        if self.cutoff is not None and not self._cutoff_safe(raw)[0]:
+            raise OperationBlocked("checkpoint_invalid", "旧成果的分析时点晚于当前分析时点，不能读取")
         payload = self.store.read_research_artifact(self.cid, task_id, artifact_id, source_status=self.source_status)
         text = _text(payload)
         _, sections = _units(text)
@@ -143,14 +151,14 @@ class SessionArtifactReader:
             if turn.get("status") in {"pending", "running"}:
                 continue
             raw = turn.get("research") or {}
-            report = raw.get("report_artifact_id")
+            entries = self._report_entries(raw)
+            if not entries:
+                continue
             if self.cutoff is not None and not self._cutoff_safe(raw)[0]:
                 if allowed is not None:
                     excluded.append({"task_id": turn.get("task_id"), "reason_code": "old_result_cutoff"})
                 continue
-            for aid, entry in raw.get("manifest", {}).items():
-                if entry.get("type") not in {"draft", "final_result"} or (report and aid != report):
-                    continue
+            for aid, entry in entries:
                 if allowed is not None and (turn.get("task_id"), aid, entry.get("content_hash")) not in allowed:
                     continue
                 try:
