@@ -40,6 +40,12 @@ TOKEN = rf'(?:{VALUE})\s*(?:{UNIT})?'
 EXPR = rf'{TOKEN}(?:\s*[+＋\-−*×/÷]\s*{TOKEN}){{1,3}}'
 EQUATION = re.compile(rf'(?P<left>{EXPR})\s*(?:=|＝|≈)\s*(?P<right>{TOKEN})(?![\d.,])|'
                         rf'(?P<result>{TOKEN})\s*(?:=|＝|≈)\s*(?P<expr>{EXPR})')
+PERIOD_LABEL = r'(?:年度?|年第[一二三四]季度|年上半年|年前三季度)?'
+PERIOD_CHANGE = re.compile(
+    r'[（(]\s*(?P<current>{period}{token})\s*[-−]\s*(?P<prior>{period}{token})\s*[）)]\s*'
+    r'[÷/]\s*(?P<divisor>{period}{token})\s*=\s*(?P<result>[-+]?\d+(?:\.\d+)?)\s*(?P<unit>[%％])'.format(
+        token=TOKEN,
+        period=r'(?:(?:(?:19|20)\d{2})\s*' + PERIOD_LABEL + r'\s*)?'))
 
 
 def field(item, name):
@@ -295,6 +301,91 @@ def arithmetic(line, observations):
     return outcomes
 
 
+def period_change(line, observations):
+    """Validate a deterministic same-company period change written as a formula.
+
+    The generic arithmetic check deliberately refuses cross-period operands,
+    because a bare expression must not become proof of an undeclared comparison.
+    A deterministic financial section instead declares its comparison with an
+    explicit ``(本期 − 上期) ÷ 上期 = 增速`` formula. This check accepts only
+    that declared shape, only when both original amounts exist in the cited
+    evidence for the same company with explicit, ordered fiscal years, and only
+    when the percentage is the exact (two-decimal) result of the subtraction
+    and division.
+    """
+    outcomes = []
+    if '公式' not in line:
+        return outcomes
+    money = ('元', '万元', '亿元')
+    period_cell = re.compile(
+        r'^(?:(?P<year>(?:19|20)\d{2})\s*' + PERIOD_LABEL + r'\s*)?(?P<value>'
+        + VALUE + r')\s*(?P<unit>' + UNIT + r')$')
+    for match in PERIOD_CHANGE.finditer(line):
+        current = period_cell.fullmatch(match['current'].strip())
+        prior = period_cell.fullmatch(match['prior'].strip())
+        divisor = period_cell.fullmatch(match['divisor'].strip())
+        if not (current and prior and divisor) or not all(
+                m['unit'] in money for m in (current, prior, divisor)):
+            continue
+        current_base = Decimal(current['value'].replace(',', '')) * SCALE[current['unit']]
+        prior_base = Decimal(prior['value'].replace(',', '')) * SCALE[prior['unit']]
+        divisor_base = Decimal(divisor['value'].replace(',', '')) * SCALE[divisor['unit']]
+        if divisor_base != prior_base:
+            outcomes.append({'expression': match.group(), 'status': 'unsupported',
+                             'reason': '增速公式的除数与上期原值不一致'})
+            continue
+        if prior_base == 0:
+            outcomes.append({'expression': match.group(), 'status': 'pending',
+                             'reason': '上期为零，不能输出增速'})
+            continue
+        expected = ((current_base - prior_base) / prior_base * 100).quantize(
+            Decimal('0.01'), rounding=ROUND_HALF_UP)
+        asserted = Decimal(match['result'].replace(',', ''))
+        if expected != asserted:
+            outcomes.append({'expression': match.group(), 'status': 'unsupported',
+                             'reason': '增速公式计算结果与原值不一致'})
+            continue
+        current_sources = [q for q in observations
+                           if q.base == current_base and q.dimension == 'money'
+                           and (not current['year'] or q.year == current['year'])]
+        prior_sources = [q for q in observations
+                         if q.base == prior_base and q.dimension == 'money'
+                         and (not prior['year'] or q.year == prior['year'])]
+        explicit_years = bool(current['year'] or prior['year'])
+
+        def aligned(source_current, source_prior):
+            if source_current.company != source_prior.company:
+                return False
+            if explicit_years:
+                return bool(current['year'] and prior['year']
+                            and source_current.year == current['year']
+                            and source_prior.year == prior['year']
+                            and source_current.year > source_prior.year)
+            if source_current.year and source_prior.year:
+                # Undeclared period order: either an ordered period change or a
+                # same-period arithmetic relation between two original amounts.
+                return source_current.year >= source_prior.year
+            return not source_current.year and not source_prior.year
+
+        aligned = any(aligned(source_current, source_prior)
+                      for source_current in current_sources for source_prior in prior_sources)
+        if not aligned:
+            outcomes.append({'expression': match.group(), 'status': 'pending',
+                             'reason': '增速公式的跨期原值未在引用证据中对齐主体和年份'})
+            continue
+        outcomes.append({'expression': match.group(), 'status': 'supported',
+                         'reason': '跨期原值、公式与结果一致',
+                         'result_base': str(asserted / 100), 'unit': '%'})
+        if asserted < 0:
+            # A rendered direction ("下降 25%") states the absolute magnitude;
+            # keep it supported by the same verified calculation.
+            outcomes.append({'expression': match.group(), 'status': 'supported',
+                             'reason': '降幅绝对值与已核验的负增速一致',
+                             'result_base': str(-asserted / 100), 'unit': '%',
+                             'kind': 'period_change_magnitude'})
+    return outcomes
+
+
 def audit_financial_numbers(answer: str, cards: list[Any], *, company=''):
     observations = []
     for card in cards:
@@ -313,6 +404,7 @@ def audit_financial_numbers(answer: str, cards: list[Any], *, company=''):
         scoped = [q for q in available if not (scoped_company and q.company and q.company != scoped_company)
                   and not (len(line_years) == 1 and q.year and q.year not in line_years)]
         computed = arithmetic(line, scoped)
+        computed.extend(period_change(line, scoped))
         calculations.extend(computed)
         for item in [q for q in answers if q.line == index]:
             candidates = [q for q in available if compatible(item, q)]

@@ -1,0 +1,350 @@
+"""Deterministic financial analysis and recomputable period change through the session entry."""
+from __future__ import annotations
+
+import json
+
+import pytest
+
+from tests.support.investment import SummaryLLM, build_stock_session, close_stock_session
+
+
+BUSINESS_TEXT = "公司主营业务为AI服务器及算力基础设施的研发、生产和销售，位于服务器整机环节。"
+GROWTH_TEXT = BUSINESS_TEXT + "公司2024年度营业收入为1亿元，2025年度营业收入为12,000万元，同比增长20%。"
+FINANCIALS_TEXT = (
+    BUSINESS_TEXT + "公司2024年度营业收入为1亿元，2025年度营业收入为12,000万元。"
+    "公司2024年度归属于上市公司股东的净利润为5,000万元，2025年度归属于上市公司股东的净利润为6,000万元。"
+    "公司2024年度经营活动产生的现金流量净额为8,000万元，2025年度经营活动产生的现金流量净额为7,000万元。"
+)
+
+
+def _doc(report_id, text, *, title="2025年年度报告", source_type="company_annual_report",
+         period="2025", published_at="2026-04-01", page="12", section="主要会计数据"):
+    return {"report_id": report_id, "text": text, "title": title, "source_type": source_type,
+            "period": period, "published_at": published_at, "page": page, "section": section}
+
+
+def _stock_request(as_of="2026-06-01T12:00:00+08:00", question="主营业务与 AI 业务关联"):
+    return {"stock_code": "000977", "question": question, "research_enabled": True,
+            "thinking_enabled": False, "reasoning_effort": "",
+            "investment_research": {"stock_code": "000977", "as_of": as_of,
+                "fundamental_months": {"min": 12, "max": 36},
+                "event_months": {"min": 1, "max": 3}}}
+
+
+@pytest.fixture
+def build_session(tmp_path, monkeypatch):
+    created = []
+
+    def build(*, documents, question="主营业务与 AI 业务关联", stream=False,
+              model_cls=SummaryLLM, as_of="2026-06-01T12:00:00+08:00", stock=True):
+        model = model_cls(agents=("rag",))
+        session = build_stock_session(tmp_path, monkeypatch, model=model, documents=documents,
+                                      directory=f"conversations-{len(created)}")
+        created.append(session)
+        http, base, store, cid = session.http, session.base, session.store, session.cid
+        endpoint = base + ("/messages/stream" if stream else "/messages")
+        body = (_stock_request(as_of=as_of, question=question) if stock else
+                {"question": question, "research_enabled": True, "thinking_enabled": False,
+                 "reasoning_effort": ""})
+        response = http.post(endpoint, json=body)
+        assert response.status_code == 200, response.text
+        if stream:
+            assert "event: final" in response.text
+            final = None
+            for block in response.text.split("\n\n"):
+                if block.startswith("event: final"):
+                    data = "\n".join(line[6:] for line in block.splitlines() if line.startswith("data: "))
+                    final = json.loads(data)
+            assert final is not None
+            turn = final["turn"]
+        else:
+            turn = response.json()["turn"]
+        return turn, store, cid, http, base
+
+    yield build
+    for session in reversed(created):
+        close_stock_session(session)
+
+
+def test_revenue_growth_from_100m_to_12000wan_is_recomputable(build_session):
+    turn, _, _, http, base = build_session(
+        documents=[_doc("annual_000977_2025", GROWTH_TEXT)])
+    assert turn["status"] == "completed", turn.get("error")
+    analysis = turn["result"]["financial_analysis"]
+    revenue = next(item for item in analysis["metrics"] if item["key"] == "revenue")
+    comparison = revenue["comparison"]
+    assert comparison["status"] == "computed"
+    assert comparison["change"] == "20%"
+    assert comparison["direction"] == "增长"
+    assert comparison["formula"] == "(2025年度 12,000万元 − 2024年度 1亿元) ÷ 2024年度 1亿元 = 20%"
+    assert comparison["prior"]["raw"] == "1亿元"
+    assert comparison["prior"]["period"] == "2024年度"
+    assert comparison["current"]["raw"] == "12,000万元"
+    assert comparison["current"]["period"] == "2025年度"
+    assert comparison["current"]["unit"] == "万元"
+    assert comparison["prior"]["citation_id"] == "E1"
+    assert comparison["current"]["citation_id"] == "E1"
+    assert analysis["citation_ids"] == ["E1"]
+    answer = turn["answer"]
+    assert "## 财务与确定性计算" in answer
+    assert "增长 20%" in answer
+    assert comparison["formula"] in answer
+    assert "1亿元" in answer and "12,000万元" in answer
+    assert "[E1]" in answer and "来源：2025年年度报告" in answer
+    assert turn["result"]["diagnostics"]["financial_analysis"]["metrics"]["revenue"]["status"] == "computed"
+    assert turn["result"]["answer"] == answer
+    assert answer in http.get(base + "/export?format=md").text
+    snapshot = http.get(base + f"/tasks/{turn['task_id']}/research").json()
+    assert snapshot["answer"] == answer
+
+
+CURRENCY_TEXT = "公司2024年度营业收入为1亿美元，2025年度营业收入为12,000万元。"
+PERIOD_TEXT = "公司2025年第一季度营业收入为3,000万元，2025年度营业收入为12,000万元。"
+SCOPE_TEXT = "公司2024年度母公司口径营业收入为1亿元，2025年度合并口径营业收入为12,000万元。"
+ZERO_TEXT = ("公司2024年度归属于上市公司股东的净利润为0元，"
+             "2025年度归属于上市公司股东的净利润为5,000万元。")
+DECLINE_TEXT = "公司2024年度营业收入为12,000万元，2025年度营业收入为9,000万元。"
+FLAT_TEXT = "公司2024年度营业收入为1亿元，2025年度营业收入为10,000万元。"
+
+
+def _metric(turn, key):
+    analysis = turn["result"]["financial_analysis"]
+    return next(item for item in analysis["metrics"] if item["key"] == key)
+
+
+def test_different_currency_is_not_comparable_and_reports_reason(build_session):
+    turn, _, _, http, base = build_session(
+        documents=[_doc("annual_000977_2025", BUSINESS_TEXT + CURRENCY_TEXT)])
+    assert turn["status"] == "completed", turn.get("error")
+    comparison = _metric(turn, "revenue")["comparison"]
+    assert comparison["status"] == "not_comparable"
+    assert "币种不同" in comparison["reason"] and "美元" in comparison["reason"]
+    assert comparison["prior"]["currency"] == "USD"
+    assert comparison["current"]["currency"] == "CNY"
+    assert "1亿美元" in turn["answer"] and "12,000万元" in turn["answer"]
+    finance_section = turn["answer"].split("## 财务与确定性计算")[1]
+    assert "增长 20%" not in finance_section
+    assert "未计算增速" in finance_section
+
+
+def test_different_period_length_is_not_comparable(build_session):
+    turn, _, _, _, _ = build_session(
+        documents=[_doc("annual_000977_2025", BUSINESS_TEXT + PERIOD_TEXT)])
+    comparison = _metric(turn, "revenue")["comparison"]
+    assert comparison["status"] == "not_comparable"
+    assert "期间不同" in comparison["reason"]
+    assert "第一季度" in comparison["reason"] and "2025年度" in comparison["reason"]
+    assert "增长 20%" not in turn["answer"]
+    assert "未计算增速" in turn["answer"]
+
+
+def test_different_consolidation_scope_is_not_comparable(build_session):
+    turn, _, _, _, _ = build_session(
+        documents=[_doc("annual_000977_2025", BUSINESS_TEXT + SCOPE_TEXT)])
+    comparison = _metric(turn, "revenue")["comparison"]
+    assert comparison["status"] == "not_comparable"
+    assert "合并范围不同" in comparison["reason"]
+    assert "母公司口径" in comparison["reason"] and "合并口径" in comparison["reason"]
+    assert "增长 20%" not in turn["answer"]
+    assert "未计算增速" in turn["answer"]
+
+
+def test_zero_denominator_outputs_no_growth_rate(build_session):
+    turn, _, _, _, _ = build_session(
+        documents=[_doc("annual_000977_2025", BUSINESS_TEXT + ZERO_TEXT)])
+    assert turn["status"] == "completed", turn.get("error")
+    comparison = _metric(turn, "net_profit")["comparison"]
+    assert comparison["status"] == "zero_denominator"
+    assert "分母为零" in comparison["reason"]
+    finance_section = turn["answer"].split("## 财务与确定性计算")[1]
+    assert "分母为零" in finance_section
+    assert "增长 " not in finance_section
+    assert "0元" in finance_section and "5,000万元" in finance_section
+
+
+def test_decline_and_flat_change_keep_formula_and_direction(build_session):
+    turn, _, _, _, _ = build_session(
+        documents=[_doc("annual_000977_2025", BUSINESS_TEXT + DECLINE_TEXT)])
+    comparison = _metric(turn, "revenue")["comparison"]
+    assert comparison["status"] == "computed"
+    assert comparison["direction"] == "下降"
+    assert comparison["change"] == "25%"
+    assert "下降 25%" in turn["answer"]
+    assert "= -25%" in turn["answer"]
+    flat, _, _, _, _ = build_session(
+        documents=[_doc("annual_000977_2025", BUSINESS_TEXT + FLAT_TEXT)])
+    flat_comparison = _metric(flat, "revenue")["comparison"]
+    assert flat_comparison["status"] == "computed"
+    assert flat_comparison["direction"] == "持平"
+    assert flat_comparison["change"] == "0%"
+
+
+def test_all_three_metrics_are_analysed_from_formal_disclosure(build_session):
+    turn, _, _, _, _ = build_session(
+        documents=[_doc("annual_000977_2025", FINANCIALS_TEXT)])
+    assert turn["status"] == "completed", turn.get("error")
+    analysis = turn["result"]["financial_analysis"]
+    assert [metric["key"] for metric in analysis["metrics"]] == [
+        "revenue", "net_profit", "operating_cash_flow"]
+    assert _metric(turn, "revenue")["comparison"]["change"] == "20%"
+    assert _metric(turn, "net_profit")["comparison"]["change"] == "20%"
+    assert _metric(turn, "operating_cash_flow")["comparison"]["direction"] == "下降"
+    assert "归母净利润" in turn["answer"]
+    assert "经营活动产生的现金流量净额" in turn["answer"]
+    assert turn["result"]["diagnostics"]["financial_analysis"]["metrics"]["revenue"]["status"] == "computed"
+
+
+def test_missing_financial_data_is_reported_as_a_gap(build_session):
+    turn, _, _, _, _ = build_session(
+        documents=[_doc("annual_000977_2025", BUSINESS_TEXT)])
+    assert turn["status"] == "completed", turn.get("error")
+    analysis = turn["result"]["financial_analysis"]
+    assert all(metric["comparison"]["status"] == "missing" for metric in analysis["metrics"])
+    assert "## 财务与确定性计算" in turn["answer"]
+    assert "缺少可核验的财务数据" in turn["answer"]
+    assert "增长" not in turn["answer"].split("## 财务与确定性计算")[1]
+
+
+def test_third_party_financial_lead_is_not_used_for_deterministic_calculation(build_session):
+    turn, _, _, _, _ = build_session(documents=[
+        _doc("annual_000977_2025", BUSINESS_TEXT),
+        _doc("research_AP20260101", "研报预计公司2025年度营业收入为12亿元，2024年度为10亿元。",
+             title="AI 产业链专题研报", source_type="broker_research",
+             published_at="2026-04-02", period="2025")])
+    analysis = turn["result"]["financial_analysis"]
+    revenue = _metric(turn, "revenue")["comparison"]
+    assert revenue["status"] == "missing"
+    assert analysis["third_party_leads"]
+    assert "第三方线索" in turn["answer"]
+    assert "未用于确定性计算" in turn["answer"]
+    assert "增长 20%" not in turn["answer"]
+
+
+def test_range_phrasing_without_periods_outputs_no_growth(build_session):
+    turn, _, _, _, _ = build_session(
+        documents=[_doc("annual_000977_2025", BUSINESS_TEXT + "公司营业收入从1亿元增长到12,000万元。")])
+    comparison = _metric(turn, "revenue")["comparison"]
+    assert comparison["status"] == "missing_period"
+    assert "所属期" in turn["answer"]
+    assert "增长 20%" not in turn["answer"]
+
+
+def test_model_authored_growth_claim_is_removed_when_not_recomputable(build_session):
+    class WrongClaimLLM(SummaryLLM):
+        def _answer(self, text):
+            del text
+            return "公司营业收入同比增长 35%。[E1]"
+
+    turn, _, _, _, _ = build_session(
+        documents=[_doc("annual_000977_2025", GROWTH_TEXT)], model_cls=WrongClaimLLM)
+    assert turn["status"] == "completed", turn.get("error")
+    assert "35%" not in turn["answer"]
+    assert "增长 20%" in turn["answer"]
+    assert turn["result"]["diagnostics"]["financial_analysis"]["model_claims_removed"] == 1
+
+
+def test_stream_entry_get_export_and_snapshot_share_the_section(build_session):
+    turn, store, cid, http, base = build_session(
+        documents=[_doc("annual_000977_2025", GROWTH_TEXT)], stream=True)
+    assert turn["status"] == "completed", turn.get("error")
+    assert "## 财务与确定性计算" in turn["answer"]
+    assert "增长 20%" in turn["answer"]
+    assert http.get(base).json()["turns"][0]["answer"] == turn["answer"]
+    assert "增长 20%" in http.get(base + "/export?format=md").text
+    exported = http.get(base + "/export?format=json").json()
+    exported_turn = next(t for t in exported["turns"] if t["task_id"] == turn["task_id"])
+    assert exported_turn["answer"] == turn["answer"]
+    assert exported_turn["result"]["financial_analysis"]["metrics"][0]["comparison"]["status"] == "computed"
+    snapshot = http.get(base + f"/tasks/{turn['task_id']}/research").json()
+    assert snapshot["answer"] == turn["answer"]
+
+
+def test_financial_section_respects_analysis_cutoff(build_session):
+    before, _, _, _, _ = build_session(documents=[
+        _doc("annual_000977_2025", BUSINESS_TEXT + GROWTH_TEXT.split(BUSINESS_TEXT)[1],
+             published_at="2026-04-01", period="2025"),
+        _doc("annual_000977_2026", "公司2025年度营业收入为12,000万元，2026年度营业收入为15,000万元。",
+             title="2026年年度报告", published_at="2026-04-11", period="2026"),
+    ], as_of="2026-04-10T12:00:00+08:00")
+    assert before["status"] == "completed", before.get("error")
+    assert "15,000万元" not in before["answer"]
+    assert "2026年度" not in before["answer"].split("## 财务与确定性计算")[1]
+    assert _metric(before, "revenue")["comparison"]["change"] == "20%"
+    after, _, _, _, _ = build_session(documents=[
+        _doc("annual_000977_2025", BUSINESS_TEXT + GROWTH_TEXT.split(BUSINESS_TEXT)[1],
+             published_at="2026-04-01", period="2025"),
+        _doc("annual_000977_2026", "公司2025年度营业收入为12,000万元，2026年度营业收入为15,000万元。",
+             title="2026年年度报告", published_at="2026-04-11", period="2026"),
+    ], as_of="2026-04-12T12:00:00+08:00")
+    assert after["status"] == "completed", after.get("error")
+    assert "15,000万元" in after["answer"]
+    assert _metric(after, "revenue")["comparison"]["change"] == "25%"
+
+
+def test_ordinary_research_does_not_receive_the_financial_section(build_session):
+    turn, _, _, _, _ = build_session(
+        documents=[_doc("annual_000977_2025", GROWTH_TEXT)],
+        question="浪潮信息主营业务与 AI 业务关联是什么", stock=False)
+    assert turn["status"] == "completed", turn.get("error")
+    assert "## 财务与确定性计算" not in turn["answer"]
+    assert "financial_analysis" not in turn["result"]
+
+
+def test_render_section_and_verification_are_compatible_with_publication_rules():
+    from aika.professional_qa import EvidenceCard
+    from aika.question_planner import QuestionPlan
+    from aika.agents.verification import verify_answer_support
+    from aika.financial_analysis import analyze_financials, render_financial_section
+    from aika.research_publication import claims_safe
+
+    card = EvidenceCard(citation_id="E1", kind="rag", title="2025年年度报告",
+                        source="2025年年度报告", company="浪潮信息",
+                        evidence=BUSINESS_TEXT + GROWTH_TEXT.split(BUSINESS_TEXT)[1],
+                        source_tier="1", source_type="company_annual_report", period="2025")
+    analysis = analyze_financials("浪潮信息", [card])
+    section = render_financial_section(analysis)
+    plan = QuestionPlan(question="主营业务与 AI 业务关联", answer_type="company_profile",
+                        companies=["浪潮信息"])
+    verification = verify_answer_support(section, plan, [card], [card], question=plan.question)
+    assert verification["status"] == "pass", verification["checks"]
+    assert claims_safe(verification, section)
+
+
+def test_otherwise_unverifiable_cross_period_math_stays_pending():
+    """The generic verifier must not accept cross-period arithmetic without the declared formula."""
+    from aika.numeric_evidence import arithmetic, quantities
+    from tests.test_numeric_evidence import TABLE
+    assert arithmetic("100万元 - 10万元 = 90万元", quantities(TABLE))[0]["status"] == "pending"
+
+
+def test_no_financial_section_when_no_company_scope():
+    from aika.financial_analysis import analyze_financials
+    assert analyze_financials("", [], stock_code="") is None
+
+
+def test_foreign_currency_same_currency_is_not_computed_by_the_first_phase():
+    from aika.financial_analysis import analyze_financials, render_financial_section
+
+    analysis = analyze_financials("浪潮信息", [{
+        "citation_id": "E1", "kind": "rag", "title": "2025年年度报告",
+        "source": "2025年年度报告", "source_type": "company_annual_report",
+        "company": "浪潮信息", "period": "2025",
+        "evidence": "公司2024年度营业收入为1亿美元，2025年度营业收入为1.2亿美元。"}])
+    comparison = next(item for item in analysis["metrics"]
+                      if item["key"] == "revenue")["comparison"]
+    assert comparison["status"] == "not_comparable"
+    assert "人民币" in comparison["reason"]
+    assert "增长 20%" not in render_financial_section(analysis)
+
+
+def test_same_quarter_change_is_recomputed_and_publishable(build_session):
+    text = ("公司2025年第一季度营业收入为3,000万元，"
+            "2024年第一季度营业收入为2,500万元。")
+    turn, _, _, _, _ = build_session(
+        documents=[_doc("annual_000977_2025", BUSINESS_TEXT + text, period="2025")])
+    assert turn["status"] == "completed", turn.get("error")
+    comparison = _metric(turn, "revenue")["comparison"]
+    assert comparison["status"] == "computed"
+    assert comparison["change"] == "20%"
+    assert "2025年第一季度" in comparison["formula"]
+    assert "增长 20%" in turn["answer"]

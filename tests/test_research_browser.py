@@ -125,6 +125,35 @@ def test_investment_ai_business_section_is_visible_and_survives_refresh(page):
     assert not [row for row in requests if row[0] == "POST"]
 
 
+def test_investment_financial_section_is_visible_and_survives_refresh(page):
+    conversation = payload("completed")
+    section = (
+        "## 财务与确定性计算\n\n"
+        "- 营业收入：2024年度 1亿元（10,000万元） → 2025年度 12,000万元。 [E1]（来源：2025年年度报告）\n"
+        "  公式：(2025年度 12,000万元 − 2024年度 1亿元) ÷ 2024年度 1亿元 = 20%；同期变化：增长 20%。\n"
+        "- 营业收入：2024年度 1亿美元；2025年度 12,000万元；币种不同（美元、人民币），"
+        "缺少同一币种的换算依据，不可比，未计算增速。 [E1]（来源：2025年年度报告）\n"
+        "- 归母净利润：2024年度 0元 → 2025年度 5,000万元；上期值为零，分母为零，未计算增速。 [E2]"
+    )
+    conversation["turns"][0].update(
+        question="财务分析与确定性计算", answer=section, outcome="partial",
+        investment_research={"stock_code": "000977", "company": "浪潮信息",
+            "full_name": "浪潮电子信息产业股份有限公司", "market": "SZ",
+            "as_of": "2026-06-01T12:00:00+08:00",
+            "fundamental_months": {"min": 12, "max": 36},
+            "event_months": {"min": 1, "max": 3}, "template_version": 1})
+    requests = mock_api(page, conversation)
+    answer = page.locator(".answer-text")
+    assert answer.get_by_text("财务与确定性计算", exact=True).is_visible()
+    assert answer.get_by_text("增长 20%", exact=False).first.is_visible()
+    assert answer.get_by_text("公式：", exact=False).first.is_visible()
+    assert answer.get_by_text("未计算增速", exact=False).first.is_visible()
+    assert answer.get_by_text("分母为零", exact=False).first.is_visible()
+    page.reload(wait_until="networkidle")
+    assert page.locator(".answer-text").get_by_text("财务与确定性计算", exact=True).is_visible()
+    assert not [row for row in requests if row[0] == "POST"]
+
+
 def test_plan_lazy_artifacts_citation_and_selected_followup(page):
     conversation = payload()
     submitted = []

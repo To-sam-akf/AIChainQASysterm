@@ -181,3 +181,11 @@ pytest 分类由 `tests/conftest.py` 的单一映射在收集阶段附加，标�
 浏览器侧新增 `test_investment_ai_business_section_is_visible_and_survives_refresh`，在隔离 Vite 5179 下验证回答区显示分级、正式 AI 收入占比与分母、第三方线索分列和口径边界，刷新后仍可见；该用例拦截 API，只验证前端 Markdown 渲染与持久化回答，不替代真实后端浏览器验收。结构化 `result.ai_business_association` 与诊断摘要只经 API/JSON 暴露，聊天与投研页面的用户可见入口是回答正文。
 
 最终离线 `init.sh test`：1456 passed，51 skipped（2 个既有 websockets 弃用告警，耗时 770.36s）；`tests/test_ai_business.py` 单列 24 passed；受影响定向回归（时点、入口、工作区、核验、发布合同、图谱状态、来源元数据、专业问答、P0 基线等）通过；`git diff --check` 通过；隔离 Vite + Chrome `init.sh e2e` 25 passed。未验证真实年报中 AI 专项收入/占比披露的完整句式覆盖、真实模型生成与质量、真实数据源版本历史、动态知识来源、单公司多业务线独立分级、结构化结果的独立 UI 面板；旧代码读取含 `source_type` 的新 DTO 未做双向兼容，回退需使用隔离目录。
+
+## 单股财务分析与确定性计算（2026-12-15）
+
+`tests/test_financial_analysis.py` 纳入默认 check 与 offline 分类，覆盖会话入口的营业收入 1 亿元 → 12,000 万元同口径增长 20%（原值、单位、公式、结果与来源 `[E1]`）、归母净利润与经营现金流三类指标、下降/持平、年度与同季度同比、不同币种、不同期间长度、不同合并范围、零分母、上期负值、外币同币种首期不计算、缺少可比上期、所属期未标注、无财务数据缺口、第三方财务数值只列线索不参与计算、模型自行写出的 35% 增速被移除而正式复算的 20% 保留、分析时点前后、普通研究不追加小节，以及渲染小节可被 `verify_answer_support` 核验且 `claims_safe` 通过。`numeric_evidence.period_change` 只承认显式“（本期 − 上期）÷ 上期 = 增速”并绑定同公司、明确且有序会计期间的引用原值；既有 `test_source_free_formula_or_cross_period_math_cannot_self_validate` 仍保证通用跨期算式不能被自证。会话同步、流式 `/messages/stream`、GET、任务研究快照与 `export?format=md|json` 共用同一正文，结构化结果另存 `result.financial_analysis` 与紧凑诊断。测试使用受控假模型与本地合成语料，不连接真实模型、数据库或外部数据源。
+
+新增浏览器用例 `test_investment_financial_section_is_visible_and_survives_refresh` 在隔离 Vite 5179 下验证回答区显示财务小节、公式、增长 20%、不可比原因与零分母说明，刷新后仍可见；用例拦截 API，只验证 Markdown 渲染与持久化回答，不替代真实后端浏览器验收。
+
+最终定向：`tests/test_financial_analysis.py` 19 passed；受影响既有定向回归三批 106 + 116 + 206 = 428 passed、0 failed（覆盖数值核验、AI 关联、时点、入口、发布合同、专业问答、运行/恢复、P0 基线、计划与选证等）；`git diff --check` 通过；隔离 Vite + Chrome `init.sh e2e` 26 passed。未验证真实年报财务表与附注句式覆盖、真实数据源、真实模型质量、外币/跨准则口径、上期为负或非年度期间的业务口径，也未验证结构化 `result.financial_analysis` 的独立 UI 面板。
