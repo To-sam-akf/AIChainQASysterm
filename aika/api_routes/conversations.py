@@ -18,6 +18,7 @@ from aika.conversation_store import (
     conversation_json,
     conversation_markdown,
 )
+from aika.investment_framework import NotApplicableFramework, UnknownFramework
 from aika.qa_engine import QAEngine
 from aika.research_protocol import PUBLIC_ARTIFACT_TYPES, last_seq, public_conversation, safe_json
 from aika.stock_entry import StockRequest, UnknownStock, directory
@@ -86,7 +87,7 @@ def start_conversation_task(conversation_id, request, store, engine):
     payload.update(thinking_enabled=thinking, reasoning_effort=request.reasoning_effort or (api_deps.default_reasoning_effort() if thinking else ""))
     try:
         return runtime.submit(store, conversation_id, payload, engine, api_knowledge.knowledge_chat_result, api_projection.redact_deleted_sources)
-    except UnknownStock as exc:
+    except (UnknownStock, UnknownFramework, NotApplicableFramework) as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except RecoveryServiceError as exc:
         raise HTTPException(status_code=503, detail=exc.payload) from None

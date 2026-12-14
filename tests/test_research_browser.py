@@ -387,6 +387,73 @@ def test_investment_judgment_section_is_visible_and_survives_refresh(page):
     assert not [row for row in requests if row[0] == "POST"]
 
 
+def test_investment_framework_section_is_visible_and_survives_refresh(page):
+    conversation = payload("completed")
+    section = (
+        "## 投资框架与规则适用\n\n"
+        "本节说明本次研究使用的投资框架如何影响结论：按所选框架版本逐条列出规则的"
+        "依据与未满足条件；未选择框架时使用通用研究模板。四个研究维度分别记录、"
+        "互不折算，不合并为单一评分。\n\n"
+        "- 框架：AI 算力产业链成长框架（版本：v1，规则快照已冻结）。\n"
+        "- 适用范围：仅适用于 A 股 AI 算力产业链单股研究。\n"
+        "- 通用研究模板：否（本次只运行所选框架版本）。\n\n"
+        "### 行业主题\n\n"
+        "- 规则：公司所处产业链环节属于 AI 算力产业链（指标：公司所处产业链环节）。\n"
+        "- 状态：满足。\n"
+        "- 依据：公司所处产业链环节：AI服务器（来源：公司目录）。\n"
+        "- 未满足条件：无（已满足）。\n"
+        "- 对结论的影响：该规则已满足：前文结论在该维度上符合框架条件，不改变判断方向。\n\n"
+        "### 投资风格/因子\n\n"
+        "- 规则：营业收入与归母净利润同期方向均为增长（指标：营业收入与归母净利润同期方向）。\n"
+        "- 状态：未满足。\n"
+        "- 依据：营业收入同期方向增长（见“财务与确定性计算”小节）[E1]；"
+        "归母净利润同期方向持平（见“财务与确定性计算”小节）[E1]。\n"
+        "- 未满足条件：需营业收入、归母净利润同期方向均为增长；当前为：营业收入增长、归母净利润持平。\n"
+        "- 对结论的影响：该规则未满足：前文结论不满足该框架条件，相关事实只作为"
+        "通用研究信息保留，不据此生成策略结论或评分。\n\n"
+        "### 公司属性\n\n"
+        "- 规则：公司属性为民营企业（指标：公司所有权属性）。\n"
+        "- 状态：证据不足。\n"
+        "- 依据：无可核验依据。\n"
+        "- 未满足条件：待补充可核验证据：未检索到公司属性的公司正式披露，"
+        "无法核对框架的公司属性条件。\n"
+        "- 对结论的影响：该规则证据不足：无法确认是否符合框架条件，已记为资料缺口，"
+        "不改变判断方向。\n\n"
+        "### 行业景气度\n\n"
+        "- 规则：所属细分行业景气指标在可比期间方向为上升（指标：所属细分行业同口径两期方向）。\n"
+        "- 状态：满足。\n"
+        "- 依据：AI服务器出货量方向上升（发布机构：国家统计局；统计口径：中国大陆、规模以上）[E2]。\n"
+        "- 未满足条件：无（已满足）。\n\n"
+        "- 方法边界：四个研究维度分别记录、互不折算；不生成跨维度总分或策略评分，"
+        "不构成目标价、收益概率或交易建议。"
+    )
+    conversation["turns"][0].update(
+        question="投资框架与规则适用", answer=section, outcome="partial",
+        investment_research={"stock_code": "000977", "company": "浪潮信息",
+            "full_name": "浪潮电子信息产业股份有限公司", "market": "SZ",
+            "as_of": "2026-06-01T12:00:00+08:00",
+            "fundamental_months": {"min": 12, "max": 36},
+            "event_months": {"min": 1, "max": 3}, "template_version": 1,
+            "framework": {"id": "ai-chain-growth", "version": "v1",
+                          "name": "AI 算力产业链成长框架", "frozen": True}})
+    requests = mock_api(page, conversation)
+    answer = page.locator(".answer-text")
+    assert answer.get_by_text("投资框架与规则适用", exact=True).is_visible()
+    assert answer.get_by_text("AI 算力产业链成长框架", exact=False).first.is_visible()
+    assert answer.get_by_text("规则快照已冻结", exact=False).is_visible()
+    for heading in ("行业主题", "投资风格/因子", "公司属性", "行业景气度"):
+        assert answer.get_by_text(heading, exact=True).is_visible()
+    assert answer.get_by_text("状态：满足", exact=False).first.is_visible()
+    assert answer.get_by_text("状态：未满足", exact=False).first.is_visible()
+    assert answer.get_by_text("未满足条件：", exact=False).first.is_visible()
+    assert answer.get_by_text("对结论的影响：", exact=False).first.is_visible()
+    assert answer.get_by_text("不生成跨维度总分或策略评分", exact=False).is_visible()
+    page.reload(wait_until="networkidle")
+    assert page.locator(".answer-text").get_by_text(
+        "投资框架与规则适用", exact=True).is_visible()
+    assert not [row for row in requests if row[0] == "POST"]
+
+
 def test_plan_lazy_artifacts_citation_and_selected_followup(page):
     conversation = payload()
     submitted = []

@@ -51,15 +51,19 @@ def build_stock_session(tmp_path, monkeypatch, *, model, documents=None, graph=N
 
 
 def submit_stock_turn(session, *, question, stock_code="000977",
-                      as_of="2026-06-01T12:00:00+08:00", stream=False, research=True):
+                      as_of="2026-06-01T12:00:00+08:00", stream=False, research=True,
+                      framework_id=None, framework_version=None):
     """Submit one message through the public conversation entry and return the turn."""
     endpoint = session.base + ("/messages/stream" if stream else "/messages")
     if research:
+        investment = {"stock_code": stock_code, "as_of": as_of,
+                      "fundamental_months": {"min": 12, "max": 36},
+                      "event_months": {"min": 1, "max": 3}}
+        if framework_id is not None or framework_version is not None:
+            investment.update(framework_id=framework_id, framework_version=framework_version)
         body = {"stock_code": stock_code, "question": question, "research_enabled": True,
                 "thinking_enabled": False, "reasoning_effort": "",
-                "investment_research": {"stock_code": stock_code, "as_of": as_of,
-                    "fundamental_months": {"min": 12, "max": 36},
-                    "event_months": {"min": 1, "max": 3}}}
+                "investment_research": investment}
     else:
         body = {"question": question, "research_enabled": True, "thinking_enabled": False,
                 "reasoning_effort": ""}

@@ -811,6 +811,8 @@ class LangGraphAgentRunner:
         valuation_claims_removed = 0
         judgment_analysis = None
         judgment_claims_removed = 0
+        framework_analysis = None
+        framework_claims_removed = 0
         retrieval_outcomes = [{"tool": call.tool, **call.args}
                               for call in state.get("all_tool_calls", [])
                               if "retrieval_outcome" in call.args]
@@ -835,6 +837,9 @@ class LangGraphAgentRunner:
                 from aika.judgment_analysis import (analyze_judgment,
                                                     append_judgment_section,
                                                     strip_judgment_claims)
+                from aika.investment_framework import (analyze_framework,
+                                                       append_framework_section,
+                                                       strip_framework_claims)
                 ai_association = analyze_ai_business(
                     str(scope.get("company") or ""), evidence_cards,
                     full_name=str(scope.get("full_name") or ""),
@@ -893,9 +898,22 @@ class LangGraphAgentRunner:
                 # appended, so their own boundary notes survive.
                 answer, judgment_claims_removed = strip_judgment_claims(
                     answer, judgment_analysis)
+                # The framework rules only explain applicability and unmet
+                # conditions; they never change the deterministic directions.
+                framework_analysis = analyze_framework(
+                    str(scope.get("company") or ""), evidence_cards,
+                    framework=scope.get("framework"),
+                    full_name=str(scope.get("full_name") or ""),
+                    stock_code=str(scope.get("stock_code") or ""),
+                    as_of=str(scope.get("as_of") or ""),
+                    industry_analysis=industry_analysis,
+                    financial_analysis=financial_analysis)
+                answer, framework_claims_removed = strip_framework_claims(
+                    answer, framework_analysis)
                 answer = append_growth_section(answer, growth_analysis)
                 answer = append_valuation_section(answer, valuation_analysis)
                 answer = append_judgment_section(answer, judgment_analysis)
+                answer = append_framework_section(answer, framework_analysis)
         reasons = []
         for gap in coverage.gaps:
             citations = [card.citation_id for card in evidence_cards if card.citation_id
@@ -946,6 +964,8 @@ class LangGraphAgentRunner:
                 answer = append_valuation_section(answer, valuation_analysis)
             if judgment_analysis is not None and "## 投资研究结论与多空情景" not in answer:
                 answer = append_judgment_section(answer, judgment_analysis)
+            if framework_analysis is not None and "## 投资框架与规则适用" not in answer:
+                answer = append_framework_section(answer, framework_analysis)
             verification, second_verify_call = answer_tools.verify_answer_support(
                 answer,
                 state["plan"],
@@ -1146,6 +1166,30 @@ class LangGraphAgentRunner:
                 "cycle_relation": (judgment_analysis.get("cycle_relation") or {}).get("status"),
                 "gaps": list(judgment_analysis.get("gaps") or []),
                 "model_claims_removed": judgment_claims_removed,
+            }
+        if framework_analysis is not None:
+            result["framework_analysis"] = framework_analysis
+            framework_summary = framework_analysis.get("framework") or {}
+            diagnostics["framework_analysis"] = {
+                "version": framework_analysis.get("version"),
+                "template_mode": framework_analysis.get("template_mode"),
+                "framework_id": framework_summary.get("id", ""),
+                "framework_version": framework_summary.get("version", ""),
+                "frozen": bool(framework_summary.get("frozen")),
+                "dimension_count": len(framework_analysis.get("dimensions") or []),
+                "dimensions": {str(dim.get("key")): {
+                    "status": dim.get("status"),
+                    "rule_count": len(dim.get("rules") or []),
+                    "record_count": len(dim.get("records") or []),
+                    "gap_count": len(dim.get("gaps") or []),
+                } for dim in framework_analysis.get("dimensions") or []},
+                "rule_count": framework_analysis.get("rule_count"),
+                "met_rule_count": framework_analysis.get("met_rule_count"),
+                "unmet_rule_count": framework_analysis.get("unmet_rule_count"),
+                "unknown_rule_count": framework_analysis.get("unknown_rule_count"),
+                "composite_score": framework_analysis.get("composite_score"),
+                "gaps": list(framework_analysis.get("gaps") or []),
+                "model_claims_removed": framework_claims_removed,
             }
         diagnostics["retrieval_outcomes"] = retrieval_outcomes
         # Preserve source-specific failures alongside usable evidence and gaps.
