@@ -295,6 +295,27 @@ def test_order_amounts_are_not_fabricated_in_the_rendered_fact():
     assert "新签订单金额" in section
 
 
+def test_positive_margin_and_inventory_clauses_are_not_counter_evidence():
+    from aika.financial_analysis import analyze_financials
+    from aika.growth_analysis import analyze_growth, render_growth_section
+    from aika.industry_analysis import analyze_industry
+
+    text = (BUSINESS_TEXT + ORDER_ONLY
+            + "公司毛利率提升至 35%，库存周转加快，应收账款回收改善。" + FINANCE_TEXT)
+    cards = [_growth_card(text),
+             _growth_card(OFFICIAL_TWO_PERIODS, citation_id="E2",
+                          source_type="industry_report", title="AI服务器行业统计季报")]
+    analysis = analyze_growth(
+        "浪潮信息", cards, industry_analysis=analyze_industry("浪潮信息", cards),
+        financial_analysis=analyze_financials("浪潮信息", cards))
+    assert analysis["counter_evidence"] == []
+    assert analysis["competitive_risks"] == []
+    section = render_growth_section(analysis)
+    assert "反向证据（公司正式披露）" not in section
+    assert ("竞争与反向证据：本次可用证据中未检索到相关披露，"
+            "不能据此认为不存在。") in section
+
+
 def test_rendered_growth_section_is_verifiable_and_publishable():
     from aika.agents.verification import verify_answer_support
     from aika.financial_analysis import analyze_financials

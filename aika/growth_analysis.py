@@ -43,9 +43,13 @@ ORDER_TERMS = re.compile(
     r"供货合同|销售合同|采购合同|批量供货|量产供货|批量交付|订单交付|交付订单")
 COMPETITION_TERMS = re.compile(
     r"竞争|价格战|降价|市场份额|份额|客户集中|集中度|产能过剩|同质化|技术迭代|议价")
+# Bare nouns such as 库存, 应收账款 and 毛利率 are not directional: a formal
+# disclosure like "毛利率提升" is positive and must never be reported as
+# counter-evidence. Only negative phrasings count.
 COUNTER_TERMS = re.compile(
     r"下滑|下降|减少|回落|放缓|萎缩|不及预期|低于预期|承压|亏损|取消|退单|延迟|"
-    r"流失|收窄|削减|减值|库存|应收账款|毛利率")
+    r"流失|收窄|削减|减值|库存(?:积压|高企|上升|增加|过剩)|"
+    r"应收账款(?:上升|增加|恶化)|毛利率(?:下降|下滑|承压|减少|收窄)")
 # Model-authored claims that the deterministic chain cannot support. Each entry
 # is one user-visible prohibition from the spec: uncalibrated probability, target
 # price/trade advice, a cross-dimension score, and order growth rates that were

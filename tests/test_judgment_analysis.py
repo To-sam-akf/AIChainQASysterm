@@ -314,6 +314,37 @@ def _card(text, *, citation_id="E1", source_type="company_annual_report",
                         source_type=source_type, period=period)
 
 
+def test_confidence_basis_reports_coverage_when_no_counter_evidence_exists():
+    from aika.ai_business import analyze_ai_business
+    from aika.financial_analysis import analyze_financials
+    from aika.growth_analysis import analyze_growth
+    from aika.industry_analysis import analyze_industry
+    from aika.judgment_analysis import analyze_judgment
+
+    # The company discloses business, orders and growth but no confirmed AI
+    # product/supply association: the medium confidence comes from coverage, not
+    # from any counter-evidence or breakpoint.
+    business = "公司主营业务为电子元器件分销。" + ORDER_TEXT
+    cards = [_card(business + FINANCE_GROWTH),
+             _card(OFFICIAL_TWO_PERIODS, citation_id="E2", source_type="industry_report",
+                   title="AI服务器行业统计季报")]
+    ai = analyze_ai_business("浪潮信息", cards)
+    financial = analyze_financials("浪潮信息", cards)
+    industry = analyze_industry("浪潮信息", cards)
+    growth = analyze_growth("浪潮信息", cards, industry_analysis=industry,
+                            financial_analysis=financial)
+    judgment = analyze_judgment("浪潮信息", cards, ai_business=ai,
+                                industry_analysis=industry,
+                                financial_analysis=financial, growth_analysis=growth)
+    long_term = judgment["horizons"]["long_term"]
+    assert long_term["direction"] == "bullish"
+    assert long_term["confidence"] == "medium"
+    assert long_term["counter_evidence"] == []
+    basis = long_term["confidence_basis"]
+    assert "存在反向信号或断点" not in basis
+    assert "覆盖不足" in basis
+
+
 def test_rendered_judgment_section_is_verifiable_and_publishable():
     from aika.agents.verification import verify_answer_support
     from aika.ai_business import analyze_ai_business

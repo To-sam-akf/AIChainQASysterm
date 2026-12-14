@@ -310,9 +310,14 @@ def _confidence(direction: str, signals: Mapping[str, Mapping[str, Any]],
     parts: list[str] = []
     if known:
         parts.append("已核验覆盖" + "、".join(SIGNAL_LABELS[key] for key in known))
-    if ai_known:
-        parts.append("AI 业务关联有公司正式披露" if ai_confirmed
-                     else "AI 业务关联仅为概念性提及")
+    if ai_confirmed:
+        parts.append("AI 业务关联有公司正式披露")
+    elif ai_known:
+        parts.append("AI 业务关联仅为概念性提及，覆盖不足")
+    else:
+        parts.append("AI 业务关联缺少公司正式披露，覆盖不足")
+    if len(known) < 3:
+        parts.append("核心方向信号覆盖不完整")
     if opposing:
         parts.append("存在与总体方向相反的已核验信号")
     if counter_count:
@@ -322,7 +327,7 @@ def _confidence(direction: str, signals: Mapping[str, Mapping[str, Any]],
     if level == "high":
         parts.append("证据覆盖完整且未发现反向信号，研究信心为高")
     elif level == "medium":
-        parts.append("证据覆盖基本完整但存在反向信号或断点，研究信心为中")
+        parts.append("证据覆盖基本完整，但存在反向信号、传导断点或覆盖不足，研究信心为中")
     else:
         parts.append("证据覆盖或一致性不足，研究信心为低")
     return level, "；".join(parts) + "。"

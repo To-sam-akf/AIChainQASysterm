@@ -364,7 +364,7 @@ def test_rendered_framework_section_is_verifiable_and_publishable():
                         companies=["浪潮信息"])
     verification = verify_answer_support(section + "\n", plan, cards, cards,
                                          question=QUESTION)
-    assert verification["status"] in {"pass", "warn"}, verification
+    assert verification["status"] == "pass", verification["checks"]
     assert claims_safe(verification, section)
 
 
@@ -380,6 +380,7 @@ def test_analysis_reads_the_frozen_snapshot_after_registry_changes(monkeypatch):
         "浪潮信息", [], framework=frozen)
     assert analysis["framework"]["name"] == "AI 算力产业链成长框架"
     assert analysis["dimensions"][0]["status"] == "met"
+
 
 def test_framework_fields_participate_in_request_id_idempotency(stock_session):
     body = {"question": QUESTION, "research_enabled": True, "request_id": "framework-one",
