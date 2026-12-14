@@ -285,6 +285,50 @@ def test_investment_growth_section_is_visible_and_survives_refresh(page):
     assert not [row for row in requests if row[0] == "POST"]
 
 
+def test_investment_valuation_section_is_visible_and_survives_refresh(page):
+    conversation = payload("completed")
+    section = (
+        "## 估值依据\n\n"
+        "本节只使用分析时点前已公开的证据，按明确标注的示例方法与冻结输入复算估值区间；"
+        "示例不自动用于正式研究。\n\n"
+        "- 示例方法：市盈率区间示例法（示例方法，非正式研究结论，版本 example-pe-range-v1）。\n"
+        "  - 公式：股权价值下界 = 归母净利润 × 15 倍；股权价值上界 = 归母净利润 × 25 倍。\n"
+        "  - 示例假设：市盈率倍数区间 15 倍至 25 倍为固定示例参数，非市场校准值。\n"
+        "- 输入时点：行情 2026年4月10日；财务 2025年度。\n"
+        "- 冻结输入（行情，事实）：2026年4月10日 总市值 500亿元 [E2]（来源：A股市场行情日报）。\n"
+        "- 冻结输入（财务，事实）：2025年度 归属于上市公司股东的净利润 10亿元 [E1]"
+        "（来源：2025年年度报告）。\n"
+        "- 当前市盈率（计算）：行情 2026年4月10日 总市值 500亿元 ÷ 财务 2025年度 "
+        "归母净利润 10亿元 对应 50 倍。\n"
+        "- 区间复算（示例方法，计算）：下界 2025年度 10亿元 × 15 倍 → 150亿元；"
+        "上界 2025年度 10亿元 × 25 倍 → 250亿元；示例区间不构成目标价。[E1]\n"
+        "- 方法边界：示例方法与区间仅用于演示，不自动用于正式研究结论，"
+        "不构成目标价、估值结论、高估或低估判断或交易建议。"
+    )
+    conversation["turns"][0].update(
+        question="估值依据", answer=section, outcome="partial",
+        investment_research={"stock_code": "000977", "company": "浪潮信息",
+            "full_name": "浪潮电子信息产业股份有限公司", "market": "SZ",
+            "as_of": "2026-06-01T12:00:00+08:00",
+            "fundamental_months": {"min": 12, "max": 36},
+            "event_months": {"min": 1, "max": 3}, "template_version": 1})
+    requests = mock_api(page, conversation)
+    answer = page.locator(".answer-text")
+    assert answer.get_by_text("估值依据", exact=True).is_visible()
+    assert answer.get_by_text("市盈率区间示例法", exact=False).first.is_visible()
+    assert answer.get_by_text("输入时点：行情 2026年4月10日；财务 2025年度", exact=False).is_visible()
+    assert answer.get_by_text("冻结输入（行情，事实）：2026年4月10日 总市值 500亿元", exact=False).is_visible()
+    assert answer.get_by_text("冻结输入（财务，事实）：2025年度", exact=False).is_visible()
+    assert answer.get_by_text("区间复算（示例方法，计算）", exact=False).first.is_visible()
+    assert answer.get_by_text("150亿元", exact=False).first.is_visible()
+    assert answer.get_by_text("250亿元", exact=False).first.is_visible()
+    assert answer.get_by_text("不自动用于正式研究", exact=False).first.is_visible()
+    assert answer.get_by_text("不构成目标价", exact=False).first.is_visible()
+    page.reload(wait_until="networkidle")
+    assert page.locator(".answer-text").get_by_text("估值依据", exact=True).is_visible()
+    assert not [row for row in requests if row[0] == "POST"]
+
+
 def test_plan_lazy_artifacts_citation_and_selected_followup(page):
     conversation = payload()
     submitted = []

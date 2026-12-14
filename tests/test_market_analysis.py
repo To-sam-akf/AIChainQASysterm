@@ -137,7 +137,8 @@ def test_declining_range_reports_a_negative_change_without_a_forecast(build_sess
     assert change["absolute"] == "-150.00"
     assert change["percent"] == "-4.55"
     assert "变化 -150.00 点（下降）" in turn["answer"]
-    assert "预测" not in turn["answer"].split("## 大盘环境")[1].replace(
+    market_section = turn["answer"].split("## 大盘环境")[1].split("\n## ")[0]
+    assert "预测" not in market_section.replace(
         "不提供独立大盘方向或点位预测", "").replace("不生成点位预测", "")
 
 

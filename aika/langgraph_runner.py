@@ -807,6 +807,8 @@ class LangGraphAgentRunner:
         financial_claims_removed = 0
         growth_analysis = None
         growth_claims_removed = 0
+        valuation_analysis = None
+        valuation_claims_removed = 0
         retrieval_outcomes = [{"tool": call.tool, **call.args}
                               for call in state.get("all_tool_calls", [])
                               if "retrieval_outcome" in call.args]
@@ -825,6 +827,9 @@ class LangGraphAgentRunner:
                                                     strip_industry_claims)
                 from aika.market_analysis import (analyze_market, append_market_section,
                                                   strip_market_claims)
+                from aika.valuation_analysis import (analyze_valuation,
+                                                     append_valuation_section,
+                                                     strip_valuation_claims)
                 ai_association = analyze_ai_business(
                     str(scope.get("company") or ""), evidence_cards,
                     full_name=str(scope.get("full_name") or ""),
@@ -858,7 +863,18 @@ class LangGraphAgentRunner:
                     industry_analysis=industry_analysis,
                     financial_analysis=financial_analysis)
                 answer, growth_claims_removed = strip_growth_claims(answer, growth_analysis)
+                valuation_analysis = analyze_valuation(
+                    str(scope.get("company") or ""), evidence_cards,
+                    full_name=str(scope.get("full_name") or ""),
+                    stock_code=str(scope.get("stock_code") or ""),
+                    as_of=str(scope.get("as_of") or ""),
+                    financial_analysis=financial_analysis)
+                # Strip model-authored valuation claims before deterministic
+                # sections are appended, so their own boundary notes survive.
+                answer, valuation_claims_removed = strip_valuation_claims(
+                    answer, valuation_analysis)
                 answer = append_growth_section(answer, growth_analysis)
+                answer = append_valuation_section(answer, valuation_analysis)
         reasons = []
         for gap in coverage.gaps:
             citations = [card.citation_id for card in evidence_cards if card.citation_id
@@ -905,6 +921,8 @@ class LangGraphAgentRunner:
                 answer = append_financial_section(answer, financial_analysis)
             if growth_analysis is not None and "## 经营、竞争与成长" not in answer:
                 answer = append_growth_section(answer, growth_analysis)
+            if valuation_analysis is not None and "## 估值依据" not in answer:
+                answer = append_valuation_section(answer, valuation_analysis)
             verification, second_verify_call = answer_tools.verify_answer_support(
                 answer,
                 state["plan"],
@@ -1050,6 +1068,28 @@ class LangGraphAgentRunner:
                     growth_analysis.get("third_party_order_leads") or []),
                 "gaps": list(growth_analysis.get("gaps") or []),
                 "model_claims_removed": growth_claims_removed,
+            }
+        if valuation_analysis is not None:
+            result["valuation_analysis"] = valuation_analysis
+            diagnostics["valuation_analysis"] = {
+                "version": valuation_analysis.get("version"),
+                "method": {
+                    "name": (valuation_analysis.get("method") or {}).get("name"),
+                    "status": (valuation_analysis.get("method") or {}).get("status"),
+                    "formal_use": (valuation_analysis.get("method") or {}).get("formal_use"),
+                },
+                "market_input_status": (valuation_analysis.get("inputs") or {}
+                                        ).get("market", {}).get("status"),
+                "financial_input_status": (valuation_analysis.get("inputs") or {}
+                                           ).get("financial", {}).get("status"),
+                "current_pe": (valuation_analysis.get("current_pe") or {}).get("value"),
+                "range_status": (valuation_analysis.get("range") or {}).get("status"),
+                "range_reason_code": (valuation_analysis.get("range") or {}).get("reason_code"),
+                "lower": (valuation_analysis.get("range") or {}).get("lower", {}).get("display"),
+                "upper": (valuation_analysis.get("range") or {}).get("upper", {}).get("display"),
+                "excluded_count": valuation_analysis.get("excluded_count"),
+                "gaps": list(valuation_analysis.get("gaps") or []),
+                "model_claims_removed": valuation_claims_removed,
             }
         diagnostics["retrieval_outcomes"] = retrieval_outcomes
         # Preserve source-specific failures alongside usable evidence and gaps.

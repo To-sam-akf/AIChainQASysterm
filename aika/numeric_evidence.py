@@ -386,6 +386,63 @@ def period_change(line, observations):
     return outcomes
 
 
+VALUATION_BOUND = re.compile(
+    r'(?P<role>下界|上界)\s*'
+    r'(?P<period>(?:(?:19|20)\d{2})\s*年度?\s*)?'
+    r'(?P<label>[\u4e00-\u9fffA-Za-z]{0,12}?)\s*'
+    r'(?P<value>' + VALUE + r')\s*(?P<unit>亿元|万元|元)\s*'
+    r'[×*]\s*(?P<multiple>\d+(?:\.\d+)?)\s*倍\s*'
+    r'(?:→|->|得|得到)\s*(?P<result>' + VALUE + r')\s*'
+    r'(?P<result_unit>亿元|万元|元)'
+)
+
+
+def valuation_range(line, observations):
+    """Validate a declared example valuation range recomputation.
+
+    The deterministic valuation section writes its example method explicitly and
+    recomputes a lower/upper bound as ``下界 <period> <amount> × <multiple> 倍
+    → <result>``. Only that declared shape is accepted: the amount must be an
+    original disclosed value found in the cited evidence for the same period, the
+    multiple must be a positive example parameter, and the displayed result must
+    equal amount × multiple (rounded to the displayed unit). A bare range
+    assertion without the example-method declaration is never accepted.
+    """
+    outcomes = []
+    if '示例方法' not in line or '复算' not in line:
+        return outcomes
+    for match in VALUATION_BOUND.finditer(line):
+        value_base = Decimal(match['value'].replace(',', '')) * SCALE[match['unit']]
+        multiple = Decimal(match['multiple'].replace(',', ''))
+        if multiple <= 0 or multiple > Decimal('1000'):
+            outcomes.append({'expression': match.group(), 'status': 'unsupported',
+                             'reason': '示例倍数不是合理的正数参数'})
+            continue
+        year = re.search(r'(?:19|20)\d{2}', match['period'] or '')
+        year = year.group(0) if year else ''
+        sources = [q for q in observations
+                   if q.dimension == 'money' and q.base == value_base
+                   and (not year or q.year == year)]
+        if not sources:
+            outcomes.append({'expression': match.group(), 'status': 'pending',
+                             'reason': '区间复算的财务原值未在引用证据中对齐所属期'})
+            continue
+        scale = SCALE[match['result_unit']]
+        expected = (value_base * multiple / scale).quantize(
+            Decimal('0.01'), rounding=ROUND_HALF_UP) * scale
+        result_base = Decimal(match['result'].replace(',', '')) * scale
+        role = match['role']
+        if result_base != expected:
+            outcomes.append({'expression': match.group(), 'status': 'unsupported',
+                             'reason': '区间复算结果与冻结输入乘示例倍数不一致'})
+            continue
+        outcomes.append({'expression': match.group(), 'status': 'supported',
+                         'reason': '冻结输入、示例倍数与区间结果一致',
+                         'result_base': str(result_base), 'unit': match['result_unit'],
+                         'role': role})
+    return outcomes
+
+
 def audit_financial_numbers(answer: str, cards: list[Any], *, company=''):
     observations = []
     for card in cards:
@@ -405,6 +462,7 @@ def audit_financial_numbers(answer: str, cards: list[Any], *, company=''):
                   and not (len(line_years) == 1 and q.year and q.year not in line_years)]
         computed = arithmetic(line, scoped)
         computed.extend(period_change(line, scoped))
+        computed.extend(valuation_range(line, scoped))
         calculations.extend(computed)
         for item in [q for q in answers if q.line == index]:
             candidates = [q for q in available if compatible(item, q)]
