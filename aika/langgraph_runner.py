@@ -805,6 +805,8 @@ class LangGraphAgentRunner:
         industry_claims_removed = 0
         financial_analysis = None
         financial_claims_removed = 0
+        growth_analysis = None
+        growth_claims_removed = 0
         retrieval_outcomes = [{"tool": call.tool, **call.args}
                               for call in state.get("all_tool_calls", [])
                               if "retrieval_outcome" in call.args]
@@ -817,6 +819,8 @@ class LangGraphAgentRunner:
                                               strip_ai_revenue_claims)
                 from aika.financial_analysis import (analyze_financials, append_financial_section,
                                                      strip_financial_claims)
+                from aika.growth_analysis import (analyze_growth, append_growth_section,
+                                                  strip_growth_claims)
                 from aika.industry_analysis import (analyze_industry, append_industry_section,
                                                     strip_industry_claims)
                 from aika.market_analysis import (analyze_market, append_market_section,
@@ -847,6 +851,14 @@ class LangGraphAgentRunner:
                     stock_code=str(scope.get("stock_code") or ""))
                 answer, financial_claims_removed = strip_financial_claims(answer, financial_analysis)
                 answer = append_financial_section(answer, financial_analysis)
+                growth_analysis = analyze_growth(
+                    str(scope.get("company") or ""), evidence_cards,
+                    full_name=str(scope.get("full_name") or ""),
+                    stock_code=str(scope.get("stock_code") or ""),
+                    industry_analysis=industry_analysis,
+                    financial_analysis=financial_analysis)
+                answer, growth_claims_removed = strip_growth_claims(answer, growth_analysis)
+                answer = append_growth_section(answer, growth_analysis)
         reasons = []
         for gap in coverage.gaps:
             citations = [card.citation_id for card in evidence_cards if card.citation_id
@@ -891,6 +903,8 @@ class LangGraphAgentRunner:
                 answer = append_industry_section(answer, industry_analysis)
             if financial_analysis is not None and "## 财务与确定性计算" not in answer:
                 answer = append_financial_section(answer, financial_analysis)
+            if growth_analysis is not None and "## 经营、竞争与成长" not in answer:
+                answer = append_growth_section(answer, growth_analysis)
             verification, second_verify_call = answer_tools.verify_answer_support(
                 answer,
                 state["plan"],
@@ -1017,6 +1031,25 @@ class LangGraphAgentRunner:
                 "composite_score": industry_analysis.get("composite_score"),
                 "gaps": list(industry_analysis.get("gaps") or []),
                 "model_claims_removed": industry_claims_removed,
+            }
+        if growth_analysis is not None:
+            result["growth_analysis"] = growth_analysis
+            diagnostics["growth_analysis"] = {
+                "version": growth_analysis.get("version"),
+                "chain": {str(stage.get("stage")): {
+                    "status": stage.get("status"),
+                    "direction": stage.get("direction"),
+                } for stage in growth_analysis.get("chain") or []},
+                "link_statuses": [{"from": link.get("from"), "to": link.get("to"),
+                                   "status": link.get("status")}
+                                  for link in growth_analysis.get("links") or []],
+                "breakpoint_count": len(growth_analysis.get("breakpoints") or []),
+                "competitive_risk_count": len(growth_analysis.get("competitive_risks") or []),
+                "counter_evidence_count": len(growth_analysis.get("counter_evidence") or []),
+                "third_party_order_lead_count": len(
+                    growth_analysis.get("third_party_order_leads") or []),
+                "gaps": list(growth_analysis.get("gaps") or []),
+                "model_claims_removed": growth_claims_removed,
             }
         diagnostics["retrieval_outcomes"] = retrieval_outcomes
         # Preserve source-specific failures alongside usable evidence and gaps.

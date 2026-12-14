@@ -177,7 +177,8 @@ def test_missing_financial_data_is_reported_as_a_gap(build_session):
     assert all(metric["comparison"]["status"] == "missing" for metric in analysis["metrics"])
     assert "## 财务与确定性计算" in turn["answer"]
     assert "缺少可核验的财务数据" in turn["answer"]
-    assert "增长" not in turn["answer"].split("## 财务与确定性计算")[1]
+    finance_section = turn["answer"].split("## 财务与确定性计算")[1].split("## ")[0]
+    assert "增长" not in finance_section
 
 
 def test_third_party_financial_lead_is_not_used_for_deterministic_calculation(build_session):

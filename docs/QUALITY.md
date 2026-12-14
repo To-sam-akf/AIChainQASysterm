@@ -206,6 +206,14 @@ pytest 分类由 `tests/conftest.py` 的单一映射在收集阶段附加，标�
 
 最终定向：`tests/test_market_analysis.py` 14 passed（批次收尾新增指数点值配对回归后为 15 passed）；直接受影响的既有会话/分析用例 `tests/test_ai_business.py`、`tests/test_financial_analysis.py`、`tests/test_industry_analysis.py`、`tests/test_stock_entry.py`、`tests/test_as_of_investment.py` 连同新文件 82 passed；核验、发布合同、专业问答、研究计划与选证定向 `tests/test_agent_verification.py`、`tests/test_publication_contract.py`、`tests/test_professional_qa.py`、`tests/test_research_plan.py`、`tests/test_research_selection_audit.py` 134 passed；投资研究相关浏览器用例 `-k "investment_"` 5 passed；`git diff --check` 通过。按批次约定未在本步运行全量 `init.sh test`（留待批次统一执行），`web/` 无改动因此未跑前端 lint/build。未验证真实行情供应商时间戳、复权/停牌口径、交易日历、真实模型质量与结构化 `result.market_analysis` 的独立 UI 面板；证据同句同时含行情与预测时，预测句之后的行情取值会被保守跳过，同句较早的行情仍保留。
 
+## 单股竞争与成长分析（2026-12-15）
+
+`tests/test_growth_analysis.py` 纳入默认 check 与 offline 分类，覆盖会话入口（同步 `/messages` 与流式 `/messages/stream`）的“经营、竞争与成长”小节：合成语料显示需求（事实，机构统计出货量两期同口径上升）、订单（事实，公司正式披露新签订单/在手订单/批量交付）、收入（计算，2024 年度 1 亿元 → 2025 年度 12,000 万元，同期方向增长）与利润（计算，5,000 万元 → 8,000 万元），三条联系均为推断且只陈述方向关系（“不构成需求转化为订单的因果证明”“无法确认收入增量全部来自这些订单”“不能仅据此确认利润变化来自收入变化”）；行业需求上升但公司无订单证据时记为断点并显示“缺少公司订单证据、无法确认需求传导至订单”与待验证事项，同时分列公司正式披露的竞争风险与反向证据；行业指标只有单期时需求标“方向未确认”而订单等其他事实保留；收入增长、利润下降时记为反向断点“收入未同步转化为利润”；缺少财务数据时保留小节并报“缺少可复算的收入/利润同期变化”缺口；第三方订单线索单列且不提升为公司事实；没有竞争/反向证据时只报缺口并明确“不能据此认为不存在”；模型自行写出的“建议买入，目标价 50 元 / 上涨概率 70% / 成长评分 85 分 / 订单增长 30%”在追加小节前被移除（`model_claims_removed=4`）而确定性小节保留；订单句中的金额被移除、不把未核验订单金额写入事实；分析时点在行业统计发布前时需求记为缺口、发布后可见；普通研究不追加小节；渲染小节可被 `verify_answer_support` 核验且 `claims_safe` 通过。会话 GET、任务研究快照与 `export?format=md|json` 使用同一正文，`result.growth_analysis` 与紧凑诊断另存。测试使用受控假模型与本地合成语料，不连接真实模型、数据库或外部数据源；共享会话构造器位于 `tests/support/investment.py`。
+
+浏览器侧新增 `test_investment_growth_section_is_visible_and_survives_refresh`，在隔离 Vite 5179 下验证回答区显示四环节与性质标签、推断联系、断点与增长限制、竞争风险与反向证据、方法边界，刷新后仍可见；该用例拦截 API，只验证前端 Markdown 渲染与持久化回答，不替代真实后端浏览器验收。
+
+最终定向：`tests/test_growth_analysis.py` 13 passed；直接受影响的既有会话/分析用例 `tests/test_ai_business.py`、`tests/test_financial_analysis.py`、`tests/test_industry_analysis.py`、`tests/test_market_analysis.py`、`tests/test_stock_entry.py`、`tests/test_as_of_investment.py` 连同新文件 96 passed（其中 `test_missing_financial_data_is_reported_as_a_gap` 的切片改为按小节标题截断，因为财务小节之后新增了合法的小节）；核验、发布合同、专业问答、研究计划与选证定向 `tests/test_agent_verification.py`、`tests/test_publication_contract.py`、`tests/test_professional_qa.py`、`tests/test_research_plan.py`、`tests/test_research_selection_audit.py` 134 passed；`git diff --check` 通过。按批次约定未在本步运行全量 `init.sh test`（留待批次统一执行），`web/` 无改动因此未跑前端 lint/build。未验证真实订单/合同披露句式、真实数据源、真实模型质量、订单金额与合同履约的确定性核验、结构化 `result.growth_analysis` 的独立 UI 面板；需求方向依赖既有行业景气分析，因此行业指标白名单与两期口径的既有局限同样适用。
+
 ## 单股研究批次收尾（2026-12-15）
 
 03～06 之后的批次收尾对固定点 `8f24467..ccdd9bb`（04/05/06 三张单股研究工单）做了 Standards 与 Spec 双轴审查，只修审查发现的问题、未扩功能：

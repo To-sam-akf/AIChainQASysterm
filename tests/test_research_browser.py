@@ -232,6 +232,59 @@ def test_investment_market_section_is_visible_and_survives_refresh(page):
     assert not [row for row in requests if row[0] == "POST"]
 
 
+def test_investment_growth_section_is_visible_and_survives_refresh(page):
+    conversation = payload("completed")
+    section = (
+        "## 经营、竞争与成长\n\n"
+        "本节逐项列出需求、订单、收入和利润的证据，并区分事实、计算与推断；"
+        "推断只说明已核验事实之间的方向关系，不构成因果证明。\n\n"
+        "- 需求（事实）：行业景气指标“AI服务器出货量”上升（同指标、同发布机构、同统计口径）；"
+        "发布机构：国家统计局；统计口径：中国大陆、规模以上。"
+        "期间与可比值：2025年第三季度 1,200万台 [E1]；2025年第四季度 1,500万台 [E1]"
+        "（来源：AI服务器行业统计季报）。\n"
+        "- 订单（事实）：缺少公司正式披露的订单证据。\n"
+        "- 收入（计算）：2024年度 1亿元（10,000万元） → 2025年度 12,000万元，"
+        "同期方向：增长（公式与复算见“财务与确定性计算”小节）。 [E1]（来源：2025年年度报告）\n"
+        "- 利润（计算）：2024年度 5,000万元 → 2025年度 8,000万元，"
+        "同期方向：增长（公式与复算见“财务与确定性计算”小节）。 [E1]（来源：2025年年度报告）\n\n"
+        "联系（推断）：\n"
+        "- 需求 → 订单（推断，断点）：详见下方“断点与增长限制”。\n"
+        "- 订单 → 收入（推断，方向一致）：公司订单证据与收入同期增长同时成立。\n\n"
+        "断点与增长限制：\n"
+        "- 行业需求上升但缺少公司订单证据，无法确认需求传导至订单；"
+        "待验证：新签订单、在手订单、中标或供货合同。\n\n"
+        "竞争与成长依据（事实/计算，不构成优势或方向结论）：\n"
+        "- 收入同期增长；利润同期增长。\n"
+        "- 竞争风险（公司正式披露）：公司面临市场竞争加剧和价格战风险 [E1]（来源：2025年年度报告）。\n"
+        "- 反向证据（公司正式披露）：毛利率存在下降压力 [E1]（来源：2025年年度报告）。\n"
+        "- 方法边界：不生成跨维度评分、未经校准的概率、目标价或交易建议。"
+    )
+    conversation["turns"][0].update(
+        question="竞争与成长", answer=section, outcome="partial",
+        investment_research={"stock_code": "000977", "company": "浪潮信息",
+            "full_name": "浪潮电子信息产业股份有限公司", "market": "SZ",
+            "as_of": "2026-06-01T12:00:00+08:00",
+            "fundamental_months": {"min": 12, "max": 36},
+            "event_months": {"min": 1, "max": 3}, "template_version": 1})
+    requests = mock_api(page, conversation)
+    answer = page.locator(".answer-text")
+    assert answer.get_by_text("经营、竞争与成长", exact=True).is_visible()
+    assert answer.get_by_text("需求（事实）", exact=False).first.is_visible()
+    assert answer.get_by_text("AI服务器出货量", exact=False).first.is_visible()
+    assert answer.get_by_text("订单（事实）：缺少公司正式披露的订单证据", exact=False).is_visible()
+    assert answer.get_by_text("收入（计算）", exact=False).first.is_visible()
+    assert answer.get_by_text("利润（计算）", exact=False).first.is_visible()
+    assert answer.get_by_text("联系（推断）", exact=False).first.is_visible()
+    assert answer.get_by_text("断点与增长限制", exact=False).first.is_visible()
+    assert answer.get_by_text("缺少公司订单证据", exact=False).is_visible()
+    assert answer.get_by_text("竞争风险（公司正式披露）", exact=False).is_visible()
+    assert answer.get_by_text("反向证据（公司正式披露）", exact=False).is_visible()
+    assert answer.get_by_text("不生成跨维度评分", exact=False).is_visible()
+    page.reload(wait_until="networkidle")
+    assert page.locator(".answer-text").get_by_text("经营、竞争与成长", exact=True).is_visible()
+    assert not [row for row in requests if row[0] == "POST"]
+
+
 def test_plan_lazy_artifacts_citation_and_selected_followup(page):
     conversation = payload()
     submitted = []
