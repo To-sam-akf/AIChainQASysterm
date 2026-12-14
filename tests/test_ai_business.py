@@ -4,39 +4,12 @@ from __future__ import annotations
 import json
 
 import pytest
-from fastapi.testclient import TestClient
 
-from aika import api, api_deps, conversation_tasks
 from aika.ai_business import analyze_ai_business, render_ai_business_section
-from aika.conversation_store import ConversationStore
-from aika.qa_engine import QAEngine
 from aika.question_planner import QuestionPlan
 from aika.research_publication import claims_safe
 from aika.agents.verification import verify_answer_support
-from tests.support.as_of import AsOfIndex, CapturingLLM
-
-
-class SummaryLLM(CapturingLLM):
-    """Controlled model that only points at the selected evidence cards.
-
-    The deterministic business section is expected to carry the graded AI
-    association and the formally disclosed share; the model must not invent
-    AI revenue figures on its own.
-    """
-
-    def _answer(self, text):
-        start = text.find("{")
-        if start < 0:
-            return "当前证据不足，无法确认。"
-        try:
-            payload = json.loads(text[start:])
-        except ValueError:
-            return "当前证据不足，无法确认。"
-        citations = [card.get("citation_id") for card in payload.get("evidence_cards") or []
-                     if card.get("citation_id")]
-        if not citations:
-            return "当前证据不足，无法确认。"
-        return f"相关业务与 AI 业务关联证据已核对，详见下列依据 [{citations[0]}]。"
+from tests.support.investment import SummaryLLM, build_stock_session, close_stock_session
 
 
 REVENUE_TEXT = (
@@ -74,22 +47,17 @@ def build_session(tmp_path, monkeypatch):
     created = []
 
     def build(*, documents, question="主营业务与 AI 业务关联", stream=False, model_cls=SummaryLLM,
-              as_of="2026-06-01T12:00:00+08:00"):
-        store = ConversationStore(tmp_path / f"conversations-{len(created)}")
-        cid = store.create()["id"]
+              as_of="2026-06-01T12:00:00+08:00", stock=True):
         model = model_cls(agents=("rag",))
-        engine = QAEngine(data_version="offline-fixture-v1", rag_index=AsOfIndex(documents),
-                          llm_client=model)
-        created.append(engine)
-        monkeypatch.setitem(api.app.dependency_overrides, api.get_conversation_store, lambda: store)
-        monkeypatch.setattr(api_deps, "_cached_qa_engine", lambda: engine)
-        runtime = conversation_tasks.ConversationTaskRuntime()
-        monkeypatch.setattr(conversation_tasks, "runtime", runtime)
-        created.append(runtime)
-        http = TestClient(api.app)
-        base = f"/api/conversations/{cid}"
+        session = build_stock_session(tmp_path, monkeypatch, model=model, documents=documents,
+                                      directory=f"conversations-{len(created)}")
+        created.append(session)
+        http, base, store, cid = session.http, session.base, session.store, session.cid
         endpoint = base + ("/messages/stream" if stream else "/messages")
-        response = http.post(endpoint, json=_stock_request(as_of=as_of, question=question))
+        body = (_stock_request(as_of=as_of, question=question) if stock else
+                {"question": question, "research_enabled": True, "thinking_enabled": False,
+                 "reasoning_effort": ""})
+        response = http.post(endpoint, json=body)
         assert response.status_code == 200, response.text
         if stream:
             assert "event: final" in response.text
@@ -105,22 +73,14 @@ def build_session(tmp_path, monkeypatch):
         return turn, store, cid, http, base
 
     yield build
-    for item in reversed(created):
-        if hasattr(item, "shutdown"):
-            item.shutdown()
-        else:
-            item.close()
-    api.app.dependency_overrides.clear()
+    for session in reversed(created):
+        close_stock_session(session)
 
 
 def _artifacts(store, cid, task_id):
     raw = store.task(cid, task_id)["research"]
     return [(key, store.read_research_artifact(cid, task_id, key, source_status=lambda _: "valid"))
             for key, entry in raw["manifest"].items() if entry["type"] == "evidence"]
-
-
-def _citations(turn):
-    return turn["result"]["ai_business_association"]["citation_ids"]
 
 
 def test_disclosed_ai_revenue_grade_share_and_citations(build_session):
@@ -149,7 +109,7 @@ def test_disclosed_ai_revenue_grade_share_and_citations(build_session):
     artifacts = _artifacts(store, cid, turn["task_id"])
     assert any(data.get("evidence") == REVENUE_TEXT and data.get("published_at") == "2026-04-01"
                for _, data in artifacts)
-    assert set(analysis["citation_ids"]) <= {data.get("citation_id") for _, data in artifacts} | {"E1"}
+    assert analysis["citation_ids"] == ["E1"]
     assert turn["result"]["diagnostics"]["ai_business_association"]["level"] == "disclosed_ai_revenue"
     assert turn["result"]["answer"] == turn["answer"]
     assert turn["answer"] in http.get(base + "/export?format=md").text
@@ -348,6 +308,7 @@ def test_title_year_only_does_not_break_numeric_verification():
     assert verification["checks"]["numeric_support"]["status"] == "pass", verification["checks"]
     assert claims_safe(verification, section)
     assert analysis["disclosed_ai_revenue"]["period"] == "2025"
+    assert "缺少可核验的披露期间" in section
 
 
 def test_source_type_classification_and_fallbacks():
@@ -372,7 +333,7 @@ def test_source_type_classification_and_fallbacks():
          "source_type": "broker_research", "period": "2025"},
     ]
     analysis = analyze_ai_business("浪潮信息", cards)
-    assert analysis["level"] == "verified_product_supply"
+    assert analysis["level"] == "concept_mention"
     assert analysis["basis"] == "third_party"
     assert analysis["company_facts"] == []
     assert analysis["third_party_leads"][0]["kind"] == "product_supply"
@@ -414,7 +375,9 @@ def test_old_evidence_card_dto_without_source_type_is_still_decodable():
     assert type(restored) is EvidenceCard
     assert restored.source_type == ""
     # Old stored evidence dictionary lacking source_type keeps empty projection.
-    assert "source_type" not in card.to_dict() or card.to_dict()["source_type"] == "company_annual_report"
+    assert card.to_dict()["source_type"] == "company_annual_report"
+    empty = EvidenceCard(citation_id="E2", kind="rag", title="公告", source="公告", evidence="原文")
+    assert "source_type" not in empty.to_dict()
 
 
 def test_ai_business_section_respects_analysis_cutoff(build_session):
@@ -451,3 +414,92 @@ def test_empty_evidence_grades_unknown_without_inventing_a_share():
     assert analysis["company_facts"] == []
     assert analysis["third_party_leads"] == []
     assert analysis["gaps"]
+
+
+def test_ordinary_research_does_not_receive_the_stock_section(build_session):
+    turn, _, _, _, _ = build_session(
+        documents=[_doc("annual_000977_2025", REVENUE_TEXT, title="2025年年度报告")],
+        question="浪潮信息主营业务与 AI 业务关联是什么", stock=False)
+    assert turn["status"] == "completed", turn.get("error")
+    assert "## 业务与 AI 业务关联" not in turn["answer"]
+    assert "ai_business_association" not in turn["result"]
+
+
+def test_ratio_without_denominator_is_not_presented_as_formal_share():
+    text = "2025年度AI服务器业务收入12亿元，占比为12%。"
+    from aika.professional_qa import EvidenceCard
+    card = EvidenceCard(citation_id="E1", kind="rag", title="2025年年度报告",
+                        source="2025年年度报告", company="浪潮信息", evidence=text,
+                        source_tier="1", source_type="company_annual_report", period="2025")
+    analysis = analyze_ai_business("浪潮信息", [card])
+    assert analysis["disclosed_ai_share"] is None
+    section = render_ai_business_section(analysis)
+    assert "AI 收入占比" not in section
+    assert "12亿元" in section
+    assert "缺少可核验的 AI 业务分母口径" in section
+
+
+def test_unrelated_ratios_are_not_attributed_to_ai_revenue():
+    from aika.professional_qa import EvidenceCard
+    for text, forbidden in [
+        ("公司2025年度AI服务器业务收入为10亿元，研发投入占营业收入比例为5%。", "5%"),
+        ("公司2025年度AI服务器业务收入为10亿元，占公司总资产的比例为5%。", "5%"),
+    ]:
+        card = EvidenceCard(citation_id="E1", kind="rag", title="2025年年度报告",
+                            source="2025年年度报告", company="浪潮信息", evidence=text,
+                            source_tier="1", source_type="company_annual_report", period="2025")
+        analysis = analyze_ai_business("浪潮信息", [card])
+        assert analysis["disclosed_ai_share"] is None, text
+        section = render_ai_business_section(analysis)
+        assert forbidden not in section and "AI 收入占比" not in section, section
+        assert "10亿元" in section
+
+
+def test_bare_segment_total_is_not_graded_as_concept_mention():
+    from aika.professional_qa import EvidenceCard
+    card = EvidenceCard(citation_id="E1", kind="rag", title="2025年年度报告",
+                        source="2025年年度报告", company="浪潮信息",
+                        evidence="公司2025年度服务器业务分部收入为100亿元。",
+                        source_tier="1", source_type="company_annual_report", period="2025")
+    analysis = analyze_ai_business("浪潮信息", [card])
+    assert analysis["level"] == "unknown"
+    assert analysis["company_facts"] == []
+    assert analysis["disclosed_ai_share"] is None
+    assert analysis["segment_total_notes"]
+    section = render_ai_business_section(analysis)
+    assert "**未知**" in section
+    assert "概念性提及" not in section
+    assert "100亿元" not in section
+
+
+def test_supported_growth_fact_is_kept_when_only_amount_is_formal():
+    from aika.ai_business import strip_ai_revenue_claims
+    analysis = analyze_ai_business("浪潮信息", [{
+        "citation_id": "E1", "kind": "rag", "source": "2025年年度报告",
+        "source_type": "company_annual_report", "evidence": "公司2025年度AI服务器业务收入为12亿元，同比增长20%。",
+        "company": "浪潮信息", "period": "2025"}])
+    assert analysis["disclosed_ai_revenue"]["amount"] == "12亿元"
+    kept, removed = strip_ai_revenue_claims("公司AI服务器业务收入12亿元，同比增长20%。[E1]", analysis)
+    assert removed == 0 and "12亿元" in kept and "20%" in kept
+    kept_bad, removed_bad = strip_ai_revenue_claims("公司AI收入占比50%。[E1]", analysis)
+    assert removed_bad == 1 and "50%" not in kept_bad
+
+
+def test_main_business_text_is_not_attributed_to_a_later_card():
+    from aika.professional_qa import EvidenceCard
+    first = EvidenceCard(citation_id="E1", kind="rag", title="2025年年度报告",
+                         source="2025年年度报告", company="浪潮信息",
+                         evidence="公司主营业务为AI服务器研发生产。",
+                         source_tier="1", source_type="company_annual_report", period="2025")
+    second = EvidenceCard(citation_id="E2", kind="rag", title="2024年年度报告",
+                          source="2024年年度报告", company="浪潮信息",
+                          evidence="公司积极布局人工智能。",
+                          source_tier="1", source_type="company_annual_report", period="2024")
+    analysis = analyze_ai_business("浪潮信息", [first, second])
+    assert analysis["level"] == "verified_product_supply"
+    assert [item["citation_id"] for item in analysis["main_business"]] == ["E1"]
+    second_facts = [item for item in analysis["company_facts"] if item["citation_id"] == "E2"]
+    assert second_facts and second_facts[0]["level"] == "concept_mention"
+    assert second_facts[0]["period"] == "2024"
+    assert "主营业务" not in second_facts[0]["text"]
+    assert "AI服务器" not in second_facts[0]["text"]

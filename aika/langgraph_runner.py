@@ -846,6 +846,8 @@ class LangGraphAgentRunner:
         if verification.get("status") == "fail" and not refused_metric and not coverage_only_failure:
             answer = build_evidence_limited_answer(state["plan"], evidence_cards, verification, coverage, answer=answer)
             reasoning_content = ""
+            if ai_association is not None and "## 业务与 AI 业务关联" not in answer:
+                answer = append_ai_business_section(answer, ai_association)
             verification, second_verify_call = answer_tools.verify_answer_support(
                 answer,
                 state["plan"],

@@ -176,8 +176,8 @@ pytest 分类由 `tests/conftest.py` 的单一映射在收集阶段附加，标�
 
 ## 公司业务与 AI 关联分析（2026-12-14）
 
-`tests/test_ai_business.py` 纳入默认 check 与 offline 分类，覆盖会话消息入口的披露收入、产品供货、概念提及、未知四类样本，正式披露 AI 占比/分母（含 `占营业收入100亿元的12%` 与 `占营业收入的比例为12%，营业收入为100亿元` 等句式）、仅金额披露、无分母占比、分部/产品总额不换算为 AI 收入、第三方收入/供货/概念线索与公司事实分列、模型自行输出 AI 收入/占比时被清理或仅保留正式披露匹配、时点前后证据与回答变化、旧 `EvidenceCard` DTO 缺少 `source_type` 时仍可解码，以及 `claims_safe` 在只有业务证据时不被“收入/占比/风险”缺口措辞翻转。会话入口同步、流式 `/messages/stream`、GET 会话、任务研究快照、`export?format=md|json` 均验证用户可见小节与结构化结果一致。测试使用受控假模型与本地合成语料，不连接真实模型、数据库或外部数据源。
+`tests/test_ai_business.py` 纳入默认 check 与 offline 分类，覆盖会话消息入口的披露收入、产品供货、概念提及、未知四类样本，正式披露 AI 占比/分母（含 `占营业收入100亿元的12%` 与 `占营业收入的比例为12%，营业收入为100亿元` 等句式）、仅金额披露、无分母占比不展示占比、研发投入/总资产等无关占比不归到 AI 收入、分部/产品总额不换算为 AI 收入、第三方收入/供货/概念线索与公司事实分列且不提升公司级“可核实”分级、模型自行输出 AI 收入/占比时被清理或仅保留正式披露匹配（支持的同比增长表述保留）、时点前后证据与回答变化、普通研究不追加小节、旧 `EvidenceCard` DTO 缺少 `source_type` 时仍可解码，以及 `claims_safe` 在只有业务证据时不被“收入/占比/风险”缺口措辞翻转。会话入口同步、流式 `/messages/stream`、GET 会话、任务研究快照、`export?format=md|json` 均验证用户可见小节与结构化结果一致。测试使用受控假模型与本地合成语料，不连接真实模型、数据库或外部数据源；共享会话构造器置于 `tests/support/investment.py`。
 
 浏览器侧新增 `test_investment_ai_business_section_is_visible_and_survives_refresh`，在隔离 Vite 5179 下验证回答区显示分级、正式 AI 收入占比与分母、第三方线索分列和口径边界，刷新后仍可见；该用例拦截 API，只验证前端 Markdown 渲染与持久化回答，不替代真实后端浏览器验收。结构化 `result.ai_business_association` 与诊断摘要只经 API/JSON 暴露，聊天与投研页面的用户可见入口是回答正文。
 
-最终离线 `init.sh test`：1450 passed，51 skipped（2 个既有 websockets 弃用告警，耗时 790.58s）；`tests/test_ai_business.py` 单列 18 passed；受影响定向回归（时点、入口、工作区、核验、发布合同、图谱状态、来源元数据、专业问答、P0 基线等）通过；`git diff --check` 通过；隔离 Vite + Chrome `init.sh e2e` 25 passed。未验证真实年报中 AI 专项收入/占比披露的完整句式覆盖、真实模型生成与质量、真实数据源版本历史、动态知识来源或结构化结果的独立 UI 面板。
+最终离线 `init.sh test`：1456 passed，51 skipped（2 个既有 websockets 弃用告警，耗时 770.36s）；`tests/test_ai_business.py` 单列 24 passed；受影响定向回归（时点、入口、工作区、核验、发布合同、图谱状态、来源元数据、专业问答、P0 基线等）通过；`git diff --check` 通过；隔离 Vite + Chrome `init.sh e2e` 25 passed。未验证真实年报中 AI 专项收入/占比披露的完整句式覆盖、真实模型生成与质量、真实数据源版本历史、动态知识来源、单公司多业务线独立分级、结构化结果的独立 UI 面板；旧代码读取含 `source_type` 的新 DTO 未做双向兼容，回退需使用隔离目录。

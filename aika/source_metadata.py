@@ -67,4 +67,4 @@ def source_metadata(*, report_id="", chunk_id="", company="", source_url=""):
         "period": year if row.get("kind") == "annual" and re.fullmatch(r"\d{4}", year) else "",
         "version": version if re.fullmatch(r"[0-9a-f]{64}", version) else "",
         "fetched_at": row.get("downloaded_at", ""),
-        "source_type": row.get("source_type", ""), "source_tier": row.get("source_tier", "")}
+        "source_type": row.get("source_type", "")}

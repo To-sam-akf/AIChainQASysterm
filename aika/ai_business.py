@@ -72,6 +72,11 @@ SUPPLY_FACT_TERMS = re.compile(
     r"供货|供应|供应给|为客户|客户包括|主要客户|订单|中标|交付|批量|量产|配套|"
     r"应用于|用于|服务于|销售|出货|采购|签订|合同|客户导入|客户验证|送样|验证"
 )
+CONCEPT_TERMS = re.compile(
+    r"布局|战略|概念|概念股|生态|发布|亮相|展会|宣传|品牌|合作|意向|探索|关注|受益|"
+    r"龙头|标的|推荐|覆盖|涉及|涵盖|提供|厂商|供应商|重视|趋势|报道|传闻|消息|"
+    r"AI\+|人工智能\+|智能化|转型"
+)
 RISK_TERMS = re.compile(
     r"风险|不确定|波动|不及预期|反证|替代|压力|集中度|受限|约束|违约|减值"
 )
@@ -127,6 +132,9 @@ DENOMINATOR_VALUE = re.compile(
     r"(?P<denom>营业收入|主营业务收入|营业总收入|销售收入|营收)"
     r"\s*(?:为|达|是|约|：|:)?\s*(?P<value>\d[\d,]*(?:\.\d+)?)\s*(?P<unit>亿元|万元|元)"
 )
+SHARE_CONNECTOR = re.compile(r"^\s*(?:其中|占|占比|比例|比重|分母|基数)")
+REVENUE_DENOMINATOR = re.compile(r"营业(?:总)?收入|主营业务收入|销售收入|营收")
+OTHER_SUBJECT = re.compile(r"研发|投入|总资产|净资产|利润|毛利|费用|订单|产能|客户|员工|市值")
 
 
 def _attr(card: Any, name: str) -> str:
@@ -274,11 +282,14 @@ def _clean_clause(clause: str) -> str:
     return text
 
 
-def _snippet(text: str, pattern: re.Pattern[str], limit: int = 150) -> str:
+def _snippet(text: str, pattern: re.Pattern[str], limit: int = 150,
+             require: re.Pattern[str] | None = None) -> str:
     selected = []
     for sentence in _sentences(text):
         for clause in _clauses(sentence):
-            if pattern.search(clause) and not _clause_negated(clause) and not RISK_TERMS.search(clause) and not EXPOSURE_TERMS.search(clause):
+            if (pattern.search(clause) and (require is None or require.search(clause))
+                    and not _clause_negated(clause) and not RISK_TERMS.search(clause)
+                    and not EXPOSURE_TERMS.search(clause)):
                 cleaned = _clean_clause(clause)
                 if cleaned and cleaned not in selected:
                     selected.append(cleaned)
@@ -298,6 +309,25 @@ def _position_snippet(text: str, limit: int = 140) -> str:
     return result or _snippet(text, CHAIN_POSITION_TERMS, limit=limit)
 
 
+def _concept_snippet(text: str, limit: int = 140) -> str:
+    return _snippet(text, CONCEPT_TERMS, limit=limit, require=AI_TERMS)
+
+
+def _share_window(clauses: list[str], index: int) -> str:
+    parts = [clauses[index]]
+    for clause in clauses[index + 1:]:
+        if SHARE_CONNECTOR.match(clause):
+            parts.append(clause)
+            continue
+        if (re.search(r"(?:营业收入|主营业务收入|营业总收入|销售收入|营收)"
+                      r"\s*(?:为|达|是|约|：|:)?\s*\d", clause)
+                and not OTHER_SUBJECT.search(clause)):
+            parts.append(clause)
+            continue
+        break
+    return "，".join(parts)
+
+
 def _format_ratio(value: str) -> str:
     return re.sub(r"\s+", "", str(value or "").strip())
 
@@ -309,38 +339,38 @@ def _extract_ai_revenue(text: str, card: Any) -> tuple[list[dict[str, Any]], lis
     source = _source_text(card)
     source_class = classify_source(card)
     for sentence in _sentences(text):
-        matches = list(AI_REVENUE_CLAIM.finditer(sentence))
+        clauses = _clauses(sentence)
         accepted_for_sentence = False
-        for match in matches:
-            if _negated_before(sentence, match.start()):
-                continue
-            label = match.group("label").strip()
-            if SEGMENT_WORD.search(label):
-                segment_notes.append({"reason": "披露了分部或产品收入总额，但未明确归属于AI业务，未作为 AI 收入或占比。",
-                    "citation_id": citation, "source": source, "source_class": source_class})
-                continue
-            # The amount and share must be stated in the same sentence as the
-            # AI-attributed revenue label, not borrowed from a nearby segment.
-            tail = sentence[match.end():]
-            amount_match = AMOUNT.search(tail)
-            amount = amount_match.group(0).strip() if amount_match else ""
-            ratio_value, denom_label, denom_value = _extract_share(sentence)
-            if not amount and not ratio_value:
-                continue
-            accepted_for_sentence = True
-            item = {
-                "label": label,
-                "amount": amount,
-                "ratio": ratio_value,
-                "denominator": ({"label": denom_label, "value": denom_value, "period": period}
-                                if denom_label or denom_value or ratio_value else None),
-                "period": period,
-                "citation_id": citation,
-                "source": source,
-                "source_class": source_class,
-                "period_visible": _period_visible(period, card),
-            }
-            disclosures.append(item)
+        for index, clause in enumerate(clauses):
+            for match in AI_REVENUE_CLAIM.finditer(clause):
+                if _negated_before(clause, match.start()):
+                    continue
+                label = match.group("label").strip()
+                if SEGMENT_WORD.search(label):
+                    segment_notes.append({"reason": "披露了分部或产品收入总额，但未明确归属于AI业务，未作为 AI 收入或占比。",
+                        "citation_id": citation, "source": source, "source_class": source_class})
+                    continue
+                # The amount and share belong to the AI-attributed revenue
+                # clause plus immediately following share/denominator clauses.
+                tail = clause[match.end():]
+                amount_match = AMOUNT.search(tail)
+                amount = amount_match.group(0).strip() if amount_match else ""
+                ratio_value, denom_label, denom_value = _extract_share(_share_window(clauses, index))
+                if not amount and not ratio_value:
+                    continue
+                accepted_for_sentence = True
+                disclosures.append({
+                    "label": label,
+                    "amount": amount,
+                    "ratio": ratio_value,
+                    "denominator": ({"label": denom_label, "value": denom_value, "period": period}
+                                    if denom_label or denom_value or ratio_value else None),
+                    "period": period,
+                    "citation_id": citation,
+                    "source": source,
+                    "source_class": source_class,
+                    "period_visible": _period_visible(period, card),
+                })
         if accepted_for_sentence:
             continue
         if AI_TERMS.search(sentence) and REVENUE_WORD.search(sentence) and AMOUNT.search(sentence):
@@ -392,6 +422,8 @@ def _extract_share(sentence: str) -> tuple[str, str, str]:
         denom_label = re.sub(r"(?:方面|情况|中)$", "", denom_label).strip(" 的：:")
         if denom_label in {"", "比", "比重", "比例"}:
             denom_label = ""
+        elif not REVENUE_DENOMINATOR.search(denom_label):
+            return "", "", ""
     if not denom_label:
         for label in ("营业收入", "主营业务收入", "营业总收入", "销售收入", "营收"):
             if label in sentence:
@@ -403,6 +435,8 @@ def _extract_share(sentence: str) -> tuple[str, str, str]:
         denom_value = value_match.group("value").strip() + value_match.group("unit").strip()
         if not denom_label:
             denom_label = value_match.group("denom").strip()
+    if denom_label and not REVENUE_DENOMINATOR.search(denom_label):
+        return "", "", ""
     return _format_ratio(ratio_value), denom_label, denom_value
 
 
@@ -445,16 +479,15 @@ def _revenue_prose(item: Mapping[str, Any], card_period_in_answer: bool) -> str:
         headline = f"{label}收入"
     else:
         headline = f"{label}业务收入"
+    if not amount and not (ratio and denom_label):
+        return ""
     prefix = ""
     if period and card_period_in_answer:
         prefix = (period if period.endswith(("年", "年度")) else period + "年度") + " "
     text = f"{prefix}{headline}{amount}"
-    if ratio:
-        if denom_label:
-            value_part = f"，金额{denom_value}" if denom_value else ""
-            text += f"，AI 收入占比 {ratio}（分母：{denom_label}{value_part}）"
-        else:
-            text += f"，AI 收入占比 {ratio}（未披露分母口径）"
+    if ratio and denom_label:
+        value_part = f"，金额{denom_value}" if denom_value else ""
+        text += f"，AI 收入占比 {ratio}（分母：{denom_label}{value_part}）"
     return text
 
 
@@ -495,13 +528,18 @@ def analyze_ai_business(company: str, cards: Iterable[Any], *, full_name: str = 
         formal = source_class == SOURCE_COMPANY
         if formal:
             business = _snippet(text, MAIN_BUSINESS_TERMS, limit=140)
+            card_business = []
             if business:
-                main_business.append({"text": business, "citation_id": citation,
-                    "source": source, "period": period, "source_class": source_class})
+                item = {"text": business, "citation_id": citation,
+                        "source": source, "period": period, "source_class": source_class}
+                main_business.append(item)
+                card_business.append(item)
             position = _position_snippet(text, limit=140)
             if position:
                 chain_position.append({"text": position, "citation_id": citation,
                     "source": source, "period": period, "source_class": source_class})
+        else:
+            card_business = []
         revenue_disclosures, notes = _extract_ai_revenue(text, card)
         # Revenue share is only accepted from a formal company disclosure.
         accepted_revenue = []
@@ -525,25 +563,29 @@ def analyze_ai_business(company: str, cards: Iterable[Any], *, full_name: str = 
                 })
         disclosures.extend(accepted_revenue)
         segment_notes.extend(notes)
-        for note in notes:
-            if note.get("citation_id") and not note.get("source_class"):
-                note["source_class"] = source_class
         supply_clauses = _ai_supply_clauses(text, formal=formal)
-        business_texts = {item["text"] for item in main_business}
+        business_texts = {item["text"] for item in card_business}
         supply_clauses = [clause for clause in supply_clauses
                           if clause not in business_texts
                           and not any(clause in business for business in business_texts)]
         if not supply_clauses and formal and not accepted_revenue:
-            for item in main_business:
+            for item in card_business:
                 text_item = item["text"]
                 if AI_TERMS.search(text_item) and (PRODUCT_TERMS.search(text_item) or MAIN_BUSINESS_TERMS.search(text_item)):
                     supply_clauses.append(text_item)
                     break
         has_ai = bool(AI_TERMS.search(text))
         card_facts = []
-        if accepted_revenue:
+        effective_revenue = [
+            item for item in accepted_revenue
+            if item.get("amount") or (item.get("ratio") and (item.get("denominator") or {}).get("label"))
+        ]
+        if effective_revenue:
+            prose = _revenue_prose(effective_revenue[0], _period_visible(period, card))
+            if not prose:
+                prose = _revenue_prose(effective_revenue[0], False)
             card_facts.append({"level": "disclosed_ai_revenue",
-                "text": _revenue_prose(accepted_revenue[0], _period_visible(period, card)),
+                "text": prose,
                 "citation_id": citation, "source": source, "period": period,
                 "source_class": SOURCE_COMPANY})
         if supply_clauses:
@@ -558,13 +600,13 @@ def analyze_ai_business(company: str, cards: Iterable[Any], *, full_name: str = 
                     "source": source, "period": period, "source_class": SOURCE_THIRD_PARTY,
                     "reason": "第三方线索提及产品或供货关系，未经公司正式披露确认"})
         elif formal and has_ai and not accepted_revenue:
-            concept = _snippet(text, re.compile(r"AI|人工智能|智算|算力|大模型|生成式|GPU|数据中心|服务器|光模块|液冷|交换机", re.I), limit=140)
+            concept = _concept_snippet(text, limit=140)
             if concept:
                 card_facts.append({"level": "concept_mention", "text": concept,
                     "citation_id": citation, "source": source, "period": period,
                     "source_class": SOURCE_COMPANY})
         if not formal and not supply_clauses and not any(lead.get("citation_id") == citation for lead in leads) and has_ai:
-            concept = _snippet(text, re.compile(r"AI|人工智能|智算|算力|大模型|生成式|GPU|数据中心|服务器|光模块|液冷|交换机|概念|布局|战略|生态", re.I), limit=140)
+            concept = _concept_snippet(text, limit=140)
             if concept:
                 leads.append({"kind": "concept_mention", "level": "concept_mention",
                     "text": concept, "citation_id": citation, "source": source,
@@ -593,10 +635,7 @@ def analyze_ai_business(company: str, cards: Iterable[Any], *, full_name: str = 
     elif "concept_mention" in fact_levels:
         level, basis = "concept_mention", SOURCE_COMPANY
     else:
-        lead_kinds = {lead.get("kind") for lead in deduped_leads}
-        if "product_supply" in lead_kinds:
-            level, basis = "verified_product_supply", SOURCE_THIRD_PARTY
-        elif deduped_leads:
+        if deduped_leads:
             level, basis = "concept_mention", SOURCE_THIRD_PARTY
         else:
             level, basis = "unknown", ""
@@ -650,6 +689,8 @@ def _gaps(level, basis, leads, disclosures, main_business, chain_position, segme
         gaps.append("缺少可核验的 AI 业务金额及占比披露。")
     else:
         for item in disclosures[:2]:
+            if not item.get("period_visible"):
+                gaps.append("缺少可核验的披露期间。")
             if item.get("ratio") and not (item.get("denominator") or {}).get("label"):
                 gaps.append("缺少可核验的 AI 业务分母口径，未作为正式占比列示。")
             elif item.get("amount") and not item.get("ratio"):
@@ -706,6 +747,8 @@ def render_ai_business_section(analysis: Mapping[str, Any] | None) -> str:
     disclosures = list(analysis.get("ai_revenue_disclosures") or [])
     for item in disclosures[:2]:
         text = _revenue_prose(item, bool(item.get("period_visible")))
+        if not text:
+            continue
         citation = str(item.get("citation_id") or "").strip()
         source = str(item.get("source") or "").strip()
         tail = f" [{citation}]" if citation else ""
@@ -777,11 +820,16 @@ def strip_ai_revenue_claims(answer: str, analysis: Mapping[str, Any] | None) -> 
         if not formal:
             return False
         amounts = [re.sub(r"\s+", "", match.group(0)) for match in AMOUNT.finditer(piece)]
-        ratios = [_format_ratio(match.group(0)) for match in RATIO.finditer(piece)]
+        ratios = []
+        for match in RATIO.finditer(piece):
+            prefix = piece[max(0, match.start() - 16):match.start()]
+            if re.search(r"占|占比|比例|比重|分母", prefix):
+                ratios.append(_format_ratio(match.group(0)))
         if not amounts and not ratios:
             return False
-        return (all(value in formal_amounts for value in amounts)
-                and all(value in formal_ratios for value in ratios))
+        if amounts and not any(value in formal_amounts for value in amounts):
+            return False
+        return all(value in formal_ratios for value in ratios)
     kept_lines = []
     for line in value.splitlines():
         pieces = re.split(r"(?<=[。；;！？])", line)

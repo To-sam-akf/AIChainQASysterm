@@ -4,9 +4,7 @@ from __future__ import annotations
 import json
 
 import pytest
-from fastapi.testclient import TestClient
 
-from aika import api, api_deps, conversation_tasks
 from aika.as_of import cutoff_within, item_eligible, publication_eligibility
 from aika.conversation_store import ConversationStore
 from aika.frontend_data import LocalKnowledgeGraph
@@ -15,6 +13,7 @@ from aika.qa_engine import QAEngine
 from aika.research_context import evidence_uid
 from tests.support.as_of import (AsOfIndex, BASE_REPORT, BASE_TEXT, CapturingLLM,
                                 FUTURE_REPORT, FUTURE_TEXT, GRAPH_FUTURE)
+from tests.support.investment import build_stock_session, close_stock_session
 
 
 def stock_request(as_of, question="单股研究"):
@@ -30,26 +29,15 @@ def make_session(tmp_path, monkeypatch):
     created = []
 
     def build(*, documents=None, agents=("rag",), graph=None, missing_first=False):
-        store = ConversationStore(tmp_path / f"conversations-{len(created)}")
-        cid = store.create()["id"]
         model = CapturingLLM(agents=agents, missing_first=missing_first)
-        engine = QAEngine(data_version="offline-fixture-v1", rag_index=AsOfIndex(documents),
-                          llm_client=model, csv_graph=graph)
-        created.append(engine)
-        monkeypatch.setitem(api.app.dependency_overrides, api.get_conversation_store, lambda: store)
-        monkeypatch.setattr(api_deps, "_cached_qa_engine", lambda: engine)
-        runtime = conversation_tasks.ConversationTaskRuntime()
-        monkeypatch.setattr(conversation_tasks, "runtime", runtime)
-        created.append(runtime)
-        return TestClient(api.app), f"/api/conversations/{cid}", store, cid, engine, model
+        session = build_stock_session(tmp_path, monkeypatch, model=model, documents=documents,
+                                      graph=graph, directory=f"conversations-{len(created)}")
+        created.append(session)
+        return session.http, session.base, session.store, session.cid, session.engine, session.model
 
     yield build
-    for item in reversed(created):
-        if hasattr(item, "shutdown"):
-            item.shutdown()
-        else:
-            item.close()
-    api.app.dependency_overrides.clear()
+    for session in reversed(created):
+        close_stock_session(session)
 
 
 def post(http, url, body):
