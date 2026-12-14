@@ -1,11 +1,10 @@
 """Deterministic financial analysis and recomputable period change through the session entry."""
 from __future__ import annotations
 
-import json
-
 import pytest
 
-from tests.support.investment import SummaryLLM, build_stock_session, close_stock_session
+from tests.support.investment import (SummaryLLM, build_stock_session, close_stock_session,
+                                      submit_stock_turn)
 
 
 BUSINESS_TEXT = "公司主营业务为AI服务器及算力基础设施的研发、生产和销售，位于服务器整机环节。"
@@ -23,14 +22,6 @@ def _doc(report_id, text, *, title="2025年年度报告", source_type="company_a
             "period": period, "published_at": published_at, "page": page, "section": section}
 
 
-def _stock_request(as_of="2026-06-01T12:00:00+08:00", question="主营业务与 AI 业务关联"):
-    return {"stock_code": "000977", "question": question, "research_enabled": True,
-            "thinking_enabled": False, "reasoning_effort": "",
-            "investment_research": {"stock_code": "000977", "as_of": as_of,
-                "fundamental_months": {"min": 12, "max": 36},
-                "event_months": {"min": 1, "max": 3}}}
-
-
 @pytest.fixture
 def build_session(tmp_path, monkeypatch):
     created = []
@@ -41,25 +32,9 @@ def build_session(tmp_path, monkeypatch):
         session = build_stock_session(tmp_path, monkeypatch, model=model, documents=documents,
                                       directory=f"conversations-{len(created)}")
         created.append(session)
-        http, base, store, cid = session.http, session.base, session.store, session.cid
-        endpoint = base + ("/messages/stream" if stream else "/messages")
-        body = (_stock_request(as_of=as_of, question=question) if stock else
-                {"question": question, "research_enabled": True, "thinking_enabled": False,
-                 "reasoning_effort": ""})
-        response = http.post(endpoint, json=body)
-        assert response.status_code == 200, response.text
-        if stream:
-            assert "event: final" in response.text
-            final = None
-            for block in response.text.split("\n\n"):
-                if block.startswith("event: final"):
-                    data = "\n".join(line[6:] for line in block.splitlines() if line.startswith("data: "))
-                    final = json.loads(data)
-            assert final is not None
-            turn = final["turn"]
-        else:
-            turn = response.json()["turn"]
-        return turn, store, cid, http, base
+        turn = submit_stock_turn(session, question=question, as_of=as_of, stream=stream,
+                                 research=stock)
+        return turn, session.store, session.cid, session.http, session.base
 
     yield build
     for session in reversed(created):
@@ -313,8 +288,11 @@ def test_render_section_and_verification_are_compatible_with_publication_rules()
 def test_otherwise_unverifiable_cross_period_math_stays_pending():
     """The generic verifier must not accept cross-period arithmetic without the declared formula."""
     from aika.numeric_evidence import arithmetic, quantities
-    from tests.test_numeric_evidence import TABLE
-    assert arithmetic("100万元 - 10万元 = 90万元", quantities(TABLE))[0]["status"] == "pending"
+
+    evidence = ("单位：万元\n| 项目 | 2025 年 | 2024 年 |\n|---|---|---|\n"
+                "| 研发费用 | 100.00 | 10.00 |\n")
+    outcomes = arithmetic("100万元 - 10万元 = 90万元", quantities(evidence))
+    assert outcomes[0]["status"] == "pending"
 
 
 def test_no_financial_section_when_no_company_scope():
