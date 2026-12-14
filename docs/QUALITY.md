@@ -189,3 +189,11 @@ pytest 分类由 `tests/conftest.py` 的单一映射在收集阶段附加，标�
 新增浏览器用例 `test_investment_financial_section_is_visible_and_survives_refresh` 在隔离 Vite 5179 下验证回答区显示财务小节、公式、增长 20%、不可比原因与零分母说明，刷新后仍可见；用例拦截 API，只验证 Markdown 渲染与持久化回答，不替代真实后端浏览器验收。
 
 最终定向：`tests/test_financial_analysis.py` 19 passed；受影响既有定向回归三批 106 + 116 + 206 = 428 passed、0 failed（覆盖数值核验、AI 关联、时点、入口、发布合同、专业问答、运行/恢复、P0 基线、计划与选证等）；`git diff --check` 通过；隔离 Vite + Chrome `init.sh e2e` 26 passed。未验证真实年报财务表与附注句式覆盖、真实数据源、真实模型质量、外币/跨准则口径、上期为负或非年度期间的业务口径，也未验证结构化 `result.financial_analysis` 的独立 UI 面板。
+
+## 单股行业景气分析（2026-12-15）
+
+`tests/test_industry_analysis.py` 纳入默认 check 与 offline 分类，覆盖会话入口（同步 `/messages` 与流式 `/messages/stream`）的“行业景气”小节：据国家统计局两期同口径出货量显示细分行业、指标适用理由、发布机构、统计口径、期间与可比值及“方向：上升”，并断言无跨指标景气总分；单期数据保留事实但只给趋势缺口、不输出方向；统计口径变化（中国大陆 → 全球）保留两期事实并说明“统计口径不同、未给出方向”；同一指标不同单位或不同发布机构不比较；同一期间不同数值记为冲突且不给方向；缺少发布机构的数据只保留事实、记为缺口且不提升为可核验指标；券商等非白名单发布机构只列为第三方线索；没有任何行业指标证据时只显示细分行业与缺口，不伪造指数或景气数字；模型自行写出的“行业景气总分 85 分 / 综合景气指数 120 点”在追加小节前被移除（`model_claims_removed=2`）而确定性小节保留；分析时点 2026-04-10 不显示 2026-04-11 发布的行业数据，2026-04-12 可见；普通研究不追加小节；未收录细分行业的公司只报缺口；渲染小节可被 `verify_answer_support` 核验且 `claims_safe` 通过。会话 GET、任务研究快照与 `export?format=md|json` 使用同一正文，`result.industry_analysis` 与紧凑诊断另存。测试使用受控假模型与本地合成语料，不连接真实模型、数据库或外部数据源；共享会话提交辅助位于 `tests/support/investment.py`。
+
+浏览器侧新增 `test_investment_industry_section_is_visible_and_survives_refresh`，在隔离 Vite 5179 下验证回答区显示细分行业、指标、发布机构、统计口径、两期取值、方向、单期趋势缺口与“不生成跨指标景气总分”，刷新后仍可见；该用例拦截 API，只验证前端 Markdown 渲染与持久化回答，不替代真实后端浏览器验收。
+
+最终定向：`tests/test_industry_analysis.py` 15 passed；直接受影响的既有会话/分析用例 `tests/test_ai_business.py`、`tests/test_financial_analysis.py`、`tests/test_stock_entry.py`、`tests/test_as_of_investment.py` 53 passed；核验、研究计划/选证、发布合同与专业问答定向 `test_agent_verification.py`、`test_research_runtime.py`、`test_research_plan.py`、`test_publication_contract.py`、`test_professional_qa.py`、`test_research_selection_audit.py` 160 passed；隔离 Vite + Chrome 运行 `-k "investment_"` 4 passed。按批次约定未在本步运行全量 `init.sh test`（留待批次统一执行），`web/` 无改动因此未跑前端 lint/build。未验证真实统计机构版本、真实研报与年报中的指标句式覆盖、真实模型质量、百分比/环比换算口径、跨指标景气判断；问句中出现“指标”会触发既有通用指标覆盖格（`metric-*`）在计划层无法收口，本轮未改该既有计划与发布规则，验收问句使用“行业景气与变化”；结构化 `result.industry_analysis` 暂无独立 UI 面板。

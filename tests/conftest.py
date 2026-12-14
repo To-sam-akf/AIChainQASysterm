@@ -20,6 +20,7 @@ TEST_CATEGORIES: dict[str, str | tuple[str, ...]] = {
     "test_as_of_investment.py": "offline",
     "test_ai_business.py": "offline",
     "test_financial_analysis.py": "offline",
+    "test_industry_analysis.py": "offline",
     "test_ordinary_chat.py": "offline",
     # Browser suites are explicitly opt-in and need a running Vite server.
     "test_research_browser.py": "browser",

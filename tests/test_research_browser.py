@@ -154,6 +154,43 @@ def test_investment_financial_section_is_visible_and_survives_refresh(page):
     assert not [row for row in requests if row[0] == "POST"]
 
 
+def test_investment_industry_section_is_visible_and_survives_refresh(page):
+    conversation = payload("completed")
+    section = (
+        "## 行业景气\n\n"
+        "- 细分行业：AI服务器（来自公司目录的产业链环节，仅用于筛选适用指标，不代表景气判断）。\n"
+        "- 指标：AI服务器出货量\n"
+        "  - 适用理由：指标主题“AI服务器”与公司所处细分行业“AI服务器”一致。\n"
+        "  - 发布机构：国家统计局（机构统计）。\n"
+        "  - 统计口径：中国大陆、规模以上。\n"
+        "  - 期间与可比值：2025年第三季度 1,200万台 [E1]；2025年第四季度 1,500万台 [E1]"
+        "（来源：AI服务器行业统计季报）。\n"
+        "  - 方向：上升（同指标、同发布机构、同统计口径）。\n"
+        "- 资料缺口：部分指标只有单期取值，单期数据不能推出趋势。\n"
+        "- 方法边界：不生成跨指标景气总分。"
+    )
+    conversation["turns"][0].update(
+        question="行业景气与变化", answer=section, outcome="partial",
+        investment_research={"stock_code": "000977", "company": "浪潮信息",
+            "full_name": "浪潮电子信息产业股份有限公司", "market": "SZ",
+            "as_of": "2026-06-01T12:00:00+08:00",
+            "fundamental_months": {"min": 12, "max": 36},
+            "event_months": {"min": 1, "max": 3}, "template_version": 1})
+    requests = mock_api(page, conversation)
+    answer = page.locator(".answer-text")
+    assert answer.get_by_text("行业景气", exact=True).is_visible()
+    assert answer.get_by_text("AI服务器出货量", exact=False).first.is_visible()
+    assert answer.get_by_text("发布机构：国家统计局", exact=False).is_visible()
+    assert answer.get_by_text("统计口径：中国大陆、规模以上", exact=False).is_visible()
+    assert answer.get_by_text("1,200万台", exact=False).first.is_visible()
+    assert answer.get_by_text("方向：上升", exact=False).is_visible()
+    assert answer.get_by_text("单期数据不能推出趋势", exact=False).is_visible()
+    assert answer.get_by_text("不生成跨指标景气总分", exact=False).is_visible()
+    page.reload(wait_until="networkidle")
+    assert page.locator(".answer-text").get_by_text("行业景气", exact=True).is_visible()
+    assert not [row for row in requests if row[0] == "POST"]
+
+
 def test_plan_lazy_artifacts_citation_and_selected_followup(page):
     conversation = payload()
     submitted = []

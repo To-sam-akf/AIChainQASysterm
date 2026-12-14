@@ -47,6 +47,10 @@
 
 同一 `verify_answer` 阶段，`aika/financial_analysis.py` 从最终选定的时点合格证据卡中用确定性规则提取营业收入、归属于上市公司股东的净利润和经营活动产生的现金流量净额等正式披露原值，并保留所属期、币种、单位、合并范围、引用与来源；第三方的财务数值只列为线索，不参与计算。两期值仅在币种、期间长度和合并范围可比且上期不为零时输出增速，公式写成“（本期 − 上期）÷ 上期 = 增速”，原值行与公式续行分列；不同币种、不同期间、不同合并范围、分母为零或所属期无法确认时只说明原因，不输出增速；首期确定性计算只覆盖人民币且上期须为正数。`numeric_evidence.period_change` 只接受该显式公式形状，并要求两个原值能在被引用的证据中按同一公司、明确且有序的会计期间对齐，才把跨期计算结果标记为已核验；通用 `arithmetic` 的跨期限制不变，来源自由的算式仍不能被自证。模型自行写出的财务增速若无法复算会在追加小节前移除；结构化结果另存 `result.financial_analysis` 与紧凑诊断摘要。主验收见 `tests/test_financial_analysis.py`，浏览器渲染见 `tests/test_research_browser.py`；未验证真实年报财务表句式覆盖、真实数据源和真实模型质量。
 
+## 单股行业景气分析（2026-12-15）
+
+同一 `verify_answer` 阶段，`aika/industry_analysis.py` 在业务小节之后、财务小节之前追加确定性的“行业景气”小节，并在 `result.industry_analysis` 与紧凑诊断中保存结构化结果，因此回答、SSE `final`、GET、任务研究快照与 Markdown/JSON 导出共用同一正文。细分行业取公司目录的 `chain_segment`（`aika/domain_lexicon.company_segment`），按 `/`、`、` 拆分后与机构统计原文中的指标主体匹配，作为“适用理由”的确定性依据；指标词表覆盖出货量/交付量、产量、销量、产值、市场规模、资本开支、订单、均价、产能利用率、景气指数、PMI、渗透率和进出口额，且按指标限定可接受单位（数量、金额、百分比或指数点），因此“出货量同比增长 20%”不会被误读为出货量取值。发布机构、统计口径（地域范围与规模以上等定义）从原文与机构白名单中提取；只有白名单机构形成可核验指标，其他发布机构单列为第三方线索，缺少发布机构或统计期间的数据只保留事实并记为缺口。两期观察值只有在同一指标、同一发布机构、同一统计口径、同一单位且期间口径一致时才输出“上升/下降/持平”方向，不换算百分比；单期、口径变化、发布机构或单位/币种不同、同期数值冲突时保留可用事实并说明趋势缺口。不生成跨指标景气总分（`composite_score` 恒为 `None`），模型自行写出的景气分数或指数若无法对应已核验观察值，会在追加小节前移除；既有研究计划与审计规则闭包未改。主验收见 `tests/test_industry_analysis.py`（会话入口同步/流式、GET、快照与导出、单期、口径变化、缺发布机构、第三方线索、时点前后、普通研究不追加、无证据缺口、模型分数清理），浏览器渲染见 `tests/test_research_browser.py`；未验证真实统计机构版本与真实研报句式覆盖、真实模型质量，问句含“指标”时既有通用指标覆盖格在计划层无法收口，本轮未改。
+
 图谱浏览使用只读统一视图：`dynamic_graph_view.py` 从 PostgreSQL 当前 head 读取已确认、已接受、未撤销且文档未删除的动态关系，按端点+谓词去重后追加到 curated CSV 行之后，并标记 `origin=dynamic`、`source_tier=dynamic`。`GET /api/graph/summary` 返回 `dynamic_view` 的 available/unavailable/disabled 状态与计数；视图查询失败时仍返回 curated 图，不把故障伪装成空图。curated 文件与静态只读 Neo4j 不改写；研究问答仍走 `QA_DYNAMIC_GRAPH_*` 的独立只读接入。
 
 运维侧另有只读脱敏工具：`dynamic_graph_export.py`/`scripts/export_dynamic_graph_audit.py` 导出任务、证据、审核、目录修订和合并等审计元数据，显式排除原文、抽取快照、outbox payload 与模型响应；`scripts/benchmark_dynamic_graph_query.py` 只在显式授权的本机隔离双库测量 1/2 跳查询延迟。两者都不替代 `pg_dump`、Neo4j 备份或生产性能验收。

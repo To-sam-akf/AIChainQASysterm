@@ -799,6 +799,8 @@ class LangGraphAgentRunner:
         limitations = session.progress()["unresolved_gaps"]
         ai_association = None
         ai_claims_removed = 0
+        industry_analysis = None
+        industry_claims_removed = 0
         financial_analysis = None
         financial_claims_removed = 0
         if self.research_runtime is not None:
@@ -808,12 +810,20 @@ class LangGraphAgentRunner:
                                               strip_ai_revenue_claims)
                 from aika.financial_analysis import (analyze_financials, append_financial_section,
                                                      strip_financial_claims)
+                from aika.industry_analysis import (analyze_industry, append_industry_section,
+                                                    strip_industry_claims)
                 ai_association = analyze_ai_business(
                     str(scope.get("company") or ""), evidence_cards,
                     full_name=str(scope.get("full_name") or ""),
                     stock_code=str(scope.get("stock_code") or ""))
                 answer, ai_claims_removed = strip_ai_revenue_claims(answer, ai_association)
                 answer = append_ai_business_section(answer, ai_association)
+                industry_analysis = analyze_industry(
+                    str(scope.get("company") or ""), evidence_cards,
+                    full_name=str(scope.get("full_name") or ""),
+                    stock_code=str(scope.get("stock_code") or ""))
+                answer, industry_claims_removed = strip_industry_claims(answer, industry_analysis)
+                answer = append_industry_section(answer, industry_analysis)
                 financial_analysis = analyze_financials(
                     str(scope.get("company") or ""), evidence_cards,
                     full_name=str(scope.get("full_name") or ""),
@@ -858,6 +868,8 @@ class LangGraphAgentRunner:
             reasoning_content = ""
             if ai_association is not None and "## 业务与 AI 业务关联" not in answer:
                 answer = append_ai_business_section(answer, ai_association)
+            if industry_analysis is not None and "## 行业景气" not in answer:
+                answer = append_industry_section(answer, industry_analysis)
             if financial_analysis is not None and "## 财务与确定性计算" not in answer:
                 answer = append_financial_section(answer, financial_analysis)
             verification, second_verify_call = answer_tools.verify_answer_support(
@@ -951,6 +963,22 @@ class LangGraphAgentRunner:
                 "third_party_lead_count": len(financial_analysis.get("third_party_leads") or []),
                 "gaps": list(financial_analysis.get("gaps") or []),
                 "model_claims_removed": financial_claims_removed,
+            }
+        if industry_analysis is not None:
+            result["industry_analysis"] = industry_analysis
+            diagnostics["industry_analysis"] = {
+                "version": industry_analysis.get("version"),
+                "segment": industry_analysis.get("segment"),
+                "indicator_count": len(industry_analysis.get("indicators") or []),
+                "directions": {str(indicator.get("name")): {
+                    "status": (indicator.get("comparison") or {}).get("status"),
+                    "direction": (indicator.get("comparison") or {}).get("direction"),
+                } for indicator in industry_analysis.get("indicators") or []},
+                "third_party_lead_count": len(industry_analysis.get("third_party_leads") or []),
+                "unattributed_count": len(industry_analysis.get("unattributed") or []),
+                "composite_score": industry_analysis.get("composite_score"),
+                "gaps": list(industry_analysis.get("gaps") or []),
+                "model_claims_removed": industry_claims_removed,
             }
         retrieval_outcomes = [{"tool": call.tool, **call.args} for call in state.get("all_tool_calls", [])
                               if "retrieval_outcome" in call.args]

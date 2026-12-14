@@ -50,6 +50,33 @@ def build_stock_session(tmp_path, monkeypatch, *, model, documents=None, graph=N
                            store=store, cid=cid, engine=engine, model=model, runtime=runtime)
 
 
+def submit_stock_turn(session, *, question, stock_code="000977",
+                      as_of="2026-06-01T12:00:00+08:00", stream=False, research=True):
+    """Submit one message through the public conversation entry and return the turn."""
+    endpoint = session.base + ("/messages/stream" if stream else "/messages")
+    if research:
+        body = {"stock_code": stock_code, "question": question, "research_enabled": True,
+                "thinking_enabled": False, "reasoning_effort": "",
+                "investment_research": {"stock_code": stock_code, "as_of": as_of,
+                    "fundamental_months": {"min": 12, "max": 36},
+                    "event_months": {"min": 1, "max": 3}}}
+    else:
+        body = {"question": question, "research_enabled": True, "thinking_enabled": False,
+                "reasoning_effort": ""}
+    response = session.http.post(endpoint, json=body)
+    assert response.status_code == 200, response.text
+    if not stream:
+        return response.json()["turn"]
+    assert "event: final" in response.text
+    final = None
+    for block in response.text.split("\n\n"):
+        if block.startswith("event: final"):
+            data = "\n".join(line[6:] for line in block.splitlines() if line.startswith("data: "))
+            final = json.loads(data)
+    assert final is not None
+    return final["turn"]
+
+
 def close_stock_session(session):
     session.runtime.shutdown()
     session.engine.close()
