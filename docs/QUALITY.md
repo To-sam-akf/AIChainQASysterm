@@ -173,3 +173,11 @@ pytest 分类由 `tests/conftest.py` 的单一映射在收集阶段附加，标�
 `AIKA_WEB_TEST_URL=http://127.0.0.1:5179` 隔离 Vite 验证新增浏览器用例 `test_investment_stock_scope_is_visible_in_session_entry` 通过，页面显示冻结标的、北京时间时点、双周期、模板及研究答案；该用例拦截 API，不替代真实后端浏览器验收。`npm --prefix web run lint` 与 `npm --prefix web run build` 通过（保留 GraphExplorer 大 chunk 告警）。
 
 最终离线 `init.sh test`：1431 passed，50 skipped（2 个既有 websockets 弃用告警）；`tests/test_as_of_investment.py` 单列通过。过程记录：一次全量运行中 `test_research_runtime.py::test_raw_graph_records_cannot_bypass_scoped_model_context` 因既有 5 秒等待超时失败一次，单独重跑及后续最终全量均通过；另有 `test_rd_evidence.py`、`test_source_metadata.py` 的旧日期截止兼容回归在实现中途暴露并已修正。相关测试首次全量运行中的两次失败均保留在提交前修正记录中，不计为通过。未验证真实数据源历史版本库、真实模型请求边界或模型预训练知识无未来信息。
+
+## 公司业务与 AI 关联分析（2026-12-14）
+
+`tests/test_ai_business.py` 纳入默认 check 与 offline 分类，覆盖会话消息入口的披露收入、产品供货、概念提及、未知四类样本，正式披露 AI 占比/分母（含 `占营业收入100亿元的12%` 与 `占营业收入的比例为12%，营业收入为100亿元` 等句式）、仅金额披露、无分母占比、分部/产品总额不换算为 AI 收入、第三方收入/供货/概念线索与公司事实分列、模型自行输出 AI 收入/占比时被清理或仅保留正式披露匹配、时点前后证据与回答变化、旧 `EvidenceCard` DTO 缺少 `source_type` 时仍可解码，以及 `claims_safe` 在只有业务证据时不被“收入/占比/风险”缺口措辞翻转。会话入口同步、流式 `/messages/stream`、GET 会话、任务研究快照、`export?format=md|json` 均验证用户可见小节与结构化结果一致。测试使用受控假模型与本地合成语料，不连接真实模型、数据库或外部数据源。
+
+浏览器侧新增 `test_investment_ai_business_section_is_visible_and_survives_refresh`，在隔离 Vite 5179 下验证回答区显示分级、正式 AI 收入占比与分母、第三方线索分列和口径边界，刷新后仍可见；该用例拦截 API，只验证前端 Markdown 渲染与持久化回答，不替代真实后端浏览器验收。结构化 `result.ai_business_association` 与诊断摘要只经 API/JSON 暴露，聊天与投研页面的用户可见入口是回答正文。
+
+最终离线 `init.sh test`：1450 passed，51 skipped（2 个既有 websockets 弃用告警，耗时 790.58s）；`tests/test_ai_business.py` 单列 18 passed；受影响定向回归（时点、入口、工作区、核验、发布合同、图谱状态、来源元数据、专业问答、P0 基线等）通过；`git diff --check` 通过；隔离 Vite + Chrome `init.sh e2e` 25 passed。未验证真实年报中 AI 专项收入/占比披露的完整句式覆盖、真实模型生成与质量、真实数据源版本历史、动态知识来源或结构化结果的独立 UI 面板。

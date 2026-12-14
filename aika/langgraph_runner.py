@@ -797,6 +797,19 @@ class LangGraphAgentRunner:
         refused_metric = state["refused_metric"]
         session = state["research_session"]
         limitations = session.progress()["unresolved_gaps"]
+        ai_association = None
+        ai_claims_removed = 0
+        if self.research_runtime is not None:
+            scope = self.research_runtime.investment_scope()
+            if scope:
+                from aika.ai_business import (analyze_ai_business, append_ai_business_section,
+                                              strip_ai_revenue_claims)
+                ai_association = analyze_ai_business(
+                    str(scope.get("company") or ""), evidence_cards,
+                    full_name=str(scope.get("full_name") or ""),
+                    stock_code=str(scope.get("stock_code") or ""))
+                answer, ai_claims_removed = strip_ai_revenue_claims(answer, ai_association)
+                answer = append_ai_business_section(answer, ai_association)
         reasons = []
         for gap in coverage.gaps:
             citations = [card.citation_id for card in evidence_cards if card.citation_id
@@ -898,6 +911,20 @@ class LangGraphAgentRunner:
             history_memory=state.get("history_memory") or {},
         )
         diagnostics = result.setdefault("diagnostics", {})
+        if ai_association is not None:
+            result["ai_business_association"] = ai_association
+            diagnostics["ai_business_association"] = {
+                "level": ai_association.get("level"),
+                "level_label": ai_association.get("level_label"),
+                "basis": ai_association.get("basis"),
+                "basis_label": ai_association.get("basis_label"),
+                "disclosed_ai_revenue": ai_association.get("disclosed_ai_revenue"),
+                "disclosed_ai_share": ai_association.get("disclosed_ai_share"),
+                "company_fact_count": len(ai_association.get("company_facts") or []),
+                "third_party_lead_count": len(ai_association.get("third_party_leads") or []),
+                "gaps": list(ai_association.get("gaps") or []),
+                "model_claims_removed": ai_claims_removed,
+            }
         retrieval_outcomes = [{"tool": call.tool, **call.args} for call in state.get("all_tool_calls", [])
                               if "retrieval_outcome" in call.args]
         diagnostics["retrieval_outcomes"] = retrieval_outcomes

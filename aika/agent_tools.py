@@ -608,6 +608,7 @@ def cards_from_semantic_hits(hits: list[SemanticHit], plan: QuestionPlan) -> lis
                 section=hit.section,
                 company=hit.company,
                 source_tier=hit.source_tier,
+                source_type=hit.source_type or metadata.get("source_type", ""),
                 score=round(base_score + hit.score * 10.0, 4),
                 reason="语义向量召回",
                 topic=hit.topic,

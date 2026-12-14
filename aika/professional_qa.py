@@ -38,6 +38,7 @@ class EvidenceCard:
     relation: str = ""
     target: str = ""
     source_tier: str = ""
+    source_type: str = ""
     score: float = 0.0
     reason: str = ""
     topic: str = ""
@@ -65,6 +66,8 @@ class EvidenceCard:
 
     def to_dict(self) -> dict[str, Any]:
         row = asdict(self)
+        if not self.source_type:
+            row.pop("source_type", None)
         row["candidate_ids"] = list(self.candidate_ids or [])
         row["relation_label"] = RELATION_LABELS.get(self.relation, self.relation)
         return row
@@ -222,6 +225,7 @@ def normalize_graph_records(rows: Iterable[dict[str, str]]) -> list[dict[str, An
                 "evidence": row.get("evidence", ""),
                 "source": row.get("source_title", ""),
                 "source_tier": row.get("source_tier", ""),
+                "source_type": row.get("source_type") or metadata.get("source_type", ""),
                 "page": row.get("page", ""),
                 "section": row.get("section", ""),
                 "report_id": report_id,
@@ -275,6 +279,7 @@ def cards_from_graph_records(records: list[dict[str, Any]], plan: QuestionPlan) 
                 relation=str(record.get("relation", "")),
                 target=str(record.get("target", "")),
                 source_tier=str(record.get("source_tier", "")),
+                source_type=str(record.get("source_type", "")),
                 score=round(score_row(row, plan), 4),
                 reason="图谱结构化关系",
                 graph_source_dependency=record.get("graph_source_dependency"),
@@ -323,6 +328,7 @@ def cards_from_rag_hits(hits: list[RagHit], plan: QuestionPlan) -> list[Evidence
                 section=hit.section,
                 company=hit.company,
                 source_tier=hit.source_tier,
+                source_type=hit.source_type or metadata.get("source_type", ""),
                 score=round(score, 4),
                 reason="本地文档检索",
                 semantic_ref_id=hit.chunk_id,

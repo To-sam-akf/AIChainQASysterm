@@ -93,6 +93,38 @@ def test_investment_stock_scope_is_visible_in_session_entry(page):
     assert page.get_by_text("BASE_FACT", exact=False).first.is_visible()
 
 
+def test_investment_ai_business_section_is_visible_and_survives_refresh(page):
+    conversation = payload("completed")
+    section = (
+        "## 业务与 AI 业务关联\n\n"
+        "- 浪潮信息 AI 业务关联分级：**披露的 AI 收入**（依据公司正式披露）。\n"
+        "- 正式披露的 AI 收入与占比：2025年度 AI服务器业务收入10亿元，AI 收入占比 20%"
+        "（分母：营业收入，金额50亿元） [E1]（来源：2025年年度报告）。\n"
+        "- 第三方线索：概念性提及（不作为公司事实）：公司积极布局人工智能 [E2]（来源：AI 产业链专题研报）。\n"
+        "- 口径边界：披露的分部或产品总额未作为 AI 业务金额或占比 [E1]。"
+    )
+    conversation["turns"][0].update(
+        question="主营业务与 AI 业务关联", answer=section,
+        outcome="partial",
+        investment_research={"stock_code": "000977", "company": "浪潮信息",
+            "full_name": "浪潮电子信息产业股份有限公司", "market": "SZ",
+            "as_of": "2026-06-01T12:00:00+08:00",
+            "fundamental_months": {"min": 12, "max": 36},
+            "event_months": {"min": 1, "max": 3}, "template_version": 1})
+    requests = mock_api(page, conversation)
+    answer = page.locator(".answer-text")
+    assert answer.get_by_text("业务与 AI 业务关联", exact=True).is_visible()
+    assert answer.get_by_text("披露的 AI 收入", exact=False).first.is_visible()
+    assert answer.get_by_text("AI 收入占比 20%", exact=False).is_visible()
+    assert answer.get_by_text("分母：营业收入", exact=False).is_visible()
+    assert answer.get_by_text("第三方线索", exact=False).is_visible()
+    assert answer.get_by_text("不作为公司事实", exact=False).is_visible()
+    assert answer.get_by_text("口径边界", exact=False).is_visible()
+    page.reload(wait_until="networkidle")
+    assert page.locator(".answer-text").get_by_text("业务与 AI 业务关联", exact=True).is_visible()
+    assert not [row for row in requests if row[0] == "POST"]
+
+
 def test_plan_lazy_artifacts_citation_and_selected_followup(page):
     conversation = payload()
     submitted = []

@@ -39,6 +39,10 @@
 
 发布前 `TaskResearchRuntime.publish` 重读清单中的当前证据与非覆盖摘要来源，确认其时点合格；`research_publication` 对最终引用卡片复核同一条件，发现不合格材料则阻止发布并保留已核验缺口。模型请求、结果诊断与排除原因可经普通会话消息和 SSE 入口读取；离线受控模型/索引测试见 `tests/test_as_of_investment.py`，未涵盖真实数据源版本历史或模型预训练知识边界。
 
+## 单股研究业务与 AI 关联分析（2026-12-14）
+
+对带冻结 `investment_research` 的任务，`aika/ai_business.py` 在 `verify_answer` 阶段从最终选定时点合格证据卡确定性生成“业务与 AI 业务关联”小节，追加到模型回答之后再执行覆盖、核验、`before_finalize` 和发布；因此对话回答、最终报告对象、`result.answer`、SSE `final` 与导出共用同一正文，结构化结果另存 `result.ai_business_association` 与紧凑诊断摘要（用户可见内容以回答小节为主，结构化字段主要供 API/JSON 复核）。分级为披露的 AI 收入、可核实的产品或供货、概念性提及、未知；仅公司正式披露可产生 AI 收入及占比，占比要求同时提取披露的分母口径，分部或产品收入总额永不换算为 AI 收入；研报、新闻和宣传线索单列为第三方线索，与公司事实分列；模型自行写出的 AI 收入/占比数字若不属于正式披露的金额与占比，会在追加小节前移除。来源分类优先使用 `EvidenceCard.source_type`（由 RAG、语义检索、图谱来源登记传播，缺省时回退报告 ID、标题与来源层级）；旧图检查点缺少该可选字段时按默认空值解码，`research_plan` 与审计规则闭包未改。主验收见 `tests/test_ai_business.py`（四类样本、占比与分母、分部总额排除、第三方分列、模型误写清理、时点前后与导出），浏览器渲染见 `tests/test_research_browser.py`；未验证真实年报句式覆盖、真实模型行为和真实数据源。
+
 图谱浏览使用只读统一视图：`dynamic_graph_view.py` 从 PostgreSQL 当前 head 读取已确认、已接受、未撤销且文档未删除的动态关系，按端点+谓词去重后追加到 curated CSV 行之后，并标记 `origin=dynamic`、`source_tier=dynamic`。`GET /api/graph/summary` 返回 `dynamic_view` 的 available/unavailable/disabled 状态与计数；视图查询失败时仍返回 curated 图，不把故障伪装成空图。curated 文件与静态只读 Neo4j 不改写；研究问答仍走 `QA_DYNAMIC_GRAPH_*` 的独立只读接入。
 
 运维侧另有只读脱敏工具：`dynamic_graph_export.py`/`scripts/export_dynamic_graph_audit.py` 导出任务、证据、审核、目录修订和合并等审计元数据，显式排除原文、抽取快照、outbox payload 与模型响应；`scripts/benchmark_dynamic_graph_query.py` 只在显式授权的本机隔离双库测量 1/2 跳查询延迟。两者都不替代 `pg_dump`、Neo4j 备份或生产性能验收。

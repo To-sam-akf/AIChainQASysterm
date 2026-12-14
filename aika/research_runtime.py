@@ -297,6 +297,12 @@ class TaskResearchRuntime(ResearchExecution):
     def state(self):
         return ResearchState.model_validate(self.store.task(self.cid, self.tid)["research"])
 
+    def investment_scope(self):
+        """Frozen single-stock scope for this task, or None for ordinary research."""
+        turn = self.store.task(self.cid, self.tid)
+        value = turn.get("investment_research")
+        return dict(value) if isinstance(value, dict) else None
+
     def commit(self, updates=None, events=None):
         if self.fatal_error is not None:
             raise self.fatal_error

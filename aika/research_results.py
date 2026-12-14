@@ -148,9 +148,17 @@ def decode_result(value):
             if cls is None or type(value["fields"]) is not dict:
                 raise ValueError("Unknown query result DTO")
             names = set(cls.model_fields) if issubclass(cls, BaseModel) else {field.name for field in fields(cls)}
-            if set(value["fields"]) != names:
+            fields_payload = value["fields"]
+            missing = names - set(fields_payload)
+            extra = set(fields_payload) - names
+            # EvidenceCard.source_type was added after schema v3/codec v1.
+            # Existing checkpoints predate the optional field; decode them with
+            # the dataclass default while still rejecting unknown fields.
+            if extra or (missing and not (cls.__name__ == "EvidenceCard" and missing == {"source_type"})):
                 raise ValueError("Missing or unexpected DTO fields")
-            decoded = {key: decode_result(item) for key, item in value["fields"].items()}
+            if missing:
+                fields_payload = {**fields_payload, "source_type": ""}
+            decoded = {key: decode_result(item) for key, item in fields_payload.items()}
             for name, item in decoded.items():
                 validate_type(item, _hints(cls)[name], f"{cls.__name__}.{name}")
             _validate_counts(decoded)
