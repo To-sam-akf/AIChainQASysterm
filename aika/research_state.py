@@ -410,9 +410,11 @@ class ResumeRequest(StrictModel):
 
 
 def _date(value):
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
-        raise ValueError("Date must be YYYY-MM-DD or null (unknown)")
-    date.fromisoformat(value)
+    from aika.as_of import validate_cutoff
+    try:
+        validate_cutoff(value)
+    except ValueError as exc:
+        raise ValueError("Date must be YYYY-MM-DD or a timezone-aware cutoff") from exc
 
 
 class ResearchState(StrictModel):
@@ -835,7 +837,7 @@ def inspect_research(turn: dict, *, conversation_id: str | None = None,
     try:
         state = ResearchState.model_validate(raw)
         if (state.task_id != turn.get("task_id") or state.status != turn.get("status")
-                or state.original_question != turn.get("question")
+                or state.original_question != (turn.get("research_question") or turn.get("question"))
                 or conversation_id is not None and state.conversation_id != conversation_id):
             raise ValueError("Turn identity mismatch")
     except (ValidationError, ValueError, TypeError):

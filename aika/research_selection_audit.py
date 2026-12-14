@@ -16,6 +16,7 @@ from typing import Annotated, Literal
 from pydantic import Field, field_validator, model_validator
 
 from aika.research_plan import digest, plain, requested_cells, supports_cell
+from aika.as_of import parse_cutoff, validate_cutoff
 from aika.research_state import Count, Digest, Identifier, PlanItemId, StrictModel, Text
 
 ReasonCode = Literal[
@@ -32,7 +33,7 @@ SCALAR_FIELDS = frozenset(SUPPORT_FIELDS[:7])
 RULE_MODULES = ("research_plan.py", "comparison_evidence.py", "rd_evidence.py",
                 "metric_evidence.py", "numeric_evidence.py", "question_planner.py",
                 "domain_lexicon.py", "data_config.py", "extraction_schema.py",
-                "research_selection_audit.py")
+                "research_selection_audit.py", "as_of.py")
 
 
 def _unique(items, label):
@@ -41,8 +42,10 @@ def _unique(items, label):
 
 
 def _iso(value):
-    if value is not None and date.fromisoformat(value).isoformat() != value:
-        raise ValueError("Expected canonical ISO date")
+    try:
+        validate_cutoff(value)
+    except ValueError as exc:
+        raise ValueError("Expected canonical ISO date or timezone-aware cutoff") from exc
 
 
 class RuleModule(StrictModel):
@@ -129,7 +132,12 @@ def freeze_requirements(question_plan, task_plan, research_plan, *, cutoff=None)
     from aika.research_plan import requested_cutoff
     inferred = requested_cutoff(question_plan.question)
     if inferred is not None and cutoff is not None and cutoff != inferred:
-        raise ValueError("Cutoff contradicts the question")
+        try:
+            precise = parse_cutoff(cutoff).precise
+        except (ValueError, TypeError):
+            precise = False
+        if not (precise and cutoff.startswith(inferred) and cutoff[len(inferred):len(inferred) + 1] == "T"):
+            raise ValueError("Cutoff contradicts the question")
     cutoff = inferred if cutoff is None else cutoff
     expected = {c.key: c for c in requested_cells(question_plan, task_plan)}
     actual = [(item.id, cell) for item in research_plan.items for cell in item.coverage_cells]

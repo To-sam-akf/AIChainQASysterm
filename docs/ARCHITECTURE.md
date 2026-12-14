@@ -31,6 +31,14 @@
 
 抽取结果默认自动接受（`KNOWLEDGE_GRAPH_AUTO_ACCEPT=true`）：`persist_candidates` 在同一实体锁事务内由 `policy:auto-accept-v1` 接受通过版本原文、页码和区间哈希校验的候选，避免跨文档并发产生重复待审实体，仍写 `knowledge_graph_reviews` 审计并保留界面撤销/拒绝。可用 `KNOWLEDGE_GRAPH_AUTO_ACCEPT_PREDICATES` 限定自动接受谓词，其余候选保持待审；设 `KNOWLEDGE_GRAPH_AUTO_ACCEPT=false` 恢复全人工审核。该策略只改变接受方式，不改变证据、来源撤销或版本切换规则。
 
+## 单股研究分析时点与证据过滤（2026-12-14）
+
+`stock_entry` 在现有会话消息入口冻结标的目录身份、`as_of`、双周期和模板版本后进入默认研究任务；分析时点写入 `ResearchState.cutoff_date`（可为带时区的精确时间戳，旧问题的日期截止仍兼容）。`as_of.py` 统一解析截止时间与来源公开时间：只有公开时间已被证明不晚于截止时刻的材料才进入模型上下文；仅日期且与精确截止同日无法判断先后、只有年/月且覆盖截止日、缺少公开时间或明确晚于截止的材料均被排除，排除的定位元数据（无原文）写入 `research_as_of.excluded` 和任务检查点元数据。日期截止沿用原先按日包含语义。
+
+检索层在图谱、RAG、语义、投研证据、GraphRAG 与补检结果进入 `AgentResult`/查询成果/角色引用前执行同一过滤；`CentralizedCoordinator` 与 LangGraph 节点在请求装配前再次核对。证据卡保留所属期、公开时间、来源版本、报告/分块与页码/章节/链接定位；来源版本与原文身份进入 UID，后续更正作为新对象保存，不覆盖历史证据。同会话旧报告读取与显式成果导入按旧任务冻结时点和来源证据双重过滤；只有已证明不晚于当前时点的旧成果才可读取/导入，后续研究仍按原证据重新核验。
+
+发布前 `TaskResearchRuntime.publish` 重读清单中的当前证据与非覆盖摘要来源，确认其时点合格；`research_publication` 对最终引用卡片复核同一条件，发现不合格材料则阻止发布并保留已核验缺口。模型请求、结果诊断与排除原因可经普通会话消息和 SSE 入口读取；离线受控模型/索引测试见 `tests/test_as_of_investment.py`，未涵盖真实数据源版本历史或模型预训练知识边界。
+
 图谱浏览使用只读统一视图：`dynamic_graph_view.py` 从 PostgreSQL 当前 head 读取已确认、已接受、未撤销且文档未删除的动态关系，按端点+谓词去重后追加到 curated CSV 行之后，并标记 `origin=dynamic`、`source_tier=dynamic`。`GET /api/graph/summary` 返回 `dynamic_view` 的 available/unavailable/disabled 状态与计数；视图查询失败时仍返回 curated 图，不把故障伪装成空图。curated 文件与静态只读 Neo4j 不改写；研究问答仍走 `QA_DYNAMIC_GRAPH_*` 的独立只读接入。
 
 运维侧另有只读脱敏工具：`dynamic_graph_export.py`/`scripts/export_dynamic_graph_audit.py` 导出任务、证据、审核、目录修订和合并等审计元数据，显式排除原文、抽取快照、outbox payload 与模型响应；`scripts/benchmark_dynamic_graph_query.py` 只在显式授权的本机隔离双库测量 1/2 跳查询延迟。两者都不替代 `pg_dump`、Neo4j 备份或生产性能验收。

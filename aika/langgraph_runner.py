@@ -467,12 +467,21 @@ class LangGraphAgentRunner:
         return {"wave_results": results}
 
     def _graphrag_join_node(self, state: LangGraphAgentState) -> dict[str, Any]:
+        session = state["research_session"]
         retrieval_state, entries, calls, errors = state["coordinator"].join_results(
             state.get("retrieval_state") or AgentRetrievalState(generated=state.get("generated")),
             list(state.get("wave_results") or []),
             plan=state["plan"],
             existing_entries=list(state.get("candidate_entries") or []),
+            cutoff=getattr(session, "cutoff", None),
         )
+        from aika.as_of import filter_entries
+        entries, excluded_entries = filter_entries(entries, getattr(session, "cutoff", None), stage="query_wave")
+        if excluded_entries:
+            if self.research_runtime:
+                self.research_runtime.record_as_of_exclusions(excluded_entries)
+            else:
+                session.as_of_exclusions = [*getattr(session, "as_of_exclusions", []), *excluded_entries]
         state["errors"].extend(errors)
         if self.research_runtime:
             entries = self.research_runtime.canonical_entries(entries)
@@ -505,7 +514,21 @@ class LangGraphAgentRunner:
             list(state.get("candidate_entries") or []),
             plan=state["plan"],
         )
-        candidates = [candidate for candidate in candidates if session.candidate_in_scope(candidate.card)]
+        in_scope, out_of_scope = [], []
+        for candidate in candidates:
+            if session.candidate_in_scope(candidate.card):
+                in_scope.append(candidate)
+            else:
+                from aika.as_of import exclusion
+                allowed, reason = session.candidate_cutoff_reason(candidate.card)
+                out_of_scope.append(exclusion(candidate.card, reason, stage="review",
+                                              agent=candidate.retrieval_agent))
+        candidates = in_scope
+        if out_of_scope:
+            if self.research_runtime:
+                self.research_runtime.record_as_of_exclusions(out_of_scope)
+            else:
+                session.as_of_exclusions = [*getattr(session, "as_of_exclusions", []), *out_of_scope]
         if self.research_runtime:
             if state["plan"].companies:
                 candidates = [candidate for candidate in candidates if not candidate.card.company
@@ -907,6 +930,14 @@ class LangGraphAgentRunner:
             diagnostics["selection_audit_metrics"] = list(self.research_runtime.audits.metrics)
             diagnostics["citation_registry"] = self.research_runtime.state().citation_registry
         diagnostics["research_progress"] = session.progress()
+        from aika.as_of import unique_exclusions
+        exclusions = []
+        if self.research_runtime:
+            exclusions.extend(getattr(self.research_runtime, "as_of_exclusions", []) or [])
+        exclusions.extend(getattr(session, "as_of_exclusions", []) or [])
+        exclusions.extend(state["coordinator"].diagnostics().get("as_of_exclusions", []))
+        diagnostics["research_as_of"] = {"cutoff": getattr(session, "cutoff", None),
+            "excluded": unique_exclusions(exclusions)}
         diagnostics["answer_generation"] = state.get("generation_diagnostics") or []
         diagnostics["agent_runner"] = "langgraph"
         diagnostics["langgraph_enabled"] = True

@@ -319,6 +319,13 @@ def validate_publication_contract(final, state, *, read):
         data = read(context["bindings"]["candidates"][cid])
         cards.append(EvidenceCard(**{**{k: v for k, v in data.items() if k in EvidenceCard.__dataclass_fields__},
                                     "citation_id": registry[by_id[cid]["evidence_uid"]]}))
+    if state.cutoff_date is not None:
+        from aika.as_of import item_eligible, parse_cutoff
+        allow_unknown = not parse_cutoff(state.cutoff_date).precise
+        for card in cards:
+            allowed, reason = item_eligible(card, state.cutoff_date, allow_unknown=allow_unknown)
+            if not allowed:
+                raise ValueError("Publication cites evidence outside the analysis cutoff: " + reason)
     if answer_cell_coverage(final["answer"], coverage_cells, plan, cards, state.cutoff_date) != contract["answer_coverage"]:
         raise ValueError("Publication answer coverage differs from actual answer")
     from aika.agents.verification import verify_answer_support

@@ -198,6 +198,7 @@ def top_rows_by_company(rows: list[dict[str, str]], plan: QuestionPlan, *, max_p
 
 
 def normalize_graph_records(rows: Iterable[dict[str, str]]) -> list[dict[str, Any]]:
+    from aika.source_metadata import source_metadata
     records = []
     for row in rows:
         if row.get("head_type") == "Company":
@@ -208,6 +209,9 @@ def normalize_graph_records(rows: Iterable[dict[str, str]]) -> list[dict[str, An
             company = row.get("head_name", "")
             target = row.get("tail_name", "")
             target_labels = [row.get("tail_type", "")]
+        report_id = row.get("source_report_id") or row.get("report_id", "")
+        source_url = row.get("source_url", "")
+        metadata = source_metadata(report_id=report_id, company=company, source_url=source_url)
         records.append(
             {
                 "company": company,
@@ -220,7 +224,13 @@ def normalize_graph_records(rows: Iterable[dict[str, str]]) -> list[dict[str, An
                 "source_tier": row.get("source_tier", ""),
                 "page": row.get("page", ""),
                 "section": row.get("section", ""),
-                "report_id": row.get("source_report_id", ""),
+                "report_id": report_id,
+                "source_url": source_url or metadata.get("source_url", ""),
+                "source_title": row.get("source_title", ""),
+                "published_at": row.get("published_at") or metadata.get("published_at", ""),
+                "period": row.get("period") or metadata.get("period", ""),
+                "version": row.get("version") or metadata.get("version", ""),
+                "fetched_at": row.get("fetched_at") or metadata.get("fetched_at", ""),
                 "chain_segment": company_segment(company),
                 "head_type": row.get("head_type", ""),
                 "head_name": row.get("head_name", ""),
@@ -232,11 +242,16 @@ def normalize_graph_records(rows: Iterable[dict[str, str]]) -> list[dict[str, An
 
 
 def cards_from_graph_records(records: list[dict[str, Any]], plan: QuestionPlan) -> list[EvidenceCard]:
+    from aika.source_metadata import source_metadata
     cards = []
     for record in records:
         evidence = str(record.get("evidence") or "").strip()
         if not evidence:
             continue
+        metadata = {}
+        if not (record.get("published_at") and record.get("version") and record.get("period")):
+            metadata = source_metadata(report_id=str(record.get("report_id") or record.get("source_report_id") or ""),
+                company=str(record.get("company") or ""), source_url=str(record.get("source_url") or ""))
         title = f"{record.get('company', '')} {RELATION_LABELS.get(str(record.get('relation', '')), record.get('relation', ''))} {record.get('target', '')}".strip()
         row = {
             "head_name": str(record.get("company", "")),
@@ -264,12 +279,15 @@ def cards_from_graph_records(records: list[dict[str, Any]], plan: QuestionPlan) 
                 reason="图谱结构化关系",
                 graph_source_dependency=record.get("graph_source_dependency"),
                 document_id=str(record.get("document_id", "")),
-                report_id=str(record.get("report_id", "")),
-                chunk_id=str(record.get("chunk_id", "")),
+                report_id=str(record.get("report_id", "") or metadata.get("report_id", "")),
+                chunk_id=str(record.get("chunk_id", "") or record.get("semantic_ref_id", "")),
                 semantic_ref_id=str(record.get("semantic_ref_id", "")),
-                version=str(record.get("version", "")),
-                source_title=str(record.get("source_title", "")),
-                source_url=str(record.get("source_url", "")),
+                version=str(record.get("version", "") or metadata.get("version", "")),
+                source_title=str(record.get("source_title", "") or record.get("source", "")),
+                source_url=str(record.get("source_url", "") or metadata.get("source_url", "")),
+                published_at=str(record.get("published_at", "") or metadata.get("published_at", "")),
+                period=str(record.get("period", "") or metadata.get("period", "")),
+                fetched_at=str(record.get("fetched_at", "") or metadata.get("fetched_at", "")),
             )
         )
     return cards

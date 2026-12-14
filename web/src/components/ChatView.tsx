@@ -275,18 +275,8 @@ function MessagePair(props: {
   onFeedback: (payload: FeedbackCreateRequest) => Promise<void>;
 }) {
   const [cancelError, setCancelError] = useState("");
-  if (props.turn.investment_research) {
-    return <article className="turn">
-      <div className="message user-message"><div className="bubble"><p>{props.turn.question}</p></div></div>
-      <div className="message assistant-message">
-        <div className="avatar"><Bot size={18} /></div>
-        <div className="bubble answer">
-          <div className="answer-meta">单股研究任务信息</div>
-          <div className="answer-text">{props.isStreaming ? "正在登记任务…" : renderAnswerMarkdown(props.turn.answer)}</div>
-        </div>
-      </div>
-    </article>;
-  }
+  const stock = props.turn.investment_research;
+  const market = stock?.market === "SZ" ? "深市" : stock?.market === "SH" ? "沪市" : stock?.market || "";
   return (
     <article className="turn">
       <div className="message user-message" aria-label="用户问题">
@@ -301,11 +291,21 @@ function MessagePair(props: {
         </div>
         <div className="bubble answer">
           <div className="answer-meta">
-            <span>第 {props.index + 1} 轮</span>
+            <span>{stock ? "单股研究" : `第 ${props.index + 1} 轮`}</span>
             <span>{props.turn.research_enabled === false ? "普通对话 · 未检索/核验" : "研究流程：开"}</span>
             <span>{props.turn.thinking_enabled ? `思考 ${props.turn.reasoning_effort}` : "快速回答"}</span>
             {props.isStreaming ? <span>{props.turn.research_enabled === false ? "正在回复" : "草稿，待核查"}</span> : <span>{props.turn.research_enabled === false ? (props.turn.status === "completed" ? "回答完成" : props.turn.status === "interrupted" ? "回答已中断" : "回答失败") : props.turn.status && props.turn.status !== "completed" ? `${researchStatusLabels[props.turn.status]}，以下为未完成内容` : props.turn.outcome === "partial" ? "部分研究报告，存在覆盖缺口" : "最终回答"}</span>}
           </div>
+          {stock && (
+            <div className="investment-scope">
+              <strong>{stock.full_name || stock.company || stock.stock_code}</strong>
+              <span>{market ? `${market} A 股 ` : ""}{stock.stock_code}</span>
+              <span>分析时点（北京时间） {stock.as_of || "提交时确定"}</span>
+              <span>基本面展望 {stock.fundamental_months.min}–{stock.fundamental_months.max} 个月</span>
+              <span>短期事件 {stock.event_months.min}–{stock.event_months.max} 个月</span>
+              {stock.template_version && <span>通用模板 v{stock.template_version}</span>}
+            </div>
+          )}
           {props.turn.thinking_enabled && Boolean(props.progressItems?.length) && (
             <ThoughtProgress items={props.progressItems ?? []} />
           )}

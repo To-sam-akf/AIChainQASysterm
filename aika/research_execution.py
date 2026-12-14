@@ -114,6 +114,7 @@ class ResearchExecution:
         self.final_materials = metadata.get('final_materials')
         self.review_gaps = dict(metadata.get('review_gaps') or {})
         self.context_reads = list(metadata.get('context_reads') or [])
+        self.as_of_exclusions = [dict(item) for item in (metadata.get('as_of_exclusions') or [])]
         self.audits.refs = dict(metadata.get('selection_audits') or {})
         self.audits.metrics = list(metadata.get('selection_audit_metrics') or [])
         coordinator = graph.get('coordinator')
@@ -264,6 +265,7 @@ class ResearchExecution:
         metadata={'candidate_uids':self.candidate_uids,'selected_uids':sorted(self.selected_uids) if self.selected_uids is not None else None,
                   'review_gaps':self.review_gaps,'context_reads':self.context_reads, 'final_materials':self.final_materials,
                   'selection_audits':dict(self.audits.refs), 'selection_audit_metrics':list(self.audits.metrics),
+                  'as_of_exclusions': [*self.as_of_exclusions, *(self.session.as_of_exclusions if self.session else [])],
                   'coordinator':graph['coordinator'].diagnostics() if graph.get('coordinator') else {}}
         graph['runtime_metadata']=metadata
         graph['import_bundle']=self.import_bundle

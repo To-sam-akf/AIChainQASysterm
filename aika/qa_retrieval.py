@@ -371,6 +371,9 @@ def query_graph(
                         relation=(row['predicate'] if row['polarity'] == 'supports'
                                   else '否认:' + row['predicate']),
                         evidence=row['text'], source=row['source_title'], report_id=row['document_id'],
+                        source_title=row['source_title'], source_url=row.get('source_url', ''),
+                        published_at=row.get('disclosed_at', '') or '',
+                        document_id=row['document_id'], chunk_id=row.get('chunk_id', ''),
                         semantic_ref_id=row['ref_id'], version=str(row['document_version'])))
             except RetrievalFailure as exc:
                 errors.append(str(exc))

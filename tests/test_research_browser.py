@@ -75,6 +75,24 @@ def mock_api(page, conversation, special=None):
     return requests
 
 
+def test_investment_stock_scope_is_visible_in_session_entry(page):
+    conversation = payload()
+    conversation["turns"][0].update(
+        question="单股研究 · 浪潮信息 000977", answer="BASE_FACT [E1]。",
+        investment_research={"stock_code": "000977", "company": "浪潮信息",
+            "full_name": "浪潮电子信息产业股份有限公司", "market": "SZ",
+            "as_of": "2026-04-10T12:00:00+08:00",
+            "fundamental_months": {"min": 12, "max": 36},
+            "event_months": {"min": 1, "max": 3}, "template_version": 1})
+    mock_api(page, conversation)
+    scope = page.locator(".investment-scope")
+    assert scope.get_by_text("浪潮电子信息产业股份有限公司", exact=True).is_visible()
+    assert scope.get_by_text("深市 A 股 000977", exact=True).is_visible()
+    assert scope.get_by_text("分析时点（北京时间） 2026-04-10T12:00:00+08:00", exact=True).is_visible()
+    assert page.get_by_text("单股研究", exact=True).is_visible()
+    assert page.get_by_text("BASE_FACT", exact=False).first.is_visible()
+
+
 def test_plan_lazy_artifacts_citation_and_selected_followup(page):
     conversation = payload()
     submitted = []

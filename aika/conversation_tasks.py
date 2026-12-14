@@ -328,6 +328,8 @@ class ConversationTaskRuntime:
             if request.get("source_task_id") or request.get("artifact_ids"):
                 raise ValueError("请打开研究流程后引用成果")
             return self._submit_ordinary(store, conversation_id, question, lead, request, signature)
+        investment = request.get("investment_research")
+        research_question = question
         turn = {"created_at": now_iso(), "task_id": uuid.uuid4().hex,
                 "request_id": request.get("request_id") or uuid.uuid4().hex,
                 "request_signature": signature, "question": question, "answer": "",
@@ -335,23 +337,24 @@ class ConversationTaskRuntime:
                 "status": "pending", "lead_role_id": lead, "events": [],
                 "thinking_enabled": request["thinking_enabled"], "reasoning_effort": request["reasoning_effort"],
                 "result": empty_result(question)}
-        if request.get("investment_research"):
-            from aika.stock_entry import summary
-            frozen, answer = summary(request["investment_research"])
-            turn.update(investment_research=frozen, answer=answer, status="completed",
-                        result=empty_result(question, answer))
-            return store.begin_task(conversation_id, turn)[0]
+        if investment:
+            from aika.stock_entry import summary, research_question as stock_question
+            frozen, _ = summary(investment)
+            research_question = stock_question(question, frozen)
+            turn.update(investment_research=frozen, research_question=research_question,
+                        result=empty_result(research_question))
 
         research = None
         from aika import api_knowledge
-        if lead != "librarian" and not api_knowledge.is_knowledge_command(question) and hasattr(engine, "require_ready"):
+        management_intent = api_knowledge.is_knowledge_command(question) and not investment
+        if lead != "librarian" and not management_intent and hasattr(engine, "require_ready"):
             engine.require_ready()
-        if api_knowledge.is_knowledge_command(question):
+        if management_intent:
             from aika.research_management import initial_ledger
             turn["management_ledger"] = initial_ledger()
         if (getattr(engine, "enable_agent", False) and getattr(engine, "agent_runner", "") == "langgraph"
                 and getattr(engine, "research_workspace_enabled", True)
-                and lead != "librarian" and not api_knowledge.is_knowledge_command(question)):
+                and lead != "librarian" and not management_intent):
             from aika.research_runtime import TaskResearchRuntime
             research = TaskResearchRuntime.initial(store, conversation_id, turn, engine)
         if request.get("source_task_id") or request.get("artifact_ids") is not None:
@@ -372,8 +375,11 @@ class ConversationTaskRuntime:
             turn["session_memory"] = memory
             if not research.import_bundle:
                 from aika.session_artifacts import SessionArtifactReader
-                turn["session_catalog"] = SessionArtifactReader(store, conversation_id, source_status=research.source_status,
-                    counter=research.counter).freeze_catalog()
+                reader = SessionArtifactReader(store, conversation_id, source_status=research.source_status,
+                    counter=research.counter, cutoff=turn["research"].get("cutoff_date"))
+                turn["session_catalog"] = reader.freeze_catalog()
+                if reader.catalog_exclusions:
+                    research.record_as_of_exclusions(reader.catalog_exclusions)
             research.initialize_inputs(turn, memory_history(memory))
         with self._lock:
             if self._closed:
@@ -518,11 +524,11 @@ class ConversationTaskRuntime:
             elif store.update_task(conversation_id, task_id, status="running")["status"] not in {"pending", "running"}:
                 return
             sink({"type": "task", "status": "running", "lead_role_id": turn["lead_role_id"]})
-            question = turn["question"]
+            question = turn.get("research_question") or turn["question"]
             with role_context(sink, turn["lead_role_id"], fallback_tools=False):
                 # Management intent is classified before executing any write.
                 from aika import api_knowledge
-                management = api_knowledge.is_knowledge_command(question)
+                management = api_knowledge.is_knowledge_command(question) and not turn.get("investment_research")
                 incompatible = (turn["lead_role_id"] == "librarian" and not management) or (turn["lead_role_id"] not in {"chief", "librarian"} and management)
                 if incompatible:
                     suggested = "资料管理员" if management else "首席研究员或产业研究员"

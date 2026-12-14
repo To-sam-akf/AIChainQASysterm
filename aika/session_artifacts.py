@@ -54,10 +54,21 @@ def _tokens(text):
 
 
 class SessionArtifactReader:
-    def __init__(self, store, conversation_id, *, source_status, counter=None, max_read_tokens=MAX_READ_TOKENS):
+    def __init__(self, store, conversation_id, *, source_status, counter=None, max_read_tokens=MAX_READ_TOKENS,
+                 cutoff=None):
         self.store, self.cid, self.source_status = store, conversation_id, source_status
         self.counter = counter or ModelTokenCounter("offline")
         self.max_read_tokens = max_read_tokens
+        self.cutoff = cutoff
+        self.catalog_exclusions: list[dict] = []
+
+    def _cutoff_safe(self, raw):
+        if self.cutoff is None:
+            return True, ""
+        from aika.as_of import cutoff_within
+        if cutoff_within(raw.get("cutoff_date"), self.cutoff):
+            return True, ""
+        return False, "old_result_cutoff"
 
     def freeze_catalog(self):
         """Freeze the entire identity scope, not the top N lexical hits.
@@ -75,6 +86,11 @@ class SessionArtifactReader:
                 continue
             raw = turn.get("research") or {}
             report = raw.get("report_artifact_id")
+            if self.cutoff is not None and not self._cutoff_safe(raw)[0]:
+                self.catalog_exclusions.append({"stage": "session_read",
+                    "reason_code": "old_result_cutoff", "task_id": turn.get("task_id"),
+                    "cutoff_date": raw.get("cutoff_date") or "unknown"})
+                continue
             for aid, entry in raw.get("manifest", {}).items():
                 if entry.get("type") not in {"draft", "final_result"} or (report and aid != report):
                     continue
@@ -87,6 +103,8 @@ class SessionArtifactReader:
         if self.store.get(self.cid).get("deletion"):
             raise OperationBlocked("source_deleted", "会话正在删除")
         raw = turn.get("research") or {}
+        if self.cutoff is not None and not self._cutoff_safe(raw)[0]:
+            raise OperationBlocked("checkpoint_invalid", "旧成果的分析时点晚于当前分析时点，不能读取")
         entry = raw.get("manifest", {}).get(artifact_id)
         if not entry or entry.get("type") not in {"draft", "final_result"}:
             raise ValueError("Not a report artifact")
@@ -119,13 +137,17 @@ class SessionArtifactReader:
     def search(self, query, *, limit=8, allowed=None):
         if not isinstance(query, str) or type(limit) is not int or not 1 <= limit <= 20:
             raise ValueError("Invalid artifact search")
-        rows, unavailable = [], []
+        rows, unavailable, excluded = [], [], []
         terms = _tokens(query)
         for turn_index, turn in enumerate(self.store.get(self.cid).get("turns", [])):
             if turn.get("status") in {"pending", "running"}:
                 continue
             raw = turn.get("research") or {}
             report = raw.get("report_artifact_id")
+            if self.cutoff is not None and not self._cutoff_safe(raw)[0]:
+                if allowed is not None:
+                    excluded.append({"task_id": turn.get("task_id"), "reason_code": "old_result_cutoff"})
+                continue
             for aid, entry in raw.get("manifest", {}).items():
                 if entry.get("type") not in {"draft", "final_result"} or (report and aid != report):
                     continue
@@ -148,7 +170,7 @@ class SessionArtifactReader:
                 rows.append(row)
         earlier = bool(re.search(r"最早|较早|早先|第一份", query))
         rows.sort(key=lambda row: (-row["score"], row["source_turn_index"] if earlier else -row["source_turn_index"]))
-        return {"candidates": rows[:limit], "unavailable": unavailable}
+        return {"candidates": rows[:limit], "unavailable": unavailable, "excluded": excluded}
 
     def read(self, task_id, artifact_id, *, content_hash, section_ids=None, cursor=0, max_tokens=MAX_READ_TOKENS):
         if not isinstance(content_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", content_hash):
@@ -204,7 +226,7 @@ def run_session_reads(runtime, graph, question):
     per_read, total_limit, round_limit = (config[key] for key in
         ("artifact_read_max_tokens", "artifact_read_total_tokens", "artifact_read_max_rounds"))
     reader = SessionArtifactReader(runtime.store, runtime.cid, source_status=runtime.source_status, counter=runtime.counter,
-                                   max_read_tokens=per_read)
+                                   max_read_tokens=per_read, cutoff=runtime.state().cutoff_date)
     allowed = {(row["task_id"], row["artifact_id"], row["content_hash"]) for row in catalog}
     search = runtime.operations.prepare("read", "task", "plan", 0,
         {"method": "search_session_artifacts", "query": question, "catalog": catalog}, method="search_session_artifacts")
@@ -217,6 +239,8 @@ def run_session_reads(runtime, graph, question):
         result = reader.search(question, allowed=allowed)
         runtime.operations.succeed(search, result)
     unavailable = [row for row in result["unavailable"] if row["reason_code"] != "source_deleted"]
+    if result.get("excluded"):
+        runtime.record_as_of_exclusions([{"stage": "session_read", **row} for row in result["excluded"]])
     if unavailable:
         raise OperationBlocked(unavailable[0]["reason_code"], "已有成果来源或对象无法核验，请处理后重新提交")
     candidates = result["candidates"]

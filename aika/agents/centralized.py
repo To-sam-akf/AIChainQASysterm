@@ -396,6 +396,7 @@ class CentralizedCoordinator:
         self._settled_assignments: dict[str, AgentResult] = {}
         self._query_operations = {}
         self._expired_assignments: set[str] = set()
+        self._as_of_exclusions: list[dict[str, Any]] = []
 
     def dispatch(
         self,
@@ -574,6 +575,24 @@ class CentralizedCoordinator:
             )
         return results
 
+    def _effective_cutoff(self, plan: QuestionPlan) -> str | None:
+        runtime = self.llm_budget.research_runtime
+        if runtime is not None:
+            session = getattr(runtime, "session", None)
+            if session is not None and getattr(session, "cutoff", None):
+                return session.cutoff
+        from aika.research_plan import requested_cutoff
+        return requested_cutoff(plan.question)
+
+    def _record_as_of_exclusions(self, records):
+        if not records:
+            return
+        from aika.as_of import unique_exclusions
+        self._as_of_exclusions = unique_exclusions([*self._as_of_exclusions, *records])
+        runtime = self.llm_budget.research_runtime
+        if runtime is not None and hasattr(runtime, "record_as_of_exclusions"):
+            runtime.record_as_of_exclusions(records)
+
     def join_results(
         self,
         state: AgentRetrievalState,
@@ -581,17 +600,23 @@ class CentralizedCoordinator:
         *,
         plan: QuestionPlan,
         existing_entries: list[tuple[EvidenceCard, str]],
+        cutoff: str | None = None,
     ) -> tuple[AgentRetrievalState, list[tuple[EvidenceCard, str]], list[AgentToolCall], list[str]]:
+        from aika.as_of import filter_agent_output
         entries = list(existing_entries)
         calls: list[AgentToolCall] = []
         errors: list[str] = []
         partials: list[GraphRagResult] = []
+        cutoff = self._effective_cutoff(plan) if cutoff is None else cutoff
         for result in results:
             calls.extend(result.tool_calls)
             if result.error:
                 errors.append(f"{result.assignment.agent_type} agent failed: {result.error}")
             agent_type = result.assignment.agent_type
             output = result.output
+            if cutoff is not None:
+                output, excluded = filter_agent_output(agent_type, output, cutoff)
+                self._record_as_of_exclusions(excluded)
             if agent_type == "graph" and isinstance(output, dict):
                 records = list(output.get("records") or [])
                 state.graph_records = merge_graph_records(state.graph_records, records)
@@ -900,6 +925,7 @@ class CentralizedCoordinator:
                 "timeout_count": self._timeouts,
                 "rounds": list(self._rounds),
                 "llm": self.llm_budget.diagnostics(),
+                "as_of_exclusions": list(self._as_of_exclusions),
             }
 
     def available_agents(self) -> list[str]:
@@ -970,7 +996,8 @@ class CentralizedCoordinator:
             require_execution_active()
             result = self._run_assignment(assignment, plan, hyde_query)
             # Use the same conversion as join_results so results retain source locators.
-            _, entries, _, _ = self.join_results(AgentRetrievalState(), [result], plan=plan, existing_entries=[])
+            _, entries, _, _ = self.join_results(AgentRetrievalState(), [result], plan=plan,
+                existing_entries=[], cutoff=self._effective_cutoff(plan))
             with self._runtime_lock:
                 if assignment.assignment_id not in self._expired_assignments:
                     if runtime:
@@ -1104,6 +1131,11 @@ class CentralizedCoordinator:
             if isinstance(exc, RetrievalFailure):
                 tool_calls.append(AgentToolCall(tool="graphrag_retrieve", args={
                     "backend": exc.backend, "retrieval_outcome": exc.reason_code}, error=str(exc)))
+        cutoff = self._effective_cutoff(plan)
+        if cutoff is not None:
+            from aika.as_of import filter_agent_output
+            output, excluded = filter_agent_output(assignment.agent_type, output, cutoff)
+            self._record_as_of_exclusions(excluded)
         error = "; ".join(error for error in local_errors if error)
         if self.llm_budget.research_runtime:
             # Provider exceptions can include endpoints, credentials or response bodies.

@@ -47,7 +47,7 @@ export function StockEntry({ disabled, onSubmit }: {
           { stock_code: code, as_of, fundamental_months: fundamental, event_months: short });
       }}>
         <strong>单股深度研究</strong>
-        <small>当前仅生成任务信息，尚未检索资料。</small>
+        <small>按分析时点检索当时可用的资料，并重新核验证据。</small>
         <input aria-label="搜索股票" placeholder="输入公司名称或六位代码" value={search}
           onChange={e => { setSearch(e.target.value); setCode(""); }} />
         <select required aria-label="选择 A 股" value={code} onChange={e => setCode(e.target.value)}>
@@ -62,7 +62,7 @@ export function StockEntry({ disabled, onSubmit }: {
           </div>)}
         {error && <small role="alert">{error}</small>}
         <div><button type="button" className="pill" onClick={() => dialog.current?.close()}>取消</button>
-          <button type="submit" disabled={!selected || disabled} className="pill active">生成任务信息</button></div>
+          <button type="submit" disabled={!selected || disabled} className="pill active">开始单股研究</button></div>
       </form>
     </dialog>
   </>;

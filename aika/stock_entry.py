@@ -72,12 +72,32 @@ def summary(params):
         raise UnknownStock("investment_research.stock_code 请选择目录中唯一的 A 股代码")
     frozen = {**params, **company, "template_version": 1}
     frozen["as_of"] = params.get("as_of") or datetime.now(BEIJING).isoformat()
-    fundamental, event = params["fundamental_months"], params["event_months"]
+    return frozen, task_summary_answer(frozen)
+
+
+def task_summary_answer(frozen):
+    fundamental, event = frozen["fundamental_months"], frozen["event_months"]
     answer = (
-        f"**{company['full_name']}（{MARKETS[company['market']]} A 股 {company['stock_code']}）**\n\n"
+        f"**{frozen['full_name']}（{MARKETS[frozen['market']]} A 股 {frozen['stock_code']}）**\n\n"
         f"- 分析时点（北京时间） {frozen['as_of']}\n"
         f"- 基本面展望 {fundamental['min']}–{fundamental['max']} 个月\n"
         f"- 短期事件 {event['min']}–{event['max']} 个月\n\n"
         "仅展示研究任务信息，尚未检索资料或形成投资研究结论。"
     )
-    return frozen, answer
+    return answer
+
+
+def research_header(frozen):
+    fundamental, event = frozen["fundamental_months"], frozen["event_months"]
+    return (
+        f"**{frozen['full_name']}（{MARKETS[frozen['market']]} A 股 {frozen['stock_code']}）**\n\n"
+        f"- 分析时点（北京时间） {frozen['as_of']}\n"
+        f"- 基本面展望 {fundamental['min']}–{fundamental['max']} 个月\n"
+        f"- 短期事件 {event['min']}–{event['max']} 个月\n"
+        f"- 研究模板 通用模板 v{frozen['template_version']}"
+    )
+
+
+def research_question(question, frozen):
+    cutoff_date = frozen["as_of"][:10]
+    return f"截至{cutoff_date}，{frozen['company']}（{frozen['stock_code']}）{question.strip()}"

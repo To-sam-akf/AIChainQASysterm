@@ -225,6 +225,7 @@ class TaskResearchRuntime(ResearchExecution):
         self.inline_uids = ContextVar("inline_evidence_" + task_id, default=frozenset())
         self.inline_cards = ContextVar("inline_cards_" + task_id, default=None)
         self.review_gaps = {}
+        self.as_of_exclusions: list[dict] = []
         self._stage_base = None
         from aika.research_audit_store import StageAudits
         self.audits = StageAudits(self)
@@ -247,7 +248,14 @@ class TaskResearchRuntime(ResearchExecution):
         if isinstance(counter, ModelTokenCounter):
             counter = counter.for_model(model_id)
         retry_limit = engine.multi_agent_max_llm_calls + engine.agent_max_steps * max(1, int(getattr(engine, "multi_agent_max_workers", 5)))
-        state = ResearchState.initial(conversation_id=cid, task_id=turn["task_id"], question=turn["question"],
+        stock = turn.get("investment_research") if isinstance(turn.get("investment_research"), dict) else None
+        research_question = turn.get("research_question") or turn["question"]
+        if stock:
+            cutoff = stock.get("as_of")
+        else:
+            from aika.research_plan import requested_cutoff
+            cutoff = requested_cutoff(research_question)
+        state = ResearchState.initial(conversation_id=cid, task_id=turn["task_id"], question=research_question,
             model_id=model_id,
             effective_config={**{key: value for key, value in vars(engine).items() if key in SAFE_CONFIG_KEYS},
                               "agent_runner": "langgraph", "multi_agent_max_llm_calls": engine.multi_agent_max_llm_calls,
@@ -263,7 +271,7 @@ class TaskResearchRuntime(ResearchExecution):
                               "selection_audit_version": 1, "final_selection_version": 1, "publication_contract_version": 1},
             budget_limits=BudgetLimits(max_calls=engine.multi_agent_max_llm_calls,
                                        max_retrieval_rounds=engine.agent_max_steps, max_retries=retry_limit, reserved_final_calls=2),
-            selected_role=turn["lead_role_id"])
+            selected_role=turn["lead_role_id"], cutoff_date=cutoff)
         turn["research"] = state.model_dump(mode="json")
         return cls(store, cid, turn["task_id"], state.attempt_id, budget=budget, counter=counter)
 
@@ -540,6 +548,21 @@ class TaskResearchRuntime(ResearchExecution):
                     raise
                 self.pending_events = [event for event in self.pending_events if event["stage"] != stage]
 
+    def record_as_of_exclusions(self, records):
+        if not records:
+            return
+        from aika.as_of import unique_exclusions
+        self.as_of_exclusions = unique_exclusions([*self.as_of_exclusions, *records])
+
+    def investment_header(self):
+        """Deterministic frozen task parameters for the report opening."""
+        turn = self.store.task(self.cid, self.tid)
+        stock = turn.get("investment_research")
+        if not isinstance(stock, dict):
+            return ""
+        from aika.stock_entry import research_header
+        return research_header(stock)
+
     def save_plan(self, session):
         if self._stage_base is not None:
             return
@@ -562,6 +585,9 @@ class TaskResearchRuntime(ResearchExecution):
 
     def attach(self, plan, task_plan):
         session = ResearchPlanSession(plan, task_plan, artifacts=DurableArtifacts(), on_revision=self.save_plan)
+        frozen_cutoff = self.state().cutoff_date
+        if frozen_cutoff is not None:
+            session.cutoff = frozen_cutoff
         # A report owner is required for single-company and theme research too.
         if not any(item.kind == "comparison" for item in session.plan.items):
             from aika.research_state import PlanItem, ResearchPlan
@@ -577,10 +603,20 @@ class TaskResearchRuntime(ResearchExecution):
         self.session = session
         if self.import_bundle and not session.cutoff:
             session.cutoff = self.import_bundle["cutoff_date"]
+        if session.cutoff is not None:
+            from aika.as_of import cutoff_within
+            for bundle in ([self.import_bundle] if self.import_bundle else getattr(self, "session_import_bundles", [])):
+                if not cutoff_within(bundle.get("cutoff_date"), session.cutoff):
+                    self.record_as_of_exclusions([{"stage": "import", "reason_code": "old_result_cutoff",
+                        "source_task_id": bundle.get("source_task_id"),
+                        "cutoff_date": bundle.get("cutoff_date") or "unknown"}])
         self.save_plan(session)
         for bundle in ([self.import_bundle] if self.import_bundle else getattr(self, "session_import_bundles", [])):
             from aika.professional_qa import EvidenceCard
+            from aika.as_of import item_eligible, exclusion as cutoff_exclusion, cutoff_within
             copied = {}
+            skipped = set()
+            bundle_safe = cutoff_within(bundle.get("cutoff_date"), session.cutoff)
             for imported in bundle["artifacts"]:
                 old_entry, payload = imported["entry"], imported["payload"]
                 inherited_sources = source_dependencies(payload)
@@ -592,13 +628,28 @@ class TaskResearchRuntime(ResearchExecution):
                         kind = "note"
                         payload = {"statement": str(payload.get("evidence") or ""), "evidence_refs": [],
                                    "source_dependencies": [], "as_of_date": "unknown", "status": "hypothesis"}
+                    if session.cutoff is not None:
+                        allowed, reason = item_eligible(payload, session.cutoff)
+                        if not allowed:
+                            skipped.add(imported["artifact_id"])
+                            self.record_as_of_exclusions([cutoff_exclusion(payload, reason, stage="import")])
+                            continue
+                elif session.cutoff is not None:
+                    if not bundle_safe:
+                        skipped.add(imported["artifact_id"])
+                        self.record_as_of_exclusions([cutoff_exclusion(payload, "old_result_cutoff", stage="import")])
+                        continue
+                    if any(ref not in copied for ref in old_entry.artifact_dependencies):
+                        skipped.add(imported["artifact_id"])
+                        self.record_as_of_exclusions([cutoff_exclusion(payload, "dependency_excluded", stage="import")])
+                        continue
                 owner = next((i for i in session.plan.items if i.company == imported["company"] and i.kind != "comparison"),
                              next(i for i in session.plan.items if i.kind == "comparison"))
                 if isinstance(payload, dict) and kind == "note":
                     payload = {**payload, "status": "unverified", "import_requires_reverification": True}
                 previous_entries = dict(session.artifacts.manifest)
                 key = session.artifacts.add(owner.id, kind, "plan", payload,
-                    [copied[ref] for ref in old_entry.artifact_dependencies])
+                    [copied[ref] for ref in old_entry.artifact_dependencies if ref in copied])
                 imported_entry = ArtifactEntry.model_validate({**session.artifacts.manifest[key].model_dump(),
                     "origin_task_id": bundle["source_task_id"], "origin_artifact_id": imported["artifact_id"],
                     "source_dependencies": list({s.model_dump_json(): s for s in
@@ -615,6 +666,11 @@ class TaskResearchRuntime(ResearchExecution):
                 if kind == "evidence":
                     self.imported_cards.append(EvidenceCard(**{"citation_id": "", **{key: value for key, value in payload.items()
                         if key in EvidenceCard.__dataclass_fields__}}))
+            if skipped:
+                bundle["_cutoff_skipped"] = True
+                if getattr(self, "session_read_pages", None) is not None:
+                    self.session_read_pages = [page for page in self.session_read_pages
+                                               if page.get("task_id") != bundle["source_task_id"]]
             self.save_artifacts()
             registry = self.state().citation_registry
             provenance = [{
@@ -1019,6 +1075,12 @@ class TaskResearchRuntime(ResearchExecution):
                     data = {key: value for key, value in imported["payload"].items() if key != "citation_id"}
                     if data.get("kind") not in {"rag", "graph"} and not (data.get("kind") == "claim" and data.get("evidence_span")):
                         continue
+                    if state.cutoff_date is not None:
+                        from aika.as_of import item_eligible, exclusion as cutoff_exclusion
+                        allowed, reason = item_eligible(data, state.cutoff_date)
+                        if not allowed:
+                            self.record_as_of_exclusions([cutoff_exclusion(data, reason, stage="import")])
+                            continue
                     if data.get("kind") == "claim":
                         data["evidence"] = data["evidence_span"]
                     data["evidence_uid"] = imported["entry"].evidence_uid
@@ -1090,7 +1152,10 @@ class TaskResearchRuntime(ResearchExecution):
                 result.update(error.partial_result)
             if unverified:
                 result["verification"] = getattr(error, "verification", None) or {"status": "fail"}
-            result["diagnostics"] = {**result.get("diagnostics", {}), "research_context": self.context_reads}
+            from aika.as_of import unique_exclusions
+            excluded = [*self.as_of_exclusions, *(self.session.as_of_exclusions if self.session else [])]
+            result["diagnostics"] = {**result.get("diagnostics", {}), "research_context": self.context_reads,
+                "research_as_of": {"cutoff": state.cutoff_date, "excluded": unique_exclusions(excluded)}}
             self.store.commit_research(self.cid, self.tid, stopped, attempt_id=self.attempt_id,
                 expected_revision=state.revision, event={"type": "error", "message": message}, error=message, result=result)
 
@@ -1358,6 +1423,30 @@ class TaskResearchRuntime(ResearchExecution):
                 raise
             if final_object.get("answer") != result["answer"]:
                 raise ResearchPersistenceError("最终报告与待发布回答不一致")
+            if state.cutoff_date is not None:
+                from aika.as_of import item_eligible, parse_cutoff
+                allow_unknown = not parse_cutoff(state.cutoff_date).precise
+                for key, entry in state.manifest.items():
+                    if key in state.invalidated_artifacts or not entry.available:
+                        continue
+                    if entry.type not in {"evidence", "note"}:
+                        continue
+                    if entry.type == "note" and entry.purpose == "coverage":
+                        continue
+                    data = self.store.read_research_artifact(self.cid, self.tid, key, source_status=self.source_status)
+                    if entry.type == "evidence":
+                        allowed, reason = item_eligible(data, state.cutoff_date, allow_unknown=allow_unknown)
+                        if not allowed:
+                            raise ReportNotVerified("发布前复核发现超出分析时点的证据：" + reason,
+                                                    verification=result.get("verification"))
+                    elif isinstance(data, dict):
+                        for row in data.get("source_scope") or []:
+                            if not isinstance(row, dict):
+                                continue
+                            allowed, reason = item_eligible(row, state.cutoff_date, allow_unknown=allow_unknown)
+                            if not allowed:
+                                raise ReportNotVerified("发布前复核发现超出分析时点的摘要：" + reason,
+                                                        verification=result.get("verification"))
             self.audits.publication(final_object, result["answer"])
             attempts = [a.model_dump(mode="json") for a in state.attempts]
             attempts[-1].update(status="completed", ended_revision=state.revision + 1)

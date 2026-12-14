@@ -496,3 +496,21 @@
   padding: 10px 14px;
   background: rgba(255, 255, 255, 0.58);
 }
+
+.investment-scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(25, 111, 112, 0.16);
+  border-radius: 10px;
+  background: rgba(236, 250, 248, 0.72);
+  color: #2c3b40;
+  font-size: 12px;
+}
+
+.investment-scope strong {
+  flex-basis: 100%;
+  font-size: 13px;
+}

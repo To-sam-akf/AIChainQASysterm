@@ -365,4 +365,8 @@ export interface StockRequest {
   as_of?: string;
   fundamental_months: { min: number; max: number };
   event_months: { min: number; max: number };
+  company?: string;
+  full_name?: string;
+  market?: string;
+  template_version?: number;
 }

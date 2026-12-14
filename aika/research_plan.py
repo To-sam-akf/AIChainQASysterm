@@ -16,6 +16,7 @@ from aika.comparison_evidence import requirements as comparison_requirements, su
 from aika.rd_evidence import requirements as rd_requirements, supports as rd_supports
 from aika.metric_evidence import METRIC_GROUPS, has_numeric_disclosure
 from aika.numeric_evidence import quantities, metric_label
+from aika.as_of import item_eligible, parse_cutoff
 from aika.research_state import ArtifactEntry, CoverageCell, PlanItem, ResearchPlan
 from aika.research_workspace import encode_json
 
@@ -154,11 +155,8 @@ def supports_cell(item, cell: CoverageCell, question_plan, cutoff: str | None) -
     text = str(value(item, "evidence") or value(item, "text"))
     source = str(value(item, "source") or value(item, "source_title"))
     if cutoff:
-        publication = str(value(item, "published_at"))
-        try:
-            if not publication or date.fromisoformat(publication[:10]).isoformat() > cutoff:
-                return False
-        except ValueError:
+        allowed, _ = item_eligible(item, cutoff)
+        if not allowed:
             return False
     period = str(value(item, "period"))
     if cell.period:
@@ -289,16 +287,19 @@ class ResearchPlanSession:
         self.plan = plan if plan is not None else build_research_plan(question_plan, task_plan)
         self.artifacts = artifacts if artifacts is not None else ArtifactBuffer()
         self.cutoff = requested_cutoff(question_plan.question)
+        self.as_of_exclusions: list[dict[str, Any]] = []
         self.on_revision = on_revision
 
     def candidate_in_scope(self, card):
-        publication = str(value(card, "published_at"))
-        if self.cutoff and publication:
-            try:
-                return date.fromisoformat(publication[:10]).isoformat() <= self.cutoff
-            except ValueError:
-                return False
-        return True  # Unknown dates remain explicit coverage gaps, never proven cutoff eligibility.
+        if self.cutoff:
+            allowed, _ = item_eligible(card, self.cutoff,
+                allow_unknown=not parse_cutoff(self.cutoff).precise)
+            return allowed
+        return True
+
+    def candidate_cutoff_reason(self, card):
+        return item_eligible(card, self.cutoff,
+            allow_unknown=self.cutoff is not None and not parse_cutoff(self.cutoff).precise)
 
     def _revise(self, items, reason, *, gaps=(), stop_reason=...):
         if stop_reason is ...:
@@ -483,6 +484,16 @@ class ResearchPlanSession:
         self._revise(items, "停止扩展/执行，保留缺口", stop_reason=reason)
 
     def finalize(self, answer, cards, *, verified, audit_dependencies=(), audit_gap_refs=(), publication=None):
+        if self.cutoff is not None and parse_cutoff(self.cutoff).precise:
+            from aika.as_of import item_eligible
+            import re
+            cited = set(re.findall(r"\[(E[1-9][0-9]*)\]", answer))
+            for card in cards:
+                if card.citation_id and card.citation_id not in cited:
+                    continue
+                allowed, reason = item_eligible(card, self.cutoff)
+                if not allowed:
+                    raise ValueError("最终报告包含超出分析时点的证据：" + reason)
         if publication is not None:
             return self._finalize_publication(answer, cards, publication, audit_dependencies, audit_gap_refs)
         comparison = next((i for i in self.plan.items if i.kind == "comparison"), None)
