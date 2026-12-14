@@ -64,7 +64,7 @@ case "${1:-status}" in
     git status --short --branch
     git log -3 --oneline
     [[ ! -x .venv/bin/python ]] || .venv/bin/python --version
-    echo '核心规则：AGENTS.md；最新状态：docs/project-tracking/HANDOFF.md（含当前模式与阻断）'
+    echo '项目约定：AGENTS.md；需求与任务：.scratch/<feature>/；架构与验证边界：docs/ARCHITECTURE.md、docs/QUALITY.md'
     ;;
   setup)
     command -v uv >/dev/null || { echo '缺少 uv' >&2; exit 1; }
@@ -77,10 +77,8 @@ case "${1:-status}" in
     [[ -d web/node_modules ]] && echo '前端依赖存在' || echo '前端依赖缺失'
     echo '不检查密钥或连接外部服务。'
     ;;
-  task-gate) python_ready; .venv/bin/python docs/project-tracking/task_gate.py ;;
   check)
     python_ready
-    "$0" task-gate
     git diff --check
     directed_tests
     if needs_full_fault; then
@@ -125,5 +123,5 @@ case "${1:-status}" in
     exec env QA_MODE=demo QA_DISABLE_POSTGRES=true QA_GRAPH_BACKEND=csv KG_DATA_DIR="${KG_DATA_DIR:-$TASK_ROOT/data/curated}" LLM_API_KEY='' EMBEDDING_API_KEY='' EMBEDDING_MODEL='' .venv/bin/python main.py api --host 127.0.0.1 --port 8000
     ;;
   web) frontend_ready; (cd web && exec npm run dev -- --host 127.0.0.1) ;;
-  *) echo '用法：init.sh [status|setup|doctor|check|smoke|eval-smoke|full-fault|category <name>|web-check|test|e2e|eval-full|task-gate|offline-api|web]' >&2; exit 2 ;;
+  *) echo '用法：init.sh [status|setup|doctor|check|smoke|eval-smoke|full-fault|category <name>|web-check|test|e2e|eval-full|offline-api|web]' >&2; exit 2 ;;
 esac

@@ -1,3 +1,5 @@
+import { StockEntry } from "./StockEntry";
+import type { StockRequest } from "../types";
 import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from "react";
 import { Bot, CheckCircle2, ChevronRight, CircleSlash, Download, FileText, Loader2, Save, Send, Sparkles, ThumbsDown, ThumbsUp } from "lucide-react";
 import { ResearchSummary, researchStatusLabels } from "../ResearchWorkspace";
@@ -25,7 +27,7 @@ function ChatView(props: {
   reasoningEffort: string;
   reasoningEfforts: string[];
   onInput: (value: string) => void;
-  onSubmit: (question?: string, researchOverride?: boolean) => void;
+  onSubmit: (question?: string, researchOverride?: boolean, stock?: StockRequest) => void;
   onThinkingChange: (value: boolean) => void;
   onReasoningChange: (value: string) => void;
   onOpenDetails: (turn: ConversationTurn, citation?: string, tab?: DetailTab) => void;
@@ -128,6 +130,7 @@ function ChatView(props: {
             <button type="button" onClick={() => props.onSelection(undefined)}>取消成果引用</button></div>}
           <Composer
             compact
+            hasSelection={!!props.selection}
             value={props.input}
             sending={props.sending}
             researchEnabled={props.researchEnabled}
@@ -157,8 +160,9 @@ function Composer(props: {
   reasoningEfforts: string[];
   placeholder: string;
   compact?: boolean;
+  hasSelection?: boolean;
   onChange: (value: string) => void;
-  onSubmit: (question?: string, researchOverride?: boolean) => void;
+  onSubmit: (question?: string, researchOverride?: boolean, stock?: StockRequest) => void;
   onThinkingChange: (value: boolean) => void;
   onReasoningChange: (value: string) => void;
 }) {
@@ -199,6 +203,7 @@ function Composer(props: {
 
   return (
     <div className={`composer ${props.compact ? "compact" : ""}`}>
+      {props.researchEnabled && !props.hasSelection && <StockEntry disabled={props.sending || !!props.value.trim()} onSubmit={props.onSubmit} />}
       <textarea
         ref={textareaRef}
         aria-label="输入问题"
@@ -270,6 +275,18 @@ function MessagePair(props: {
   onFeedback: (payload: FeedbackCreateRequest) => Promise<void>;
 }) {
   const [cancelError, setCancelError] = useState("");
+  if (props.turn.investment_research) {
+    return <article className="turn">
+      <div className="message user-message"><div className="bubble"><p>{props.turn.question}</p></div></div>
+      <div className="message assistant-message">
+        <div className="avatar"><Bot size={18} /></div>
+        <div className="bubble answer">
+          <div className="answer-meta">单股研究任务信息</div>
+          <div className="answer-text">{props.isStreaming ? "正在登记任务…" : renderAnswerMarkdown(props.turn.answer)}</div>
+        </div>
+      </div>
+    </article>;
+  }
   return (
     <article className="turn">
       <div className="message user-message" aria-label="用户问题">

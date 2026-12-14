@@ -132,5 +132,5 @@ markers = [
     "offline: offline integration using fake clients, ASGI or local HTTP fixtures",
     "fault: subprocess, signal, lifecycle and recovery fault tests",
     "browser: Playwright browser tests requiring AIKA_WEB_TEST_URL and Chrome/Chromium",
-    "eval: evaluation, benchmark, packaging and task-gate tooling tests",
+    "eval: evaluation, benchmark, and packaging tests",
 ]

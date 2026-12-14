@@ -1,0 +1,24 @@
+.stock-entry {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  width: min(420px, 92vw);
+  margin: auto;
+  padding: 20px;
+  text-align: left;
+}
+.stock-entry::backdrop { background: #10182066; }
+.stock-entry form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; font-size: 14px; }
+.stock-entry input, .stock-entry select {
+  min-width: 0;
+  background: inherit;
+  color: inherit;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.stock-entry input[type=number] { width: 64px; }
+.stock-entry input[type=datetime-local] { width: 100%; margin-top: 6px; }
+.stock-entry form > div { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+.stock-entry [role=alert] { color: #bc432a; }

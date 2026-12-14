@@ -307,6 +307,8 @@ class ConversationTaskRuntime:
     def submit(self, store: ConversationStore, conversation_id: str, request: dict[str, Any],
                engine: Any, knowledge_handler: Callable, redact: Callable) -> dict[str, Any]:
         request = {"research_enabled": False, **request}
+        if request.get("investment_research") is None:
+            request.pop("investment_research", None)  # Preserve legacy request signatures.
         if type(request["research_enabled"]) is not bool:
             raise ValueError("research_enabled 必须为布尔值")
         with self._lock:
@@ -326,9 +328,6 @@ class ConversationTaskRuntime:
             if request.get("source_task_id") or request.get("artifact_ids"):
                 raise ValueError("请打开研究流程后引用成果")
             return self._submit_ordinary(store, conversation_id, question, lead, request, signature)
-        from aika import api_knowledge
-        if lead != "librarian" and not api_knowledge.is_knowledge_command(question) and hasattr(engine, "require_ready"):
-            engine.require_ready()
         turn = {"created_at": now_iso(), "task_id": uuid.uuid4().hex,
                 "request_id": request.get("request_id") or uuid.uuid4().hex,
                 "request_signature": signature, "question": question, "answer": "",
@@ -336,8 +335,17 @@ class ConversationTaskRuntime:
                 "status": "pending", "lead_role_id": lead, "events": [],
                 "thinking_enabled": request["thinking_enabled"], "reasoning_effort": request["reasoning_effort"],
                 "result": empty_result(question)}
+        if request.get("investment_research"):
+            from aika.stock_entry import summary
+            frozen, answer = summary(request["investment_research"])
+            turn.update(investment_research=frozen, answer=answer, status="completed",
+                        result=empty_result(question, answer))
+            return store.begin_task(conversation_id, turn)[0]
+
         research = None
         from aika import api_knowledge
+        if lead != "librarian" and not api_knowledge.is_knowledge_command(question) and hasattr(engine, "require_ready"):
+            engine.require_ready()
         if api_knowledge.is_knowledge_command(question):
             from aika.research_management import initial_ledger
             turn["management_ledger"] = initial_ledger()

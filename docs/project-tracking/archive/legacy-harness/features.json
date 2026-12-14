@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-14",
   "harness": "Lightweight Harness V2：目标级授权 + Explore/Standard/Strict 风险分级；门禁只检查 ID、依赖、状态、blocked 原因、done 证据和 risk_mode。规则见 DECISIONS D-018，V1 清单见 archive/features-20261130-v1.json。",
   "scope": "本地工作树，包含用户已有未提交修改；状态不是发布验收。RR-01 实验已从本分支移除，移到 rr01/fix-qualitative-income-p2-20261130。",
   "status_definitions": {
@@ -158,6 +158,18 @@
       "verification_command": "init.sh check; init.sh web-check; AIKA_WEB_TEST_URL=<isolated-vite> init.sh e2e; TEST_DATABASE_URL=<isolated> AIKA_TEST_NEO4J_URI=bolt://127.0.0.1:57687 pytest --allow-destructive-postgres tests/test_dynamic_graph_postgres.py tests/test_dynamic_graph_dual_store.py",
       "verification_evidence": "2026-12-14 补充：自动接受改为默认开启并支持 `KNOWLEDGE_GRAPH_AUTO_ACCEPT_PREDICATES` 白名单；新增 `aika/dynamic_graph_view.py` 把当前 head 的已接受动态关系去重合并到 curated 图谱浏览视图，`/api/graph/summary` 返回 `dynamic_view` 状态。离线动态图+检索专项 93 passed/29 skipped（1.24s）；新增 view/factory/execution 定向 20 passed（0.52s）。隔离 PG 白名单与统一视图用例已写入 `test_dynamic_graph_postgres.py`，但本机临时 PG/Neo4j 已清理，本轮未执行，不能声称真实双库通过。代码冻结后默认 check 退出 0：定向 992 passed/29 skipped（597.06s）、完整 fault 209 passed/1266 deselected（333.70s）、前端 lint/build 通过；此前 2026-12-14 记录：默认 check 985 passed/27 skipped、fault 209 passed；隔离 PG+Neo4j 真实专项 23 passed；浏览器 5 passed。真实模型探针额度已用完，合成样本基线不构成质量结论。详见 plan/dynamic-knowledge-graph/实施记录.md 与 HANDOFF。",
       "blocker": "真实模型结构化抽取质量/用量（额度已用完）、生产账号/网络隔离（Neo4j Community 无服务器端 RBAC）、更大规模/并发/真实网络性能、完整研究执行与独立人工复核未验收；隔离 PG/Neo4j 已清理，白名单与统一视图真实双库用例待重建服务后补跑。"
+    },
+    {
+      "id": "F12",
+      "name": "单股研究入口（01）",
+      "priority": "P0",
+      "dependencies": ["F01"],
+      "implementation_status": "implemented",
+      "verification_status": "partially_verified",
+      "acceptance_criteria": "研究会话选择唯一 A 股，展示首次受理或指定时点及两个周期，非法请求不启动，按请求标识重放。",
+      "verification_command": ".venv/bin/python -m pytest -q tests/test_stock_entry.py tests/test_api.py tests/test_ordinary_chat.py",
+      "verification_evidence": "36 passed。隔离 Chrome 390px 选择与提交演示通过，详见 HANDOFF。",
+      "blocker": "仅登记任务。时点证据过滤属于 02。"
     }
   ],
   "tasks": [

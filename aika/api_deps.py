@@ -144,7 +144,7 @@ async def get_qa_engine(request: Request) -> QAEngine | None:
             body = await request.json()
         except ValueError:
             return None
-        if not isinstance(body, dict) or body.get("research_enabled") is not True:
+        if not isinstance(body, dict) or body.get("research_enabled") is not True or body.get("investment_research") is not None:
             return None
     return _cached_qa_engine()
 

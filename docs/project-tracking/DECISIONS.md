@@ -338,3 +338,13 @@ publication_contract_version=1 的完成提交复用同次审计校验解析出�
 ## D-059：动态图谱进入统一只读图谱视图（2026-12-14）
 
 图谱浏览不再只显示 `data/curated` CSV：`aika/dynamic_graph_view.py` 在 `KNOWLEDGE_GRAPH_ENABLED`（或独立 `KNOWLEDGE_GRAPH_VIEW_ENABLED`）开启时，从 PostgreSQL 当前 head 读取已确认、已接受、未撤销、文档未删除的动态关系，按端点+谓词去重后追加到 curated 行之后，并标记 `origin=dynamic`/`source_tier=dynamic`。`GET /api/graph/summary` 返回 `dynamic_view` 状态与计数；动态行不参与 curated 的 `is_core_company` 等静态质量过滤，不写回 `data/curated`，也不改变静态只读 Neo4j 路径。研究问答仍通过 `QA_DYNAMIC_GRAPH_*` 的独立只读 reader，避免把展示视图当成授权或证据来源；动态视图故障只降级为 curated 图并报告 unavailable，不伪造空图。
+
+
+## D-060：投资研究 Agent 的首期边界与维度模型（2026-12-14）
+
+首期从证据驱动研究扩展为 A 股单只 AI 产业链股票的按需研究报告，采用点时证据、1–3 年基本面与单独的 1–3 个月事件情景；不做个性化仓位或交易执行，也不单独判断大盘方向。行业主题、投资风格/因子、公司属性和行业景气度作为可组合的独立维度；用户定义并版本化投资框架，单次研究显式选择框架，未选择时使用透明通用研究模板，不自动混合策略。此边界让研究质量、证据缺口与策略表现可分别验证；完整市场分析、策略规则、持续跟踪和数据供应方案留待后续设计。需求细节见[投资属性 Agent 助手需求文档](../../plan/investment-agent/投资属性Agent助手-需求开发文档.md)。
+
+
+## D-061：项目开发流程以 Matt Pocock skills 为准（2026-12-14）
+
+项目开发按用户已接受的 Matt Pocock skills 执行，规格与任务卡放在 `.scratch/<feature>/`。不再维护第二套 Harness 状态清单、进度/交接门禁或风险模式流程；旧规则和记录移入 `archive/legacy-harness/` 供追溯。`init.sh` 保留为仓库质量命令入口，`DECISIONS.md` 保留长期技术决策。

@@ -1,3 +1,4 @@
+import type { StockRequest } from "../types";
 import { useEffect, useRef, useState } from "react";
 import {
   ApiError,
@@ -319,7 +320,7 @@ export function useResearchWorkspace(ui: ResearchWorkspaceUi) {
     }
   }
 
-  async function submit(question: string, researchOverride?: boolean) {
+  async function submit(question: string, researchOverride?: boolean, stock?: StockRequest) {
     const epoch = navigationEpoch.current;
     const trimmed = question.trim();
     if (!trimmed || sending || activeTask || followingTask?.cid === current?.id && followingTask) return;
@@ -341,7 +342,7 @@ export function useResearchWorkspace(ui: ResearchWorkspaceUi) {
       conversationId = conversation.id;
       const requestId = crypto.randomUUID();
       setStreamingTurn({ ...createPendingTurn(trimmed, thinkingEnabled, thinkingEnabled ? reasoningEffort : ""),
-        research_enabled: submittedResearchEnabled, request_id: requestId, status: "running", lead_role_id: "chief", events: [] });
+        investment_research: stock, research_enabled: submittedResearchEnabled, request_id: requestId, status: "running", lead_role_id: "chief", events: [] });
       setStreamingProgress([]);
       ui.setSelectedTurn(null);
       ui.setInput("");
@@ -358,7 +359,7 @@ export function useResearchWorkspace(ui: ResearchWorkspaceUi) {
             if (event.type === "progress") setStreamingProgress(items => nextProgressItems(items, event.message));
             if (event.type === "error") ui.setToast(event.message);
           }
-        }, requestId, controller.signal, artifactSelection, submittedResearchEnabled);
+        }, requestId, controller.signal, artifactSelection, submittedResearchEnabled, stock);
       if (currentIdRef.current === conversationId && epoch === navigationEpoch.current) {
         setArtifactSelection(undefined);
         setCurrent(updated);

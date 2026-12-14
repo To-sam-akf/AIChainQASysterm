@@ -1,3 +1,4 @@
+import type { StockRequest } from "./types";
 import { ChatView } from "./components/ChatView";
 import { DetailDrawer } from "./components/DetailDrawer";
 import { GeometricBackdrop } from "./components/GeometricBackdrop";
@@ -113,8 +114,8 @@ function App() {
     if (await workspace.renameConversation(id, title)) setEditingId("");
   }
 
-  function handleSubmit(question = input, researchOverride?: boolean) {
-    void workspace.submit(question, researchOverride);
+  function handleSubmit(question = input, researchOverride?: boolean, stock?: StockRequest) {
+    void workspace.submit(question, researchOverride, stock);
   }
 
   async function handleClaimReview(claimId: string, payload: ClaimReviewRequest) {

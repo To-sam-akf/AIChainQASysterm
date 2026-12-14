@@ -290,7 +290,7 @@ def public_conversation(store, conversation, *, source_checks=True):
                 turn.update(source_unavailable=True, source_redacted=True)
     result = {key: safe_json(original[key]) for key in ("id", "title", "created_at", "updated_at", "pinned", "deletion") if key in original}
     result["turns"] = []
-    turn_fields = {"task_id", "request_id", "created_at", "question", "answer", "status", "outcome", "error", "lead_role_id", "thinking_enabled", "reasoning_effort", "research_enabled", "result", "recovery", "import_selection", "source_redacted", "source_unavailable", "source_stale", "source_versions"}
+    turn_fields = {"investment_research", "task_id", "request_id", "created_at", "question", "answer", "status", "outcome", "error", "lead_role_id", "thinking_enabled", "reasoning_effort", "research_enabled", "result", "recovery", "import_selection", "source_redacted", "source_unavailable", "source_stale", "source_versions"}
     for source, visible in zip(original["turns"], redacted["turns"]):
         visible, raw, validity, hidden, mask_events, report_valid = _turn_policy(source, visible, source_checks=source_checks)
         turn = safe_json({k: v for k, v in visible.items() if k in turn_fields})

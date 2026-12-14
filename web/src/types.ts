@@ -58,6 +58,7 @@ export interface KnowledgeDocument {
 }
 
 export interface ConversationTurn {
+  investment_research?: StockRequest;
   research_enabled?: boolean;
   task_id?: string;
   request_id?: string;
@@ -358,3 +359,10 @@ export type MessageStreamEvent = EventEnvelope & (
 
 export type View = "chat" | "overview" | "graph" | "knowledge";
 export type DetailTab = "collaboration" | "research" | "verification" | "evidence" | "cypher" | "diagnostics" | "graph";
+
+export interface StockRequest {
+  stock_code: string;
+  as_of?: string;
+  fundamental_months: { min: number; max: number };
+  event_months: { min: number; max: number };
+}

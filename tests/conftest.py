@@ -78,7 +78,6 @@ TEST_CATEGORIES: dict[str, str | tuple[str, ...]] = {
     "test_p12_tools.py": "eval",
     "test_prepare_stage1_data.py": "eval",
     "test_rag_retrieval_eval.py": "eval",
-    "test_task_gate.py": "eval",
 }
 
 

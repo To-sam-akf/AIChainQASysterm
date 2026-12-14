@@ -153,7 +153,7 @@ npm run dev
 
 页面显示“可检索”表示关键词索引已完成；语义索引的状态单独展示。配置 Embedding 服务时，资料文本可能发送给该服务。网页受登录、反爬和网络条件影响，扫描件不支持 OCR。`KNOWLEDGE_MAX_BYTES`（默认 20 MiB）和 `KNOWLEDGE_FETCH_TIMEOUT`（默认 15 秒）可配置。用户资料保存在 PostgreSQL，删除会清理数据库中的原始内容和检索块；数据库备份的清理由部署者管理。本地开发服务没有远程访问所需的身份认证，不应直接暴露到公网。
 
-可选增量图谱默认关闭。启用 `KNOWLEDGE_GRAPH_ENABLED` 及独立的 `KNOWLEDGE_GRAPH_NEO4J_*`/`KNOWLEDGE_GRAPH_NAMESPACE`/调用额度配置（抽取默认复用 `LLM_*`，可用 `KNOWLEDGE_GRAPH_LLM_*` 单独指向更小/更省的模型）、执行 `db/migrations/003_dynamic_graph.sql` 并显式初始化 Neo4j 唯一约束后，上传时可勾选“文本索引完成后构建图谱”，也可在资料详情按同一 document/version 显式重试。原文、语义索引和图谱三套状态分开返回：图谱失败或未配置不影响原文检索。抽取结果默认自动接受通过版本原文、页码和区间哈希校验的关系（仍写 `policy:auto-accept-v1` 审计并可在界面撤销/拒绝）；如需收紧，设置 `KNOWLEDGE_GRAPH_AUTO_ACCEPT_PREDICATES=HAS_PRODUCT,USES_TECHNOLOGY,SUPPLIES` 等白名单，或 `KNOWLEDGE_GRAPH_AUTO_ACCEPT=false` 恢复全人工审核。图谱浏览会把已接受的动态关系合并到 curated 只读视图（`KNOWLEDGE_GRAPH_VIEW_ENABLED`，默认跟随 `KNOWLEDGE_GRAPH_ENABLED`），不修改 `data/curated` 文件；研究问答需另配 `QA_DYNAMIC_GRAPH_*` 只读接入。回滚使用 `db/rollback/003_dynamic_graph_rollback.sql`（只删除 003 创建的图对象，先导出图审计与 outbox 并暂停新任务）；真实模型抽取质量、生产读写权限隔离和规模性能尚未验收，详见[实施记录](plan/dynamic-knowledge-graph/实施记录.md)。
+可选增量图谱默认关闭。启用 `KNOWLEDGE_GRAPH_ENABLED` 及独立的 `KNOWLEDGE_GRAPH_NEO4J_*`/`KNOWLEDGE_GRAPH_NAMESPACE`/调用额度配置（抽取默认复用 `LLM_*`，可用 `KNOWLEDGE_GRAPH_LLM_*` 单独指向更小/更省的模型）、执行 `db/migrations/003_dynamic_graph.sql` 并显式初始化 Neo4j 唯一约束后，上传时可勾选“文本索引完成后构建图谱”，也可在资料详情按同一 document/version 显式重试。原文、语义索引和图谱三套状态分开返回：图谱失败或未配置不影响原文检索。抽取结果默认自动接受通过版本原文、页码和区间哈希校验的关系（仍写 `policy:auto-accept-v1` 审计并可在界面撤销/拒绝）；如需收紧，设置 `KNOWLEDGE_GRAPH_AUTO_ACCEPT_PREDICATES=HAS_PRODUCT,USES_TECHNOLOGY,SUPPLIES` 等白名单，或 `KNOWLEDGE_GRAPH_AUTO_ACCEPT=false` 恢复全人工审核。图谱浏览会把已接受的动态关系合并到 curated 只读视图（`KNOWLEDGE_GRAPH_VIEW_ENABLED`，默认跟随 `KNOWLEDGE_GRAPH_ENABLED`），不修改 `data/curated` 文件；研究问答需另配 `QA_DYNAMIC_GRAPH_*` 只读接入。回滚使用 `db/rollback/003_dynamic_graph_rollback.sql`（只删除 003 创建的图对象，先导出图审计与 outbox 并暂停新任务）；真实模型抽取质量、生产读写权限隔离和规模性能尚未验收，详见[实施记录](plan/archive/dynamic-knowledge-graph/实施记录.md)。
 
 
 ## 同会话角色协作
@@ -171,9 +171,9 @@ npm run dev
 
 ## 项目跟进记录
 
-- [进度与验收边界](docs/project-tracking/PROGRESS.md)：当前完成情况、验证记录和下一步。
-- [设计决策](docs/project-tracking/DECISIONS.md)：关键选择、原因、代价和未决事项。
-- [接手与恢复流程](docs/project-tracking/AGENTS.md)：如何继续工作、保存与查看检查点。
-- `./docs/project-tracking/init.sh status` 查看状态；`./docs/project-tracking/init.sh check` 执行相关回归和前端构建。当前重构的验证入口、未完成项与真实集成边界见 [HANDOFF](docs/project-tracking/HANDOFF.md)；历史实现检查点 `f466506` 仅用于查看早期修改范围。
-- 测试风险分类：`offline_pytest -m core|offline|fault|eval` 分别运行快速核心、离线集成、进程故障和评测工具用例；浏览器用 `AIKA_WEB_TEST_URL=... ./docs/project-tracking/init.sh e2e`；真实服务用 `pytest -m integration --allow-destructive-postgres`，需显式授权。分类映射集中在 `tests/conftest.py`，未标注模块默认归入 core。
+- [设计决策](docs/project-tracking/DECISIONS.md)：长期有效的技术选择及其背景。
+- [项目开发约定](AGENTS.md)：项目约束、验证入口和相关文档索引。
+- `.scratch/<feature>/`：当前功能的规格与任务卡；历史跟踪文档见 [legacy-harness 归档](docs/project-tracking/archive/legacy-harness/README.md)。
+- `./docs/project-tracking/init.sh status` 查看工作树；`./docs/project-tracking/init.sh check` 执行定向回归和必要的前端检查。系统结构与验证边界见 [架构](docs/ARCHITECTURE.md) 和 [质量说明](docs/QUALITY.md)。
+- 测试风险分类：`.venv/bin/python -m pytest -m core|offline|fault|eval` 分别运行对应测试类别；浏览器用 `AIKA_WEB_TEST_URL=... ./docs/project-tracking/init.sh e2e`；真实服务用例需按测试说明准备隔离环境。分类映射集中在 `tests/conftest.py`，未标注模块默认归入 core。
 - `init.sh smoke` 只跑离线 demo 主链路；`init.sh eval-smoke` 是 QA/Agent 小样本诊断（CI 每周/手动 workflow 调用，不作为质量验收）；`init.sh full-fault` 或 `init.sh category fault` 跑完整故障类别。`init.sh check` 在 research/conversation/task_lifecycle/api/qa/agent 等风险路径变更时自动追加完整 fault；CI 与本地共用同一入口。

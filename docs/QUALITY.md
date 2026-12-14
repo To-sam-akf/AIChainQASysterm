@@ -1,34 +1,25 @@
 # 质量与验证边界
 
-更新时间 2026-12-13（Lightweight Harness V2）。本文件只回答“怎么验证、验证到哪”。结论以最近一次实际运行记录（HANDOFF 与原始日志）为准，旧结果不自动继承。
+本文件说明验证命令、安全边界和已知限制。带日期的历史结果只适用于其记录的代码与配置；任务进展记录保存在对应规格或实施记录中。
 
-## 按模式验证
+## 常用验证命令
 
-| 模式 | 默认验证 | 不要求 |
-| --- | --- | --- |
-| Explore | 与实验直接相关的定向测试；记录配置、数据、评分口径和样本量 | 全量回归、独立审查 |
-| Standard | 受影响模块的定向测试 + `git diff --check`；`web/` 改动才 lint/build | 全量回归、多份证据文件 |
-| Strict | 定向测试 + 独立审查（或用户指定的方式）+ 回滚与恢复演练 | —— |
-
-- 定向测试优先：先跑能证伪这次改动的用例，再判断是否需要扩大范围。
-- 全量 pytest 只在改动确实跨模块时执行；通过、跳过、失败都按实际记录。
-- 独立审查只用于 Strict 任务或用户明确要求，不为普通任务默认开审查循环。
-- 阻断性缺陷（错误结果、数据损坏、安全问题、伪造证据）必须修；性能、包体积、依赖升级、告警等记为技术债务，按用户优先级排期，不自动开启无限修复循环。
+按 Matt Pocock skills 中适用的工作流选择验证范围；下列脚本是仓库命令入口，不定义额外开发流程。
 
 ## 已观察到的真实边界
 
 - 离线 QA 5 题 smoke 有告警；它是探索性程序评分，不是独立准确率。
 - 前端 build 有图谱 chunk 大于 500 kB 的告警。
-- P5 已验证实际 PostgreSQL 检索与外部 LLM 的 API 两轮研究/选定成果复用；配置为单公司、RAG 检索、每任务最多 3 次模型调用，数值核验保留 warn，不能据此宣称研究准确率或完整多检索器已验收。具体配置、失败与调用记录见 HANDOFF。
+- 历史 P5 记录：实际 PostgreSQL 检索与外部 LLM 的 API 两轮研究/选定成果复用；配置为单公司、RAG 检索、每任务最多 3 次模型调用，数值核验保留 warn，不能据此宣称研究准确率或完整多检索器已验收。具体配置、失败与调用记录见 [旧交接归档](project-tracking/archive/legacy-harness/HANDOFF.md)。
 - P12已运行真实浏览器三公司恢复链路及最终报告后的成果追问；补验同一子任务的真实语义结果进入合并候选，共享原文经审核至最终引用。流式过慢后人工中断、显式恢复完成，研究质量仍warn/partial；只验收约定的P0核心行为，不证明语义独立增量贡献或研究质量全通过。动态资料完整写入生命周期、Neo4j和生产部署未验收。
 - 浏览器测试依赖单独启动的 Vite 与 Chrome/Chromium。布局和交互用例拦截 API；P9/P10 另含真实本地 HTTP + 假模型/检索器 + 实际 LangGraph 的继续用例，仍不是真实外部服务验收。
 - 没有 Git 元数据的副本会让实验快照测试失败。
 
 ## 命令
 
-`init.sh status|doctor|check|test|e2e|eval-smoke|eval-full|task-gate|web-check|offline-api|web`；`setup` 安装锁定依赖。
+`init.sh status|doctor|check|test|e2e|eval-smoke|eval-full|web-check|offline-api|web`；`setup` 安装锁定依赖。
 
-- `check`：默认交付门槛。task-gate + 定向 Python 回归 + `git diff --check`；`web/` 有改动时追加前端 lint/build。
+- `check`：定向 Python 回归 + `git diff --check`；`web/` 有改动时追加前端 lint/build，并按风险路径追加 fault 类别。
 - `test`：pytest 全量（外部集成按测试自身条件跳过），按需使用。
 - `e2e`：需要 `AIKA_WEB_TEST_URL` 和浏览器。
 - P11 恢复故障矩阵、真实 TCP 子进程边界及浏览器拦截范围见 [故障注入与定向回归](../plan/archive/p0/p11故障注入与定向回归.md)。恢复、覆盖/核验和独立研究兼容回归纳入默认 `check`；浏览器仍需显式 `e2e`。
@@ -47,7 +38,6 @@
 
 - 图谱包体积告警、QA smoke 告警、依赖升级。
 - P12补验实测大工作区细粒度流式落盘缓慢，活动SSE时SIGTERM等待超时；本轮经SIGKILL后标准显式恢复完成，未修生产性能或优雅退出行为。
-- 任务门禁只检查清单自述一致性，不能证明证据真实；它挡不住手工填写的记录。
 
 
 P6 离线故障覆盖预算预占后的真实子进程 SIGKILL、跨 attempt 预算重建与重复操作、逐路 receipt、半草稿替换、并发答案预留以及管理只读核对；这些验证只证明适配器和存储机制，完整图恢复 worker/API 与真实模型/资料生命周期仍待后续阶段。新增预算、查询复用和管理用例纳入默认 check。
@@ -122,14 +112,9 @@ pytest 分类由 `tests/conftest.py` 的单一映射在收集阶段附加，标�
 - `fault`：子进程、信号、生命周期与恢复故障；含 budget/workspace 的崩溃子集（这些文件同时标 offline）。
 - `browser`：需要 `AIKA_WEB_TEST_URL` 与 Chrome/Chromium 的 Playwright 用例。
 - `integration`：真实 PostgreSQL/外部服务或浏览器显式 opt-in，不进入默认离线门槛。
-- `eval`：评测、benchmark、打包、task-gate 和开发工具测试。
+- `eval`：评测、benchmark、打包和开发工具测试。
 
 本轮审计：740 个顶层测试函数无跨文件重名，未发现可安全合并的重复用例；legacy 相关用例均断言当前拒绝/兼容行为（retired runner/workflow 拒绝、旧 JSON 只读、旧来源脱敏），退役专属测试未发现，故未删除。`tests/test_database_test_safety.py` 的数据库隔离与 `conftest.py` 的显式恢复 fixture 保持不变。
-
-
-## 重构 p18 的 smoke/check/CI 边界（2026-12-06）
-
-`init.sh` 单一维护 smoke 与检查：`smoke` 是离线 demo 主链路；`eval-smoke` 是 QA/Agent 小样本诊断，由每周/手动 `quality-diagnostics.yml` 运行并保留 eval 质量门槛测试；`check` 继续 task-gate、diff、directed_tests、web-check，并在风险路径变更时自动追加完整 fault（本地/CI 同一判断，`AIKA_DIFF_BASE`）。本轮 smoke、eval-smoke、core 347+1 skipped、eval gate 13 passed 均退出 0；check 先 599 passed+1 skipped（304.15s），风险检测触发 fault 90 passed（182.52s），随后前端 lint/build 通过。与 p1 的 493 passed/311.78s 对比时需注意测试数量与风险触发变化；退出 0 仅表示门槛通过，不是研究质量验收。GraphExplorer 体积告警保留；未运行真实模型/数据库/部署。
 
 
 ## 重构 p19 的脚本与安装边界（2026-12-06）

@@ -342,6 +342,7 @@ def test_api_route_table_and_domain_modules_are_stable():
     expected = {
         ("GET", "/api/status"),
         ("GET", "/api/examples"),
+        ("GET", "/api/investment/companies"),
         ("GET", "/api/eval/runs"),
         ("GET", "/api/eval/runs/{run_id}"),
         ("GET", "/api/feedback"),
@@ -387,7 +388,7 @@ def test_api_route_table_and_domain_modules_are_stable():
         if getattr(route, "path", "").startswith("/api")
         for method in getattr(route, "methods", set()) or set()
     ]
-    assert len(pairs) == len(expected) == 40
+    assert len(pairs) == len(expected) == 41
     assert set(pairs) == expected
     assert api.api_status.__module__ == "aika.api_routes.system"
     assert api.append_message.__module__ == "aika.api_routes.conversations"

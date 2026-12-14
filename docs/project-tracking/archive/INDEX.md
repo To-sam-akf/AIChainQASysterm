@@ -16,6 +16,6 @@
 
 ## 说明
 
-- 本目录**未跟踪**（untracked），不影响仓库内容；不需要时直接删除即可，相应版本仍可从 `main` 取回。
-- Harness V1 的审查报告仍在仓库里：`docs/project-tracking/AUDIT.md`、`REVIEW.md`、`REVIEW-02.md`，未归档、未改动。
+- 本目录只用于历史查阅，不作为当前项目规则或状态入口。
+- 后续 Lightweight Harness 的状态、清单和审查文件已移入 [legacy-harness](legacy-harness/README.md)，只作历史查阅。
 - 需要复现旧状态时用 `git show <commit>:<path>` 或独立 `git worktree`，不要回写当前工作树。

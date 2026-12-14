@@ -1,3 +1,4 @@
+import type { StockRequest } from "./types";
 import type {
   ApiStatus,
   ClaimReviewRequest,
@@ -128,13 +129,14 @@ export async function streamMessage(
   requestId = crypto.randomUUID(),
   signal?: AbortSignal,
   selection?: ArtifactSelection,
-  researchEnabled = false
+  researchEnabled = false,
+  investment_research?: StockRequest
 ): Promise<Conversation> {
   const response = await fetch(`/api/conversations/${encodeURIComponent(id)}/messages/stream`, {
     method: "POST", signal,
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ question, thinking_enabled: thinkingEnabled, reasoning_effort: reasoningEffort,
-      request_id: requestId, research_enabled: researchEnabled, ...selection })
+      request_id: requestId, research_enabled: researchEnabled, investment_research, ...selection })
   });
   return consumeMessageStream(response, onEvent);
 }
@@ -266,3 +268,5 @@ export async function cancelOrdinaryTask(conversationId: string, taskId: string)
   const response = await fetch(`/api/conversations/${encodeURIComponent(conversationId)}/tasks/${encodeURIComponent(taskId)}/cancel`, { method: "POST" });
   if (!response.ok) throw new Error("取消普通对话失败");
 }
+
+export const stockDirectory = () => request<Array<{ stock_code: string; company: string; full_name: string; market: string }>>("/api/investment/companies");

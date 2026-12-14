@@ -20,6 +20,7 @@ from aika.conversation_store import (
 )
 from aika.qa_engine import QAEngine
 from aika.research_protocol import PUBLIC_ARTIFACT_TYPES, last_seq, public_conversation, safe_json
+from aika.stock_entry import StockRequest, UnknownStock, directory
 from aika.research_state import Count, Identifier
 
 
@@ -43,6 +44,7 @@ class ResearchResumeRequest(BaseModel):
 
 
 class MessageCreateRequest(BaseModel):
+    investment_research: StockRequest | None = None
     question: str
     research_enabled: StrictBool = False
     thinking_enabled: bool | None = None
@@ -54,6 +56,8 @@ class MessageCreateRequest(BaseModel):
 
     @model_validator(mode="after")
     def validate_artifact_selection(self):
+        if self.investment_research and (not self.research_enabled or self.artifact_ids):
+            raise ValueError("investment_research 需要开启研究且不能引用历史成果")
         if (self.source_task_id is None) != (self.artifact_ids is None) or self.artifact_ids == []:
             raise ValueError("source_task_id 与非空 artifact_ids 必须同时提供")
         if self.artifact_ids and not self.research_enabled:
@@ -62,6 +66,11 @@ class MessageCreateRequest(BaseModel):
 
 
 router = APIRouter()
+
+
+@router.get("/investment/companies")
+def stock_directory():
+    return directory()
 
 
 def start_conversation_task(conversation_id, request, store, engine):
@@ -73,10 +82,12 @@ def start_conversation_task(conversation_id, request, store, engine):
     if request.reasoning_effort and request.reasoning_effort not in api_deps.REASONING_EFFORTS:
         raise HTTPException(status_code=400, detail="Invalid reasoning effort")
     thinking = api_deps.default_thinking_enabled() if request.thinking_enabled is None else request.thinking_enabled
-    payload = request.model_dump()
+    payload = request.model_dump(mode="json")
     payload.update(thinking_enabled=thinking, reasoning_effort=request.reasoning_effort or (api_deps.default_reasoning_effort() if thinking else ""))
     try:
         return runtime.submit(store, conversation_id, payload, engine, api_knowledge.knowledge_chat_result, api_projection.redact_deleted_sources)
+    except UnknownStock as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     except RecoveryServiceError as exc:
         raise HTTPException(status_code=503, detail=exc.payload) from None
     except SourceDeleted:
