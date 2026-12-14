@@ -21,3 +21,5 @@
 第二个验收项：币种不同（1 亿美元 vs 12,000 万元）说明“币种不同（美元、人民币），缺少同一币种的换算依据，不可比，未计算增速”；年度与第一季度说明“期间不同”；母公司口径与合并口径说明“合并范围不同”；上期为 0 元时说明“上期值为零，分母为零，未计算增速”，财务小节不出现增速；上期为负、外币同币种（首期仅覆盖人民币）、所属期未标注和完全缺少财务数据分别给出原因或资料缺口，均不伪造指数、行情或财务数字。
 
 第三个验收项：`tests/test_financial_analysis.py` 共 19 passed，覆盖同步 `/messages`、流式 `/messages/stream`、GET 会话、任务研究快照、`export?format=md|json`、模型自行写出无法复算的 35% 增速时移除、时点前后与普通研究不追加小节；渲染小节经 `verify_answer_support` 核验为 pass 且 `claims_safe` 通过。`numeric_evidence.period_change` 仅对显式公式且原值可在被引用证据中按同公司、有序会计期间对齐的跨期计算放行，既有“来源自由的跨期算式不能自证”测试保持不变。受影响既有定向回归三批 106 + 116 + 206 = 428 passed、0 failed；`git diff --check` 通过；隔离 Vite 5179 + Chrome 新增浏览器用例 `test_investment_financial_section_is_visible_and_survives_refresh` 通过，`init.sh e2e` 26 passed。未验证真实年报财务表/附注的完整句式覆盖、真实数据源、真实模型质量、外币与跨准则口径、上期为负或非年度期间的业务口径，以及结构化结果的独立 UI 面板；浏览器用例拦截 API，不替代真实后端验收。
+
+2026-12-15 批次收尾审查（固定点 8f24467）：本工单三项验收复核通过，本模块 19 passed；全量 `init.sh check`（1075 passed、29 skipped）与 `init.sh test`（1505 passed、54 skipped）退出 0，`git diff --check` 通过。审查修复与未修范围见 docs/QUALITY.md「单股研究批次收尾」。
