@@ -32,6 +32,9 @@ INDEX_NAMES = (
 INDEX_PATTERN = re.compile("|".join(re.escape(name) for name in INDEX_NAMES))
 # Aliases of the same index only; 深证综指 is a different index from 深证成指.
 CANONICAL_INDEX = {"上证综指": "上证指数", "创业板指数": "创业板指"}
+# A list such as "上证指数、深证成指分别收于…" shares one predicate after the
+# names; only separators may appear between those names.
+INDEX_SEPARATOR = re.compile(r"^[、,，/和与及跟\s]*$")
 
 DATE_PATTERNS = (
     re.compile(r"(?P<year>(?:19|20)\d{2})\s*年\s*(?P<month>1[0-2]|0?[1-9])\s*月"
@@ -163,6 +166,35 @@ def _observation_citations(rows: Iterable[Mapping[str, Any]]) -> list[str]:
                   key=_citation_order)
 
 
+def _index_quote_pairs(sentence: str) -> list[tuple[re.Match[str], re.Match[str]]]:
+    """Pair each index mention with its own quote, never a later index's value."""
+    matches = list(INDEX_PATTERN.finditer(sentence))
+    quotes = list(QUOTE.finditer(sentence))
+    pairs: list[tuple[re.Match[str], re.Match[str]]] = []
+    position = 0
+    while position < len(matches):
+        end = position + 1
+        while end < len(matches) and INDEX_SEPARATOR.fullmatch(
+                sentence[matches[end - 1].end():matches[end].start()]):
+            end += 1
+        chain = matches[position:end]
+        limit = matches[end].start() if end < len(matches) else len(sentence)
+        if len(chain) > 1:
+            following = [quote for quote in quotes
+                         if chain[-1].end() <= quote.start() < limit]
+            if len(following) >= len(chain):
+                pairs.extend(zip(chain, following[:len(chain)]))
+            # A partially quoted list is ambiguous; attributing any value would
+            # mislabel one index, so the whole list is left without a series.
+            position = end
+            continue
+        quote = QUOTE.search(sentence, chain[0].end(), limit)
+        if quote is not None:
+            pairs.append((chain[0], quote))
+        position = end
+    return pairs
+
+
 def _read_observations(text: str, card: Any, cutoff: date | None) -> dict[str, list[dict[str, Any]]]:
     citation = _citation(card)
     source = _source_text(card)
@@ -172,8 +204,7 @@ def _read_observations(text: str, card: Any, cutoff: date | None) -> dict[str, l
     forecasts: list[dict[str, Any]] = []
     for begin, end in _sentences(text):
         sentence = text[begin:end]
-        index_matches = list(INDEX_PATTERN.finditer(sentence))
-        if not index_matches:
+        if not INDEX_PATTERN.search(sentence):
             continue
         forecast = FORECAST.search(sentence)
         forecast_noted = False
@@ -188,17 +219,12 @@ def _read_observations(text: str, card: Any, cutoff: date | None) -> dict[str, l
                               "citation_id": citation})
 
         dates = _dates(sentence)
-        for index_match in index_matches:
-            if forecast is not None and index_match.start() > forecast.start():
+        for index_match, quote in _index_quote_pairs(sentence):
+            if forecast is not None and (index_match.start() > forecast.start()
+                                         or quote.start() > forecast.start()):
                 note_forecast()
                 continue
             name = CANONICAL_INDEX.get(index_match.group(0), index_match.group(0))
-            quote = QUOTE.search(sentence, index_match.end())
-            if quote is None:
-                continue
-            if forecast is not None and quote.start() > forecast.start():
-                note_forecast()
-                continue
             quote_position = quote.start()
             before = [row for row in dates if row[0] < quote_position]
             parsed_date = (before[-1][1] if before else dates[0][1] if dates else None)

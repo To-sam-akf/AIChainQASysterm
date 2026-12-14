@@ -290,6 +290,29 @@ def test_forecast_statement_inside_evidence_is_not_treated_as_a_quote():
     assert "预计" not in section
 
 
+def test_an_index_without_its_own_quote_never_borrows_a_later_index_value():
+    from aika.market_analysis import analyze_market
+
+    def analyse(text):
+        card = {"citation_id": "E1", "kind": "rag", "title": "A股市场行情日报",
+                "source": "A股市场行情日报", "source_type": "news", "evidence": text}
+        return analyze_market("浪潮信息", [card], as_of="2026-04-12T18:00:00+08:00")
+
+    # 上证指数 is only mentioned in the background clause; 10,000.00点 belongs
+    # to 深证成指 and must not become an 上证指数 observation.
+    mentioned = analyse("2026年4月10日，受上证指数走弱影响，深证成指收于10,000.00点。")
+    assert [index["name"] for index in mentioned["indices"]] == ["深证成指"]
+    assert mentioned["indices"][0]["observations"][0]["raw"] == "10,000.00点"
+    # A shared-predicate list still pairs each index with its own quote in order.
+    listed = analyse("2026年4月9日，上证指数、深证成指分别收于3,215.43点、10,000.00点。")
+    assert {index["name"]: index["observations"][0]["raw"]
+            for index in listed["indices"]} == {
+                "上证指数": "3,215.43点", "深证成指": "10,000.00点"}
+    # A partially quoted list is ambiguous and stays unpaired instead of guessing.
+    partial = analyse("2026年4月9日，上证指数、深证成指分别收于3,215.43点。")
+    assert partial["indices"] == []
+
+
 def test_quote_without_source_is_kept_as_a_gap_not_as_a_verified_series():
     from aika.market_analysis import analyze_market, render_market_section
 
