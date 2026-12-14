@@ -799,10 +799,17 @@ class LangGraphAgentRunner:
         limitations = session.progress()["unresolved_gaps"]
         ai_association = None
         ai_claims_removed = 0
+        market_analysis = None
+        market_claims_removed = 0
         industry_analysis = None
         industry_claims_removed = 0
         financial_analysis = None
         financial_claims_removed = 0
+        retrieval_outcomes = [{"tool": call.tool, **call.args}
+                              for call in state.get("all_tool_calls", [])
+                              if "retrieval_outcome" in call.args]
+        retrieval_failures = [row for row in retrieval_outcomes if row["retrieval_outcome"]
+                              in {"service_unavailable", "timeout"}]
         if self.research_runtime is not None:
             scope = self.research_runtime.investment_scope()
             if scope:
@@ -812,12 +819,22 @@ class LangGraphAgentRunner:
                                                      strip_financial_claims)
                 from aika.industry_analysis import (analyze_industry, append_industry_section,
                                                     strip_industry_claims)
+                from aika.market_analysis import (analyze_market, append_market_section,
+                                                  strip_market_claims)
                 ai_association = analyze_ai_business(
                     str(scope.get("company") or ""), evidence_cards,
                     full_name=str(scope.get("full_name") or ""),
                     stock_code=str(scope.get("stock_code") or ""))
                 answer, ai_claims_removed = strip_ai_revenue_claims(answer, ai_association)
                 answer = append_ai_business_section(answer, ai_association)
+                market_analysis = analyze_market(
+                    str(scope.get("company") or ""), evidence_cards,
+                    full_name=str(scope.get("full_name") or ""),
+                    stock_code=str(scope.get("stock_code") or ""),
+                    as_of=str(scope.get("as_of") or ""),
+                    service_failures=retrieval_failures)
+                answer, market_claims_removed = strip_market_claims(answer, market_analysis)
+                answer = append_market_section(answer, market_analysis)
                 industry_analysis = analyze_industry(
                     str(scope.get("company") or ""), evidence_cards,
                     full_name=str(scope.get("full_name") or ""),
@@ -868,6 +885,8 @@ class LangGraphAgentRunner:
             reasoning_content = ""
             if ai_association is not None and "## 业务与 AI 业务关联" not in answer:
                 answer = append_ai_business_section(answer, ai_association)
+            if market_analysis is not None and "## 大盘环境" not in answer:
+                answer = append_market_section(answer, market_analysis)
             if industry_analysis is not None and "## 行业景气" not in answer:
                 answer = append_industry_section(answer, industry_analysis)
             if financial_analysis is not None and "## 财务与确定性计算" not in answer:
@@ -964,6 +983,25 @@ class LangGraphAgentRunner:
                 "gaps": list(financial_analysis.get("gaps") or []),
                 "model_claims_removed": financial_claims_removed,
             }
+        if market_analysis is not None:
+            result["market_analysis"] = market_analysis
+            diagnostics["market_analysis"] = {
+                "version": market_analysis.get("version"),
+                "as_of": market_analysis.get("as_of"),
+                "frozen": market_analysis.get("frozen"),
+                "index_count": len(market_analysis.get("indices") or []),
+                "indices": {str(index.get("name")): {
+                    "observation_count": len(index.get("observations") or []),
+                    "change_status": (index.get("change") or {}).get("status"),
+                    "direction": (index.get("change") or {}).get("direction"),
+                } for index in market_analysis.get("indices") or []},
+                "excluded_observation_count": market_analysis.get("excluded_count"),
+                "service_failure_count": len(market_analysis.get("service_failures") or []),
+                "service_failures": list(market_analysis.get("service_failures") or []),
+                "unattributed_count": len(market_analysis.get("unattributed") or []),
+                "gaps": list(market_analysis.get("gaps") or []),
+                "model_claims_removed": market_claims_removed,
+            }
         if industry_analysis is not None:
             result["industry_analysis"] = industry_analysis
             diagnostics["industry_analysis"] = {
@@ -980,12 +1018,8 @@ class LangGraphAgentRunner:
                 "gaps": list(industry_analysis.get("gaps") or []),
                 "model_claims_removed": industry_claims_removed,
             }
-        retrieval_outcomes = [{"tool": call.tool, **call.args} for call in state.get("all_tool_calls", [])
-                              if "retrieval_outcome" in call.args]
         diagnostics["retrieval_outcomes"] = retrieval_outcomes
         # Preserve source-specific failures alongside usable evidence and gaps.
-        retrieval_failures = [row for row in retrieval_outcomes if row["retrieval_outcome"]
-                              in {"service_unavailable", "timeout"}]
         for failure in retrieval_failures:
             result["research_outputs"].setdefault("evidence_gaps", []).append({
                 "gap": f"{failure.get('backend', failure['tool'])}: {failure['retrieval_outcome']}",

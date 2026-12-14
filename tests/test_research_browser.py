@@ -191,6 +191,47 @@ def test_investment_industry_section_is_visible_and_survives_refresh(page):
     assert not [row for row in requests if row[0] == "POST"]
 
 
+def test_investment_market_section_is_visible_and_survives_refresh(page):
+    conversation = payload("completed")
+    section = (
+        "## 大盘环境\n\n"
+        "本节只使用分析时点前已公开的指数行情，描述已发生的区间变化，"
+        "不提供独立大盘方向或点位预测。\n\n"
+        "- 指数：上证指数\n"
+        "  - 观察区间：2026年4月8日 至 2026年4月10日\n"
+        "  - 指数序列：2026年4月8日 3,150.20点 [E1]；2026年4月9日 3,180.55点 [E1]；"
+        "2026年4月10日 3,215.43点 [E1]\n"
+        "  - 区间变化：3,150.20点 → 3,215.43点，变化 +65.23 点（上升）；"
+        "仅描述区间内已发生行情。[E1]\n"
+        "  - 来源：A股市场行情日报\n"
+        "- 已排除晚于分析时点的行情记录 1 条（未显示其取值，不参与区间变化与回答）。\n"
+        "- 服务故障：csv 检索服务不可用（service_unavailable）；影响：本次行情证据可能不完整，"
+        "未以推测指数或行情数字填充，其他有效内容保留。\n"
+        "- 方法边界：不生成点位预测、涨跌判断或投资建议。"
+    )
+    conversation["turns"][0].update(
+        question="大盘环境", answer=section, outcome="partial",
+        investment_research={"stock_code": "000977", "company": "浪潮信息",
+            "full_name": "浪潮电子信息产业股份有限公司", "market": "SZ",
+            "as_of": "2026-04-12T18:00:00+08:00",
+            "fundamental_months": {"min": 12, "max": 36},
+            "event_months": {"min": 1, "max": 3}, "template_version": 1})
+    requests = mock_api(page, conversation)
+    answer = page.locator(".answer-text")
+    assert answer.get_by_text("大盘环境", exact=True).is_visible()
+    assert answer.get_by_text("上证指数", exact=False).first.is_visible()
+    assert answer.get_by_text("观察区间：2026年4月8日 至 2026年4月10日", exact=False).is_visible()
+    assert answer.get_by_text("3,150.20点", exact=False).first.is_visible()
+    assert answer.get_by_text("变化 +65.23 点（上升）", exact=False).is_visible()
+    assert answer.get_by_text("来源：A股市场行情日报", exact=False).is_visible()
+    assert answer.get_by_text("已排除晚于分析时点的行情记录", exact=False).is_visible()
+    assert answer.get_by_text("服务故障：csv 检索服务不可用", exact=False).is_visible()
+    assert answer.get_by_text("不生成点位预测", exact=False).is_visible()
+    page.reload(wait_until="networkidle")
+    assert page.locator(".answer-text").get_by_text("大盘环境", exact=True).is_visible()
+    assert not [row for row in requests if row[0] == "POST"]
+
+
 def test_plan_lazy_artifacts_citation_and_selected_followup(page):
     conversation = payload()
     submitted = []
