@@ -4,7 +4,7 @@
 
 ## Problem Statement
 
-单股研究的确定性小节由九个模块组成（`ai_business`、六个分析模块与 `investment_framework`），它们都要回答同一组基础问题：一张证据卡的正文是什么、引用编号是什么、它属于公司正式披露还是第三方线索、它是不是本次研究公司的证据、引用应按什么顺序排列。这些事实目前只以 `ai_business` 的私有函数存在：21 个私有名被外部 import，共有 54 处跨模块私有 import，其中 44 处指向 `ai_business` 的读卡函数；引用排序已在四个模块各抄一份；八个 `analyze_*` 还带着一个没有任何调用方传入的 `aliases` 参数。于是 `ai_business` 事实上成了八个模块的隐式基类，读卡规则没有唯一的落点，加一节新的确定性分析就要再抄一遍。
+单股研究的确定性小节由九个模块组成（`ai_business`、六个分析模块与 `investment_framework`），它们都要回答同一组基础问题：一张证据卡的正文是什么、引用编号是什么、它属于公司正式披露还是第三方线索、它是不是本次研究公司的证据、引用应按什么顺序排列。这些事实目前只以 `ai_business` 的私有函数存在：21 个私有名被外部 import，共有 54 处跨模块私有 import，其中 44 处指向 `ai_business` 的读卡函数；引用排序已在四个模块各抄一份；七个 `analyze_*` 还带着一个没有任何调用方传入的 `aliases` 参数（`analyze_market` 原本不接收）。于是 `ai_business` 事实上成了八个模块的隐式基类，读卡规则没有唯一的落点，加一节新的确定性分析就要再抄一遍。
 
 ## Solution
 
@@ -45,7 +45,7 @@
 ### 3. 清理范围
 
 - 四个模块（`growth_analysis`、`valuation_analysis`、`judgment_analysis`、`investment_framework`）的 `_sorted_citations` 收编为读取器的 `sorted_citations`，删除四份副本。
-- 八个 `analyze_*` 的 `aliases` 参数及内部透传删除；公司别名仍由读取器经公司目录发现，输出不变。
+- 七个接收 `aliases` 的 `analyze_*` 的参数及内部透传删除（`analyze_market` 原本没有该参数；改完后八个函数均不接收）；公司别名仍由读取器经公司目录发现，输出不变。
 - 仅迁移本次界面内的读卡函数；仍留在分析模块之间的期间、单位、行情日期与指标私有引用（`financial_analysis`、`market_analysis`、`industry_analysis`、`growth_analysis` 之间的 10 处）留给候选 04 与候选 03，不在本次改动。
 
 ### 4. 交付切分
@@ -69,7 +69,7 @@
 - `tests/test_evidence_card.py` 覆盖：来源分类的优先顺序与回退、`card_text` 的回退顺序、`ResearchScope` 归属判定与范围过滤、引用排序与去重、`company_names` 的目录别名与回退；卡 02 追加四种文本原语的行为用例。
 - 既有测试只做 import 路径、`aliases` 删除与 `source_class` 改名相关调整；任何行为断言不得放宽或删除。若有测试必须调整，须在卡 Comments 说明原因并保持断言意图。
 - 单卡验收：新测试文件与直接受影响的既有测试定向通过、`git diff --check` 通过；卡 02 额外确认 `ai_business` 私有读卡名在仓库内已无跨模块引用，且剩余跨模块私有引用只属于未纳入本次的期间/单位/行情/指标类。
-- 批次收尾：`/code-review` 以 `bf88bc6` 为固定点做双轴审查与修复，随后 `init.sh check`、`init.sh test`；浏览器投资研究子集（`-k "investment_"`，隔离 Vite 5179）至少复验一次，记录实际结果与未验证范围。
+- 批次收尾：`/code-review` 以本批基线 `9e9d85e` 为固定点做双轴审查与修复，随后 `init.sh check`、`init.sh test`；浏览器投资研究子集（`-k "investment_"`，隔离 Vite 5179）至少复验一次，记录实际结果与未验证范围。
 - 全程离线假模型、合成语料与 API 拦截浏览器用例；不连接真实模型、数据库或外部数据源。
 
 ## Out of Scope
@@ -80,6 +80,6 @@
 
 ## Further Notes
 
-- 基线提交 `bf88bc6`；扫描报告 `/tmp/architecture-review-20261215-055427.html`（候选 02 为 Top recommendation，建议次序 02 → 01 → 04 → 03 → 05，06 随时）。
+- 扫描基线 `bf88bc6`，实现基线（含规格与任务卡提交）`9e9d85e`；扫描报告 `/tmp/architecture-review-20261215-055427.html`（候选 02 为 Top recommendation，建议次序 02 → 01 → 04 → 03 → 05，06 随时）。
 - 结构证据：跨模块 `from … import` 65 条，其中指向 `ai_business` 55 条；私有 54 处（44 处为读卡函数，10 处为期间/单位/行情/指标）；`_card_text`、`_citation`、`_citation_order`、`_source_text` 各被 7 个模块借用。
 - 两张卡以全新上下文子代理串行实现，末尾统一审查；不推送、不改写历史。
