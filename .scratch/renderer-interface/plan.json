@@ -1,0 +1,26 @@
+{
+  "feature": "渲染器核验 interface",
+  "slug": "renderer-interface",
+  "spec": ".scratch/renderer-interface/spec.md",
+  "stages": {
+    "grill": "done",
+    "to-spec": "done",
+    "to-tickets": "done",
+    "implement": "in_progress",
+    "review": "pending"
+  },
+  "tickets": {
+    "01": {
+      "status": "in_progress",
+      "owner": "impl-renderer-interface-01"
+    },
+    "02": {
+      "status": "pending"
+    },
+    "03": {
+      "status": "pending"
+    }
+  },
+  "waiting": [],
+  "updatedAt": "2026-12-15T20:57:49+08:00"
+}
