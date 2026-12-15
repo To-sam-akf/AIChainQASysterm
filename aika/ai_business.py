@@ -19,7 +19,11 @@ from aika.evidence_card import (
     card_text,
     citation,
     citation_order,
+    clause_negated,
+    clauses,
+    clean_clause,
     scope_cards,
+    sentences,
     source_class,
     source_text,
 )
@@ -66,13 +70,6 @@ RISK_TERMS = re.compile(
 EXPOSURE_TERMS = re.compile(r"核心敞口|直接敞口|间接敞口|仅提及")
 
 PERIOD_YEAR = re.compile(r"((?:19|20)\d{2})(?!\d)")
-YEAR_TOKEN = re.compile(r"(?:19|20)\d{2}(?:年度?|年)?")
-NUMBER_TOKEN = re.compile(
-    r"(?<![\d.])[-+]?\d[\d,]*(?:\.\d+)?\s*"
-    r"(?:个百分点|亿元|万元|元|%|％|万台|万套|万只|台|套|只|个|GB/s|Tb/s|GT/s|"
-    r"Gbps|Tbps|MW|GW|kW|PUE|ms|us|ns|tokens|parameters|家|条|项|名|项)"
-)
-BARE_NUMBER = re.compile(r"(?<![\d.])[-+]?\d[\d,]*(?:\.\d+)?(?![\d.])")
 AMOUNT = re.compile(
     r"(?P<value>\d[\d,]*(?:\.\d+)?)\s*(?P<unit>亿元|万元|元)"
 )
@@ -135,48 +132,20 @@ def _period_from_card(card: Any, text: str = "") -> str:
     return ""
 
 
-def _sentences(text: str) -> list[str]:
-    return [part.strip() for part in re.split(r"(?<=[。；;！？\n])", text) if part.strip()]
-
-
-def _clauses(sentence: str) -> list[str]:
-    return [part.strip() for part in re.split(r"[，,]", sentence) if part.strip()]
-
-
 def _negated_before(text: str, start: int) -> bool:
     prefix = text[max(0, start - 16):start]
     return bool(re.search(r"(?:未|无|没有|尚无|暂无|暂未|不|并未|未曾|不存在)[^，。；;]{0,8}$", prefix))
 
 
-def _clause_negated(clause: str) -> bool:
-    return bool(re.search(r"(?:未披露|未提及|未提供|未形成|未产生|未取得|未实现|未确认|"
-                          r"尚无|暂无|暂未|并未|未曾|没有|不存在|不涉及|不属于|不含)", clause))
-
-
-def _clean_clause(clause: str) -> str:
-    text = re.sub(r"\s+", " ", clause).strip(" -|")
-    text = text.replace("|", " ")
-    text = re.sub(r"^#+\s*", "", text)
-    # Generic prose must not assert unsupported numeric or risk facts.
-    text = NUMBER_TOKEN.sub("", text)
-    text = YEAR_TOKEN.sub("", text)
-    text = BARE_NUMBER.sub("", text)
-    text = re.sub(r"\s+", " ", text)
-    text = re.sub(r"[，,]\s*([。；;])", r"\1", text)
-    text = re.sub(r"(?:为|达|是|约|：|:)\s*$", "", text)
-    text = text.strip(" ，,。；;：:")
-    return text
-
-
 def _snippet(text: str, pattern: re.Pattern[str], limit: int = 150,
              require: re.Pattern[str] | None = None) -> str:
     selected = []
-    for sentence in _sentences(text):
-        for clause in _clauses(sentence):
+    for sentence in sentences(text):
+        for clause in clauses(sentence):
             if (pattern.search(clause) and (require is None or require.search(clause))
-                    and not _clause_negated(clause) and not RISK_TERMS.search(clause)
+                    and not clause_negated(clause) and not RISK_TERMS.search(clause)
                     and not EXPOSURE_TERMS.search(clause)):
-                cleaned = _clean_clause(clause)
+                cleaned = clean_clause(clause)
                 if cleaned and cleaned not in selected:
                     selected.append(cleaned)
             if len("；".join(selected)) >= limit:
@@ -199,9 +168,9 @@ def _concept_snippet(text: str, limit: int = 140) -> str:
     return _snippet(text, CONCEPT_TERMS, limit=limit, require=AI_TERMS)
 
 
-def _share_window(clauses: list[str], index: int) -> str:
-    parts = [clauses[index]]
-    for clause in clauses[index + 1:]:
+def _share_window(sentence_clauses: list[str], index: int) -> str:
+    parts = [sentence_clauses[index]]
+    for clause in sentence_clauses[index + 1:]:
         if SHARE_CONNECTOR.match(clause):
             parts.append(clause)
             continue
@@ -224,10 +193,10 @@ def _extract_ai_revenue(text: str, card: Any) -> tuple[list[dict[str, Any]], lis
     citation_id = citation(card)
     source = source_text(card)
     card_source_class = source_class(card)
-    for sentence in _sentences(text):
-        clauses = _clauses(sentence)
+    for sentence in sentences(text):
+        sentence_clauses = clauses(sentence)
         accepted_for_sentence = False
-        for index, clause in enumerate(clauses):
+        for index, clause in enumerate(sentence_clauses):
             for match in AI_REVENUE_CLAIM.finditer(clause):
                 if _negated_before(clause, match.start()):
                     continue
@@ -242,7 +211,8 @@ def _extract_ai_revenue(text: str, card: Any) -> tuple[list[dict[str, Any]], lis
                 tail = clause[match.end():]
                 amount_match = AMOUNT.search(tail)
                 amount = amount_match.group(0).strip() if amount_match else ""
-                ratio_value, denom_label, denom_value = _extract_share(_share_window(clauses, index))
+                ratio_value, denom_label, denom_value = _extract_share(
+                    _share_window(sentence_clauses, index))
                 if not amount and not ratio_value:
                     continue
                 accepted_for_sentence = True
@@ -330,9 +300,9 @@ def _extract_share(sentence: str) -> tuple[str, str, str]:
 
 def _ai_supply_clauses(text: str, *, formal: bool) -> list[str]:
     output = []
-    for sentence in _sentences(text):
-        for clause in _clauses(sentence):
-            if not AI_TERMS.search(clause) or _clause_negated(clause):
+    for sentence in sentences(text):
+        for clause in clauses(sentence):
+            if not AI_TERMS.search(clause) or clause_negated(clause):
                 continue
             if re.search(r"位于|处于|产业链|上游|中游|下游|环节", clause):
                 continue
@@ -349,7 +319,7 @@ def _ai_supply_clauses(text: str, *, formal: bool) -> list[str]:
             else:
                 matches = SUPPLY_FACT_TERMS.search(clause)
             if matches and not RISK_TERMS.search(clause) and not EXPOSURE_TERMS.search(clause):
-                cleaned = _clean_clause(clause)
+                cleaned = clean_clause(clause)
                 if cleaned and cleaned not in output:
                     output.append(cleaned)
     return output

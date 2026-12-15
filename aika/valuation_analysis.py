@@ -20,12 +20,12 @@ import re
 from decimal import Decimal
 from typing import Any, Iterable, Mapping
 
-from aika.ai_business import _sentences
 from aika.evidence_card import (
     ResearchScope,
     card_text,
     citation,
     scope_cards,
+    sentences,
     sorted_citations,
     source_class,
     source_text,
@@ -107,7 +107,7 @@ def _market_observations(scope: ResearchScope, cards: Iterable[Any], *,
         card_source_class = source_class(card)
         citation_id = citation(card)
         source = source_text(card)
-        for sentence in _sentences(text):
+        for sentence in sentences(text):
             amounts = list(MARKET_CAP.finditer(sentence))
             if not amounts:
                 continue

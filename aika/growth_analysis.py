@@ -21,14 +21,17 @@ from __future__ import annotations
 import re
 from typing import Any, Iterable, Mapping
 
-from aika.ai_business import (RISK_TERMS, _clause_negated, _clauses,
-                              _clean_clause, _sentences)
+from aika.ai_business import RISK_TERMS
 from aika.evidence_card import (
     SOURCE_COMPANY,
     ResearchScope,
     card_text,
     citation,
+    clause_negated,
+    clauses,
+    clean_clause,
     scope_cards,
+    sentences,
     sorted_citations,
     source_class,
     source_text,
@@ -135,14 +138,14 @@ def _demand_stage(industry: Any) -> dict[str, Any]:
 
 def _order_clauses(text: str) -> list[str]:
     output: list[str] = []
-    for sentence in _sentences(text):
-        for clause in _clauses(sentence):
-            if not ORDER_TERMS.search(clause) or _clause_negated(clause):
+    for sentence in sentences(text):
+        for clause in clauses(sentence):
+            if not ORDER_TERMS.search(clause) or clause_negated(clause):
                 continue
             if (RISK_TERMS.search(clause) or COUNTER_TERMS.search(clause)
                     or COMPETITION_TERMS.search(clause)):
                 continue
-            cleaned = _clean_clause(clause)
+            cleaned = clean_clause(clause)
             if cleaned and cleaned not in output:
                 output.append(cleaned)
     return output
@@ -186,13 +189,13 @@ def _risk_stage(scope: ResearchScope, cards: Iterable[Any]) -> dict[str, list[di
         card_source_class = source_class(card)
         citation_id = citation(card)
         source = source_text(card)
-        for sentence in _sentences(text):
-            for clause in _clauses(sentence):
-                if _clause_negated(clause):
+        for sentence in sentences(text):
+            for clause in clauses(sentence):
+                if clause_negated(clause):
                     continue
                 if not (RISK_TERMS.search(clause) or COUNTER_TERMS.search(clause)):
                     continue
-                cleaned = _clean_clause(clause)
+                cleaned = clean_clause(clause)
                 if not cleaned:
                     continue
                 item = {"text": cleaned, "citation_id": citation_id, "source": source,

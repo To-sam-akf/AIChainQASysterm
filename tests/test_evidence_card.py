@@ -15,8 +15,12 @@ from aika.evidence_card import (
     card_text,
     citation,
     citation_order,
+    clause_negated,
+    clauses,
+    clean_clause,
     company_names,
     scope_cards,
+    sentences,
     sorted_citations,
     source_class,
     source_text,
@@ -173,3 +177,43 @@ def test_scope_cards_filters_preserving_order_and_accepts_iterables():
     assert scope_cards(cards, ResearchScope()) == []
     assert scope_cards([], scope) == []
     assert cards == [matching, other, empty_body, body_match, alias_match]
+
+
+def test_sentences_split_on_terminal_punctuation_trim_and_drop_empty():
+    assert sentences("第一句。第二句；第三句;第四句！第五句？\n第六句") == [
+        "第一句。", "第二句；", "第三句;", "第四句！", "第五句？", "第六句"]
+    assert sentences("甲，乙。丙") == ["甲，乙。", "丙"]
+    assert sentences("  \n ") == []
+    assert sentences("") == []
+
+
+def test_clauses_split_on_chinese_and_ascii_commas_and_trim():
+    assert clauses("甲公司，乙业务, 丙业务 ") == ["甲公司", "乙业务", "丙业务"]
+    assert clauses("无逗号") == ["无逗号"]
+    assert clauses("， , ") == []
+    assert clauses("") == []
+
+
+def test_clause_negated_detects_negation_phrases_without_matching_affirmatives():
+    for clause in (
+        "公司未披露AI收入", "公司未提及相关业务", "公司尚无相关产品",
+        "公司暂未产生收入", "公司不存在该业务", "公司不涉及该领域",
+        "公司不含该产品", "公司尚未形成收入",
+    ):
+        assert clause_negated(clause) is True, clause
+    for clause in ("公司已披露AI收入", "公司已批量供货", "公司属于该行业", ""):
+        assert clause_negated(clause) is False, clause
+
+
+def test_clean_clause_strips_markup_numbers_years_and_trailing_connectors():
+    assert clean_clause("  - | ## 2025年公司AI服务器收入为10亿元 |  ") == "公司AI服务器收入"
+    assert clean_clause("2025年度公司营业收入为50亿元") == "公司营业收入"
+    assert clean_clause("公司订单金额为 1,200 万元") == "公司订单金额"
+    assert clean_clause("公司AI收入占比为20%") == "公司AI收入占比"
+    assert clean_clause("公司客户数为12") == "公司客户数"
+    assert clean_clause("公司主要产品为AI服务器。") == "公司主要产品为AI服务器"
+    assert clean_clause("公司经营稳定，。") == "公司经营稳定"
+    assert clean_clause("## 标题") == "标题"
+    assert clean_clause("第一 | 第二") == "第一 第二"
+    assert clean_clause("，,。；;：:") == ""
+    assert clean_clause("   ") == ""

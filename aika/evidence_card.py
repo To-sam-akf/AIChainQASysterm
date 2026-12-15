@@ -1,9 +1,10 @@
-"""Evidence card identity, source, ownership and citation reading.
+"""Evidence card identity, source, ownership, citation and text reading.
 
 Single-stock deterministic analyses share one definition of what an evidence
 card says, where it comes from, whether it belongs to the research company and
-how its citations are ordered. The module exposes pure functions plus one
-frozen research scope value; no reader class or cached value object is added.
+how its citations are ordered, along with the sentence/clause primitives used to
+read card prose. The module exposes pure functions plus one frozen research
+scope value; no reader class or cached value object is added.
 """
 from __future__ import annotations
 
@@ -41,6 +42,14 @@ COMPANY_REPORT_IDS = ("annual_", "annual-", "halfyear_", "half_year_", "half-yea
                       "announcement_")
 THIRD_PARTY_REPORT_IDS = ("research_", "research-", "industry_", "industry-", "tech_",
                           "news_", "media_", "article_")
+
+YEAR_TOKEN = re.compile(r"(?:19|20)\d{2}(?:年度?|年)?")
+NUMBER_TOKEN = re.compile(
+    r"(?<![\d.])[-+]?\d[\d,]*(?:\.\d+)?\s*"
+    r"(?:个百分点|亿元|万元|元|%|％|万台|万套|万只|台|套|只|个|GB/s|Tb/s|GT/s|"
+    r"Gbps|Tbps|MW|GW|kW|PUE|ms|us|ns|tokens|parameters|家|条|项|名|项)"
+)
+BARE_NUMBER = re.compile(r"(?<![\d.])[-+]?\d[\d,]*(?:\.\d+)?(?![\d.])")
 
 
 @dataclass(frozen=True)
@@ -170,3 +179,35 @@ def scope_cards(cards: Iterable[Any], scope: ResearchScope) -> list[Any]:
     if not names:
         return []
     return [card for card in cards if _matches_scope(card, names)]
+
+
+def sentences(text: str) -> list[str]:
+    """Split card prose into trimmed sentences on terminal punctuation or newline."""
+    return [part.strip() for part in re.split(r"(?<=[。；;！？\n])", text) if part.strip()]
+
+
+def clauses(sentence: str) -> list[str]:
+    """Split one sentence into trimmed clauses on Chinese and ASCII commas."""
+    return [part.strip() for part in re.split(r"[，,]", sentence) if part.strip()]
+
+
+def clause_negated(clause: str) -> bool:
+    """Return whether a clause contains a negation phrase that withholds the fact."""
+    return bool(re.search(r"(?:未披露|未提及|未提供|未形成|未产生|未取得|未实现|未确认|"
+                          r"尚无|暂无|暂未|并未|未曾|没有|不存在|不涉及|不属于|不含)", clause))
+
+
+def clean_clause(clause: str) -> str:
+    """Return a clause stripped of markup, numbers, years and trailing connectors."""
+    text = re.sub(r"\s+", " ", clause).strip(" -|")
+    text = text.replace("|", " ")
+    text = re.sub(r"^#+\s*", "", text)
+    # Generic prose must not assert unsupported numeric or risk facts.
+    text = NUMBER_TOKEN.sub("", text)
+    text = YEAR_TOKEN.sub("", text)
+    text = BARE_NUMBER.sub("", text)
+    text = re.sub(r"\s+", " ", text)
+    text = re.sub(r"[，,]\s*([。；;])", r"\1", text)
+    text = re.sub(r"(?:为|达|是|约|：|:)\s*$", "", text)
+    text = text.strip(" ，,。；;：:")
+    return text

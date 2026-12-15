@@ -21,13 +21,16 @@ from __future__ import annotations
 import re
 from typing import Any, Iterable, Mapping
 
-from aika.ai_business import _clause_negated, _clauses, _clean_clause, _sentences
 from aika.evidence_card import (
     SOURCE_COMPANY,
     ResearchScope,
     card_text,
     citation,
+    clause_negated,
+    clauses,
+    clean_clause,
     scope_cards,
+    sentences,
     sorted_citations,
     source_class,
     source_text,
@@ -460,15 +463,15 @@ def _event_rows(scope: ResearchScope, cards: Iterable[Any]) -> dict[str, list[di
         formal = source_class(card) == SOURCE_COMPANY
         citation_id = citation(card)
         source = source_text(card)
-        for sentence in _sentences(text):
-            for clause in _clauses(sentence):
-                if not clause or _clause_negated(clause):
+        for sentence in sentences(text):
+            for clause in clauses(sentence):
+                if not clause or clause_negated(clause):
                     continue
                 positive = POSITIVE_EVENTS.search(clause)
                 negative = NEGATIVE_EVENTS.search(clause)
                 if not positive and not negative:
                     continue
-                cleaned = _clean_clause(clause)
+                cleaned = clean_clause(clause)
                 if not cleaned:
                     continue
                 kind = "negative" if negative else "positive"
