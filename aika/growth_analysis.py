@@ -38,7 +38,7 @@ from aika.evidence_card import (
 )
 from aika.industry_analysis import _caliber_text, _period_rank
 
-SECTION_TITLE = "## 经营、竞争与成长"
+_HEADING = "## 经营、竞争与成长"
 STAGE_LABELS = {"demand": "需求", "order": "订单", "revenue": "收入", "profit": "利润"}
 FINANCIAL_STAGES = (("revenue", "revenue", "收入"), ("net_profit", "profit", "利润"))
 METHOD_NOTE = (
@@ -372,7 +372,7 @@ def analyze_growth(company: str, cards: Iterable[Any], *, full_name: str = "",
         "company": company,
         "full_name": str(full_name or ""),
         "stock_code": stock_code,
-        "section_title": SECTION_TITLE,
+        "section_title": _HEADING,
         "chain": chain,
         "links": links,
         "breakpoints": breakpoints,
@@ -479,7 +479,7 @@ def render_growth_section(analysis: Mapping[str, Any] | None) -> str:
     """Render the user-visible section under company research."""
     if not isinstance(analysis, Mapping):
         return ""
-    lines = [SECTION_TITLE, "", INTRO, ""]
+    lines = [_HEADING, "", INTRO, ""]
     chain = list(analysis.get("chain") or [])
     if chain:
         lines.extend(_demand_lines(chain[0]))
@@ -555,14 +555,6 @@ def _order_line(items: Iterable[Mapping[str, Any]]) -> str:
     if sources:
         tail += "（来源：" + "、".join(sources) + "）"
     return f"- 订单（事实）：公司正式披露：{'；'.join(parts)}{(' ' + tail) if tail else ''}。"
-
-
-def append_growth_section(answer: str, analysis: Mapping[str, Any] | None) -> str:
-    section = render_growth_section(analysis)
-    if not section:
-        return answer
-    base = str(answer or "").rstrip()
-    return (base + "\n\n" + section) if base else section
 
 
 def strip_growth_claims(answer: str, analysis: Mapping[str, Any] | None) -> tuple[str, int]:

@@ -30,7 +30,7 @@ from aika.evidence_card import (
     source_text,
 )
 
-SECTION_TITLE = "## 财务与确定性计算"
+_HEADING = "## 财务与确定性计算"
 
 CURRENCY_LABELS = {"CNY": "人民币", "USD": "美元", "HKD": "港元"}
 CURRENCY_PREFIX = (("美元", "USD"), ("港元", "HKD"), ("人民币", "CNY"))
@@ -460,7 +460,7 @@ def analyze_financials(company: str, cards: Iterable[Any], *, full_name: str = "
         "company": company,
         "full_name": str(full_name or ""),
         "stock_code": stock_code,
-        "section_title": SECTION_TITLE,
+        "section_title": _HEADING,
         "metrics": metrics,
         "third_party_leads": [_public_lead(item) for item in _dedupe_leads(third_party)[:4]],
         "gaps": list(dict.fromkeys(gaps))[:8],
@@ -555,7 +555,7 @@ def render_financial_section(analysis: Mapping[str, Any] | None) -> str:
     """Render the user-visible section; every number carries value, unit and citation."""
     if not isinstance(analysis, Mapping):
         return ""
-    lines = [SECTION_TITLE, ""]
+    lines = [_HEADING, ""]
     lines.append("本节只使用分析时点前已公开的公司正式披露，保留原值、单位、公式与引用；"
                  "不可比或分母为零时不输出增速。")
     lines.append("")
@@ -575,14 +575,6 @@ def render_financial_section(analysis: Mapping[str, Any] | None) -> str:
     for gap in gaps[:4]:
         lines.append(f"- 资料缺口：{gap}")
     return "\n".join(lines).strip()
-
-
-def append_financial_section(answer: str, analysis: Mapping[str, Any] | None) -> str:
-    section = render_financial_section(analysis)
-    if not section:
-        return answer
-    base = str(answer or "").rstrip()
-    return (base + "\n\n" + section) if base else section
 
 
 def strip_financial_claims(answer: str, analysis: Mapping[str, Any] | None) -> tuple[str, int]:

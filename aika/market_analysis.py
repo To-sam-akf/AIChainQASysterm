@@ -23,7 +23,7 @@ from aika.evidence_card import (
     source_text,
 )
 
-SECTION_TITLE = "## 大盘环境"
+_HEADING = "## 大盘环境"
 METHOD_NOTE = ("指数行情按证据中的明确日期冻结，只对同一指数的区间首尾做确定性比较；"
                "不生成点位预测、涨跌判断或投资建议。")
 INTRO = ("本节只使用分析时点前已公开的指数行情，描述已发生的区间变化，"
@@ -359,7 +359,7 @@ def analyze_market(company: str, cards: Iterable[Any], *, full_name: str = "",
         "full_name": scope.full_name,
         "stock_code": scope.stock_code,
         "as_of": str(as_of or ""),
-        "section_title": SECTION_TITLE,
+        "section_title": _HEADING,
         "frozen": True,
         "indices": indices,
         "unattributed": unattributed,
@@ -402,7 +402,7 @@ def render_market_section(analysis: Mapping[str, Any] | None) -> str:
     """Render the user-visible section; every quote carries a date, source and citation."""
     if not isinstance(analysis, Mapping):
         return ""
-    lines = [SECTION_TITLE, "", INTRO]
+    lines = [_HEADING, "", INTRO]
     for index in list(analysis.get("indices") or [])[:4]:
         lines.append(f"- 指数：{index.get('name')}")
         window = index.get("window") or {}
@@ -436,14 +436,6 @@ def render_market_section(analysis: Mapping[str, Any] | None) -> str:
                      "未以推测指数或行情数字填充，其他有效内容保留。")
     lines.append(f"- 方法边界：{analysis.get('method_note') or METHOD_NOTE}")
     return "\n".join(lines).strip()
-
-
-def append_market_section(answer: str, analysis: Mapping[str, Any] | None) -> str:
-    section = render_market_section(analysis)
-    if not section:
-        return answer
-    base = str(answer or "").rstrip()
-    return (base + "\n\n" + section) if base else section
 
 
 def _normalize_level(value: str) -> str:

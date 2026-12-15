@@ -35,6 +35,8 @@ GRADE_LABELS = {
     "unknown": "未知",
 }
 
+_HEADING = "## 业务与 AI 业务关联"
+
 AI_TERMS = re.compile(
     r"(?<![A-Za-z])AI(?![A-Za-z])|人工智能|生成式|AIGC|大模型|智算|智能算力|算力|"
     r"GPU|NPU|TPU|深度学习|机器学习|LLM|"
@@ -570,7 +572,7 @@ def render_ai_business_section(analysis: Mapping[str, Any] | None) -> str:
     if not isinstance(analysis, Mapping):
         return ""
     company = str(analysis.get("company") or "").strip() or "该公司"
-    lines = ["## 业务与 AI 业务关联", ""]
+    lines = [_HEADING, ""]
     level_label = str(analysis.get("level_label") or GRADE_LABELS.get(str(analysis.get("level")), "未知"))
     basis_label = str(analysis.get("basis_label") or "")
     first = f"- {company} AI 业务关联分级：**{level_label}**"
@@ -639,14 +641,6 @@ def render_ai_business_section(analysis: Mapping[str, Any] | None) -> str:
     for gap in gaps[:4]:
         lines.append(f"- {gap}")
     return "\n".join(lines).strip()
-
-
-def append_ai_business_section(answer: str, analysis: Mapping[str, Any] | None) -> str:
-    section = render_ai_business_section(analysis)
-    if not section:
-        return answer
-    base = str(answer or "").rstrip()
-    return (base + "\n\n" + section) if base else section
 
 
 def strip_ai_revenue_claims(answer: str, analysis: Mapping[str, Any] | None) -> tuple[str, int]:

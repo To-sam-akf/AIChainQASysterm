@@ -10,11 +10,39 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from aika import (ai_business, financial_analysis, growth_analysis, industry_analysis,
+                  investment_framework, judgment_analysis, market_analysis,
+                  valuation_analysis)
+from aika.research_recovery import read_graph_checkpoint
+from aika.research_state import ResearchState
 from aika.section_composition import compose_research_answer, ensure_research_sections
+from tests.support.investment import (SummaryLLM, build_stock_session, close_stock_session,
+                                      submit_stock_turn)
 
 FIXTURES = Path(__file__).parent / "fixtures"
 FIDELITY = json.loads((FIXTURES / "investment_fidelity.json").read_text(encoding="utf-8"))
 EXPECTED = json.loads((FIXTURES / "section_composition.json").read_text(encoding="utf-8"))
+
+SECTION_ORDER = ("ai_business", "market", "industry", "financial", "growth",
+                 "valuation", "judgment", "framework")
+SECTION_MODULES = {
+    "ai_business": (ai_business, "analyze_ai_business", "render_ai_business_section",
+                    "strip_ai_revenue_claims", "append_ai_business_section"),
+    "market": (market_analysis, "analyze_market", "render_market_section",
+               "strip_market_claims", "append_market_section"),
+    "industry": (industry_analysis, "analyze_industry", "render_industry_section",
+                 "strip_industry_claims", "append_industry_section"),
+    "financial": (financial_analysis, "analyze_financials", "render_financial_section",
+                  "strip_financial_claims", "append_financial_section"),
+    "growth": (growth_analysis, "analyze_growth", "render_growth_section",
+               "strip_growth_claims", "append_growth_section"),
+    "valuation": (valuation_analysis, "analyze_valuation", "render_valuation_section",
+                  "strip_valuation_claims", "append_valuation_section"),
+    "judgment": (judgment_analysis, "analyze_judgment", "render_judgment_section",
+                 "strip_judgment_claims", "append_judgment_section"),
+    "framework": (investment_framework, "analyze_framework", "render_framework_section",
+                  "strip_framework_claims", "append_framework_section"),
+}
 
 
 def _analyses():
@@ -139,3 +167,64 @@ def test_ensure_research_sections_appends_missing_sections_once_in_order_without
 def test_ensure_research_sections_skips_sections_with_empty_render():
     answer = ensure_research_sections("保留的模型草稿正文。", {"market": []})
     assert answer == "保留的模型草稿正文。"
+
+
+def test_section_modules_no_longer_export_append_helpers_or_public_headings():
+    headings = {FIDELITY[key]["rendered"].splitlines()[0] for key in SECTION_ORDER}
+    assert len(headings) == len(SECTION_ORDER)
+    for key, (module, analyze, render, strip, legacy_append) in SECTION_MODULES.items():
+        for name in (analyze, render, strip):
+            assert callable(getattr(module, name, None)), (key, name)
+        assert not hasattr(module, legacy_append), (key, legacy_append)
+        assert not hasattr(module, "SECTION_TITLE"), key
+        public = {name: value for name, value in vars(module).items()
+                  if not name.startswith("_")}
+        assert not any(name.startswith("append_") for name in public), key
+        assert not any(isinstance(value, str) and value in headings
+                       for value in public.values()), key
+
+
+class _UnverifiableDraftLLM(SummaryLLM):
+    """Return a draft with a numeric claim no deterministic section supports."""
+
+    def _answer(self, text):
+        return ("1. 浪潮信息主营业务为AI服务器 [E1]。\n"
+                "2. 浪潮信息 2026 年机柜出货量将达到 999 台 [E1]。")
+
+
+def test_session_verification_failure_rebuild_reappends_missing_sections_once(
+        tmp_path, monkeypatch):
+    documents = [{
+        "report_id": "annual_000977_2025",
+        "text": ("公司2025年度AI服务器业务收入为10亿元，营业收入为50亿元。"
+                 "公司主营业务为AI服务器及算力基础设施的研发、生产和销售，位于服务器整机环节。"),
+        "title": "2025年年度报告", "source_type": "company_annual_report",
+        "period": "2025", "published_at": "2026-04-01", "page": "12",
+        "section": "主营业务",
+    }]
+    session = build_stock_session(tmp_path, monkeypatch,
+                                  model=_UnverifiableDraftLLM(agents=("rag",)),
+                                  documents=documents)
+    try:
+        turn = submit_stock_turn(session, question="主营业务与 AI 业务关联")
+        # The draft keeps its unsupported number through every claim stripper,
+        # so the first verification fails and the rebuild replaces the answer
+        # with evidence excerpts. The publication contract rejects quoted-only
+        # rebuilt answers (no answered coverage cells), so the task blocks at
+        # publish; the rebuilt answer is asserted from the verify checkpoint.
+        assert turn["status"] == "blocked"
+        assert "报告未通过核验" in turn["error"]
+        state = ResearchState.model_validate(
+            session.store.task(session.cid, turn["task_id"])["research"])
+        rebuilt = read_graph_checkpoint(session.store, state)["result"]["answer"]
+        assert rebuilt.startswith("回答边界：")
+        assert "2026" not in rebuilt and "999" not in rebuilt
+        headings = [FIDELITY[key]["rendered"].splitlines()[0] for key in SECTION_ORDER]
+        lines = rebuilt.splitlines()
+        assert [lines.count(heading) for heading in headings] == [1] * len(headings)
+        positions = [lines.index(heading) for heading in headings]
+        assert positions == sorted(positions)
+        assert read_graph_checkpoint(
+            session.store, state)["result"]["verification"]["status"] == "pass"
+    finally:
+        close_stock_session(session)

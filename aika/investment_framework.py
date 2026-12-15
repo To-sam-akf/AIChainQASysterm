@@ -39,7 +39,7 @@ from aika.evidence_card import (
     source_text,
 )
 
-SECTION_TITLE = "## 投资框架与规则适用"
+_HEADING = "## 投资框架与规则适用"
 TEMPLATE_LABEL = "通用研究模板"
 DIMENSION_ORDER = ("industry_theme", "style_factor", "company_attribute",
                    "industry_prosperity")
@@ -318,7 +318,7 @@ def analyze_framework(company: str, cards: Iterable[Any], *, framework: Any = No
         "full_name": str(full_name or ""),
         "stock_code": stock_code,
         "as_of": str(as_of or ""),
-        "section_title": SECTION_TITLE,
+        "section_title": _HEADING,
         "template_mode": template_mode,
         "framework": summary,
         "dimensions": dims,
@@ -533,7 +533,7 @@ def render_framework_section(analysis: Mapping[str, Any] | None) -> str:
     """Render the user-visible framework/template section."""
     if not isinstance(analysis, Mapping):
         return ""
-    lines = [SECTION_TITLE, "", INTRO, ""]
+    lines = [_HEADING, "", INTRO, ""]
     framework = analysis.get("framework") or {}
     if analysis.get("template_mode") == "framework":
         lines.append(f"- 框架：{framework.get('name')}（版本：{framework.get('version')}，"
@@ -572,14 +572,6 @@ def render_framework_section(analysis: Mapping[str, Any] | None) -> str:
         lines.append("")
     lines.append(f"- 方法边界：{analysis.get('method_note') or METHOD_NOTE}")
     return "\n".join(lines).strip()
-
-
-def append_framework_section(answer: str, analysis: Mapping[str, Any] | None) -> str:
-    section = render_framework_section(analysis)
-    if not section:
-        return answer
-    base = str(answer or "").rstrip()
-    return (base + "\n\n" + section) if base else section
 
 
 def strip_framework_claims(answer: str,

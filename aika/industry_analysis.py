@@ -30,7 +30,7 @@ from aika.evidence_card import (
 )
 from aika.financial_analysis import _period_from_text
 
-SECTION_TITLE = "## 行业景气"
+_HEADING = "## 行业景气"
 
 PUBLISHER_OFFICIAL = "official"
 PUBLISHER_THIRD_PARTY = "third_party"
@@ -479,7 +479,7 @@ def analyze_industry(company: str, cards: Iterable[Any], *, full_name: str = "",
         "stock_code": stock_code,
         "segment": segment_value,
         "segment_source": segment_source,
-        "section_title": SECTION_TITLE,
+        "section_title": _HEADING,
         "indicators": indicators,
         "third_party_leads": leads,
         "unattributed": unattributed,
@@ -540,7 +540,7 @@ def render_industry_section(analysis: Mapping[str, Any] | None) -> str:
     """Render the user-visible section; every fact carries publisher, caliber and citation."""
     if not isinstance(analysis, Mapping):
         return ""
-    lines = [SECTION_TITLE, ""]
+    lines = [_HEADING, ""]
     segment = str(analysis.get("segment") or "").strip()
     if segment:
         lines.append(f"- 细分行业：{segment}（来自公司目录的产业链环节，仅用于筛选适用指标，"
@@ -587,14 +587,6 @@ def render_industry_section(analysis: Mapping[str, Any] | None) -> str:
         lines.append(f"- 资料缺口：{gap}")
     lines.append(f"- 方法边界：{analysis.get('method_note') or METHOD_NOTE}")
     return "\n".join(lines).strip()
-
-
-def append_industry_section(answer: str, analysis: Mapping[str, Any] | None) -> str:
-    section = render_industry_section(analysis)
-    if not section:
-        return answer
-    base = str(answer or "").rstrip()
-    return (base + "\n\n" + section) if base else section
 
 
 def strip_industry_claims(answer: str, analysis: Mapping[str, Any] | None) -> tuple[str, int]:

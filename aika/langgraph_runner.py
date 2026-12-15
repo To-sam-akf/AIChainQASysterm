@@ -798,21 +798,15 @@ class LangGraphAgentRunner:
         session = state["research_session"]
         limitations = session.progress()["unresolved_gaps"]
         ai_association = None
-        ai_claims_removed = 0
         market_analysis = None
-        market_claims_removed = 0
         industry_analysis = None
-        industry_claims_removed = 0
         financial_analysis = None
-        financial_claims_removed = 0
         growth_analysis = None
-        growth_claims_removed = 0
         valuation_analysis = None
-        valuation_claims_removed = 0
         judgment_analysis = None
-        judgment_claims_removed = 0
         framework_analysis = None
-        framework_claims_removed = 0
+        analyses: dict[str, Any] = {}
+        claims_removed: dict[str, int] = {}
         retrieval_outcomes = [{"tool": call.tool, **call.args}
                               for call in state.get("all_tool_calls", [])
                               if "retrieval_outcome" in call.args]
@@ -821,68 +815,46 @@ class LangGraphAgentRunner:
         if self.research_runtime is not None:
             scope = self.research_runtime.investment_scope()
             if scope:
-                from aika.ai_business import (analyze_ai_business, append_ai_business_section,
-                                              strip_ai_revenue_claims)
-                from aika.financial_analysis import (analyze_financials, append_financial_section,
-                                                     strip_financial_claims)
-                from aika.growth_analysis import (analyze_growth, append_growth_section,
-                                                  strip_growth_claims)
-                from aika.industry_analysis import (analyze_industry, append_industry_section,
-                                                    strip_industry_claims)
-                from aika.market_analysis import (analyze_market, append_market_section,
-                                                  strip_market_claims)
-                from aika.valuation_analysis import (analyze_valuation,
-                                                     append_valuation_section,
-                                                     strip_valuation_claims)
-                from aika.judgment_analysis import (analyze_judgment,
-                                                    append_judgment_section,
-                                                    strip_judgment_claims)
-                from aika.investment_framework import (analyze_framework,
-                                                       append_framework_section,
-                                                       strip_framework_claims)
+                from aika.ai_business import analyze_ai_business
+                from aika.financial_analysis import analyze_financials
+                from aika.growth_analysis import analyze_growth
+                from aika.industry_analysis import analyze_industry
+                from aika.market_analysis import analyze_market
+                from aika.section_composition import (compose_research_answer,
+                                                      ensure_research_sections)
+                from aika.valuation_analysis import analyze_valuation
+                from aika.judgment_analysis import analyze_judgment
+                from aika.investment_framework import analyze_framework
                 ai_association = analyze_ai_business(
                     str(scope.get("company") or ""), evidence_cards,
                     full_name=str(scope.get("full_name") or ""),
                     stock_code=str(scope.get("stock_code") or ""))
-                answer, ai_claims_removed = strip_ai_revenue_claims(answer, ai_association)
-                answer = append_ai_business_section(answer, ai_association)
                 market_analysis = analyze_market(
                     str(scope.get("company") or ""), evidence_cards,
                     full_name=str(scope.get("full_name") or ""),
                     stock_code=str(scope.get("stock_code") or ""),
                     as_of=str(scope.get("as_of") or ""),
                     service_failures=retrieval_failures)
-                answer, market_claims_removed = strip_market_claims(answer, market_analysis)
-                answer = append_market_section(answer, market_analysis)
                 industry_analysis = analyze_industry(
                     str(scope.get("company") or ""), evidence_cards,
                     full_name=str(scope.get("full_name") or ""),
                     stock_code=str(scope.get("stock_code") or ""))
-                answer, industry_claims_removed = strip_industry_claims(answer, industry_analysis)
-                answer = append_industry_section(answer, industry_analysis)
                 financial_analysis = analyze_financials(
                     str(scope.get("company") or ""), evidence_cards,
                     full_name=str(scope.get("full_name") or ""),
                     stock_code=str(scope.get("stock_code") or ""))
-                answer, financial_claims_removed = strip_financial_claims(answer, financial_analysis)
-                answer = append_financial_section(answer, financial_analysis)
                 growth_analysis = analyze_growth(
                     str(scope.get("company") or ""), evidence_cards,
                     full_name=str(scope.get("full_name") or ""),
                     stock_code=str(scope.get("stock_code") or ""),
                     industry_analysis=industry_analysis,
                     financial_analysis=financial_analysis)
-                answer, growth_claims_removed = strip_growth_claims(answer, growth_analysis)
                 valuation_analysis = analyze_valuation(
                     str(scope.get("company") or ""), evidence_cards,
                     full_name=str(scope.get("full_name") or ""),
                     stock_code=str(scope.get("stock_code") or ""),
                     as_of=str(scope.get("as_of") or ""),
                     financial_analysis=financial_analysis)
-                # Strip model-authored valuation claims before deterministic
-                # sections are appended, so their own boundary notes survive.
-                answer, valuation_claims_removed = strip_valuation_claims(
-                    answer, valuation_analysis)
                 judgment_analysis = analyze_judgment(
                     str(scope.get("company") or ""), evidence_cards,
                     full_name=str(scope.get("full_name") or ""),
@@ -894,12 +866,6 @@ class LangGraphAgentRunner:
                     financial_analysis=financial_analysis,
                     growth_analysis=growth_analysis,
                     valuation_analysis=valuation_analysis)
-                # Strip model conclusions before the deterministic sections are
-                # appended, so their own boundary notes survive.
-                answer, judgment_claims_removed = strip_judgment_claims(
-                    answer, judgment_analysis)
-                # The framework rules only explain applicability and unmet
-                # conditions; they never change the deterministic directions.
                 framework_analysis = analyze_framework(
                     str(scope.get("company") or ""), evidence_cards,
                     framework=scope.get("framework"),
@@ -908,12 +874,17 @@ class LangGraphAgentRunner:
                     as_of=str(scope.get("as_of") or ""),
                     industry_analysis=industry_analysis,
                     financial_analysis=financial_analysis)
-                answer, framework_claims_removed = strip_framework_claims(
-                    answer, framework_analysis)
-                answer = append_growth_section(answer, growth_analysis)
-                answer = append_valuation_section(answer, valuation_analysis)
-                answer = append_judgment_section(answer, judgment_analysis)
-                answer = append_framework_section(answer, framework_analysis)
+                analyses = {
+                    "ai_business": ai_association,
+                    "market": market_analysis,
+                    "industry": industry_analysis,
+                    "financial": financial_analysis,
+                    "growth": growth_analysis,
+                    "valuation": valuation_analysis,
+                    "judgment": judgment_analysis,
+                    "framework": framework_analysis,
+                }
+                answer, claims_removed = compose_research_answer(answer, analyses)
         reasons = []
         for gap in coverage.gaps:
             citations = [card.citation_id for card in evidence_cards if card.citation_id
@@ -950,22 +921,8 @@ class LangGraphAgentRunner:
         if verification.get("status") == "fail" and not refused_metric and not coverage_only_failure:
             answer = build_evidence_limited_answer(state["plan"], evidence_cards, verification, coverage, answer=answer)
             reasoning_content = ""
-            if ai_association is not None and "## 业务与 AI 业务关联" not in answer:
-                answer = append_ai_business_section(answer, ai_association)
-            if market_analysis is not None and "## 大盘环境" not in answer:
-                answer = append_market_section(answer, market_analysis)
-            if industry_analysis is not None and "## 行业景气" not in answer:
-                answer = append_industry_section(answer, industry_analysis)
-            if financial_analysis is not None and "## 财务与确定性计算" not in answer:
-                answer = append_financial_section(answer, financial_analysis)
-            if growth_analysis is not None and "## 经营、竞争与成长" not in answer:
-                answer = append_growth_section(answer, growth_analysis)
-            if valuation_analysis is not None and "## 估值依据" not in answer:
-                answer = append_valuation_section(answer, valuation_analysis)
-            if judgment_analysis is not None and "## 投资研究结论与多空情景" not in answer:
-                answer = append_judgment_section(answer, judgment_analysis)
-            if framework_analysis is not None and "## 投资框架与规则适用" not in answer:
-                answer = append_framework_section(answer, framework_analysis)
+            if analyses:
+                answer = ensure_research_sections(answer, analyses)
             verification, second_verify_call = answer_tools.verify_answer_support(
                 answer,
                 state["plan"],
@@ -1043,7 +1000,7 @@ class LangGraphAgentRunner:
                 "company_fact_count": len(ai_association.get("company_facts") or []),
                 "third_party_lead_count": len(ai_association.get("third_party_leads") or []),
                 "gaps": list(ai_association.get("gaps") or []),
-                "model_claims_removed": ai_claims_removed,
+                "model_claims_removed": claims_removed.get("ai_business", 0),
             }
         if financial_analysis is not None:
             result["financial_analysis"] = financial_analysis
@@ -1056,7 +1013,7 @@ class LangGraphAgentRunner:
                 } for metric in financial_analysis.get("metrics") or []},
                 "third_party_lead_count": len(financial_analysis.get("third_party_leads") or []),
                 "gaps": list(financial_analysis.get("gaps") or []),
-                "model_claims_removed": financial_claims_removed,
+                "model_claims_removed": claims_removed.get("financial", 0),
             }
         if market_analysis is not None:
             result["market_analysis"] = market_analysis
@@ -1075,7 +1032,7 @@ class LangGraphAgentRunner:
                 "service_failures": list(market_analysis.get("service_failures") or []),
                 "unattributed_count": len(market_analysis.get("unattributed") or []),
                 "gaps": list(market_analysis.get("gaps") or []),
-                "model_claims_removed": market_claims_removed,
+                "model_claims_removed": claims_removed.get("market", 0),
             }
         if industry_analysis is not None:
             result["industry_analysis"] = industry_analysis
@@ -1091,7 +1048,7 @@ class LangGraphAgentRunner:
                 "unattributed_count": len(industry_analysis.get("unattributed") or []),
                 "composite_score": industry_analysis.get("composite_score"),
                 "gaps": list(industry_analysis.get("gaps") or []),
-                "model_claims_removed": industry_claims_removed,
+                "model_claims_removed": claims_removed.get("industry", 0),
             }
         if growth_analysis is not None:
             result["growth_analysis"] = growth_analysis
@@ -1110,7 +1067,7 @@ class LangGraphAgentRunner:
                 "third_party_order_lead_count": len(
                     growth_analysis.get("third_party_order_leads") or []),
                 "gaps": list(growth_analysis.get("gaps") or []),
-                "model_claims_removed": growth_claims_removed,
+                "model_claims_removed": claims_removed.get("growth", 0),
             }
         if valuation_analysis is not None:
             result["valuation_analysis"] = valuation_analysis
@@ -1132,7 +1089,7 @@ class LangGraphAgentRunner:
                 "upper": (valuation_analysis.get("range") or {}).get("upper", {}).get("display"),
                 "excluded_count": valuation_analysis.get("excluded_count"),
                 "gaps": list(valuation_analysis.get("gaps") or []),
-                "model_claims_removed": valuation_claims_removed,
+                "model_claims_removed": claims_removed.get("valuation", 0),
             }
         if judgment_analysis is not None:
             result["judgment_analysis"] = judgment_analysis
@@ -1165,7 +1122,7 @@ class LangGraphAgentRunner:
                 },
                 "cycle_relation": (judgment_analysis.get("cycle_relation") or {}).get("status"),
                 "gaps": list(judgment_analysis.get("gaps") or []),
-                "model_claims_removed": judgment_claims_removed,
+                "model_claims_removed": claims_removed.get("judgment", 0),
             }
         if framework_analysis is not None:
             result["framework_analysis"] = framework_analysis
@@ -1189,7 +1146,7 @@ class LangGraphAgentRunner:
                 "unknown_rule_count": framework_analysis.get("unknown_rule_count"),
                 "composite_score": framework_analysis.get("composite_score"),
                 "gaps": list(framework_analysis.get("gaps") or []),
-                "model_claims_removed": framework_claims_removed,
+                "model_claims_removed": claims_removed.get("framework", 0),
             }
         diagnostics["retrieval_outcomes"] = retrieval_outcomes
         # Preserve source-specific failures alongside usable evidence and gaps.

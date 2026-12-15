@@ -37,7 +37,7 @@ from aika.evidence_card import (
 )
 from aika.growth_analysis import _metric
 
-SECTION_TITLE = "## 投资研究结论与多空情景"
+_HEADING = "## 投资研究结论与多空情景"
 DIRECTION_LABELS = {"bullish": "偏多", "neutral": "中性", "bearish": "偏空",
                     "insufficient": "证据不足"}
 CONFIDENCE_LABELS = {"high": "高", "medium": "中", "low": "低"}
@@ -710,7 +710,7 @@ def analyze_judgment(company: str, cards: Iterable[Any], *, full_name: str = "",
         "full_name": str(full_name or ""),
         "stock_code": stock_code,
         "as_of": str(as_of or ""),
-        "section_title": SECTION_TITLE,
+        "section_title": _HEADING,
         "horizons": {"long_term": long_term, "short_term": short_term},
         "cycle_relation": relation,
         "gaps": list(dict.fromkeys(gap for gap in gaps if gap))[:8],
@@ -805,7 +805,7 @@ def render_judgment_section(analysis: Mapping[str, Any] | None) -> str:
     """Render the user-visible research conclusion and scenario section."""
     if not isinstance(analysis, Mapping):
         return ""
-    lines = [SECTION_TITLE, "", INTRO, ""]
+    lines = [_HEADING, "", INTRO, ""]
     horizons = analysis.get("horizons") or {}
     long_term = horizons.get("long_term") or {}
     short_term = horizons.get("short_term") or {}
@@ -821,14 +821,6 @@ def render_judgment_section(analysis: Mapping[str, Any] | None) -> str:
     lines.append("")
     lines.append(f"- 方法边界：{analysis.get('method_note') or METHOD_NOTE}")
     return "\n".join(lines).strip()
-
-
-def append_judgment_section(answer: str, analysis: Mapping[str, Any] | None) -> str:
-    section = render_judgment_section(analysis)
-    if not section:
-        return answer
-    base = str(answer or "").rstrip()
-    return (base + "\n\n" + section) if base else section
 
 
 def strip_judgment_claims(answer: str, analysis: Mapping[str, Any] | None) -> tuple[str, int]:

@@ -33,7 +33,7 @@ from aika.evidence_card import (
 from aika.financial_analysis import _finite_decimal, _format_number, _unit_parts
 from aika.market_analysis import _cutoff_date, _date_label, _dates
 
-SECTION_TITLE = "## 估值依据"
+_HEADING = "## 估值依据"
 METHOD_NAME = "市盈率区间示例法"
 METHOD_VERSION = "example-pe-range-v1"
 METHOD_LABEL = "示例方法，非正式研究结论"
@@ -312,7 +312,7 @@ def analyze_valuation(company: str, cards: Iterable[Any], *, full_name: str = ""
         "full_name": str(full_name or ""),
         "stock_code": stock_code,
         "as_of": str(as_of or ""),
-        "section_title": SECTION_TITLE,
+        "section_title": _HEADING,
         "method": method,
         "inputs": {"market": market_entry, "financial": financial},
         "current_pe": current_pe,
@@ -340,7 +340,7 @@ def render_valuation_section(analysis: Mapping[str, Any] | None) -> str:
     inputs = analysis.get("inputs") or {}
     market = inputs.get("market") or {}
     financial = inputs.get("financial") or {}
-    lines = [SECTION_TITLE, "", INTRO, ""]
+    lines = [_HEADING, "", INTRO, ""]
     lines.append(f"- 示例方法：{method.get('name')}（{method.get('label')}，"
                  f"版本 {method.get('version')}）。")
     lines.append(f"  - 公式：{method.get('formula')}。")
@@ -412,14 +412,6 @@ def render_valuation_section(analysis: Mapping[str, Any] | None) -> str:
         lines.append(f"- 资料缺口：{gap}")
     lines.append(f"- 方法边界：{analysis.get('method_note') or METHOD_NOTE}")
     return "\n".join(lines).strip()
-
-
-def append_valuation_section(answer: str, analysis: Mapping[str, Any] | None) -> str:
-    section = render_valuation_section(analysis)
-    if not section:
-        return answer
-    base = str(answer or "").rstrip()
-    return (base + "\n\n" + section) if base else section
 
 
 def strip_valuation_claims(answer: str, analysis: Mapping[str, Any] | None) -> tuple[str, int]:
