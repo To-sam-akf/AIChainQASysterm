@@ -6,8 +6,8 @@
     "grill": "done",
     "to-spec": "done",
     "to-tickets": "done",
-    "implement": "in_progress",
-    "review": "pending"
+    "implement": "done",
+    "review": "in_progress"
   },
   "tickets": {
     "01": {
@@ -23,10 +23,12 @@
       "tests": "定向 19 文件 398 passed; test_research_ledger 10"
     },
     "03": {
-      "status": "in_progress",
-      "owner": "impl-research-ledger-03"
+      "status": "done",
+      "owner": "impl-research-ledger-03",
+      "commit": "69b4f3c",
+      "tests": "定向 19 文件 409 passed; test_research_ledger 13; test_financial_analysis 75"
     }
   },
   "waiting": [],
-  "updatedAt": "2026-12-15T19:17:55+08:00"
+  "updatedAt": "2026-12-15T19:30:55+08:00"
 }
