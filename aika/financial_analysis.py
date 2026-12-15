@@ -76,9 +76,35 @@ OTHER_SUBJECT_KEYWORDS = (
     "成本", "费用", "利润", "毛利", "研发", "资产", "负债", "权益", "现金流",
     "应收", "应付", "存货", "股本", "分红", "市值", "订单金额", "合同金额", "税金",
 )
+# Non-numeric parentheticals that qualify the current metric itself, such as
+# “（以下简称净利润）”“（扣除股份支付费用后）” or “（不含营业成本）”, are
+# ignored before the subject check. A parenthetical is exempt only when it has
+# no Arabic digits and contains one of these markers; numeric parentheticals
+# (e.g. “（其中营业成本为6,000万元）”) and unmarked parentheticals keep the
+# conservative check, so a real other-subject amount is still excluded.
+QUALIFIER_PARENTHETICAL_MARKERS = (
+    "以下简称", "简称", "下称", "即", "扣除", "剔除", "去除",
+    "不含", "不包含", "含", "包括", "其中",
+)
+_PARENTHETICAL = re.compile(r"[（(]([^（）()]*)[）)]")
+_ARABIC_DIGIT = re.compile(r"[0-9]")
+
+
+def _without_qualifier_parentheticals(text: str) -> str:
+    """Drop non-numeric qualifier/alias parentheticals from a window prefix."""
+    def replace(match: re.Match[str]) -> str:
+        content = match.group(1)
+        if _ARABIC_DIGIT.search(content):
+            return match.group(0)
+        if any(marker in content for marker in QUALIFIER_PARENTHETICAL_MARKERS):
+            return ""
+        return match.group(0)
+    return _PARENTHETICAL.sub(replace, text)
 
 
 def _names_other_subject(between: str) -> bool:
+    """Whether the text before an amount names another financial subject."""
+    between = _without_qualifier_parentheticals(between)
     return any(keyword in between for keyword in OTHER_SUBJECT_KEYWORDS)
 
 

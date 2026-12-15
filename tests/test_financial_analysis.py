@@ -581,3 +581,141 @@ def test_two_period_revenue_with_other_subject_costs_recomputes_growth_in_the_an
     assert "存在不同数值" not in finance_section
     assert turn["result"]["answer"] == answer
     assert turn["result"]["diagnostics"]["financial_analysis"]["metrics"]["revenue"]["status"] == "computed"
+
+
+# Card 03 review fix: a non-numeric qualifier/alias parenthetical describes the
+# current metric itself (e.g. “（以下简称净利润）”“（不含营业成本）”), so it must
+# not trigger the conservative other-subject exclusion. Numeric parentheticals
+# and parentheticals without a qualifier marker keep the conservative check.
+ALIAS_PARENTHETICALS = (
+    "（以下简称净利润）", "（简称净利润）", "（下称净利润）", "（即净利润）",
+    "(以下简称净利润)",
+)
+QUALIFIER_PARENTHETICALS = (
+    "（扣除股份支付费用后）", "（剔除股份支付费用后）", "（去除股份支付费用后）",
+    "（不含营业成本）", "（不包含营业成本）", "（含营业成本）", "（包括营业成本）",
+    "（其中营业成本）", "(不含营业成本)",
+)
+
+
+@pytest.mark.parametrize("parenthetical", ALIAS_PARENTHETICALS)
+def test_non_numeric_alias_parenthetical_keeps_two_period_net_profit_binding(parenthetical):
+    from aika.financial_analysis import analyze_financials
+
+    analysis = analyze_financials("浪潮信息", [_finance_card(
+        f"公司2025年度归属于上市公司股东的净利润{parenthetical}为1亿元，"
+        "2024年度归属于上市公司股东的净利润为8,000万元。")])
+    comparison = _analysis_metric(analysis, "net_profit")["comparison"]
+    assert comparison["status"] == "computed", parenthetical
+    assert comparison["change"] == "25%", parenthetical
+    assert comparison["prior"]["period"] == "2024年度", parenthetical
+    assert comparison["prior"]["raw"] == "8,000万元", parenthetical
+    assert comparison["current"]["period"] == "2025年度", parenthetical
+    assert comparison["current"]["raw"] == "1亿元", parenthetical
+
+
+@pytest.mark.parametrize("parenthetical", QUALIFIER_PARENTHETICALS)
+def test_non_numeric_qualifier_parenthetical_keeps_two_period_revenue_binding(parenthetical):
+    from aika.financial_analysis import analyze_financials
+
+    analysis = analyze_financials("浪潮信息", [_finance_card(
+        f"2025年度营业收入{parenthetical}为1亿元，2024年度营业收入为8,000万元。")])
+    comparison = _analysis_metric(analysis, "revenue")["comparison"]
+    assert comparison["status"] == "computed", parenthetical
+    assert comparison["change"] == "25%", parenthetical
+    assert comparison["prior"]["period"] == "2024年度", parenthetical
+    assert comparison["prior"]["raw"] == "8,000万元", parenthetical
+    assert comparison["current"]["period"] == "2025年度", parenthetical
+    assert comparison["current"]["raw"] == "1亿元", parenthetical
+
+
+def test_net_profit_alias_parenthetical_keeps_single_period_amount():
+    from aika.financial_analysis import analyze_financials, render_financial_section
+
+    analysis = analyze_financials("浪潮信息", [_finance_card(
+        "公司2025年度归属于上市公司股东的净利润（以下简称净利润）为5,000万元。")])
+    comparison = _analysis_metric(analysis, "net_profit")["comparison"]
+    assert comparison["status"] == "single"
+    assert comparison["value"]["period"] == "2025年度"
+    assert comparison["value"]["raw"] == "5,000万元"
+    assert "归母净利润缺少可比上期数据。" in analysis["gaps"]
+    section = render_financial_section(analysis)
+    assert "归母净利润：2025年度 5,000万元；缺少可比上期数据，未计算同期变化。" in section
+    assert "存在不同数值" not in section
+
+
+def test_net_profit_alias_parenthetical_uses_latest_two_periods_when_three_are_disclosed():
+    from aika.financial_analysis import analyze_financials, render_financial_section
+
+    analysis = analyze_financials("浪潮信息", [_finance_card(
+        "公司2023年度归属于上市公司股东的净利润为8,000万元，"
+        "2024年度归属于上市公司股东的净利润为1亿元，"
+        "2025年度归属于上市公司股东的净利润（以下简称净利润）为1.2亿元。")])
+    comparison = _analysis_metric(analysis, "net_profit")["comparison"]
+    assert comparison["status"] == "computed"
+    assert comparison["change"] == "20%"
+    assert comparison["prior"]["period"] == "2024年度"
+    assert comparison["prior"]["raw"] == "1亿元"
+    assert comparison["current"]["period"] == "2025年度"
+    assert comparison["current"]["raw"] == "1.2亿元"
+    assert comparison["formula"] == (
+        "(2025年度 1.2亿元 − 2024年度 1亿元) ÷ 2024年度 1亿元 = 20%")
+    section = render_financial_section(analysis)
+    assert comparison["formula"] in section
+    assert "增长 20%" in section
+
+
+def test_cash_flow_alias_parenthetical_keeps_decline_across_two_periods():
+    from aika.financial_analysis import analyze_financials
+
+    analysis = analyze_financials("浪潮信息", [_finance_card(
+        "公司2024年度经营活动产生的现金流量净额为8,000万元，"
+        "2025年度经营活动产生的现金流量净额（以下简称现金流）为7,000万元。")])
+    comparison = _analysis_metric(analysis, "operating_cash_flow")["comparison"]
+    assert comparison["status"] == "computed"
+    assert comparison["direction"] == "下降"
+    assert comparison["change"] == "12.5%"
+    assert comparison["prior"]["period"] == "2024年度"
+    assert comparison["prior"]["raw"] == "8,000万元"
+    assert comparison["current"]["period"] == "2025年度"
+    assert comparison["current"]["raw"] == "7,000万元"
+
+
+def test_excluding_cost_qualifier_uses_latest_two_periods_when_three_are_disclosed():
+    from aika.financial_analysis import analyze_financials, render_financial_section
+
+    analysis = analyze_financials("浪潮信息", [_finance_card(
+        "2023年度营业收入为8,000万元，2024年度营业收入为1亿元，"
+        "2025年度营业收入（不含营业成本）为1.2亿元。")])
+    comparison = _analysis_metric(analysis, "revenue")["comparison"]
+    assert comparison["status"] == "computed"
+    assert comparison["change"] == "20%"
+    assert comparison["prior"]["period"] == "2024年度"
+    assert comparison["prior"]["raw"] == "1亿元"
+    assert comparison["current"]["period"] == "2025年度"
+    assert comparison["current"]["raw"] == "1.2亿元"
+    section = render_financial_section(analysis)
+    assert "增长 20%" in section
+
+
+def test_numeric_parenthetical_is_not_exempt_from_the_other_subject_check():
+    from aika.financial_analysis import analyze_financials
+
+    # A parenthetical that contains digits is not a qualifier/alias exemption:
+    # its subject words still keep the conservative exclusion, so an amount
+    # stated after it is not bound to the current metric.
+    analysis = analyze_financials("浪潮信息", [_finance_card(
+        "公司2025年度营业收入（其中营业成本为6,000万元）为1亿元。")])
+    comparison = _analysis_metric(analysis, "revenue")["comparison"]
+    assert comparison["status"] == "missing"
+
+
+def test_unmarked_non_numeric_parenthetical_keeps_the_conservative_exclusion():
+    from aika.financial_analysis import analyze_financials
+
+    # Without a qualifier/alias marker the parenthetical is not exempt, even
+    # when it has no digits; “营业成本” still excludes the following amount.
+    analysis = analyze_financials("浪潮信息", [_finance_card(
+        "公司2025年度营业收入（营业成本）为1亿元。")])
+    comparison = _analysis_metric(analysis, "revenue")["comparison"]
+    assert comparison["status"] == "missing"

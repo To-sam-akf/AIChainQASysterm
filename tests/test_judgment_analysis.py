@@ -30,6 +30,13 @@ FINANCE_CONFLICT = (
     "2025年度营业收入13,000万元。"
     "2024年度归属于上市公司股东的净利润5,000万元，2025年度归属于上市公司股东的净利润8,000万元。"
 )
+# Card 03: same-sentence other-subject amounts (营业成本) are excluded from
+# revenue, so the two explicit revenue periods are recomputed instead of
+# producing a false conflict that used to force an insufficient judgment.
+FINANCE_OTHER_SUBJECT_COSTS = (
+    "公司2024年度营业收入为1亿元，营业成本为6,000万元；"
+    "2025年度营业收入为12,000万元，营业成本为7,000万元。"
+)
 RISK_TEXT = "公司面临市场竞争加剧和价格战风险，毛利率存在下降压力。"
 OFFICIAL_TWO_PERIODS = (
     "据国家统计局数据，2025年第三季度中国大陆规模以上AI服务器出货量为1,200万台。"
@@ -343,6 +350,53 @@ def test_confidence_basis_reports_coverage_when_no_counter_evidence_exists():
     basis = long_term["confidence_basis"]
     assert "存在反向信号或断点" not in basis
     assert "覆盖不足" in basis
+
+
+def test_other_subject_cost_amounts_no_longer_leave_the_long_term_judgment_insufficient():
+    """Card 03 fixed the false revenue conflict; the downstream judgment now
+    follows the recomputed revenue signal and the two horizons can be compared."""
+    from aika.ai_business import analyze_ai_business
+    from aika.financial_analysis import analyze_financials
+    from aika.growth_analysis import analyze_growth
+    from aika.industry_analysis import analyze_industry
+    from aika.judgment_analysis import analyze_judgment, render_judgment_section
+
+    cards = [
+        _card(BUSINESS_TEXT + AI_SUPPLY + ORDER_TEXT + FINANCE_OTHER_SUBJECT_COSTS),
+        _card(OFFICIAL_TWO_PERIODS, citation_id="E2", source_type="industry_report",
+              title="AI服务器行业统计季报"),
+    ]
+    financial = analyze_financials("浪潮信息", cards)
+    revenue = next(item for item in financial["metrics"]
+                   if item["key"] == "revenue")["comparison"]
+    assert revenue["status"] == "computed"
+    assert revenue["change"] == "20%"
+    assert revenue["prior"]["period"] == "2024年度"
+    assert revenue["prior"]["raw"] == "1亿元"
+    assert revenue["current"]["period"] == "2025年度"
+    assert revenue["current"]["raw"] == "12,000万元"
+    assert "存在不同数值" not in financial["gaps"]
+    ai = analyze_ai_business("浪潮信息", cards)
+    industry = analyze_industry("浪潮信息", cards)
+    growth = analyze_growth("浪潮信息", cards, industry_analysis=industry,
+                            financial_analysis=financial)
+    judgment = analyze_judgment("浪潮信息", cards, ai_business=ai,
+                                industry_analysis=industry,
+                                financial_analysis=financial, growth_analysis=growth)
+    long_term = judgment["horizons"]["long_term"]
+    assert long_term["status"] == "judged"
+    assert long_term["direction"] == "bullish"
+    assert long_term["direction_label"] == "偏多"
+    assert long_term["confidence"] == "medium"
+    assert long_term["signals"]["revenue"] == "增长"
+    assert long_term["conflict"] == {}
+    assert judgment["cycle_relation"]["status"] == "aligned"
+    section = render_judgment_section(judgment)
+    assert "方向：偏多；研究信心：中" in section
+    assert "营业收入同期方向增长" in section
+    assert "两个周期的方向一致，均为偏多" in section
+    assert "核心财务证据在同一期间存在不同数值" not in section
+    assert "财务证据在同一期间存在不同数值" not in section
 
 
 def test_rendered_judgment_section_is_verifiable_and_publishable():
