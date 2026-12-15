@@ -797,15 +797,7 @@ class LangGraphAgentRunner:
         refused_metric = state["refused_metric"]
         session = state["research_session"]
         limitations = session.progress()["unresolved_gaps"]
-        ai_association = None
-        market_analysis = None
-        industry_analysis = None
-        financial_analysis = None
-        growth_analysis = None
-        valuation_analysis = None
-        judgment_analysis = None
-        framework_analysis = None
-        analyses: dict[str, Any] = {}
+        ledger = None
         claims_removed: dict[str, int] = {}
         retrieval_outcomes = [{"tool": call.tool, **call.args}
                               for call in state.get("all_tool_calls", [])
@@ -815,76 +807,12 @@ class LangGraphAgentRunner:
         if self.research_runtime is not None:
             scope = self.research_runtime.investment_scope()
             if scope:
-                from aika.ai_business import analyze_ai_business
-                from aika.financial_analysis import analyze_financials
-                from aika.growth_analysis import analyze_growth
-                from aika.industry_analysis import analyze_industry
-                from aika.market_analysis import analyze_market
+                from aika.research_ledger import build_research_ledger
                 from aika.section_composition import (compose_research_answer,
                                                       ensure_research_sections)
-                from aika.valuation_analysis import analyze_valuation
-                from aika.judgment_analysis import analyze_judgment
-                from aika.investment_framework import analyze_framework
-                ai_association = analyze_ai_business(
-                    str(scope.get("company") or ""), evidence_cards,
-                    full_name=str(scope.get("full_name") or ""),
-                    stock_code=str(scope.get("stock_code") or ""))
-                market_analysis = analyze_market(
-                    str(scope.get("company") or ""), evidence_cards,
-                    full_name=str(scope.get("full_name") or ""),
-                    stock_code=str(scope.get("stock_code") or ""),
-                    as_of=str(scope.get("as_of") or ""),
-                    service_failures=retrieval_failures)
-                industry_analysis = analyze_industry(
-                    str(scope.get("company") or ""), evidence_cards,
-                    full_name=str(scope.get("full_name") or ""),
-                    stock_code=str(scope.get("stock_code") or ""))
-                financial_analysis = analyze_financials(
-                    str(scope.get("company") or ""), evidence_cards,
-                    full_name=str(scope.get("full_name") or ""),
-                    stock_code=str(scope.get("stock_code") or ""))
-                growth_analysis = analyze_growth(
-                    str(scope.get("company") or ""), evidence_cards,
-                    full_name=str(scope.get("full_name") or ""),
-                    stock_code=str(scope.get("stock_code") or ""),
-                    industry_analysis=industry_analysis,
-                    financial_analysis=financial_analysis)
-                valuation_analysis = analyze_valuation(
-                    str(scope.get("company") or ""), evidence_cards,
-                    full_name=str(scope.get("full_name") or ""),
-                    stock_code=str(scope.get("stock_code") or ""),
-                    as_of=str(scope.get("as_of") or ""),
-                    financial_analysis=financial_analysis)
-                judgment_analysis = analyze_judgment(
-                    str(scope.get("company") or ""), evidence_cards,
-                    full_name=str(scope.get("full_name") or ""),
-                    stock_code=str(scope.get("stock_code") or ""),
-                    as_of=str(scope.get("as_of") or ""),
-                    ai_business=ai_association,
-                    market_analysis=market_analysis,
-                    industry_analysis=industry_analysis,
-                    financial_analysis=financial_analysis,
-                    growth_analysis=growth_analysis,
-                    valuation_analysis=valuation_analysis)
-                framework_analysis = analyze_framework(
-                    str(scope.get("company") or ""), evidence_cards,
-                    framework=scope.get("framework"),
-                    full_name=str(scope.get("full_name") or ""),
-                    stock_code=str(scope.get("stock_code") or ""),
-                    as_of=str(scope.get("as_of") or ""),
-                    industry_analysis=industry_analysis,
-                    financial_analysis=financial_analysis)
-                analyses = {
-                    "ai_business": ai_association,
-                    "market": market_analysis,
-                    "industry": industry_analysis,
-                    "financial": financial_analysis,
-                    "growth": growth_analysis,
-                    "valuation": valuation_analysis,
-                    "judgment": judgment_analysis,
-                    "framework": framework_analysis,
-                }
-                answer, claims_removed = compose_research_answer(answer, analyses)
+                ledger = build_research_ledger(
+                    scope, evidence_cards, service_failures=retrieval_failures)
+                answer, claims_removed = compose_research_answer(answer, ledger.analyses)
         reasons = []
         for gap in coverage.gaps:
             citations = [card.citation_id for card in evidence_cards if card.citation_id
@@ -921,8 +849,8 @@ class LangGraphAgentRunner:
         if verification.get("status") == "fail" and not refused_metric and not coverage_only_failure:
             answer = build_evidence_limited_answer(state["plan"], evidence_cards, verification, coverage, answer=answer)
             reasoning_content = ""
-            if analyses:
-                answer = ensure_research_sections(answer, analyses)
+            if ledger is not None:
+                answer = ensure_research_sections(answer, ledger.analyses)
             verification, second_verify_call = answer_tools.verify_answer_support(
                 answer,
                 state["plan"],
@@ -988,166 +916,9 @@ class LangGraphAgentRunner:
             history_memory=state.get("history_memory") or {},
         )
         diagnostics = result.setdefault("diagnostics", {})
-        if ai_association is not None:
-            result["ai_business_association"] = ai_association
-            diagnostics["ai_business_association"] = {
-                "level": ai_association.get("level"),
-                "level_label": ai_association.get("level_label"),
-                "basis": ai_association.get("basis"),
-                "basis_label": ai_association.get("basis_label"),
-                "disclosed_ai_revenue": ai_association.get("disclosed_ai_revenue"),
-                "disclosed_ai_share": ai_association.get("disclosed_ai_share"),
-                "company_fact_count": len(ai_association.get("company_facts") or []),
-                "third_party_lead_count": len(ai_association.get("third_party_leads") or []),
-                "gaps": list(ai_association.get("gaps") or []),
-                "model_claims_removed": claims_removed.get("ai_business", 0),
-            }
-        if financial_analysis is not None:
-            result["financial_analysis"] = financial_analysis
-            diagnostics["financial_analysis"] = {
-                "version": financial_analysis.get("version"),
-                "metrics": {str(metric.get("key")): {
-                    "status": (metric.get("comparison") or {}).get("status"),
-                    "change": (metric.get("comparison") or {}).get("change"),
-                    "reason": (metric.get("comparison") or {}).get("reason"),
-                } for metric in financial_analysis.get("metrics") or []},
-                "third_party_lead_count": len(financial_analysis.get("third_party_leads") or []),
-                "gaps": list(financial_analysis.get("gaps") or []),
-                "model_claims_removed": claims_removed.get("financial", 0),
-            }
-        if market_analysis is not None:
-            result["market_analysis"] = market_analysis
-            diagnostics["market_analysis"] = {
-                "version": market_analysis.get("version"),
-                "as_of": market_analysis.get("as_of"),
-                "frozen": market_analysis.get("frozen"),
-                "index_count": len(market_analysis.get("indices") or []),
-                "indices": {str(index.get("name")): {
-                    "observation_count": len(index.get("observations") or []),
-                    "change_status": (index.get("change") or {}).get("status"),
-                    "direction": (index.get("change") or {}).get("direction"),
-                } for index in market_analysis.get("indices") or []},
-                "excluded_observation_count": market_analysis.get("excluded_count"),
-                "service_failure_count": len(market_analysis.get("service_failures") or []),
-                "service_failures": list(market_analysis.get("service_failures") or []),
-                "unattributed_count": len(market_analysis.get("unattributed") or []),
-                "gaps": list(market_analysis.get("gaps") or []),
-                "model_claims_removed": claims_removed.get("market", 0),
-            }
-        if industry_analysis is not None:
-            result["industry_analysis"] = industry_analysis
-            diagnostics["industry_analysis"] = {
-                "version": industry_analysis.get("version"),
-                "segment": industry_analysis.get("segment"),
-                "indicator_count": len(industry_analysis.get("indicators") or []),
-                "directions": {str(indicator.get("name")): {
-                    "status": (indicator.get("comparison") or {}).get("status"),
-                    "direction": (indicator.get("comparison") or {}).get("direction"),
-                } for indicator in industry_analysis.get("indicators") or []},
-                "third_party_lead_count": len(industry_analysis.get("third_party_leads") or []),
-                "unattributed_count": len(industry_analysis.get("unattributed") or []),
-                "composite_score": industry_analysis.get("composite_score"),
-                "gaps": list(industry_analysis.get("gaps") or []),
-                "model_claims_removed": claims_removed.get("industry", 0),
-            }
-        if growth_analysis is not None:
-            result["growth_analysis"] = growth_analysis
-            diagnostics["growth_analysis"] = {
-                "version": growth_analysis.get("version"),
-                "chain": {str(stage.get("stage")): {
-                    "status": stage.get("status"),
-                    "direction": stage.get("direction"),
-                } for stage in growth_analysis.get("chain") or []},
-                "link_statuses": [{"from": link.get("from"), "to": link.get("to"),
-                                   "status": link.get("status")}
-                                  for link in growth_analysis.get("links") or []],
-                "breakpoint_count": len(growth_analysis.get("breakpoints") or []),
-                "competitive_risk_count": len(growth_analysis.get("competitive_risks") or []),
-                "counter_evidence_count": len(growth_analysis.get("counter_evidence") or []),
-                "third_party_order_lead_count": len(
-                    growth_analysis.get("third_party_order_leads") or []),
-                "gaps": list(growth_analysis.get("gaps") or []),
-                "model_claims_removed": claims_removed.get("growth", 0),
-            }
-        if valuation_analysis is not None:
-            result["valuation_analysis"] = valuation_analysis
-            diagnostics["valuation_analysis"] = {
-                "version": valuation_analysis.get("version"),
-                "method": {
-                    "name": (valuation_analysis.get("method") or {}).get("name"),
-                    "status": (valuation_analysis.get("method") or {}).get("status"),
-                    "formal_use": (valuation_analysis.get("method") or {}).get("formal_use"),
-                },
-                "market_input_status": (valuation_analysis.get("inputs") or {}
-                                        ).get("market", {}).get("status"),
-                "financial_input_status": (valuation_analysis.get("inputs") or {}
-                                           ).get("financial", {}).get("status"),
-                "current_pe": (valuation_analysis.get("current_pe") or {}).get("value"),
-                "range_status": (valuation_analysis.get("range") or {}).get("status"),
-                "range_reason_code": (valuation_analysis.get("range") or {}).get("reason_code"),
-                "lower": (valuation_analysis.get("range") or {}).get("lower", {}).get("display"),
-                "upper": (valuation_analysis.get("range") or {}).get("upper", {}).get("display"),
-                "excluded_count": valuation_analysis.get("excluded_count"),
-                "gaps": list(valuation_analysis.get("gaps") or []),
-                "model_claims_removed": claims_removed.get("valuation", 0),
-            }
-        if judgment_analysis is not None:
-            result["judgment_analysis"] = judgment_analysis
-            horizons = judgment_analysis.get("horizons") or {}
-            long_term = horizons.get("long_term") or {}
-            short_term = horizons.get("short_term") or {}
-            diagnostics["judgment_analysis"] = {
-                "version": judgment_analysis.get("version"),
-                "long_term": {
-                    "status": long_term.get("status"),
-                    "direction": long_term.get("direction"),
-                    "confidence": long_term.get("confidence"),
-                    "conflict": (long_term.get("conflict") or {}).get("code", ""),
-                    "fact_count": len(long_term.get("facts") or []),
-                    "counter_evidence_count": len(long_term.get("counter_evidence") or []),
-                    "gap_count": len(long_term.get("gaps") or []),
-                },
-                "short_term": {
-                    "status": short_term.get("status"),
-                    "direction": short_term.get("direction"),
-                    "confidence": short_term.get("confidence"),
-                    "conflict": (short_term.get("conflict") or {}).get("code", ""),
-                    "positive_event_count": len(
-                        (short_term.get("events") or {}).get("positive") or []),
-                    "negative_event_count": len(
-                        (short_term.get("events") or {}).get("negative") or []),
-                    "third_party_event_count": len(
-                        (short_term.get("events") or {}).get("third_party") or []),
-                    "gap_count": len(short_term.get("gaps") or []),
-                },
-                "cycle_relation": (judgment_analysis.get("cycle_relation") or {}).get("status"),
-                "gaps": list(judgment_analysis.get("gaps") or []),
-                "model_claims_removed": claims_removed.get("judgment", 0),
-            }
-        if framework_analysis is not None:
-            result["framework_analysis"] = framework_analysis
-            framework_summary = framework_analysis.get("framework") or {}
-            diagnostics["framework_analysis"] = {
-                "version": framework_analysis.get("version"),
-                "template_mode": framework_analysis.get("template_mode"),
-                "framework_id": framework_summary.get("id", ""),
-                "framework_version": framework_summary.get("version", ""),
-                "frozen": bool(framework_summary.get("frozen")),
-                "dimension_count": len(framework_analysis.get("dimensions") or []),
-                "dimensions": {str(dim.get("key")): {
-                    "status": dim.get("status"),
-                    "rule_count": len(dim.get("rules") or []),
-                    "record_count": len(dim.get("records") or []),
-                    "gap_count": len(dim.get("gaps") or []),
-                } for dim in framework_analysis.get("dimensions") or []},
-                "rule_count": framework_analysis.get("rule_count"),
-                "met_rule_count": framework_analysis.get("met_rule_count"),
-                "unmet_rule_count": framework_analysis.get("unmet_rule_count"),
-                "unknown_rule_count": framework_analysis.get("unknown_rule_count"),
-                "composite_score": framework_analysis.get("composite_score"),
-                "gaps": list(framework_analysis.get("gaps") or []),
-                "model_claims_removed": claims_removed.get("framework", 0),
-            }
+        if ledger is not None:
+            result.update(ledger.result_entries)
+            diagnostics.update(ledger.diagnostics(claims_removed))
         diagnostics["retrieval_outcomes"] = retrieval_outcomes
         # Preserve source-specific failures alongside usable evidence and gaps.
         for failure in retrieval_failures:

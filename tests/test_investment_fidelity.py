@@ -10,16 +10,16 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from aika.ai_business import analyze_ai_business, render_ai_business_section
-from aika.financial_analysis import analyze_financials, render_financial_section
-from aika.growth_analysis import analyze_growth, render_growth_section
-from aika.industry_analysis import analyze_industry, render_industry_section
-from aika.investment_framework import (analyze_framework, render_framework_section,
-                                       resolve_framework)
-from aika.judgment_analysis import analyze_judgment, render_judgment_section
-from aika.market_analysis import analyze_market, render_market_section
+from aika.ai_business import render_ai_business_section
+from aika.financial_analysis import render_financial_section
+from aika.growth_analysis import render_growth_section
+from aika.industry_analysis import render_industry_section
+from aika.investment_framework import render_framework_section, resolve_framework
+from aika.judgment_analysis import render_judgment_section
+from aika.market_analysis import render_market_section
 from aika.professional_qa import EvidenceCard
-from aika.valuation_analysis import analyze_valuation, render_valuation_section
+from aika.research_ledger import build_research_ledger
+from aika.valuation_analysis import render_valuation_section
 
 COMPANY = "浪潮信息"
 FULL_NAME = "浪潮电子信息产业股份有限公司"
@@ -143,33 +143,24 @@ EXPECTED = json.loads(
 
 def _sections():
     corpus = [EvidenceCard(**spec) for spec in CARD_SPECS]
-    ai = analyze_ai_business(COMPANY, corpus, full_name=FULL_NAME, stock_code=STOCK_CODE)
-    market = analyze_market(COMPANY, corpus, full_name=FULL_NAME, stock_code=STOCK_CODE,
-                            as_of=AS_OF, service_failures=SERVICE_FAILURES)
-    industry = analyze_industry(COMPANY, corpus, full_name=FULL_NAME, stock_code=STOCK_CODE)
-    financial = analyze_financials(COMPANY, corpus, full_name=FULL_NAME, stock_code=STOCK_CODE)
-    growth = analyze_growth(COMPANY, corpus, full_name=FULL_NAME, stock_code=STOCK_CODE,
-                            industry_analysis=industry, financial_analysis=financial)
-    valuation = analyze_valuation(COMPANY, corpus, full_name=FULL_NAME, stock_code=STOCK_CODE,
-                                  as_of=AS_OF, financial_analysis=financial)
-    judgment = analyze_judgment(
-        COMPANY, corpus, full_name=FULL_NAME, stock_code=STOCK_CODE, as_of=AS_OF,
-        ai_business=ai, market_analysis=market, industry_analysis=industry,
-        financial_analysis=financial, growth_analysis=growth,
-        valuation_analysis=valuation)
-    framework = analyze_framework(
-        COMPANY, corpus, framework=resolve_framework("ai-chain-growth", "v1"),
-        full_name=FULL_NAME, stock_code=STOCK_CODE, as_of=AS_OF,
-        industry_analysis=industry, financial_analysis=financial)
+    scope = {
+        "company": COMPANY,
+        "full_name": FULL_NAME,
+        "stock_code": STOCK_CODE,
+        "as_of": AS_OF,
+        "framework": resolve_framework("ai-chain-growth", "v1"),
+    }
+    analyses = build_research_ledger(
+        scope, corpus, service_failures=SERVICE_FAILURES).analyses
     return {
-        "ai_business": (ai, render_ai_business_section),
-        "financial": (financial, render_financial_section),
-        "industry": (industry, render_industry_section),
-        "market": (market, render_market_section),
-        "growth": (growth, render_growth_section),
-        "valuation": (valuation, render_valuation_section),
-        "judgment": (judgment, render_judgment_section),
-        "framework": (framework, render_framework_section),
+        "ai_business": (analyses["ai_business"], render_ai_business_section),
+        "financial": (analyses["financial"], render_financial_section),
+        "industry": (analyses["industry"], render_industry_section),
+        "market": (analyses["market"], render_market_section),
+        "growth": (analyses["growth"], render_growth_section),
+        "valuation": (analyses["valuation"], render_valuation_section),
+        "judgment": (analyses["judgment"], render_judgment_section),
+        "framework": (analyses["framework"], render_framework_section),
     }
 
 

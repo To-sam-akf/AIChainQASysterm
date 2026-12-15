@@ -278,17 +278,14 @@ def _growth_card(text, *, citation_id="E1", source_type="company_annual_report",
 
 
 def test_order_amounts_are_not_fabricated_in_the_rendered_fact():
-    from aika.financial_analysis import analyze_financials
-    from aika.growth_analysis import analyze_growth, render_growth_section
-    from aika.industry_analysis import analyze_industry
+    from aika.growth_analysis import render_growth_section
+    from aika.research_ledger import build_research_ledger
 
     text = (BUSINESS_TEXT + "公司新签订单金额为5亿元，在手订单充足。" + FINANCE_TEXT + RISK_TEXT)
     cards = [_growth_card(text), _growth_card(OFFICIAL_TWO_PERIODS, citation_id="E2",
                                               source_type="industry_report",
                                               title="AI服务器行业统计季报")]
-    analysis = analyze_growth(
-        "浪潮信息", cards, industry_analysis=analyze_industry("浪潮信息", cards),
-        financial_analysis=analyze_financials("浪潮信息", cards))
+    analysis = build_research_ledger({"company": "浪潮信息"}, cards).analyses["growth"]
     section = render_growth_section(analysis)
     assert "新签订单金额为5亿元" not in section
     assert "5亿元" not in section
@@ -296,18 +293,15 @@ def test_order_amounts_are_not_fabricated_in_the_rendered_fact():
 
 
 def test_positive_margin_and_inventory_clauses_are_not_counter_evidence():
-    from aika.financial_analysis import analyze_financials
-    from aika.growth_analysis import analyze_growth, render_growth_section
-    from aika.industry_analysis import analyze_industry
+    from aika.growth_analysis import render_growth_section
+    from aika.research_ledger import build_research_ledger
 
     text = (BUSINESS_TEXT + ORDER_ONLY
             + "公司毛利率提升至 35%，库存周转加快，应收账款回收改善。" + FINANCE_TEXT)
     cards = [_growth_card(text),
              _growth_card(OFFICIAL_TWO_PERIODS, citation_id="E2",
                           source_type="industry_report", title="AI服务器行业统计季报")]
-    analysis = analyze_growth(
-        "浪潮信息", cards, industry_analysis=analyze_industry("浪潮信息", cards),
-        financial_analysis=analyze_financials("浪潮信息", cards))
+    analysis = build_research_ledger({"company": "浪潮信息"}, cards).analyses["growth"]
     assert analysis["counter_evidence"] == []
     assert analysis["competitive_risks"] == []
     section = render_growth_section(analysis)
@@ -318,18 +312,15 @@ def test_positive_margin_and_inventory_clauses_are_not_counter_evidence():
 
 def test_rendered_growth_section_is_verifiable_and_publishable():
     from aika.agents.verification import verify_answer_support
-    from aika.financial_analysis import analyze_financials
-    from aika.growth_analysis import analyze_growth, render_growth_section
-    from aika.industry_analysis import analyze_industry
+    from aika.growth_analysis import render_growth_section
     from aika.question_planner import QuestionPlan
     from aika.research_publication import claims_safe
+    from aika.research_ledger import build_research_ledger
 
     cards = [_growth_card(ORDER_TEXT + FINANCE_TEXT + RISK_TEXT),
              _growth_card(OFFICIAL_TWO_PERIODS, citation_id="E2",
                           source_type="industry_report", title="AI服务器行业统计季报")]
-    analysis = analyze_growth(
-        "浪潮信息", cards, industry_analysis=analyze_industry("浪潮信息", cards),
-        financial_analysis=analyze_financials("浪潮信息", cards))
+    analysis = build_research_ledger({"company": "浪潮信息"}, cards).analyses["growth"]
     section = render_growth_section(analysis)
     plan = QuestionPlan(question=QUESTION, answer_type="company_profile", companies=["浪潮信息"])
     verification = verify_answer_support(section, plan, cards, cards, question=plan.question)

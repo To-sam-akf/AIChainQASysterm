@@ -322,11 +322,7 @@ def _card(text, *, citation_id="E1", source_type="company_annual_report",
 
 
 def test_confidence_basis_reports_coverage_when_no_counter_evidence_exists():
-    from aika.ai_business import analyze_ai_business
-    from aika.financial_analysis import analyze_financials
-    from aika.growth_analysis import analyze_growth
-    from aika.industry_analysis import analyze_industry
-    from aika.judgment_analysis import analyze_judgment
+    from aika.research_ledger import build_research_ledger
 
     # The company discloses business, orders and growth but no confirmed AI
     # product/supply association: the medium confidence comes from coverage, not
@@ -335,14 +331,7 @@ def test_confidence_basis_reports_coverage_when_no_counter_evidence_exists():
     cards = [_card(business + FINANCE_GROWTH),
              _card(OFFICIAL_TWO_PERIODS, citation_id="E2", source_type="industry_report",
                    title="AI服务器行业统计季报")]
-    ai = analyze_ai_business("浪潮信息", cards)
-    financial = analyze_financials("浪潮信息", cards)
-    industry = analyze_industry("浪潮信息", cards)
-    growth = analyze_growth("浪潮信息", cards, industry_analysis=industry,
-                            financial_analysis=financial)
-    judgment = analyze_judgment("浪潮信息", cards, ai_business=ai,
-                                industry_analysis=industry,
-                                financial_analysis=financial, growth_analysis=growth)
+    judgment = build_research_ledger({"company": "浪潮信息"}, cards).analyses["judgment"]
     long_term = judgment["horizons"]["long_term"]
     assert long_term["direction"] == "bullish"
     assert long_term["confidence"] == "medium"
@@ -355,18 +344,16 @@ def test_confidence_basis_reports_coverage_when_no_counter_evidence_exists():
 def test_other_subject_cost_amounts_no_longer_leave_the_long_term_judgment_insufficient():
     """Card 03 fixed the false revenue conflict; the downstream judgment now
     follows the recomputed revenue signal and the two horizons can be compared."""
-    from aika.ai_business import analyze_ai_business
-    from aika.financial_analysis import analyze_financials
-    from aika.growth_analysis import analyze_growth
-    from aika.industry_analysis import analyze_industry
-    from aika.judgment_analysis import analyze_judgment, render_judgment_section
+    from aika.judgment_analysis import render_judgment_section
+    from aika.research_ledger import build_research_ledger
 
     cards = [
         _card(BUSINESS_TEXT + AI_SUPPLY + ORDER_TEXT + FINANCE_OTHER_SUBJECT_COSTS),
         _card(OFFICIAL_TWO_PERIODS, citation_id="E2", source_type="industry_report",
               title="AI服务器行业统计季报"),
     ]
-    financial = analyze_financials("浪潮信息", cards)
+    analyses = build_research_ledger({"company": "浪潮信息"}, cards).analyses
+    financial = analyses["financial"]
     revenue = next(item for item in financial["metrics"]
                    if item["key"] == "revenue")["comparison"]
     assert revenue["status"] == "computed"
@@ -376,13 +363,7 @@ def test_other_subject_cost_amounts_no_longer_leave_the_long_term_judgment_insuf
     assert revenue["current"]["period"] == "2025年度"
     assert revenue["current"]["raw"] == "12,000万元"
     assert "存在不同数值" not in financial["gaps"]
-    ai = analyze_ai_business("浪潮信息", cards)
-    industry = analyze_industry("浪潮信息", cards)
-    growth = analyze_growth("浪潮信息", cards, industry_analysis=industry,
-                            financial_analysis=financial)
-    judgment = analyze_judgment("浪潮信息", cards, ai_business=ai,
-                                industry_analysis=industry,
-                                financial_analysis=financial, growth_analysis=growth)
+    judgment = analyses["judgment"]
     long_term = judgment["horizons"]["long_term"]
     assert long_term["status"] == "judged"
     assert long_term["direction"] == "bullish"
@@ -401,15 +382,10 @@ def test_other_subject_cost_amounts_no_longer_leave_the_long_term_judgment_insuf
 
 def test_rendered_judgment_section_is_verifiable_and_publishable():
     from aika.agents.verification import verify_answer_support
-    from aika.ai_business import analyze_ai_business
-    from aika.financial_analysis import analyze_financials
-    from aika.growth_analysis import analyze_growth
-    from aika.industry_analysis import analyze_industry
-    from aika.judgment_analysis import analyze_judgment, render_judgment_section
-    from aika.market_analysis import analyze_market
+    from aika.judgment_analysis import render_judgment_section
     from aika.question_planner import QuestionPlan
     from aika.research_publication import claims_safe
-    from aika.valuation_analysis import analyze_valuation
+    from aika.research_ledger import build_research_ledger
 
     cards = [
         _card(BUSINESS_TEXT + AI_SUPPLY + ORDER_TEXT + FINANCE_GROWTH),
@@ -421,17 +397,8 @@ def test_rendered_judgment_section_is_verifiable_and_publishable():
               period=""),
     ]
     as_of = "2026-06-01T12:00:00+08:00"
-    ai = analyze_ai_business("浪潮信息", cards)
-    market = analyze_market("浪潮信息", cards, as_of=as_of)
-    industry = analyze_industry("浪潮信息", cards)
-    financial = analyze_financials("浪潮信息", cards)
-    growth = analyze_growth("浪潮信息", cards, industry_analysis=industry,
-                            financial_analysis=financial)
-    valuation = analyze_valuation("浪潮信息", cards, as_of=as_of, financial_analysis=financial)
-    judgment = analyze_judgment("浪潮信息", cards, as_of=as_of, ai_business=ai,
-                                market_analysis=market, industry_analysis=industry,
-                                financial_analysis=financial, growth_analysis=growth,
-                                valuation_analysis=valuation)
+    judgment = build_research_ledger(
+        {"company": "浪潮信息", "as_of": as_of}, cards).analyses["judgment"]
     section = render_judgment_section(judgment)
     assert "## 投资研究结论与多空情景" in section
     plan = QuestionPlan(question=QUESTION, answer_type="company_profile", companies=["浪潮信息"])

@@ -5,14 +5,19 @@ wiring and diagnostics projection (baseline ``39e5cb5``/``7a4ecc3``, before the
 ledger existed) on the synthetic corpus and two frozen scopes. The ledger is
 checked against that baseline rather than against itself; this module only uses
 the public ledger interface and the fixture, and never rebuilds the
-eight-section analyze chain.
+eight-section analyze chain. The boundary tests inspect the runner and ledger
+source through the AST so the analyze DAG and the diagnostics projection stay
+owned by the ledger alone.
 """
 from __future__ import annotations
 
+import ast
 import copy
 import json
 from pathlib import Path
 
+import aika.langgraph_runner
+import aika.research_ledger
 from aika.research_ledger import ResearchLedger, build_research_ledger
 
 FIXTURE = json.loads(
@@ -37,11 +42,62 @@ RESULT_TO_ANALYSIS = {
 }
 FRAMEWORK_DIMENSIONS = ("industry_theme", "style_factor", "company_attribute",
                         "industry_prosperity")
+ANALYZE_IMPORTS = {
+    "analyze_ai_business": "aika.ai_business",
+    "analyze_market": "aika.market_analysis",
+    "analyze_industry": "aika.industry_analysis",
+    "analyze_financials": "aika.financial_analysis",
+    "analyze_growth": "aika.growth_analysis",
+    "analyze_valuation": "aika.valuation_analysis",
+    "analyze_judgment": "aika.judgment_analysis",
+    "analyze_framework": "aika.investment_framework",
+}
+ANALYSIS_MODULE_PATHS = frozenset(ANALYZE_IMPORTS.values())
+FORBIDDEN_LEDGER_MODULES = frozenset(
+    ("section_composition", "evidence_card", "period_amount", "numeric_evidence"))
 
 
 def _canonical(value):
     """JSON text keeps mapping insertion order and exact scalar types."""
     return json.dumps(value, ensure_ascii=False)
+
+
+def _module_tree(module):
+    return ast.parse(Path(module.__file__).read_text(encoding="utf-8"))
+
+
+def _absolute_module(node):
+    module = node.module or ""
+    if node.level:
+        return ("aika." + module) if module else "aika"
+    return module
+
+
+def _imported_names(tree):
+    """Yield (absolute module, imported name) for every import statement."""
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom):
+            for alias in node.names:
+                yield _absolute_module(node), alias.name
+        elif isinstance(node, ast.Import):
+            for alias in node.names:
+                yield alias.name, ""
+
+
+def _called_names(tree):
+    names = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            if isinstance(node.func, ast.Name):
+                names.add(node.func.id)
+            elif isinstance(node.func, ast.Attribute):
+                names.add(node.func.attr)
+    return names
+
+
+def _string_literals(tree):
+    return {node.value for node in ast.walk(tree)
+            if isinstance(node, ast.Constant) and isinstance(node.value, str)}
 
 
 def _ledger(scenario):
@@ -287,3 +343,45 @@ def test_scenario_wiring_intent_is_visible_in_results_and_diagnostics():
         framework["service_failures"]) == 2
     assert [row["reason_code"] for row in framework_market["service_failures"]] == [
         row["retrieval_outcome"] for row in framework["service_failures"]]
+
+
+def test_runner_ast_has_no_analyze_calls_and_no_section_or_diagnostics_projection():
+    tree = _module_tree(aika.langgraph_runner)
+    imported = {name for _module, name in _imported_names(tree)}
+    assert not imported & set(ANALYZE_IMPORTS), imported & set(ANALYZE_IMPORTS)
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name):
+            assert node.id not in ANALYZE_IMPORTS, node.id
+        elif isinstance(node, ast.Attribute):
+            assert node.attr not in ANALYZE_IMPORTS, node.attr
+
+    literals = _string_literals(tree)
+    assert not literals & set(RESULT_ORDER), literals & set(RESULT_ORDER)
+    assert "model_claims_removed" not in literals
+
+    # The node reaches the eight analyses and their key ordering only through
+    # the ledger.
+    assert "build_research_ledger" in imported
+    assert "build_research_ledger" in _called_names(tree)
+
+
+def test_ledger_owns_analyze_calls_and_projection_and_imports_only_public_sections():
+    tree = _module_tree(aika.research_ledger)
+    imported = {}
+    for module, name in _imported_names(tree):
+        assert not (set(module.split(".")) & FORBIDDEN_LEDGER_MODULES), module
+        imported[name] = module
+        if module.startswith("aika."):
+            assert not name.startswith("_"), f"{module}.{name}"
+
+    aika_modules = {module for module in imported.values()
+                    if module.startswith("aika.")}
+    assert aika_modules == ANALYSIS_MODULE_PATHS
+    assert all(module in imported for module in ANALYZE_IMPORTS)
+
+    calls = _called_names(tree)
+    assert set(ANALYZE_IMPORTS) <= calls, set(ANALYZE_IMPORTS) - calls
+
+    literals = _string_literals(tree)
+    assert set(RESULT_ORDER) <= literals, set(RESULT_ORDER) - literals
+    assert "model_claims_removed" in literals
