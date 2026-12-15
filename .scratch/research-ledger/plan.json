@@ -1,0 +1,26 @@
+{
+  "feature": "单股研究 ledger",
+  "slug": "research-ledger",
+  "spec": ".scratch/research-ledger/spec.md",
+  "stages": {
+    "grill": "done",
+    "to-spec": "done",
+    "to-tickets": "done",
+    "implement": "in_progress",
+    "review": "pending"
+  },
+  "tickets": {
+    "01": {
+      "status": "in_progress",
+      "owner": "impl-research-ledger-01"
+    },
+    "02": {
+      "status": "pending"
+    },
+    "03": {
+      "status": "pending"
+    }
+  },
+  "waiting": [],
+  "updatedAt": "2026-12-15T18:46:37+08:00"
+}
