@@ -316,3 +316,54 @@ def test_rendered_industry_section_is_verifiable_and_publishable():
     verification = verify_answer_support(section, plan, [card], [card], question=plan.question)
     assert verification["status"] == "pass", verification["checks"]
     assert claims_safe(verification, section)
+
+
+def test_percent_unit_mismatch_gap_is_kept_verbatim_when_guarded_rows_would_reject_it():
+    from aika.industry_analysis import analyze_industry, render_industry_section
+    from aika.professional_qa import EvidenceCard
+
+    def card(citation_id, text):
+        return EvidenceCard(citation_id=citation_id, kind="rag", title="AI服务器行业统计季报",
+                            source="AI服务器行业统计季报", company="浪潮信息",
+                            evidence=text, source_tier="1", source_type="industry_report",
+                            period="2025")
+
+    cards = [
+        card("E1", "据国家统计局数据，2025年第三季度中国大陆规模以上AI服务器渗透率为12%。"),
+        card("E2", "据国家统计局数据，2025年第四季度中国大陆规模以上AI服务器渗透率为15％。"),
+    ]
+    analysis = analyze_industry("浪潮信息", cards)
+    gap = "AI服务器渗透率统计单位不同（%、％），缺少换算依据，未给出方向。"
+    assert analysis["gaps"] == [gap]
+    assert analysis["indicators"][0]["comparison"]["status"] == "not_comparable"
+    section = render_industry_section(analysis)
+    assert ("  - 趋势缺口：统计单位不同（%、％），缺少换算依据，未给出方向；"
+            "两期可用事实已保留。") in section
+    assert f"- 资料缺口：{gap}" in section
+
+
+def test_risk_word_caliber_gap_is_kept_verbatim_when_guarded_rows_would_reject_it():
+    from aika.industry_analysis import analyze_industry, render_industry_section
+    from aika.professional_qa import EvidenceCard
+
+    def card(citation_id, text):
+        return EvidenceCard(citation_id=citation_id, kind="rag", title="AI服务器行业统计季报",
+                            source="AI服务器行业统计季报", company="浪潮信息",
+                            evidence=text, source_tier="1", source_type="industry_report",
+                            period="2025")
+
+    cards = [
+        card("E1", "据国家统计局数据，2025年第三季度中国大陆统计口径：风险调整后，"
+                   "AI服务器出货量为1,200万台。"),
+        card("E2", "据国家统计局数据，2025年第四季度中国大陆统计口径：规模以上，"
+                   "AI服务器出货量为1,500万台。"),
+    ]
+    analysis = analyze_industry("浪潮信息", cards)
+    reason = ("统计口径不同（中国大陆、风险调整后、中国大陆、规模以上），"
+              "不可直接比较，未给出方向")
+    gap = f"AI服务器出货量{reason}。"
+    assert analysis["gaps"] == [gap]
+    assert analysis["indicators"][0]["comparison"]["status"] == "not_comparable"
+    section = render_industry_section(analysis)
+    assert f"  - 趋势缺口：{reason}；两期可用事实已保留。" in section
+    assert f"- 资料缺口：{gap}" in section

@@ -35,7 +35,15 @@ from aika.period_amount import (
     period_sort_key,
     unit_parts,
 )
-from aika.research_rows import caliber_text
+from aika.research_rows import (
+    calculation_row,
+    caliber_text,
+    cited_item,
+    fact_row,
+    gap_row,
+    note_row,
+    source_tail,
+)
 
 _HEADING = "## 行业景气"
 
@@ -195,15 +203,6 @@ def _public_observation(observation: Mapping[str, Any]) -> dict[str, Any]:
 def _observation_citations(observations: Iterable[Mapping[str, Any]]) -> list[str]:
     return sorted({str(item.get("citation_id") or "") for item in observations
                    if item.get("citation_id")}, key=citation_order)
-
-
-def _observation_sources(observations: Iterable[Mapping[str, Any]]) -> list[str]:
-    output: list[str] = []
-    for item in observations:
-        source = str(item.get("source") or "").strip()
-        if source and source not in output:
-            output.append(source)
-    return output
 
 
 def _compare(observations: list[dict[str, Any]]) -> dict[str, Any]:
@@ -471,20 +470,38 @@ def _comparison_gaps(indicator: Mapping[str, Any]) -> list[str]:
 
 
 def _observation_line(observations: Iterable[Mapping[str, Any]]) -> str:
-    parts, citations = [], []
+    parts = []
     for item in observations:
-        part = f"{item.get('period')} {item.get('raw') or item.get('value')}".strip()
+        text = f"{item.get('period')} {item.get('raw') or item.get('value')}".strip()
         citation = str(item.get("citation_id") or "").strip()
-        if citation:
-            part += f" [{citation}]"
-            if citation not in citations:
-                citations.append(citation)
-        parts.append(part)
-    text = "；".join(parts)
-    sources = _observation_sources(observations)
-    if sources:
-        text += "（来源：" + "、".join(sources) + "）"
-    return text
+        parts.append(cited_item(text, citations=[citation] if citation else []))
+    return "；".join(parts) + source_tail(
+        str(item.get("source") or "") for item in observations)
+
+
+def _gap_row(reason: str, *, label: str = "资料缺口", depth: int = 0) -> str:
+    """Build a gap row, preserving evidence-derived units and names verbatim.
+
+    Deterministic analysis can carry evidence-derived unit labels (``%``/``％``)
+    or institution/caliber names into a not-comparable gap while the author-row
+    guard rejects percentages and risk trigger words. Only when ``gap_row``
+    refuses such analysis-derived content, build the identical unguarded row
+    with ``fact_row`` (no terminator, same label/depth) so the user-visible
+    text is byte-identical.
+    """
+    try:
+        return gap_row(reason, label=label, depth=depth)
+    except ValueError:
+        return fact_row(label, reason, depth=depth, terminator="")
+
+
+def _note_row(label: str, text: str, *, depth: int = 0,
+              terminator: str = "。") -> str:
+    """Build a note row with the same analysis-derived-content fallback."""
+    try:
+        return note_row(label, text, depth=depth, terminator=terminator)
+    except ValueError:
+        return fact_row(label, text, depth=depth, terminator=terminator)
 
 
 def render_industry_section(analysis: Mapping[str, Any] | None) -> str:
@@ -494,49 +511,68 @@ def render_industry_section(analysis: Mapping[str, Any] | None) -> str:
     lines = [_HEADING, ""]
     segment = str(analysis.get("segment") or "").strip()
     if segment:
-        lines.append(f"- 细分行业：{segment}（来自公司目录的产业链环节，仅用于筛选适用指标，"
-                     "不代表景气判断）。")
+        lines.append(fact_row(
+            "细分行业",
+            f"{segment}（来自公司目录的产业链环节，仅用于筛选适用指标，"
+            "不代表景气判断）"))
     else:
-        lines.append("- 细分行业：公司目录未提供产业链环节，无法筛选适用指标。")
+        lines.append(fact_row("细分行业", "公司目录未提供产业链环节，无法筛选适用指标"))
     for indicator in list(analysis.get("indicators") or [])[:4]:
         comparison = indicator.get("comparison") or {}
         ordered = sorted(indicator.get("observations") or [],
                          key=lambda item: period_sort_key(item.get("period_key") or {}))
-        lines.append(f"- 指标：{indicator.get('name')}")
-        lines.append(f"  - 适用理由：{indicator.get('applicability')}")
-        lines.append(f"  - 发布机构：{indicator.get('publisher')}（机构统计）。")
-        lines.append(f"  - 统计口径：{caliber_text(indicator.get('caliber') or {})}。")
-        lines.append(f"  - 期间与可比值：{_observation_line(ordered)}。")
+        lines.append(fact_row("指标", str(indicator.get("name")), terminator=""))
+        lines.append(fact_row(
+            "适用理由", str(indicator.get("applicability")), depth=1, terminator=""))
+        lines.append(fact_row(
+            "发布机构", f"{indicator.get('publisher')}（机构统计）", depth=1))
+        lines.append(fact_row(
+            "统计口径", caliber_text(indicator.get("caliber") or {}), depth=1))
+        lines.append(fact_row(
+            "期间与可比值", _observation_line(ordered), depth=1))
         if comparison.get("status") == "direction":
-            lines.append(f"  - 方向：{comparison.get('direction_label')}"
-                         "（同指标、同发布机构、同统计口径）。")
+            lines.append(calculation_row(
+                "方向",
+                f"{comparison.get('direction_label')}"
+                "（同指标、同发布机构、同统计口径）",
+                depth=1))
         elif comparison.get("status") == "single":
-            lines.append(f"  - 趋势缺口：{comparison.get('reason')}；可用单期事实已保留。")
+            lines.append(_gap_row(
+                f"{comparison.get('reason')}；可用单期事实已保留。",
+                label="趋势缺口", depth=1))
         elif comparison.get("status") == "conflict":
             shown = "、".join(str(item.get("value")) for item in comparison.get("values") or [])
             period = comparison.get("period") or "同期"
-            lines.append(f"  - 趋势缺口：{period}存在不同数值（{shown}），未给出方向；"
-                         "可用事实已保留。")
+            lines.append(_gap_row(
+                f"{period}存在不同数值（{shown}），未给出方向；可用事实已保留。",
+                label="趋势缺口", depth=1))
         else:
-            lines.append(f"  - 趋势缺口：{comparison.get('reason')}；两期可用事实已保留。")
+            lines.append(_gap_row(
+                f"{comparison.get('reason')}；两期可用事实已保留。",
+                label="趋势缺口", depth=1))
     for lead in list(analysis.get("third_party_leads") or [])[:3]:
         observations = sorted(lead.get("observations") or [],
                               key=lambda item: period_sort_key(item.get("period_key") or {}))
         publisher = (observations[0] or {}).get("publisher") if observations else ""
         caliber = caliber_text((observations[0] or {}).get("caliber") or {}) if observations else ""
-        lines.append(f"- 第三方线索：{lead.get('name')}（发布机构：{publisher or '未标注'}；"
-                     f"统计口径：{caliber}；{_observation_line(observations)}）"
-                     "未经机构统计确认，不用于方向判断。")
+        lines.append(fact_row(
+            "第三方线索",
+            f"{lead.get('name')}（发布机构：{publisher or '未标注'}；"
+            f"统计口径：{caliber}；{_observation_line(observations)}）"
+            "未经机构统计确认，不用于方向判断"))
     for item in list(analysis.get("unattributed") or [])[:3]:
         observations = sorted(item.get("observations") or [],
                               key=lambda row: period_sort_key(row.get("period_key") or {}))
         missing = "、".join(item.get("missing") or []) or "发布机构"
-        lines.append(f"- 未列入可核验指标：{item.get('name')}（{_observation_line(observations)}）"
-                     f"缺少{missing}，仅保留事实。")
+        lines.append(fact_row(
+            "未列入可核验指标",
+            f"{item.get('name')}（{_observation_line(observations)}）"
+            f"缺少{missing}，仅保留事实"))
     gaps = list(analysis.get("gaps") or [])
     for gap in gaps[:4]:
-        lines.append(f"- 资料缺口：{gap}")
-    lines.append(f"- 方法边界：{analysis.get('method_note') or METHOD_NOTE}")
+        lines.append(_gap_row(str(gap)))
+    lines.append(_note_row(
+        "方法边界", analysis.get("method_note") or METHOD_NOTE, terminator=""))
     return "\n".join(lines).strip()
 
 

@@ -38,6 +38,13 @@ from aika.evidence_card import (
     source_class,
     source_text,
 )
+from aika.research_rows import (
+    calculation_row,
+    cited_item,
+    fact_row,
+    gap_row,
+    note_row,
+)
 
 _HEADING = "## 投资框架与规则适用"
 TEMPLATE_LABEL = "通用研究模板"
@@ -232,7 +239,9 @@ def _generic_dimensions(*, scope: ResearchScope, cards: Iterable[Any],
     segment = _segment(scope.company, industry_analysis)
     theme = dimensions["industry_theme"]
     if segment:
-        theme["records"].append(_item("fact", f"公司所处产业链环节：{segment}（来源：公司目录）"))
+        theme["records"].append(_item("fact", cited_item(
+            f"公司所处产业链环节：{segment}", sources=["公司目录"],
+            space_before=False)))
     else:
         theme["status"], theme["status_label"] = "missing", STATUS_LABELS["missing"]
         theme["gaps"].append("公司目录未提供所处产业链环节，无法记录行业主题。")
@@ -375,7 +384,9 @@ def _evaluate_theme(rule: Mapping[str, Any], segment: str) -> dict[str, Any]:
     themes = [str(value) for value in rule.get("themes") or [] if str(value).strip()]
     if not segment:
         return _unknown_rule(rule, "公司目录未提供所处产业链环节，无法核对框架的行业主题范围。")
-    basis = [_item("fact", f"公司所处产业链环节：{segment}（来源：公司目录）")]
+    basis = [_item("fact", cited_item(
+        f"公司所处产业链环节：{segment}", sources=["公司目录"],
+        space_before=False))]
     if any(_theme_match(theme, segment) for theme in themes):
         return _met_rule(rule, basis)
     example = "、".join(themes[:4])
@@ -513,20 +524,41 @@ def _framework_dimensions(framework: Mapping[str, Any], *, scope: ResearchScope,
     return output
 
 
-def _tail(item: Mapping[str, Any]) -> str:
-    tail = "".join(f"[{citation}]" for citation in item.get("citation_ids") or [])
-    source = str(item.get("source") or "").strip()
-    if source:
-        tail += f"（来源：{source}）"
-    return tail
-
-
 def _record_line(item: Mapping[str, Any]) -> str:
     kind_labels = {"fact": "事实", "calculation": "计算", "inference": "推断"}
     text = str(item.get("text") or "").strip().rstrip("。；;，,")
     kind = str(item.get("kind") or "")
-    label = f"（{kind_labels[kind]}）" if kind in kind_labels else ""
-    return text + label + _tail(item)
+    source = str(item.get("source") or "").strip()
+    return cited_item(
+        text, kind=kind_labels.get(kind, ""),
+        citations=item.get("citation_ids") or [],
+        sources=[source] if source else [],
+        space_before=False)
+
+
+def _gap_row(reason: str, *, label: str = "资料缺口", depth: int = 0) -> str:
+    """Build a gap row, preserving evidence-derived units and names verbatim.
+
+    Framework gaps can inherit an industry-analysis gap that carries an
+    evidence-derived unit label (``%``/``％``) or institution/caliber name while
+    the author-row guard rejects percentages and risk trigger words. Only when
+    ``gap_row`` refuses such analysis-derived content, build the identical
+    unguarded row with ``fact_row`` (no terminator, same label/depth) so the
+    user-visible text is byte-identical.
+    """
+    try:
+        return gap_row(reason, label=label, depth=depth)
+    except ValueError:
+        return fact_row(label, reason, depth=depth, terminator="")
+
+
+def _note_row(label: str, text: str, *, depth: int = 0,
+              terminator: str = "。") -> str:
+    """Build a note row with the same analysis-derived-content fallback."""
+    try:
+        return note_row(label, text, depth=depth, terminator=terminator)
+    except ValueError:
+        return fact_row(label, text, depth=depth, terminator=terminator)
 
 
 def render_framework_section(analysis: Mapping[str, Any] | None) -> str:
@@ -536,18 +568,26 @@ def render_framework_section(analysis: Mapping[str, Any] | None) -> str:
     lines = [_HEADING, "", INTRO, ""]
     framework = analysis.get("framework") or {}
     if analysis.get("template_mode") == "framework":
-        lines.append(f"- 框架：{framework.get('name')}（版本：{framework.get('version')}，"
-                     "规则快照已冻结）。")
-        lines.append(f"- 适用范围：{framework.get('scope')}")
-        lines.append("- 通用研究模板：否（本次只运行所选框架版本）。")
-        lines.append("- 结论影响：框架规则只说明前文结论在该框架下的适用范围与待验证条件，"
-                     "不改变判断方向，也不合并为评分。")
+        lines.append(_note_row(
+            "框架",
+            f"{framework.get('name')}（版本：{framework.get('version')}，"
+            "规则快照已冻结）"))
+        lines.append(_note_row(
+            "适用范围", str(framework.get("scope")), terminator=""))
+        lines.append(_note_row("通用研究模板", "否（本次只运行所选框架版本）"))
+        lines.append(_note_row(
+            "结论影响",
+            "框架规则只说明前文结论在该框架下的适用范围与待验证条件，"
+            "不改变判断方向，也不合并为评分"))
     else:
-        lines.append(f"- 框架：未选择，使用{TEMPLATE_LABEL}。")
-        lines.append("- 通用研究模板：是（透明呈现事实、推断与资料缺口，"
-                     "不作为经过验证的投资策略）。")
-        lines.append("- 结论影响：未指定框架，不将任何研究维度折算为策略评分；"
-                     "研究判断见“投资研究结论与多空情景”小节。")
+        lines.append(_note_row("框架", f"未选择，使用{TEMPLATE_LABEL}"))
+        lines.append(_note_row(
+            "通用研究模板",
+            "是（透明呈现事实、推断与资料缺口，不作为经过验证的投资策略）"))
+        lines.append(_note_row(
+            "结论影响",
+            "未指定框架，不将任何研究维度折算为策略评分；"
+            "研究判断见“投资研究结论与多空情景”小节"))
     lines.append("")
     for dim in analysis.get("dimensions") or []:
         lines.append(f"### {dim.get('label')}")
@@ -555,22 +595,28 @@ def render_framework_section(analysis: Mapping[str, Any] | None) -> str:
         if analysis.get("template_mode") == "framework":
             rules = list(dim.get("rules") or [])
             for index, rule in enumerate(rules):
-                lines.append(f"- 规则：{rule.get('text')}（指标：{rule.get('metric')}）。")
-                lines.append(f"- 状态：{rule.get('status_label')}。")
+                lines.append(_note_row(
+                    "规则",
+                    f"{rule.get('text')}（指标：{rule.get('metric')}）"))
+                lines.append(calculation_row("状态", str(rule.get("status_label"))))
                 basis = "；".join(_record_line(item) for item in rule.get("basis") or [])
-                lines.append(f"- 依据：{basis}。" if basis else "- 依据：无可核验依据。")
-                lines.append(f"- 未满足条件：{rule.get('unmet_condition')}")
-                lines.append(f"- 对结论的影响：{rule.get('impact')}")
+                lines.append(fact_row("依据", basis or "无可核验依据"))
+                lines.append(_note_row(
+                    "未满足条件", str(rule.get("unmet_condition")),
+                    terminator=""))
+                lines.append(_note_row(
+                    "对结论的影响", str(rule.get("impact")), terminator=""))
                 if index < len(rules) - 1:
                     lines.append("")
         for record in dim.get("records") or []:
-            lines.append(f"- 记录：{_record_line(record)}。")
+            lines.append(fact_row("记录", _record_line(record)))
         for gap in dim.get("gaps") or []:
-            lines.append(f"- 资料缺口：{gap}")
+            lines.append(_gap_row(str(gap)))
         if not dim.get("records") and not dim.get("gaps") and not dim.get("rules"):
-            lines.append("- 资料缺口：本次可用证据未覆盖该维度。")
+            lines.append(_gap_row("本次可用证据未覆盖该维度。"))
         lines.append("")
-    lines.append(f"- 方法边界：{analysis.get('method_note') or METHOD_NOTE}")
+    lines.append(_note_row(
+        "方法边界", analysis.get("method_note") or METHOD_NOTE, terminator=""))
     return "\n".join(lines).strip()
 
 

@@ -40,7 +40,16 @@ from aika.evidence_card import (
 )
 from aika.financial_analysis import metric_entry
 from aika.period_amount import period_sort_key
-from aika.research_rows import caliber_text
+from aika.research_rows import (
+    calculation_row,
+    caliber_text,
+    cited_item,
+    fact_row,
+    gap_row,
+    inference_row,
+    note_row,
+    source_tail,
+)
 
 _HEADING = "## 经营、竞争与成长"
 STAGE_LABELS = {"demand": "需求", "order": "订单", "revenue": "收入", "profit": "利润"}
@@ -383,18 +392,13 @@ def analyze_growth(company: str, cards: Iterable[Any], *, full_name: str = "",
 def _observation_text(observations: Iterable[Mapping[str, Any]]) -> str:
     parts, sources = [], []
     for item in observations:
-        part = f"{item.get('period') or '所属期未标注'} {item.get('value') or ''}".strip()
+        text = f"{item.get('period') or '所属期未标注'} {item.get('value') or ''}".strip()
         citation = str(item.get("citation_id") or "").strip()
-        if citation:
-            part += f" [{citation}]"
-        parts.append(part)
+        parts.append(cited_item(text, citations=[citation] if citation else []))
         source = str(item.get("source") or "").strip()
         if source and source not in sources:
             sources.append(source)
-    text = "；".join(parts)
-    if sources:
-        text += "（来源：" + "、".join(sources) + "）"
-    return text
+    return "；".join(parts) + source_tail(sources)
 
 
 def _demand_lines(stage: Mapping[str, Any]) -> list[str]:
@@ -406,12 +410,17 @@ def _demand_lines(stage: Mapping[str, Any]) -> list[str]:
             state = f"{label}（同指标、同发布机构、同统计口径）"
         else:
             state = f"未给出方向（{indicator.get('reason') or '单期或口径不可比'}）"
-        head = (f"- 需求（事实）：行业景气指标“{indicator.get('name')}”{state}"
-                f"；发布机构：{indicator.get('publisher') or '未标注'}"
-                f"；统计口径：{indicator.get('caliber') or '未标注'}。")
-        lines.append(head + f"期间与可比值：{_observation_text(indicator.get('observations') or [])}。")
+        lines.append(fact_row(
+            "需求（事实）",
+            f"行业景气指标“{indicator.get('name')}”{state}"
+            f"；发布机构：{indicator.get('publisher') or '未标注'}"
+            f"；统计口径：{indicator.get('caliber') or '未标注'}。"
+            f"期间与可比值：{_observation_text(indicator.get('observations') or [])}"))
     if not lines:
-        lines.append(f"- 需求（事实）：{stage.get('reason') or '缺少可核验的行业需求指标，无法确认需求方向。'}")
+        lines.append(fact_row(
+            "需求（事实）",
+            str(stage.get("reason") or "缺少可核验的行业需求指标，无法确认需求方向。"),
+            terminator=""))
     return lines
 
 
@@ -420,7 +429,6 @@ def _financial_line(stage: Mapping[str, Any]) -> str:
     comparison = stage.get("comparison") or {}
     status = str(comparison.get("status") or stage.get("status") or "missing")
     citations = list(comparison.get("citations") or [])
-    refs = "".join(f"[{citation}]" for citation in citations)
     if status == "computed":
         prior, current = comparison.get("prior") or {}, comparison.get("current") or {}
         prior_period = prior.get("period") or "所属期未标注"
@@ -432,26 +440,34 @@ def _financial_line(stage: Mapping[str, Any]) -> str:
             source = str(item.get("source") or "").strip()
             if source and source not in sources:
                 sources.append(source)
-        tail = f" {refs}" if refs else ""
-        if sources:
-            tail += "（来源：" + "、".join(sources) + "）"
-        return (f"- {label}（计算）：{prior_period} {prior_display} → {current_period} "
-                f"{current_display}，同期方向：{comparison.get('direction') or '未计算'}"
-                f"（公式与复算见“财务与确定性计算”小节）。{tail}")
+        return calculation_row(
+            f"{label}（计算）",
+            f"{prior_period} {prior_display} → {current_period} {current_display}，"
+            f"同期方向：{comparison.get('direction') or '未计算'}"
+            "（公式与复算见“财务与确定性计算”小节）",
+            citations=citations, sources=sources, attribution_after_stop=True)
     if status == "single":
         value = comparison.get("value") or {}
         period = value.get("period") or "所属期未标注"
-        tail = f" [{value.get('citation_id')}]" if value.get("citation_id") else ""
-        return (f"- {label}（计算）：{period} {value.get('raw', '')}；"
-                f"缺少可比上期数据，未计算同期变化。{tail}")
+        citation = str(value.get("citation_id") or "").strip()
+        return calculation_row(
+            f"{label}（计算）",
+            f"{period} {value.get('raw', '')}；缺少可比上期数据，未计算同期变化",
+            citations=[citation] if citation else [], attribution_after_stop=True)
     if status == "conflict":
         period = comparison.get("period") or "所属期未标注"
         values = comparison.get("values") or []
         shown = "；".join(str(item.get("raw", "")) for item in values[:2])
-        return (f"- {label}（计算）：{period} {shown}；存在不同数值，未计算同期变化。")
+        return calculation_row(
+            f"{label}（计算）", f"{period} {shown}；存在不同数值，未计算同期变化")
     if status in {"not_comparable", "missing_period", "zero_denominator"}:
-        return f"- {label}（计算）：{comparison.get('reason') or '缺少可比数据，未计算同期变化。'}"
-    return f"- {label}（计算）：缺少可核验的{label}数据，未计算同期变化。"
+        reason = comparison.get("reason")
+        if reason:
+            return calculation_row(f"{label}（计算）", str(reason), terminator="")
+        return calculation_row(
+            f"{label}（计算）", "缺少可比数据，未计算同期变化。", terminator="")
+    return calculation_row(
+        f"{label}（计算）", f"缺少可核验的{label}数据，未计算同期变化")
 
 
 def _risk_lines(analysis: Mapping[str, Any]) -> list[str]:
@@ -461,12 +477,13 @@ def _risk_lines(analysis: Mapping[str, Any]) -> list[str]:
             origin = "公司正式披露" if item.get("source_class") == SOURCE_COMPANY else "第三方线索，不作为公司事实"
             citation = str(item.get("citation_id") or "").strip()
             source = str(item.get("source") or "").strip()
-            tail = f" [{citation}]" if citation else ""
-            if source:
-                tail += f"（来源：{source}）"
-            lines.append(f"- {label}（{origin}）：{item.get('text')}{tail}。")
+            lines.append(fact_row(
+                f"{label}（{origin}）", str(item.get("text")),
+                citations=[citation] if citation else [],
+                sources=[source] if source else []))
     if not lines:
-        lines.append("- 竞争与反向证据：本次可用证据中未检索到相关披露，不能据此认为不存在。")
+        lines.append(note_row(
+            "竞争与反向证据", "本次可用证据中未检索到相关披露，不能据此认为不存在"))
     return lines
 
 
@@ -482,14 +499,14 @@ def render_growth_section(analysis: Mapping[str, Any] | None) -> str:
         if order.get("items"):
             lines.append(_order_line(list(order.get("items") or [])[:2]))
         else:
-            lines.append("- 订单（事实）：缺少公司正式披露的订单证据。")
+            lines.append(fact_row("订单（事实）", "缺少公司正式披露的订单证据"))
         for item in list(order.get("third_party_leads") or [])[:2]:
             citation = str(item.get("citation_id") or "").strip()
             source = str(item.get("source") or "").strip()
-            tail = f" [{citation}]" if citation else ""
-            if source:
-                tail += f"（来源：{source}）"
-            lines.append(f"- 订单（第三方线索，不作为公司事实）：{item.get('text')}{tail}。")
+            lines.append(fact_row(
+                "订单（第三方线索，不作为公司事实）", str(item.get("text")),
+                citations=[citation] if citation else [],
+                sources=[source] if source else []))
         lines.append(_financial_line(chain[2]))
         lines.append(_financial_line(chain[3]))
     lines.append("")
@@ -499,24 +516,30 @@ def render_growth_section(analysis: Mapping[str, Any] | None) -> str:
         target = STAGE_LABELS.get(str(link.get("to")), str(link.get("to")))
         status = str(link.get("status") or "")
         if status == "linked":
-            lines.append(f"- {source} → {target}（推断，方向一致）：{link.get('statement')}")
+            lines.append(inference_row(
+                f"{source} → {target}（推断，方向一致）",
+                str(link.get("statement")), terminator=""))
         elif status == "breakpoint":
-            lines.append(f"- {source} → {target}（推断，断点）：详见下方“断点与增长限制”。")
+            lines.append(inference_row(
+                f"{source} → {target}（推断，断点）", "详见下方“断点与增长限制”"))
         else:
-            lines.append(f"- {source} → {target}（推断，未确认）：{link.get('reason')}")
+            lines.append(inference_row(
+                f"{source} → {target}（推断，未确认）",
+                str(link.get("reason")), terminator=""))
     breakpoints = list(analysis.get("breakpoints") or [])
     if breakpoints:
         lines.append("")
         lines.append("断点与增长限制：")
         for item in breakpoints[:4]:
-            lines.append(f"- {item.get('reason')}")
+            lines.append(note_row("", str(item.get("reason")), terminator=""))
     lines.append("")
     lines.append("竞争与成长依据（事实/计算，不构成优势或方向结论）：")
     lines.append(_support_summary(analysis))
     lines.extend(_risk_lines(analysis))
     for gap in list(analysis.get("gaps") or [])[:4]:
-        lines.append(f"- 资料缺口：{gap}")
-    lines.append(f"- 方法边界：{analysis.get('method_note') or METHOD_NOTE}")
+        lines.append(gap_row(str(gap)))
+    lines.append(note_row(
+        "方法边界", analysis.get("method_note") or METHOD_NOTE, terminator=""))
     return "\n".join(lines).strip()
 
 
@@ -529,8 +552,8 @@ def _support_summary(analysis: Mapping[str, Any]) -> str:
         if stage.get("status") == "computed":
             parts.append(f"{stage.get('label')}同期{stage.get('direction')}")
     if not parts:
-        return "- 本次可用证据不足以确认需求、订单、收入或利润之间的已核验联系。"
-    return "- " + "；".join(parts) + "。"
+        return fact_row("", "本次可用证据不足以确认需求、订单、收入或利润之间的已核验联系")
+    return fact_row("", "；".join(parts))
 
 
 def _order_line(items: Iterable[Mapping[str, Any]]) -> str:
@@ -546,10 +569,11 @@ def _order_line(items: Iterable[Mapping[str, Any]]) -> str:
         source = str(item.get("source") or "").strip()
         if source and source not in sources:
             sources.append(source)
-    tail = "".join(f"[{citation}]" for citation in citations)
-    if sources:
-        tail += "（来源：" + "、".join(sources) + "）"
-    return f"- 订单（事实）：公司正式披露：{'；'.join(parts)}{(' ' + tail) if tail else ''}。"
+    body = f"公司正式披露：{'；'.join(parts)}"
+    if sources and not citations:
+        # Keep the historical leading space before a source-only tail.
+        body += " "
+    return fact_row("订单（事实）", body, citations=citations, sources=sources)
 
 
 def strip_growth_claims(answer: str, analysis: Mapping[str, Any] | None) -> tuple[str, int]:

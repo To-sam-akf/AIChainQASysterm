@@ -41,7 +41,7 @@ from aika.period_amount import (
     unit_label,
     unit_parts,
 )
-from aika.research_rows import format_number
+from aika.research_rows import fact_row, format_number, gap_row, period_change_rows
 
 _HEADING = "## 财务与确定性计算"
 
@@ -473,54 +473,57 @@ def _metric_line(label: str, comparison: Mapping[str, Any]) -> str:
     status = comparison.get("status")
     citations = list(comparison.get("citations") or [])
     if status == "missing":
-        return f"- {label}：缺少可核验的财务数据，未计算同期变化。"
+        return fact_row(label, "缺少可核验的财务数据，未计算同期变化")
     if status == "missing_period":
-        return f"- {label}：可比两期的所属期未在原文标注，未计算同期变化。"
+        return fact_row(label, "可比两期的所属期未在原文标注，未计算同期变化")
     if status == "single":
         value = comparison.get("value") or {}
-        tail = _tail([value])
         period = value.get("period") or "所属期未标注"
-        return f"- {label}：{period} {value.get('raw', '')}；缺少可比上期数据，未计算同期变化。{tail}"
+        return fact_row(
+            label,
+            f"{period} {value.get('raw', '')}；缺少可比上期数据，未计算同期变化",
+            citations=_citations([value]), sources=_sources([value]),
+            attribution_after_stop=True)
     if status == "conflict":
         period = comparison.get("period") or "所属期未标注"
         values = comparison.get("values") or []
         shown = "；".join(f"{item.get('raw', '')}" for item in values[:2])
-        tail = _tail(values, comparison.get("citations") or [])
-        return f"- {label}：{period} {shown}；存在不同数值，未计算增速。{tail}"
+        return fact_row(
+            label,
+            f"{period} {shown}；存在不同数值，未计算增速",
+            citations=citations or _citations(values),
+            sources=_sources(values),
+            attribution_after_stop=True)
     prior, current = comparison.get("prior") or {}, comparison.get("current") or {}
     prior_period = prior.get("period") or "所属期未标注"
     current_period = current.get("period") or "所属期未标注"
     prior_display = comparison.get("prior_display") or prior.get("raw", "")
     current_display = comparison.get("current_display") or current.get("raw", "")
-    tail = _tail([prior, current], citations)
+    refs = citations or _citations([prior, current])
+    sources = _sources([prior, current])
     if status == "computed":
         # The formula line keeps no year token: it repeats normalised operands
         # whose source years differ, and a repeated amount must not be rebound
         # to the wrong period by the numeric verifier.
-        head = (f"- {label}：{prior_period} {prior_display} → {current_period} "
-                f"{current_display}。{tail}")
         change_label = "复算变化" if comparison.get("period_unknown") else "同期变化"
-        refs = "".join(f"[{citation}]" for citation in citations)
-        detail = (f"  公式：{comparison.get('formula')}；{change_label}："
-                  f"{comparison.get('direction')} {comparison.get('change')}。"
-                  + (f" {refs}" if refs else ""))
-        return head + "\n" + detail
+        return period_change_rows(
+            label, prior_period, prior_display, current_period, current_display,
+            formula=str(comparison.get("formula")),
+            change_label=change_label,
+            direction=str(comparison.get("direction")),
+            change=str(comparison.get("change")),
+            citations=refs, sources=sources)
     if status == "zero_denominator":
-        return (f"- {label}：{prior_period} {prior_display} → {current_period} {current_display}；"
-                f"{comparison.get('reason')}。{tail}")
-    return (f"- {label}：{prior_period} {prior_display}；{current_period} {current_display}；"
-            f"{comparison.get('reason')}。{tail}")
-
-
-def _tail(items: Iterable[Mapping[str, Any]], citations: Iterable[str] = ()) -> str:
-    refs = list(citations) or _citations(items)
-    sources = _sources(items)
-    text = ""
-    if refs:
-        text += " " + "".join(f"[{ref}]" for ref in refs)
-    if sources:
-        text += "（来源：" + "、".join(sources) + "）"
-    return text
+        return fact_row(
+            label,
+            f"{prior_period} {prior_display} → {current_period} {current_display}；"
+            f"{comparison.get('reason')}",
+            citations=refs, sources=sources, attribution_after_stop=True)
+    return fact_row(
+        label,
+        f"{prior_period} {prior_display}；{current_period} {current_display}；"
+        f"{comparison.get('reason')}",
+        citations=refs, sources=sources, attribution_after_stop=True)
 
 
 def render_financial_section(analysis: Mapping[str, Any] | None) -> str:
@@ -539,13 +542,15 @@ def render_financial_section(analysis: Mapping[str, Any] | None) -> str:
         source = lead.get("source") or "第三方资料"
         label = METRIC_LABELS.get(str(lead.get("metric") or ""), "")
         citation = str(lead.get("citation_id") or "").strip()
-        tail = f" [{citation}]" if citation else ""
-        tail += f"（来源：{source}）"
-        lines.append(f"- 第三方线索：{source}提及{period} {label} {lead.get('raw', '')}"
-                     f"（未经公司正式披露确认，未用于确定性计算）{tail}。")
+        lines.append(fact_row(
+            "第三方线索",
+            f"{source}提及{period} {label} {lead.get('raw', '')}"
+            "（未经公司正式披露确认，未用于确定性计算）",
+            citations=[citation] if citation else [],
+            sources=[source]))
     gaps = list(analysis.get("gaps") or [])
     for gap in gaps[:4]:
-        lines.append(f"- 资料缺口：{gap}")
+        lines.append(gap_row(str(gap)))
     return "\n".join(lines).strip()
 
 

@@ -398,3 +398,35 @@ def test_framework_fields_participate_in_request_id_idempotency(stock_session):
     conflict = stock_session.http.post(stock_session.base + "/messages", json=body)
     assert conflict.status_code == 409
     assert len(stock_session.http.get(stock_session.base).json()["turns"]) == 1
+
+
+def test_selected_framework_keeps_percent_unit_gap_in_condition_and_gaps():
+    from aika.financial_analysis import analyze_financials
+    from aika.industry_analysis import analyze_industry
+    from aika.investment_framework import (analyze_framework, render_framework_section,
+                                           resolve_framework)
+    from aika.professional_qa import EvidenceCard
+
+    def card(citation_id, text, *, source_type="company_annual_report",
+             title="2025年年度报告", period="2025"):
+        return EvidenceCard(citation_id=citation_id, kind="rag", title=title,
+                            source=title, company="浪潮信息", evidence=text,
+                            source_tier="1", source_type=source_type, period=period)
+
+    cards = [
+        card("E1", BUSINESS_TEXT + FINANCE_GROWTH),
+        card("E2", "据国家统计局数据，2025年第三季度中国大陆规模以上AI服务器渗透率为12%。",
+             source_type="industry_report", title="AI服务器行业统计季报"),
+        card("E3", "据国家统计局数据，2025年第四季度中国大陆规模以上AI服务器渗透率为15％。",
+             source_type="industry_report", title="AI服务器行业统计季报"),
+    ]
+    financial = analyze_financials("浪潮信息", cards)
+    industry = analyze_industry("浪潮信息", cards)
+    analysis = analyze_framework(
+        "浪潮信息", cards, framework=resolve_framework("ai-chain-growth", "v1"),
+        financial_analysis=financial, industry_analysis=industry)
+    gap = "AI服务器渗透率统计单位不同（%、％），缺少换算依据，未给出方向。"
+    assert analysis["gaps"] == [gap]
+    section = render_framework_section(analysis)
+    assert f"- 未满足条件：待补充可核验证据：{gap}" in section
+    assert f"- 资料缺口：{gap}" in section

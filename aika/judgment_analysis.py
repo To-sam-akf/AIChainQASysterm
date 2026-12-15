@@ -36,6 +36,14 @@ from aika.evidence_card import (
     source_text,
 )
 from aika.financial_analysis import metric_entry
+from aika.research_rows import (
+    calculation_row,
+    cited_item,
+    fact_row,
+    gap_row,
+    inference_row,
+    note_row,
+)
 
 _HEADING = "## 投资研究结论与多空情景"
 DIRECTION_LABELS = {"bullish": "偏多", "neutral": "中性", "bearish": "偏空",
@@ -504,11 +512,11 @@ def _event_text(rows: Iterable[Mapping[str, Any]]) -> str:
         if not text:
             continue
         citation = str(row.get("citation_id") or "").strip()
-        part = text + (f" [{citation}]" if citation else "")
         source = str(row.get("source") or "").strip()
-        if source:
-            part += f"（来源：{source}）"
-        parts.append(part)
+        parts.append(cited_item(
+            text,
+            citations=[citation] if citation else [],
+            sources=[source] if source else []))
     return "；".join(parts)
 
 
@@ -719,14 +727,6 @@ def analyze_judgment(company: str, cards: Iterable[Any], *, full_name: str = "",
     }
 
 
-def _citation_tail(item: Mapping[str, Any]) -> str:
-    tail = "".join(f"[{citation}]" for citation in item.get("citation_ids") or [])
-    source = str(item.get("source") or "").strip()
-    if source:
-        tail += f"（来源：{source}）"
-    return tail
-
-
 def _items_line(items: Iterable[Mapping[str, Any]]) -> str:
     kind_labels = {"fact": "事实", "calculation": "计算", "inference": "推断"}
     parts = []
@@ -736,8 +736,12 @@ def _items_line(items: Iterable[Mapping[str, Any]]) -> str:
         if not text:
             continue
         kind = str(item.get("kind") or "")
-        label = f"（{kind_labels[kind]}）" if kind in kind_labels else ""
-        parts.append(text + label + _citation_tail(item))
+        source = str(item.get("source") or "").strip()
+        parts.append(cited_item(
+            text, kind=kind_labels.get(kind, ""),
+            citations=item.get("citation_ids") or [],
+            sources=[source] if source else [],
+            space_before=False))
     return "；".join(parts)
 
 
@@ -747,30 +751,38 @@ def _horizon_head(horizon: Mapping[str, Any], lines: list[str], *,
     lines.append(f"### {label}")
     lines.append("")
     if horizon.get("status") != "judged":
-        lines.append("- 方向：证据不足；省略方向与研究信心。")
-        lines.append(f"- 原因：{horizon.get('reason') or '关键证据缺失或冲突。'}")
+        lines.append(calculation_row("方向", "证据不足；省略方向与研究信心"))
+        lines.append(note_row(
+            "原因", str(horizon.get("reason") or "关键证据缺失或冲突。"),
+            terminator=""))
         facts = _items_line(horizon.get("facts") or [])
-        lines.append(f"- 保留的已核验事实：{facts}。" if facts
-                     else "- 保留的已核验事实：本次可用证据不足以保留可核验事实。")
+        lines.append(fact_row(
+            "保留的已核验事实",
+            facts or "本次可用证据不足以保留可核验事实"))
         for gap in list(horizon.get("gaps") or [])[:3]:
-            lines.append(f"- 资料缺口：{gap}")
+            lines.append(gap_row(str(gap)))
         lines.append("")
         return
-    lines.append(f"- 方向：{horizon.get('direction_label')}；"
-                 f"研究信心：{horizon.get('confidence_label')}。")
-    lines.append(f"- 研究信心依据：{horizon.get('confidence_basis')}")
+    lines.append(calculation_row(
+        "方向",
+        f"{horizon.get('direction_label')}；"
+        f"研究信心：{horizon.get('confidence_label')}"))
+    lines.append(note_row(
+        "研究信心依据", str(horizon.get("confidence_basis")), terminator=""))
     if show_basis:
         basis = _items_line(horizon.get("basis") or [])
-        lines.append(f"- 依据（事实/计算）：{basis}。"
-                     if basis else "- 依据（事实/计算）：无可核验依据。")
+        lines.append(fact_row(
+            "依据（事实/计算）", basis or "无可核验依据"))
         counter = _items_line(horizon.get("counter_evidence") or [])
-        lines.append(f"- 反证：{counter}。" if counter
-                     else "- 反证：本次可用证据中未检索到反证，不能据此认为不存在。")
+        lines.append(fact_row(
+            "反证", counter or "本次可用证据中未检索到反证，不能据此认为不存在"))
     if show_conditions:
-        lines.append(f"- 触发条件：{'；'.join(horizon.get('triggers') or [])}")
-        lines.append(f"- 失效条件：{'；'.join(horizon.get('invalidations') or [])}")
+        lines.append(note_row(
+            "触发条件", "；".join(horizon.get("triggers") or []), terminator=""))
+        lines.append(note_row(
+            "失效条件", "；".join(horizon.get("invalidations") or []), terminator=""))
     for gap in list(horizon.get("gaps") or [])[:3]:
-        lines.append(f"- 资料缺口：{gap}")
+        lines.append(gap_row(str(gap)))
     lines.append("")
 
 
@@ -782,10 +794,12 @@ def _render_short_term_extra(horizon: Mapping[str, Any], lines: list[str], *,
             rows = list(events.get(kind) or [])
             if not rows:
                 continue
-            lines.append(f"- 事实（公司正式披露的{label}）：{_event_text(rows)}。")
+            lines.append(fact_row(
+                f"事实（公司正式披露的{label}）", _event_text(rows)))
     leads = list(events.get("third_party") or [])
     if leads:
-        lines.append(f"- 事件线索（第三方，不作为公司事实）：{_event_text(leads)}。")
+        lines.append(fact_row(
+            "事件线索（第三方，不作为公司事实）", _event_text(leads)))
     scenarios = horizon.get("scenarios") or {}
     for key, label in (("bullish", "偏多情景"), ("bearish", "偏空情景")):
         scenario = scenarios.get(key) or {}
@@ -795,9 +809,10 @@ def _render_short_term_extra(horizon: Mapping[str, Any], lines: list[str], *,
             f"反证：{str(scenario.get('counter_evidence') or '').rstrip('。；;')}",
             f"失效条件：{str(scenario.get('invalidations') or '').rstrip('。；;')}",
         ]
-        lines.append(f"- {label}（条件性）：" + "；".join(parts) + "。")
+        lines.append(inference_row(f"{label}（条件性）", "；".join(parts)))
     background = horizon.get("market_background") or {}
-    lines.append(f"- 事件背景（事实）：{background.get('text')}")
+    lines.append(fact_row(
+        "事件背景（事实）", str(background.get("text")), terminator=""))
     lines.append("")
 
 
@@ -817,9 +832,10 @@ def render_judgment_section(analysis: Mapping[str, Any] | None) -> str:
     relation = analysis.get("cycle_relation") or {}
     lines.append("### 周期关系")
     lines.append("")
-    lines.append(f"- {relation.get('text')}")
+    lines.append(note_row("", str(relation.get("text")), terminator=""))
     lines.append("")
-    lines.append(f"- 方法边界：{analysis.get('method_note') or METHOD_NOTE}")
+    lines.append(note_row(
+        "方法边界", analysis.get("method_note") or METHOD_NOTE, terminator=""))
     return "\n".join(lines).strip()
 
 

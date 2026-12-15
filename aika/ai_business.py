@@ -27,6 +27,7 @@ from aika.evidence_card import (
     source_text,
 )
 from aika.period_amount import card_period, period_visible
+from aika.research_rows import fact_row, gap_row
 
 GRADE_LABELS = {
     "disclosed_ai_revenue": "披露的 AI 收入",
@@ -544,22 +545,22 @@ def render_ai_business_section(analysis: Mapping[str, Any] | None) -> str:
     lines = [_HEADING, ""]
     level_label = str(analysis.get("level_label") or GRADE_LABELS.get(str(analysis.get("level")), "未知"))
     basis_label = str(analysis.get("basis_label") or "")
-    first = f"- {company} AI 业务关联分级：**{level_label}**"
+    level_text = f"**{level_label}**"
     if basis_label:
-        first += f"（{basis_label}）"
-    lines.append(first + "。")
+        level_text += f"（{basis_label}）"
+    lines.append(fact_row(f"{company} AI 业务关联分级", level_text))
+
     def add_item(prefix: str, item: Mapping[str, Any]) -> None:
         text = str(item.get("text") or "").strip()
         citation = str(item.get("citation_id") or "").strip()
         source = str(item.get("source") or "").strip()
         if not text:
             return
-        tail = ""
-        if citation:
-            tail += f" [{citation}]"
-        if source:
-            tail += f"（来源：{source}）"
-        lines.append(f"- {prefix}：{text}{tail}。")
+        lines.append(fact_row(
+            prefix, text,
+            citations=[citation] if citation else [],
+            sources=[source] if source else []))
+
     for item in list(analysis.get("main_business") or [])[:2]:
         add_item("主营业务", item)
     for item in list(analysis.get("chain_position") or [])[:2]:
@@ -579,10 +580,10 @@ def render_ai_business_section(analysis: Mapping[str, Any] | None) -> str:
             continue
         citation = str(item.get("citation_id") or "").strip()
         source = str(item.get("source") or "").strip()
-        tail = f" [{citation}]" if citation else ""
-        if source:
-            tail += f"（来源：{source}）"
-        lines.append(f"- 正式披露的 AI 收入与占比：{text}{tail}。")
+        lines.append(fact_row(
+            "正式披露的 AI 收入与占比", text,
+            citations=[citation] if citation else [],
+            sources=[source] if source else []))
     for lead in list(analysis.get("third_party_leads") or [])[:3]:
         text = str(lead.get("text") or "").strip()
         if not text:
@@ -596,19 +597,20 @@ def render_ai_business_section(analysis: Mapping[str, Any] | None) -> str:
             text = "提及产品或供货关系（未经公司正式披露确认）" + (f"：{text}" if text else "")
         else:
             text = "概念性提及（不作为公司事实）" + (f"：{text}" if text else "")
-        tail = f" [{citation}]" if citation else ""
-        if source:
-            tail += f"（来源：{source}）"
-        lines.append(f"- 第三方线索：{text}{tail}。")
+        lines.append(fact_row(
+            "第三方线索", text,
+            citations=[citation] if citation else [],
+            sources=[source] if source else []))
     for note in list(analysis.get("segment_total_notes") or [])[:2]:
         citation = str(note.get("citation_id") or "").strip()
-        tail = f" [{citation}]" if citation else ""
-        lines.append(f"- 口径边界：披露的分部或产品总额未作为 AI 业务金额或占比{tail}。")
+        lines.append(fact_row(
+            "口径边界", "披露的分部或产品总额未作为 AI 业务金额或占比",
+            citations=[citation] if citation else []))
     gaps = list(analysis.get("gaps") or [])
     if analysis.get("segment_total_notes"):
         gaps = [gap for gap in gaps if "分部或产品" not in str(gap)]
     for gap in gaps[:4]:
-        lines.append(f"- {gap}")
+        lines.append(gap_row(str(gap), label=""))
     return "\n".join(lines).strip()
 
 

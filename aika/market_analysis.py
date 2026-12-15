@@ -29,6 +29,13 @@ from aika.period_amount import (
     not_after_cutoff,
     parse_dates,
 )
+from aika.research_rows import (
+    calculation_row,
+    cited_item,
+    fact_row,
+    gap_row,
+    note_row,
+)
 
 _HEADING = "## 大盘环境"
 METHOD_NOTE = ("指数行情按证据中的明确日期冻结，只对同一指数的区间首尾做确定性比较；"
@@ -334,26 +341,33 @@ def analyze_market(company: str, cards: Iterable[Any], *, full_name: str = "",
 def _series_line(observations: Iterable[Mapping[str, Any]]) -> str:
     parts = []
     for item in observations:
-        part = f"{item.get('date_label')} {item.get('raw')}".strip()
+        text = f"{item.get('date_label')} {item.get('raw')}".strip()
         citation = str(item.get("citation_id") or "").strip()
-        if citation:
-            part += f" [{citation}]"
-        parts.append(part)
+        parts.append(cited_item(text, citations=[citation] if citation else []))
     return "；".join(parts)
 
 
 def _change_line(change: Mapping[str, Any]) -> str:
     status = change.get("status")
     if status == "range":
-        citations = "".join(f"[{cid}]" for cid in change.get("citations") or [])
-        return (f"区间变化：{change.get('from')} → {change.get('to')}，"
-                f"变化 {change.get('absolute_label')}（{change.get('direction_label')}）；"
-                f"仅描述区间内已发生行情。{citations}".strip())
+        return calculation_row(
+            "区间变化",
+            f"{change.get('from')} → {change.get('to')}，"
+            f"变化 {change.get('absolute_label')}（{change.get('direction_label')}）；"
+            "仅描述区间内已发生行情",
+            citations=list(change.get("citations") or []), depth=1,
+            attribution_after_stop=True, attribution_space=False)
     if status == "single":
-        return f"区间变化缺口：{change.get('reason')}；可用单期事实已保留。"
+        return gap_row(
+            f"{change.get('reason')}；可用单期事实已保留。",
+            label="区间变化缺口", depth=1)
     if status == "conflict":
-        return f"区间变化缺口：{change.get('reason')}；可用事实已保留。"
-    return f"区间变化缺口：{change.get('reason', '未计算区间变化')}。"
+        return gap_row(
+            f"{change.get('reason')}；可用事实已保留。",
+            label="区间变化缺口", depth=1)
+    return gap_row(
+        f"{change.get('reason', '未计算区间变化')}。",
+        label="区间变化缺口", depth=1)
 
 
 def render_market_section(analysis: Mapping[str, Any] | None) -> str:
@@ -362,37 +376,50 @@ def render_market_section(analysis: Mapping[str, Any] | None) -> str:
         return ""
     lines = [_HEADING, "", INTRO]
     for index in list(analysis.get("indices") or [])[:4]:
-        lines.append(f"- 指数：{index.get('name')}")
+        lines.append(fact_row("指数", str(index.get("name")), terminator=""))
         window = index.get("window") or {}
-        lines.append(f"  - 观察区间：{window.get('start_label')} 至 {window.get('end_label')}")
-        lines.append(f"  - 指数序列：{_series_line(index.get('observations') or [])}")
-        lines.append(f"  - {_change_line(index.get('change') or {})}")
+        lines.append(fact_row(
+            "观察区间",
+            f"{window.get('start_label')} 至 {window.get('end_label')}",
+            depth=1, terminator=""))
+        lines.append(fact_row(
+            "指数序列", _series_line(index.get("observations") or []),
+            depth=1, terminator=""))
+        lines.append(_change_line(index.get("change") or {}))
         sources = "、".join(index.get("sources") or [])
         if sources:
-            lines.append(f"  - 来源：{sources}")
+            lines.append(fact_row("来源", sources, depth=1, terminator=""))
     for item in list(analysis.get("unattributed") or [])[:3]:
         citation = str(item.get("citation_id") or "").strip()
-        tail = f" [{citation}]" if citation else ""
         missing = "、".join(item.get("missing") or []) or "来源或日期"
-        lines.append(f"- 未列入可核验序列：{item.get('date_label') or ''} {item.get('raw')}"
-                     f"{tail} 缺少{missing}，仅保留事实。".replace("  ", " "))
+        text = cited_item(
+            f"{item.get('date_label') or ''} {item.get('raw')}",
+            citations=[citation] if citation else [])
+        lines.append(fact_row(
+            "未列入可核验序列",
+            f"{text} 缺少{missing}，仅保留事实".replace("  ", " ")))
     if analysis.get("excluded_count"):
-        lines.append(f"- 已排除晚于分析时点的行情记录 {analysis.get('excluded_count')} 条"
-                     "（未显示其取值，不参与区间变化与回答）。")
+        lines.append(fact_row(
+            "",
+            f"已排除晚于分析时点的行情记录 {analysis.get('excluded_count')} 条"
+            "（未显示其取值，不参与区间变化与回答）"))
     if not analysis.get("indices"):
-        lines.append("- 影响：无法说明分析时点的大盘背景，其他分析内容仍予保留。")
+        lines.append(note_row("影响", "无法说明分析时点的大盘背景，其他分析内容仍予保留"))
     covered = {str(index.get("name")) for index in analysis.get("indices") or []}
     for gap in list(analysis.get("gaps") or [])[:6]:
         if any(gap.startswith(name) for name in covered):
             continue
         if gap.startswith("已排除晚于分析时点"):
             continue
-        lines.append(f"- 资料缺口：{gap}")
+        lines.append(gap_row(str(gap)))
     for failure in list(analysis.get("service_failures") or [])[:3]:
-        lines.append(f"- 服务故障：{failure.get('backend')} {failure.get('reason')}"
-                     f"（{failure.get('reason_code')}）；影响：本次行情证据可能不完整，"
-                     "未以推测指数或行情数字填充，其他有效内容保留。")
-    lines.append(f"- 方法边界：{analysis.get('method_note') or METHOD_NOTE}")
+        lines.append(note_row(
+            "服务故障",
+            f"{failure.get('backend')} {failure.get('reason')}"
+            f"（{failure.get('reason_code')}）；影响：本次行情证据可能不完整，"
+            "未以推测指数或行情数字填充，其他有效内容保留"))
+    lines.append(note_row(
+        "方法边界", analysis.get("method_note") or METHOD_NOTE, terminator=""))
     return "\n".join(lines).strip()
 
 

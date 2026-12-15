@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import ast
 import copy
+import re
 import sys
 from decimal import Decimal
 from pathlib import Path
@@ -481,3 +482,102 @@ def test_research_rows_owns_no_section_headings():
     assert not [literal for literal in literals if "## " in literal]
     assert not [node for node in ast.walk(tree)
                 if isinstance(node, ast.Name) and node.id == "_HEADING"]
+
+
+SECTION_MODULES = (
+    "ai_business.py",
+    "financial_analysis.py",
+    "industry_analysis.py",
+    "market_analysis.py",
+    "growth_analysis.py",
+    "valuation_analysis.py",
+    "judgment_analysis.py",
+    "investment_framework.py",
+)
+ROW_BUILDERS = frozenset({
+    "fact_row",
+    "calculation_row",
+    "inference_row",
+    "gap_row",
+    "note_row",
+    "period_change_rows",
+    "valuation_range_row",
+})
+_ATTRIBUTION_LITERAL = re.compile(r"（来源：|来源：")
+# An unescaped "[E" is a hand-written citation token; the escaped "\[E" in the
+# strip_*_claims recognition regexes is deliberately not matched.
+_CITATION_LITERAL = re.compile(r"(?<!\\)\[E")
+_CITATION_FSTRING = re.compile(r"\[\{\}\]")
+_DECLARED_SHAPES = ("公式：", "区间复算")
+
+
+def _section_tree(name: str) -> ast.Module:
+    path = Path(aika.research_rows.__file__).parent / name
+    return ast.parse(path.read_text(encoding="utf-8"))
+
+
+def _docstring_nodes(tree: ast.Module) -> set[int]:
+    nodes: set[int] = set()
+    for node in ast.walk(tree):
+        if not isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef,
+                                 ast.AsyncFunctionDef)):
+            continue
+        body = getattr(node, "body", [])
+        if (body and isinstance(body[0], ast.Expr)
+                and isinstance(body[0].value, ast.Constant)
+                and isinstance(body[0].value.value, str)):
+            nodes.add(id(body[0].value))
+    return nodes
+
+
+def _hand_written_row_literals(tree: ast.Module) -> list[tuple[int, str, str]]:
+    docstrings = _docstring_nodes(tree)
+    findings: list[tuple[int, str, str]] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            if id(node) in docstrings:
+                continue
+            value = node.value
+            if _ATTRIBUTION_LITERAL.search(value):
+                findings.append((node.lineno, "attribution", value))
+            if _CITATION_LITERAL.search(value):
+                findings.append((node.lineno, "citation", value))
+            if any(shape in value for shape in _DECLARED_SHAPES):
+                findings.append((node.lineno, "declared shape", value))
+        elif isinstance(node, ast.JoinedStr):
+            template = "".join(
+                "{}" if isinstance(part, ast.FormattedValue)
+                else part.value if isinstance(part, ast.Constant)
+                and isinstance(part.value, str) else ""
+                for part in node.values)
+            if _CITATION_FSTRING.search(template) or _CITATION_LITERAL.search(template):
+                findings.append((node.lineno, "citation f-string", template))
+    return findings
+
+
+def test_eight_sections_delegate_attribution_and_declared_shapes_to_research_rows():
+    for name in SECTION_MODULES:
+        findings = _hand_written_row_literals(_section_tree(name))
+        assert not findings, (name, findings)
+
+
+def test_eight_sections_import_and_call_research_rows_row_builders():
+    for name in SECTION_MODULES:
+        tree = _section_tree(name)
+        imported: set[str] = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ImportFrom) and node.module == "aika.research_rows":
+                imported.update(alias.name for alias in node.names)
+        called = {node.func.id for node in ast.walk(tree)
+                  if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)}
+        assert "aika.research_rows" in {node.module for node in ast.walk(tree)
+                                        if isinstance(node, ast.ImportFrom)}, name
+        assert imported & ROW_BUILDERS, (name, sorted(imported))
+        assert called & ROW_BUILDERS, (name, sorted(called))
+        assert called & ROW_BUILDERS <= imported, (name, sorted(called & ROW_BUILDERS))
+
+
+def test_research_rows_owns_the_declared_attribution_and_shape_literals():
+    source = Path(aika.research_rows.__file__).read_text(encoding="utf-8")
+    for literal in ("（来源：", "公式：", "区间复算"):
+        assert literal in source, literal

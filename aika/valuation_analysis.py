@@ -39,7 +39,14 @@ from aika.period_amount import (
     unit_label,
     unit_parts,
 )
-from aika.research_rows import format_number
+from aika.research_rows import (
+    calculation_row,
+    fact_row,
+    format_number,
+    gap_row,
+    note_row,
+    valuation_range_row,
+)
 
 _HEADING = "## 估值依据"
 METHOD_NAME = "市盈率区间示例法"
@@ -333,13 +340,6 @@ def analyze_valuation(company: str, cards: Iterable[Any], *, full_name: str = ""
     }
 
 
-def _tail(citation: str, source: str) -> str:
-    text = f" [{citation}]" if citation else ""
-    if source:
-        text += f"（来源：{source}）"
-    return text
-
-
 def render_valuation_section(analysis: Mapping[str, Any] | None) -> str:
     """Render the user-visible section; the example range is recomputed in place."""
     if not isinstance(analysis, Mapping):
@@ -349,76 +349,99 @@ def render_valuation_section(analysis: Mapping[str, Any] | None) -> str:
     market = inputs.get("market") or {}
     financial = inputs.get("financial") or {}
     lines = [_HEADING, "", INTRO, ""]
-    lines.append(f"- 示例方法：{method.get('name')}（{method.get('label')}，"
-                 f"版本 {method.get('version')}）。")
-    lines.append(f"  - 公式：{method.get('formula')}。")
-    lines.append(f"  - 示例假设：{'；'.join(method.get('assumptions') or [])}。")
-    lines.append(f"  - 区间适用条件：{'；'.join(method.get('applicability') or [])}。")
-    lines.append(f"  - 局限：{'；'.join(method.get('limitations') or [])}。")
+    lines.append(note_row(
+        "示例方法",
+        f"{method.get('name')}（{method.get('label')}，"
+        f"版本 {method.get('version')}）"))
+    lines.append(note_row("公式", str(method.get("formula")), depth=1))
+    lines.append(note_row(
+        "示例假设", "；".join(method.get("assumptions") or []), depth=1))
+    lines.append(note_row(
+        "区间适用条件", "；".join(method.get("applicability") or []), depth=1))
+    lines.append(note_row(
+        "局限", "；".join(method.get("limitations") or []), depth=1))
     if method.get("status") == "not_applicable":
-        lines.append(f"- 方法适用性：{method.get('reason')}。")
+        lines.append(note_row("方法适用性", str(method.get("reason"))))
     market_frozen = market.get("status") == "frozen"
     financial_frozen = financial.get("status") == "frozen"
     if market_frozen and financial_frozen:
-        lines.append(f"- 输入时点：行情 {market.get('date_label')}；"
-                     f"财务 {financial.get('period')}。")
+        lines.append(note_row(
+            "输入时点",
+            f"行情 {market.get('date_label')}；财务 {financial.get('period')}"))
     elif financial_frozen:
-        lines.append(f"- 输入时点：财务 {financial.get('period')}；行情未确认。")
+        lines.append(note_row(
+            "输入时点", f"财务 {financial.get('period')}；行情未确认"))
     elif market_frozen:
-        lines.append(f"- 输入时点：行情 {market.get('date_label')}；财务未确认。")
+        lines.append(note_row(
+            "输入时点", f"行情 {market.get('date_label')}；财务未确认"))
     else:
-        lines.append("- 输入时点：行情未确认；财务未确认。")
+        lines.append(note_row("输入时点", "行情未确认；财务未确认"))
     if market_frozen:
         if market.get("conflict"):
             values = "、".join(str(row.get("raw") or "")
                               for row in market.get("conflict_values") or [])
-            lines.append(f"- 冻结输入（行情）：{market.get('date_label')} "
-                         f"总市值存在不同取值 {values}，未选定。")
+            lines.append(fact_row(
+                "冻结输入（行情）",
+                f"{market.get('date_label')} 总市值存在不同取值 {values}，未选定"))
         else:
-            lines.append(f"- 冻结输入（行情，事实）：{market.get('date_label')} 总市值 "
-                         f"{market.get('raw')}{_tail(str(market.get('citation_id') or ''), str(market.get('source') or ''))}。")
+            citation = str(market.get("citation_id") or "")
+            source = str(market.get("source") or "")
+            lines.append(fact_row(
+                "冻结输入（行情，事实）",
+                f"{market.get('date_label')} 总市值 {market.get('raw')}",
+                citations=[citation] if citation else [],
+                sources=[source] if source else []))
     elif market.get("reason_code") == "input_time_unconfirmed":
-        lines.append("- 冻结输入（行情，事实）：部分总市值行情缺少明确日期或来源，"
-                     "无法确认输入时点。")
+        lines.append(fact_row(
+            "冻结输入（行情，事实）",
+            "部分总市值行情缺少明确日期或来源，无法确认输入时点"))
     else:
-        lines.append("- 冻结输入（行情，事实）：缺少带明确日期、来源与引用的总市值行情。")
+        lines.append(fact_row(
+            "冻结输入（行情，事实）",
+            "缺少带明确日期、来源与引用的总市值行情"))
     if financial_frozen:
-        lines.append(f"- 冻结输入（财务，事实）：{financial.get('period')} "
-                     f"归属于上市公司股东的净利润 {financial.get('raw')}"
-                     f"{_tail(str(financial.get('citation_id') or ''), str(financial.get('source') or ''))}。")
+        citation = str(financial.get("citation_id") or "")
+        source = str(financial.get("source") or "")
+        lines.append(fact_row(
+            "冻结输入（财务，事实）",
+            f"{financial.get('period')} 归属于上市公司股东的净利润 "
+            f"{financial.get('raw')}",
+            citations=[citation] if citation else [],
+            sources=[source] if source else []))
     else:
-        lines.append("- 冻结输入（财务，事实）：缺少可核验的归母净利润输入。")
+        lines.append(fact_row(
+            "冻结输入（财务，事实）", "缺少可核验的归母净利润输入"))
     if analysis.get("excluded_count"):
-        lines.append(f"- 已排除晚于分析时点的行情记录 {analysis.get('excluded_count')} 条"
-                     "（未显示其取值，不参与区间与回答）。")
+        lines.append(fact_row(
+            "",
+            f"已排除晚于分析时点的行情记录 {analysis.get('excluded_count')} 条"
+            "（未显示其取值，不参与区间与回答）"))
     current_pe = analysis.get("current_pe") or {}
     if current_pe.get("status") == "computed":
-        lines.append(f"- 当前市盈率（计算）：行情 {market.get('date_label')} 总市值 "
-                     f"{market.get('raw')} ÷ 财务 {financial.get('period')} 归母净利润 "
-                     f"{financial.get('raw')} 对应 {current_pe.get('value')} 倍"
-                     "（仅作冻结输入对照，不构成高估或低估判断）。")
+        lines.append(calculation_row(
+            "当前市盈率（计算）",
+            f"行情 {market.get('date_label')} 总市值 "
+            f"{market.get('raw')} ÷ 财务 {financial.get('period')} 归母净利润 "
+            f"{financial.get('raw')} 对应 {current_pe.get('value')} 倍"
+            "（仅作冻结输入对照，不构成高估或低估判断）"))
     value_range = analysis.get("range") or {}
     if value_range.get("status") == "computed":
         lower = value_range.get("lower") or {}
         upper = value_range.get("upper") or {}
-        citations = "".join(f"[{cid}]" for cid in analysis.get("citation_ids") or []
-                            if cid == financial.get("citation_id"))
-        lines.append(
-            "- 区间复算（示例方法，计算）："
-            f"下界 {lower.get('operand', {}).get('period')} "
-            f"{lower.get('operand', {}).get('raw')} × {lower.get('multiple')} 倍 "
-            f"→ {lower.get('display')}；"
-            f"上界 {upper.get('operand', {}).get('period')} "
-            f"{upper.get('operand', {}).get('raw')} × {upper.get('multiple')} 倍 "
-            f"→ {upper.get('display')}；示例区间不构成目标价。{citations}".rstrip())
+        citations = [cid for cid in analysis.get("citation_ids") or []
+                     if cid == financial.get("citation_id")]
+        lines.append(valuation_range_row(lower, upper, citations=citations))
     else:
-        lines.append(f"- 估值区间（省略）：{value_range.get('reason') or '缺少必需输入，未给出区间'}。")
+        lines.append(note_row(
+            "估值区间（省略）",
+            str(value_range.get("reason") or "缺少必需输入，未给出区间")))
     for gap in list(analysis.get("gaps") or [])[:6]:
         if (value_range.get("status") == "omitted"
                 and gap.rstrip("。") in str(value_range.get("reason") or "")):
             continue
-        lines.append(f"- 资料缺口：{gap}")
-    lines.append(f"- 方法边界：{analysis.get('method_note') or METHOD_NOTE}")
+        lines.append(gap_row(str(gap)))
+    lines.append(note_row(
+        "方法边界", analysis.get("method_note") or METHOD_NOTE, terminator=""))
     return "\n".join(lines).strip()
 
 
