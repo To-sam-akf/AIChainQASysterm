@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>小节追加器组合 · Plan</title>
+<style>
+:root {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --ink: #1f2328;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --done: #15803d;
+  --active: #1d4ed8;
+  --waiting: #b45309;
+  --blocked: #b91c1c;
+  --pending: #6b7280;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+a { color: #1d4ed8; text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font: 0.92em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #f1f3f5; padding: 1px 5px; border-radius: 4px; }
+h1, h2 { margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: 15px; margin-bottom: 12px; }
+.page { max-width: 1120px; margin: 0 auto; padding: 32px 20px 56px; }
+.head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.eyebrow { margin: 0 0 6px; color: var(--muted); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+h1 { font-size: 28px; line-height: 1.2; }
+.overall {
+  display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 999px;
+  font-size: 13px; font-weight: 650; white-space: nowrap; border: 1px solid transparent;
+}
+.overall-active { color: var(--active); background: #eff6ff; border-color: #bfdbfe; }
+.overall-done { color: var(--done); background: #f0fdf4; border-color: #bbf7d0; }
+.overall-waiting { color: var(--waiting); background: #fffbeb; border-color: #fde68a; }
+.overall-blocked { color: var(--blocked); background: #fef2f2; border-color: #fecaca; }
+.meta {
+  display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center;
+  margin-top: 18px; padding: 13px 16px; background: var(--card);
+  border: 1px solid var(--line); border-radius: 12px;
+}
+.metric { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.metric .label { color: var(--muted); font-size: 12px; }
+.metric strong { font-size: 15px; font-variant-numeric: tabular-nums; }
+.spec-link { min-width: 0; overflow-wrap: anywhere; }
+.stages {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
+  list-style: none; margin: 16px 0 0; padding: 0;
+}
+.stage {
+  display: flex; align-items: center; gap: 7px; min-width: 0; padding: 9px 11px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  color: var(--muted); font-size: 13px;
+}
+.stage-icon { width: 16px; text-align: center; }
+.stage-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stage-done { color: var(--done); border-color: #bbf7d0; background: #f0fdf4; }
+.stage-in_progress { color: var(--active); border-color: #bfdbfe; background: #eff6ff; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; margin-top: 16px; align-items: start; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.ticket-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ticket { display: flex; gap: 10px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 12px; }
+.ticket-check { width: 18px; height: 18px; margin-top: 2px; flex: none; accent-color: var(--done); }
+.ticket-body { min-width: 0; flex: 1; }
+.ticket-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.ticket-title { font-weight: 600; overflow-wrap: anywhere; }
+.status { flex: none; display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.status-pending { color: var(--pending); background: #f3f4f6; }
+.status-in_progress { color: var(--active); background: #eff6ff; }
+.status-done { color: var(--done); background: #f0fdf4; }
+.status-blocked { color: var(--blocked); background: #fef2f2; }
+.fields { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 9px 0 0; }
+.fields div { display: flex; gap: 6px; min-width: 0; }
+.fields dt { color: var(--muted); font-size: 12px; }
+.fields dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.tests, .reason { margin: 8px 0 0; font-size: 13px; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.reason { color: var(--blocked); }
+.criteria { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 13px; }
+.criteria .label { color: var(--muted); font-size: 12px; }
+.criteria ul { margin: 5px 0 0; padding-left: 20px; }
+.criteria li { margin: 2px 0; }
+.next-list, .waiting-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.next-list li { overflow-wrap: anywhere; }
+.waiting-list li { padding: 10px 11px; border: 1px solid #fde68a; background: #fffbeb; border-radius: 10px; }
+.waiting-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-bottom: 4px; }
+.waiting-stage { color: var(--waiting); font-size: 12px; font-weight: 650; }
+.waiting-from { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.waiting-list p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.empty { margin: 0; color: var(--muted); font-size: 13px; }
+.footer { margin-top: 16px; color: var(--muted); font-size: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (max-width: 820px) {
+  .layout { grid-template-columns: 1fr; }
+  .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .head { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="head">
+    <div>
+      <p class="eyebrow">Feature plan · section-composition</p>
+      <h1>小节追加器组合</h1>
+    </div>
+    <span class="overall overall-active">Implement 进行中</span>
+  </header>
+
+  <section class="meta" aria-label="概要">
+    <div class="metric"><span class="label">已完成票数</span><strong>0 / 2</strong></div>
+    <div class="metric"><span class="label">最后更新</span><time datetime="2026-12-15T13:27:02+08:00">2026/12/15 13:27:02</time></div>
+    <div class="metric spec-link"><span class="label">Spec</span><a href="spec.md">.scratch/section-composition/spec.md</a></div>
+  </section>
+
+  <ol class="stages" aria-label="阶段">
+<li class="stage stage-done" data-stage="grill">
+      <span class="stage-icon" aria-hidden="true">✓</span>
+      <span class="stage-name">Grill</span>
+      <span class="sr-only">完成</span>
+    </li>
+<li class="stage stage-done" data-stage="to-spec">
+      <span class="stage-icon" aria-hidden="true">✓</span>
+      <span class="stage-name">To spec</span>
+      <span class="sr-only">完成</span>
+    </li>
+<li class="stage stage-done" data-stage="to-tickets">
+      <span class="stage-icon" aria-hidden="true">✓</span>
+      <span class="stage-name">To tickets</span>
+      <span class="sr-only">完成</span>
+    </li>
+<li class="stage stage-in_progress" data-stage="implement">
+      <span class="stage-icon" aria-hidden="true">●</span>
+      <span class="stage-name">Implement</span>
+      <span class="sr-only">进行中</span>
+    </li>
+<li class="stage stage-pending" data-stage="review">
+      <span class="stage-icon" aria-hidden="true">○</span>
+      <span class="stage-name">Review</span>
+      <span class="sr-only">待开始</span>
+    </li>
+  </ol>
+
+  <div class="layout">
+    <article class="card">
+      <h2>Tickets</h2>
+      <ul class="ticket-list"><li class="ticket ticket-in_progress">
+          <input class="ticket-check" type="checkbox" disabled  aria-label="01 组合 module 与固定语料组合保真：进行中">
+          <div class="ticket-body">
+            <div class="ticket-head">
+              <a class="ticket-title" href="issues/01-composition-module.md">01. 组合 module 与固定语料组合保真</a>
+              <span class="status status-in_progress">进行中</span>
+            </div>
+            <dl class="fields">
+              <div><dt>Blocked by</dt><dd>None (can start immediately)</dd></div>
+              <div><dt>Owner</dt><dd>impl-section-composition-01</dd></div>
+              <div><dt>Commit</dt><dd>—</dd></div>
+            </dl>
+            <div class="criteria"><span class="label">验收标准</span><ul><li>按规格新增 `aika/section_composition.py`（纯函数 + 内部有序表；`analyses` 键为 `ai_business`、`market`、`industry`、`financial`、`growth`、`valuation`、`judgment`、`framework`；缺键或 None 整节跳过；返回各节 `model_claims_removed`；不读证据卡、不调用 `analyze_*`、不含 heading 字面量；正常路径不按草稿中已有 heading 去重）。</li><li>实现前用现有 `render_*`/`strip_*_claims`/`append_*_section` 按 runner 现有顺序捕获 `tests/fixtures/section_composition.json`（草稿、组合后回答、各节计数、兜底输入/期望），不得由新组合实现生成期望，不改 `tests/fixtures/investment_fidelity.json`；新增 `tests/test_section_composition.py`，只经公开接口覆盖规格 Testing Decisions 的六组行为并先红后绿，断言逐字一致。</li><li>新测试模块登记到 `tests/conftest.py` 的 `TEST_CATEGORIES`（offline）与 `docs/project-tracking/init.sh` 的定向测试列表；定向测试与既有单股研究测试断言不变通过、`git diff --check` 通过；勾选本卡验收项，在 Comments 记录基线捕获方式、测试命令与计数、未验证范围；提交 commit（不推送）。</li></ul></div>
+          </div>
+        </li>
+<li class="ticket ticket-pending">
+          <input class="ticket-check" type="checkbox" disabled  aria-label="02 runner 接入与 append/heading 导出收口：待开始">
+          <div class="ticket-body">
+            <div class="ticket-head">
+              <a class="ticket-title" href="issues/02-runner-wiring.md">02. runner 接入与 append/heading 导出收口</a>
+              <span class="status status-pending">待开始</span>
+            </div>
+            <dl class="fields">
+              <div><dt>Blocked by</dt><dd>[01 组合 module 与固定语料组合保真](01-composition-module.md)</dd></div>
+              <div><dt>Owner</dt><dd>—</dd></div>
+              <div><dt>Commit</dt><dd>—</dd></div>
+            </dl>
+            <div class="criteria"><span class="label">验收标准</span><ul><li>`_verify_answer_node` 正常路径调用一次 `compose_research_answer`、核验失败重建后的兜底调用一次 `ensure_research_sections`；八节分析计算仍按原顺序，diagnostics 的键、顺序、投影与 `model_claims_removed` 数值不变；资料缺口、覆盖限制、核验、发布与 trace 未改；无研究范围分支不调用组合函数。</li><li>八个 section module 删除 `append_*_section` 且无兼容再导出；heading 改为私有，render 首行与七个 `section_title` 值逐字不变，`ai_business` 分析结果不新增 `section_title`；`analyze_*`、`render_*`、`strip_*_claims` 保留且行为不变；仓库内无 `append_*_section` 残留、无公开 `SECTION_TITLE`、runner 与组合 module 无 heading 字面量。</li><li>`tests/test_section_composition.py` 追加“不再导出 append/heading”断言与会话级核验失败兜底回归（按规格口径；若该路径无法稳定触发，记录原因并确认兜底由 `ensure_research_sections` 单测覆盖）；既有测试断言不变全部通过，定向测试与 `git diff --check` 通过；更新 `docs/ARCHITECTURE.md` 与 `docs/QUALITY.md` 本批记录；勾选验收项，在 Comments 记录行为、命令、测试计数与未验证范围；提交 commit（不推送）。</li></ul></div>
+          </div>
+        </li></ul>
+    </article>
+    <aside class="side">
+      <section class="card">
+        <h2>Next up</h2>
+        <p class="empty">无</p>
+      </section>
+      <section class="card" style="margin-top: 16px;">
+        <h2>等待用户事项</h2>
+        <p class="empty">无</p>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="footer">由 plan.json 与 issues/*.md 生成；不要手工编辑。</footer>
+</main>
+</body>
+</html>

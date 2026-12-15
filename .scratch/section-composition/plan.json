@@ -1,0 +1,23 @@
+{
+  "feature": "小节追加器组合",
+  "slug": "section-composition",
+  "spec": ".scratch/section-composition/spec.md",
+  "stages": {
+    "grill": "done",
+    "to-spec": "done",
+    "to-tickets": "done",
+    "implement": "in_progress",
+    "review": "pending"
+  },
+  "tickets": {
+    "01": {
+      "status": "in_progress",
+      "owner": "impl-section-composition-01"
+    },
+    "02": {
+      "status": "pending"
+    }
+  },
+  "waiting": [],
+  "updatedAt": "2026-12-15T13:27:02+08:00"
+}
