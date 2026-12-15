@@ -66,6 +66,20 @@ METRIC_LABELS = {key: label for key, label, _ in METRIC_DEFS}
 METRIC_PATTERNS = {key: pattern for key, _, pattern in METRIC_DEFS}
 GROWTH_CLAIM = re.compile(r"同比|增长|下降|增加|减少|提升|上升")
 PERCENT = re.compile(r"[-−]?\d+(?:\.\d+)?\s*[%％]")
+# Conservative list of other financial-statement subject words. An amount whose
+# text after the current metric label names one of these subjects is not bound
+# to the current metric; subjects outside this list keep the old binding. The
+# current metric's own label is consumed before the window, so words such as
+# “利润” or “现金流” inside “归属于上市公司股东的净利润”/“经营活动产生的
+# 现金流量净额” never count as another subject.
+OTHER_SUBJECT_KEYWORDS = (
+    "成本", "费用", "利润", "毛利", "研发", "资产", "负债", "权益", "现金流",
+    "应收", "应付", "存货", "股本", "分红", "市值", "订单金额", "合同金额", "税金",
+)
+
+
+def _names_other_subject(between: str) -> bool:
+    return any(keyword in between for keyword in OTHER_SUBJECT_KEYWORDS)
 
 
 def _value_from_match(match: re.Match[str], *, text: str, card: Any,
@@ -112,7 +126,8 @@ def _extract_values(text: str, card: Any) -> list[dict[str, Any]]:
                 # A share sentence ("占营业收入的比例") does not disclose revenue.
                 continue
             window = sentence[end:boundary]
-            amounts = list(AMOUNT.finditer(window))
+            amounts = [match for match in AMOUNT.finditer(window)
+                       if not _names_other_subject(window[:match.start()])]
             if not amounts:
                 continue
             period = parse_period(prefix)

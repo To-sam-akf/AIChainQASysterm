@@ -379,3 +379,205 @@ def test_formula_period_labels_stay_recognized_by_numeric_evidence():
             # verifier; this pins compatibility without changing numeric_evidence.
             assert prior_label.endswith("第一季度") and current_label.endswith("第一季度")
             assert prior_label[:4] != current_label[:4]
+
+
+def _finance_card(text):
+    return {"citation_id": "E1", "kind": "rag", "title": "2025年年度报告",
+            "source": "2025年年度报告", "source_type": "company_annual_report",
+            "company": "浪潮信息", "period": "2025", "evidence": text}
+
+
+def _analysis_metric(analysis, key):
+    return next(item for item in analysis["metrics"] if item["key"] == key)
+
+
+OTHER_SUBJECT_PHRASES = (
+    "营业成本", "销售费用", "利润总额", "毛利额", "研发投入", "资产总额",
+    "负债总额", "所有者权益", "投资活动现金流", "应收款项", "应付款项",
+    "存货", "股本", "现金分红", "总市值", "订单金额", "合同金额", "税金",
+)
+
+
+@pytest.mark.parametrize("subject", OTHER_SUBJECT_PHRASES)
+def test_amount_after_other_financial_subject_is_not_bound_to_revenue(subject):
+    """The conservative subject list keeps other-subject amounts out of revenue."""
+    from aika.financial_analysis import analyze_financials
+
+    analysis = analyze_financials("浪潮信息", [_finance_card(
+        f"公司2025年度营业收入为1亿元，{subject}为6,000万元。")])
+    comparison = _analysis_metric(analysis, "revenue")["comparison"]
+    assert comparison["status"] == "single", subject
+    assert comparison["value"]["raw"] == "1亿元", subject
+    assert comparison["value"]["period"] == "2025年度", subject
+    assert "营业收入缺少可比上期数据。" in analysis["gaps"], subject
+
+
+def test_other_subject_amount_single_period_reports_gap_not_conflict():
+    from aika.financial_analysis import analyze_financials, render_financial_section
+
+    analysis = analyze_financials("浪潮信息", [
+        _finance_card("公司2025年度营业收入为1亿元，营业成本为6,000万元。")])
+    comparison = _analysis_metric(analysis, "revenue")["comparison"]
+    assert comparison["status"] == "single"
+    assert comparison["value"]["raw"] == "1亿元"
+    assert comparison["value"]["period"] == "2025年度"
+    assert analysis["gaps"][0] == "营业收入缺少可比上期数据。"
+    assert not any("冲突" in gap or "不同数值" in gap for gap in analysis["gaps"])
+    section = render_financial_section(analysis)
+    assert "营业收入：2025年度 1亿元；缺少可比上期数据，未计算同期变化。" in section
+    assert "6,000万元" not in section
+    assert "存在不同数值" not in section
+    assert "增长" not in section
+
+
+def test_other_subject_amounts_are_excluded_and_two_revenue_periods_recompute_growth():
+    from aika.financial_analysis import analyze_financials, render_financial_section
+
+    analysis = analyze_financials("浪潮信息", [_finance_card(
+        "公司2024年度营业收入为1亿元，营业成本为6,000万元，"
+        "2025年度营业收入为12,000万元，营业成本为7,000万元。")])
+    comparison = _analysis_metric(analysis, "revenue")["comparison"]
+    assert comparison["status"] == "computed"
+    assert comparison["direction"] == "增长"
+    assert comparison["change"] == "20%"
+    assert comparison["formula"] == (
+        "(2025年度 12,000万元 − 2024年度 1亿元) ÷ 2024年度 1亿元 = 20%")
+    assert comparison["prior"]["raw"] == "1亿元"
+    assert comparison["prior"]["period"] == "2024年度"
+    assert comparison["current"]["raw"] == "12,000万元"
+    assert comparison["current"]["period"] == "2025年度"
+    section = render_financial_section(analysis)
+    assert "增长 20%" in section
+    assert comparison["formula"] in section
+    assert "6,000万元" not in section and "7,000万元" not in section
+    assert "存在不同数值" not in section
+
+
+def test_other_subject_amount_in_another_period_does_not_create_growth():
+    from aika.financial_analysis import analyze_financials, render_financial_section
+
+    analysis = analyze_financials("浪潮信息", [_finance_card(
+        "公司2025年度营业收入为1亿元，2024年度营业成本为6,000万元。")])
+    comparison = _analysis_metric(analysis, "revenue")["comparison"]
+    assert comparison["status"] == "single"
+    assert comparison["value"]["raw"] == "1亿元"
+    assert comparison["value"]["period"] == "2025年度"
+    section = render_financial_section(analysis)
+    assert "增长" not in section
+    assert "6,000万元" not in section
+
+
+def test_unrecognized_subject_amount_keeps_the_conservative_binding():
+    from aika.financial_analysis import analyze_financials, render_financial_section
+
+    # “其他收益” is deliberately outside the conservative subject list.
+    analysis = analyze_financials("浪潮信息", [_finance_card(
+        "公司2025年度营业收入为1亿元，其他收益为6,000万元。")])
+    comparison = _analysis_metric(analysis, "revenue")["comparison"]
+    assert comparison["status"] == "conflict"
+    assert comparison["period"] == "2025年度"
+    assert [value["raw"] for value in comparison["values"]] == ["1亿元", "6,000万元"]
+    assert "同一期间（2025年度）存在不同数值" in comparison["reason"]
+    section = render_financial_section(analysis)
+    assert "存在不同数值" in section
+    assert "增长" not in section
+
+
+def test_same_metric_multi_period_and_range_phrasing_keep_their_binding():
+    from aika.financial_analysis import analyze_financials, render_financial_section
+
+    multi = analyze_financials("浪潮信息", [_finance_card(
+        "公司2024年度营业收入为1亿元，2025年度营业收入为12,000万元。")])
+    comparison = _analysis_metric(multi, "revenue")["comparison"]
+    assert comparison["status"] == "computed"
+    assert comparison["change"] == "20%"
+    assert comparison["prior"]["raw"] == "1亿元"
+    assert comparison["current"]["raw"] == "12,000万元"
+
+    ranged = analyze_financials("浪潮信息", [_finance_card(
+        "公司营业收入从1亿元增长到12,000万元。")])
+    range_comparison = _analysis_metric(ranged, "revenue")["comparison"]
+    assert range_comparison["status"] == "missing_period"
+    assert [value["raw"] for value in range_comparison["values"]] == ["1亿元", "12,000万元"]
+    section = render_financial_section(ranged)
+    assert "所属期" in section
+    assert "增长 20%" not in section
+
+
+def test_multi_sentence_same_period_revenue_conflict_is_still_reported():
+    from aika.financial_analysis import analyze_financials, render_financial_section
+
+    analysis = analyze_financials("浪潮信息", [_finance_card(
+        "公司2025年度营业收入为12,000万元。公司2025年度营业收入为13,000万元。")])
+    comparison = _analysis_metric(analysis, "revenue")["comparison"]
+    assert comparison["status"] == "conflict"
+    assert comparison["period"] == "2025年度"
+    assert [value["raw"] for value in comparison["values"]] == ["12,000万元", "13,000万元"]
+    assert "同一期间（2025年度）存在不同数值" in comparison["reason"]
+    section = render_financial_section(analysis)
+    assert "存在不同数值" in section
+    assert "增长" not in section
+
+
+def test_current_metric_labels_do_not_exclude_their_own_amounts():
+    from aika.financial_analysis import analyze_financials
+
+    analysis = analyze_financials("浪潮信息", [_finance_card(
+        "公司2024年度归属于上市公司股东的净利润为5,000万元，"
+        "2025年度归属于上市公司股东的净利润为6,000万元；"
+        "公司2024年度经营活动产生的现金流量净额为8,000万元，"
+        "2025年度经营活动产生的现金流量净额为7,000万元。")])
+    net_profit = _analysis_metric(analysis, "net_profit")["comparison"]
+    assert net_profit["status"] == "computed"
+    assert net_profit["change"] == "20%"
+    cash_flow = _analysis_metric(analysis, "operating_cash_flow")["comparison"]
+    assert cash_flow["status"] == "computed"
+    assert cash_flow["direction"] == "下降"
+    assert cash_flow["change"] == "12.5%"
+
+
+COST_REVENUE_SINGLE_TEXT = "公司2025年度营业收入为1亿元，营业成本为6,000万元。"
+COST_REVENUE_TWO_PERIOD_TEXT = (
+    "公司2024年度营业收入为1亿元，营业成本为6,000万元，"
+    "2025年度营业收入为12,000万元，营业成本为7,000万元。"
+)
+
+
+def test_other_subject_amount_no_conflict_is_visible_through_the_session_entry(build_session):
+    turn, _, _, _, _ = build_session(
+        documents=[_doc("annual_000977_2025", BUSINESS_TEXT + COST_REVENUE_SINGLE_TEXT)])
+    assert turn["status"] == "completed", turn.get("error")
+    analysis = turn["result"]["financial_analysis"]
+    comparison = _metric(turn, "revenue")["comparison"]
+    assert comparison["status"] == "single"
+    assert comparison["value"]["raw"] == "1亿元"
+    assert comparison["value"]["period"] == "2025年度"
+    assert "营业收入缺少可比上期数据。" in analysis["gaps"]
+    answer = turn["answer"]
+    finance_section = answer.split("## 财务与确定性计算")[1].split("## ")[0]
+    assert "营业收入：2025年度 1亿元；缺少可比上期数据，未计算同期变化。" in finance_section
+    assert "6,000万元" not in finance_section
+    assert "存在不同数值" not in finance_section
+    assert "同一期间" not in finance_section
+    assert "增长" not in finance_section
+    assert turn["result"]["answer"] == answer
+    assert turn["result"]["diagnostics"]["financial_analysis"]["metrics"]["revenue"]["status"] == "single"
+
+
+def test_two_period_revenue_with_other_subject_costs_recomputes_growth_in_the_answer(build_session):
+    turn, _, _, _, _ = build_session(
+        documents=[_doc("annual_000977_2025", BUSINESS_TEXT + COST_REVENUE_TWO_PERIOD_TEXT)])
+    assert turn["status"] == "completed", turn.get("error")
+    comparison = _metric(turn, "revenue")["comparison"]
+    assert comparison["status"] == "computed"
+    assert comparison["change"] == "20%"
+    assert comparison["formula"] == (
+        "(2025年度 12,000万元 − 2024年度 1亿元) ÷ 2024年度 1亿元 = 20%")
+    answer = turn["answer"]
+    finance_section = answer.split("## 财务与确定性计算")[1].split("## ")[0]
+    assert "增长 20%" in finance_section
+    assert comparison["formula"] in finance_section
+    assert "6,000万元" not in finance_section and "7,000万元" not in finance_section
+    assert "存在不同数值" not in finance_section
+    assert turn["result"]["answer"] == answer
+    assert turn["result"]["diagnostics"]["financial_analysis"]["metrics"]["revenue"]["status"] == "computed"
