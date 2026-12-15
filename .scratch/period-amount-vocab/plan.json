@@ -1,0 +1,26 @@
+{
+  "feature": "期间与金额词表",
+  "slug": "period-amount-vocab",
+  "spec": ".scratch/period-amount-vocab/spec.md",
+  "stages": {
+    "grill": "done",
+    "to-spec": "done",
+    "to-tickets": "done",
+    "implement": "in_progress",
+    "review": "pending"
+  },
+  "tickets": {
+    "01": {
+      "status": "in_progress",
+      "owner": "impl-period-amount-vocab-01"
+    },
+    "02": {
+      "status": "pending"
+    },
+    "03": {
+      "status": "pending"
+    }
+  },
+  "waiting": [],
+  "updatedAt": "2026-12-15T15:16:40+08:00"
+}
