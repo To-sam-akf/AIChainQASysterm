@@ -11,13 +11,16 @@
   },
   "tickets": {
     "01": {
-      "status": "in_progress",
-      "owner": "impl-section-composition-01"
+      "status": "done",
+      "owner": "impl-section-composition-01",
+      "commit": "2c63c9c",
+      "tests": "tests/test_section_composition.py 7 passed; 定向 19 文件 358 passed"
     },
     "02": {
-      "status": "pending"
+      "status": "in_progress",
+      "owner": "impl-section-composition-02"
     }
   },
   "waiting": [],
-  "updatedAt": "2026-12-15T13:27:02+08:00"
+  "updatedAt": "2026-12-15T13:44:08+08:00"
 }

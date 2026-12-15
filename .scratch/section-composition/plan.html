@@ -115,8 +115,8 @@ h1 { font-size: 28px; line-height: 1.2; }
   </header>
 
   <section class="meta" aria-label="概要">
-    <div class="metric"><span class="label">已完成票数</span><strong>0 / 2</strong></div>
-    <div class="metric"><span class="label">最后更新</span><time datetime="2026-12-15T13:27:02+08:00">2026/12/15 13:27:02</time></div>
+    <div class="metric"><span class="label">已完成票数</span><strong>1 / 2</strong></div>
+    <div class="metric"><span class="label">最后更新</span><time datetime="2026-12-15T13:44:08+08:00">2026/12/15 13:44:08</time></div>
     <div class="metric spec-link"><span class="label">Spec</span><a href="spec.md">.scratch/section-composition/spec.md</a></div>
   </section>
 
@@ -151,31 +151,31 @@ h1 { font-size: 28px; line-height: 1.2; }
   <div class="layout">
     <article class="card">
       <h2>Tickets</h2>
-      <ul class="ticket-list"><li class="ticket ticket-in_progress">
-          <input class="ticket-check" type="checkbox" disabled  aria-label="01 组合 module 与固定语料组合保真：进行中">
+      <ul class="ticket-list"><li class="ticket ticket-done">
+          <input class="ticket-check" type="checkbox" disabled checked aria-label="01 组合 module 与固定语料组合保真：完成">
           <div class="ticket-body">
             <div class="ticket-head">
               <a class="ticket-title" href="issues/01-composition-module.md">01. 组合 module 与固定语料组合保真</a>
-              <span class="status status-in_progress">进行中</span>
+              <span class="status status-done">完成</span>
             </div>
             <dl class="fields">
               <div><dt>Blocked by</dt><dd>None (can start immediately)</dd></div>
               <div><dt>Owner</dt><dd>impl-section-composition-01</dd></div>
-              <div><dt>Commit</dt><dd>—</dd></div>
+              <div><dt>Commit</dt><dd><a href="https://github.com/To-sam-akf/AIChainQASysterm/commit/2c63c9c" target="_blank" rel="noreferrer">2c63c9c</a></dd></div>
             </dl>
-            <div class="criteria"><span class="label">验收标准</span><ul><li>按规格新增 `aika/section_composition.py`（纯函数 + 内部有序表；`analyses` 键为 `ai_business`、`market`、`industry`、`financial`、`growth`、`valuation`、`judgment`、`framework`；缺键或 None 整节跳过；返回各节 `model_claims_removed`；不读证据卡、不调用 `analyze_*`、不含 heading 字面量；正常路径不按草稿中已有 heading 去重）。</li><li>实现前用现有 `render_*`/`strip_*_claims`/`append_*_section` 按 runner 现有顺序捕获 `tests/fixtures/section_composition.json`（草稿、组合后回答、各节计数、兜底输入/期望），不得由新组合实现生成期望，不改 `tests/fixtures/investment_fidelity.json`；新增 `tests/test_section_composition.py`，只经公开接口覆盖规格 Testing Decisions 的六组行为并先红后绿，断言逐字一致。</li><li>新测试模块登记到 `tests/conftest.py` 的 `TEST_CATEGORIES`（offline）与 `docs/project-tracking/init.sh` 的定向测试列表；定向测试与既有单股研究测试断言不变通过、`git diff --check` 通过；勾选本卡验收项，在 Comments 记录基线捕获方式、测试命令与计数、未验证范围；提交 commit（不推送）。</li></ul></div>
+            <p class="tests">测试：tests/test_section_composition.py 7 passed; 定向 19 文件 358 passed</p><div class="criteria"><span class="label">验收标准</span><ul><li>按规格新增 `aika/section_composition.py`（纯函数 + 内部有序表；`analyses` 键为 `ai_business`、`market`、`industry`、`financial`、`growth`、`valuation`、`judgment`、`framework`；缺键或 None 整节跳过；返回各节 `model_claims_removed`；不读证据卡、不调用 `analyze_*`、不含 heading 字面量；正常路径不按草稿中已有 heading 去重）。</li><li>实现前用现有 `render_*`/`strip_*_claims`/`append_*_section` 按 runner 现有顺序捕获 `tests/fixtures/section_composition.json`（草稿、组合后回答、各节计数、兜底输入/期望），不得由新组合实现生成期望，不改 `tests/fixtures/investment_fidelity.json`；新增 `tests/test_section_composition.py`，只经公开接口覆盖规格 Testing Decisions 的六组行为并先红后绿，断言逐字一致。</li><li>新测试模块登记到 `tests/conftest.py` 的 `TEST_CATEGORIES`（offline）与 `docs/project-tracking/init.sh` 的定向测试列表；定向测试与既有单股研究测试断言不变通过、`git diff --check` 通过；勾选本卡验收项，在 Comments 记录基线捕获方式、测试命令与计数、未验证范围；提交 commit（不推送）。</li></ul></div>
           </div>
         </li>
-<li class="ticket ticket-pending">
-          <input class="ticket-check" type="checkbox" disabled  aria-label="02 runner 接入与 append/heading 导出收口：待开始">
+<li class="ticket ticket-in_progress">
+          <input class="ticket-check" type="checkbox" disabled  aria-label="02 runner 接入与 append/heading 导出收口：进行中">
           <div class="ticket-body">
             <div class="ticket-head">
               <a class="ticket-title" href="issues/02-runner-wiring.md">02. runner 接入与 append/heading 导出收口</a>
-              <span class="status status-pending">待开始</span>
+              <span class="status status-in_progress">进行中</span>
             </div>
             <dl class="fields">
               <div><dt>Blocked by</dt><dd>[01 组合 module 与固定语料组合保真](01-composition-module.md)</dd></div>
-              <div><dt>Owner</dt><dd>—</dd></div>
+              <div><dt>Owner</dt><dd>impl-section-composition-02</dd></div>
               <div><dt>Commit</dt><dd>—</dd></div>
             </dl>
             <div class="criteria"><span class="label">验收标准</span><ul><li>`_verify_answer_node` 正常路径调用一次 `compose_research_answer`、核验失败重建后的兜底调用一次 `ensure_research_sections`；八节分析计算仍按原顺序，diagnostics 的键、顺序、投影与 `model_claims_removed` 数值不变；资料缺口、覆盖限制、核验、发布与 trace 未改；无研究范围分支不调用组合函数。</li><li>八个 section module 删除 `append_*_section` 且无兼容再导出；heading 改为私有，render 首行与七个 `section_title` 值逐字不变，`ai_business` 分析结果不新增 `section_title`；`analyze_*`、`render_*`、`strip_*_claims` 保留且行为不变；仓库内无 `append_*_section` 残留、无公开 `SECTION_TITLE`、runner 与组合 module 无 heading 字面量。</li><li>`tests/test_section_composition.py` 追加“不再导出 append/heading”断言与会话级核验失败兜底回归（按规格口径；若该路径无法稳定触发，记录原因并确认兜底由 `ensure_research_sections` 单测覆盖）；既有测试断言不变全部通过，定向测试与 `git diff --check` 通过；更新 `docs/ARCHITECTURE.md` 与 `docs/QUALITY.md` 本批记录；勾选验收项，在 Comments 记录行为、命令、测试计数与未验证范围；提交 commit（不推送）。</li></ul></div>
