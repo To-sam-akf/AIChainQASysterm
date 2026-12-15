@@ -1,0 +1,289 @@
+"""Fixed-corpus fidelity for the single-stock research ledger.
+
+``tests/fixtures/research_ledger.json`` was captured from the pre-ledger runner
+wiring and diagnostics projection (baseline ``39e5cb5``/``7a4ecc3``, before the
+ledger existed) on the synthetic corpus and two frozen scopes. The ledger is
+checked against that baseline rather than against itself; this module only uses
+the public ledger interface and the fixture, and never rebuilds the
+eight-section analyze chain.
+"""
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+
+from aika.research_ledger import ResearchLedger, build_research_ledger
+
+FIXTURE = json.loads(
+    (Path(__file__).parent / "fixtures" / "research_ledger.json").read_text(encoding="utf-8"))
+SCENARIOS = FIXTURE["scenarios"]
+SCENARIO_NAMES = ("generic", "framework")
+
+ANALYSIS_ORDER = ("ai_business", "market", "industry", "financial", "growth",
+                  "valuation", "judgment", "framework")
+RESULT_ORDER = ("ai_business_association", "financial_analysis", "market_analysis",
+                "industry_analysis", "growth_analysis", "valuation_analysis",
+                "judgment_analysis", "framework_analysis")
+RESULT_TO_ANALYSIS = {
+    "ai_business_association": "ai_business",
+    "financial_analysis": "financial",
+    "market_analysis": "market",
+    "industry_analysis": "industry",
+    "growth_analysis": "growth",
+    "valuation_analysis": "valuation",
+    "judgment_analysis": "judgment",
+    "framework_analysis": "framework",
+}
+FRAMEWORK_DIMENSIONS = ("industry_theme", "style_factor", "company_attribute",
+                        "industry_prosperity")
+
+
+def _canonical(value):
+    """JSON text keeps mapping insertion order and exact scalar types."""
+    return json.dumps(value, ensure_ascii=False)
+
+
+def _ledger(scenario):
+    return build_research_ledger(
+        scenario["scope"], scenario["cards"], service_failures=scenario["service_failures"])
+
+
+class _CountingCards:
+    """Iterable that records how many times the ledger asks it for cards."""
+
+    def __init__(self, cards):
+        self.cards = list(cards)
+        self.iterations = 0
+
+    def __iter__(self):
+        self.iterations += 1
+        return iter(self.cards)
+
+
+def test_both_scenarios_reproduce_baseline_result_entries_and_diagnostics():
+    for name in SCENARIO_NAMES:
+        scenario = SCENARIOS[name]
+        ledger = _ledger(scenario)
+        assert isinstance(ledger, ResearchLedger)
+
+        actual_result = dict(ledger.result_entries)
+        assert list(actual_result) == list(scenario["result"]) == list(RESULT_ORDER)
+        assert _canonical(actual_result) == _canonical(scenario["result"]), name
+
+        actual_diagnostics = ledger.diagnostics(scenario["claims_removed"])
+        assert list(actual_diagnostics) == list(scenario["diagnostics"]) == list(RESULT_ORDER)
+        assert _canonical(actual_diagnostics) == _canonical(scenario["diagnostics"]), name
+
+        claims = scenario["claims_removed"]
+        assert len(claims) == len(set(claims.values())) == 8
+        assert all(claims.values())
+        for result_key, section in RESULT_TO_ANALYSIS.items():
+            assert (actual_diagnostics[result_key]["model_claims_removed"]
+                    == claims[section])
+
+
+def test_analyses_keep_dependency_order_and_refer_to_the_same_result_objects():
+    for name in SCENARIO_NAMES:
+        scenario = SCENARIOS[name]
+        ledger = _ledger(scenario)
+        analyses = dict(ledger.analyses)
+        assert tuple(analyses) == ANALYSIS_ORDER, name
+        assert all(analyses[section] is not None for section in ANALYSIS_ORDER)
+        for result_key, section in RESULT_TO_ANALYSIS.items():
+            assert analyses[section] is ledger.result_entries[result_key]
+            assert _canonical(analyses[section]) == _canonical(scenario["result"][result_key])
+
+
+def test_diagnostics_default_missing_counts_to_zero_and_never_mutate_analyses():
+    for name in SCENARIO_NAMES:
+        scenario = SCENARIOS[name]
+        ledger = _ledger(scenario)
+        results_before = _canonical(dict(ledger.result_entries))
+        analyses_before = _canonical(dict(ledger.analyses))
+
+        defaults = ledger.diagnostics({})
+        repeated = ledger.diagnostics({})
+        assert _canonical(defaults) == _canonical(repeated)
+        assert defaults["market_analysis"]["service_failures"] is not repeated[
+            "market_analysis"]["service_failures"]
+        assert list(defaults) == list(scenario["diagnostics"])
+        for result_key, expected in scenario["diagnostics"].items():
+            actual = defaults[result_key]
+            assert actual["model_claims_removed"] == 0
+            assert _canonical({key: value for key, value in actual.items()
+                               if key != "model_claims_removed"}) == _canonical({
+                key: value for key, value in expected.items()
+                if key != "model_claims_removed"})
+
+        partial = ledger.diagnostics({"ai_business": 5})
+        assert partial["ai_business_association"]["model_claims_removed"] == 5
+        assert all(partial[key]["model_claims_removed"] == 0
+                   for key in list(partial)[1:])
+
+        # Caller mutation of a returned projection must not leak into the next call.
+        first = ledger.diagnostics(scenario["claims_removed"])
+        first["ai_business_association"]["gaps"].append("caller mutation")
+        first["financial_analysis"]["metrics"]["revenue"]["status"] = "mutated"
+        first["market_analysis"]["service_failures"].append({"tool": "injected"})
+        second = ledger.diagnostics(scenario["claims_removed"])
+        assert _canonical(second) == _canonical(scenario["diagnostics"])
+        assert _canonical(dict(ledger.result_entries)) == results_before
+        assert _canonical(dict(ledger.analyses)) == analyses_before
+
+
+def test_cards_are_frozen_once_in_order_and_inputs_are_not_mutated():
+    for name in SCENARIO_NAMES:
+        scenario = SCENARIOS[name]
+        scope = copy.deepcopy(scenario["scope"])
+        scope_before = copy.deepcopy(scope)
+        cards = copy.deepcopy(scenario["cards"])
+        cards_before = copy.deepcopy(cards)
+        failures = copy.deepcopy(scenario["service_failures"])
+        counting = _CountingCards(cards)
+
+        ledger = build_research_ledger(scope, counting, service_failures=iter(failures))
+
+        assert counting.iterations == 1, name
+        assert scope == scope_before
+        assert cards == cards_before
+        assert failures == scenario["service_failures"]
+        assert _canonical(dict(ledger.result_entries)) == _canonical(scenario["result"])
+        assert _canonical(ledger.diagnostics(scenario["claims_removed"])) == _canonical(
+            scenario["diagnostics"])
+
+
+def test_only_the_five_scope_fields_affect_the_ledger():
+    for name in SCENARIO_NAMES:
+        scenario = SCENARIOS[name]
+        full = _ledger(scenario)
+        five_fields = {key: scenario["scope"][key] for key in
+                       ("company", "full_name", "stock_code", "as_of", "framework")}
+        minimal = build_research_ledger(five_fields, scenario["cards"],
+                                        service_failures=scenario["service_failures"])
+        assert _canonical(dict(minimal.result_entries)) == _canonical(
+            dict(full.result_entries)), name
+        assert _canonical(minimal.diagnostics(scenario["claims_removed"])) == _canonical(
+            full.diagnostics(scenario["claims_removed"]))
+
+        altered = {**scenario["scope"], "fundamental_months": {"min": 1, "max": 1},
+                   "event_months": {"min": 9, "max": 9}, "market": "SH",
+                   "template_version": 99, "framework_id": "other",
+                   "framework_version": "v9", "unrelated": ["ignored"]}
+        changed = build_research_ledger(altered, scenario["cards"],
+                                        service_failures=scenario["service_failures"])
+        assert _canonical(dict(changed.result_entries)) == _canonical(
+            dict(full.result_entries))
+        assert _canonical(changed.diagnostics(scenario["claims_removed"])) == _canonical(
+            full.diagnostics(scenario["claims_removed"]))
+
+
+def test_missing_as_of_and_framework_default_to_empty_string_and_generic_template():
+    scenario = SCENARIOS["generic"]
+    base_scope = {key: scenario["scope"][key] for key in
+                  ("company", "full_name", "stock_code")}
+    explicit_scope = {**base_scope, "as_of": "", "framework": None}
+    base = build_research_ledger(base_scope, scenario["cards"],
+                                 service_failures=scenario["service_failures"])
+    explicit = build_research_ledger(explicit_scope, scenario["cards"],
+                                     service_failures=scenario["service_failures"])
+    assert _canonical(dict(base.result_entries)) == _canonical(
+        dict(explicit.result_entries))
+    assert _canonical(base.diagnostics(scenario["claims_removed"])) == _canonical(
+        explicit.diagnostics(scenario["claims_removed"]))
+
+    diagnostics = base.diagnostics(scenario["claims_removed"])
+    assert diagnostics["framework_analysis"]["template_mode"] == "generic"
+    assert diagnostics["framework_analysis"]["framework_id"] == ""
+    assert diagnostics["framework_analysis"]["framework_version"] == ""
+    assert diagnostics["framework_analysis"]["frozen"] is False
+    assert diagnostics["market_analysis"]["as_of"] == ""
+    for section in ("market_analysis", "valuation_analysis", "judgment_analysis",
+                    "framework_analysis"):
+        assert base.result_entries[section]["as_of"] == "", section
+    # Without as_of there is no cutoff, so the later quote is no longer excluded.
+    market = base.result_entries["market_analysis"]
+    assert market["excluded_count"] == 0
+    assert diagnostics["market_analysis"]["excluded_observation_count"] == 0
+    shanghai = next(index for index in market["indices"] if index["name"] == "上证指数")
+    assert "2026-04-13" in [item["date"] for item in shanghai["observations"]]
+
+
+def test_empty_identity_keeps_eight_none_analyses_and_empty_results_and_diagnostics():
+    cards = SCENARIOS["generic"]["cards"]
+    scopes = ({}, {"company": "", "stock_code": ""},
+              {"company": "", "full_name": "示例公司", "stock_code": "",
+               "as_of": "2026-04-12T18:00:00+08:00", "framework": None})
+    for scope in scopes:
+        ledger = build_research_ledger(scope, cards)
+        assert tuple(ledger.analyses) == ANALYSIS_ORDER
+        assert all(ledger.analyses[section] is None for section in ANALYSIS_ORDER)
+        assert dict(ledger.result_entries) == {}
+        assert ledger.diagnostics({}) == {}
+        assert ledger.diagnostics({"ai_business": 3}) == {}
+
+
+def test_scenario_wiring_intent_is_visible_in_results_and_diagnostics():
+    generic = SCENARIOS["generic"]
+    generic_ledger = _ledger(generic)
+    generic_result = dict(generic_ledger.result_entries)
+    generic_diagnostics = generic_ledger.diagnostics(generic["claims_removed"])
+
+    framework_analysis = generic_diagnostics["framework_analysis"]
+    assert framework_analysis["template_mode"] == "generic"
+    assert framework_analysis["framework_id"] == ""
+    assert framework_analysis["framework_version"] == ""
+    assert framework_analysis["frozen"] is False
+    assert framework_analysis["dimension_count"] == 4
+    assert tuple(framework_analysis["dimensions"]) == FRAMEWORK_DIMENSIONS
+    assert all(entry["rule_count"] == 0
+               for entry in framework_analysis["dimensions"].values())
+
+    market = generic_diagnostics["market_analysis"]
+    assert market["service_failure_count"] == len(generic["service_failures"]) == 1
+    assert market["service_failures"] == generic_result["market_analysis"]["service_failures"]
+    assert [row["reason_code"] for row in market["service_failures"]] == [
+        row["retrieval_outcome"] for row in generic["service_failures"]]
+    assert market["excluded_observation_count"] == 1
+    assert market["excluded_observation_count"] == generic_result[
+        "market_analysis"]["excluded_count"]
+    assert generic_result["market_analysis"]["excluded"][0]["reason"] == "行情日期晚于分析时点"
+    assert market["unattributed_count"] >= 1
+    assert generic_diagnostics["industry_analysis"]["third_party_lead_count"] >= 1
+    assert generic_diagnostics["industry_analysis"]["unattributed_count"] >= 1
+    assert generic_diagnostics["ai_business_association"]["company_fact_count"] >= 1
+    assert generic_diagnostics["ai_business_association"]["third_party_lead_count"] >= 1
+    assert generic_diagnostics["financial_analysis"]["third_party_lead_count"] >= 1
+    growth = generic_diagnostics["growth_analysis"]
+    assert tuple(growth["chain"]) == ("demand", "order", "revenue", "profit")
+    assert growth["breakpoint_count"] >= 1
+    assert growth["competitive_risk_count"] >= 1
+    assert growth["counter_evidence_count"] >= 1
+    assert growth["third_party_order_lead_count"] >= 1
+    assert generic_diagnostics["valuation_analysis"]["range_status"] == "computed"
+    judgment = generic_diagnostics["judgment_analysis"]
+    assert judgment["long_term"]["status"] == "judged"
+    assert judgment["short_term"]["status"] == "judged"
+    assert judgment["cycle_relation"] in {"aligned", "coexist", "indeterminate"}
+
+    framework = SCENARIOS["framework"]
+    framework_ledger = _ledger(framework)
+    framework_result = dict(framework_ledger.result_entries)
+    framework_diagnostics = framework_ledger.diagnostics(framework["claims_removed"])
+    selected = framework_diagnostics["framework_analysis"]
+    assert selected["template_mode"] == "framework"
+    assert selected["framework_id"] == "ai-chain-growth"
+    assert selected["framework_version"] == "v1"
+    assert selected["frozen"] is True
+    assert selected["dimension_count"] == 4
+    assert tuple(selected["dimensions"]) == FRAMEWORK_DIMENSIONS
+    assert selected["rule_count"] == 4
+    assert selected["met_rule_count"] == 4
+    assert framework_result["framework_analysis"]["framework"]["id"] == "ai-chain-growth"
+    assert framework_result["framework_analysis"]["framework"]["version"] == "v1"
+    assert framework_result["framework_analysis"]["framework"]["frozen"] is True
+    framework_market = framework_diagnostics["market_analysis"]
+    assert framework_market["service_failure_count"] == len(
+        framework["service_failures"]) == 2
+    assert [row["reason_code"] for row in framework_market["service_failures"]] == [
+        row["retrieval_outcome"] for row in framework["service_failures"]]

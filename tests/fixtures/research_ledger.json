@@ -1,0 +1,3531 @@
+{
+  "scenarios": {
+    "generic": {
+      "scope": {
+        "stock_code": "000977",
+        "as_of": "2026-04-12T18:00:00+08:00",
+        "fundamental_months": {
+          "min": 12,
+          "max": 36
+        },
+        "event_months": {
+          "min": 1,
+          "max": 3
+        },
+        "framework_id": null,
+        "framework_version": null,
+        "company": "浪潮信息",
+        "market": "SZ",
+        "full_name": "浪潮电子信息产业股份有限公司",
+        "template_version": 1,
+        "framework": null
+      },
+      "cards": [
+        {
+          "citation_id": "E1",
+          "kind": "rag",
+          "company": "浪潮信息",
+          "title": "2025年年度报告",
+          "source": "2025年年度报告",
+          "source_type": "company_annual_report",
+          "report_id": "annual_000977_2025",
+          "period": "2025",
+          "published_at": "2026-04-01",
+          "page": "12",
+          "section": "经营情况",
+          "evidence": "公司2025年度AI服务器业务收入为10亿元，占营业收入的比例为20%，营业收入为50亿元。公司2024年度营业收入为40亿元。公司2024年度归属于上市公司股东的净利润为8亿元，2025年度归属于上市公司股东的净利润为10亿元。公司2024年度经营活动产生的现金流量净额为8亿元，2025年度经营活动产生的现金流量净额为7亿元。公司主营业务为AI服务器及算力基础设施的研发、生产和销售，位于服务器整机环节。公司AI服务器产品已实现销售，主要客户为互联网及智算中心客户。"
+        },
+        {
+          "citation_id": "E2",
+          "kind": "rag",
+          "company": "浪潮信息",
+          "title": "2026年临时公告",
+          "source": "2026年临时公告",
+          "source_type": "company_announcement",
+          "report_id": "announcement_000977_2026",
+          "period": "2026",
+          "published_at": "2026-04-02",
+          "page": "1",
+          "section": "重大事项",
+          "evidence": "公司回购股份方案已实施完毕。公司部分订单交付延迟。公司面临市场竞争加剧和价格战风险，毛利率存在下降压力。"
+        },
+        {
+          "citation_id": "E3",
+          "kind": "rag",
+          "company": "浪潮信息",
+          "title": "AI 算力专题研报",
+          "source": "AI算力专题研报",
+          "source_type": "broker_research",
+          "report_id": "research_AP20260101",
+          "period": "2026",
+          "published_at": "2026-04-02",
+          "page": "5",
+          "section": "公司点评",
+          "evidence": "研报称公司已向AI客户批量供货液冷产品，公司积极布局人工智能。研报称公司在手订单充足。研报预计公司2025年度营业收入为53亿元。"
+        },
+        {
+          "citation_id": "E4",
+          "kind": "rag",
+          "company": "浪潮信息",
+          "title": "行业观察",
+          "source": "行业观察",
+          "source_type": "news",
+          "report_id": "news_000977_2026",
+          "period": "2026",
+          "published_at": "2026-04-03",
+          "page": "2",
+          "section": "公司动态",
+          "evidence": "有报道称公司积极布局人工智能，属于AI概念股，目前尚无具体产品或收入披露。"
+        },
+        {
+          "citation_id": "E5",
+          "kind": "rag",
+          "company": "",
+          "title": "A股市场行情日报",
+          "source": "A股市场行情日报",
+          "source_type": "news",
+          "report_id": "market_daily_20260412",
+          "period": "2026",
+          "published_at": "2026-04-12",
+          "page": "1",
+          "section": "行情数据",
+          "evidence": "截至2026年4月10日收盘，浪潮信息总市值为500亿元。2026年4月8日，上证指数收盘报3,150.20点。2026年4月9日，上证指数收盘报3,180.55点。2026年4月10日，上证指数收盘报3,215.43点。2026年4月13日，上证指数收盘报3,250.00点。2026年4月8日，深证成指收盘报10,500.00点。上证指数收报3,260.00点。"
+        },
+        {
+          "citation_id": "E6",
+          "kind": "rag",
+          "company": "",
+          "title": "AI服务器行业统计季报",
+          "source": "AI服务器行业统计季报",
+          "source_type": "industry_report",
+          "report_id": "industry_ai_server_2025",
+          "period": "2025",
+          "published_at": "2026-04-01",
+          "page": "3",
+          "section": "行业数据",
+          "evidence": "据国家统计局数据，2025年第三季度中国大陆规模以上AI服务器出货量为1,200万台。据国家统计局数据，2025年第四季度中国大陆规模以上AI服务器出货量为1,500万台。"
+        },
+        {
+          "citation_id": "E7",
+          "kind": "rag",
+          "company": "",
+          "title": "AI服务器行业观察",
+          "source": "AI服务器行业观察",
+          "source_type": "broker_research",
+          "report_id": "industry_ai_server_view",
+          "period": "2025",
+          "published_at": "2026-04-02",
+          "page": "4",
+          "section": "行业数据",
+          "evidence": "据中信证券研究部数据，2025年第三季度中国大陆规模以上AI服务器产量为50万台。2025年第三季度中国大陆规模以上AI服务器销量为800万台。"
+        },
+        {
+          "citation_id": "E8",
+          "kind": "rag",
+          "company": "浪潮信息",
+          "title": "公司治理说明",
+          "source": "2026年公司治理说明",
+          "source_type": "company_announcement",
+          "report_id": "announcement_000977_governance",
+          "period": "2026",
+          "published_at": "2026-04-04",
+          "page": "1",
+          "section": "公司治理",
+          "evidence": "浪潮信息为民营企业。"
+        }
+      ],
+      "service_failures": [
+        {
+          "tool": "market_quote_search",
+          "backend": "csv",
+          "retrieval_outcome": "service_unavailable"
+        }
+      ],
+      "claims_removed": {
+        "ai_business": 1,
+        "market": 2,
+        "industry": 3,
+        "financial": 4,
+        "growth": 5,
+        "valuation": 6,
+        "judgment": 7,
+        "framework": 8
+      },
+      "result": {
+        "ai_business_association": {
+          "version": 1,
+          "company": "浪潮信息",
+          "full_name": "浪潮电子信息产业股份有限公司",
+          "stock_code": "000977",
+          "level": "disclosed_ai_revenue",
+          "level_label": "披露的 AI 收入",
+          "basis": "company_disclosure",
+          "basis_label": "依据公司正式披露",
+          "main_business": [
+            {
+              "text": "公司主营业务为AI服务器及算力基础设施的研发、生产和销售",
+              "citation_id": "E1",
+              "source": "2025年年度报告",
+              "period": "2025",
+              "source_class": "company_disclosure"
+            }
+          ],
+          "chain_position": [
+            {
+              "text": "位于服务器整机环节",
+              "citation_id": "E1",
+              "source": "2025年年度报告",
+              "period": "2025",
+              "source_class": "company_disclosure"
+            }
+          ],
+          "company_facts": [
+            {
+              "level": "disclosed_ai_revenue",
+              "text": "2025年度 AI服务器业务收入10亿元，AI 收入占比 20%（分母：营业收入，金额50亿元）",
+              "citation_id": "E1",
+              "source": "2025年年度报告",
+              "period": "2025",
+              "source_class": "company_disclosure"
+            },
+            {
+              "level": "verified_product_supply",
+              "text": "公司AI服务器产品已实现销售",
+              "citation_id": "E1",
+              "source": "2025年年度报告",
+              "period": "2025",
+              "source_class": "company_disclosure"
+            }
+          ],
+          "third_party_leads": [
+            {
+              "kind": "product_supply",
+              "level": "verified_product_supply",
+              "text": "研报称公司已向AI客户批量供货液冷产品",
+              "citation_id": "E3",
+              "source": "AI算力专题研报",
+              "period": "2026",
+              "source_class": "third_party",
+              "reason": "第三方线索提及产品或供货关系，未经公司正式披露确认"
+            },
+            {
+              "kind": "concept_mention",
+              "level": "concept_mention",
+              "text": "有报道称公司积极布局人工智能；属于AI概念股",
+              "citation_id": "E4",
+              "source": "行业观察",
+              "period": "2026",
+              "source_class": "third_party",
+              "reason": "第三方概念性提及，未经公司正式披露确认"
+            }
+          ],
+          "ai_revenue_disclosures": [
+            {
+              "label": "AI服务器业务",
+              "amount": "10亿元",
+              "ratio": "20%",
+              "denominator": {
+                "label": "营业收入",
+                "value": "50亿元",
+                "period": "2025"
+              },
+              "period": "2025",
+              "citation_id": "E1",
+              "source": "2025年年度报告",
+              "source_class": "company_disclosure",
+              "period_visible": true
+            }
+          ],
+          "disclosed_ai_revenue": {
+            "label": "AI服务器业务",
+            "amount": "10亿元",
+            "ratio": "20%",
+            "denominator": {
+              "label": "营业收入",
+              "value": "50亿元",
+              "period": "2025"
+            },
+            "period": "2025",
+            "citation_id": "E1",
+            "source": "2025年年度报告",
+            "source_class": "company_disclosure",
+            "period_visible": true
+          },
+          "disclosed_ai_share": {
+            "ratio": "20%",
+            "denominator": {
+              "label": "营业收入",
+              "value": "50亿元",
+              "period": "2025"
+            },
+            "numerator": {
+              "label": "AI服务器业务",
+              "value": "10亿元"
+            },
+            "period": "2025",
+            "citation_id": "E1",
+            "source": "2025年年度报告"
+          },
+          "segment_total_notes": [],
+          "gaps": [
+            "存在第三方线索，已与公司正式披露事实分列，不作为公司事实。"
+          ],
+          "citation_ids": [
+            "E1",
+            "E3",
+            "E4"
+          ]
+        },
+        "financial_analysis": {
+          "version": 1,
+          "company": "浪潮信息",
+          "full_name": "浪潮电子信息产业股份有限公司",
+          "stock_code": "000977",
+          "section_title": "## 财务与确定性计算",
+          "metrics": [
+            {
+              "key": "revenue",
+              "label": "营业收入",
+              "comparison": {
+                "status": "computed",
+                "direction": "增长",
+                "change": "25%",
+                "absolute_change": "10亿元",
+                "formula": "(2025年度 50亿元 − 2024年度 40亿元) ÷ 2024年度 40亿元 = 25%",
+                "prior": {
+                  "raw": "40亿元",
+                  "value": "40",
+                  "unit": "亿元",
+                  "currency": "CNY",
+                  "scope": "",
+                  "period": "2024年度",
+                  "citation_id": "E1",
+                  "source": "2025年年度报告"
+                },
+                "current": {
+                  "raw": "50亿元",
+                  "value": "50",
+                  "unit": "亿元",
+                  "currency": "CNY",
+                  "scope": "",
+                  "period": "2025年度",
+                  "citation_id": "E1",
+                  "source": "2025年年度报告"
+                },
+                "prior_display": "40亿元",
+                "current_display": "50亿元",
+                "citations": [
+                  "E1"
+                ]
+              }
+            },
+            {
+              "key": "net_profit",
+              "label": "归母净利润",
+              "comparison": {
+                "status": "computed",
+                "direction": "增长",
+                "change": "25%",
+                "absolute_change": "2亿元",
+                "formula": "(2025年度 10亿元 − 2024年度 8亿元) ÷ 2024年度 8亿元 = 25%",
+                "prior": {
+                  "raw": "8亿元",
+                  "value": "8",
+                  "unit": "亿元",
+                  "currency": "CNY",
+                  "scope": "",
+                  "period": "2024年度",
+                  "citation_id": "E1",
+                  "source": "2025年年度报告"
+                },
+                "current": {
+                  "raw": "10亿元",
+                  "value": "10",
+                  "unit": "亿元",
+                  "currency": "CNY",
+                  "scope": "",
+                  "period": "2025年度",
+                  "citation_id": "E1",
+                  "source": "2025年年度报告"
+                },
+                "prior_display": "8亿元",
+                "current_display": "10亿元",
+                "citations": [
+                  "E1"
+                ]
+              }
+            },
+            {
+              "key": "operating_cash_flow",
+              "label": "经营活动产生的现金流量净额",
+              "comparison": {
+                "status": "computed",
+                "direction": "下降",
+                "change": "12.5%",
+                "absolute_change": "-1亿元",
+                "formula": "(2025年度 7亿元 − 2024年度 8亿元) ÷ 2024年度 8亿元 = -12.5%",
+                "prior": {
+                  "raw": "8亿元",
+                  "value": "8",
+                  "unit": "亿元",
+                  "currency": "CNY",
+                  "scope": "",
+                  "period": "2024年度",
+                  "citation_id": "E1",
+                  "source": "2025年年度报告"
+                },
+                "current": {
+                  "raw": "7亿元",
+                  "value": "7",
+                  "unit": "亿元",
+                  "currency": "CNY",
+                  "scope": "",
+                  "period": "2025年度",
+                  "citation_id": "E1",
+                  "source": "2025年年度报告"
+                },
+                "prior_display": "8亿元",
+                "current_display": "7亿元",
+                "citations": [
+                  "E1"
+                ]
+              }
+            }
+          ],
+          "third_party_leads": [
+            {
+              "raw": "53亿元",
+              "value": "53",
+              "unit": "亿元",
+              "currency": "CNY",
+              "scope": "",
+              "period": "2025年度",
+              "citation_id": "E3",
+              "source": "AI算力专题研报",
+              "metric": "revenue"
+            }
+          ],
+          "gaps": [
+            "营业收入的合并范围未在原文标注。",
+            "归母净利润的合并范围未在原文标注。",
+            "经营活动产生的现金流量净额的合并范围未在原文标注。",
+            "第三方线索中的财务数值未用于确定性计算。"
+          ],
+          "citation_ids": [
+            "E1"
+          ]
+        },
+        "market_analysis": {
+          "version": 1,
+          "company": "浪潮信息",
+          "full_name": "浪潮电子信息产业股份有限公司",
+          "stock_code": "000977",
+          "as_of": "2026-04-12T18:00:00+08:00",
+          "section_title": "## 大盘环境",
+          "frozen": true,
+          "indices": [
+            {
+              "name": "上证指数",
+              "window": {
+                "start": "2026-04-08",
+                "end": "2026-04-10",
+                "start_label": "2026年4月8日",
+                "end_label": "2026年4月10日"
+              },
+              "observations": [
+                {
+                  "date": "2026-04-08",
+                  "date_label": "2026年4月8日",
+                  "value": "3,150.20",
+                  "raw": "3,150.20点",
+                  "unit": "点",
+                  "citation_id": "E5",
+                  "source": "A股市场行情日报"
+                },
+                {
+                  "date": "2026-04-09",
+                  "date_label": "2026年4月9日",
+                  "value": "3,180.55",
+                  "raw": "3,180.55点",
+                  "unit": "点",
+                  "citation_id": "E5",
+                  "source": "A股市场行情日报"
+                },
+                {
+                  "date": "2026-04-10",
+                  "date_label": "2026年4月10日",
+                  "value": "3,215.43",
+                  "raw": "3,215.43点",
+                  "unit": "点",
+                  "citation_id": "E5",
+                  "source": "A股市场行情日报"
+                }
+              ],
+              "change": {
+                "status": "range",
+                "from": "3,150.20点",
+                "to": "3,215.43点",
+                "absolute": "+65.23",
+                "absolute_label": "+65.23 点",
+                "percent": "2.07",
+                "percent_label": "+2.07%",
+                "direction": "up",
+                "direction_label": "上升",
+                "citations": [
+                  "E5"
+                ]
+              },
+              "sources": [
+                "A股市场行情日报"
+              ],
+              "citation_ids": [
+                "E5"
+              ]
+            },
+            {
+              "name": "深证成指",
+              "window": {
+                "start": "2026-04-08",
+                "end": "2026-04-08",
+                "start_label": "2026年4月8日",
+                "end_label": "2026年4月8日"
+              },
+              "observations": [
+                {
+                  "date": "2026-04-08",
+                  "date_label": "2026年4月8日",
+                  "value": "10,500.00",
+                  "raw": "10,500.00点",
+                  "unit": "点",
+                  "citation_id": "E5",
+                  "source": "A股市场行情日报"
+                }
+              ],
+              "change": {
+                "status": "single",
+                "reason": "只有单期行情，不能计算区间变化"
+              },
+              "sources": [
+                "A股市场行情日报"
+              ],
+              "citation_ids": [
+                "E5"
+              ]
+            }
+          ],
+          "unattributed": [
+            {
+              "name": "上证指数",
+              "value": "3,260.00",
+              "raw": "3,260.00点",
+              "citation_id": "E5",
+              "source": "A股市场行情日报",
+              "missing": [
+                "日期"
+              ]
+            }
+          ],
+          "excluded_count": 1,
+          "excluded": [
+            {
+              "reason": "行情日期晚于分析时点",
+              "citation_id": "E5"
+            }
+          ],
+          "forecast_notes": [],
+          "service_failures": [
+            {
+              "backend": "csv",
+              "reason_code": "service_unavailable",
+              "tool": "market_quote_search",
+              "reason": "检索服务不可用"
+            }
+          ],
+          "gaps": [
+            "深证成指只有单期行情，不能计算区间变化。",
+            "部分指数行情缺少来源或日期，仅保留事实，未纳入区间变化。",
+            "已排除晚于分析时点的行情记录 1 条（未显示其取值）。"
+          ],
+          "method_note": "指数行情按证据中的明确日期冻结，只对同一指数的区间首尾做确定性比较；不生成点位预测、涨跌判断或投资建议。",
+          "citation_ids": [
+            "E5"
+          ]
+        },
+        "industry_analysis": {
+          "version": 1,
+          "company": "浪潮信息",
+          "full_name": "浪潮电子信息产业股份有限公司",
+          "stock_code": "000977",
+          "segment": "AI服务器",
+          "segment_source": "company_catalog",
+          "section_title": "## 行业景气",
+          "indicators": [
+            {
+              "key": "shipment",
+              "name": "AI服务器出货量",
+              "applicability": "指标主题“AI服务器”与公司所处细分行业“AI服务器”一致，用于观察该环节的行业景气。",
+              "publisher": "国家统计局",
+              "publisher_class": "official",
+              "caliber": {
+                "region": "中国大陆",
+                "definition": "规模以上"
+              },
+              "caliber_text": "中国大陆、规模以上",
+              "observations": [
+                {
+                  "period": "2025年第三季度",
+                  "value": "1,200万台",
+                  "unit": "万台",
+                  "currency": "",
+                  "source_class": "third_party",
+                  "citation_id": "E6",
+                  "source": "AI服务器行业统计季报",
+                  "period_key": {
+                    "year": 2025,
+                    "grain": "quarter_3",
+                    "label": "2025年第三季度"
+                  }
+                },
+                {
+                  "period": "2025年第四季度",
+                  "value": "1,500万台",
+                  "unit": "万台",
+                  "currency": "",
+                  "source_class": "third_party",
+                  "citation_id": "E6",
+                  "source": "AI服务器行业统计季报",
+                  "period_key": {
+                    "year": 2025,
+                    "grain": "quarter_4",
+                    "label": "2025年第四季度"
+                  }
+                }
+              ],
+              "comparison": {
+                "prior": {
+                  "period": "2025年第三季度",
+                  "value": "1,200万台",
+                  "unit": "万台",
+                  "currency": "",
+                  "source_class": "third_party",
+                  "citation_id": "E6",
+                  "source": "AI服务器行业统计季报"
+                },
+                "current": {
+                  "period": "2025年第四季度",
+                  "value": "1,500万台",
+                  "unit": "万台",
+                  "currency": "",
+                  "source_class": "third_party",
+                  "citation_id": "E6",
+                  "source": "AI服务器行业统计季报"
+                },
+                "citations": [
+                  "E6"
+                ],
+                "status": "direction",
+                "direction": "up",
+                "direction_label": "上升",
+                "reason": "同指标、同发布机构、同统计口径的可比观察值"
+              },
+              "citation_ids": [
+                "E6"
+              ]
+            }
+          ],
+          "third_party_leads": [
+            {
+              "name": "AI服务器产量",
+              "observations": [
+                {
+                  "key": "output",
+                  "name": "AI服务器产量",
+                  "label": "产量",
+                  "subject": "AI服务器",
+                  "period": "2025年第三季度",
+                  "period_key": {
+                    "year": 2025,
+                    "grain": "quarter_3",
+                    "label": "2025年第三季度"
+                  },
+                  "raw": "50万台",
+                  "value": "50",
+                  "unit": "万台",
+                  "currency": "",
+                  "publisher": "中信证券研究部",
+                  "publisher_class": "third_party",
+                  "caliber": {
+                    "region": "中国大陆",
+                    "definition": "规模以上"
+                  },
+                  "citation_id": "E7",
+                  "source": "AI服务器行业观察",
+                  "source_class": "third_party"
+                }
+              ],
+              "reason": "第三方线索，未经机构统计确认"
+            }
+          ],
+          "unattributed": [
+            {
+              "name": "AI服务器销量",
+              "observations": [
+                {
+                  "key": "sales",
+                  "name": "AI服务器销量",
+                  "label": "销量",
+                  "subject": "AI服务器",
+                  "period": "2025年第三季度",
+                  "period_key": {
+                    "year": 2025,
+                    "grain": "quarter_3",
+                    "label": "2025年第三季度"
+                  },
+                  "raw": "800万台",
+                  "value": "800",
+                  "unit": "万台",
+                  "currency": "",
+                  "publisher": "",
+                  "publisher_class": "",
+                  "caliber": {
+                    "region": "中国大陆",
+                    "definition": "规模以上"
+                  },
+                  "citation_id": "E7",
+                  "source": "AI服务器行业观察",
+                  "source_class": "third_party"
+                }
+              ],
+              "missing": [
+                "发布机构"
+              ]
+            }
+          ],
+          "gaps": [
+            "存在第三方行业指标线索，未经机构统计确认，不用于方向判断。",
+            "部分行业指标缺少发布机构或统计期间，仅保留事实，未纳入可核验指标与方向判断。"
+          ],
+          "composite_score": null,
+          "method_note": "不生成跨指标景气总分：不同指标口径不同，不能相加或加权；方向只来自同一指标、同一发布机构、同一统计口径的可比观察值，单期或口径不同的数据只保留事实并说明趋势缺口。",
+          "citation_ids": [
+            "E6",
+            "E7"
+          ]
+        },
+        "growth_analysis": {
+          "version": 1,
+          "company": "浪潮信息",
+          "full_name": "浪潮电子信息产业股份有限公司",
+          "stock_code": "000977",
+          "section_title": "## 经营、竞争与成长",
+          "chain": [
+            {
+              "stage": "demand",
+              "label": "需求",
+              "kind": "fact",
+              "status": "up",
+              "indicators": [
+                {
+                  "name": "AI服务器出货量",
+                  "publisher": "国家统计局",
+                  "caliber": "中国大陆、规模以上",
+                  "status": "direction",
+                  "direction": "up",
+                  "direction_label": "上升",
+                  "reason": "同指标、同发布机构、同统计口径的可比观察值",
+                  "observations": [
+                    {
+                      "period": "2025年第三季度",
+                      "value": "1,200万台",
+                      "citation_id": "E6",
+                      "source": "AI服务器行业统计季报"
+                    },
+                    {
+                      "period": "2025年第四季度",
+                      "value": "1,500万台",
+                      "citation_id": "E6",
+                      "source": "AI服务器行业统计季报"
+                    }
+                  ]
+                }
+              ],
+              "reason": "",
+              "citations": [
+                "E6"
+              ]
+            },
+            {
+              "stage": "order",
+              "label": "订单",
+              "kind": "fact",
+              "status": "missing",
+              "items": [],
+              "third_party_leads": [
+                {
+                  "text": "研报称公司已向AI客户批量供货液冷产品",
+                  "citation_id": "E3",
+                  "source": "AI算力专题研报",
+                  "source_class": "third_party"
+                },
+                {
+                  "text": "研报称公司在手订单充足",
+                  "citation_id": "E3",
+                  "source": "AI算力专题研报",
+                  "source_class": "third_party"
+                }
+              ],
+              "citations": [
+                "E3"
+              ]
+            },
+            {
+              "stage": "revenue",
+              "label": "收入",
+              "kind": "calculation",
+              "metric_key": "revenue",
+              "status": "computed",
+              "direction": "增长",
+              "comparison": {
+                "status": "computed",
+                "direction": "增长",
+                "change": "25%",
+                "absolute_change": "10亿元",
+                "formula": "(2025年度 50亿元 − 2024年度 40亿元) ÷ 2024年度 40亿元 = 25%",
+                "prior": {
+                  "raw": "40亿元",
+                  "value": "40",
+                  "unit": "亿元",
+                  "currency": "CNY",
+                  "scope": "",
+                  "period": "2024年度",
+                  "citation_id": "E1",
+                  "source": "2025年年度报告"
+                },
+                "current": {
+                  "raw": "50亿元",
+                  "value": "50",
+                  "unit": "亿元",
+                  "currency": "CNY",
+                  "scope": "",
+                  "period": "2025年度",
+                  "citation_id": "E1",
+                  "source": "2025年年度报告"
+                },
+                "prior_display": "40亿元",
+                "current_display": "50亿元",
+                "citations": [
+                  "E1"
+                ]
+              },
+              "reason": "",
+              "citations": [
+                "E1"
+              ]
+            },
+            {
+              "stage": "profit",
+              "label": "利润",
+              "kind": "calculation",
+              "metric_key": "net_profit",
+              "status": "computed",
+              "direction": "增长",
+              "comparison": {
+                "status": "computed",
+                "direction": "增长",
+                "change": "25%",
+                "absolute_change": "2亿元",
+                "formula": "(2025年度 10亿元 − 2024年度 8亿元) ÷ 2024年度 8亿元 = 25%",
+                "prior": {
+                  "raw": "8亿元",
+                  "value": "8",
+                  "unit": "亿元",
+                  "currency": "CNY",
+                  "scope": "",
+                  "period": "2024年度",
+                  "citation_id": "E1",
+                  "source": "2025年年度报告"
+                },
+                "current": {
+                  "raw": "10亿元",
+                  "value": "10",
+                  "unit": "亿元",
+                  "currency": "CNY",
+                  "scope": "",
+                  "period": "2025年度",
+                  "citation_id": "E1",
+                  "source": "2025年年度报告"
+                },
+                "prior_display": "8亿元",
+                "current_display": "10亿元",
+                "citations": [
+                  "E1"
+                ]
+              },
+              "reason": "",
+              "citations": [
+                "E1"
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "demand",
+              "to": "order",
+              "kind": "inference",
+              "status": "breakpoint",
+              "statement": "",
+              "reason": "行业需求上升但缺少公司订单证据，无法确认需求传导至订单；待验证：新签订单、在手订单、中标或供货合同。"
+            },
+            {
+              "from": "order",
+              "to": "revenue",
+              "kind": "inference",
+              "status": "breakpoint",
+              "statement": "",
+              "reason": "收入同期增长但缺少公司订单证据支撑，收入增长的来源待验证。"
+            },
+            {
+              "from": "revenue",
+              "to": "profit",
+              "kind": "inference",
+              "status": "linked",
+              "statement": "收入与利润同期均为增长，方向一致；不能仅据此确认利润变化来自收入变化。",
+              "reason": ""
+            }
+          ],
+          "breakpoints": [
+            {
+              "from": "demand",
+              "to": "order",
+              "kind": "breakpoint",
+              "reason": "行业需求上升但缺少公司订单证据，无法确认需求传导至订单；待验证：新签订单、在手订单、中标或供货合同。"
+            },
+            {
+              "from": "order",
+              "to": "revenue",
+              "kind": "breakpoint",
+              "reason": "收入同期增长但缺少公司订单证据支撑，收入增长的来源待验证。"
+            }
+          ],
+          "competitive_risks": [
+            {
+              "text": "公司面临市场竞争加剧和价格战风险",
+              "citation_id": "E2",
+              "source": "2026年临时公告",
+              "source_class": "company_disclosure"
+            }
+          ],
+          "counter_evidence": [
+            {
+              "text": "公司部分订单交付延迟",
+              "citation_id": "E2",
+              "source": "2026年临时公告",
+              "source_class": "company_disclosure"
+            },
+            {
+              "text": "毛利率存在下降压力",
+              "citation_id": "E2",
+              "source": "2026年临时公告",
+              "source_class": "company_disclosure"
+            }
+          ],
+          "third_party_order_leads": [
+            {
+              "text": "研报称公司已向AI客户批量供货液冷产品",
+              "citation_id": "E3",
+              "source": "AI算力专题研报",
+              "source_class": "third_party"
+            },
+            {
+              "text": "研报称公司在手订单充足",
+              "citation_id": "E3",
+              "source": "AI算力专题研报",
+              "source_class": "third_party"
+            }
+          ],
+          "gaps": [
+            "订单证据仅有第三方线索，未经公司正式披露确认。"
+          ],
+          "method_note": "本节只使用分析时点前已公开的证据：需求来自机构统计的行业景气指标，订单来自公司正式披露，收入与利润来自确定性财务计算；联系（推断）只说明已核验事实之间的方向关系，不构成因果证明，也不生成跨维度评分、未经校准的概率、目标价或交易建议。",
+          "citation_ids": [
+            "E1",
+            "E2",
+            "E3",
+            "E6"
+          ]
+        },
+        "valuation_analysis": {
+          "version": 1,
+          "company": "浪潮信息",
+          "full_name": "浪潮电子信息产业股份有限公司",
+          "stock_code": "000977",
+          "as_of": "2026-04-12T18:00:00+08:00",
+          "section_title": "## 估值依据",
+          "method": {
+            "name": "市盈率区间示例法",
+            "version": "example-pe-range-v1",
+            "label": "示例方法，非正式研究结论",
+            "status": "example_defined",
+            "formal_use": false,
+            "multiples": {
+              "lower": "15",
+              "upper": "25",
+              "unit": "倍"
+            },
+            "formula": "股权价值下界 = 归母净利润 × 15 倍；股权价值上界 = 归母净利润 × 25 倍",
+            "assumptions": [
+              "归母净利润取最近一期公司正式披露原值，保留所属期、单位、引用与来源",
+              "市盈率倍数区间 15 倍至 25 倍为固定示例参数，非市场校准值，不来自公司披露或第三方预测",
+              "不调整增长率、股本、分红、少数股东权益，也不交叉使用其他估值方法"
+            ],
+            "applicability": [
+              "归母净利润为正、所属期明确且为人民币口径",
+              "分析时点前存在带明确日期、来源与引用的总市值行情",
+              "晚于分析时点的行情不进入冻结输入；缺少必需输入或输入冲突时不给出区间"
+            ],
+            "limitations": [
+              "示例倍数区间为非市场校准参数，不代表市场共识或历史分位",
+              "只覆盖人民币口径、合并口径与正归母净利润，不覆盖亏损公司与外币报表",
+              "总市值口径取决于引用证据原文，未解析收盘价乘总股本",
+              "示例区间不自动用于正式研究，不构成目标价、估值结论或交易建议"
+            ],
+            "reason": ""
+          },
+          "inputs": {
+            "market": {
+              "status": "frozen",
+              "date": "2026-04-10",
+              "date_label": "2026年4月10日",
+              "raw": "500亿元",
+              "value": "500",
+              "unit": "亿元",
+              "base": "50000000000",
+              "citation_id": "E5",
+              "source": "A股市场行情日报",
+              "source_class": "third_party",
+              "reason": ""
+            },
+            "financial": {
+              "status": "frozen",
+              "metric": "net_profit",
+              "label": "归母净利润",
+              "period": "2025年度",
+              "raw": "10亿元",
+              "unit": "亿元",
+              "currency": "CNY",
+              "scope": "",
+              "citation_id": "E1",
+              "source": "2025年年度报告",
+              "reason": "",
+              "value": "10",
+              "base": "1000000000"
+            }
+          },
+          "current_pe": {
+            "status": "computed",
+            "value": "50",
+            "unit": "倍",
+            "formula_text": "总市值 500亿元 ÷ 归母净利润 10亿元"
+          },
+          "range": {
+            "status": "computed",
+            "reason_code": "",
+            "reason": "",
+            "lower": {
+              "role": "lower",
+              "multiple": "15",
+              "display": "150亿元",
+              "unit": "亿元",
+              "value": "150",
+              "base": "15000000000",
+              "operand": {
+                "period": "2025年度",
+                "raw": "10亿元"
+              }
+            },
+            "upper": {
+              "role": "upper",
+              "multiple": "25",
+              "display": "250亿元",
+              "unit": "亿元",
+              "value": "250",
+              "base": "25000000000",
+              "operand": {
+                "period": "2025年度",
+                "raw": "10亿元"
+              }
+            }
+          },
+          "excluded_count": 0,
+          "unattributed_count": 0,
+          "gaps": [],
+          "method_note": "示例方法与区间仅用于演示，不自动用于正式研究结论，不构成目标价、估值结论、高估或低估判断或交易建议。",
+          "citation_ids": [
+            "E1",
+            "E5"
+          ]
+        },
+        "judgment_analysis": {
+          "version": 1,
+          "company": "浪潮信息",
+          "full_name": "浪潮电子信息产业股份有限公司",
+          "stock_code": "000977",
+          "as_of": "2026-04-12T18:00:00+08:00",
+          "section_title": "## 投资研究结论与多空情景",
+          "horizons": {
+            "long_term": {
+              "horizon": "long_term",
+              "label": "中长期基本面",
+              "signals": {
+                "demand": "up",
+                "revenue": "增长",
+                "profit": "增长",
+                "ai_association": "disclosed_ai_revenue"
+              },
+              "basis": [
+                {
+                  "kind": "fact",
+                  "text": "行业景气指标方向上升",
+                  "citation_ids": [
+                    "E6"
+                  ]
+                },
+                {
+                  "kind": "calculation",
+                  "text": "营业收入同期方向增长",
+                  "citation_ids": [
+                    "E1"
+                  ]
+                },
+                {
+                  "kind": "calculation",
+                  "text": "归母净利润同期方向增长",
+                  "citation_ids": [
+                    "E1"
+                  ]
+                },
+                {
+                  "kind": "fact",
+                  "text": "AI 业务关联为披露的 AI 收入（公司正式披露）",
+                  "citation_ids": [
+                    "E1"
+                  ]
+                }
+              ],
+              "facts": [
+                {
+                  "kind": "fact",
+                  "text": "行业景气指标方向上升",
+                  "citation_ids": [
+                    "E6"
+                  ]
+                },
+                {
+                  "kind": "calculation",
+                  "text": "营业收入同期方向增长",
+                  "citation_ids": [
+                    "E1"
+                  ]
+                },
+                {
+                  "kind": "calculation",
+                  "text": "归母净利润同期方向增长",
+                  "citation_ids": [
+                    "E1"
+                  ]
+                },
+                {
+                  "kind": "fact",
+                  "text": "AI 业务关联为披露的 AI 收入（公司正式披露）",
+                  "citation_ids": [
+                    "E1"
+                  ]
+                }
+              ],
+              "counter_evidence": [
+                {
+                  "kind": "fact",
+                  "text": "公司正式披露的反证：公司部分订单交付延迟",
+                  "citation_ids": [
+                    "E2"
+                  ],
+                  "source": "2026年临时公告",
+                  "source_class": "company_disclosure"
+                },
+                {
+                  "kind": "fact",
+                  "text": "公司正式披露的反证：毛利率存在下降压力",
+                  "citation_ids": [
+                    "E2"
+                  ],
+                  "source": "2026年临时公告",
+                  "source_class": "company_disclosure"
+                },
+                {
+                  "kind": "fact",
+                  "text": "公司正式披露的竞争证据：公司面临市场竞争加剧和价格战风险",
+                  "citation_ids": [
+                    "E2"
+                  ],
+                  "source": "2026年临时公告",
+                  "source_class": "company_disclosure"
+                },
+                {
+                  "kind": "inference",
+                  "text": "断点：行业需求上升但缺少公司订单证据，无法确认需求传导至订单；待验证：新签订单、在手订单、中标或供货合同。",
+                  "citation_ids": []
+                },
+                {
+                  "kind": "inference",
+                  "text": "断点：收入同期增长但缺少公司订单证据支撑，收入增长的来源待验证。",
+                  "citation_ids": []
+                }
+              ],
+              "triggers": [
+                "后续正式披露的营业收入与归母净利润同时维持增长，且行业景气指标在下一可比期间延续上升。"
+              ],
+              "invalidations": [
+                "后续正式披露的营业收入或归母净利润转为下降并延续，或行业景气指标在下一可比期间转为下降。"
+              ],
+              "conflict": {},
+              "gaps": [],
+              "status": "judged",
+              "direction": "bullish",
+              "direction_label": "偏多",
+              "confidence": "medium",
+              "confidence_label": "中",
+              "confidence_basis": "已核验覆盖行业需求方向、营业收入同期方向、归母净利润同期方向；AI 业务关联有公司正式披露；存在反证、竞争证据或传导断点；需求到收入或利润的传导存在断点；证据覆盖基本完整，但存在反向信号、传导断点或覆盖不足，研究信心为中。",
+              "reason": ""
+            },
+            "short_term": {
+              "horizon": "short_term",
+              "label": "短期事件",
+              "events": {
+                "positive": [
+                  {
+                    "kind": "positive",
+                    "subject": "capital",
+                    "text": "公司回购股份方案已实施完毕",
+                    "citation_id": "E2",
+                    "source": "2026年临时公告",
+                    "source_class": "company"
+                  }
+                ],
+                "negative": [
+                  {
+                    "kind": "negative",
+                    "subject": "order",
+                    "text": "公司部分订单交付延迟",
+                    "citation_id": "E2",
+                    "source": "2026年临时公告",
+                    "source_class": "company"
+                  },
+                  {
+                    "kind": "negative",
+                    "subject": "margin",
+                    "text": "公司面临市场竞争加剧和价格战风险",
+                    "citation_id": "E2",
+                    "source": "2026年临时公告",
+                    "source_class": "company"
+                  },
+                  {
+                    "kind": "negative",
+                    "subject": "margin",
+                    "text": "毛利率存在下降压力",
+                    "citation_id": "E2",
+                    "source": "2026年临时公告",
+                    "source_class": "company"
+                  }
+                ],
+                "third_party": [
+                  {
+                    "kind": "positive",
+                    "subject": "order",
+                    "text": "研报称公司已向AI客户批量供货液冷产品",
+                    "citation_id": "E3",
+                    "source": "AI算力专题研报",
+                    "source_class": "third_party"
+                  },
+                  {
+                    "kind": "positive",
+                    "subject": "order",
+                    "text": "研报称公司在手订单充足",
+                    "citation_id": "E3",
+                    "source": "AI算力专题研报",
+                    "source_class": "third_party"
+                  }
+                ]
+              },
+              "scenarios": {
+                "bullish": {
+                  "basis": "公司回购股份方案已实施完毕 [E2]（来源：2026年临时公告）",
+                  "triggers": "出现新的公司正式披露订单、中标、回购或业绩预增等正面事件，且行业景气或大盘环境未转弱。",
+                  "counter_evidence": "公司部分订单交付延迟 [E2]（来源：2026年临时公告）；公司面临市场竞争加剧和价格战风险 [E2]（来源：2026年临时公告）；毛利率存在下降压力 [E2]（来源：2026年临时公告）",
+                  "invalidations": "正面事件被撤回，或出现公司正式披露的订单取消、减值、处罚等负面事件。"
+                },
+                "bearish": {
+                  "basis": "公司部分订单交付延迟 [E2]（来源：2026年临时公告）；公司面临市场竞争加剧和价格战风险 [E2]（来源：2026年临时公告）；毛利率存在下降压力 [E2]（来源：2026年临时公告）",
+                  "triggers": "出现新的公司正式披露订单取消、减值、处罚或业绩预亏等负面事件，且行业景气或大盘环境未转强。",
+                  "counter_evidence": "公司回购股份方案已实施完毕 [E2]（来源：2026年临时公告）",
+                  "invalidations": "负面事件被澄清或撤回，或出现公司正式披露的订单、中标、业绩预增等正面事件。"
+                }
+              },
+              "market_background": {
+                "status": "frozen",
+                "text": "上证指数在分析时点前有已发生的区间变化，方向为上升（见“大盘环境”小节）。",
+                "citation_ids": [
+                  "E5"
+                ]
+              },
+              "basis": [
+                {
+                  "kind": "fact",
+                  "text": "公司回购股份方案已实施完毕 [E2]（来源：2026年临时公告）；公司部分订单交付延迟 [E2]（来源：2026年临时公告）；公司面临市场竞争加剧和价格战风险 [E2]（来源：2026年临时公告）；毛利率存在下降压力 [E2]（来源：2026年临时公告）"
+                }
+              ],
+              "facts": [
+                {
+                  "kind": "fact",
+                  "text": "公司回购股份方案已实施完毕 [E2]（来源：2026年临时公告）"
+                },
+                {
+                  "kind": "fact",
+                  "text": "公司部分订单交付延迟 [E2]（来源：2026年临时公告）；公司面临市场竞争加剧和价格战风险 [E2]（来源：2026年临时公告）；毛利率存在下降压力 [E2]（来源：2026年临时公告）"
+                }
+              ],
+              "counter_evidence": [],
+              "triggers": [],
+              "invalidations": [],
+              "conflict": {},
+              "gaps": [],
+              "signals": {},
+              "status": "judged",
+              "direction": "neutral",
+              "direction_label": "中性",
+              "confidence": "low",
+              "confidence_label": "低",
+              "confidence_basis": "正面与负面事件同时存在，方向相互抵消，研究信心为低。",
+              "reason": ""
+            }
+          },
+          "cycle_relation": {
+            "status": "coexist",
+            "text": "两个周期的方向不一致：中长期基本面方向为偏多，短期事件方向为中性；两个周期分属不同维度，不互相抵消，也不合并为单一评分。"
+          },
+          "gaps": [],
+          "method_note": "本节只综合前文已核验的确定性分析：判断以已披露的行业景气与财务方向在下一可比期间延续为关键假设；方向与研究信心为定性描述，不表示经历史校准的概率；不生成跨维度总分、目标价、交易建议或独立大盘预测。",
+          "citation_ids": [
+            "E1",
+            "E2",
+            "E5",
+            "E6"
+          ]
+        },
+        "framework_analysis": {
+          "version": 1,
+          "company": "浪潮信息",
+          "full_name": "浪潮电子信息产业股份有限公司",
+          "stock_code": "000977",
+          "as_of": "2026-04-12T18:00:00+08:00",
+          "section_title": "## 投资框架与规则适用",
+          "template_mode": "generic",
+          "framework": {},
+          "dimensions": [
+            {
+              "key": "industry_theme",
+              "label": "行业主题",
+              "status": "recorded",
+              "status_label": "已记录",
+              "rules": [],
+              "records": [
+                {
+                  "kind": "fact",
+                  "text": "公司所处产业链环节：AI服务器（来源：公司目录）",
+                  "citation_ids": [],
+                  "source": ""
+                }
+              ],
+              "gaps": []
+            },
+            {
+              "key": "style_factor",
+              "label": "投资风格/因子",
+              "status": "recorded",
+              "status_label": "已记录",
+              "rules": [],
+              "records": [
+                {
+                  "kind": "fact",
+                  "text": "未指定投资风格或因子；按已核验的财务同期方向记录",
+                  "citation_ids": [],
+                  "source": ""
+                },
+                {
+                  "kind": "calculation",
+                  "text": "营业收入同期方向增长（见“财务与确定性计算”小节）",
+                  "citation_ids": [
+                    "E1"
+                  ],
+                  "source": ""
+                },
+                {
+                  "kind": "calculation",
+                  "text": "归母净利润同期方向增长（见“财务与确定性计算”小节）",
+                  "citation_ids": [
+                    "E1"
+                  ],
+                  "source": ""
+                },
+                {
+                  "kind": "calculation",
+                  "text": "经营活动产生的现金流量净额同期方向下降（见“财务与确定性计算”小节）",
+                  "citation_ids": [
+                    "E1"
+                  ],
+                  "source": ""
+                }
+              ],
+              "gaps": []
+            },
+            {
+              "key": "company_attribute",
+              "label": "公司属性",
+              "status": "recorded",
+              "status_label": "已记录",
+              "rules": [],
+              "records": [
+                {
+                  "kind": "fact",
+                  "text": "公司正式披露：公司属性为民营企业",
+                  "citation_ids": [
+                    "E8"
+                  ],
+                  "source": "2026年公司治理说明",
+                  "attribute": "民营企业"
+                }
+              ],
+              "gaps": []
+            },
+            {
+              "key": "industry_prosperity",
+              "label": "行业景气度",
+              "status": "recorded",
+              "status_label": "已记录",
+              "rules": [],
+              "records": [
+                {
+                  "kind": "fact",
+                  "text": "行业景气观察项：AI服务器出货量方向上升（发布机构：国家统计局；统计口径：中国大陆、规模以上）",
+                  "citation_ids": [
+                    "E6"
+                  ],
+                  "source": ""
+                }
+              ],
+              "gaps": []
+            }
+          ],
+          "rule_count": 0,
+          "met_rule_count": 0,
+          "unmet_rule_count": 0,
+          "unknown_rule_count": 0,
+          "composite_score": null,
+          "gaps": [],
+          "method_note": "四个研究维度分别记录、互不折算；框架规则只说明前文结论在该框架下的适用范围与待验证条件，不改变确定性判断的方向，也不生成跨维度总分或策略评分，不构成目标价、收益概率或交易建议。"
+        }
+      },
+      "diagnostics": {
+        "ai_business_association": {
+          "level": "disclosed_ai_revenue",
+          "level_label": "披露的 AI 收入",
+          "basis": "company_disclosure",
+          "basis_label": "依据公司正式披露",
+          "disclosed_ai_revenue": {
+            "label": "AI服务器业务",
+            "amount": "10亿元",
+            "ratio": "20%",
+            "denominator": {
+              "label": "营业收入",
+              "value": "50亿元",
+              "period": "2025"
+            },
+            "period": "2025",
+            "citation_id": "E1",
+            "source": "2025年年度报告",
+            "source_class": "company_disclosure",
+            "period_visible": true
+          },
+          "disclosed_ai_share": {
+            "ratio": "20%",
+            "denominator": {
+              "label": "营业收入",
+              "value": "50亿元",
+              "period": "2025"
+            },
+            "numerator": {
+              "label": "AI服务器业务",
+              "value": "10亿元"
+            },
+            "period": "2025",
+            "citation_id": "E1",
+            "source": "2025年年度报告"
+          },
+          "company_fact_count": 2,
+          "third_party_lead_count": 2,
+          "gaps": [
+            "存在第三方线索，已与公司正式披露事实分列，不作为公司事实。"
+          ],
+          "model_claims_removed": 1
+        },
+        "financial_analysis": {
+          "version": 1,
+          "metrics": {
+            "revenue": {
+              "status": "computed",
+              "change": "25%",
+              "reason": null
+            },
+            "net_profit": {
+              "status": "computed",
+              "change": "25%",
+              "reason": null
+            },
+            "operating_cash_flow": {
+              "status": "computed",
+              "change": "12.5%",
+              "reason": null
+            }
+          },
+          "third_party_lead_count": 1,
+          "gaps": [
+            "营业收入的合并范围未在原文标注。",
+            "归母净利润的合并范围未在原文标注。",
+            "经营活动产生的现金流量净额的合并范围未在原文标注。",
+            "第三方线索中的财务数值未用于确定性计算。"
+          ],
+          "model_claims_removed": 4
+        },
+        "market_analysis": {
+          "version": 1,
+          "as_of": "2026-04-12T18:00:00+08:00",
+          "frozen": true,
+          "index_count": 2,
+          "indices": {
+            "上证指数": {
+              "observation_count": 3,
+              "change_status": "range",
+              "direction": "up"
+            },
+            "深证成指": {
+              "observation_count": 1,
+              "change_status": "single",
+              "direction": null
+            }
+          },
+          "excluded_observation_count": 1,
+          "service_failure_count": 1,
+          "service_failures": [
+            {
+              "backend": "csv",
+              "reason_code": "service_unavailable",
+              "tool": "market_quote_search",
+              "reason": "检索服务不可用"
+            }
+          ],
+          "unattributed_count": 1,
+          "gaps": [
+            "深证成指只有单期行情，不能计算区间变化。",
+            "部分指数行情缺少来源或日期，仅保留事实，未纳入区间变化。",
+            "已排除晚于分析时点的行情记录 1 条（未显示其取值）。"
+          ],
+          "model_claims_removed": 2
+        },
+        "industry_analysis": {
+          "version": 1,
+          "segment": "AI服务器",
+          "indicator_count": 1,
+          "directions": {
+            "AI服务器出货量": {
+              "status": "direction",
+              "direction": "up"
+            }
+          },
+          "third_party_lead_count": 1,
+          "unattributed_count": 1,
+          "composite_score": null,
+          "gaps": [
+            "存在第三方行业指标线索，未经机构统计确认，不用于方向判断。",
+            "部分行业指标缺少发布机构或统计期间，仅保留事实，未纳入可核验指标与方向判断。"
+          ],
+          "model_claims_removed": 3
+        },
+        "growth_analysis": {
+          "version": 1,
+          "chain": {
+            "demand": {
+              "status": "up",
+              "direction": null
+            },
+            "order": {
+              "status": "missing",
+              "direction": null
+            },
+            "revenue": {
+              "status": "computed",
+              "direction": "增长"
+            },
+            "profit": {
+              "status": "computed",
+              "direction": "增长"
+            }
+          },
+          "link_statuses": [
+            {
+              "from": "demand",
+              "to": "order",
+              "status": "breakpoint"
+            },
+            {
+              "from": "order",
+              "to": "revenue",
+              "status": "breakpoint"
+            },
+            {
+              "from": "revenue",
+              "to": "profit",
+              "status": "linked"
+            }
+          ],
+          "breakpoint_count": 2,
+          "competitive_risk_count": 1,
+          "counter_evidence_count": 2,
+          "third_party_order_lead_count": 2,
+          "gaps": [
+            "订单证据仅有第三方线索，未经公司正式披露确认。"
+          ],
+          "model_claims_removed": 5
+        },
+        "valuation_analysis": {
+          "version": 1,
+          "method": {
+            "name": "市盈率区间示例法",
+            "status": "example_defined",
+            "formal_use": false
+          },
+          "market_input_status": "frozen",
+          "financial_input_status": "frozen",
+          "current_pe": "50",
+          "range_status": "computed",
+          "range_reason_code": "",
+          "lower": "150亿元",
+          "upper": "250亿元",
+          "excluded_count": 0,
+          "gaps": [],
+          "model_claims_removed": 6
+        },
+        "judgment_analysis": {
+          "version": 1,
+          "long_term": {
+            "status": "judged",
+            "direction": "bullish",
+            "confidence": "medium",
+            "conflict": "",
+            "fact_count": 4,
+            "counter_evidence_count": 5,
+            "gap_count": 0
+          },
+          "short_term": {
+            "status": "judged",
+            "direction": "neutral",
+            "confidence": "low",
+            "conflict": "",
+            "positive_event_count": 1,
+            "negative_event_count": 3,
+            "third_party_event_count": 2,
+            "gap_count": 0
+          },
+          "cycle_relation": "coexist",
+          "gaps": [],
+          "model_claims_removed": 7
+        },
+        "framework_analysis": {
+          "version": 1,
+          "template_mode": "generic",
+          "framework_id": "",
+          "framework_version": "",
+          "frozen": false,
+          "dimension_count": 4,
+          "dimensions": {
+            "industry_theme": {
+              "status": "recorded",
+              "rule_count": 0,
+              "record_count": 1,
+              "gap_count": 0
+            },
+            "style_factor": {
+              "status": "recorded",
+              "rule_count": 0,
+              "record_count": 4,
+              "gap_count": 0
+            },
+            "company_attribute": {
+              "status": "recorded",
+              "rule_count": 0,
+              "record_count": 1,
+              "gap_count": 0
+            },
+            "industry_prosperity": {
+              "status": "recorded",
+              "rule_count": 0,
+              "record_count": 1,
+              "gap_count": 0
+            }
+          },
+          "rule_count": 0,
+          "met_rule_count": 0,
+          "unmet_rule_count": 0,
+          "unknown_rule_count": 0,
+          "composite_score": null,
+          "gaps": [],
+          "model_claims_removed": 8
+        }
+      }
+    },
+    "framework": {
+      "scope": {
+        "stock_code": "000977",
+        "as_of": "2026-04-12T18:00:00+08:00",
+        "fundamental_months": {
+          "min": 12,
+          "max": 36
+        },
+        "event_months": {
+          "min": 1,
+          "max": 3
+        },
+        "framework_id": "ai-chain-growth",
+        "framework_version": "v1",
+        "company": "浪潮信息",
+        "market": "SZ",
+        "full_name": "浪潮电子信息产业股份有限公司",
+        "template_version": 1,
+        "framework": {
+          "id": "ai-chain-growth",
+          "version": "v1",
+          "status": "active",
+          "name": "AI 算力产业链成长框架",
+          "scope": "仅适用于 A 股 AI 算力产业链单股研究，用于核对研究结论与框架规则的适配程度。",
+          "dimensions": {
+            "industry_theme": {
+              "rules": [
+                {
+                  "id": "theme-included",
+                  "kind": "theme",
+                  "metric": "公司所处产业链环节",
+                  "text": "公司所处产业链环节属于 AI 算力产业链",
+                  "themes": [
+                    "AI服务器",
+                    "服务器整机",
+                    "高性能计算",
+                    "光模块",
+                    "光器件",
+                    "光芯片",
+                    "液冷",
+                    "温控",
+                    "AI芯片",
+                    "CPU",
+                    "DCU",
+                    "交换机",
+                    "网络设备",
+                    "PCB",
+                    "覆铜板",
+                    "CCL",
+                    "IDC",
+                    "数据中心",
+                    "服务器电源",
+                    "电源",
+                    "散热",
+                    "内存接口",
+                    "算力"
+                  ]
+                }
+              ]
+            },
+            "style_factor": {
+              "rules": [
+                {
+                  "id": "growth-pair",
+                  "kind": "financial_growth",
+                  "metric": "营业收入与归母净利润同期方向",
+                  "text": "营业收入与归母净利润同期方向均为增长",
+                  "metrics": [
+                    "revenue",
+                    "net_profit"
+                  ]
+                }
+              ]
+            },
+            "company_attribute": {
+              "rules": [
+                {
+                  "id": "private-ownership",
+                  "kind": "attribute",
+                  "metric": "公司所有权属性",
+                  "text": "公司属性为民营企业",
+                  "expected": [
+                    "民营企业"
+                  ]
+                }
+              ]
+            },
+            "industry_prosperity": {
+              "rules": [
+                {
+                  "id": "prosperity-up",
+                  "kind": "prosperity",
+                  "metric": "所属细分行业同口径两期方向",
+                  "text": "所属细分行业景气指标在可比期间方向为上升",
+                  "expected": "上升"
+                }
+              ]
+            }
+          },
+          "snapshot_version": 1,
+          "frozen": true
+        }
+      },
+      "cards": [
+        {
+          "citation_id": "E1",
+          "kind": "rag",
+          "company": "浪潮信息",
+          "title": "2025年年度报告",
+          "source": "2025年年度报告",
+          "source_type": "company_annual_report",
+          "report_id": "annual_000977_2025",
+          "period": "2025",
+          "published_at": "2026-04-01",
+          "page": "12",
+          "section": "经营情况",
+          "evidence": "公司2025年度AI服务器业务收入为10亿元，占营业收入的比例为20%，营业收入为50亿元。公司2024年度营业收入为40亿元。公司2024年度归属于上市公司股东的净利润为8亿元，2025年度归属于上市公司股东的净利润为10亿元。公司2024年度经营活动产生的现金流量净额为8亿元，2025年度经营活动产生的现金流量净额为7亿元。公司主营业务为AI服务器及算力基础设施的研发、生产和销售，位于服务器整机环节。公司AI服务器产品已实现销售，主要客户为互联网及智算中心客户。"
+        },
+        {
+          "citation_id": "E2",
+          "kind": "rag",
+          "company": "浪潮信息",
+          "title": "2026年临时公告",
+          "source": "2026年临时公告",
+          "source_type": "company_announcement",
+          "report_id": "announcement_000977_2026",
+          "period": "2026",
+          "published_at": "2026-04-02",
+          "page": "1",
+          "section": "重大事项",
+          "evidence": "公司回购股份方案已实施完毕。公司部分订单交付延迟。公司面临市场竞争加剧和价格战风险，毛利率存在下降压力。"
+        },
+        {
+          "citation_id": "E3",
+          "kind": "rag",
+          "company": "浪潮信息",
+          "title": "AI 算力专题研报",
+          "source": "AI算力专题研报",
+          "source_type": "broker_research",
+          "report_id": "research_AP20260101",
+          "period": "2026",
+          "published_at": "2026-04-02",
+          "page": "5",
+          "section": "公司点评",
+          "evidence": "研报称公司已向AI客户批量供货液冷产品，公司积极布局人工智能。研报称公司在手订单充足。研报预计公司2025年度营业收入为53亿元。"
+        },
+        {
+          "citation_id": "E4",
+          "kind": "rag",
+          "company": "浪潮信息",
+          "title": "行业观察",
+          "source": "行业观察",
+          "source_type": "news",
+          "report_id": "news_000977_2026",
+          "period": "2026",
+          "published_at": "2026-04-03",
+          "page": "2",
+          "section": "公司动态",
+          "evidence": "有报道称公司积极布局人工智能，属于AI概念股，目前尚无具体产品或收入披露。"
+        },
+        {
+          "citation_id": "E5",
+          "kind": "rag",
+          "company": "",
+          "title": "A股市场行情日报",
+          "source": "A股市场行情日报",
+          "source_type": "news",
+          "report_id": "market_daily_20260412",
+          "period": "2026",
+          "published_at": "2026-04-12",
+          "page": "1",
+          "section": "行情数据",
+          "evidence": "截至2026年4月10日收盘，浪潮信息总市值为500亿元。2026年4月8日，上证指数收盘报3,150.20点。2026年4月9日，上证指数收盘报3,180.55点。2026年4月10日，上证指数收盘报3,215.43点。2026年4月13日，上证指数收盘报3,250.00点。2026年4月8日，深证成指收盘报10,500.00点。上证指数收报3,260.00点。"
+        },
+        {
+          "citation_id": "E6",
+          "kind": "rag",
+          "company": "",
+          "title": "AI服务器行业统计季报",
+          "source": "AI服务器行业统计季报",
+          "source_type": "industry_report",
+          "report_id": "industry_ai_server_2025",
+          "period": "2025",
+          "published_at": "2026-04-01",
+          "page": "3",
+          "section": "行业数据",
+          "evidence": "据国家统计局数据，2025年第三季度中国大陆规模以上AI服务器出货量为1,200万台。据国家统计局数据，2025年第四季度中国大陆规模以上AI服务器出货量为1,500万台。"
+        },
+        {
+          "citation_id": "E7",
+          "kind": "rag",
+          "company": "",
+          "title": "AI服务器行业观察",
+          "source": "AI服务器行业观察",
+          "source_type": "broker_research",
+          "report_id": "industry_ai_server_view",
+          "period": "2025",
+          "published_at": "2026-04-02",
+          "page": "4",
+          "section": "行业数据",
+          "evidence": "据中信证券研究部数据，2025年第三季度中国大陆规模以上AI服务器产量为50万台。2025年第三季度中国大陆规模以上AI服务器销量为800万台。"
+        },
+        {
+          "citation_id": "E8",
+          "kind": "rag",
+          "company": "浪潮信息",
+          "title": "公司治理说明",
+          "source": "2026年公司治理说明",
+          "source_type": "company_announcement",
+          "report_id": "announcement_000977_governance",
+          "period": "2026",
+          "published_at": "2026-04-04",
+          "page": "1",
+          "section": "公司治理",
+          "evidence": "浪潮信息为民营企业。"
+        }
+      ],
+      "service_failures": [
+        {
+          "tool": "market_quote_search",
+          "backend": "csv",
+          "retrieval_outcome": "service_unavailable"
+        },
+        {
+          "tool": "market_quote_search",
+          "backend": "remote",
+          "retrieval_outcome": "timeout"
+        }
+      ],
+      "claims_removed": {
+        "ai_business": 11,
+        "market": 12,
+        "industry": 13,
+        "financial": 14,
+        "growth": 15,
+        "valuation": 16,
+        "judgment": 17,
+        "framework": 18
+      },
+      "result": {
+        "ai_business_association": {
+          "version": 1,
+          "company": "浪潮信息",
+          "full_name": "浪潮电子信息产业股份有限公司",
+          "stock_code": "000977",
+          "level": "disclosed_ai_revenue",
+          "level_label": "披露的 AI 收入",
+          "basis": "company_disclosure",
+          "basis_label": "依据公司正式披露",
+          "main_business": [
+            {
+              "text": "公司主营业务为AI服务器及算力基础设施的研发、生产和销售",
+              "citation_id": "E1",
+              "source": "2025年年度报告",
+              "period": "2025",
+              "source_class": "company_disclosure"
+            }
+          ],
+          "chain_position": [
+            {
+              "text": "位于服务器整机环节",
+              "citation_id": "E1",
+              "source": "2025年年度报告",
+              "period": "2025",
+              "source_class": "company_disclosure"
+            }
+          ],
+          "company_facts": [
+            {
+              "level": "disclosed_ai_revenue",
+              "text": "2025年度 AI服务器业务收入10亿元，AI 收入占比 20%（分母：营业收入，金额50亿元）",
+              "citation_id": "E1",
+              "source": "2025年年度报告",
+              "period": "2025",
+              "source_class": "company_disclosure"
+            },
+            {
+              "level": "verified_product_supply",
+              "text": "公司AI服务器产品已实现销售",
+              "citation_id": "E1",
+              "source": "2025年年度报告",
+              "period": "2025",
+              "source_class": "company_disclosure"
+            }
+          ],
+          "third_party_leads": [
+            {
+              "kind": "product_supply",
+              "level": "verified_product_supply",
+              "text": "研报称公司已向AI客户批量供货液冷产品",
+              "citation_id": "E3",
+              "source": "AI算力专题研报",
+              "period": "2026",
+              "source_class": "third_party",
+              "reason": "第三方线索提及产品或供货关系，未经公司正式披露确认"
+            },
+            {
+              "kind": "concept_mention",
+              "level": "concept_mention",
+              "text": "有报道称公司积极布局人工智能；属于AI概念股",
+              "citation_id": "E4",
+              "source": "行业观察",
+              "period": "2026",
+              "source_class": "third_party",
+              "reason": "第三方概念性提及，未经公司正式披露确认"
+            }
+          ],
+          "ai_revenue_disclosures": [
+            {
+              "label": "AI服务器业务",
+              "amount": "10亿元",
+              "ratio": "20%",
+              "denominator": {
+                "label": "营业收入",
+                "value": "50亿元",
+                "period": "2025"
+              },
+              "period": "2025",
+              "citation_id": "E1",
+              "source": "2025年年度报告",
+              "source_class": "company_disclosure",
+              "period_visible": true
+            }
+          ],
+          "disclosed_ai_revenue": {
+            "label": "AI服务器业务",
+            "amount": "10亿元",
+            "ratio": "20%",
+            "denominator": {
+              "label": "营业收入",
+              "value": "50亿元",
+              "period": "2025"
+            },
+            "period": "2025",
+            "citation_id": "E1",
+            "source": "2025年年度报告",
+            "source_class": "company_disclosure",
+            "period_visible": true
+          },
+          "disclosed_ai_share": {
+            "ratio": "20%",
+            "denominator": {
+              "label": "营业收入",
+              "value": "50亿元",
+              "period": "2025"
+            },
+            "numerator": {
+              "label": "AI服务器业务",
+              "value": "10亿元"
+            },
+            "period": "2025",
+            "citation_id": "E1",
+            "source": "2025年年度报告"
+          },
+          "segment_total_notes": [],
+          "gaps": [
+            "存在第三方线索，已与公司正式披露事实分列，不作为公司事实。"
+          ],
+          "citation_ids": [
+            "E1",
+            "E3",
+            "E4"
+          ]
+        },
+        "financial_analysis": {
+          "version": 1,
+          "company": "浪潮信息",
+          "full_name": "浪潮电子信息产业股份有限公司",
+          "stock_code": "000977",
+          "section_title": "## 财务与确定性计算",
+          "metrics": [
+            {
+              "key": "revenue",
+              "label": "营业收入",
+              "comparison": {
+                "status": "computed",
+                "direction": "增长",
+                "change": "25%",
+                "absolute_change": "10亿元",
+                "formula": "(2025年度 50亿元 − 2024年度 40亿元) ÷ 2024年度 40亿元 = 25%",
+                "prior": {
+                  "raw": "40亿元",
+                  "value": "40",
+                  "unit": "亿元",
+                  "currency": "CNY",
+                  "scope": "",
+                  "period": "2024年度",
+                  "citation_id": "E1",
+                  "source": "2025年年度报告"
+                },
+                "current": {
+                  "raw": "50亿元",
+                  "value": "50",
+                  "unit": "亿元",
+                  "currency": "CNY",
+                  "scope": "",
+                  "period": "2025年度",
+                  "citation_id": "E1",
+                  "source": "2025年年度报告"
+                },
+                "prior_display": "40亿元",
+                "current_display": "50亿元",
+                "citations": [
+                  "E1"
+                ]
+              }
+            },
+            {
+              "key": "net_profit",
+              "label": "归母净利润",
+              "comparison": {
+                "status": "computed",
+                "direction": "增长",
+                "change": "25%",
+                "absolute_change": "2亿元",
+                "formula": "(2025年度 10亿元 − 2024年度 8亿元) ÷ 2024年度 8亿元 = 25%",
+                "prior": {
+                  "raw": "8亿元",
+                  "value": "8",
+                  "unit": "亿元",
+                  "currency": "CNY",
+                  "scope": "",
+                  "period": "2024年度",
+                  "citation_id": "E1",
+                  "source": "2025年年度报告"
+                },
+                "current": {
+                  "raw": "10亿元",
+                  "value": "10",
+                  "unit": "亿元",
+                  "currency": "CNY",
+                  "scope": "",
+                  "period": "2025年度",
+                  "citation_id": "E1",
+                  "source": "2025年年度报告"
+                },
+                "prior_display": "8亿元",
+                "current_display": "10亿元",
+                "citations": [
+                  "E1"
+                ]
+              }
+            },
+            {
+              "key": "operating_cash_flow",
+              "label": "经营活动产生的现金流量净额",
+              "comparison": {
+                "status": "computed",
+                "direction": "下降",
+                "change": "12.5%",
+                "absolute_change": "-1亿元",
+                "formula": "(2025年度 7亿元 − 2024年度 8亿元) ÷ 2024年度 8亿元 = -12.5%",
+                "prior": {
+                  "raw": "8亿元",
+                  "value": "8",
+                  "unit": "亿元",
+                  "currency": "CNY",
+                  "scope": "",
+                  "period": "2024年度",
+                  "citation_id": "E1",
+                  "source": "2025年年度报告"
+                },
+                "current": {
+                  "raw": "7亿元",
+                  "value": "7",
+                  "unit": "亿元",
+                  "currency": "CNY",
+                  "scope": "",
+                  "period": "2025年度",
+                  "citation_id": "E1",
+                  "source": "2025年年度报告"
+                },
+                "prior_display": "8亿元",
+                "current_display": "7亿元",
+                "citations": [
+                  "E1"
+                ]
+              }
+            }
+          ],
+          "third_party_leads": [
+            {
+              "raw": "53亿元",
+              "value": "53",
+              "unit": "亿元",
+              "currency": "CNY",
+              "scope": "",
+              "period": "2025年度",
+              "citation_id": "E3",
+              "source": "AI算力专题研报",
+              "metric": "revenue"
+            }
+          ],
+          "gaps": [
+            "营业收入的合并范围未在原文标注。",
+            "归母净利润的合并范围未在原文标注。",
+            "经营活动产生的现金流量净额的合并范围未在原文标注。",
+            "第三方线索中的财务数值未用于确定性计算。"
+          ],
+          "citation_ids": [
+            "E1"
+          ]
+        },
+        "market_analysis": {
+          "version": 1,
+          "company": "浪潮信息",
+          "full_name": "浪潮电子信息产业股份有限公司",
+          "stock_code": "000977",
+          "as_of": "2026-04-12T18:00:00+08:00",
+          "section_title": "## 大盘环境",
+          "frozen": true,
+          "indices": [
+            {
+              "name": "上证指数",
+              "window": {
+                "start": "2026-04-08",
+                "end": "2026-04-10",
+                "start_label": "2026年4月8日",
+                "end_label": "2026年4月10日"
+              },
+              "observations": [
+                {
+                  "date": "2026-04-08",
+                  "date_label": "2026年4月8日",
+                  "value": "3,150.20",
+                  "raw": "3,150.20点",
+                  "unit": "点",
+                  "citation_id": "E5",
+                  "source": "A股市场行情日报"
+                },
+                {
+                  "date": "2026-04-09",
+                  "date_label": "2026年4月9日",
+                  "value": "3,180.55",
+                  "raw": "3,180.55点",
+                  "unit": "点",
+                  "citation_id": "E5",
+                  "source": "A股市场行情日报"
+                },
+                {
+                  "date": "2026-04-10",
+                  "date_label": "2026年4月10日",
+                  "value": "3,215.43",
+                  "raw": "3,215.43点",
+                  "unit": "点",
+                  "citation_id": "E5",
+                  "source": "A股市场行情日报"
+                }
+              ],
+              "change": {
+                "status": "range",
+                "from": "3,150.20点",
+                "to": "3,215.43点",
+                "absolute": "+65.23",
+                "absolute_label": "+65.23 点",
+                "percent": "2.07",
+                "percent_label": "+2.07%",
+                "direction": "up",
+                "direction_label": "上升",
+                "citations": [
+                  "E5"
+                ]
+              },
+              "sources": [
+                "A股市场行情日报"
+              ],
+              "citation_ids": [
+                "E5"
+              ]
+            },
+            {
+              "name": "深证成指",
+              "window": {
+                "start": "2026-04-08",
+                "end": "2026-04-08",
+                "start_label": "2026年4月8日",
+                "end_label": "2026年4月8日"
+              },
+              "observations": [
+                {
+                  "date": "2026-04-08",
+                  "date_label": "2026年4月8日",
+                  "value": "10,500.00",
+                  "raw": "10,500.00点",
+                  "unit": "点",
+                  "citation_id": "E5",
+                  "source": "A股市场行情日报"
+                }
+              ],
+              "change": {
+                "status": "single",
+                "reason": "只有单期行情，不能计算区间变化"
+              },
+              "sources": [
+                "A股市场行情日报"
+              ],
+              "citation_ids": [
+                "E5"
+              ]
+            }
+          ],
+          "unattributed": [
+            {
+              "name": "上证指数",
+              "value": "3,260.00",
+              "raw": "3,260.00点",
+              "citation_id": "E5",
+              "source": "A股市场行情日报",
+              "missing": [
+                "日期"
+              ]
+            }
+          ],
+          "excluded_count": 1,
+          "excluded": [
+            {
+              "reason": "行情日期晚于分析时点",
+              "citation_id": "E5"
+            }
+          ],
+          "forecast_notes": [],
+          "service_failures": [
+            {
+              "backend": "csv",
+              "reason_code": "service_unavailable",
+              "tool": "market_quote_search",
+              "reason": "检索服务不可用"
+            },
+            {
+              "backend": "remote",
+              "reason_code": "timeout",
+              "tool": "market_quote_search",
+              "reason": "检索超时"
+            }
+          ],
+          "gaps": [
+            "深证成指只有单期行情，不能计算区间变化。",
+            "部分指数行情缺少来源或日期，仅保留事实，未纳入区间变化。",
+            "已排除晚于分析时点的行情记录 1 条（未显示其取值）。"
+          ],
+          "method_note": "指数行情按证据中的明确日期冻结，只对同一指数的区间首尾做确定性比较；不生成点位预测、涨跌判断或投资建议。",
+          "citation_ids": [
+            "E5"
+          ]
+        },
+        "industry_analysis": {
+          "version": 1,
+          "company": "浪潮信息",
+          "full_name": "浪潮电子信息产业股份有限公司",
+          "stock_code": "000977",
+          "segment": "AI服务器",
+          "segment_source": "company_catalog",
+          "section_title": "## 行业景气",
+          "indicators": [
+            {
+              "key": "shipment",
+              "name": "AI服务器出货量",
+              "applicability": "指标主题“AI服务器”与公司所处细分行业“AI服务器”一致，用于观察该环节的行业景气。",
+              "publisher": "国家统计局",
+              "publisher_class": "official",
+              "caliber": {
+                "region": "中国大陆",
+                "definition": "规模以上"
+              },
+              "caliber_text": "中国大陆、规模以上",
+              "observations": [
+                {
+                  "period": "2025年第三季度",
+                  "value": "1,200万台",
+                  "unit": "万台",
+                  "currency": "",
+                  "source_class": "third_party",
+                  "citation_id": "E6",
+                  "source": "AI服务器行业统计季报",
+                  "period_key": {
+                    "year": 2025,
+                    "grain": "quarter_3",
+                    "label": "2025年第三季度"
+                  }
+                },
+                {
+                  "period": "2025年第四季度",
+                  "value": "1,500万台",
+                  "unit": "万台",
+                  "currency": "",
+                  "source_class": "third_party",
+                  "citation_id": "E6",
+                  "source": "AI服务器行业统计季报",
+                  "period_key": {
+                    "year": 2025,
+                    "grain": "quarter_4",
+                    "label": "2025年第四季度"
+                  }
+                }
+              ],
+              "comparison": {
+                "prior": {
+                  "period": "2025年第三季度",
+                  "value": "1,200万台",
+                  "unit": "万台",
+                  "currency": "",
+                  "source_class": "third_party",
+                  "citation_id": "E6",
+                  "source": "AI服务器行业统计季报"
+                },
+                "current": {
+                  "period": "2025年第四季度",
+                  "value": "1,500万台",
+                  "unit": "万台",
+                  "currency": "",
+                  "source_class": "third_party",
+                  "citation_id": "E6",
+                  "source": "AI服务器行业统计季报"
+                },
+                "citations": [
+                  "E6"
+                ],
+                "status": "direction",
+                "direction": "up",
+                "direction_label": "上升",
+                "reason": "同指标、同发布机构、同统计口径的可比观察值"
+              },
+              "citation_ids": [
+                "E6"
+              ]
+            }
+          ],
+          "third_party_leads": [
+            {
+              "name": "AI服务器产量",
+              "observations": [
+                {
+                  "key": "output",
+                  "name": "AI服务器产量",
+                  "label": "产量",
+                  "subject": "AI服务器",
+                  "period": "2025年第三季度",
+                  "period_key": {
+                    "year": 2025,
+                    "grain": "quarter_3",
+                    "label": "2025年第三季度"
+                  },
+                  "raw": "50万台",
+                  "value": "50",
+                  "unit": "万台",
+                  "currency": "",
+                  "publisher": "中信证券研究部",
+                  "publisher_class": "third_party",
+                  "caliber": {
+                    "region": "中国大陆",
+                    "definition": "规模以上"
+                  },
+                  "citation_id": "E7",
+                  "source": "AI服务器行业观察",
+                  "source_class": "third_party"
+                }
+              ],
+              "reason": "第三方线索，未经机构统计确认"
+            }
+          ],
+          "unattributed": [
+            {
+              "name": "AI服务器销量",
+              "observations": [
+                {
+                  "key": "sales",
+                  "name": "AI服务器销量",
+                  "label": "销量",
+                  "subject": "AI服务器",
+                  "period": "2025年第三季度",
+                  "period_key": {
+                    "year": 2025,
+                    "grain": "quarter_3",
+                    "label": "2025年第三季度"
+                  },
+                  "raw": "800万台",
+                  "value": "800",
+                  "unit": "万台",
+                  "currency": "",
+                  "publisher": "",
+                  "publisher_class": "",
+                  "caliber": {
+                    "region": "中国大陆",
+                    "definition": "规模以上"
+                  },
+                  "citation_id": "E7",
+                  "source": "AI服务器行业观察",
+                  "source_class": "third_party"
+                }
+              ],
+              "missing": [
+                "发布机构"
+              ]
+            }
+          ],
+          "gaps": [
+            "存在第三方行业指标线索，未经机构统计确认，不用于方向判断。",
+            "部分行业指标缺少发布机构或统计期间，仅保留事实，未纳入可核验指标与方向判断。"
+          ],
+          "composite_score": null,
+          "method_note": "不生成跨指标景气总分：不同指标口径不同，不能相加或加权；方向只来自同一指标、同一发布机构、同一统计口径的可比观察值，单期或口径不同的数据只保留事实并说明趋势缺口。",
+          "citation_ids": [
+            "E6",
+            "E7"
+          ]
+        },
+        "growth_analysis": {
+          "version": 1,
+          "company": "浪潮信息",
+          "full_name": "浪潮电子信息产业股份有限公司",
+          "stock_code": "000977",
+          "section_title": "## 经营、竞争与成长",
+          "chain": [
+            {
+              "stage": "demand",
+              "label": "需求",
+              "kind": "fact",
+              "status": "up",
+              "indicators": [
+                {
+                  "name": "AI服务器出货量",
+                  "publisher": "国家统计局",
+                  "caliber": "中国大陆、规模以上",
+                  "status": "direction",
+                  "direction": "up",
+                  "direction_label": "上升",
+                  "reason": "同指标、同发布机构、同统计口径的可比观察值",
+                  "observations": [
+                    {
+                      "period": "2025年第三季度",
+                      "value": "1,200万台",
+                      "citation_id": "E6",
+                      "source": "AI服务器行业统计季报"
+                    },
+                    {
+                      "period": "2025年第四季度",
+                      "value": "1,500万台",
+                      "citation_id": "E6",
+                      "source": "AI服务器行业统计季报"
+                    }
+                  ]
+                }
+              ],
+              "reason": "",
+              "citations": [
+                "E6"
+              ]
+            },
+            {
+              "stage": "order",
+              "label": "订单",
+              "kind": "fact",
+              "status": "missing",
+              "items": [],
+              "third_party_leads": [
+                {
+                  "text": "研报称公司已向AI客户批量供货液冷产品",
+                  "citation_id": "E3",
+                  "source": "AI算力专题研报",
+                  "source_class": "third_party"
+                },
+                {
+                  "text": "研报称公司在手订单充足",
+                  "citation_id": "E3",
+                  "source": "AI算力专题研报",
+                  "source_class": "third_party"
+                }
+              ],
+              "citations": [
+                "E3"
+              ]
+            },
+            {
+              "stage": "revenue",
+              "label": "收入",
+              "kind": "calculation",
+              "metric_key": "revenue",
+              "status": "computed",
+              "direction": "增长",
+              "comparison": {
+                "status": "computed",
+                "direction": "增长",
+                "change": "25%",
+                "absolute_change": "10亿元",
+                "formula": "(2025年度 50亿元 − 2024年度 40亿元) ÷ 2024年度 40亿元 = 25%",
+                "prior": {
+                  "raw": "40亿元",
+                  "value": "40",
+                  "unit": "亿元",
+                  "currency": "CNY",
+                  "scope": "",
+                  "period": "2024年度",
+                  "citation_id": "E1",
+                  "source": "2025年年度报告"
+                },
+                "current": {
+                  "raw": "50亿元",
+                  "value": "50",
+                  "unit": "亿元",
+                  "currency": "CNY",
+                  "scope": "",
+                  "period": "2025年度",
+                  "citation_id": "E1",
+                  "source": "2025年年度报告"
+                },
+                "prior_display": "40亿元",
+                "current_display": "50亿元",
+                "citations": [
+                  "E1"
+                ]
+              },
+              "reason": "",
+              "citations": [
+                "E1"
+              ]
+            },
+            {
+              "stage": "profit",
+              "label": "利润",
+              "kind": "calculation",
+              "metric_key": "net_profit",
+              "status": "computed",
+              "direction": "增长",
+              "comparison": {
+                "status": "computed",
+                "direction": "增长",
+                "change": "25%",
+                "absolute_change": "2亿元",
+                "formula": "(2025年度 10亿元 − 2024年度 8亿元) ÷ 2024年度 8亿元 = 25%",
+                "prior": {
+                  "raw": "8亿元",
+                  "value": "8",
+                  "unit": "亿元",
+                  "currency": "CNY",
+                  "scope": "",
+                  "period": "2024年度",
+                  "citation_id": "E1",
+                  "source": "2025年年度报告"
+                },
+                "current": {
+                  "raw": "10亿元",
+                  "value": "10",
+                  "unit": "亿元",
+                  "currency": "CNY",
+                  "scope": "",
+                  "period": "2025年度",
+                  "citation_id": "E1",
+                  "source": "2025年年度报告"
+                },
+                "prior_display": "8亿元",
+                "current_display": "10亿元",
+                "citations": [
+                  "E1"
+                ]
+              },
+              "reason": "",
+              "citations": [
+                "E1"
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "demand",
+              "to": "order",
+              "kind": "inference",
+              "status": "breakpoint",
+              "statement": "",
+              "reason": "行业需求上升但缺少公司订单证据，无法确认需求传导至订单；待验证：新签订单、在手订单、中标或供货合同。"
+            },
+            {
+              "from": "order",
+              "to": "revenue",
+              "kind": "inference",
+              "status": "breakpoint",
+              "statement": "",
+              "reason": "收入同期增长但缺少公司订单证据支撑，收入增长的来源待验证。"
+            },
+            {
+              "from": "revenue",
+              "to": "profit",
+              "kind": "inference",
+              "status": "linked",
+              "statement": "收入与利润同期均为增长，方向一致；不能仅据此确认利润变化来自收入变化。",
+              "reason": ""
+            }
+          ],
+          "breakpoints": [
+            {
+              "from": "demand",
+              "to": "order",
+              "kind": "breakpoint",
+              "reason": "行业需求上升但缺少公司订单证据，无法确认需求传导至订单；待验证：新签订单、在手订单、中标或供货合同。"
+            },
+            {
+              "from": "order",
+              "to": "revenue",
+              "kind": "breakpoint",
+              "reason": "收入同期增长但缺少公司订单证据支撑，收入增长的来源待验证。"
+            }
+          ],
+          "competitive_risks": [
+            {
+              "text": "公司面临市场竞争加剧和价格战风险",
+              "citation_id": "E2",
+              "source": "2026年临时公告",
+              "source_class": "company_disclosure"
+            }
+          ],
+          "counter_evidence": [
+            {
+              "text": "公司部分订单交付延迟",
+              "citation_id": "E2",
+              "source": "2026年临时公告",
+              "source_class": "company_disclosure"
+            },
+            {
+              "text": "毛利率存在下降压力",
+              "citation_id": "E2",
+              "source": "2026年临时公告",
+              "source_class": "company_disclosure"
+            }
+          ],
+          "third_party_order_leads": [
+            {
+              "text": "研报称公司已向AI客户批量供货液冷产品",
+              "citation_id": "E3",
+              "source": "AI算力专题研报",
+              "source_class": "third_party"
+            },
+            {
+              "text": "研报称公司在手订单充足",
+              "citation_id": "E3",
+              "source": "AI算力专题研报",
+              "source_class": "third_party"
+            }
+          ],
+          "gaps": [
+            "订单证据仅有第三方线索，未经公司正式披露确认。"
+          ],
+          "method_note": "本节只使用分析时点前已公开的证据：需求来自机构统计的行业景气指标，订单来自公司正式披露，收入与利润来自确定性财务计算；联系（推断）只说明已核验事实之间的方向关系，不构成因果证明，也不生成跨维度评分、未经校准的概率、目标价或交易建议。",
+          "citation_ids": [
+            "E1",
+            "E2",
+            "E3",
+            "E6"
+          ]
+        },
+        "valuation_analysis": {
+          "version": 1,
+          "company": "浪潮信息",
+          "full_name": "浪潮电子信息产业股份有限公司",
+          "stock_code": "000977",
+          "as_of": "2026-04-12T18:00:00+08:00",
+          "section_title": "## 估值依据",
+          "method": {
+            "name": "市盈率区间示例法",
+            "version": "example-pe-range-v1",
+            "label": "示例方法，非正式研究结论",
+            "status": "example_defined",
+            "formal_use": false,
+            "multiples": {
+              "lower": "15",
+              "upper": "25",
+              "unit": "倍"
+            },
+            "formula": "股权价值下界 = 归母净利润 × 15 倍；股权价值上界 = 归母净利润 × 25 倍",
+            "assumptions": [
+              "归母净利润取最近一期公司正式披露原值，保留所属期、单位、引用与来源",
+              "市盈率倍数区间 15 倍至 25 倍为固定示例参数，非市场校准值，不来自公司披露或第三方预测",
+              "不调整增长率、股本、分红、少数股东权益，也不交叉使用其他估值方法"
+            ],
+            "applicability": [
+              "归母净利润为正、所属期明确且为人民币口径",
+              "分析时点前存在带明确日期、来源与引用的总市值行情",
+              "晚于分析时点的行情不进入冻结输入；缺少必需输入或输入冲突时不给出区间"
+            ],
+            "limitations": [
+              "示例倍数区间为非市场校准参数，不代表市场共识或历史分位",
+              "只覆盖人民币口径、合并口径与正归母净利润，不覆盖亏损公司与外币报表",
+              "总市值口径取决于引用证据原文，未解析收盘价乘总股本",
+              "示例区间不自动用于正式研究，不构成目标价、估值结论或交易建议"
+            ],
+            "reason": ""
+          },
+          "inputs": {
+            "market": {
+              "status": "frozen",
+              "date": "2026-04-10",
+              "date_label": "2026年4月10日",
+              "raw": "500亿元",
+              "value": "500",
+              "unit": "亿元",
+              "base": "50000000000",
+              "citation_id": "E5",
+              "source": "A股市场行情日报",
+              "source_class": "third_party",
+              "reason": ""
+            },
+            "financial": {
+              "status": "frozen",
+              "metric": "net_profit",
+              "label": "归母净利润",
+              "period": "2025年度",
+              "raw": "10亿元",
+              "unit": "亿元",
+              "currency": "CNY",
+              "scope": "",
+              "citation_id": "E1",
+              "source": "2025年年度报告",
+              "reason": "",
+              "value": "10",
+              "base": "1000000000"
+            }
+          },
+          "current_pe": {
+            "status": "computed",
+            "value": "50",
+            "unit": "倍",
+            "formula_text": "总市值 500亿元 ÷ 归母净利润 10亿元"
+          },
+          "range": {
+            "status": "computed",
+            "reason_code": "",
+            "reason": "",
+            "lower": {
+              "role": "lower",
+              "multiple": "15",
+              "display": "150亿元",
+              "unit": "亿元",
+              "value": "150",
+              "base": "15000000000",
+              "operand": {
+                "period": "2025年度",
+                "raw": "10亿元"
+              }
+            },
+            "upper": {
+              "role": "upper",
+              "multiple": "25",
+              "display": "250亿元",
+              "unit": "亿元",
+              "value": "250",
+              "base": "25000000000",
+              "operand": {
+                "period": "2025年度",
+                "raw": "10亿元"
+              }
+            }
+          },
+          "excluded_count": 0,
+          "unattributed_count": 0,
+          "gaps": [],
+          "method_note": "示例方法与区间仅用于演示，不自动用于正式研究结论，不构成目标价、估值结论、高估或低估判断或交易建议。",
+          "citation_ids": [
+            "E1",
+            "E5"
+          ]
+        },
+        "judgment_analysis": {
+          "version": 1,
+          "company": "浪潮信息",
+          "full_name": "浪潮电子信息产业股份有限公司",
+          "stock_code": "000977",
+          "as_of": "2026-04-12T18:00:00+08:00",
+          "section_title": "## 投资研究结论与多空情景",
+          "horizons": {
+            "long_term": {
+              "horizon": "long_term",
+              "label": "中长期基本面",
+              "signals": {
+                "demand": "up",
+                "revenue": "增长",
+                "profit": "增长",
+                "ai_association": "disclosed_ai_revenue"
+              },
+              "basis": [
+                {
+                  "kind": "fact",
+                  "text": "行业景气指标方向上升",
+                  "citation_ids": [
+                    "E6"
+                  ]
+                },
+                {
+                  "kind": "calculation",
+                  "text": "营业收入同期方向增长",
+                  "citation_ids": [
+                    "E1"
+                  ]
+                },
+                {
+                  "kind": "calculation",
+                  "text": "归母净利润同期方向增长",
+                  "citation_ids": [
+                    "E1"
+                  ]
+                },
+                {
+                  "kind": "fact",
+                  "text": "AI 业务关联为披露的 AI 收入（公司正式披露）",
+                  "citation_ids": [
+                    "E1"
+                  ]
+                }
+              ],
+              "facts": [
+                {
+                  "kind": "fact",
+                  "text": "行业景气指标方向上升",
+                  "citation_ids": [
+                    "E6"
+                  ]
+                },
+                {
+                  "kind": "calculation",
+                  "text": "营业收入同期方向增长",
+                  "citation_ids": [
+                    "E1"
+                  ]
+                },
+                {
+                  "kind": "calculation",
+                  "text": "归母净利润同期方向增长",
+                  "citation_ids": [
+                    "E1"
+                  ]
+                },
+                {
+                  "kind": "fact",
+                  "text": "AI 业务关联为披露的 AI 收入（公司正式披露）",
+                  "citation_ids": [
+                    "E1"
+                  ]
+                }
+              ],
+              "counter_evidence": [
+                {
+                  "kind": "fact",
+                  "text": "公司正式披露的反证：公司部分订单交付延迟",
+                  "citation_ids": [
+                    "E2"
+                  ],
+                  "source": "2026年临时公告",
+                  "source_class": "company_disclosure"
+                },
+                {
+                  "kind": "fact",
+                  "text": "公司正式披露的反证：毛利率存在下降压力",
+                  "citation_ids": [
+                    "E2"
+                  ],
+                  "source": "2026年临时公告",
+                  "source_class": "company_disclosure"
+                },
+                {
+                  "kind": "fact",
+                  "text": "公司正式披露的竞争证据：公司面临市场竞争加剧和价格战风险",
+                  "citation_ids": [
+                    "E2"
+                  ],
+                  "source": "2026年临时公告",
+                  "source_class": "company_disclosure"
+                },
+                {
+                  "kind": "inference",
+                  "text": "断点：行业需求上升但缺少公司订单证据，无法确认需求传导至订单；待验证：新签订单、在手订单、中标或供货合同。",
+                  "citation_ids": []
+                },
+                {
+                  "kind": "inference",
+                  "text": "断点：收入同期增长但缺少公司订单证据支撑，收入增长的来源待验证。",
+                  "citation_ids": []
+                }
+              ],
+              "triggers": [
+                "后续正式披露的营业收入与归母净利润同时维持增长，且行业景气指标在下一可比期间延续上升。"
+              ],
+              "invalidations": [
+                "后续正式披露的营业收入或归母净利润转为下降并延续，或行业景气指标在下一可比期间转为下降。"
+              ],
+              "conflict": {},
+              "gaps": [],
+              "status": "judged",
+              "direction": "bullish",
+              "direction_label": "偏多",
+              "confidence": "medium",
+              "confidence_label": "中",
+              "confidence_basis": "已核验覆盖行业需求方向、营业收入同期方向、归母净利润同期方向；AI 业务关联有公司正式披露；存在反证、竞争证据或传导断点；需求到收入或利润的传导存在断点；证据覆盖基本完整，但存在反向信号、传导断点或覆盖不足，研究信心为中。",
+              "reason": ""
+            },
+            "short_term": {
+              "horizon": "short_term",
+              "label": "短期事件",
+              "events": {
+                "positive": [
+                  {
+                    "kind": "positive",
+                    "subject": "capital",
+                    "text": "公司回购股份方案已实施完毕",
+                    "citation_id": "E2",
+                    "source": "2026年临时公告",
+                    "source_class": "company"
+                  }
+                ],
+                "negative": [
+                  {
+                    "kind": "negative",
+                    "subject": "order",
+                    "text": "公司部分订单交付延迟",
+                    "citation_id": "E2",
+                    "source": "2026年临时公告",
+                    "source_class": "company"
+                  },
+                  {
+                    "kind": "negative",
+                    "subject": "margin",
+                    "text": "公司面临市场竞争加剧和价格战风险",
+                    "citation_id": "E2",
+                    "source": "2026年临时公告",
+                    "source_class": "company"
+                  },
+                  {
+                    "kind": "negative",
+                    "subject": "margin",
+                    "text": "毛利率存在下降压力",
+                    "citation_id": "E2",
+                    "source": "2026年临时公告",
+                    "source_class": "company"
+                  }
+                ],
+                "third_party": [
+                  {
+                    "kind": "positive",
+                    "subject": "order",
+                    "text": "研报称公司已向AI客户批量供货液冷产品",
+                    "citation_id": "E3",
+                    "source": "AI算力专题研报",
+                    "source_class": "third_party"
+                  },
+                  {
+                    "kind": "positive",
+                    "subject": "order",
+                    "text": "研报称公司在手订单充足",
+                    "citation_id": "E3",
+                    "source": "AI算力专题研报",
+                    "source_class": "third_party"
+                  }
+                ]
+              },
+              "scenarios": {
+                "bullish": {
+                  "basis": "公司回购股份方案已实施完毕 [E2]（来源：2026年临时公告）",
+                  "triggers": "出现新的公司正式披露订单、中标、回购或业绩预增等正面事件，且行业景气或大盘环境未转弱。",
+                  "counter_evidence": "公司部分订单交付延迟 [E2]（来源：2026年临时公告）；公司面临市场竞争加剧和价格战风险 [E2]（来源：2026年临时公告）；毛利率存在下降压力 [E2]（来源：2026年临时公告）",
+                  "invalidations": "正面事件被撤回，或出现公司正式披露的订单取消、减值、处罚等负面事件。"
+                },
+                "bearish": {
+                  "basis": "公司部分订单交付延迟 [E2]（来源：2026年临时公告）；公司面临市场竞争加剧和价格战风险 [E2]（来源：2026年临时公告）；毛利率存在下降压力 [E2]（来源：2026年临时公告）",
+                  "triggers": "出现新的公司正式披露订单取消、减值、处罚或业绩预亏等负面事件，且行业景气或大盘环境未转强。",
+                  "counter_evidence": "公司回购股份方案已实施完毕 [E2]（来源：2026年临时公告）",
+                  "invalidations": "负面事件被澄清或撤回，或出现公司正式披露的订单、中标、业绩预增等正面事件。"
+                }
+              },
+              "market_background": {
+                "status": "frozen",
+                "text": "上证指数在分析时点前有已发生的区间变化，方向为上升（见“大盘环境”小节）。",
+                "citation_ids": [
+                  "E5"
+                ]
+              },
+              "basis": [
+                {
+                  "kind": "fact",
+                  "text": "公司回购股份方案已实施完毕 [E2]（来源：2026年临时公告）；公司部分订单交付延迟 [E2]（来源：2026年临时公告）；公司面临市场竞争加剧和价格战风险 [E2]（来源：2026年临时公告）；毛利率存在下降压力 [E2]（来源：2026年临时公告）"
+                }
+              ],
+              "facts": [
+                {
+                  "kind": "fact",
+                  "text": "公司回购股份方案已实施完毕 [E2]（来源：2026年临时公告）"
+                },
+                {
+                  "kind": "fact",
+                  "text": "公司部分订单交付延迟 [E2]（来源：2026年临时公告）；公司面临市场竞争加剧和价格战风险 [E2]（来源：2026年临时公告）；毛利率存在下降压力 [E2]（来源：2026年临时公告）"
+                }
+              ],
+              "counter_evidence": [],
+              "triggers": [],
+              "invalidations": [],
+              "conflict": {},
+              "gaps": [],
+              "signals": {},
+              "status": "judged",
+              "direction": "neutral",
+              "direction_label": "中性",
+              "confidence": "low",
+              "confidence_label": "低",
+              "confidence_basis": "正面与负面事件同时存在，方向相互抵消，研究信心为低。",
+              "reason": ""
+            }
+          },
+          "cycle_relation": {
+            "status": "coexist",
+            "text": "两个周期的方向不一致：中长期基本面方向为偏多，短期事件方向为中性；两个周期分属不同维度，不互相抵消，也不合并为单一评分。"
+          },
+          "gaps": [],
+          "method_note": "本节只综合前文已核验的确定性分析：判断以已披露的行业景气与财务方向在下一可比期间延续为关键假设；方向与研究信心为定性描述，不表示经历史校准的概率；不生成跨维度总分、目标价、交易建议或独立大盘预测。",
+          "citation_ids": [
+            "E1",
+            "E2",
+            "E5",
+            "E6"
+          ]
+        },
+        "framework_analysis": {
+          "version": 1,
+          "company": "浪潮信息",
+          "full_name": "浪潮电子信息产业股份有限公司",
+          "stock_code": "000977",
+          "as_of": "2026-04-12T18:00:00+08:00",
+          "section_title": "## 投资框架与规则适用",
+          "template_mode": "framework",
+          "framework": {
+            "id": "ai-chain-growth",
+            "version": "v1",
+            "name": "AI 算力产业链成长框架",
+            "scope": "仅适用于 A 股 AI 算力产业链单股研究，用于核对研究结论与框架规则的适配程度。",
+            "snapshot_version": 1,
+            "frozen": true
+          },
+          "dimensions": [
+            {
+              "key": "industry_theme",
+              "label": "行业主题",
+              "status": "met",
+              "status_label": "满足",
+              "rules": [
+                {
+                  "id": "theme-included",
+                  "kind": "theme",
+                  "metric": "公司所处产业链环节",
+                  "text": "公司所处产业链环节属于 AI 算力产业链",
+                  "status": "met",
+                  "status_label": "满足",
+                  "basis": [
+                    {
+                      "kind": "fact",
+                      "text": "公司所处产业链环节：AI服务器（来源：公司目录）",
+                      "citation_ids": [],
+                      "source": ""
+                    }
+                  ],
+                  "unmet_condition": "无（已满足）。",
+                  "impact": "该规则已满足：前文结论在该维度上符合框架条件，不改变判断方向。",
+                  "gap": ""
+                }
+              ],
+              "records": [],
+              "gaps": []
+            },
+            {
+              "key": "style_factor",
+              "label": "投资风格/因子",
+              "status": "met",
+              "status_label": "满足",
+              "rules": [
+                {
+                  "id": "growth-pair",
+                  "kind": "financial_growth",
+                  "metric": "营业收入与归母净利润同期方向",
+                  "text": "营业收入与归母净利润同期方向均为增长",
+                  "status": "met",
+                  "status_label": "满足",
+                  "basis": [
+                    {
+                      "kind": "calculation",
+                      "text": "营业收入同期方向增长（见“财务与确定性计算”小节）",
+                      "citation_ids": [
+                        "E1"
+                      ],
+                      "source": ""
+                    },
+                    {
+                      "kind": "calculation",
+                      "text": "归母净利润同期方向增长（见“财务与确定性计算”小节）",
+                      "citation_ids": [
+                        "E1"
+                      ],
+                      "source": ""
+                    }
+                  ],
+                  "unmet_condition": "无（已满足）。",
+                  "impact": "该规则已满足：前文结论在该维度上符合框架条件，不改变判断方向。",
+                  "gap": ""
+                }
+              ],
+              "records": [],
+              "gaps": []
+            },
+            {
+              "key": "company_attribute",
+              "label": "公司属性",
+              "status": "met",
+              "status_label": "满足",
+              "rules": [
+                {
+                  "id": "private-ownership",
+                  "kind": "attribute",
+                  "metric": "公司所有权属性",
+                  "text": "公司属性为民营企业",
+                  "status": "met",
+                  "status_label": "满足",
+                  "basis": [
+                    {
+                      "kind": "fact",
+                      "text": "公司正式披露：公司属性为民营企业",
+                      "citation_ids": [
+                        "E8"
+                      ],
+                      "source": "2026年公司治理说明",
+                      "attribute": "民营企业"
+                    }
+                  ],
+                  "unmet_condition": "无（已满足）。",
+                  "impact": "该规则已满足：前文结论在该维度上符合框架条件，不改变判断方向。",
+                  "gap": ""
+                }
+              ],
+              "records": [],
+              "gaps": []
+            },
+            {
+              "key": "industry_prosperity",
+              "label": "行业景气度",
+              "status": "met",
+              "status_label": "满足",
+              "rules": [
+                {
+                  "id": "prosperity-up",
+                  "kind": "prosperity",
+                  "metric": "所属细分行业同口径两期方向",
+                  "text": "所属细分行业景气指标在可比期间方向为上升",
+                  "status": "met",
+                  "status_label": "满足",
+                  "basis": [
+                    {
+                      "kind": "fact",
+                      "text": "AI服务器出货量方向上升（发布机构：国家统计局；统计口径：中国大陆、规模以上）",
+                      "citation_ids": [
+                        "E6"
+                      ],
+                      "source": ""
+                    }
+                  ],
+                  "unmet_condition": "无（已满足）。",
+                  "impact": "该规则已满足：前文结论在该维度上符合框架条件，不改变判断方向。",
+                  "gap": ""
+                }
+              ],
+              "records": [],
+              "gaps": []
+            }
+          ],
+          "rule_count": 4,
+          "met_rule_count": 4,
+          "unmet_rule_count": 0,
+          "unknown_rule_count": 0,
+          "composite_score": null,
+          "gaps": [],
+          "method_note": "四个研究维度分别记录、互不折算；框架规则只说明前文结论在该框架下的适用范围与待验证条件，不改变确定性判断的方向，也不生成跨维度总分或策略评分，不构成目标价、收益概率或交易建议。"
+        }
+      },
+      "diagnostics": {
+        "ai_business_association": {
+          "level": "disclosed_ai_revenue",
+          "level_label": "披露的 AI 收入",
+          "basis": "company_disclosure",
+          "basis_label": "依据公司正式披露",
+          "disclosed_ai_revenue": {
+            "label": "AI服务器业务",
+            "amount": "10亿元",
+            "ratio": "20%",
+            "denominator": {
+              "label": "营业收入",
+              "value": "50亿元",
+              "period": "2025"
+            },
+            "period": "2025",
+            "citation_id": "E1",
+            "source": "2025年年度报告",
+            "source_class": "company_disclosure",
+            "period_visible": true
+          },
+          "disclosed_ai_share": {
+            "ratio": "20%",
+            "denominator": {
+              "label": "营业收入",
+              "value": "50亿元",
+              "period": "2025"
+            },
+            "numerator": {
+              "label": "AI服务器业务",
+              "value": "10亿元"
+            },
+            "period": "2025",
+            "citation_id": "E1",
+            "source": "2025年年度报告"
+          },
+          "company_fact_count": 2,
+          "third_party_lead_count": 2,
+          "gaps": [
+            "存在第三方线索，已与公司正式披露事实分列，不作为公司事实。"
+          ],
+          "model_claims_removed": 11
+        },
+        "financial_analysis": {
+          "version": 1,
+          "metrics": {
+            "revenue": {
+              "status": "computed",
+              "change": "25%",
+              "reason": null
+            },
+            "net_profit": {
+              "status": "computed",
+              "change": "25%",
+              "reason": null
+            },
+            "operating_cash_flow": {
+              "status": "computed",
+              "change": "12.5%",
+              "reason": null
+            }
+          },
+          "third_party_lead_count": 1,
+          "gaps": [
+            "营业收入的合并范围未在原文标注。",
+            "归母净利润的合并范围未在原文标注。",
+            "经营活动产生的现金流量净额的合并范围未在原文标注。",
+            "第三方线索中的财务数值未用于确定性计算。"
+          ],
+          "model_claims_removed": 14
+        },
+        "market_analysis": {
+          "version": 1,
+          "as_of": "2026-04-12T18:00:00+08:00",
+          "frozen": true,
+          "index_count": 2,
+          "indices": {
+            "上证指数": {
+              "observation_count": 3,
+              "change_status": "range",
+              "direction": "up"
+            },
+            "深证成指": {
+              "observation_count": 1,
+              "change_status": "single",
+              "direction": null
+            }
+          },
+          "excluded_observation_count": 1,
+          "service_failure_count": 2,
+          "service_failures": [
+            {
+              "backend": "csv",
+              "reason_code": "service_unavailable",
+              "tool": "market_quote_search",
+              "reason": "检索服务不可用"
+            },
+            {
+              "backend": "remote",
+              "reason_code": "timeout",
+              "tool": "market_quote_search",
+              "reason": "检索超时"
+            }
+          ],
+          "unattributed_count": 1,
+          "gaps": [
+            "深证成指只有单期行情，不能计算区间变化。",
+            "部分指数行情缺少来源或日期，仅保留事实，未纳入区间变化。",
+            "已排除晚于分析时点的行情记录 1 条（未显示其取值）。"
+          ],
+          "model_claims_removed": 12
+        },
+        "industry_analysis": {
+          "version": 1,
+          "segment": "AI服务器",
+          "indicator_count": 1,
+          "directions": {
+            "AI服务器出货量": {
+              "status": "direction",
+              "direction": "up"
+            }
+          },
+          "third_party_lead_count": 1,
+          "unattributed_count": 1,
+          "composite_score": null,
+          "gaps": [
+            "存在第三方行业指标线索，未经机构统计确认，不用于方向判断。",
+            "部分行业指标缺少发布机构或统计期间，仅保留事实，未纳入可核验指标与方向判断。"
+          ],
+          "model_claims_removed": 13
+        },
+        "growth_analysis": {
+          "version": 1,
+          "chain": {
+            "demand": {
+              "status": "up",
+              "direction": null
+            },
+            "order": {
+              "status": "missing",
+              "direction": null
+            },
+            "revenue": {
+              "status": "computed",
+              "direction": "增长"
+            },
+            "profit": {
+              "status": "computed",
+              "direction": "增长"
+            }
+          },
+          "link_statuses": [
+            {
+              "from": "demand",
+              "to": "order",
+              "status": "breakpoint"
+            },
+            {
+              "from": "order",
+              "to": "revenue",
+              "status": "breakpoint"
+            },
+            {
+              "from": "revenue",
+              "to": "profit",
+              "status": "linked"
+            }
+          ],
+          "breakpoint_count": 2,
+          "competitive_risk_count": 1,
+          "counter_evidence_count": 2,
+          "third_party_order_lead_count": 2,
+          "gaps": [
+            "订单证据仅有第三方线索，未经公司正式披露确认。"
+          ],
+          "model_claims_removed": 15
+        },
+        "valuation_analysis": {
+          "version": 1,
+          "method": {
+            "name": "市盈率区间示例法",
+            "status": "example_defined",
+            "formal_use": false
+          },
+          "market_input_status": "frozen",
+          "financial_input_status": "frozen",
+          "current_pe": "50",
+          "range_status": "computed",
+          "range_reason_code": "",
+          "lower": "150亿元",
+          "upper": "250亿元",
+          "excluded_count": 0,
+          "gaps": [],
+          "model_claims_removed": 16
+        },
+        "judgment_analysis": {
+          "version": 1,
+          "long_term": {
+            "status": "judged",
+            "direction": "bullish",
+            "confidence": "medium",
+            "conflict": "",
+            "fact_count": 4,
+            "counter_evidence_count": 5,
+            "gap_count": 0
+          },
+          "short_term": {
+            "status": "judged",
+            "direction": "neutral",
+            "confidence": "low",
+            "conflict": "",
+            "positive_event_count": 1,
+            "negative_event_count": 3,
+            "third_party_event_count": 2,
+            "gap_count": 0
+          },
+          "cycle_relation": "coexist",
+          "gaps": [],
+          "model_claims_removed": 17
+        },
+        "framework_analysis": {
+          "version": 1,
+          "template_mode": "framework",
+          "framework_id": "ai-chain-growth",
+          "framework_version": "v1",
+          "frozen": true,
+          "dimension_count": 4,
+          "dimensions": {
+            "industry_theme": {
+              "status": "met",
+              "rule_count": 1,
+              "record_count": 0,
+              "gap_count": 0
+            },
+            "style_factor": {
+              "status": "met",
+              "rule_count": 1,
+              "record_count": 0,
+              "gap_count": 0
+            },
+            "company_attribute": {
+              "status": "met",
+              "rule_count": 1,
+              "record_count": 0,
+              "gap_count": 0
+            },
+            "industry_prosperity": {
+              "status": "met",
+              "rule_count": 1,
+              "record_count": 0,
+              "gap_count": 0
+            }
+          },
+          "rule_count": 4,
+          "met_rule_count": 4,
+          "unmet_rule_count": 0,
+          "unknown_rule_count": 0,
+          "composite_score": null,
+          "gaps": [],
+          "model_claims_removed": 18
+        }
+      }
+    }
+  }
+}
