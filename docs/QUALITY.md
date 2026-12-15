@@ -497,3 +497,27 @@ env TEST_DATABASE_URL='' DATABASE_URL='' LLM_API_KEY='' EMBEDDING_API_KEY='' EMB
 结果 `170 passed in 124.95s (0:02:04)`（退出 0，0 failed/0 skipped）。分文件收集（`--collect-only` 2026-12-15，实现后）：`test_research_graph_state.py` 67（基线 53 + 新增 14）、`test_ai_business.py` 23（不变）、`test_research_query_reuse.py` 6、`test_source_metadata.py` 4、`test_qa_capabilities.py` 3、`test_research_resume.py` 14、`test_research_resume_integration.py` 21、`test_research_runtime.py` 26、`test_research_invalidation.py` 6，合计 170（基线 156 + 新增 14，与运行一致）。`git diff --check` 通过；`bash -n docs/project-tracking/init.sh` 通过；未新增/删除测试模块。既有 `tests/test_ai_business.py` 未出现在本卡改动文件中（断言与 fixture 未改）。
 
 未验证范围与批次收尾：按单卡约定，本卡未运行全量 `init.sh check`/`init.sh test` 与隔离 Vite 投资研究浏览器子集（由 lead 在批次收尾统一执行：以规划固定点 `102cdac` 的双轴 code-review、全量 `init.sh check`/`init.sh test`、隔离 Vite 投资研究浏览器子集；不推送、不改写历史）；未运行定向 9 文件之外的其余测试；`web/` 无改动因此未跑前端 lint/build；未连接真实模型、数据库或外部数据源，真实旧数据文件未重放，旧检查点由编码后删字段的合成 payload 模拟；离线假模型/合成语料验证不代表真实集成验收。未修既有缺陷，D-062～D-074 未重开，其他候选未混入。
+
+## DTO 可选字段自声明批次收尾：审查与全量验证（2026-12-16）
+
+DTO 可选字段自声明单卡（卡 01，代码 `42d12af`）实现完成后，对规划固定点 `102cdac`、实现 HEAD `47555af` 做了 Standards 与 Spec 双轴审查（`reviewer-dto-optional-fields`，只读，未改代码）；审查后在 `47555af`（代码为 `42d12af`，工作树干净、无并发重负载）由 lead 执行全量验证。规划提交 `102cdac` 发布规格与任务卡，`42d12af` 为实现、`47555af` 记录实现完成并进入审查、`230e05f` 记录审查完成；本收尾基线为 `230e05f`。本次收尾仅追加文档记录，未改代码、测试、fixture、spec、GLOSSARY、`D-062`～`D-074` 与 plan.json/plan.html，也未重新运行全量测试；以下验证计数沿用 lead 的实际执行结果。
+
+- 审查结论（`reviewer-dto-optional-fields`，固定点 `102cdac`，实现 HEAD `47555af`，只读）：Standards 轴 **0 硬违规**、3 条判断项 + 1 条边界观察；Spec 轴 **0 硬违规**，协议/旧分支、fail-closed、保真、测试 seam、计数全部通过，4 条低风险文档/过程观察；两轴通过。审查未触发代码修改，本批没有审查修复提交。
+- Standards 判断项（3 条 + 1 条边界观察，均未修、不阻塞）：
+  1. 合成 dataclass/BaseModel 的 `pop`/解码/再编码测试形状重复。
+  2. `evidence_card_nodes`/`evidence_cards` 两个遍历 helper 并存；用途不同，可接受。
+  3. `test_codec_has_no_evidence_card_specific_branch` 名称只体现“codec 无 EvidenceCard 特定分支”，未体现该测试同时断言 allowlist 身份与数量。
+  4. 边界观察：若 `checkpoint_optional_fields` 可调用但签名错误（如漏 `@classmethod`），`declaration()` 抛 `TypeError` 而非 `ValueError`；仍 fail-closed，但错误类型不统一，spec 未枚举该形态。
+- Spec 观察（4 条低风险文档/过程观察，均未修、不阻塞）：
+  1. D-075 缺“未验证范围”（spec 要求记录）；属文档缺口、无行为影响，本次收尾已在 D-075 末尾补记。
+  2. 工单 Comments 的红/绿记录未给完整命令/env（绿命令与 env 在 `QUALITY.md`）；本次收尾在工单 Comments 补全引用。
+  3. D-075、`GLOSSARY.md`、`docs/research-state.md`、`docs/ARCHITECTURE.md` 在规划固定点 `102cdac` 已定稿，未随实现提交 `42d12af` 改动，故不在固定点 diff 内；内容已核对一致，属过程记录观察。
+  4. 声明默认值的计数校验分支无专门回归；实现与探针已覆盖，spec 只要求类型不符用例。
+- 已核对（审查确认）：`EvidenceCard.checkpoint_optional_fields() == {"source_type": ""}`；DTO 不 import codec；`aika/research_results.py` 无 `source_type` 字面、不点名 `EvidenceCard`、allowlist 仍为 26 个且含 `EvidenceCard`；旧检查点与旧图 4 条嵌套路径缺失解码为 `""`、其余 32 个默认字段缺失仍拒、`QuestionPlan.topics` 缺失仍拒、多余字段仍拒；合成 DTO 仅经临时 `monkeypatch` 覆盖 `result_types()` 并自动还原；测试 9 文件收集 170（67/23/6/4/3/14/21/26/6）；`tests/test_ai_business.py`、`tests/conftest.py`、`docs/project-tracking/init.sh` 未改，无新测试文件。
+- 全量验证（`47555af`，代码 `42d12af`，工作树干净、无并发重负载）：
+  - `./docs/project-tracking/init.sh check`：退出 0，`1428 passed, 29 skipped`，2 条既有 websockets 弃用告警，1162.21s；`web/` 无改动，跳过前端 lint/build。
+  - `./docs/project-tracking/init.sh test`：退出 0，`1858 passed, 58 skipped`，2 条既有 websockets 弃用告警，1193.78s。
+  - 隔离 Vite 5179 + Chrome：`AIKA_WEB_TEST_URL=http://127.0.0.1:5179 .venv/bin/python -m pytest -q tests/test_research_browser.py -k 'investment_'` → `9 passed, 18 deselected`（19.88s）；跑完已停止该 5179 实例。
+  - `git diff --check` 通过；未推送；未连接真实模型、数据库或外部数据源。
+- 未修项与归属：上述 Standards 判断项与 Spec 观察均未修、仅记录（D-075 未验证范围由本次收尾补记）；只声明 `EvidenceCard.source_type` 一个字段，未迁移其他 DTO；时间一致性容忍度、缺陷①（同年不同季度、`numeric_evidence` 季度粒度）、`DisclosureAmount`、非递归括注正则、`strip_*_claims` 循环重复等既有债未动；后续是否处理另行决定。
+- 未验证范围：以上为离线假模型/合成语料、API 拦截浏览器用例与本机进程验证，不代表真实模型质量或真实前端验收；真实模型、真实数据库、真实外部数据源未验证；真实旧检查点文件未重放，旧检查点由编码后删字段的合成 payload 模拟；真实浏览器端到端未验证（浏览器投资子集为 API 拦截用例）；`check` 的 29 skipped 与 `test` 的 58 skipped 均为既有 opt-in/条件跳过项，本批未新增或解除跳过。卡 01 原记录的未验证范围不变。
