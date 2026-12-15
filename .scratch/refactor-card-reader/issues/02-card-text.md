@@ -31,3 +31,5 @@ env TEST_DATABASE_URL='' DATABASE_URL='' LLM_API_KEY='' EMBEDDING_API_KEY='' EMB
 结果 351 passed；`git diff --check` 通过。受影响的测试调整：无既有测试改动；仅 `tests/test_evidence_card.py` 新增 4 条行为用例并增加对应公开名 import。
 
 未验证范围与边界：按批次约定本步未运行全量 `init.sh test`（批次结束统一执行）；`web/` 无改动，未跑前端 lint/build 与浏览器投资子集；未连接真实数据源、真实模型或验证真实浏览器；未顺手修已知期间可比性、同句科目绑定、`strip_*_claims` 循环重复、heading 重复与 `market_analysis` 行情日期私有引用等范围外事项；文本原语与保真测试为离线合成语料验证，不等于真实公告语气覆盖。
+
+2026-12-15 批次收尾审查（固定点 9e9d85e）：本工单三项验收复核通过，未发现需修复的代码缺陷。文本原语与旧私有实现在 314 段随机/边界文本上输出一致；`ai_business` 已无跨模块私有引用，分析模块间剩余 10 处私有引用均为未纳入的期间/单位/行情日期/指标类；四份 `_sorted_citations` 与旧私有实现已删除，八个 `analyze_*` 均不接收 `aliases`。保真 fixture 与基线逐字一致；全量 `init.sh check`（1146 passed、29 skipped）与 `init.sh test`（1576 passed、58 skipped）退出 0，`git diff --check` 通过，隔离 Vite 5179 浏览器投资子集 `-k "investment_"` 9 passed、18 deselected、0 skipped。审查观察与未验证范围见 docs/QUALITY.md「证据卡读取器批次收尾」。

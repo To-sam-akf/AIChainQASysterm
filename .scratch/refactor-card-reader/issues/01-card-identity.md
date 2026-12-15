@@ -27,3 +27,5 @@ env TEST_DATABASE_URL='' DATABASE_URL='' LLM_API_KEY='' EMBEDDING_API_KEY='' EMB
 ```
 
 最终结果 347 passed（含上列 140 及 `test_stock_entry` 3、`test_as_of_investment` 7、`test_agent_verification` 9、`test_publication_contract` 27、`test_numeric_evidence` 63、`test_professional_qa` 20、`test_research_plan` 44、`test_research_selection_audit` 34）；`git diff --check` 通过；`bash -n docs/project-tracking/init.sh` 通过。已更新 `docs/ARCHITECTURE.md` 与 `docs/QUALITY.md`（卡 01 批次记录）。按批次约定本步未运行全量 `init.sh test`（批次结束统一执行）；`web/` 无改动，未跑前端 lint/build 与浏览器投资子集。未验证真实数据源、真实模型质量与真实浏览器；诊断投影未单独新增会话级黄金用例，由上述会话入口用例的既有诊断断言覆盖；卡 02 的文本原语迁移与迁移后 `ai_business` 私有读卡名归零检查尚待卡 02 完成。
+
+2026-12-15 批次收尾审查（固定点 9e9d85e）：本工单三项验收复核通过，未发现需修复的代码缺陷。独立复核在 `9e9d85e` 上重跑当前保真测试，fixture 与基线输出逐字一致；33 组额外合成语料下八个 `analyze_*` 结果与 `render_*` 正文与基线一致；旧私有读卡名无跨模块引用、无兼容再导出、四份 `_sorted_citations` 已删除、八个 `analyze_*` 均不接收 `aliases`。全量 `init.sh check`（1146 passed、29 skipped）与 `init.sh test`（1576 passed、58 skipped）退出 0，`git diff --check` 通过，隔离 Vite 5179 的浏览器投资子集 `-k "investment_"` 9 passed、18 deselected、0 skipped（跑完已停止实例，未触碰既有服务）。审查观察与未验证范围见 docs/QUALITY.md「证据卡读取器批次收尾」。
