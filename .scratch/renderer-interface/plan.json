@@ -11,16 +11,19 @@
   },
   "tickets": {
     "01": {
-      "status": "in_progress",
-      "owner": "impl-renderer-interface-01"
+      "status": "done",
+      "owner": "impl-renderer-interface-01",
+      "commit": "34a566f",
+      "tests": "test_research_rows 118; test_research_ledger 15; 定向 13 文件 336 passed"
     },
     "02": {
-      "status": "pending"
+      "status": "in_progress",
+      "owner": "impl-renderer-interface-02"
     },
     "03": {
       "status": "pending"
     }
   },
   "waiting": [],
-  "updatedAt": "2026-12-15T20:57:49+08:00"
+  "updatedAt": "2026-12-15T21:14:55+08:00"
 }
