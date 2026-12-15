@@ -6,8 +6,8 @@
     "grill": "done",
     "to-spec": "done",
     "to-tickets": "done",
-    "implement": "in_progress",
-    "review": "pending"
+    "implement": "done",
+    "review": "in_progress"
   },
   "tickets": {
     "01": {
@@ -23,10 +23,12 @@
       "tests": "test_research_rows 121; 定向 20 文件 535 passed"
     },
     "03": {
-      "status": "in_progress",
-      "owner": "impl-renderer-interface-03"
+      "status": "done",
+      "owner": "impl-renderer-interface-03",
+      "commit": "13630f5",
+      "tests": "契约测试 1 个替代 7 个旧测试; 定向 20 文件 529 passed"
     }
   },
   "waiting": [],
-  "updatedAt": "2026-12-15T22:08:14+08:00"
+  "updatedAt": "2026-12-15T22:21:30+08:00"
 }
