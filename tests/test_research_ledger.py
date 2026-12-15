@@ -71,13 +71,9 @@ ANALYSIS_MODULES = {
     "aika.judgment_analysis": aika.judgment_analysis,
     "aika.investment_framework": aika.investment_framework,
 }
-# After _metric moved to financial_analysis.metric_entry, only these two
-# private cross-module imports remain among the eight sections; both belong to
-# candidate 05 (render/format vocabulary) per D-072.
-REMAINING_PRIVATE_CROSS_IMPORTS = {
-    ("aika.valuation_analysis", "aika.financial_analysis", "_format_number"),
-    ("aika.growth_analysis", "aika.industry_analysis", "_caliber_text"),
-}
+# Candidate 05 moved the two shared format helpers into aika.research_rows, so
+# no private cross-module imports remain among the eight sections.
+REMAINING_PRIVATE_CROSS_IMPORTS: set[tuple[str, str, str]] = set()
 FORBIDDEN_LEDGER_MODULES = frozenset(
     ("section_composition", "evidence_card", "period_amount", "numeric_evidence"))
 
@@ -412,7 +408,7 @@ def test_ledger_owns_analyze_calls_and_projection_and_imports_only_public_sectio
     assert "model_claims_removed" in literals
 
 
-def test_cross_module_private_imports_are_only_the_two_remaining_candidates():
+def test_cross_module_private_imports_are_gone():
     assert set(ANALYSIS_MODULES) == set(ANALYSIS_MODULE_PATHS)
     cross_imports = set()
     for source, module in ANALYSIS_MODULES.items():
@@ -420,6 +416,7 @@ def test_cross_module_private_imports_are_only_the_two_remaining_candidates():
             if target in ANALYSIS_MODULES and target != source and name.startswith("_"):
                 cross_imports.add((source, target, name))
     assert cross_imports == REMAINING_PRIVATE_CROSS_IMPORTS
+    assert not cross_imports
 
 
 def test_metric_entry_is_owned_by_financial_analysis_and_called_by_growth_and_judgment():
@@ -432,6 +429,44 @@ def test_metric_entry_is_owned_by_financial_analysis_and_called_by_growth_and_ju
         tree = _module_tree(ANALYSIS_MODULES[source])
         assert ("aika.financial_analysis", "metric_entry") in set(_imported_names(tree)), source
         assert "metric_entry" in _called_names(tree), source
+
+
+def test_format_helpers_are_owned_by_research_rows_and_imported_by_consumers():
+    import aika.research_rows
+
+    for name in ("format_number", "caliber_text"):
+        helper = getattr(aika.research_rows, name, None)
+        assert callable(helper), name
+        assert helper.__module__ == "aika.research_rows", name
+        assert any(isinstance(node, ast.FunctionDef) and node.name == name
+                   for node in _module_tree(aika.research_rows).body), name
+
+    consumers = {
+        "aika.financial_analysis": "format_number",
+        "aika.valuation_analysis": "format_number",
+        "aika.industry_analysis": "caliber_text",
+        "aika.growth_analysis": "caliber_text",
+    }
+    for source, helper in consumers.items():
+        tree = _module_tree(ANALYSIS_MODULES[source])
+        assert ("aika.research_rows", helper) in set(_imported_names(tree)), source
+        assert helper in _called_names(tree), source
+
+    old_private = {"_format_number", "_caliber_text"}
+    for source, module in ANALYSIS_MODULES.items():
+        tree = _module_tree(module)
+        assert not old_private & {name for _target, name in _imported_names(tree)}, source
+        assert not old_private & {
+            node.name for node in ast.walk(tree)
+            if isinstance(node, ast.FunctionDef)}, source
+        assert not any(hasattr(module, name) for name in old_private), source
+
+
+def test_former_format_owners_are_no_longer_imported_by_valuation_and_growth():
+    valuation_imports = list(_imported_names(_module_tree(aika.valuation_analysis)))
+    assert not [item for item in valuation_imports if item[0] == "aika.financial_analysis"]
+    growth_imports = list(_imported_names(_module_tree(aika.growth_analysis)))
+    assert not [item for item in growth_imports if item[0] == "aika.industry_analysis"]
 
 
 def test_judgment_stops_importing_growth_and_metric_is_removed_without_reexport():

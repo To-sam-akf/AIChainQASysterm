@@ -41,6 +41,7 @@ from aika.period_amount import (
     unit_label,
     unit_parts,
 )
+from aika.research_rows import format_number
 
 _HEADING = "## 财务与确定性计算"
 
@@ -184,12 +185,6 @@ def _extract_values(text: str, card: Any) -> list[dict[str, Any]]:
     return output
 
 
-def _format_number(value: Decimal) -> str:
-    quantized = value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
-    text = f"{quantized:,.2f}".rstrip("0").rstrip(".")
-    return text if text not in {"", "-"} else "0"
-
-
 def _format_percent(value: Decimal) -> str:
     quantized = (value * 100).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
     text = f"{quantized:.2f}".rstrip("0").rstrip(".")
@@ -202,7 +197,7 @@ def _display_value(item: Mapping[str, Any], magnitude: int) -> str:
     if int(item.get("magnitude") or 1) == magnitude:
         return raw
     unit = unit_label(str(item.get("currency") or "CNY"), magnitude)
-    return f"{raw}（{_format_number(base / magnitude)}{unit}）"
+    return f"{raw}（{format_number(base / magnitude)}{unit}）"
 
 
 def _public_value(item: Mapping[str, Any]) -> dict[str, Any]:
@@ -278,7 +273,7 @@ def _compare(prior: Mapping[str, Any], current: Mapping[str, Any]) -> dict[str, 
         "status": "computed",
         "direction": direction,
         "change": _format_percent(abs(ratio)),
-        "absolute_change": f"{_format_number(change / magnitude_decimal)}{unit}",
+        "absolute_change": f"{format_number(change / magnitude_decimal)}{unit}",
         "formula": formula,
         "prior": _public_value(prior),
         "current": _public_value(current),

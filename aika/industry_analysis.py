@@ -35,6 +35,7 @@ from aika.period_amount import (
     period_sort_key,
     unit_parts,
 )
+from aika.research_rows import caliber_text
 
 _HEADING = "## 行业景气"
 
@@ -150,11 +151,6 @@ def _caliber_definition(context: str) -> str:
     return "、".join(dict.fromkeys(positions[position] for position in sorted(positions)))
 
 
-def _caliber_text(caliber: Mapping[str, Any]) -> str:
-    parts = [str(caliber.get("region") or ""), str(caliber.get("definition") or "")]
-    return "、".join(part for part in parts if part) or "未标注"
-
-
 def _is_company_metric(clause: str, names: Iterable[str]) -> bool:
     if "本公司" in clause:
         return True
@@ -250,9 +246,9 @@ def _compare(observations: list[dict[str, Any]]) -> dict[str, Any]:
     prior_caliber, current_caliber = dict(prior["caliber"]), dict(current["caliber"])
     if prior_caliber != current_caliber:
         return {**pair, "status": "not_comparable",
-                "reason": (f"统计口径不同（{_caliber_text(prior_caliber)}、"
-                           f"{_caliber_text(current_caliber)}），不可直接比较，未给出方向")}
-    if not _caliber_text(current_caliber).strip() or _caliber_text(current_caliber) == "未标注":
+                "reason": (f"统计口径不同（{caliber_text(prior_caliber)}、"
+                           f"{caliber_text(current_caliber)}），不可直接比较，未给出方向")}
+    if not caliber_text(current_caliber).strip() or caliber_text(current_caliber) == "未标注":
         return {**pair, "status": "not_comparable",
                 "reason": "统计口径未标注，不能确认两期同口径，未给出方向"}
     prior_value, current_value = (finite_decimal(prior["value"]),
@@ -403,7 +399,7 @@ def analyze_industry(company: str, cards: Iterable[Any], *, full_name: str = "",
             "publisher": verified[0]["publisher"],
             "publisher_class": PUBLISHER_OFFICIAL,
             "caliber": dict(verified[0]["caliber"]),
-            "caliber_text": _caliber_text(verified[0]["caliber"]),
+            "caliber_text": caliber_text(verified[0]["caliber"]),
             "observations": [{**_public_observation(row),
                               "period_key": row["period_key"]} for row in verified],
             "comparison": comparison,
@@ -509,7 +505,7 @@ def render_industry_section(analysis: Mapping[str, Any] | None) -> str:
         lines.append(f"- 指标：{indicator.get('name')}")
         lines.append(f"  - 适用理由：{indicator.get('applicability')}")
         lines.append(f"  - 发布机构：{indicator.get('publisher')}（机构统计）。")
-        lines.append(f"  - 统计口径：{_caliber_text(indicator.get('caliber') or {})}。")
+        lines.append(f"  - 统计口径：{caliber_text(indicator.get('caliber') or {})}。")
         lines.append(f"  - 期间与可比值：{_observation_line(ordered)}。")
         if comparison.get("status") == "direction":
             lines.append(f"  - 方向：{comparison.get('direction_label')}"
@@ -527,7 +523,7 @@ def render_industry_section(analysis: Mapping[str, Any] | None) -> str:
         observations = sorted(lead.get("observations") or [],
                               key=lambda item: period_sort_key(item.get("period_key") or {}))
         publisher = (observations[0] or {}).get("publisher") if observations else ""
-        caliber = _caliber_text((observations[0] or {}).get("caliber") or {}) if observations else ""
+        caliber = caliber_text((observations[0] or {}).get("caliber") or {}) if observations else ""
         lines.append(f"- 第三方线索：{lead.get('name')}（发布机构：{publisher or '未标注'}；"
                      f"统计口径：{caliber}；{_observation_line(observations)}）"
                      "未经机构统计确认，不用于方向判断。")

@@ -30,7 +30,6 @@ from aika.evidence_card import (
     source_class,
     source_text,
 )
-from aika.financial_analysis import _format_number
 from aika.period_amount import (
     cutoff_date,
     date_label,
@@ -40,6 +39,7 @@ from aika.period_amount import (
     unit_label,
     unit_parts,
 )
+from aika.research_rows import format_number
 
 _HEADING = "## 估值依据"
 METHOD_NAME = "市盈率区间示例法"
@@ -221,13 +221,13 @@ def _display_amount(base: Decimal) -> tuple[str, str, Decimal]:
     magnitude = 100_000_000 if base >= 100_000_000 else 10_000 if base >= 10_000 else 1
     value = base / magnitude
     unit = unit_label("CNY", magnitude)
-    return f"{_format_number(value)}{unit}", unit, value
+    return f"{format_number(value)}{unit}", unit, value
 
 
 def _bound(role: str, multiple: Decimal, period: str, raw: str, base: Decimal) -> dict[str, Any]:
     display, unit, value = _display_amount(base * multiple)
-    return {"role": role, "multiple": f"{_format_number(multiple)}",
-            "display": display, "unit": unit, "value": _format_number(value),
+    return {"role": role, "multiple": f"{format_number(multiple)}",
+            "display": display, "unit": unit, "value": format_number(value),
             "base": str(base * multiple), "operand": {"period": period, "raw": raw}}
 
 
@@ -263,8 +263,8 @@ def analyze_valuation(company: str, cards: Iterable[Any], *, full_name: str = ""
     method = {
         "name": METHOD_NAME, "version": METHOD_VERSION, "label": METHOD_LABEL,
         "status": method_status, "formal_use": False,
-        "multiples": {"lower": f"{_format_number(LOWER_MULTIPLE)}",
-                      "upper": f"{_format_number(UPPER_MULTIPLE)}", "unit": "倍"},
+        "multiples": {"lower": f"{format_number(LOWER_MULTIPLE)}",
+                      "upper": f"{format_number(UPPER_MULTIPLE)}", "unit": "倍"},
         "formula": FORMULA, "assumptions": list(ASSUMPTIONS),
         "applicability": list(APPLICABILITY), "limitations": list(LIMITATIONS),
         "reason": method_reason,
@@ -296,7 +296,7 @@ def analyze_valuation(company: str, cards: Iterable[Any], *, full_name: str = ""
         market_base = finite_decimal(market_entry.get("base")) or Decimal(0)
         lower = _bound("lower", LOWER_MULTIPLE, financial["period"], financial["raw"], profit)
         upper = _bound("upper", UPPER_MULTIPLE, financial["period"], financial["raw"], profit)
-        pe = _format_number(market_base / profit) if profit else ""
+        pe = format_number(market_base / profit) if profit else ""
         range_entry.update(
             {"status": "computed", "lower": lower, "upper": upper,
              "reason_code": "", "reason": ""})

@@ -15,7 +15,8 @@ uncalibrated probability, target price or trade advice is produced.
 Card accessors, company scoping, source classification and citation ordering
 are reused from the evidence card reader; period ordering comes from the shared
 period/amount vocabulary, the metric lookup helper comes from the financial
-section, while the caliber display helper still comes from the industry section.
+section, while the caliber display helper comes from the shared research-row
+vocabulary.
 """
 from __future__ import annotations
 
@@ -38,8 +39,8 @@ from aika.evidence_card import (
     source_text,
 )
 from aika.financial_analysis import metric_entry
-from aika.industry_analysis import _caliber_text
 from aika.period_amount import period_sort_key
+from aika.research_rows import caliber_text
 
 _HEADING = "## 经营、竞争与成长"
 STAGE_LABELS = {"demand": "需求", "order": "订单", "revenue": "收入", "profit": "利润"}
@@ -99,7 +100,7 @@ def _demand_stage(industry: Any) -> dict[str, Any]:
         indicators.append({
             "name": str(indicator.get("name") or ""),
             "publisher": str(indicator.get("publisher") or ""),
-            "caliber": _caliber_text(indicator.get("caliber") or {}),
+            "caliber": caliber_text(indicator.get("caliber") or {}),
             "status": str(comparison.get("status") or ""),
             "direction": str(comparison.get("direction") or ""),
             "direction_label": str(comparison.get("direction_label") or ""),
