@@ -327,25 +327,6 @@ def test_quote_without_source_is_kept_as_a_gap_not_as_a_verified_series():
     assert "变化 +" not in section
 
 
-def test_rendered_market_section_is_verifiable_and_publishable():
-    from aika.agents.verification import verify_answer_support
-    from aika.market_analysis import analyze_market, render_market_section
-    from aika.professional_qa import EvidenceCard
-    from aika.question_planner import QuestionPlan
-    from aika.research_publication import claims_safe
-
-    card = EvidenceCard(citation_id="E1", kind="rag", title="A股市场行情日报",
-                        source="A股市场行情日报", company="浪潮信息", evidence=MARKET_TEXT,
-                        source_tier="1", source_type="news", period="2026",
-                        published_at="2026-04-10T16:00:00+08:00")
-    analysis = analyze_market("浪潮信息", [card], as_of="2026-04-12T18:00:00+08:00")
-    section = render_market_section(analysis)
-    plan = QuestionPlan(question="大盘环境", answer_type="company_profile", companies=["浪潮信息"])
-    verification = verify_answer_support(section, plan, [card], [card], question=plan.question)
-    assert verification["status"] == "pass", verification["checks"]
-    assert claims_safe(verification, section)
-
-
 def test_ordinary_research_does_not_receive_the_market_section(build_session):
     turn, _ = build_session(
         documents=[_company_doc(), _doc("market_daily_20260410", MARKET_TEXT)],

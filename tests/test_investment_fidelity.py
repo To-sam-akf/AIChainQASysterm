@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from aika.agents.verification import verify_answer_support
 from aika.ai_business import render_ai_business_section
 from aika.financial_analysis import render_financial_section
 from aika.growth_analysis import render_growth_section
@@ -18,7 +19,9 @@ from aika.investment_framework import render_framework_section, resolve_framewor
 from aika.judgment_analysis import render_judgment_section
 from aika.market_analysis import render_market_section
 from aika.professional_qa import EvidenceCard
+from aika.question_planner import QuestionPlan
 from aika.research_ledger import build_research_ledger
+from aika.research_publication import claims_safe
 from aika.valuation_analysis import render_valuation_section
 
 COMPANY = "浪潮信息"
@@ -172,3 +175,15 @@ def test_eight_deterministic_sections_match_the_fixed_corpus_baseline():
         assert render(analysis) == expected["rendered"], name
         assert (json.dumps(analysis, ensure_ascii=False, sort_keys=True)
                 == json.dumps(expected["result"], ensure_ascii=False, sort_keys=True)), name
+
+
+def test_eight_deterministic_sections_are_verifiable_and_publishable():
+    cards = [EvidenceCard(**spec) for spec in CARD_SPECS]
+    plan = QuestionPlan(question="单股研究", answer_type="research_report", companies=[COMPANY])
+    sections = _sections()
+    assert len(sections) == 8
+    for name, (analysis, render) in sections.items():
+        section = render(analysis)
+        verification = verify_answer_support(section, plan, cards, cards, question=plan.question)
+        assert verification["status"] == "pass", (name, verification["checks"])
+        assert claims_safe(verification, section), name

@@ -251,21 +251,6 @@ def test_model_authored_ai_revenue_claims_are_removed_or_supported(build_session
     assert removed_formal == 0 and "10亿元" in kept_formal
 
 
-def test_render_section_and_verification_are_compatible_with_publication_rules():
-    text = REVENUE_TEXT
-    from aika.professional_qa import EvidenceCard
-    card = EvidenceCard(citation_id="E1", kind="rag", title="2025年年度报告",
-                        source="2025年年度报告", company="浪潮信息", evidence=text,
-                        source_tier="1", source_type="company_annual_report", period="2025")
-    analysis = analyze_ai_business("浪潮信息", [card])
-    section = render_ai_business_section(analysis)
-    plan = QuestionPlan(question="截至2026-06-01，浪潮信息（000977）主营业务与 AI 业务关联",
-                        answer_type="company_profile", companies=["浪潮信息"])
-    verification = verify_answer_support(section, plan, [card], [card], question=plan.question)
-    assert verification["status"] in {"pass", "warn"}, verification
-    assert claims_safe(verification, section)
-
-
 def test_formal_share_phrasings_and_denominator_are_parsed():
     from aika.professional_qa import EvidenceCard
 

@@ -308,21 +308,3 @@ def test_positive_margin_and_inventory_clauses_are_not_counter_evidence():
     assert "反向证据（公司正式披露）" not in section
     assert ("竞争与反向证据：本次可用证据中未检索到相关披露，"
             "不能据此认为不存在。") in section
-
-
-def test_rendered_growth_section_is_verifiable_and_publishable():
-    from aika.agents.verification import verify_answer_support
-    from aika.growth_analysis import render_growth_section
-    from aika.question_planner import QuestionPlan
-    from aika.research_publication import claims_safe
-    from aika.research_ledger import build_research_ledger
-
-    cards = [_growth_card(ORDER_TEXT + FINANCE_TEXT + RISK_TEXT),
-             _growth_card(OFFICIAL_TWO_PERIODS, citation_id="E2",
-                          source_type="industry_report", title="AI服务器行业统计季报")]
-    analysis = build_research_ledger({"company": "浪潮信息"}, cards).analyses["growth"]
-    section = render_growth_section(analysis)
-    plan = QuestionPlan(question=QUESTION, answer_type="company_profile", companies=["浪潮信息"])
-    verification = verify_answer_support(section, plan, cards, cards, question=plan.question)
-    assert verification["status"] == "pass", verification["checks"]
-    assert claims_safe(verification, section)

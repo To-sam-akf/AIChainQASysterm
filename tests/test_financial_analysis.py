@@ -266,26 +266,6 @@ def test_ordinary_research_does_not_receive_the_financial_section(build_session)
     assert "financial_analysis" not in turn["result"]
 
 
-def test_render_section_and_verification_are_compatible_with_publication_rules():
-    from aika.professional_qa import EvidenceCard
-    from aika.question_planner import QuestionPlan
-    from aika.agents.verification import verify_answer_support
-    from aika.financial_analysis import analyze_financials, render_financial_section
-    from aika.research_publication import claims_safe
-
-    card = EvidenceCard(citation_id="E1", kind="rag", title="2025年年度报告",
-                        source="2025年年度报告", company="浪潮信息",
-                        evidence=BUSINESS_TEXT + GROWTH_TEXT.split(BUSINESS_TEXT)[1],
-                        source_tier="1", source_type="company_annual_report", period="2025")
-    analysis = analyze_financials("浪潮信息", [card])
-    section = render_financial_section(analysis)
-    plan = QuestionPlan(question="主营业务与 AI 业务关联", answer_type="company_profile",
-                        companies=["浪潮信息"])
-    verification = verify_answer_support(section, plan, [card], [card], question=plan.question)
-    assert verification["status"] == "pass", verification["checks"]
-    assert claims_safe(verification, section)
-
-
 def test_otherwise_unverifiable_cross_period_math_stays_pending():
     """The generic verifier must not accept cross-period arithmetic without the declared formula."""
     from aika.numeric_evidence import arithmetic, quantities

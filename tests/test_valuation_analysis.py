@@ -286,27 +286,6 @@ def _valuation_card(text, *, citation_id="E1", source_type="company_annual_repor
                         source_type=source_type, period="2025")
 
 
-def test_rendered_valuation_section_is_verifiable_and_publishable():
-    from aika.agents.verification import verify_answer_support
-    from aika.financial_analysis import analyze_financials
-    from aika.question_planner import QuestionPlan
-    from aika.research_publication import claims_safe
-    from aika.valuation_analysis import analyze_valuation, render_valuation_section
-
-    cards = [_valuation_card(FINANCE_TEXT),
-             _valuation_card(LATEST_MARKET_TEXT, citation_id="E2", source_type="news",
-                             title="A股市场行情日报")]
-    analysis = analyze_valuation(
-        "浪潮信息", cards, as_of="2026-06-01T12:00:00+08:00",
-        financial_analysis=analyze_financials("浪潮信息", cards))
-    section = render_valuation_section(analysis)
-    plan = QuestionPlan(question=QUESTION, answer_type="company_profile",
-                        companies=["浪潮信息"])
-    verification = verify_answer_support(section, plan, cards, cards, question=plan.question)
-    assert verification["status"] == "pass", verification["checks"]
-    assert claims_safe(verification, section)
-
-
 def test_valuation_range_checker_accepts_only_the_deterministic_formula():
     from aika.numeric_evidence import quantities, valuation_range
 

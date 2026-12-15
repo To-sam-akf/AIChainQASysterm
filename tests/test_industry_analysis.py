@@ -302,22 +302,6 @@ def test_unknown_segment_reports_a_gap_without_fabricating_indicators():
     assert analysis["composite_score"] is None
 
 
-def test_rendered_industry_section_is_verifiable_and_publishable():
-    from aika.agents.verification import verify_answer_support
-    from aika.industry_analysis import analyze_industry, render_industry_section
-    from aika.question_planner import QuestionPlan
-    from aika.research_publication import claims_safe
-
-    card = _industry_card(OFFICIAL_TWO_PERIODS)
-    analysis = analyze_industry("浪潮信息", [card])
-    section = render_industry_section(analysis)
-    plan = QuestionPlan(question="行业景气与变化", answer_type="company_profile",
-                        companies=["浪潮信息"])
-    verification = verify_answer_support(section, plan, [card], [card], question=plan.question)
-    assert verification["status"] == "pass", verification["checks"]
-    assert claims_safe(verification, section)
-
-
 def test_percent_unit_mismatch_gap_is_kept_verbatim_when_guarded_rows_would_reject_it():
     from aika.industry_analysis import analyze_industry, render_industry_section
     from aika.professional_qa import EvidenceCard

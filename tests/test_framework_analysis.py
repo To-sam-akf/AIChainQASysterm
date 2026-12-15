@@ -334,40 +334,6 @@ def test_deterministic_framework_section_has_no_score_probability_or_target(buil
     assert "决策建议" not in section
 
 
-def test_rendered_framework_section_is_verifiable_and_publishable():
-    from aika.agents.verification import verify_answer_support
-    from aika.financial_analysis import analyze_financials
-    from aika.industry_analysis import analyze_industry
-    from aika.investment_framework import (analyze_framework,
-                                           render_framework_section,
-                                           resolve_framework)
-    from aika.professional_qa import EvidenceCard
-    from aika.question_planner import QuestionPlan
-    from aika.research_publication import claims_safe
-
-    def card(text, *, citation_id="E1", source_type="company_annual_report",
-             title="2025年年度报告", period="2025"):
-        return EvidenceCard(citation_id=citation_id, kind="rag", title=title,
-                            source=title, company="浪潮信息", evidence=text,
-                            source_tier="1", source_type=source_type, period=period)
-    cards = [card(BUSINESS_TEXT + FINANCE_GROWTH),
-             card(OFFICIAL_TWO_PERIODS, citation_id="E2", source_type="industry_report",
-                  title="AI服务器行业统计季报")]
-    financial = analyze_financials("浪潮信息", cards)
-    industry = analyze_industry("浪潮信息", cards)
-    analysis = analyze_framework("浪潮信息", cards,
-                                 framework=resolve_framework("ai-chain-growth", "v1"),
-                                 financial_analysis=financial, industry_analysis=industry)
-    section = render_framework_section(analysis)
-    assert section.startswith("## 投资框架与规则适用")
-    plan = QuestionPlan(question=QUESTION, answer_type="research_report",
-                        companies=["浪潮信息"])
-    verification = verify_answer_support(section + "\n", plan, cards, cards,
-                                         question=QUESTION)
-    assert verification["status"] == "pass", verification["checks"]
-    assert claims_safe(verification, section)
-
-
 def test_analysis_reads_the_frozen_snapshot_after_registry_changes(monkeypatch):
     from aika import investment_framework
     frozen = investment_framework.resolve_framework("ai-chain-growth", "v1")
