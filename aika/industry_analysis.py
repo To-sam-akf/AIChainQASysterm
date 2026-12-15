@@ -9,8 +9,8 @@ the same institution under the same caliber, so a single period or a caliber
 change keeps the usable facts but reports a trend gap instead of a trend. No
 cross-indicator prosperity score is produced.
 
-Card accessors, source classification, company scoping and period parsing are
-reused from the business/AI association and financial analyses instead of being
+Card accessors, source classification, company names and period parsing are
+reused from the evidence card reader and financial analysis instead of being
 re-implemented.
 """
 from __future__ import annotations
@@ -19,8 +19,15 @@ import re
 from decimal import Decimal, InvalidOperation
 from typing import Any, Iterable, Mapping
 
-from aika.ai_business import (_card_text, _citation, _citation_order, _names,
-                              _source_text, classify_source)
+from aika.evidence_card import (
+    ResearchScope,
+    card_text,
+    citation,
+    citation_order,
+    company_names,
+    source_class,
+    source_text,
+)
 from aika.financial_analysis import _period_from_text
 
 SECTION_TITLE = "## 行业景气"
@@ -188,14 +195,6 @@ def _caliber_text(caliber: Mapping[str, Any]) -> str:
     return "、".join(part for part in parts if part) or "未标注"
 
 
-def _company_names(company: str, full_name: str, aliases: Iterable[str]) -> list[str]:
-    try:
-        names = _names(company, full_name, aliases)
-    except Exception:
-        names = [company, full_name, *aliases]
-    return [name for name in (str(value or "").strip() for value in names) if name]
-
-
 def _is_company_metric(clause: str, names: Iterable[str]) -> bool:
     if "本公司" in clause:
         return True
@@ -239,7 +238,7 @@ def _public_observation(observation: Mapping[str, Any]) -> dict[str, Any]:
 
 def _observation_citations(observations: Iterable[Mapping[str, Any]]) -> list[str]:
     return sorted({str(item.get("citation_id") or "") for item in observations
-                   if item.get("citation_id")}, key=_citation_order)
+                   if item.get("citation_id")}, key=citation_order)
 
 
 def _observation_sources(observations: Iterable[Mapping[str, Any]]) -> list[str]:
@@ -334,11 +333,11 @@ def _dedupe(observations: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 def _observations(text: str, card: Any, *, tokens: list[str],
-                  company_names: list[str]) -> list[dict[str, Any]]:
+                  names: list[str]) -> list[dict[str, Any]]:
     output: list[dict[str, Any]] = []
-    citation = _citation(card)
-    source = _source_text(card)
-    source_class = classify_source(card)
+    citation_id = citation(card)
+    source = source_text(card)
+    card_source_class = source_class(card)
     for sentence_start, sentence_end in _segments(text, SENTENCE_END):
         sentence = text[sentence_start:sentence_end]
         for clause_start, clause_end in _segments(sentence, CLAUSE_END, offset=sentence_start):
@@ -346,7 +345,7 @@ def _observations(text: str, card: Any, *, tokens: list[str],
             matches = _indicator_matches(clause)
             if not matches:
                 continue
-            if _is_company_metric(clause, company_names):
+            if _is_company_metric(clause, names):
                 continue
             context = text[sentence_start:clause_end]
             for index, (start, end, key, label, families) in enumerate(matches):
@@ -380,8 +379,8 @@ def _observations(text: str, card: Any, *, tokens: list[str],
                     "value": str(number), "unit": unit, "currency": _currency(unit),
                     "publisher": publisher, "publisher_class": publisher_class,
                     "caliber": {"region": region, "definition": definition},
-                    "citation_id": citation, "source": source,
-                    "source_class": source_class,
+                    "citation_id": citation_id, "source": source,
+                    "source_class": card_source_class,
                 })
     return _dedupe(output)
 
@@ -399,24 +398,25 @@ def _applicability(observation: Mapping[str, Any], segment: str) -> str:
 
 
 def analyze_industry(company: str, cards: Iterable[Any], *, full_name: str = "",
-                     stock_code: str = "", segment: str = "",
-                     aliases: Iterable[str] = ()) -> dict[str, Any] | None:
+                     stock_code: str = "", segment: str = "") -> dict[str, Any] | None:
     """Analyse industry prosperity indicators from selected eligible evidence."""
     company = str(company or "").strip()
     stock_code = str(stock_code or "").strip()
     if not company and not stock_code:
         return None
+    scope = ResearchScope(company=company, full_name=str(full_name or ""),
+                          stock_code=stock_code)
     segment_value, segment_source = _resolve_segment(company, segment)
     tokens = [part.strip() for part in re.split(r"[/、,，]", segment_value) if part.strip()]
-    company_names = _company_names(company, full_name, aliases)
+    names = company_names(scope)
     observations: list[dict[str, Any]] = []
     if tokens:
         for card in cards:
-            text = _card_text(card)
+            text = card_text(card)
             if not text:
                 continue
             observations.extend(_observations(text, card, tokens=tokens,
-                                              company_names=company_names))
+                                              names=names))
     indicators: list[dict[str, Any]] = []
     leads: list[dict[str, Any]] = []
     unattributed: list[dict[str, Any]] = []
@@ -471,7 +471,7 @@ def analyze_industry(company: str, cards: Iterable[Any], *, full_name: str = "",
         gaps.append("部分行业指标缺少发布机构或统计期间，仅保留事实，"
                     "未纳入可核验指标与方向判断。")
     citation_ids = sorted({str(row.get("citation_id") or "") for row in observations
-                           if row.get("citation_id")}, key=_citation_order)
+                           if row.get("citation_id")}, key=citation_order)
     return {
         "version": 1,
         "company": company,

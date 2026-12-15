@@ -11,42 +11,25 @@ from __future__ import annotations
 import re
 from typing import Any, Iterable, Mapping
 
+from aika.evidence_card import (
+    SOURCE_COMPANY,
+    SOURCE_THIRD_PARTY,
+    ResearchScope,
+    card_field,
+    card_text,
+    citation,
+    citation_order,
+    scope_cards,
+    source_class,
+    source_text,
+)
+
 GRADE_LABELS = {
     "disclosed_ai_revenue": "披露的 AI 收入",
     "verified_product_supply": "可核实的产品或供货",
     "concept_mention": "概念性提及",
     "unknown": "未知",
 }
-SOURCE_COMPANY = "company_disclosure"
-SOURCE_THIRD_PARTY = "third_party"
-
-FORMAL_SOURCE_TYPES = {
-    "annual", "annual_report", "company_annual_report", "company_report",
-    "half_year_report", "halfyear_report", "semiannual_report", "company_half_year_report",
-    "quarterly_report", "company_quarterly_report", "annual_report_full",
-    "announcement", "company_announcement", "company_disclosure",
-    "prospectus", "listing_prospectus", "company_prospectus",
-}
-THIRD_PARTY_SOURCE_TYPES = {
-    "broker_research", "broker_research_seed", "broker_report", "research_report",
-    "research", "industry_report", "authority_whitepaper", "open_specification",
-    "manual_open_specification", "benchmark_methodology", "technical_paper",
-    "technical_roadmap", "model_technical_report", "news", "media", "article",
-    "press_release", "web_page",
-}
-THIRD_PARTY_TITLE = re.compile(
-    r"研报|研究报告|专题报告|深度报告|点评|白皮书|论文|技术报告|规格书|路线图|基准|"
-    r"新闻|快讯|资讯|财经|证券研究报告|行业报告|策略报告|专家|纪要|调研纪要|公众号"
-)
-FORMAL_TITLE = re.compile(
-    r"年度报告全文|年度报告|年报|半年度报告|季度报告|招股说明书|募集说明书|"
-    r"上市公告书|公告|投资者关系|业绩说明|公司债券|债券募集|定期报告"
-)
-COMPANY_REPORT_IDS = ("annual_", "annual-", "halfyear_", "half_year_", "half-year_",
-                      "quarter_", "quarterly_", "semiannual_", "prospectus_",
-                      "announcement_")
-THIRD_PARTY_REPORT_IDS = ("research_", "research-", "industry_", "industry-", "tech_",
-                          "news_", "media_", "article_")
 
 AI_TERMS = re.compile(
     r"(?<![A-Za-z])AI(?![A-Za-z])|人工智能|生成式|AIGC|大模型|智算|智能算力|算力|"
@@ -137,41 +120,11 @@ REVENUE_DENOMINATOR = re.compile(r"营业(?:总)?收入|主营业务收入|销�
 OTHER_SUBJECT = re.compile(r"研发|投入|总资产|净资产|利润|毛利|费用|订单|产能|客户|员工|市值")
 
 
-def _attr(card: Any, name: str) -> str:
-    if isinstance(card, Mapping):
-        value = card.get(name)
-    else:
-        value = getattr(card, name, None)
-    if value is None:
-        return ""
-    return str(value)
-
-
-def _citation(card: Any) -> str:
-    return _attr(card, "citation_id").strip()
-
-
-def _card_text(card: Any) -> str:
-    for name in ("evidence", "text", "evidence_span"):
-        value = _attr(card, name).strip()
-        if value:
-            return re.sub(r"\s+", " ", value).strip()
-    return ""
-
-
-def _source_text(card: Any) -> str:
-    for name in ("source", "source_title", "title"):
-        value = _attr(card, name).strip()
-        if value:
-            return value
-    return ""
-
-
 def _period_from_card(card: Any, text: str = "") -> str:
-    period = _attr(card, "period").strip()
+    period = card_field(card, "period").strip()
     if period:
         return period
-    source = " ".join(_attr(card, name) for name in ("source", "source_title", "title"))
+    source = " ".join(card_field(card, name) for name in ("source", "source_title", "title"))
     years = PERIOD_YEAR.findall(source)
     if len(set(years)) == 1:
         return years[0]
@@ -180,73 +133,6 @@ def _period_from_card(card: Any, text: str = "") -> str:
         if years:
             return years[-1]
     return ""
-
-
-def classify_source(card: Any) -> str:
-    """Classify a card as a company formal disclosure or a third-party lead."""
-    source_type = _attr(card, "source_type").strip().casefold()
-    if source_type in FORMAL_SOURCE_TYPES:
-        return SOURCE_COMPANY
-    if source_type in THIRD_PARTY_SOURCE_TYPES:
-        return SOURCE_THIRD_PARTY
-    kind = _attr(card, "kind").strip().casefold()
-    if kind in {"dossier", "company_ranking", "graphrag_path"} or kind.startswith("graphrag"):
-        return SOURCE_THIRD_PARTY
-    report_id = _attr(card, "report_id").strip().casefold()
-    if report_id.startswith(COMPANY_REPORT_IDS):
-        return SOURCE_COMPANY
-    if report_id.startswith(THIRD_PARTY_REPORT_IDS):
-        return SOURCE_THIRD_PARTY
-    title = " ".join(_attr(card, name) for name in ("source", "source_title", "title"))
-    if THIRD_PARTY_TITLE.search(title):
-        return SOURCE_THIRD_PARTY
-    tier = _attr(card, "source_tier").strip()
-    if tier == "2":
-        return SOURCE_THIRD_PARTY
-    if FORMAL_TITLE.search(title):
-        return SOURCE_COMPANY
-    if tier == "1" and kind == "graph":
-        return SOURCE_COMPANY
-    return SOURCE_THIRD_PARTY
-
-
-def _names(company: str, full_name: str = "", aliases: Iterable[str] = ()) -> list[str]:
-    values = [company, full_name, *aliases]
-    if company:
-        try:
-            from aika.domain_lexicon import company_lookup
-            values.extend(company_lookup().aliases_by_company.get(company, ()))
-        except Exception:
-            pass
-    output: list[str] = []
-    for value in values:
-        value = str(value or "").strip()
-        if value and value not in output:
-            output.append(value)
-    return output
-
-
-def _scope_cards(cards: Iterable[Any], company: str, full_name: str = "",
-                 aliases: Iterable[str] = ()) -> list[Any]:
-    names = _names(company, full_name, aliases)
-    if not names:
-        return []
-    output = []
-    for card in cards:
-        text = _card_text(card)
-        if not text:
-            continue
-        card_company = _attr(card, "company").strip()
-        if card_company:
-            if not any(name == card_company or name in card_company or card_company in name
-                       for name in names):
-                continue
-        else:
-            haystack = " ".join([text, _attr(card, "title"), _source_text(card)])
-            if not any(name in haystack for name in names):
-                continue
-        output.append(card)
-    return output
 
 
 def _sentences(text: str) -> list[str]:
@@ -335,9 +221,9 @@ def _format_ratio(value: str) -> str:
 def _extract_ai_revenue(text: str, card: Any) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     disclosures, segment_notes = [], []
     period = _period_from_card(card, text)
-    citation = _citation(card)
-    source = _source_text(card)
-    source_class = classify_source(card)
+    citation_id = citation(card)
+    source = source_text(card)
+    card_source_class = source_class(card)
     for sentence in _sentences(text):
         clauses = _clauses(sentence)
         accepted_for_sentence = False
@@ -348,7 +234,8 @@ def _extract_ai_revenue(text: str, card: Any) -> tuple[list[dict[str, Any]], lis
                 label = match.group("label").strip()
                 if SEGMENT_WORD.search(label):
                     segment_notes.append({"reason": "披露了分部或产品收入总额，但未明确归属于AI业务，未作为 AI 收入或占比。",
-                        "citation_id": citation, "source": source, "source_class": source_class})
+                        "citation_id": citation_id, "source": source,
+                        "source_class": card_source_class})
                     continue
                 # The amount and share belong to the AI-attributed revenue
                 # clause plus immediately following share/denominator clauses.
@@ -366,9 +253,9 @@ def _extract_ai_revenue(text: str, card: Any) -> tuple[list[dict[str, Any]], lis
                     "denominator": ({"label": denom_label, "value": denom_value, "period": period}
                                     if denom_label or denom_value or ratio_value else None),
                     "period": period,
-                    "citation_id": citation,
+                    "citation_id": citation_id,
                     "source": source,
-                    "source_class": source_class,
+                    "source_class": card_source_class,
                     "period_visible": _period_visible(period, card),
                 })
         if accepted_for_sentence:
@@ -382,7 +269,8 @@ def _extract_ai_revenue(text: str, card: Any) -> tuple[list[dict[str, Any]], lis
             if not (SEGMENT_TOTAL.search(sentence) or product_revenue):
                 continue
             segment_notes.append({"reason": "披露了分部或产品收入总额，但未明确归属于AI业务，未作为 AI 收入或占比。",
-                "citation_id": citation, "source": source, "source_class": source_class,
+                "citation_id": citation_id, "source": source,
+                "source_class": card_source_class,
                 "period": period})
     # De-duplicate notes; identical cards repeat the same passage in some indexes.
     deduped: list[dict[str, Any]] = []
@@ -500,44 +388,48 @@ def _period_visible(period: str, card: Any) -> bool:
     # Numeric verification binds years either from evidence text or from the
     # card's registered `source` field. A year only in a display title can
     # make otherwise supported amounts look unsourced.
-    haystack = " ".join(_attr(card, name) for name in (
+    haystack = " ".join(card_field(card, name) for name in (
         "evidence", "evidence_span", "text", "source"
     ))
     return year.group(1) in haystack
 
 
 def analyze_ai_business(company: str, cards: Iterable[Any], *, full_name: str = "",
-                        stock_code: str = "", aliases: Iterable[str] = ()) -> dict[str, Any] | None:
+                        stock_code: str = "") -> dict[str, Any] | None:
     """Grade a company's AI business association from selected evidence cards."""
     company = str(company or "").strip()
     stock_code = str(stock_code or "").strip()
     if not company and not stock_code:
         return None
-    scoped = _scope_cards(cards, company, full_name, aliases)
+    scope = ResearchScope(company=company, full_name=str(full_name or ""),
+                          stock_code=stock_code)
+    scoped = scope_cards(cards, scope)
     main_business, chain_position = [], []
     company_facts, leads = [], []
     disclosures: list[dict[str, Any]] = []
     segment_notes: list[dict[str, Any]] = []
     seen_facts: set[tuple[str, str]] = set()
     for card in scoped:
-        text = _card_text(card)
-        source_class = classify_source(card)
-        citation = _citation(card)
-        source = _source_text(card)
+        text = card_text(card)
+        card_source_class = source_class(card)
+        citation_id = citation(card)
+        source = source_text(card)
         period = _period_from_card(card, text)
-        formal = source_class == SOURCE_COMPANY
+        formal = card_source_class == SOURCE_COMPANY
         if formal:
             business = _snippet(text, MAIN_BUSINESS_TERMS, limit=140)
             card_business = []
             if business:
-                item = {"text": business, "citation_id": citation,
-                        "source": source, "period": period, "source_class": source_class}
+                item = {"text": business, "citation_id": citation_id,
+                        "source": source, "period": period,
+                        "source_class": card_source_class}
                 main_business.append(item)
                 card_business.append(item)
             position = _position_snippet(text, limit=140)
             if position:
-                chain_position.append({"text": position, "citation_id": citation,
-                    "source": source, "period": period, "source_class": source_class})
+                chain_position.append({"text": position, "citation_id": citation_id,
+                    "source": source, "period": period,
+                    "source_class": card_source_class})
         else:
             card_business = []
         revenue_disclosures, notes = _extract_ai_revenue(text, card)
@@ -586,30 +478,30 @@ def analyze_ai_business(company: str, cards: Iterable[Any], *, full_name: str = 
                 prose = _revenue_prose(effective_revenue[0], False)
             card_facts.append({"level": "disclosed_ai_revenue",
                 "text": prose,
-                "citation_id": citation, "source": source, "period": period,
+                "citation_id": citation_id, "source": source, "period": period,
                 "source_class": SOURCE_COMPANY})
         if supply_clauses:
             level = "verified_product_supply"
             if formal:
                 card_facts.append({"level": level, "text": "；".join(supply_clauses[:2]),
-                    "citation_id": citation, "source": source, "period": period,
+                    "citation_id": citation_id, "source": source, "period": period,
                     "source_class": SOURCE_COMPANY})
             else:
                 leads.append({"kind": "product_supply", "level": level,
-                    "text": "；".join(supply_clauses[:2]), "citation_id": citation,
+                    "text": "；".join(supply_clauses[:2]), "citation_id": citation_id,
                     "source": source, "period": period, "source_class": SOURCE_THIRD_PARTY,
                     "reason": "第三方线索提及产品或供货关系，未经公司正式披露确认"})
         elif formal and has_ai and not accepted_revenue:
             concept = _concept_snippet(text, limit=140)
             if concept:
                 card_facts.append({"level": "concept_mention", "text": concept,
-                    "citation_id": citation, "source": source, "period": period,
+                    "citation_id": citation_id, "source": source, "period": period,
                     "source_class": SOURCE_COMPANY})
-        if not formal and not supply_clauses and not any(lead.get("citation_id") == citation for lead in leads) and has_ai:
+        if not formal and not supply_clauses and not any(lead.get("citation_id") == citation_id for lead in leads) and has_ai:
             concept = _concept_snippet(text, limit=140)
             if concept:
                 leads.append({"kind": "concept_mention", "level": "concept_mention",
-                    "text": concept, "citation_id": citation, "source": source,
+                    "text": concept, "citation_id": citation_id, "source": source,
                     "period": period, "source_class": SOURCE_THIRD_PARTY,
                     "reason": "第三方概念性提及，未经公司正式披露确认"})
         for fact in card_facts:
@@ -672,13 +564,8 @@ def analyze_ai_business(company: str, cards: Iterable[Any], *, full_name: str = 
         "disclosed_ai_share": share,
         "segment_total_notes": segment_notes[:6],
         "gaps": gaps,
-        "citation_ids": sorted({item.get("citation_id", "") for item in [*main_business, *chain_position, *company_facts, *deduped_leads, *disclosures] if item.get("citation_id")}, key=_citation_order),
+        "citation_ids": sorted({item.get("citation_id", "") for item in [*main_business, *chain_position, *company_facts, *deduped_leads, *disclosures] if item.get("citation_id")}, key=citation_order),
     }
-
-
-def _citation_order(value: str) -> tuple[int, str]:
-    match = re.fullmatch(r"E(\d+)", value or "")
-    return (int(match[1]) if match else 999999, value)
 
 
 def _gaps(level, basis, leads, disclosures, main_business, chain_position, segment_notes) -> list[str]:

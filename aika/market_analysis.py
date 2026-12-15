@@ -15,7 +15,13 @@ from datetime import date
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from typing import Any, Iterable, Mapping
 
-from aika.ai_business import _card_text, _citation, _citation_order, _source_text
+from aika.evidence_card import (
+    ResearchScope,
+    card_text,
+    citation,
+    citation_order,
+    source_text,
+)
 
 SECTION_TITLE = "## 大盘环境"
 METHOD_NOTE = ("指数行情按证据中的明确日期冻结，只对同一指数的区间首尾做确定性比较；"
@@ -123,7 +129,7 @@ def _change(first: Mapping[str, Any], last: Mapping[str, Any]) -> dict[str, Any]
     first_value = _decimal(first["value"])
     last_value = _decimal(last["value"])
     citations = sorted({str(first.get("citation_id") or ""), str(last.get("citation_id") or "")}
-                       - {""}, key=_citation_order)
+                       - {""}, key=citation_order)
     pair = {"from": first["raw"], "to": last["raw"], "citations": citations}
     if first_value is None or last_value is None:
         return {"status": "not_comparable", "reason": "取值无法解析，未计算区间变化", **pair}
@@ -163,7 +169,7 @@ def _compare(observations: list[dict[str, Any]]) -> tuple[dict[str, Any], dict[s
 
 def _observation_citations(rows: Iterable[Mapping[str, Any]]) -> list[str]:
     return sorted({str(row.get("citation_id") or "") for row in rows if row.get("citation_id")},
-                  key=_citation_order)
+                  key=citation_order)
 
 
 def _index_quote_pairs(sentence: str) -> list[tuple[re.Match[str], re.Match[str]]]:
@@ -196,8 +202,8 @@ def _index_quote_pairs(sentence: str) -> list[tuple[re.Match[str], re.Match[str]
 
 
 def _read_observations(text: str, card: Any, cutoff: date | None) -> dict[str, list[dict[str, Any]]]:
-    citation = _citation(card)
-    source = _source_text(card)
+    citation_id = citation(card)
+    source = source_text(card)
     observations: list[dict[str, Any]] = []
     unattributed: list[dict[str, Any]] = []
     excluded: list[dict[str, Any]] = []
@@ -216,7 +222,7 @@ def _read_observations(text: str, card: Any, cutoff: date | None) -> dict[str, l
             # A predicted level is not an observed quote and is never displayed.
             forecast_noted = True
             forecasts.append({"reason": "证据中出现对大盘的预测，未作为已发生行情",
-                              "citation_id": citation})
+                              "citation_id": citation_id})
 
         dates = _dates(sentence)
         for index_match, quote in _index_quote_pairs(sentence):
@@ -232,15 +238,16 @@ def _read_observations(text: str, card: Any, cutoff: date | None) -> dict[str, l
             raw = f"{value}点"
             if parsed_date is None:
                 unattributed.append({"name": name, "value": value, "raw": raw,
-                                     "citation_id": citation, "source": source,
+                                     "citation_id": citation_id, "source": source,
                                      "missing": ["日期"]})
                 continue
             if cutoff is not None and parsed_date > cutoff:
-                excluded.append({"reason": "行情日期晚于分析时点", "citation_id": citation})
+                excluded.append({"reason": "行情日期晚于分析时点",
+                                 "citation_id": citation_id})
                 continue
             row = {"name": name, "date": parsed_date.isoformat(),
                    "date_label": _date_label(parsed_date), "value": value, "raw": raw,
-                   "unit": "点", "citation_id": citation, "source": source}
+                   "unit": "点", "citation_id": citation_id, "source": source}
             if not source:
                 unattributed.append({**row, "missing": ["来源"]})
             else:
@@ -289,13 +296,15 @@ def analyze_market(company: str, cards: Iterable[Any], *, full_name: str = "",
     stock_code = str(stock_code or "").strip()
     if not company and not stock_code:
         return None
+    scope = ResearchScope(company=company, full_name=str(full_name or ""),
+                          stock_code=stock_code)
     cutoff = _cutoff_date(as_of)
     observations: list[dict[str, Any]] = []
     unattributed: list[dict[str, Any]] = []
     excluded: list[dict[str, Any]] = []
     forecasts: list[dict[str, Any]] = []
     for card in cards:
-        text = _card_text(card)
+        text = card_text(card)
         if not text:
             continue
         found = _read_observations(text, card, cutoff)
@@ -346,9 +355,9 @@ def analyze_market(company: str, cards: Iterable[Any], *, full_name: str = "",
     citations = _observation_citations([*observations, *unattributed])
     return {
         "version": 1,
-        "company": company,
-        "full_name": str(full_name or ""),
-        "stock_code": stock_code,
+        "company": scope.company,
+        "full_name": scope.full_name,
+        "stock_code": scope.stock_code,
         "as_of": str(as_of or ""),
         "section_title": SECTION_TITLE,
         "frozen": True,

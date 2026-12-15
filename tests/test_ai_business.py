@@ -312,18 +312,18 @@ def test_title_year_only_does_not_break_numeric_verification():
 
 
 def test_source_type_classification_and_fallbacks():
-    from aika.ai_business import SOURCE_COMPANY, SOURCE_THIRD_PARTY, classify_source
+    from aika.evidence_card import SOURCE_COMPANY, SOURCE_THIRD_PARTY, source_class
 
-    assert classify_source({"source_type": "company_annual_report", "source": "公司资料"}) == SOURCE_COMPANY
-    assert classify_source({"source_type": "broker_research", "source": "公司资料"}) == SOURCE_THIRD_PARTY
-    assert classify_source({"source_type": "", "report_id": "annual_000977_2025",
-                            "source": "2025年年度报告"}) == SOURCE_COMPANY
-    assert classify_source({"source_type": "", "source_tier": "2",
-                            "source": "2025年年度报告点评"}) == SOURCE_THIRD_PARTY
-    assert classify_source({"source_type": "", "source_tier": "1",
-                            "source": "2025年年度报告"}) == SOURCE_COMPANY
-    assert classify_source({"source_type": "", "kind": "dossier",
-                            "source": "2025年年度报告"}) == SOURCE_THIRD_PARTY
+    assert source_class({"source_type": "company_annual_report", "source": "公司资料"}) == SOURCE_COMPANY
+    assert source_class({"source_type": "broker_research", "source": "公司资料"}) == SOURCE_THIRD_PARTY
+    assert source_class({"source_type": "", "report_id": "annual_000977_2025",
+                         "source": "2025年年度报告"}) == SOURCE_COMPANY
+    assert source_class({"source_type": "", "source_tier": "2",
+                         "source": "2025年年度报告点评"}) == SOURCE_THIRD_PARTY
+    assert source_class({"source_type": "", "source_tier": "1",
+                         "source": "2025年年度报告"}) == SOURCE_COMPANY
+    assert source_class({"source_type": "", "kind": "dossier",
+                         "source": "2025年年度报告"}) == SOURCE_THIRD_PARTY
     # A third-party-specific supply fact is separated from company facts.
     cards = [
         {"citation_id": "E1", "kind": "rag", "company": "浪潮信息", "evidence": "公司主营业务为电子元器件贸易。",

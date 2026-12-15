@@ -9,8 +9,8 @@ comparable; a zero prior amount never produces a growth rate.
 
 Third-party financial figures are listed as leads only and are never used for
 the deterministic calculation. Card accessors, company scoping, citation
-ordering and source classification are reused from the business/AI association
-analysis instead of being re-implemented.
+ordering and source classification are reused from the evidence card reader
+instead of being re-implemented.
 """
 from __future__ import annotations
 
@@ -18,9 +18,17 @@ import re
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from typing import Any, Iterable, Mapping
 
-from aika.ai_business import (SOURCE_COMPANY, _attr, _card_text, _citation,
-                              _citation_order, _scope_cards, _source_text,
-                              classify_source)
+from aika.evidence_card import (
+    SOURCE_COMPANY,
+    ResearchScope,
+    card_field,
+    card_text,
+    citation,
+    citation_order,
+    scope_cards,
+    source_class,
+    source_text,
+)
 
 SECTION_TITLE = "## 财务与确定性计算"
 
@@ -58,7 +66,7 @@ PERCENT = re.compile(r"[-−]?\d+(?:\.\d+)?\s*[%％]")
 
 def _card_period(card: Any) -> str:
     """Registered period label, only when it is a plain fiscal year."""
-    period = _attr(card, "period").strip()
+    period = card_field(card, "period").strip()
     match = re.fullmatch(r"((?:19|20)\d{2})(?:年度?)?", period)
     return f"{match[1]}年度" if match else ""
 
@@ -126,7 +134,7 @@ def _scope_near(text: str, start: int, end: int) -> str:
 
 
 def _value_from_match(match: re.Match[str], *, text: str, card: Any, period: dict | None,
-                      start: int, end: int, source_class: str) -> dict[str, Any]:
+                      start: int, end: int, card_source_class: str) -> dict[str, Any]:
     currency, magnitude = _unit_parts(match.group("unit"))
     number = Decimal(match.group("value").replace(",", ""))
     if match.group("sign") or match.group("loss"):
@@ -143,15 +151,15 @@ def _value_from_match(match: re.Match[str], *, text: str, card: Any, period: dic
         "magnitude": magnitude,
         "base": number * magnitude,
         "scope": _scope_near(text, start, end),
-        "citation_id": _citation(card),
-        "source": _source_text(card),
-        "source_class": source_class,
+        "citation_id": citation(card),
+        "source": source_text(card),
+        "source_class": card_source_class,
     }
 
 
 def _extract_values(text: str, card: Any) -> list[dict[str, Any]]:
     """Read period-bound amounts that follow an exact financial metric label."""
-    source_class = classify_source(card)
+    card_source_class = source_class(card)
     output: list[dict[str, Any]] = []
     for sentence in re.split(r"(?<=[。；;！？\n])", text):
         if not sentence.strip():
@@ -181,7 +189,7 @@ def _extract_values(text: str, card: Any) -> list[dict[str, Any]]:
                 for match, role in zip(amounts, ("prior", "current")):
                     item = _value_from_match(match, text=sentence, card=card, period=None,
                                              start=end + match.start(), end=end + match.end(),
-                                             source_class=source_class)
+                                             card_source_class=card_source_class)
                     item["metric"] = key
                     item["range_role"] = role
                     output.append(item)
@@ -193,7 +201,7 @@ def _extract_values(text: str, card: Any) -> list[dict[str, Any]]:
                 item = _value_from_match(
                     match, text=sentence, card=card, period=local_period,
                     start=end + match.start(), end=end + match.end(),
-                    source_class=source_class)
+                    card_source_class=card_source_class)
                 item["metric"] = key
                 output.append(item)
     return output
@@ -243,7 +251,7 @@ def _public_value(item: Mapping[str, Any]) -> dict[str, Any]:
 
 def _citations(items: Iterable[Mapping[str, Any]]) -> list[str]:
     return sorted({str(item.get("citation_id") or "") for item in items
-                   if item.get("citation_id")}, key=_citation_order)
+                   if item.get("citation_id")}, key=citation_order)
 
 
 def _sources(items: Iterable[Mapping[str, Any]]) -> list[str]:
@@ -358,17 +366,19 @@ def _select_pair(values: list[dict[str, Any]]) -> tuple[str, Any]:
 
 
 def analyze_financials(company: str, cards: Iterable[Any], *, full_name: str = "",
-                       stock_code: str = "", aliases: Iterable[str] = ()) -> dict[str, Any] | None:
+                       stock_code: str = "") -> dict[str, Any] | None:
     """Analyse revenue, net profit and operating cash flow from formal disclosures."""
     company = str(company or "").strip()
     stock_code = str(stock_code or "").strip()
     if not company and not stock_code:
         return None
-    scoped = _scope_cards(cards, company, full_name, aliases)
+    scope = ResearchScope(company=company, full_name=str(full_name or ""),
+                          stock_code=stock_code)
+    scoped = scope_cards(cards, scope)
     formal: dict[str, list[dict[str, Any]]] = {key: [] for key in METRIC_PATTERNS}
     third_party: list[dict[str, Any]] = []
     for card in scoped:
-        text = _card_text(card)
+        text = card_text(card)
         if not text:
             continue
         values = _extract_values(text, card)
@@ -444,7 +454,7 @@ def analyze_financials(company: str, cards: Iterable[Any], *, full_name: str = "
     if third_party:
         gaps.append("第三方线索中的财务数值未用于确定性计算。")
     citations = sorted({citation for metric in metrics
-                        for citation in (metric["comparison"].get("citations") or [])}, key=_citation_order)
+                        for citation in (metric["comparison"].get("citations") or [])}, key=citation_order)
     return {
         "version": 1,
         "company": company,

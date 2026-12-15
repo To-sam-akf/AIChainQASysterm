@@ -12,20 +12,27 @@ Competitive risks and counter-evidence are listed for company formal
 disclosures and third-party leads separately. No cross-dimension score,
 uncalibrated probability, target price or trade advice is produced.
 
-Card accessors, company scoping, source classification, citation ordering and
-the period/caliber helpers are reused from the existing analyses instead of
-being re-implemented.
+Card accessors, company scoping, source classification and citation ordering
+are reused from the evidence card reader, and the period/caliber helpers from
+the existing analyses, instead of being re-implemented.
 """
 from __future__ import annotations
 
 import re
 from typing import Any, Iterable, Mapping
 
-from aika.ai_business import (RISK_TERMS, SOURCE_COMPANY,
-                              _card_text, _citation, _citation_order,
-                              _clause_negated, _clauses, _clean_clause,
-                              _scope_cards, _sentences, _source_text,
-                              classify_source)
+from aika.ai_business import (RISK_TERMS, _clause_negated, _clauses,
+                              _clean_clause, _sentences)
+from aika.evidence_card import (
+    SOURCE_COMPANY,
+    ResearchScope,
+    card_text,
+    citation,
+    scope_cards,
+    sorted_citations,
+    source_class,
+    source_text,
+)
 from aika.industry_analysis import _caliber_text, _period_rank
 
 SECTION_TITLE = "## 经营、竞争与成长"
@@ -68,11 +75,6 @@ GROWTH_MISLEADING = (
         r"订单[^。；;！？\n]{0,20}?(?:增长|上升|增加|提升|下降|减少)"
         r"[^。；;！？\n]{0,10}?\d+(?:\.\d+)?\s*[%％]")),
 )
-
-
-def _sorted_citations(values: Iterable[Any]) -> list[str]:
-    return sorted({str(value or "").strip() for value in values if str(value or "").strip()},
-                  key=_citation_order)
 
 
 def _metric(analysis: Any, key: str) -> Mapping[str, Any] | None:
@@ -126,7 +128,7 @@ def _demand_stage(industry: Any) -> dict[str, Any]:
         stage["reason"] = "行业景气指标只有单期或口径不可比，无法确认需求方向。"
     else:
         stage["reason"] = "缺少可核验的行业需求指标，无法确认需求方向。"
-    stage["citations"] = _sorted_citations(
+    stage["citations"] = sorted_citations(
         row["citation_id"] for entry in stage["indicators"] for row in entry["observations"])
     return stage
 
@@ -152,40 +154,38 @@ def _append_unique(target: list[dict[str, Any]], item: dict[str, Any]) -> None:
         target.append(item)
 
 
-def _order_stage(company: str, cards: Iterable[Any], *, full_name: str = "",
-                 aliases: Iterable[str] = ()) -> dict[str, Any]:
+def _order_stage(scope: ResearchScope, cards: Iterable[Any]) -> dict[str, Any]:
     formal: list[dict[str, Any]] = []
     leads: list[dict[str, Any]] = []
-    for card in _scope_cards(cards, company, full_name, aliases):
-        text = _card_text(card)
+    for card in scope_cards(cards, scope):
+        text = card_text(card)
         if not text:
             continue
-        source_class = classify_source(card)
-        citation = _citation(card)
-        source = _source_text(card)
+        card_source_class = source_class(card)
+        citation_id = citation(card)
+        source = source_text(card)
         for clause in _order_clauses(text):
-            item = {"text": clause, "citation_id": citation, "source": source,
-                    "source_class": source_class}
-            _append_unique(formal if source_class == SOURCE_COMPANY else leads, item)
+            item = {"text": clause, "citation_id": citation_id, "source": source,
+                    "source_class": card_source_class}
+            _append_unique(formal if card_source_class == SOURCE_COMPANY else leads, item)
     return {
         "stage": "order", "label": STAGE_LABELS["order"], "kind": "fact",
         "status": "evidence" if formal else "missing",
         "items": formal[:4], "third_party_leads": leads[:3],
-        "citations": _sorted_citations(row["citation_id"] for row in [*formal, *leads]),
+        "citations": sorted_citations(row["citation_id"] for row in [*formal, *leads]),
     }
 
 
-def _risk_stage(company: str, cards: Iterable[Any], *, full_name: str = "",
-                aliases: Iterable[str] = ()) -> dict[str, list[dict[str, Any]]]:
+def _risk_stage(scope: ResearchScope, cards: Iterable[Any]) -> dict[str, list[dict[str, Any]]]:
     competitive: list[dict[str, Any]] = []
     counter: list[dict[str, Any]] = []
-    for card in _scope_cards(cards, company, full_name, aliases):
-        text = _card_text(card)
+    for card in scope_cards(cards, scope):
+        text = card_text(card)
         if not text:
             continue
-        source_class = classify_source(card)
-        citation = _citation(card)
-        source = _source_text(card)
+        card_source_class = source_class(card)
+        citation_id = citation(card)
+        source = source_text(card)
         for sentence in _sentences(text):
             for clause in _clauses(sentence):
                 if _clause_negated(clause):
@@ -195,8 +195,8 @@ def _risk_stage(company: str, cards: Iterable[Any], *, full_name: str = "",
                 cleaned = _clean_clause(clause)
                 if not cleaned:
                     continue
-                item = {"text": cleaned, "citation_id": citation, "source": source,
-                        "source_class": source_class}
+                item = {"text": cleaned, "citation_id": citation_id, "source": source,
+                        "source_class": card_source_class}
                 if COMPETITION_TERMS.search(clause):
                     _append_unique(competitive, item)
                 else:
@@ -341,7 +341,7 @@ def _gaps(chain: Iterable[Mapping[str, Any]], risks: Mapping[str, Any]) -> list[
 
 
 def analyze_growth(company: str, cards: Iterable[Any], *, full_name: str = "",
-                   stock_code: str = "", aliases: Iterable[str] = (),
+                   stock_code: str = "",
                    industry_analysis: Any = None,
                    financial_analysis: Any = None) -> dict[str, Any] | None:
     """Link demand, orders, revenue and profit from eligible evidence."""
@@ -349,17 +349,19 @@ def analyze_growth(company: str, cards: Iterable[Any], *, full_name: str = "",
     stock_code = str(stock_code or "").strip()
     if not company and not stock_code:
         return None
+    scope = ResearchScope(company=company, full_name=str(full_name or ""),
+                          stock_code=stock_code)
     cards = list(cards)
     chain = [
         _demand_stage(industry_analysis),
-        _order_stage(company, cards, full_name=full_name, aliases=aliases),
+        _order_stage(scope, cards),
         *[_financial_stage(financial_analysis, *spec) for spec in FINANCIAL_STAGES],
     ]
     links, breakpoints = _links(*chain)
-    risks = _risk_stage(company, cards, full_name=full_name, aliases=aliases)
+    risks = _risk_stage(scope, cards)
     touched = (list(risks["competitive_risks"]) + list(risks["counter_evidence"])
                + list(chain[1].get("third_party_leads") or []))
-    citations = _sorted_citations(
+    citations = sorted_citations(
         [citation for stage in chain for citation in stage.get("citations") or []]
         + [row.get("citation_id") for row in touched])
     return {

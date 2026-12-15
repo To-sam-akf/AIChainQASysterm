@@ -10,8 +10,9 @@ used for formal research, is not a target price and is not trade advice.
 When the example method does not apply (for example a negative net profit) or a
 necessary market/financial input is missing, conflicting or later than the
 cutoff, the range is omitted and the gap is listed instead of being guessed.
-Card accessors, company scoping, citation ordering and the date helpers are
-reused from the existing analyses instead of being re-implemented.
+Card accessors, company scoping and citation ordering are reused from the
+evidence card reader, and the date helpers from the existing analyses, instead
+of being re-implemented.
 """
 from __future__ import annotations
 
@@ -19,8 +20,16 @@ import re
 from decimal import Decimal
 from typing import Any, Iterable, Mapping
 
-from aika.ai_business import (_card_text, _citation, _citation_order, _scope_cards,
-                              _sentences, _source_text, classify_source)
+from aika.ai_business import _sentences
+from aika.evidence_card import (
+    ResearchScope,
+    card_text,
+    citation,
+    scope_cards,
+    sorted_citations,
+    source_class,
+    source_text,
+)
 from aika.financial_analysis import _finite_decimal, _format_number, _unit_parts
 from aika.market_analysis import _cutoff_date, _date_label, _dates
 
@@ -78,11 +87,6 @@ REASON_MESSAGES = {
 }
 
 
-def _sorted_citations(values: Iterable[Any]) -> list[str]:
-    return sorted({str(value or "").strip() for value in values if str(value or "").strip()},
-                  key=_citation_order)
-
-
 def _amount(match: re.Match[str]) -> dict[str, Any]:
     unit = match.group("unit")
     magnitude = 10_000 if unit == "万元" else 100_000_000 if unit == "亿元" else 1
@@ -91,19 +95,18 @@ def _amount(match: re.Match[str]) -> dict[str, Any]:
             "unit": unit, "base": value * magnitude, "magnitude": magnitude}
 
 
-def _market_observations(company: str, cards: Iterable[Any], *, full_name: str = "",
-                         aliases: Iterable[str] = (),
+def _market_observations(scope: ResearchScope, cards: Iterable[Any], *,
                          cutoff: Any = None) -> dict[str, Any]:
     observations: list[dict[str, Any]] = []
     unattributed: list[dict[str, Any]] = []
     excluded: list[dict[str, Any]] = []
-    for card in _scope_cards(cards, company, full_name, aliases):
-        text = _card_text(card)
+    for card in scope_cards(cards, scope):
+        text = card_text(card)
         if not text:
             continue
-        source_class = classify_source(card)
-        citation = _citation(card)
-        source = _source_text(card)
+        card_source_class = source_class(card)
+        citation_id = citation(card)
+        source = source_text(card)
         for sentence in _sentences(text):
             amounts = list(MARKET_CAP.finditer(sentence))
             if not amounts:
@@ -116,8 +119,8 @@ def _market_observations(company: str, cards: Iterable[Any], *, full_name: str =
                 row = {"date": chosen, "date_label": _date_label(chosen) if chosen else "",
                        "raw": amount["raw"], "value": amount["value"],
                        "unit": amount["unit"], "base": amount["base"],
-                       "citation_id": citation, "source": source,
-                       "source_class": source_class}
+                       "citation_id": citation_id, "source": source,
+                       "source_class": card_source_class}
                 if not chosen or not source:
                     row["missing"] = [name for name, present in
                                       (("日期", bool(chosen)), ("来源", bool(source)))
@@ -221,17 +224,18 @@ def _bound(role: str, multiple: Decimal, period: str, raw: str, base: Decimal) -
 
 
 def analyze_valuation(company: str, cards: Iterable[Any], *, full_name: str = "",
-                      stock_code: str = "", aliases: Iterable[str] = (),
+                      stock_code: str = "",
                       as_of: str = "", financial_analysis: Any = None) -> dict[str, Any] | None:
     """Recompute the labelled example range from frozen eligible inputs."""
     company = str(company or "").strip()
     stock_code = str(stock_code or "").strip()
     if not company and not stock_code:
         return None
+    scope = ResearchScope(company=company, full_name=str(full_name or ""),
+                          stock_code=stock_code)
     cards = list(cards)
     cutoff = _cutoff_date(as_of)
-    market = _market_observations(company, cards, full_name=full_name, aliases=aliases,
-                                  cutoff=cutoff)
+    market = _market_observations(scope, cards, cutoff=cutoff)
     market_entry, conflict = _select_market(market)
     financial = _financial_entry(financial_analysis)
     gaps: list[str] = []
@@ -298,7 +302,7 @@ def analyze_valuation(company: str, cards: Iterable[Any], *, full_name: str = ""
                     "（未显示其取值）。")
     if market.get("unattributed"):
         gaps.append("部分总市值行情缺少明确日期或来源，未纳入冻结输入。")
-    citations = _sorted_citations(
+    citations = sorted_citations(
         [financial.get("citation_id"), market_entry.get("citation_id")]
         + [row.get("citation_id") for row in market.get("unattributed") or []]
         + [row.get("citation_id") for row in market.get("excluded") or []])

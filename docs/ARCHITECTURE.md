@@ -75,6 +75,10 @@
 
 运维侧另有只读脱敏工具：`dynamic_graph_export.py`/`scripts/export_dynamic_graph_audit.py` 导出任务、证据、审核、目录修订和合并等审计元数据，显式排除原文、抽取快照、outbox payload 与模型响应；`scripts/benchmark_dynamic_graph_query.py` 只在显式授权的本机隔离双库测量 1/2 跳查询延迟。两者都不替代 `pg_dump`、Neo4j 备份或生产性能验收。
 
+## 证据卡读取器：单股分析共享读取边界（2026-12-15）
+
+单股确定性分析共用的证据卡读取能力收进 `aika/evidence_card.py`：来源类别常量 `SOURCE_COMPANY`/`SOURCE_THIRD_PARTY`、`source_class`（原 `ai_business.classify_source`，优先级链与回退顺序不变）、卡片字段/正文/来源/引用读取（`card_field`、`card_text`、`source_text`、`citation`）、引用排序与有序去重（`citation_order`、`sorted_citations`），以及冻结的 `ResearchScope` 与公司归属函数（`company_names`、`belongs_to`、`scope_cards`）。`ai_business` 与七个分析模块（`financial_analysis`、`industry_analysis`、`market_analysis`、`growth_analysis`、`valuation_analysis`、`judgment_analysis`、`investment_framework`）全部改为消费该模块，不再从 `ai_business` 或其它分析模块借用读卡私有名，也不保留旧私有名的兼容再导出；`ai_business` 继续只拥有 AI 关联分析业务函数。四个模块重复的引用排序实现收为 `sorted_citations`；七个带该参数的 `analyze_*` 删除无人传入的 `aliases` 参数（`analyze_market` 原本不接收该参数），公司别名仍由公司目录在读取器内部发现。`ResearchScope` 承载公司名、公司全称与股票代码；公司目录查询失败时 `company_names` 保持仅用公司名与全称的回退行为。读卡文本原语（句子、分句、否定判断、清理及年份/数字正则）在卡 01 仍留在 `ai_business`，由卡 02 迁入同一模块；期间、单位、行情日期与指标类跨模块私有引用按规格留给后续候选。行为保真由 `tests/test_evidence_card.py`（来源分类优先级与回退、正文回退、归属与范围过滤、有序引用、目录别名与回退）与 `tests/test_investment_fidelity.py`（固定合成语料下八个小节的渲染正文与排序后 JSON 结果，期望存于 `tests/fixtures/investment_fidelity.json`）钉住；会话入口与既有分析测试保持不变（仅 `test_ai_business.py` 的来源分类 import 与改名）。未改 `schema`/runner/codec/计划与审计规则闭包，未顺手修已知期间可比性与同句科目绑定缺陷；真实数据源与真实模型不在本批验证范围。
+
 ## 当前恢复与发布行为
 
 2026-12-11 改进 P11/P12：提交成功并释放全部会话锁后，进程内版本通知唤醒订阅；通知无正文且失败不改变提交结果。订阅先登记再按 cursor 读盘，原子比较版本与等待，独立 1 秒补读和心跳兜底丢通知及同 revision 来源变化。通知和等待回调随连接清理，工作池容量保持。

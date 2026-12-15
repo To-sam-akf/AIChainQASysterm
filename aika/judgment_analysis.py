@@ -11,19 +11,27 @@ confidence are omitted as insufficient evidence while the verified facts are
 kept. No uncalibrated probability, target price, trade advice, independent
 market forecast or cross-dimension score is produced.
 
-Card accessors, company scoping, source classification, citation ordering and
-the deterministic financial/industry/growth/market/valuation results are reused
-from the existing analyses instead of being re-implemented.
+Card accessors, company scoping, source classification and citation ordering
+are reused from the evidence card reader, and the deterministic
+financial/industry/growth/market/valuation results from the existing analyses,
+instead of being re-implemented.
 """
 from __future__ import annotations
 
 import re
 from typing import Any, Iterable, Mapping
 
-from aika.ai_business import (SOURCE_COMPANY, _card_text, _citation,
-                              _citation_order, _clause_negated, _clauses,
-                              _clean_clause, _scope_cards, _sentences,
-                              _source_text, classify_source)
+from aika.ai_business import _clause_negated, _clauses, _clean_clause, _sentences
+from aika.evidence_card import (
+    SOURCE_COMPANY,
+    ResearchScope,
+    card_text,
+    citation,
+    scope_cards,
+    sorted_citations,
+    source_class,
+    source_text,
+)
 from aika.growth_analysis import _metric
 
 SECTION_TITLE = "## 投资研究结论与多空情景"
@@ -105,15 +113,10 @@ SIGNAL_LABELS = {"demand": "行业需求方向", "revenue": "营业收入同期�
 FINANCIAL_LABELS = {"revenue": "营业收入同期方向", "net_profit": "归母净利润同期方向"}
 
 
-def _sorted_citations(values: Iterable[Any]) -> list[str]:
-    return sorted({str(value or "").strip() for value in values if str(value or "").strip()},
-                  key=_citation_order)
-
-
 def _signal(status: str, *, direction: str = "", label: str = "",
             reason: str = "", citations: Iterable[Any] = ()) -> dict[str, Any]:
     return {"status": status, "direction": direction, "label": label,
-            "reason": reason, "citation_ids": _sorted_citations(citations)}
+            "reason": reason, "citation_ids": sorted_citations(citations)}
 
 
 def _demand_signal(growth: Any) -> dict[str, Any]:
@@ -189,7 +192,7 @@ def _financial_conflict(financial: Any) -> dict[str, Any] | None:
             "code": "financial_conflict",
             "reason": "核心财务证据在同一期间存在不同数值，可能改变中长期基本面方向。",
             "fact": fact,
-            "citation_ids": _sorted_citations(comparison.get("citations") or []),
+            "citation_ids": sorted_citations(comparison.get("citations") or []),
         }
     return None
 
@@ -210,7 +213,7 @@ def _industry_conflict(industry: Any) -> dict[str, Any] | None:
             "code": "industry_conflict",
             "reason": "行业景气指标在同一期间存在不同数值，可能改变需求方向。",
             "fact": fact,
-            "citation_ids": _sorted_citations(comparison.get("citations") or []),
+            "citation_ids": sorted_citations(comparison.get("citations") or []),
         }
     return None
 
@@ -266,13 +269,13 @@ def _counter_items(direction: str, signals: Mapping[str, Mapping[str, Any]],
 
 def _formal_prefix(row: Mapping[str, Any], formal_label: str) -> str:
     """Third-party rows are leads, never company facts."""
-    source_class = str(row.get("source_class") or SOURCE_COMPANY)
-    return formal_label if source_class == SOURCE_COMPANY else "第三方线索（不作为公司事实）"
+    row_source_class = str(row.get("source_class") or SOURCE_COMPANY)
+    return formal_label if row_source_class == SOURCE_COMPANY else "第三方线索（不作为公司事实）"
 
 
 def _evidence_item(row: Mapping[str, Any], prefix: str) -> dict[str, Any]:
     return {"kind": "fact", "text": f"{prefix}：{row.get('text')}",
-            "citation_ids": _sorted_citations([row.get("citation_id")]),
+            "citation_ids": sorted_citations([row.get("citation_id")]),
             "source": str(row.get("source") or ""),
             "source_class": str(row.get("source_class") or "")}
 
@@ -447,17 +450,16 @@ def _append_event(target: list[dict[str, Any]], row: dict[str, Any]) -> None:
         target.append(row)
 
 
-def _event_rows(company: str, cards: Iterable[Any], *, full_name: str = "",
-                aliases: Iterable[str] = ()) -> dict[str, list[dict[str, Any]]]:
+def _event_rows(scope: ResearchScope, cards: Iterable[Any]) -> dict[str, list[dict[str, Any]]]:
     rows: dict[str, list[dict[str, Any]]] = {"positive": [], "negative": [],
                                              "third_party": []}
-    for card in _scope_cards(cards, company, full_name, aliases):
-        text = _card_text(card)
+    for card in scope_cards(cards, scope):
+        text = card_text(card)
         if not text:
             continue
-        formal = classify_source(card) == SOURCE_COMPANY
-        citation = _citation(card)
-        source = _source_text(card)
+        formal = source_class(card) == SOURCE_COMPANY
+        citation_id = citation(card)
+        source = source_text(card)
         for sentence in _sentences(text):
             for clause in _clauses(sentence):
                 if not clause or _clause_negated(clause):
@@ -471,7 +473,7 @@ def _event_rows(company: str, cards: Iterable[Any], *, full_name: str = "",
                     continue
                 kind = "negative" if negative else "positive"
                 row = {"kind": kind, "subject": _event_subject(clause), "text": cleaned,
-                       "citation_id": citation, "source": source,
+                       "citation_id": citation_id, "source": source,
                        "source_class": "company" if formal else "third_party"}
                 if formal:
                     _append_event(rows[kind], row)
@@ -539,15 +541,15 @@ def _market_background(market: Any) -> dict[str, Any]:
         direction = str(change.get("direction_label") or "")
         return {"status": "frozen",
                 "text": f"{name}在分析时点前有已发生的区间变化，方向为{direction}（见“大盘环境”小节）。",
-                "citation_ids": _sorted_citations(change.get("citations") or [])}
+                "citation_ids": sorted_citations(change.get("citations") or [])}
     return {"status": "missing",
             "text": "缺少可核验的大盘环境区间变化（见“大盘环境”小节）。",
             "citation_ids": []}
 
 
-def _short_term_horizon(company: str, cards: Iterable[Any], *, full_name: str = "",
-                        aliases: Iterable[str] = (), market: Any = None) -> dict[str, Any]:
-    events = _event_rows(company, cards, full_name=full_name, aliases=aliases)
+def _short_term_horizon(scope: ResearchScope, cards: Iterable[Any], *,
+                        market: Any = None) -> dict[str, Any]:
+    events = _event_rows(scope, cards)
     conflict = _event_conflict(events)
     background = _market_background(market)
     gaps: list[str] = []
@@ -624,7 +626,7 @@ def _short_term_horizon(company: str, cards: Iterable[Any], *, full_name: str = 
     else:
         counter_rows = []
     counter = [{"kind": "fact", "text": _event_text([row]),
-                "citation_ids": _sorted_citations([row.get("citation_id")]),
+                "citation_ids": sorted_citations([row.get("citation_id")]),
                 "source": str(row.get("source") or ""),
                 "source_class": "company"} for row in counter_rows]
     horizon.update({
@@ -667,7 +669,7 @@ def _cycle_relation(long_term: Mapping[str, Any],
 
 
 def analyze_judgment(company: str, cards: Iterable[Any], *, full_name: str = "",
-                     stock_code: str = "", aliases: Iterable[str] = (), as_of: str = "",
+                     stock_code: str = "", as_of: str = "",
                      ai_business: Any = None, market_analysis: Any = None,
                      industry_analysis: Any = None, financial_analysis: Any = None,
                      growth_analysis: Any = None,
@@ -677,11 +679,12 @@ def analyze_judgment(company: str, cards: Iterable[Any], *, full_name: str = "",
     stock_code = str(stock_code or "").strip()
     if not company and not stock_code:
         return None
+    scope = ResearchScope(company=company, full_name=str(full_name or ""),
+                          stock_code=stock_code)
     cards = list(cards)
     long_term = _long_term_horizon(ai_business, industry_analysis, financial_analysis,
                                    growth_analysis)
-    short_term = _short_term_horizon(company, cards, full_name=full_name, aliases=aliases,
-                                     market=market_analysis)
+    short_term = _short_term_horizon(scope, cards, market=market_analysis)
     relation = _cycle_relation(long_term, short_term)
     gaps: list[str] = list(long_term.get("gaps") or []) + list(short_term.get("gaps") or [])
     if isinstance(valuation_analysis, Mapping):
@@ -689,7 +692,7 @@ def analyze_judgment(company: str, cards: Iterable[Any], *, full_name: str = "",
         value_range = valuation_analysis.get("range") or {}
         if method.get("status") == "not_applicable" or value_range.get("status") == "omitted":
             gaps.append("估值依据不完整，本节不据此给出方向或区间。")
-    citations = _sorted_citations(
+    citations = sorted_citations(
         [citation for item in [*(long_term.get("basis") or []),
                               *(long_term.get("facts") or []),
                               *(long_term.get("counter_evidence") or []),

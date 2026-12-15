@@ -18,9 +18,9 @@ deterministic analysis reads the frozen snapshot only and never resolves the
 framework id again.
 
 Card accessors, company scoping, source classification and citation ordering
-are reused from the existing business/AI association analysis instead of being
-re-implemented. All inputs come from already selected, analysis-time eligible
-evidence and from the existing deterministic analyses.
+are reused from the evidence card reader instead of being re-implemented. All
+inputs come from already selected, analysis-time eligible evidence and from the
+existing deterministic analyses.
 """
 from __future__ import annotations
 
@@ -28,9 +28,16 @@ import copy
 import re
 from typing import Any, Iterable, Mapping
 
-from aika.ai_business import (SOURCE_COMPANY, _card_text, _citation,
-                              _citation_order, _scope_cards, _source_text,
-                              classify_source)
+from aika.evidence_card import (
+    SOURCE_COMPANY,
+    ResearchScope,
+    card_text,
+    citation,
+    scope_cards,
+    sorted_citations,
+    source_class,
+    source_text,
+)
 
 SECTION_TITLE = "## 投资框架与规则适用"
 TEMPLATE_LABEL = "通用研究模板"
@@ -188,14 +195,9 @@ def _segment(company: str, industry_analysis: Any) -> str:
         return ""
 
 
-def _sorted_citations(values: Iterable[Any]) -> list[str]:
-    return sorted({str(value or "").strip() for value in values if str(value or "").strip()},
-                  key=_citation_order)
-
-
 def _item(kind: str, text: str, *, citations: Iterable[Any] = (),
           source: str = "") -> dict[str, Any]:
-    return {"kind": kind, "text": text, "citation_ids": _sorted_citations(citations),
+    return {"kind": kind, "text": text, "citation_ids": sorted_citations(citations),
             "source": str(source or "")}
 
 
@@ -204,14 +206,13 @@ def _dimension(key: str, *, status: str = "recorded") -> dict[str, Any]:
             "status_label": STATUS_LABELS[status], "rules": [], "records": [], "gaps": []}
 
 
-def _attributes(company: str, cards: Iterable[Any], *, full_name: str = "",
-                aliases: Iterable[str] = ()) -> list[dict[str, Any]]:
+def _attributes(scope: ResearchScope, cards: Iterable[Any]) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     seen: set[str] = set()
-    for card in _scope_cards(cards, company, full_name, aliases):
-        if classify_source(card) != SOURCE_COMPANY:
+    for card in scope_cards(cards, scope):
+        if source_class(card) != SOURCE_COMPANY:
             continue
-        text = _card_text(card)
+        text = card_text(card)
         if not text:
             continue
         for pattern, label in ATTRIBUTE_TERMS:
@@ -219,17 +220,16 @@ def _attributes(company: str, cards: Iterable[Any], *, full_name: str = "",
                 continue
             seen.add(label)
             rows.append({**_item("fact", f"公司正式披露：公司属性为{label}",
-                                 citations=[_citation(card)], source=_source_text(card)),
+                                 citations=[citation(card)], source=source_text(card)),
                          "attribute": label})
     return rows
 
 
-def _generic_dimensions(*, company: str, cards: Iterable[Any], full_name: str = "",
-                        aliases: Iterable[str] = (),
+def _generic_dimensions(*, scope: ResearchScope, cards: Iterable[Any],
                         industry_analysis: Any = None,
                         financial_analysis: Any = None) -> list[dict[str, Any]]:
     dimensions = {key: _dimension(key) for key in DIMENSION_ORDER}
-    segment = _segment(company, industry_analysis)
+    segment = _segment(scope.company, industry_analysis)
     theme = dimensions["industry_theme"]
     if segment:
         theme["records"].append(_item("fact", f"公司所处产业链环节：{segment}（来源：公司目录）"))
@@ -261,7 +261,7 @@ def _generic_dimensions(*, company: str, cards: Iterable[Any], full_name: str = 
         style["gaps"].append("缺少可核验的营业收入、归母净利润或经营现金流同期方向。")
 
     attribute = dimensions["company_attribute"]
-    attribute["records"].extend(_attributes(company, cards, full_name=full_name, aliases=aliases))
+    attribute["records"].extend(_attributes(scope, cards))
     if not attribute["records"]:
         attribute["status"], attribute["status_label"] = "missing", STATUS_LABELS["missing"]
         attribute["gaps"].append("未检索到公司属性的公司正式披露。")
@@ -286,7 +286,6 @@ def _generic_dimensions(*, company: str, cards: Iterable[Any], full_name: str = 
 
 def analyze_framework(company: str, cards: Iterable[Any], *, framework: Any = None,
                       full_name: str = "", stock_code: str = "", as_of: str = "",
-                      aliases: Iterable[str] = (),
                       industry_analysis: Any = None,
                       financial_analysis: Any = None) -> dict[str, Any] | None:
     """Explain the selected framework version, or the generic template, for one stock."""
@@ -294,18 +293,20 @@ def analyze_framework(company: str, cards: Iterable[Any], *, framework: Any = No
     stock_code = str(stock_code or "").strip()
     if not company and not stock_code:
         return None
+    scope = ResearchScope(company=company, full_name=str(full_name or ""),
+                          stock_code=stock_code)
     cards = list(cards)
     if isinstance(framework, Mapping):
         dims = _framework_dimensions(
-            dict(framework), company=company, cards=cards, full_name=full_name,
-            aliases=aliases, industry_analysis=industry_analysis,
+            dict(framework), scope=scope, cards=cards,
+            industry_analysis=industry_analysis,
             financial_analysis=financial_analysis)
         summary = {key: framework.get(key) for key in
                    ("id", "version", "name", "scope", "snapshot_version", "frozen")}
         template_mode = "framework"
     else:
-        dims = _generic_dimensions(company=company, cards=cards, full_name=full_name,
-                                   aliases=aliases, industry_analysis=industry_analysis,
+        dims = _generic_dimensions(scope=scope, cards=cards,
+                                   industry_analysis=industry_analysis,
                                    financial_analysis=financial_analysis)
         summary = {}
         template_mode = "generic"
@@ -422,10 +423,10 @@ def _evaluate_financial(rule: Mapping[str, Any], financial: Any) -> dict[str, An
     return _met_rule(rule, basis)
 
 
-def _evaluate_attribute(rule: Mapping[str, Any], company: str, cards: Iterable[Any], *,
-                        full_name: str = "", aliases: Iterable[str] = ()) -> dict[str, Any]:
+def _evaluate_attribute(rule: Mapping[str, Any], scope: ResearchScope,
+                        cards: Iterable[Any]) -> dict[str, Any]:
     expected = [str(value) for value in rule.get("expected") or [] if str(value).strip()]
-    rows = _attributes(company, cards, full_name=full_name, aliases=aliases)
+    rows = _attributes(scope, cards)
     if not rows:
         return _unknown_rule(
             rule, "未检索到公司属性的公司正式披露，无法核对框架的公司属性条件。")
@@ -470,14 +471,13 @@ def _evaluate_prosperity(rule: Mapping[str, Any], industry: Any) -> dict[str, An
                    f"当前为：{'、'.join(current)}。"))
 
 
-def _framework_dimensions(framework: Mapping[str, Any], *, company: str,
-                          cards: Iterable[Any], full_name: str = "",
-                          aliases: Iterable[str] = (),
+def _framework_dimensions(framework: Mapping[str, Any], *, scope: ResearchScope,
+                          cards: Iterable[Any],
                           industry_analysis: Any = None,
                           financial_analysis: Any = None) -> list[dict[str, Any]]:
     definitions = framework.get("dimensions")
     definitions = definitions if isinstance(definitions, Mapping) else {}
-    segment = _segment(company, industry_analysis)
+    segment = _segment(scope.company, industry_analysis)
     cards = list(cards)
     output: list[dict[str, Any]] = []
     for key in DIMENSION_ORDER:
@@ -494,8 +494,7 @@ def _framework_dimensions(framework: Mapping[str, Any], *, company: str,
             elif kind == "financial_growth":
                 rules.append(_evaluate_financial(rule, financial_analysis))
             elif kind == "attribute":
-                rules.append(_evaluate_attribute(rule, company, cards,
-                                                 full_name=full_name, aliases=aliases))
+                rules.append(_evaluate_attribute(rule, scope, cards))
             elif kind == "prosperity":
                 rules.append(_evaluate_prosperity(rule, industry_analysis))
             else:
