@@ -6,15 +6,17 @@
     "grill": "done",
     "to-spec": "done",
     "to-tickets": "done",
-    "implement": "in_progress",
-    "review": "pending"
+    "implement": "done",
+    "review": "in_progress"
   },
   "tickets": {
     "01": {
-      "status": "in_progress",
-      "owner": "impl-dto-optional-fields-01"
+      "status": "done",
+      "owner": "impl-dto-optional-fields-01",
+      "commit": "42d12af",
+      "tests": "test_research_graph_state 67 passed; 定向 9 文件 170 passed"
     }
   },
   "waiting": [],
-  "updatedAt": "2026-12-15T23:43:57+08:00"
+  "updatedAt": "2026-12-15T23:52:23+08:00"
 }
