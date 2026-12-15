@@ -115,8 +115,8 @@ h1 { font-size: 28px; line-height: 1.2; }
   </header>
 
   <section class="meta" aria-label="概要">
-    <div class="metric"><span class="label">已完成票数</span><strong>0 / 3</strong></div>
-    <div class="metric"><span class="label">最后更新</span><time datetime="2026-12-15T18:46:37+08:00">2026/12/15 18:46:37</time></div>
+    <div class="metric"><span class="label">已完成票数</span><strong>1 / 3</strong></div>
+    <div class="metric"><span class="label">最后更新</span><time datetime="2026-12-15T18:58:05+08:00">2026/12/15 18:58:05</time></div>
     <div class="metric spec-link"><span class="label">Spec</span><a href="spec.md">.scratch/research-ledger/spec.md</a></div>
   </section>
 
@@ -151,31 +151,31 @@ h1 { font-size: 28px; line-height: 1.2; }
   <div class="layout">
     <article class="card">
       <h2>Tickets</h2>
-      <ul class="ticket-list"><li class="ticket ticket-in_progress">
-          <input class="ticket-check" type="checkbox" disabled  aria-label="01 研究台账模块与固定语料保真：进行中">
+      <ul class="ticket-list"><li class="ticket ticket-done">
+          <input class="ticket-check" type="checkbox" disabled checked aria-label="01 研究台账模块与固定语料保真：完成">
           <div class="ticket-body">
             <div class="ticket-head">
               <a class="ticket-title" href="issues/01-research-ledger-module.md">01. 研究台账模块与固定语料保真</a>
-              <span class="status status-in_progress">进行中</span>
+              <span class="status status-done">完成</span>
             </div>
             <dl class="fields">
               <div><dt>Blocked by</dt><dd>None (can start immediately)</dd></div>
               <div><dt>Owner</dt><dd>impl-research-ledger-01</dd></div>
-              <div><dt>Commit</dt><dd>—</dd></div>
+              <div><dt>Commit</dt><dd><a href="https://github.com/To-sam-akf/AIChainQASysterm/commit/2beddc8" target="_blank" rel="noreferrer">2beddc8</a></dd></div>
             </dl>
-            <div class="criteria"><span class="label">验收标准</span><ul><li>按规格第 1 节新增 `aika/research_ledger.py`：`ResearchLedger` 冻结值暴露 `analyses`（八键依赖序，值为各 `analyze_*` 结果或 `None`）、`result_entries`（现状 result 键顺序，financial 在 market 前，跳过 `None`，值为分析结果原对象）、`diagnostics(claims_removed)`（与 `result_entries` 同序、跳过 `None`，八节紧凑诊断逐键逐值逐默认值复刻现状 runner，`model_claims_removed` 按 `claims_removed.get(section, 0)`，每次返回新字典且不改分析结果）；只读 scope 五字段并沿用现状字符串归一化与 `framework` 原样传递；`cards` 冻结为同一顺序列表一次；`service_failures` 只传 `analyze_market`；`company` 与 `stock_code` 均为空时八节为 `None` 且结果/诊断为空；不渲染/不组合/不读卡正文与归属/不负责缺口/覆盖/核验/发布/不感知 runner/不调用 `section_composition`/不导入分析模块私有名；不新增或改变 `analyze_*` 签名与参数（`industry` 不传 `segment`）。</li><li>实现前在未改动 runner 与分析模块的当前代码（`39e5cb5`）上用临时捕获脚本（不提交）生成 `tests/fixtures/research_ledger.json`：固定合成语料 + 两个冻结 scope 场景（通用模板与选定 `ai-chain-growth@v1`；含 `as_of` 截止排除、行情服务失败、非零且逐节不同的 `model_claims_removed`），按现状 runner 的参数与依赖顺序调用八个公开 `analyze_*`，并把现状 `_verify_answer_node` 的 diagnostics 投影代码原样应用；语料覆盖八节诊断的全部键与嵌套形状（AI 披露收入/第三方线索、金融 computed 与第三方线索、行情区间/排除/服务失败/未归属、行业方向/第三方/未归属、成长链/断点/竞争与反证/第三方订单、估值 computed 区间、判断两周期/周期关系、框架四维度），至少一个场景的 scope 含额外冻结字段（`fundamental_months`/`event_months`/`market`/`template_version`）；期望不得由新台账实现自证。</li><li>新增 `tests/test_research_ledger.py`，只经公开接口与 fixture 断言（不 import 私有名、不互相 import 测试工具、不重搭分析链）：两场景 `result_entries`/`diagnostics(claims_removed)` 逐键逐值逐序一致（含嵌套与 `model_claims_removed`）；`analyses` 键/顺序与结果对应；`diagnostics({})` 默认 0、重复调用一致；卡迭代器输入与 scope/卡片不被修改；最小 scope 默认与空身份行为；场景接线意图（通用/框架 `template_mode`、`framework_id`/`framework_version`/`frozen`/四维度、服务失败计数、截止排除计数）。先见红（模块不存在）后转绿。</li><li>`tests/test_research_ledger.py` 登记到 `tests/conftest.py` 的 `TEST_CATEGORIES`（offline）与 `docs/project-tracking/init.sh` 的 `directed_tests`。</li><li>未接 runner、未改分析模块与既有测试/fixture（`investment_fidelity.json`、`section_composition.json`、`comparability_fidelity.json` 不动）；新测试与 `test_investment_fidelity`/`test_section_composition` 冒烟通过、`git diff --check` 通过；勾选验收项并在 Comments 记录 fixture 捕获方法、红绿证据、命令与计数、未验证范围；提交 commit（不推送）。</li></ul></div>
+            <p class="tests">测试：test_research_ledger 8 passed; 冒烟 5 文件 28 passed</p><div class="criteria"><span class="label">验收标准</span><ul><li>按规格第 1 节新增 `aika/research_ledger.py`：`ResearchLedger` 冻结值暴露 `analyses`（八键依赖序，值为各 `analyze_*` 结果或 `None`）、`result_entries`（现状 result 键顺序，financial 在 market 前，跳过 `None`，值为分析结果原对象）、`diagnostics(claims_removed)`（与 `result_entries` 同序、跳过 `None`，八节紧凑诊断逐键逐值逐默认值复刻现状 runner，`model_claims_removed` 按 `claims_removed.get(section, 0)`，每次返回新字典且不改分析结果）；只读 scope 五字段并沿用现状字符串归一化与 `framework` 原样传递；`cards` 冻结为同一顺序列表一次；`service_failures` 只传 `analyze_market`；`company` 与 `stock_code` 均为空时八节为 `None` 且结果/诊断为空；不渲染/不组合/不读卡正文与归属/不负责缺口/覆盖/核验/发布/不感知 runner/不调用 `section_composition`/不导入分析模块私有名；不新增或改变 `analyze_*` 签名与参数（`industry` 不传 `segment`）。</li><li>实现前在未改动 runner 与分析模块的当前代码（`39e5cb5`）上用临时捕获脚本（不提交）生成 `tests/fixtures/research_ledger.json`：固定合成语料 + 两个冻结 scope 场景（通用模板与选定 `ai-chain-growth@v1`；含 `as_of` 截止排除、行情服务失败、非零且逐节不同的 `model_claims_removed`），按现状 runner 的参数与依赖顺序调用八个公开 `analyze_*`，并把现状 `_verify_answer_node` 的 diagnostics 投影代码原样应用；语料覆盖八节诊断的全部键与嵌套形状（AI 披露收入/第三方线索、金融 computed 与第三方线索、行情区间/排除/服务失败/未归属、行业方向/第三方/未归属、成长链/断点/竞争与反证/第三方订单、估值 computed 区间、判断两周期/周期关系、框架四维度），至少一个场景的 scope 含额外冻结字段（`fundamental_months`/`event_months`/`market`/`template_version`）；期望不得由新台账实现自证。</li><li>新增 `tests/test_research_ledger.py`，只经公开接口与 fixture 断言（不 import 私有名、不互相 import 测试工具、不重搭分析链）：两场景 `result_entries`/`diagnostics(claims_removed)` 逐键逐值逐序一致（含嵌套与 `model_claims_removed`）；`analyses` 键/顺序与结果对应；`diagnostics({})` 默认 0、重复调用一致；卡迭代器输入与 scope/卡片不被修改；最小 scope 默认与空身份行为；场景接线意图（通用/框架 `template_mode`、`framework_id`/`framework_version`/`frozen`/四维度、服务失败计数、截止排除计数）。先见红（模块不存在）后转绿。</li><li>`tests/test_research_ledger.py` 登记到 `tests/conftest.py` 的 `TEST_CATEGORIES`（offline）与 `docs/project-tracking/init.sh` 的 `directed_tests`。</li><li>未接 runner、未改分析模块与既有测试/fixture（`investment_fidelity.json`、`section_composition.json`、`comparability_fidelity.json` 不动）；新测试与 `test_investment_fidelity`/`test_section_composition` 冒烟通过、`git diff --check` 通过；勾选验收项并在 Comments 记录 fixture 捕获方法、红绿证据、命令与计数、未验证范围；提交 commit（不推送）。</li></ul></div>
           </div>
         </li>
-<li class="ticket ticket-pending">
-          <input class="ticket-check" type="checkbox" disabled  aria-label="02 runner 接入、测试链迁移与诊断投影收口：待开始">
+<li class="ticket ticket-in_progress">
+          <input class="ticket-check" type="checkbox" disabled  aria-label="02 runner 接入、测试链迁移与诊断投影收口：进行中">
           <div class="ticket-body">
             <div class="ticket-head">
               <a class="ticket-title" href="issues/02-runner-wiring.md">02. runner 接入、测试链迁移与诊断投影收口</a>
-              <span class="status status-pending">待开始</span>
+              <span class="status status-in_progress">进行中</span>
             </div>
             <dl class="fields">
               <div><dt>Blocked by</dt><dd>[01 研究台账模块与固定语料保真](01-research-ledger-module.md)</dd></div>
-              <div><dt>Owner</dt><dd>—</dd></div>
+              <div><dt>Owner</dt><dd>impl-research-ledger-02</dd></div>
               <div><dt>Commit</dt><dd>—</dd></div>
             </dl>
             <div class="criteria"><span class="label">验收标准</span><ul><li>`_verify_answer_node` 改为台账驱动：保留 `retrieval_outcomes`/`retrieval_failures` 计算、`claims_removed` 初始化与 `if scope:` 守卫；延迟导入 `build_research_ledger` 并以 `build_research_ledger(scope, evidence_cards, service_failures=retrieval_failures)` 构建；正常路径 `compose_research_answer(answer, ledger.analyses)`；重建后 `if ledger is not None: answer = ensure_research_sections(answer, ledger.analyses)`；在现有 `diagnostics = result.setdefault(&quot;diagnostics&quot;, {})` 位置写入 `result.update(ledger.result_entries)` 与 `diagnostics.update(ledger.diagnostics(claims_removed))`；删除八段 analyze 调用、八个局部变量、手工 `analyses` 与整段诊断/结果投影；资料缺口、覆盖限制、核验/重建/补追加、`session.finalize`、发布、trace、`retrieval_outcomes`、失败缺口与其余 diagnostics 的键值/顺序不变；无研究范围分支仍不构建台账、行为不变。</li><li>迁移测试链：`tests/test_judgment_analysis.py` 3 处、`tests/test_growth_analysis.py` 3 处与 `tests/test_investment_fidelity.py` 的 `_sections()` 完整 8 连改为经台账取得分析（scope 按测试所需构造；fidelity 保留 `AS_OF`、`SERVICE_FAILURES` 与 `resolve_framework(&quot;ai-chain-growth&quot;,&quot;v1&quot;)`），断言与三个既有 fidelity fixture 不改；逐条确认 judgment 直调用例在 market/valuation 由 `None` 变为真实空结果后仍通过，并记录仅测试输入变化；保留直接单函数测试、`test_analysis_reads_the_frozen_snapshot_after_registry_changes`、framework/valuation/comparability 短链与 `test_section_composition.py`；若某条既有断言确需修改，停下走中转协议。</li><li>向 `tests/test_research_ledger.py` 追加结构断言：runner AST 不导入/不调用八个 `analyze_*` 名；runner AST 字符串字面量不含八个 result 键与 `model_claims_removed`；台账源码/符号持有八个 `analyze_*`、八个 result 键与 `model_claims_removed`，且不导入 `section_composition`、`evidence_card`、`period_amount`、`numeric_evidence` 或任何分析模块私有名。</li><li>既有测试断言与 fixture 不改且全部通过；定向 19 文件离线命令（含 `tests/test_research_ledger.py`）通过、`--collect-only` 分文件计数与运行一致；`git diff --check` 与 `bash -n docs/project-tracking/init.sh` 通过。</li><li>更新 `docs/ARCHITECTURE.md`（台账职责、唯一 DAG/诊断投影归属、runner 接入、测试迁移、保留的 2 处私有引用）与 `docs/QUALITY.md`（本批记录、保真证据、命令与计数、未验证范围、缺陷①仍未修）；勾选验收项并在 Comments 记录；提交 commit（不推送）。</li></ul></div>

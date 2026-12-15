@@ -11,16 +11,19 @@
   },
   "tickets": {
     "01": {
-      "status": "in_progress",
-      "owner": "impl-research-ledger-01"
+      "status": "done",
+      "owner": "impl-research-ledger-01",
+      "commit": "2beddc8",
+      "tests": "test_research_ledger 8 passed; 冒烟 5 文件 28 passed"
     },
     "02": {
-      "status": "pending"
+      "status": "in_progress",
+      "owner": "impl-research-ledger-02"
     },
     "03": {
       "status": "pending"
     }
   },
   "waiting": [],
-  "updatedAt": "2026-12-15T18:46:37+08:00"
+  "updatedAt": "2026-12-15T18:58:05+08:00"
 }
