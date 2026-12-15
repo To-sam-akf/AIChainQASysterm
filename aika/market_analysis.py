@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import re
 from datetime import date
-from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from decimal import Decimal, ROUND_HALF_UP
 from typing import Any, Iterable, Mapping
 
 from aika.evidence_card import (
@@ -21,6 +21,13 @@ from aika.evidence_card import (
     citation,
     citation_order,
     source_text,
+)
+from aika.period_amount import (
+    cutoff_date,
+    date_label,
+    finite_decimal,
+    not_after_cutoff,
+    parse_dates,
 )
 
 _HEADING = "## 大盘环境"
@@ -42,12 +49,6 @@ CANONICAL_INDEX = {"上证综指": "上证指数", "创业板指数": "创业板
 # names; only separators may appear between those names.
 INDEX_SEPARATOR = re.compile(r"^[、,，/和与及跟\s]*$")
 
-DATE_PATTERNS = (
-    re.compile(r"(?P<year>(?:19|20)\d{2})\s*年\s*(?P<month>1[0-2]|0?[1-9])\s*月"
-               r"\s*(?P<day>3[01]|[12]\d|0?[1-9])\s*日"),
-    re.compile(r"(?P<year>(?:19|20)\d{2})[-/](?P<month>1[0-2]|0?[1-9])"
-               r"[-/](?P<day>3[01]|[12]\d|0?[1-9])"),
-)
 QUOTE = re.compile(r"(?<![\d.])(?P<value>\d[\d,]*(?:\.\d+)?)\s*(?P<unit>点)")
 FORECAST = re.compile(
     r"预计|预测|料将|有望|目标(?:点位|位|价)|上看|下看|看多|看空|"
@@ -75,49 +76,6 @@ def _sentences(text: str) -> list[tuple[int, int]]:
     return [(begin, end) for begin, end in spans if text[begin:end].strip()]
 
 
-def _parse_date(match: re.Match[str]) -> date | None:
-    try:
-        return date(int(match["year"]), int(match["month"]), int(match["day"]))
-    except ValueError:
-        return None
-
-
-def _dates(text: str) -> list[tuple[int, date]]:
-    output: list[tuple[int, date]] = []
-    for pattern in DATE_PATTERNS:
-        for match in pattern.finditer(text):
-            parsed = _parse_date(match)
-            if parsed is not None:
-                output.append((match.start(), parsed))
-    output.sort(key=lambda row: row[0])
-    return output
-
-
-def _date_label(value: date) -> str:
-    return f"{value.year}年{value.month}月{value.day}日"
-
-
-def _cutoff_date(as_of: str) -> date | None:
-    """Resolve the frozen analysis cutoff date (Beijing time), if provided."""
-    value = str(as_of or "").strip()
-    if not value:
-        return None
-    try:
-        from aika.as_of import parse_cutoff
-        parsed = parse_cutoff(value)
-    except (ValueError, TypeError):
-        return None
-    return parsed.date if parsed else None
-
-
-def _decimal(value: Any) -> Decimal | None:
-    try:
-        number = Decimal(str(value).replace(",", ""))
-    except (InvalidOperation, ValueError):
-        return None
-    return number if number.is_finite() else None
-
-
 def _signed(value: Decimal, suffix: str = "") -> str:
     rounded = value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
     if rounded == 0:
@@ -126,8 +84,8 @@ def _signed(value: Decimal, suffix: str = "") -> str:
 
 
 def _change(first: Mapping[str, Any], last: Mapping[str, Any]) -> dict[str, Any]:
-    first_value = _decimal(first["value"])
-    last_value = _decimal(last["value"])
+    first_value = finite_decimal(first["value"])
+    last_value = finite_decimal(last["value"])
     citations = sorted({str(first.get("citation_id") or ""), str(last.get("citation_id") or "")}
                        - {""}, key=citation_order)
     pair = {"from": first["raw"], "to": last["raw"], "citations": citations}
@@ -224,7 +182,7 @@ def _read_observations(text: str, card: Any, cutoff: date | None) -> dict[str, l
             forecasts.append({"reason": "证据中出现对大盘的预测，未作为已发生行情",
                               "citation_id": citation_id})
 
-        dates = _dates(sentence)
+        dates = parse_dates(sentence)
         for index_match, quote in _index_quote_pairs(sentence):
             if forecast is not None and (index_match.start() > forecast.start()
                                          or quote.start() > forecast.start()):
@@ -241,12 +199,12 @@ def _read_observations(text: str, card: Any, cutoff: date | None) -> dict[str, l
                                      "citation_id": citation_id, "source": source,
                                      "missing": ["日期"]})
                 continue
-            if cutoff is not None and parsed_date > cutoff:
+            if not not_after_cutoff(parsed_date, cutoff):
                 excluded.append({"reason": "行情日期晚于分析时点",
                                  "citation_id": citation_id})
                 continue
             row = {"name": name, "date": parsed_date.isoformat(),
-                   "date_label": _date_label(parsed_date), "value": value, "raw": raw,
+                   "date_label": date_label(parsed_date), "value": value, "raw": raw,
                    "unit": "点", "citation_id": citation_id, "source": source}
             if not source:
                 unattributed.append({**row, "missing": ["来源"]})
@@ -298,7 +256,7 @@ def analyze_market(company: str, cards: Iterable[Any], *, full_name: str = "",
         return None
     scope = ResearchScope(company=company, full_name=str(full_name or ""),
                           stock_code=stock_code)
-    cutoff = _cutoff_date(as_of)
+    cutoff = cutoff_date(as_of)
     observations: list[dict[str, Any]] = []
     unattributed: list[dict[str, Any]] = []
     excluded: list[dict[str, Any]] = []

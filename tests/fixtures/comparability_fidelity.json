@@ -1,0 +1,1917 @@
+{
+  "financial": {
+    "currency_different": {
+      "analysis": {
+        "citation_ids": [
+          "E1"
+        ],
+        "company": "浪潮信息",
+        "full_name": "",
+        "gaps": [
+          "营业收入币种不同（美元、人民币），缺少同一币种的换算依据，不可比，未计算增速。",
+          "缺少可核验的归母净利润数据。",
+          "缺少可核验的经营活动产生的现金流量净额数据。"
+        ],
+        "metrics": [
+          {
+            "comparison": {
+              "citations": [
+                "E1"
+              ],
+              "current": {
+                "citation_id": "E1",
+                "currency": "CNY",
+                "period": "2025年度",
+                "raw": "12,000万元",
+                "scope": "",
+                "source": "2025年年度报告",
+                "unit": "万元",
+                "value": "12000"
+              },
+              "prior": {
+                "citation_id": "E1",
+                "currency": "USD",
+                "period": "2024年度",
+                "raw": "1亿美元",
+                "scope": "",
+                "source": "2025年年度报告",
+                "unit": "亿美元",
+                "value": "1"
+              },
+              "reason": "币种不同（美元、人民币），缺少同一币种的换算依据，不可比，未计算增速",
+              "status": "not_comparable"
+            },
+            "key": "revenue",
+            "label": "营业收入"
+          },
+          {
+            "comparison": {
+              "reason": "缺少可核验的财务数据，未计算同期变化",
+              "status": "missing"
+            },
+            "key": "net_profit",
+            "label": "归母净利润"
+          },
+          {
+            "comparison": {
+              "reason": "缺少可核验的财务数据，未计算同期变化",
+              "status": "missing"
+            },
+            "key": "operating_cash_flow",
+            "label": "经营活动产生的现金流量净额"
+          }
+        ],
+        "section_title": "## 财务与确定性计算",
+        "stock_code": "",
+        "third_party_leads": [],
+        "version": 1
+      },
+      "rendered": "## 财务与确定性计算\n\n本节只使用分析时点前已公开的公司正式披露，保留原值、单位、公式与引用；不可比或分母为零时不输出增速。\n\n- 营业收入：2024年度 1亿美元；2025年度 12,000万元；币种不同（美元、人民币），缺少同一币种的换算依据，不可比，未计算增速。 [E1]（来源：2025年年度报告）\n- 归母净利润：缺少可核验的财务数据，未计算同期变化。\n- 经营活动产生的现金流量净额：缺少可核验的财务数据，未计算同期变化。\n- 资料缺口：营业收入币种不同（美元、人民币），缺少同一币种的换算依据，不可比，未计算增速。\n- 资料缺口：缺少可核验的归母净利润数据。\n- 资料缺口：缺少可核验的经营活动产生的现金流量净额数据。"
+    },
+    "foreign_first_period": {
+      "analysis": {
+        "citation_ids": [
+          "E1"
+        ],
+        "company": "浪潮信息",
+        "full_name": "",
+        "gaps": [
+          "营业收入首期确定性计算仅覆盖人民币口径，外币数据未计算增速。",
+          "缺少可核验的归母净利润数据。",
+          "缺少可核验的经营活动产生的现金流量净额数据。"
+        ],
+        "metrics": [
+          {
+            "comparison": {
+              "citations": [
+                "E1"
+              ],
+              "current": {
+                "citation_id": "E1",
+                "currency": "USD",
+                "period": "2025年度",
+                "raw": "1.2亿美元",
+                "scope": "",
+                "source": "2025年年度报告",
+                "unit": "亿美元",
+                "value": "1.2"
+              },
+              "prior": {
+                "citation_id": "E1",
+                "currency": "USD",
+                "period": "2024年度",
+                "raw": "1亿美元",
+                "scope": "",
+                "source": "2025年年度报告",
+                "unit": "亿美元",
+                "value": "1"
+              },
+              "reason": "首期确定性计算仅覆盖人民币口径，外币数据未计算增速",
+              "status": "not_comparable"
+            },
+            "key": "revenue",
+            "label": "营业收入"
+          },
+          {
+            "comparison": {
+              "reason": "缺少可核验的财务数据，未计算同期变化",
+              "status": "missing"
+            },
+            "key": "net_profit",
+            "label": "归母净利润"
+          },
+          {
+            "comparison": {
+              "reason": "缺少可核验的财务数据，未计算同期变化",
+              "status": "missing"
+            },
+            "key": "operating_cash_flow",
+            "label": "经营活动产生的现金流量净额"
+          }
+        ],
+        "section_title": "## 财务与确定性计算",
+        "stock_code": "",
+        "third_party_leads": [],
+        "version": 1
+      },
+      "rendered": "## 财务与确定性计算\n\n本节只使用分析时点前已公开的公司正式披露，保留原值、单位、公式与引用；不可比或分母为零时不输出增速。\n\n- 营业收入：2024年度 1亿美元；2025年度 1.2亿美元；首期确定性计算仅覆盖人民币口径，外币数据未计算增速。 [E1]（来源：2025年年度报告）\n- 归母净利润：缺少可核验的财务数据，未计算同期变化。\n- 经营活动产生的现金流量净额：缺少可核验的财务数据，未计算同期变化。\n- 资料缺口：营业收入首期确定性计算仅覆盖人民币口径，外币数据未计算增速。\n- 资料缺口：缺少可核验的归母净利润数据。\n- 资料缺口：缺少可核验的经营活动产生的现金流量净额数据。"
+    },
+    "negative_prior": {
+      "analysis": {
+        "citation_ids": [
+          "E1"
+        ],
+        "company": "浪潮信息",
+        "full_name": "",
+        "gaps": [
+          "缺少可核验的营业收入数据。",
+          "归母净利润上期为负值，增速方向易误读，不可比，未计算增速。",
+          "缺少可核验的经营活动产生的现金流量净额数据。"
+        ],
+        "metrics": [
+          {
+            "comparison": {
+              "reason": "缺少可核验的财务数据，未计算同期变化",
+              "status": "missing"
+            },
+            "key": "revenue",
+            "label": "营业收入"
+          },
+          {
+            "comparison": {
+              "citations": [
+                "E1"
+              ],
+              "current": {
+                "citation_id": "E1",
+                "currency": "CNY",
+                "period": "2025年度",
+                "raw": "1亿元",
+                "scope": "",
+                "source": "2025年年度报告",
+                "unit": "亿元",
+                "value": "1"
+              },
+              "prior": {
+                "citation_id": "E1",
+                "currency": "CNY",
+                "period": "2024年度",
+                "raw": "-2亿元",
+                "scope": "",
+                "source": "2025年年度报告",
+                "unit": "亿元",
+                "value": "-2"
+              },
+              "reason": "上期为负值，增速方向易误读，不可比，未计算增速",
+              "status": "not_comparable"
+            },
+            "key": "net_profit",
+            "label": "归母净利润"
+          },
+          {
+            "comparison": {
+              "reason": "缺少可核验的财务数据，未计算同期变化",
+              "status": "missing"
+            },
+            "key": "operating_cash_flow",
+            "label": "经营活动产生的现金流量净额"
+          }
+        ],
+        "section_title": "## 财务与确定性计算",
+        "stock_code": "",
+        "third_party_leads": [],
+        "version": 1
+      },
+      "rendered": "## 财务与确定性计算\n\n本节只使用分析时点前已公开的公司正式披露，保留原值、单位、公式与引用；不可比或分母为零时不输出增速。\n\n- 营业收入：缺少可核验的财务数据，未计算同期变化。\n- 归母净利润：2024年度 -2亿元；2025年度 1亿元；上期为负值，增速方向易误读，不可比，未计算增速。 [E1]（来源：2025年年度报告）\n- 经营活动产生的现金流量净额：缺少可核验的财务数据，未计算同期变化。\n- 资料缺口：缺少可核验的营业收入数据。\n- 资料缺口：归母净利润上期为负值，增速方向易误读，不可比，未计算增速。\n- 资料缺口：缺少可核验的经营活动产生的现金流量净额数据。"
+    },
+    "period_different": {
+      "analysis": {
+        "citation_ids": [
+          "E1"
+        ],
+        "company": "浪潮信息",
+        "full_name": "",
+        "gaps": [
+          "营业收入期间不同（2025年第一季度、2025年度），不可比，未计算增速。",
+          "缺少可核验的归母净利润数据。",
+          "缺少可核验的经营活动产生的现金流量净额数据。"
+        ],
+        "metrics": [
+          {
+            "comparison": {
+              "citations": [
+                "E1"
+              ],
+              "current": {
+                "citation_id": "E1",
+                "currency": "CNY",
+                "period": "2025年度",
+                "raw": "12,000万元",
+                "scope": "",
+                "source": "2025年年度报告",
+                "unit": "万元",
+                "value": "12000"
+              },
+              "prior": {
+                "citation_id": "E1",
+                "currency": "CNY",
+                "period": "2025年第一季度",
+                "raw": "3,000万元",
+                "scope": "",
+                "source": "2025年年度报告",
+                "unit": "万元",
+                "value": "3000"
+              },
+              "reason": "期间不同（2025年第一季度、2025年度），不可比，未计算增速",
+              "status": "not_comparable"
+            },
+            "key": "revenue",
+            "label": "营业收入"
+          },
+          {
+            "comparison": {
+              "reason": "缺少可核验的财务数据，未计算同期变化",
+              "status": "missing"
+            },
+            "key": "net_profit",
+            "label": "归母净利润"
+          },
+          {
+            "comparison": {
+              "reason": "缺少可核验的财务数据，未计算同期变化",
+              "status": "missing"
+            },
+            "key": "operating_cash_flow",
+            "label": "经营活动产生的现金流量净额"
+          }
+        ],
+        "section_title": "## 财务与确定性计算",
+        "stock_code": "",
+        "third_party_leads": [],
+        "version": 1
+      },
+      "rendered": "## 财务与确定性计算\n\n本节只使用分析时点前已公开的公司正式披露，保留原值、单位、公式与引用；不可比或分母为零时不输出增速。\n\n- 营业收入：2025年第一季度 3,000万元；2025年度 12,000万元；期间不同（2025年第一季度、2025年度），不可比，未计算增速。 [E1]（来源：2025年年度报告）\n- 归母净利润：缺少可核验的财务数据，未计算同期变化。\n- 经营活动产生的现金流量净额：缺少可核验的财务数据，未计算同期变化。\n- 资料缺口：营业收入期间不同（2025年第一季度、2025年度），不可比，未计算增速。\n- 资料缺口：缺少可核验的归母净利润数据。\n- 资料缺口：缺少可核验的经营活动产生的现金流量净额数据。"
+    },
+    "same_period_conflict": {
+      "analysis": {
+        "citation_ids": [
+          "E1"
+        ],
+        "company": "浪潮信息",
+        "full_name": "",
+        "gaps": [
+          "营业收入存在口径冲突或不可排序的数值，未输出增速。",
+          "缺少可核验的归母净利润数据。",
+          "缺少可核验的经营活动产生的现金流量净额数据。"
+        ],
+        "metrics": [
+          {
+            "comparison": {
+              "citations": [
+                "E1"
+              ],
+              "period": "2025年度",
+              "reason": "同一期间（2025年度）存在不同数值，未计算增速",
+              "status": "conflict",
+              "values": [
+                {
+                  "citation_id": "E1",
+                  "currency": "CNY",
+                  "period": "2025年度",
+                  "raw": "12,000万元",
+                  "scope": "",
+                  "source": "2025年年度报告",
+                  "unit": "万元",
+                  "value": "12000"
+                },
+                {
+                  "citation_id": "E1",
+                  "currency": "CNY",
+                  "period": "2025年度",
+                  "raw": "13,000万元",
+                  "scope": "",
+                  "source": "2025年年度报告",
+                  "unit": "万元",
+                  "value": "13000"
+                }
+              ]
+            },
+            "key": "revenue",
+            "label": "营业收入"
+          },
+          {
+            "comparison": {
+              "reason": "缺少可核验的财务数据，未计算同期变化",
+              "status": "missing"
+            },
+            "key": "net_profit",
+            "label": "归母净利润"
+          },
+          {
+            "comparison": {
+              "reason": "缺少可核验的财务数据，未计算同期变化",
+              "status": "missing"
+            },
+            "key": "operating_cash_flow",
+            "label": "经营活动产生的现金流量净额"
+          }
+        ],
+        "section_title": "## 财务与确定性计算",
+        "stock_code": "",
+        "third_party_leads": [],
+        "version": 1
+      },
+      "rendered": "## 财务与确定性计算\n\n本节只使用分析时点前已公开的公司正式披露，保留原值、单位、公式与引用；不可比或分母为零时不输出增速。\n\n- 营业收入：2025年度 12,000万元；13,000万元；存在不同数值，未计算增速。 [E1]（来源：2025年年度报告）\n- 归母净利润：缺少可核验的财务数据，未计算同期变化。\n- 经营活动产生的现金流量净额：缺少可核验的财务数据，未计算同期变化。\n- 资料缺口：营业收入存在口径冲突或不可排序的数值，未输出增速。\n- 资料缺口：缺少可核验的归母净利润数据。\n- 资料缺口：缺少可核验的经营活动产生的现金流量净额数据。"
+    },
+    "same_year_different_quarter": {
+      "analysis": {
+        "citation_ids": [
+          "E1"
+        ],
+        "company": "浪潮信息",
+        "full_name": "",
+        "gaps": [
+          "营业收入期间不同（2025年第一季度、2025年第三季度），不可比，未计算增速。",
+          "缺少可核验的归母净利润数据。",
+          "缺少可核验的经营活动产生的现金流量净额数据。"
+        ],
+        "metrics": [
+          {
+            "comparison": {
+              "citations": [
+                "E1"
+              ],
+              "current": {
+                "citation_id": "E1",
+                "currency": "CNY",
+                "period": "2025年第三季度",
+                "raw": "4,000万元",
+                "scope": "",
+                "source": "2025年年度报告",
+                "unit": "万元",
+                "value": "4000"
+              },
+              "prior": {
+                "citation_id": "E1",
+                "currency": "CNY",
+                "period": "2025年第一季度",
+                "raw": "3,000万元",
+                "scope": "",
+                "source": "2025年年度报告",
+                "unit": "万元",
+                "value": "3000"
+              },
+              "reason": "期间不同（2025年第一季度、2025年第三季度），不可比，未计算增速",
+              "status": "not_comparable"
+            },
+            "key": "revenue",
+            "label": "营业收入"
+          },
+          {
+            "comparison": {
+              "reason": "缺少可核验的财务数据，未计算同期变化",
+              "status": "missing"
+            },
+            "key": "net_profit",
+            "label": "归母净利润"
+          },
+          {
+            "comparison": {
+              "reason": "缺少可核验的财务数据，未计算同期变化",
+              "status": "missing"
+            },
+            "key": "operating_cash_flow",
+            "label": "经营活动产生的现金流量净额"
+          }
+        ],
+        "section_title": "## 财务与确定性计算",
+        "stock_code": "",
+        "third_party_leads": [],
+        "version": 1
+      },
+      "rendered": "## 财务与确定性计算\n\n本节只使用分析时点前已公开的公司正式披露，保留原值、单位、公式与引用；不可比或分母为零时不输出增速。\n\n- 营业收入：2025年第一季度 3,000万元；2025年第三季度 4,000万元；期间不同（2025年第一季度、2025年第三季度），不可比，未计算增速。 [E1]（来源：2025年年度报告）\n- 归母净利润：缺少可核验的财务数据，未计算同期变化。\n- 经营活动产生的现金流量净额：缺少可核验的财务数据，未计算同期变化。\n- 资料缺口：营业收入期间不同（2025年第一季度、2025年第三季度），不可比，未计算增速。\n- 资料缺口：缺少可核验的归母净利润数据。\n- 资料缺口：缺少可核验的经营活动产生的现金流量净额数据。"
+    },
+    "scope_different": {
+      "analysis": {
+        "citation_ids": [
+          "E1"
+        ],
+        "company": "浪潮信息",
+        "full_name": "",
+        "gaps": [
+          "营业收入合并范围不同（母公司口径、合并口径），不可比，未计算增速。",
+          "缺少可核验的归母净利润数据。",
+          "缺少可核验的经营活动产生的现金流量净额数据。"
+        ],
+        "metrics": [
+          {
+            "comparison": {
+              "citations": [
+                "E1"
+              ],
+              "current": {
+                "citation_id": "E1",
+                "currency": "CNY",
+                "period": "2025年度",
+                "raw": "12,000万元",
+                "scope": "consolidated",
+                "source": "2025年年度报告",
+                "unit": "万元",
+                "value": "12000"
+              },
+              "prior": {
+                "citation_id": "E1",
+                "currency": "CNY",
+                "period": "2024年度",
+                "raw": "1亿元",
+                "scope": "parent",
+                "source": "2025年年度报告",
+                "unit": "亿元",
+                "value": "1"
+              },
+              "reason": "合并范围不同（母公司口径、合并口径），不可比，未计算增速",
+              "status": "not_comparable"
+            },
+            "key": "revenue",
+            "label": "营业收入"
+          },
+          {
+            "comparison": {
+              "reason": "缺少可核验的财务数据，未计算同期变化",
+              "status": "missing"
+            },
+            "key": "net_profit",
+            "label": "归母净利润"
+          },
+          {
+            "comparison": {
+              "reason": "缺少可核验的财务数据，未计算同期变化",
+              "status": "missing"
+            },
+            "key": "operating_cash_flow",
+            "label": "经营活动产生的现金流量净额"
+          }
+        ],
+        "section_title": "## 财务与确定性计算",
+        "stock_code": "",
+        "third_party_leads": [],
+        "version": 1
+      },
+      "rendered": "## 财务与确定性计算\n\n本节只使用分析时点前已公开的公司正式披露，保留原值、单位、公式与引用；不可比或分母为零时不输出增速。\n\n- 营业收入：2024年度 1亿元；2025年度 12,000万元；合并范围不同（母公司口径、合并口径），不可比，未计算增速。 [E1]（来源：2025年年度报告）\n- 归母净利润：缺少可核验的财务数据，未计算同期变化。\n- 经营活动产生的现金流量净额：缺少可核验的财务数据，未计算同期变化。\n- 资料缺口：营业收入合并范围不同（母公司口径、合并口径），不可比，未计算增速。\n- 资料缺口：缺少可核验的归母净利润数据。\n- 资料缺口：缺少可核验的经营活动产生的现金流量净额数据。"
+    },
+    "zero_prior": {
+      "analysis": {
+        "citation_ids": [
+          "E1"
+        ],
+        "company": "浪潮信息",
+        "full_name": "",
+        "gaps": [
+          "缺少可核验的营业收入数据。",
+          "归母净利润上期为零，未输出增速。",
+          "缺少可核验的经营活动产生的现金流量净额数据。"
+        ],
+        "metrics": [
+          {
+            "comparison": {
+              "reason": "缺少可核验的财务数据，未计算同期变化",
+              "status": "missing"
+            },
+            "key": "revenue",
+            "label": "营业收入"
+          },
+          {
+            "comparison": {
+              "citations": [
+                "E1"
+              ],
+              "current": {
+                "citation_id": "E1",
+                "currency": "CNY",
+                "period": "2025年度",
+                "raw": "5,000万元",
+                "scope": "",
+                "source": "2025年年度报告",
+                "unit": "万元",
+                "value": "5000"
+              },
+              "prior": {
+                "citation_id": "E1",
+                "currency": "CNY",
+                "period": "2024年度",
+                "raw": "0元",
+                "scope": "",
+                "source": "2025年年度报告",
+                "unit": "元",
+                "value": "0"
+              },
+              "reason": "上期值为零，分母为零，未计算增速",
+              "status": "zero_denominator"
+            },
+            "key": "net_profit",
+            "label": "归母净利润"
+          },
+          {
+            "comparison": {
+              "reason": "缺少可核验的财务数据，未计算同期变化",
+              "status": "missing"
+            },
+            "key": "operating_cash_flow",
+            "label": "经营活动产生的现金流量净额"
+          }
+        ],
+        "section_title": "## 财务与确定性计算",
+        "stock_code": "",
+        "third_party_leads": [],
+        "version": 1
+      },
+      "rendered": "## 财务与确定性计算\n\n本节只使用分析时点前已公开的公司正式披露，保留原值、单位、公式与引用；不可比或分母为零时不输出增速。\n\n- 营业收入：缺少可核验的财务数据，未计算同期变化。\n- 归母净利润：2024年度 0元 → 2025年度 5,000万元；上期值为零，分母为零，未计算增速。 [E1]（来源：2025年年度报告）\n- 经营活动产生的现金流量净额：缺少可核验的财务数据，未计算同期变化。\n- 资料缺口：缺少可核验的营业收入数据。\n- 资料缺口：归母净利润上期为零，未输出增速。\n- 资料缺口：缺少可核验的经营活动产生的现金流量净额数据。"
+    }
+  },
+  "industry": {
+    "caliber_change": {
+      "analysis": {
+        "citation_ids": [
+          "E1"
+        ],
+        "company": "浪潮信息",
+        "composite_score": null,
+        "full_name": "",
+        "gaps": [
+          "AI服务器出货量统计口径不同（中国大陆、规模以上、全球、规模以上），不可直接比较，未给出方向。"
+        ],
+        "indicators": [
+          {
+            "applicability": "指标主题“AI服务器”与公司所处细分行业“AI服务器”一致，用于观察该环节的行业景气。",
+            "caliber": {
+              "definition": "规模以上",
+              "region": "中国大陆"
+            },
+            "caliber_text": "中国大陆、规模以上",
+            "citation_ids": [
+              "E1"
+            ],
+            "comparison": {
+              "citations": [
+                "E1"
+              ],
+              "current": {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年第四季度",
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万台",
+                "value": "1,500万台"
+              },
+              "prior": {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年第三季度",
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万台",
+                "value": "1,200万台"
+              },
+              "reason": "统计口径不同（中国大陆、规模以上、全球、规模以上），不可直接比较，未给出方向",
+              "status": "not_comparable"
+            },
+            "key": "shipment",
+            "name": "AI服务器出货量",
+            "observations": [
+              {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年第三季度",
+                "period_key": {
+                  "grain": "quarter_3",
+                  "label": "2025年第三季度",
+                  "year": 2025
+                },
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万台",
+                "value": "1,200万台"
+              },
+              {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年第四季度",
+                "period_key": {
+                  "grain": "quarter_4",
+                  "label": "2025年第四季度",
+                  "year": 2025
+                },
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万台",
+                "value": "1,500万台"
+              }
+            ],
+            "publisher": "国家统计局",
+            "publisher_class": "official"
+          }
+        ],
+        "method_note": "不生成跨指标景气总分：不同指标口径不同，不能相加或加权；方向只来自同一指标、同一发布机构、同一统计口径的可比观察值，单期或口径不同的数据只保留事实并说明趋势缺口。",
+        "section_title": "## 行业景气",
+        "segment": "AI服务器",
+        "segment_source": "provided",
+        "stock_code": "",
+        "third_party_leads": [],
+        "unattributed": [],
+        "version": 1
+      },
+      "rendered": "## 行业景气\n\n- 细分行业：AI服务器（来自公司目录的产业链环节，仅用于筛选适用指标，不代表景气判断）。\n- 指标：AI服务器出货量\n  - 适用理由：指标主题“AI服务器”与公司所处细分行业“AI服务器”一致，用于观察该环节的行业景气。\n  - 发布机构：国家统计局（机构统计）。\n  - 统计口径：中国大陆、规模以上。\n  - 期间与可比值：2025年第三季度 1,200万台 [E1]；2025年第四季度 1,500万台 [E1]（来源：AI服务器行业统计季报）。\n  - 趋势缺口：统计口径不同（中国大陆、规模以上、全球、规模以上），不可直接比较，未给出方向；两期可用事实已保留。\n- 资料缺口：AI服务器出货量统计口径不同（中国大陆、规模以上、全球、规模以上），不可直接比较，未给出方向。\n- 方法边界：不生成跨指标景气总分：不同指标口径不同，不能相加或加权；方向只来自同一指标、同一发布机构、同一统计口径的可比观察值，单期或口径不同的数据只保留事实并说明趋势缺口。"
+    },
+    "caliber_unannotated": {
+      "analysis": {
+        "citation_ids": [
+          "E1"
+        ],
+        "company": "浪潮信息",
+        "composite_score": null,
+        "full_name": "",
+        "gaps": [
+          "AI服务器出货量缺少统计口径标注，未确认口径一致。",
+          "AI服务器出货量统计口径未标注，不能确认两期同口径，未给出方向。"
+        ],
+        "indicators": [
+          {
+            "applicability": "指标主题“AI服务器”与公司所处细分行业“AI服务器”一致，用于观察该环节的行业景气。",
+            "caliber": {
+              "definition": "",
+              "region": ""
+            },
+            "caliber_text": "未标注",
+            "citation_ids": [
+              "E1"
+            ],
+            "comparison": {
+              "citations": [
+                "E1"
+              ],
+              "current": {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年第四季度",
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万台",
+                "value": "1,500万台"
+              },
+              "prior": {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年第三季度",
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万台",
+                "value": "1,200万台"
+              },
+              "reason": "统计口径未标注，不能确认两期同口径，未给出方向",
+              "status": "not_comparable"
+            },
+            "key": "shipment",
+            "name": "AI服务器出货量",
+            "observations": [
+              {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年第三季度",
+                "period_key": {
+                  "grain": "quarter_3",
+                  "label": "2025年第三季度",
+                  "year": 2025
+                },
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万台",
+                "value": "1,200万台"
+              },
+              {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年第四季度",
+                "period_key": {
+                  "grain": "quarter_4",
+                  "label": "2025年第四季度",
+                  "year": 2025
+                },
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万台",
+                "value": "1,500万台"
+              }
+            ],
+            "publisher": "国家统计局",
+            "publisher_class": "official"
+          }
+        ],
+        "method_note": "不生成跨指标景气总分：不同指标口径不同，不能相加或加权；方向只来自同一指标、同一发布机构、同一统计口径的可比观察值，单期或口径不同的数据只保留事实并说明趋势缺口。",
+        "section_title": "## 行业景气",
+        "segment": "AI服务器",
+        "segment_source": "provided",
+        "stock_code": "",
+        "third_party_leads": [],
+        "unattributed": [],
+        "version": 1
+      },
+      "rendered": "## 行业景气\n\n- 细分行业：AI服务器（来自公司目录的产业链环节，仅用于筛选适用指标，不代表景气判断）。\n- 指标：AI服务器出货量\n  - 适用理由：指标主题“AI服务器”与公司所处细分行业“AI服务器”一致，用于观察该环节的行业景气。\n  - 发布机构：国家统计局（机构统计）。\n  - 统计口径：未标注。\n  - 期间与可比值：2025年第三季度 1,200万台 [E1]；2025年第四季度 1,500万台 [E1]（来源：AI服务器行业统计季报）。\n  - 趋势缺口：统计口径未标注，不能确认两期同口径，未给出方向；两期可用事实已保留。\n- 资料缺口：AI服务器出货量缺少统计口径标注，未确认口径一致。\n- 资料缺口：AI服务器出货量统计口径未标注，不能确认两期同口径，未给出方向。\n- 方法边界：不生成跨指标景气总分：不同指标口径不同，不能相加或加权；方向只来自同一指标、同一发布机构、同一统计口径的可比观察值，单期或口径不同的数据只保留事实并说明趋势缺口。"
+    },
+    "period_caliber_different": {
+      "analysis": {
+        "citation_ids": [
+          "E1"
+        ],
+        "company": "浪潮信息",
+        "composite_score": null,
+        "full_name": "",
+        "gaps": [
+          "AI服务器出货量期间口径不同（2025年第三季度、2025年度），不可直接比较，未给出方向。"
+        ],
+        "indicators": [
+          {
+            "applicability": "指标主题“AI服务器”与公司所处细分行业“AI服务器”一致，用于观察该环节的行业景气。",
+            "caliber": {
+              "definition": "规模以上",
+              "region": "中国大陆"
+            },
+            "caliber_text": "中国大陆、规模以上",
+            "citation_ids": [
+              "E1"
+            ],
+            "comparison": {
+              "citations": [
+                "E1"
+              ],
+              "current": {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年度",
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万台",
+                "value": "5,000万台"
+              },
+              "prior": {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年第三季度",
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万台",
+                "value": "1,200万台"
+              },
+              "reason": "期间口径不同（2025年第三季度、2025年度），不可直接比较，未给出方向",
+              "status": "not_comparable"
+            },
+            "key": "shipment",
+            "name": "AI服务器出货量",
+            "observations": [
+              {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年第三季度",
+                "period_key": {
+                  "grain": "quarter_3",
+                  "label": "2025年第三季度",
+                  "year": 2025
+                },
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万台",
+                "value": "1,200万台"
+              },
+              {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年度",
+                "period_key": {
+                  "grain": "annual",
+                  "label": "2025年度",
+                  "year": 2025
+                },
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万台",
+                "value": "5,000万台"
+              }
+            ],
+            "publisher": "国家统计局",
+            "publisher_class": "official"
+          }
+        ],
+        "method_note": "不生成跨指标景气总分：不同指标口径不同，不能相加或加权；方向只来自同一指标、同一发布机构、同一统计口径的可比观察值，单期或口径不同的数据只保留事实并说明趋势缺口。",
+        "section_title": "## 行业景气",
+        "segment": "AI服务器",
+        "segment_source": "provided",
+        "stock_code": "",
+        "third_party_leads": [],
+        "unattributed": [],
+        "version": 1
+      },
+      "rendered": "## 行业景气\n\n- 细分行业：AI服务器（来自公司目录的产业链环节，仅用于筛选适用指标，不代表景气判断）。\n- 指标：AI服务器出货量\n  - 适用理由：指标主题“AI服务器”与公司所处细分行业“AI服务器”一致，用于观察该环节的行业景气。\n  - 发布机构：国家统计局（机构统计）。\n  - 统计口径：中国大陆、规模以上。\n  - 期间与可比值：2025年第三季度 1,200万台 [E1]；2025年度 5,000万台 [E1]（来源：AI服务器行业统计季报）。\n  - 趋势缺口：期间口径不同（2025年第三季度、2025年度），不可直接比较，未给出方向；两期可用事实已保留。\n- 资料缺口：AI服务器出货量期间口径不同（2025年第三季度、2025年度），不可直接比较，未给出方向。\n- 方法边界：不生成跨指标景气总分：不同指标口径不同，不能相加或加权；方向只来自同一指标、同一发布机构、同一统计口径的可比观察值，单期或口径不同的数据只保留事实并说明趋势缺口。"
+    },
+    "publisher_different": {
+      "analysis": {
+        "citation_ids": [
+          "E1"
+        ],
+        "company": "浪潮信息",
+        "composite_score": null,
+        "full_name": "",
+        "gaps": [
+          "AI服务器出货量发布机构不同（国家统计局、工业和信息化部），不可直接比较，未给出方向。"
+        ],
+        "indicators": [
+          {
+            "applicability": "指标主题“AI服务器”与公司所处细分行业“AI服务器”一致，用于观察该环节的行业景气。",
+            "caliber": {
+              "definition": "规模以上",
+              "region": "中国大陆"
+            },
+            "caliber_text": "中国大陆、规模以上",
+            "citation_ids": [
+              "E1"
+            ],
+            "comparison": {
+              "citations": [
+                "E1"
+              ],
+              "current": {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年第四季度",
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万台",
+                "value": "1,500万台"
+              },
+              "prior": {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年第三季度",
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万台",
+                "value": "1,200万台"
+              },
+              "reason": "发布机构不同（国家统计局、工业和信息化部），不可直接比较，未给出方向",
+              "status": "not_comparable"
+            },
+            "key": "shipment",
+            "name": "AI服务器出货量",
+            "observations": [
+              {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年第三季度",
+                "period_key": {
+                  "grain": "quarter_3",
+                  "label": "2025年第三季度",
+                  "year": 2025
+                },
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万台",
+                "value": "1,200万台"
+              },
+              {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年第四季度",
+                "period_key": {
+                  "grain": "quarter_4",
+                  "label": "2025年第四季度",
+                  "year": 2025
+                },
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万台",
+                "value": "1,500万台"
+              }
+            ],
+            "publisher": "国家统计局",
+            "publisher_class": "official"
+          }
+        ],
+        "method_note": "不生成跨指标景气总分：不同指标口径不同，不能相加或加权；方向只来自同一指标、同一发布机构、同一统计口径的可比观察值，单期或口径不同的数据只保留事实并说明趋势缺口。",
+        "section_title": "## 行业景气",
+        "segment": "AI服务器",
+        "segment_source": "provided",
+        "stock_code": "",
+        "third_party_leads": [],
+        "unattributed": [],
+        "version": 1
+      },
+      "rendered": "## 行业景气\n\n- 细分行业：AI服务器（来自公司目录的产业链环节，仅用于筛选适用指标，不代表景气判断）。\n- 指标：AI服务器出货量\n  - 适用理由：指标主题“AI服务器”与公司所处细分行业“AI服务器”一致，用于观察该环节的行业景气。\n  - 发布机构：国家统计局（机构统计）。\n  - 统计口径：中国大陆、规模以上。\n  - 期间与可比值：2025年第三季度 1,200万台 [E1]；2025年第四季度 1,500万台 [E1]（来源：AI服务器行业统计季报）。\n  - 趋势缺口：发布机构不同（国家统计局、工业和信息化部），不可直接比较，未给出方向；两期可用事实已保留。\n- 资料缺口：AI服务器出货量发布机构不同（国家统计局、工业和信息化部），不可直接比较，未给出方向。\n- 方法边界：不生成跨指标景气总分：不同指标口径不同，不能相加或加权；方向只来自同一指标、同一发布机构、同一统计口径的可比观察值，单期或口径不同的数据只保留事实并说明趋势缺口。"
+    },
+    "same_length_quarters": {
+      "analysis": {
+        "citation_ids": [
+          "E1"
+        ],
+        "company": "浪潮信息",
+        "composite_score": null,
+        "full_name": "",
+        "gaps": [],
+        "indicators": [
+          {
+            "applicability": "指标主题“AI服务器”与公司所处细分行业“AI服务器”一致，用于观察该环节的行业景气。",
+            "caliber": {
+              "definition": "规模以上",
+              "region": "中国大陆"
+            },
+            "caliber_text": "中国大陆、规模以上",
+            "citation_ids": [
+              "E1"
+            ],
+            "comparison": {
+              "citations": [
+                "E1"
+              ],
+              "current": {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年第三季度",
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万台",
+                "value": "1,500万台"
+              },
+              "direction": "up",
+              "direction_label": "上升",
+              "prior": {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年第一季度",
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万台",
+                "value": "1,200万台"
+              },
+              "reason": "同指标、同发布机构、同统计口径的可比观察值",
+              "status": "direction"
+            },
+            "key": "shipment",
+            "name": "AI服务器出货量",
+            "observations": [
+              {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年第一季度",
+                "period_key": {
+                  "grain": "quarter_1",
+                  "label": "2025年第一季度",
+                  "year": 2025
+                },
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万台",
+                "value": "1,200万台"
+              },
+              {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年第三季度",
+                "period_key": {
+                  "grain": "quarter_3",
+                  "label": "2025年第三季度",
+                  "year": 2025
+                },
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万台",
+                "value": "1,500万台"
+              }
+            ],
+            "publisher": "国家统计局",
+            "publisher_class": "official"
+          }
+        ],
+        "method_note": "不生成跨指标景气总分：不同指标口径不同，不能相加或加权；方向只来自同一指标、同一发布机构、同一统计口径的可比观察值，单期或口径不同的数据只保留事实并说明趋势缺口。",
+        "section_title": "## 行业景气",
+        "segment": "AI服务器",
+        "segment_source": "provided",
+        "stock_code": "",
+        "third_party_leads": [],
+        "unattributed": [],
+        "version": 1
+      },
+      "rendered": "## 行业景气\n\n- 细分行业：AI服务器（来自公司目录的产业链环节，仅用于筛选适用指标，不代表景气判断）。\n- 指标：AI服务器出货量\n  - 适用理由：指标主题“AI服务器”与公司所处细分行业“AI服务器”一致，用于观察该环节的行业景气。\n  - 发布机构：国家统计局（机构统计）。\n  - 统计口径：中国大陆、规模以上。\n  - 期间与可比值：2025年第一季度 1,200万台 [E1]；2025年第三季度 1,500万台 [E1]（来源：AI服务器行业统计季报）。\n  - 方向：上升（同指标、同发布机构、同统计口径）。\n- 方法边界：不生成跨指标景气总分：不同指标口径不同，不能相加或加权；方向只来自同一指标、同一发布机构、同一统计口径的可比观察值，单期或口径不同的数据只保留事实并说明趋势缺口。"
+    },
+    "same_period_conflict": {
+      "analysis": {
+        "citation_ids": [
+          "E1"
+        ],
+        "company": "浪潮信息",
+        "composite_score": null,
+        "full_name": "",
+        "gaps": [
+          "AI服务器出货量同一期间（2025年第三季度）存在不同数值，未给出方向。"
+        ],
+        "indicators": [
+          {
+            "applicability": "指标主题“AI服务器”与公司所处细分行业“AI服务器”一致，用于观察该环节的行业景气。",
+            "caliber": {
+              "definition": "规模以上",
+              "region": "中国大陆"
+            },
+            "caliber_text": "中国大陆、规模以上",
+            "citation_ids": [
+              "E1"
+            ],
+            "comparison": {
+              "citations": [
+                "E1"
+              ],
+              "period": "2025年第三季度",
+              "reason": "同一期间（2025年第三季度）存在不同数值，未给出方向",
+              "status": "conflict",
+              "values": [
+                {
+                  "citation_id": "E1",
+                  "currency": "",
+                  "period": "2025年第三季度",
+                  "source": "AI服务器行业统计季报",
+                  "source_class": "third_party",
+                  "unit": "万台",
+                  "value": "1,200万台"
+                },
+                {
+                  "citation_id": "E1",
+                  "currency": "",
+                  "period": "2025年第三季度",
+                  "source": "AI服务器行业统计季报",
+                  "source_class": "third_party",
+                  "unit": "万台",
+                  "value": "1,300万台"
+                }
+              ]
+            },
+            "key": "shipment",
+            "name": "AI服务器出货量",
+            "observations": [
+              {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年第三季度",
+                "period_key": {
+                  "grain": "quarter_3",
+                  "label": "2025年第三季度",
+                  "year": 2025
+                },
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万台",
+                "value": "1,200万台"
+              },
+              {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年第三季度",
+                "period_key": {
+                  "grain": "quarter_3",
+                  "label": "2025年第三季度",
+                  "year": 2025
+                },
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万台",
+                "value": "1,300万台"
+              }
+            ],
+            "publisher": "国家统计局",
+            "publisher_class": "official"
+          }
+        ],
+        "method_note": "不生成跨指标景气总分：不同指标口径不同，不能相加或加权；方向只来自同一指标、同一发布机构、同一统计口径的可比观察值，单期或口径不同的数据只保留事实并说明趋势缺口。",
+        "section_title": "## 行业景气",
+        "segment": "AI服务器",
+        "segment_source": "provided",
+        "stock_code": "",
+        "third_party_leads": [],
+        "unattributed": [],
+        "version": 1
+      },
+      "rendered": "## 行业景气\n\n- 细分行业：AI服务器（来自公司目录的产业链环节，仅用于筛选适用指标，不代表景气判断）。\n- 指标：AI服务器出货量\n  - 适用理由：指标主题“AI服务器”与公司所处细分行业“AI服务器”一致，用于观察该环节的行业景气。\n  - 发布机构：国家统计局（机构统计）。\n  - 统计口径：中国大陆、规模以上。\n  - 期间与可比值：2025年第三季度 1,200万台 [E1]；2025年第三季度 1,300万台 [E1]（来源：AI服务器行业统计季报）。\n  - 趋势缺口：2025年第三季度存在不同数值（1,200万台、1,300万台），未给出方向；可用事实已保留。\n- 资料缺口：AI服务器出货量同一期间（2025年第三季度）存在不同数值，未给出方向。\n- 方法边界：不生成跨指标景气总分：不同指标口径不同，不能相加或加权；方向只来自同一指标、同一发布机构、同一统计口径的可比观察值，单期或口径不同的数据只保留事实并说明趋势缺口。"
+    },
+    "single_period": {
+      "analysis": {
+        "citation_ids": [
+          "E1"
+        ],
+        "company": "浪潮信息",
+        "composite_score": null,
+        "full_name": "",
+        "gaps": [
+          "AI服务器出货量只有2025年第三季度单期取值，单期数据不能推出趋势。"
+        ],
+        "indicators": [
+          {
+            "applicability": "指标主题“AI服务器”与公司所处细分行业“AI服务器”一致，用于观察该环节的行业景气。",
+            "caliber": {
+              "definition": "规模以上",
+              "region": "中国大陆"
+            },
+            "caliber_text": "中国大陆、规模以上",
+            "citation_ids": [
+              "E1"
+            ],
+            "comparison": {
+              "citations": [
+                "E1"
+              ],
+              "reason": "只有单期取值，单期数据不能推出趋势",
+              "status": "single",
+              "value": {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年第三季度",
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万台",
+                "value": "1,200万台"
+              }
+            },
+            "key": "shipment",
+            "name": "AI服务器出货量",
+            "observations": [
+              {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年第三季度",
+                "period_key": {
+                  "grain": "quarter_3",
+                  "label": "2025年第三季度",
+                  "year": 2025
+                },
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万台",
+                "value": "1,200万台"
+              }
+            ],
+            "publisher": "国家统计局",
+            "publisher_class": "official"
+          }
+        ],
+        "method_note": "不生成跨指标景气总分：不同指标口径不同，不能相加或加权；方向只来自同一指标、同一发布机构、同一统计口径的可比观察值，单期或口径不同的数据只保留事实并说明趋势缺口。",
+        "section_title": "## 行业景气",
+        "segment": "AI服务器",
+        "segment_source": "provided",
+        "stock_code": "",
+        "third_party_leads": [],
+        "unattributed": [],
+        "version": 1
+      },
+      "rendered": "## 行业景气\n\n- 细分行业：AI服务器（来自公司目录的产业链环节，仅用于筛选适用指标，不代表景气判断）。\n- 指标：AI服务器出货量\n  - 适用理由：指标主题“AI服务器”与公司所处细分行业“AI服务器”一致，用于观察该环节的行业景气。\n  - 发布机构：国家统计局（机构统计）。\n  - 统计口径：中国大陆、规模以上。\n  - 期间与可比值：2025年第三季度 1,200万台 [E1]（来源：AI服务器行业统计季报）。\n  - 趋势缺口：只有单期取值，单期数据不能推出趋势；可用单期事实已保留。\n- 资料缺口：AI服务器出货量只有2025年第三季度单期取值，单期数据不能推出趋势。\n- 方法边界：不生成跨指标景气总分：不同指标口径不同，不能相加或加权；方向只来自同一指标、同一发布机构、同一统计口径的可比观察值，单期或口径不同的数据只保留事实并说明趋势缺口。"
+    },
+    "unit_different": {
+      "analysis": {
+        "citation_ids": [
+          "E1"
+        ],
+        "company": "浪潮信息",
+        "composite_score": null,
+        "full_name": "",
+        "gaps": [
+          "AI服务器出货量统计单位不同（万台、万只），缺少换算依据，未给出方向。"
+        ],
+        "indicators": [
+          {
+            "applicability": "指标主题“AI服务器”与公司所处细分行业“AI服务器”一致，用于观察该环节的行业景气。",
+            "caliber": {
+              "definition": "规模以上",
+              "region": "中国大陆"
+            },
+            "caliber_text": "中国大陆、规模以上",
+            "citation_ids": [
+              "E1"
+            ],
+            "comparison": {
+              "citations": [
+                "E1"
+              ],
+              "current": {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年第四季度",
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万只",
+                "value": "1,500万只"
+              },
+              "prior": {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年第三季度",
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万台",
+                "value": "1,200万台"
+              },
+              "reason": "统计单位不同（万台、万只），缺少换算依据，未给出方向",
+              "status": "not_comparable"
+            },
+            "key": "shipment",
+            "name": "AI服务器出货量",
+            "observations": [
+              {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年第三季度",
+                "period_key": {
+                  "grain": "quarter_3",
+                  "label": "2025年第三季度",
+                  "year": 2025
+                },
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万台",
+                "value": "1,200万台"
+              },
+              {
+                "citation_id": "E1",
+                "currency": "",
+                "period": "2025年第四季度",
+                "period_key": {
+                  "grain": "quarter_4",
+                  "label": "2025年第四季度",
+                  "year": 2025
+                },
+                "source": "AI服务器行业统计季报",
+                "source_class": "third_party",
+                "unit": "万只",
+                "value": "1,500万只"
+              }
+            ],
+            "publisher": "国家统计局",
+            "publisher_class": "official"
+          }
+        ],
+        "method_note": "不生成跨指标景气总分：不同指标口径不同，不能相加或加权；方向只来自同一指标、同一发布机构、同一统计口径的可比观察值，单期或口径不同的数据只保留事实并说明趋势缺口。",
+        "section_title": "## 行业景气",
+        "segment": "AI服务器",
+        "segment_source": "provided",
+        "stock_code": "",
+        "third_party_leads": [],
+        "unattributed": [],
+        "version": 1
+      },
+      "rendered": "## 行业景气\n\n- 细分行业：AI服务器（来自公司目录的产业链环节，仅用于筛选适用指标，不代表景气判断）。\n- 指标：AI服务器出货量\n  - 适用理由：指标主题“AI服务器”与公司所处细分行业“AI服务器”一致，用于观察该环节的行业景气。\n  - 发布机构：国家统计局（机构统计）。\n  - 统计口径：中国大陆、规模以上。\n  - 期间与可比值：2025年第三季度 1,200万台 [E1]；2025年第四季度 1,500万只 [E1]（来源：AI服务器行业统计季报）。\n  - 趋势缺口：统计单位不同（万台、万只），缺少换算依据，未给出方向；两期可用事实已保留。\n- 资料缺口：AI服务器出货量统计单位不同（万台、万只），缺少换算依据，未给出方向。\n- 方法边界：不生成跨指标景气总分：不同指标口径不同，不能相加或加权；方向只来自同一指标、同一发布机构、同一统计口径的可比观察值，单期或口径不同的数据只保留事实并说明趋势缺口。"
+    }
+  },
+  "market": {
+    "missing_date": {
+      "analysis": {
+        "as_of": "2026-04-12T18:00:00+08:00",
+        "citation_ids": [
+          "E1"
+        ],
+        "company": "浪潮信息",
+        "excluded": [],
+        "excluded_count": 0,
+        "forecast_notes": [],
+        "frozen": true,
+        "full_name": "",
+        "gaps": [
+          "部分指数行情缺少来源或日期，仅保留事实，未纳入区间变化。",
+          "缺少可核验的大盘指数行情。"
+        ],
+        "indices": [],
+        "method_note": "指数行情按证据中的明确日期冻结，只对同一指数的区间首尾做确定性比较；不生成点位预测、涨跌判断或投资建议。",
+        "section_title": "## 大盘环境",
+        "service_failures": [],
+        "stock_code": "",
+        "unattributed": [
+          {
+            "citation_id": "E1",
+            "missing": [
+              "日期"
+            ],
+            "name": "上证指数",
+            "raw": "3,215.43点",
+            "source": "A股市场行情日报",
+            "value": "3,215.43"
+          }
+        ],
+        "version": 1
+      },
+      "rendered": "## 大盘环境\n\n本节只使用分析时点前已公开的指数行情，描述已发生的区间变化，不提供独立大盘方向或点位预测。\n- 未列入可核验序列： 3,215.43点 [E1] 缺少日期，仅保留事实。\n- 影响：无法说明分析时点的大盘背景，其他分析内容仍予保留。\n- 资料缺口：部分指数行情缺少来源或日期，仅保留事实，未纳入区间变化。\n- 资料缺口：缺少可核验的大盘指数行情。\n- 方法边界：指数行情按证据中的明确日期冻结，只对同一指数的区间首尾做确定性比较；不生成点位预测、涨跌判断或投资建议。"
+    },
+    "post_cutoff_excluded": {
+      "analysis": {
+        "as_of": "2026-04-10T18:00:00+08:00",
+        "citation_ids": [
+          "E1"
+        ],
+        "company": "浪潮信息",
+        "excluded": [
+          {
+            "citation_id": "E1",
+            "reason": "行情日期晚于分析时点"
+          }
+        ],
+        "excluded_count": 1,
+        "forecast_notes": [],
+        "frozen": true,
+        "full_name": "",
+        "gaps": [
+          "上证指数只有单期行情，不能计算区间变化。",
+          "已排除晚于分析时点的行情记录 1 条（未显示其取值）。"
+        ],
+        "indices": [
+          {
+            "change": {
+              "reason": "只有单期行情，不能计算区间变化",
+              "status": "single"
+            },
+            "citation_ids": [
+              "E1"
+            ],
+            "name": "上证指数",
+            "observations": [
+              {
+                "citation_id": "E1",
+                "date": "2026-04-08",
+                "date_label": "2026年4月8日",
+                "raw": "3,150.20点",
+                "source": "A股市场行情日报",
+                "unit": "点",
+                "value": "3,150.20"
+              }
+            ],
+            "sources": [
+              "A股市场行情日报"
+            ],
+            "window": {
+              "end": "2026-04-08",
+              "end_label": "2026年4月8日",
+              "start": "2026-04-08",
+              "start_label": "2026年4月8日"
+            }
+          }
+        ],
+        "method_note": "指数行情按证据中的明确日期冻结，只对同一指数的区间首尾做确定性比较；不生成点位预测、涨跌判断或投资建议。",
+        "section_title": "## 大盘环境",
+        "service_failures": [],
+        "stock_code": "",
+        "unattributed": [],
+        "version": 1
+      },
+      "rendered": "## 大盘环境\n\n本节只使用分析时点前已公开的指数行情，描述已发生的区间变化，不提供独立大盘方向或点位预测。\n- 指数：上证指数\n  - 观察区间：2026年4月8日 至 2026年4月8日\n  - 指数序列：2026年4月8日 3,150.20点 [E1]\n  - 区间变化缺口：只有单期行情，不能计算区间变化；可用单期事实已保留。\n  - 来源：A股市场行情日报\n- 已排除晚于分析时点的行情记录 1 条（未显示其取值，不参与区间变化与回答）。\n- 方法边界：指数行情按证据中的明确日期冻结，只对同一指数的区间首尾做确定性比较；不生成点位预测、涨跌判断或投资建议。"
+    },
+    "same_day_conflict": {
+      "analysis": {
+        "as_of": "2026-04-12T18:00:00+08:00",
+        "citation_ids": [
+          "E1",
+          "E2"
+        ],
+        "company": "浪潮信息",
+        "excluded": [],
+        "excluded_count": 0,
+        "forecast_notes": [],
+        "frozen": true,
+        "full_name": "",
+        "gaps": [
+          "上证指数同一日期存在不同取值，未计算区间变化。"
+        ],
+        "indices": [
+          {
+            "change": {
+              "reason": "同一日期存在不同取值，未计算区间变化",
+              "status": "conflict"
+            },
+            "citation_ids": [
+              "E1",
+              "E2"
+            ],
+            "name": "上证指数",
+            "observations": [
+              {
+                "citation_id": "E1",
+                "date": "2026-04-08",
+                "date_label": "2026年4月8日",
+                "raw": "3,150.20点",
+                "source": "A股市场行情日报",
+                "unit": "点",
+                "value": "3,150.20"
+              },
+              {
+                "citation_id": "E2",
+                "date": "2026-04-08",
+                "date_label": "2026年4月8日",
+                "raw": "3,160.20点",
+                "source": "盘后行情汇总",
+                "unit": "点",
+                "value": "3,160.20"
+              }
+            ],
+            "sources": [
+              "A股市场行情日报",
+              "盘后行情汇总"
+            ],
+            "window": {
+              "end": "2026-04-08",
+              "end_label": "2026年4月8日",
+              "start": "2026-04-08",
+              "start_label": "2026年4月8日"
+            }
+          }
+        ],
+        "method_note": "指数行情按证据中的明确日期冻结，只对同一指数的区间首尾做确定性比较；不生成点位预测、涨跌判断或投资建议。",
+        "section_title": "## 大盘环境",
+        "service_failures": [],
+        "stock_code": "",
+        "unattributed": [],
+        "version": 1
+      },
+      "rendered": "## 大盘环境\n\n本节只使用分析时点前已公开的指数行情，描述已发生的区间变化，不提供独立大盘方向或点位预测。\n- 指数：上证指数\n  - 观察区间：2026年4月8日 至 2026年4月8日\n  - 指数序列：2026年4月8日 3,150.20点 [E1]；2026年4月8日 3,160.20点 [E2]\n  - 区间变化缺口：同一日期存在不同取值，未计算区间变化；可用事实已保留。\n  - 来源：A股市场行情日报、盘后行情汇总\n- 方法边界：指数行情按证据中的明确日期冻结，只对同一指数的区间首尾做确定性比较；不生成点位预测、涨跌判断或投资建议。"
+    },
+    "single_period": {
+      "analysis": {
+        "as_of": "2026-04-12T18:00:00+08:00",
+        "citation_ids": [
+          "E1"
+        ],
+        "company": "浪潮信息",
+        "excluded": [],
+        "excluded_count": 0,
+        "forecast_notes": [],
+        "frozen": true,
+        "full_name": "",
+        "gaps": [
+          "上证指数只有单期行情，不能计算区间变化。"
+        ],
+        "indices": [
+          {
+            "change": {
+              "reason": "只有单期行情，不能计算区间变化",
+              "status": "single"
+            },
+            "citation_ids": [
+              "E1"
+            ],
+            "name": "上证指数",
+            "observations": [
+              {
+                "citation_id": "E1",
+                "date": "2026-04-10",
+                "date_label": "2026年4月10日",
+                "raw": "3,215.43点",
+                "source": "A股市场行情日报",
+                "unit": "点",
+                "value": "3,215.43"
+              }
+            ],
+            "sources": [
+              "A股市场行情日报"
+            ],
+            "window": {
+              "end": "2026-04-10",
+              "end_label": "2026年4月10日",
+              "start": "2026-04-10",
+              "start_label": "2026年4月10日"
+            }
+          }
+        ],
+        "method_note": "指数行情按证据中的明确日期冻结，只对同一指数的区间首尾做确定性比较；不生成点位预测、涨跌判断或投资建议。",
+        "section_title": "## 大盘环境",
+        "service_failures": [],
+        "stock_code": "",
+        "unattributed": [],
+        "version": 1
+      },
+      "rendered": "## 大盘环境\n\n本节只使用分析时点前已公开的指数行情，描述已发生的区间变化，不提供独立大盘方向或点位预测。\n- 指数：上证指数\n  - 观察区间：2026年4月10日 至 2026年4月10日\n  - 指数序列：2026年4月10日 3,215.43点 [E1]\n  - 区间变化缺口：只有单期行情，不能计算区间变化；可用单期事实已保留。\n  - 来源：A股市场行情日报\n- 方法边界：指数行情按证据中的明确日期冻结，只对同一指数的区间首尾做确定性比较；不生成点位预测、涨跌判断或投资建议。"
+    }
+  },
+  "valuation": {
+    "missing_date": {
+      "analysis": {
+        "as_of": "2026-04-12T18:00:00+08:00",
+        "citation_ids": [
+          "E1",
+          "E2"
+        ],
+        "company": "浪潮信息",
+        "current_pe": {
+          "formula_text": "",
+          "status": "missing",
+          "unit": "倍",
+          "value": ""
+        },
+        "excluded_count": 0,
+        "full_name": "",
+        "gaps": [
+          "缺少可核验的行情（总市值）输入，未给出区间：行情输入缺少明确日期或来源。",
+          "部分总市值行情缺少明确日期或来源，未纳入冻结输入。"
+        ],
+        "inputs": {
+          "financial": {
+            "base": "1000000000",
+            "citation_id": "E1",
+            "currency": "CNY",
+            "label": "归母净利润",
+            "metric": "net_profit",
+            "period": "2025年度",
+            "raw": "10亿元",
+            "reason": "",
+            "scope": "",
+            "source": "2025年年度报告",
+            "status": "frozen",
+            "unit": "亿元",
+            "value": "10"
+          },
+          "market": {
+            "reason": "缺少可核验的行情（总市值）输入，未给出区间：行情输入缺少明确日期或来源",
+            "reason_code": "input_time_unconfirmed",
+            "status": "missing",
+            "unattributed": [
+              {
+                "citation_id": "E2",
+                "date_label": "",
+                "missing": [
+                  "日期"
+                ],
+                "raw": "500亿元",
+                "source": "A股市场行情日报"
+              }
+            ]
+          }
+        },
+        "method": {
+          "applicability": [
+            "归母净利润为正、所属期明确且为人民币口径",
+            "分析时点前存在带明确日期、来源与引用的总市值行情",
+            "晚于分析时点的行情不进入冻结输入；缺少必需输入或输入冲突时不给出区间"
+          ],
+          "assumptions": [
+            "归母净利润取最近一期公司正式披露原值，保留所属期、单位、引用与来源",
+            "市盈率倍数区间 15 倍至 25 倍为固定示例参数，非市场校准值，不来自公司披露或第三方预测",
+            "不调整增长率、股本、分红、少数股东权益，也不交叉使用其他估值方法"
+          ],
+          "formal_use": false,
+          "formula": "股权价值下界 = 归母净利润 × 15 倍；股权价值上界 = 归母净利润 × 25 倍",
+          "label": "示例方法，非正式研究结论",
+          "limitations": [
+            "示例倍数区间为非市场校准参数，不代表市场共识或历史分位",
+            "只覆盖人民币口径、合并口径与正归母净利润，不覆盖亏损公司与外币报表",
+            "总市值口径取决于引用证据原文，未解析收盘价乘总股本",
+            "示例区间不自动用于正式研究，不构成目标价、估值结论或交易建议"
+          ],
+          "multiples": {
+            "lower": "15",
+            "unit": "倍",
+            "upper": "25"
+          },
+          "name": "市盈率区间示例法",
+          "reason": "",
+          "status": "example_defined",
+          "version": "example-pe-range-v1"
+        },
+        "method_note": "示例方法与区间仅用于演示，不自动用于正式研究结论，不构成目标价、估值结论、高估或低估判断或交易建议。",
+        "range": {
+          "lower": {},
+          "reason": "缺少可核验的行情（总市值）输入，未给出区间：行情输入缺少明确日期或来源",
+          "reason_code": "input_time_unconfirmed",
+          "status": "omitted",
+          "upper": {}
+        },
+        "section_title": "## 估值依据",
+        "stock_code": "",
+        "unattributed_count": 1,
+        "version": 1
+      },
+      "rendered": "## 估值依据\n\n本节只使用分析时点前已公开的证据，按明确标注的示例方法与冻结输入复算估值区间；示例不自动用于正式研究。\n\n- 示例方法：市盈率区间示例法（示例方法，非正式研究结论，版本 example-pe-range-v1）。\n  - 公式：股权价值下界 = 归母净利润 × 15 倍；股权价值上界 = 归母净利润 × 25 倍。\n  - 示例假设：归母净利润取最近一期公司正式披露原值，保留所属期、单位、引用与来源；市盈率倍数区间 15 倍至 25 倍为固定示例参数，非市场校准值，不来自公司披露或第三方预测；不调整增长率、股本、分红、少数股东权益，也不交叉使用其他估值方法。\n  - 区间适用条件：归母净利润为正、所属期明确且为人民币口径；分析时点前存在带明确日期、来源与引用的总市值行情；晚于分析时点的行情不进入冻结输入；缺少必需输入或输入冲突时不给出区间。\n  - 局限：示例倍数区间为非市场校准参数，不代表市场共识或历史分位；只覆盖人民币口径、合并口径与正归母净利润，不覆盖亏损公司与外币报表；总市值口径取决于引用证据原文，未解析收盘价乘总股本；示例区间不自动用于正式研究，不构成目标价、估值结论或交易建议。\n- 输入时点：财务 2025年度；行情未确认。\n- 冻结输入（行情，事实）：部分总市值行情缺少明确日期或来源，无法确认输入时点。\n- 冻结输入（财务，事实）：2025年度 归属于上市公司股东的净利润 10亿元 [E1]（来源：2025年年度报告）。\n- 估值区间（省略）：缺少可核验的行情（总市值）输入，未给出区间：行情输入缺少明确日期或来源。\n- 资料缺口：部分总市值行情缺少明确日期或来源，未纳入冻结输入。\n- 方法边界：示例方法与区间仅用于演示，不自动用于正式研究结论，不构成目标价、估值结论、高估或低估判断或交易建议。"
+    },
+    "post_cutoff_excluded": {
+      "analysis": {
+        "as_of": "2026-04-09T12:00:00+08:00",
+        "citation_ids": [
+          "E1",
+          "E2"
+        ],
+        "company": "浪潮信息",
+        "current_pe": {
+          "formula_text": "",
+          "status": "missing",
+          "unit": "倍",
+          "value": ""
+        },
+        "excluded_count": 1,
+        "full_name": "",
+        "gaps": [
+          "缺少可核验的行情（总市值）输入，未给出区间。",
+          "已排除晚于分析时点的行情记录 1 条（未显示其取值）。"
+        ],
+        "inputs": {
+          "financial": {
+            "base": "1000000000",
+            "citation_id": "E1",
+            "currency": "CNY",
+            "label": "归母净利润",
+            "metric": "net_profit",
+            "period": "2025年度",
+            "raw": "10亿元",
+            "reason": "",
+            "scope": "",
+            "source": "2025年年度报告",
+            "status": "frozen",
+            "unit": "亿元",
+            "value": "10"
+          },
+          "market": {
+            "reason": "缺少可核验的行情（总市值）输入，未给出区间",
+            "reason_code": "market_input_missing",
+            "status": "missing"
+          }
+        },
+        "method": {
+          "applicability": [
+            "归母净利润为正、所属期明确且为人民币口径",
+            "分析时点前存在带明确日期、来源与引用的总市值行情",
+            "晚于分析时点的行情不进入冻结输入；缺少必需输入或输入冲突时不给出区间"
+          ],
+          "assumptions": [
+            "归母净利润取最近一期公司正式披露原值，保留所属期、单位、引用与来源",
+            "市盈率倍数区间 15 倍至 25 倍为固定示例参数，非市场校准值，不来自公司披露或第三方预测",
+            "不调整增长率、股本、分红、少数股东权益，也不交叉使用其他估值方法"
+          ],
+          "formal_use": false,
+          "formula": "股权价值下界 = 归母净利润 × 15 倍；股权价值上界 = 归母净利润 × 25 倍",
+          "label": "示例方法，非正式研究结论",
+          "limitations": [
+            "示例倍数区间为非市场校准参数，不代表市场共识或历史分位",
+            "只覆盖人民币口径、合并口径与正归母净利润，不覆盖亏损公司与外币报表",
+            "总市值口径取决于引用证据原文，未解析收盘价乘总股本",
+            "示例区间不自动用于正式研究，不构成目标价、估值结论或交易建议"
+          ],
+          "multiples": {
+            "lower": "15",
+            "unit": "倍",
+            "upper": "25"
+          },
+          "name": "市盈率区间示例法",
+          "reason": "",
+          "status": "example_defined",
+          "version": "example-pe-range-v1"
+        },
+        "method_note": "示例方法与区间仅用于演示，不自动用于正式研究结论，不构成目标价、估值结论、高估或低估判断或交易建议。",
+        "range": {
+          "lower": {},
+          "reason": "缺少可核验的行情（总市值）输入，未给出区间",
+          "reason_code": "market_input_missing",
+          "status": "omitted",
+          "upper": {}
+        },
+        "section_title": "## 估值依据",
+        "stock_code": "",
+        "unattributed_count": 0,
+        "version": 1
+      },
+      "rendered": "## 估值依据\n\n本节只使用分析时点前已公开的证据，按明确标注的示例方法与冻结输入复算估值区间；示例不自动用于正式研究。\n\n- 示例方法：市盈率区间示例法（示例方法，非正式研究结论，版本 example-pe-range-v1）。\n  - 公式：股权价值下界 = 归母净利润 × 15 倍；股权价值上界 = 归母净利润 × 25 倍。\n  - 示例假设：归母净利润取最近一期公司正式披露原值，保留所属期、单位、引用与来源；市盈率倍数区间 15 倍至 25 倍为固定示例参数，非市场校准值，不来自公司披露或第三方预测；不调整增长率、股本、分红、少数股东权益，也不交叉使用其他估值方法。\n  - 区间适用条件：归母净利润为正、所属期明确且为人民币口径；分析时点前存在带明确日期、来源与引用的总市值行情；晚于分析时点的行情不进入冻结输入；缺少必需输入或输入冲突时不给出区间。\n  - 局限：示例倍数区间为非市场校准参数，不代表市场共识或历史分位；只覆盖人民币口径、合并口径与正归母净利润，不覆盖亏损公司与外币报表；总市值口径取决于引用证据原文，未解析收盘价乘总股本；示例区间不自动用于正式研究，不构成目标价、估值结论或交易建议。\n- 输入时点：财务 2025年度；行情未确认。\n- 冻结输入（行情，事实）：缺少带明确日期、来源与引用的总市值行情。\n- 冻结输入（财务，事实）：2025年度 归属于上市公司股东的净利润 10亿元 [E1]（来源：2025年年度报告）。\n- 已排除晚于分析时点的行情记录 1 条（未显示其取值，不参与区间与回答）。\n- 估值区间（省略）：缺少可核验的行情（总市值）输入，未给出区间。\n- 资料缺口：已排除晚于分析时点的行情记录 1 条（未显示其取值）。\n- 方法边界：示例方法与区间仅用于演示，不自动用于正式研究结论，不构成目标价、估值结论、高估或低估判断或交易建议。"
+    },
+    "same_day_conflict": {
+      "analysis": {
+        "as_of": "2026-04-12T18:00:00+08:00",
+        "citation_ids": [
+          "E1",
+          "E2"
+        ],
+        "company": "浪潮信息",
+        "current_pe": {
+          "formula_text": "",
+          "status": "missing",
+          "unit": "倍",
+          "value": ""
+        },
+        "excluded_count": 0,
+        "full_name": "",
+        "gaps": [
+          "行情输入存在冲突（同一日期存在不同取值），未给出区间。"
+        ],
+        "inputs": {
+          "financial": {
+            "base": "1000000000",
+            "citation_id": "E1",
+            "currency": "CNY",
+            "label": "归母净利润",
+            "metric": "net_profit",
+            "period": "2025年度",
+            "raw": "10亿元",
+            "reason": "",
+            "scope": "",
+            "source": "2025年年度报告",
+            "status": "frozen",
+            "unit": "亿元",
+            "value": "10"
+          },
+          "market": {
+            "base": "50000000000",
+            "citation_id": "E2",
+            "conflict": true,
+            "conflict_values": [
+              {
+                "citation_id": "E2",
+                "raw": "500亿元"
+              },
+              {
+                "citation_id": "E3",
+                "raw": "520亿元"
+              }
+            ],
+            "date": "2026-04-10",
+            "date_label": "2026年4月10日",
+            "raw": "500亿元",
+            "reason": "同一日期存在不同总市值取值",
+            "source": "A股市场行情日报",
+            "source_class": "third_party",
+            "status": "frozen",
+            "unit": "亿元",
+            "value": "500"
+          }
+        },
+        "method": {
+          "applicability": [
+            "归母净利润为正、所属期明确且为人民币口径",
+            "分析时点前存在带明确日期、来源与引用的总市值行情",
+            "晚于分析时点的行情不进入冻结输入；缺少必需输入或输入冲突时不给出区间"
+          ],
+          "assumptions": [
+            "归母净利润取最近一期公司正式披露原值，保留所属期、单位、引用与来源",
+            "市盈率倍数区间 15 倍至 25 倍为固定示例参数，非市场校准值，不来自公司披露或第三方预测",
+            "不调整增长率、股本、分红、少数股东权益，也不交叉使用其他估值方法"
+          ],
+          "formal_use": false,
+          "formula": "股权价值下界 = 归母净利润 × 15 倍；股权价值上界 = 归母净利润 × 25 倍",
+          "label": "示例方法，非正式研究结论",
+          "limitations": [
+            "示例倍数区间为非市场校准参数，不代表市场共识或历史分位",
+            "只覆盖人民币口径、合并口径与正归母净利润，不覆盖亏损公司与外币报表",
+            "总市值口径取决于引用证据原文，未解析收盘价乘总股本",
+            "示例区间不自动用于正式研究，不构成目标价、估值结论或交易建议"
+          ],
+          "multiples": {
+            "lower": "15",
+            "unit": "倍",
+            "upper": "25"
+          },
+          "name": "市盈率区间示例法",
+          "reason": "",
+          "status": "example_defined",
+          "version": "example-pe-range-v1"
+        },
+        "method_note": "示例方法与区间仅用于演示，不自动用于正式研究结论，不构成目标价、估值结论、高估或低估判断或交易建议。",
+        "range": {
+          "lower": {},
+          "reason": "行情输入存在冲突，未给出区间",
+          "reason_code": "input_conflict",
+          "status": "omitted",
+          "upper": {}
+        },
+        "section_title": "## 估值依据",
+        "stock_code": "",
+        "unattributed_count": 0,
+        "version": 1
+      },
+      "rendered": "## 估值依据\n\n本节只使用分析时点前已公开的证据，按明确标注的示例方法与冻结输入复算估值区间；示例不自动用于正式研究。\n\n- 示例方法：市盈率区间示例法（示例方法，非正式研究结论，版本 example-pe-range-v1）。\n  - 公式：股权价值下界 = 归母净利润 × 15 倍；股权价值上界 = 归母净利润 × 25 倍。\n  - 示例假设：归母净利润取最近一期公司正式披露原值，保留所属期、单位、引用与来源；市盈率倍数区间 15 倍至 25 倍为固定示例参数，非市场校准值，不来自公司披露或第三方预测；不调整增长率、股本、分红、少数股东权益，也不交叉使用其他估值方法。\n  - 区间适用条件：归母净利润为正、所属期明确且为人民币口径；分析时点前存在带明确日期、来源与引用的总市值行情；晚于分析时点的行情不进入冻结输入；缺少必需输入或输入冲突时不给出区间。\n  - 局限：示例倍数区间为非市场校准参数，不代表市场共识或历史分位；只覆盖人民币口径、合并口径与正归母净利润，不覆盖亏损公司与外币报表；总市值口径取决于引用证据原文，未解析收盘价乘总股本；示例区间不自动用于正式研究，不构成目标价、估值结论或交易建议。\n- 输入时点：行情 2026年4月10日；财务 2025年度。\n- 冻结输入（行情）：2026年4月10日 总市值存在不同取值 500亿元、520亿元，未选定。\n- 冻结输入（财务，事实）：2025年度 归属于上市公司股东的净利润 10亿元 [E1]（来源：2025年年度报告）。\n- 估值区间（省略）：行情输入存在冲突，未给出区间。\n- 资料缺口：行情输入存在冲突（同一日期存在不同取值），未给出区间。\n- 方法边界：示例方法与区间仅用于演示，不自动用于正式研究结论，不构成目标价、估值结论、高估或低估判断或交易建议。"
+    },
+    "single_financial_period": {
+      "analysis": {
+        "as_of": "2026-04-12T18:00:00+08:00",
+        "citation_ids": [
+          "E1",
+          "E2"
+        ],
+        "company": "浪潮信息",
+        "current_pe": {
+          "formula_text": "总市值 500亿元 ÷ 归母净利润 10亿元",
+          "status": "computed",
+          "unit": "倍",
+          "value": "50"
+        },
+        "excluded_count": 0,
+        "full_name": "",
+        "gaps": [],
+        "inputs": {
+          "financial": {
+            "base": "1000000000",
+            "citation_id": "E1",
+            "currency": "CNY",
+            "label": "归母净利润",
+            "metric": "net_profit",
+            "period": "2025年度",
+            "raw": "10亿元",
+            "reason": "",
+            "scope": "",
+            "source": "2025年年度报告",
+            "status": "frozen",
+            "unit": "亿元",
+            "value": "10"
+          },
+          "market": {
+            "base": "50000000000",
+            "citation_id": "E2",
+            "date": "2026-04-10",
+            "date_label": "2026年4月10日",
+            "raw": "500亿元",
+            "reason": "",
+            "source": "A股市场行情日报",
+            "source_class": "third_party",
+            "status": "frozen",
+            "unit": "亿元",
+            "value": "500"
+          }
+        },
+        "method": {
+          "applicability": [
+            "归母净利润为正、所属期明确且为人民币口径",
+            "分析时点前存在带明确日期、来源与引用的总市值行情",
+            "晚于分析时点的行情不进入冻结输入；缺少必需输入或输入冲突时不给出区间"
+          ],
+          "assumptions": [
+            "归母净利润取最近一期公司正式披露原值，保留所属期、单位、引用与来源",
+            "市盈率倍数区间 15 倍至 25 倍为固定示例参数，非市场校准值，不来自公司披露或第三方预测",
+            "不调整增长率、股本、分红、少数股东权益，也不交叉使用其他估值方法"
+          ],
+          "formal_use": false,
+          "formula": "股权价值下界 = 归母净利润 × 15 倍；股权价值上界 = 归母净利润 × 25 倍",
+          "label": "示例方法，非正式研究结论",
+          "limitations": [
+            "示例倍数区间为非市场校准参数，不代表市场共识或历史分位",
+            "只覆盖人民币口径、合并口径与正归母净利润，不覆盖亏损公司与外币报表",
+            "总市值口径取决于引用证据原文，未解析收盘价乘总股本",
+            "示例区间不自动用于正式研究，不构成目标价、估值结论或交易建议"
+          ],
+          "multiples": {
+            "lower": "15",
+            "unit": "倍",
+            "upper": "25"
+          },
+          "name": "市盈率区间示例法",
+          "reason": "",
+          "status": "example_defined",
+          "version": "example-pe-range-v1"
+        },
+        "method_note": "示例方法与区间仅用于演示，不自动用于正式研究结论，不构成目标价、估值结论、高估或低估判断或交易建议。",
+        "range": {
+          "lower": {
+            "base": "15000000000",
+            "display": "150亿元",
+            "multiple": "15",
+            "operand": {
+              "period": "2025年度",
+              "raw": "10亿元"
+            },
+            "role": "lower",
+            "unit": "亿元",
+            "value": "150"
+          },
+          "reason": "",
+          "reason_code": "",
+          "status": "computed",
+          "upper": {
+            "base": "25000000000",
+            "display": "250亿元",
+            "multiple": "25",
+            "operand": {
+              "period": "2025年度",
+              "raw": "10亿元"
+            },
+            "role": "upper",
+            "unit": "亿元",
+            "value": "250"
+          }
+        },
+        "section_title": "## 估值依据",
+        "stock_code": "",
+        "unattributed_count": 0,
+        "version": 1
+      },
+      "rendered": "## 估值依据\n\n本节只使用分析时点前已公开的证据，按明确标注的示例方法与冻结输入复算估值区间；示例不自动用于正式研究。\n\n- 示例方法：市盈率区间示例法（示例方法，非正式研究结论，版本 example-pe-range-v1）。\n  - 公式：股权价值下界 = 归母净利润 × 15 倍；股权价值上界 = 归母净利润 × 25 倍。\n  - 示例假设：归母净利润取最近一期公司正式披露原值，保留所属期、单位、引用与来源；市盈率倍数区间 15 倍至 25 倍为固定示例参数，非市场校准值，不来自公司披露或第三方预测；不调整增长率、股本、分红、少数股东权益，也不交叉使用其他估值方法。\n  - 区间适用条件：归母净利润为正、所属期明确且为人民币口径；分析时点前存在带明确日期、来源与引用的总市值行情；晚于分析时点的行情不进入冻结输入；缺少必需输入或输入冲突时不给出区间。\n  - 局限：示例倍数区间为非市场校准参数，不代表市场共识或历史分位；只覆盖人民币口径、合并口径与正归母净利润，不覆盖亏损公司与外币报表；总市值口径取决于引用证据原文，未解析收盘价乘总股本；示例区间不自动用于正式研究，不构成目标价、估值结论或交易建议。\n- 输入时点：行情 2026年4月10日；财务 2025年度。\n- 冻结输入（行情，事实）：2026年4月10日 总市值 500亿元 [E2]（来源：A股市场行情日报）。\n- 冻结输入（财务，事实）：2025年度 归属于上市公司股东的净利润 10亿元 [E1]（来源：2025年年度报告）。\n- 当前市盈率（计算）：行情 2026年4月10日 总市值 500亿元 ÷ 财务 2025年度 归母净利润 10亿元 对应 50 倍（仅作冻结输入对照，不构成高估或低估判断）。\n- 区间复算（示例方法，计算）：下界 2025年度 10亿元 × 15 倍 → 150亿元；上界 2025年度 10亿元 × 25 倍 → 250亿元；示例区间不构成目标价。[E1]\n- 方法边界：示例方法与区间仅用于演示，不自动用于正式研究结论，不构成目标价、估值结论、高估或低估判断或交易建议。"
+    }
+  }
+}

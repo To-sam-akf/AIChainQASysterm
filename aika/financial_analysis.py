@@ -15,13 +15,12 @@ instead of being re-implemented.
 from __future__ import annotations
 
 import re
-from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
+from decimal import ROUND_HALF_UP, Decimal
 from typing import Any, Iterable, Mapping
 
 from aika.evidence_card import (
     SOURCE_COMPANY,
     ResearchScope,
-    card_field,
     card_text,
     citation,
     citation_order,
@@ -29,27 +28,32 @@ from aika.evidence_card import (
     source_class,
     source_text,
 )
+from aika.period_amount import (
+    DisclosurePeriod,
+    currency_label,
+    financial_comparability,
+    finite_decimal,
+    parse_period,
+    period_sort_key,
+    registered_period,
+    scope_label,
+    scope_near,
+    unit_label,
+    unit_parts,
+)
 
 _HEADING = "## 财务与确定性计算"
-
-CURRENCY_LABELS = {"CNY": "人民币", "USD": "美元", "HKD": "港元"}
-CURRENCY_PREFIX = (("美元", "USD"), ("港元", "HKD"), ("人民币", "CNY"))
-MAGNITUDE_LABELS = {1: "", 10_000: "万", 100_000_000: "亿"}
 
 AMOUNT = re.compile(
     r"(?P<loss>亏损)?\s*(?P<sign>[-−])?\s*"
     r"(?P<value>\d[\d,]*(?:\.\d+)?)\s*"
     r"(?P<unit>亿美元|万美元|美元|亿港元|万港元|港元|亿元|万元|元)"
 )
-PERIOD = re.compile(
-    r"(?P<year>(?:19|20)\d{2})\s*(?:年\s*"
-    r"(?P<grain>前三季度|半年度|上半年|中期|第[一二三四]季度|[一二三四]季度|度)"
-    r"|(?P<quarter>Q[1-4]))?"
-)
-GRAIN_RANK = {"quarter_1": 1, "quarter_2": 2, "quarter_3": 3, "quarter_4": 4,
-              "half": 2, "nine_months": 3, "annual": 4}
-SCOPE_TOKEN = re.compile(r"母公司(?:报表|口径|数)?|合并(?:报表|范围|口径|数)?")
-SCOPE_LABELS = {"consolidated": "合并口径", "parent": "母公司口径", "": "未标注"}
+# A range phrase such as "从1亿元增长到12,000万元" states no periods of its
+# own. The old PERIOD.search guard treated any year in the gap between the two
+# amounts as a period marker; keep that domain guard here while the period
+# parsing itself lives in aika.period_amount.
+_RANGE_PERIOD_MARK = re.compile(r"(?:19|20)\d{2}")
 RANGE_CONNECTOR = re.compile(r"(?:增长|提升|增加|上升|下降|减少|变为|增至|达到|到|至|为)")
 METRIC_DEFS = (
     ("revenue", "营业收入", re.compile(r"营业(?:总)?收入|主营业务收入|销售收入|营收")),
@@ -64,93 +68,25 @@ GROWTH_CLAIM = re.compile(r"同比|增长|下降|增加|减少|提升|上升")
 PERCENT = re.compile(r"[-−]?\d+(?:\.\d+)?\s*[%％]")
 
 
-def _card_period(card: Any) -> str:
-    """Registered period label, only when it is a plain fiscal year."""
-    period = card_field(card, "period").strip()
-    match = re.fullmatch(r"((?:19|20)\d{2})(?:年度?)?", period)
-    return f"{match[1]}年度" if match else ""
-
-
-def _period_from_text(prefix: str) -> dict[str, Any] | None:
-    found = None
-    for match in PERIOD.finditer(prefix):
-        if not match.group("year"):
-            continue
-        if not re.search(r"年|Q[1-4]", match.group(0)):
-            continue
-        found = match
-    if found is None:
-        return None
-    year = int(found.group("year"))
-    quarter = found.group("quarter")
-    grain_token = found.group("grain") or ""
-    if quarter:
-        number = int(quarter[1])
-        grain = f"quarter_{number}"
-        label = f"{year}年第{'一二三四'[number - 1]}季度"
-    elif grain_token in {"上半年", "半年度", "中期"}:
-        grain, label = "half", f"{year}年上半年"
-    elif grain_token == "前三季度":
-        grain, label = "nine_months", f"{year}年前三季度"
-    elif grain_token in {"第一季度", "一季度"}:
-        grain, label = "quarter_1", f"{year}年第一季度"
-    elif grain_token in {"第二季度", "二季度"}:
-        grain, label = "quarter_2", f"{year}年第二季度"
-    elif grain_token in {"第三季度", "三季度"}:
-        grain, label = "quarter_3", f"{year}年第三季度"
-    elif grain_token in {"第四季度", "四季度"}:
-        grain, label = "quarter_4", f"{year}年第四季度"
-    else:
-        grain, label = "annual", f"{year}年度"
-    return {"year": year, "grain": grain, "label": label}
-
-
-def _unit_parts(unit: str) -> tuple[str, int]:
-    currency = "CNY"
-    for prefix, code in CURRENCY_PREFIX:
-        if prefix in unit:
-            currency = code
-            break
-    if unit.startswith("亿") or f"亿{currency}" in unit or "亿" in unit:
-        magnitude = 100_000_000
-    elif unit.startswith("万") or "万" in unit:
-        magnitude = 10_000
-    else:
-        magnitude = 1
-    return currency, magnitude
-
-
-def _unit_label(currency: str, magnitude: int) -> str:
-    suffix = {"CNY": "元", "USD": "美元", "HKD": "港元"}[currency]
-    return f"{MAGNITUDE_LABELS[magnitude]}{suffix}" if MAGNITUDE_LABELS[magnitude] else suffix
-
-
-def _scope_near(text: str, start: int, end: int) -> str:
-    window = text[max(0, start - 24):min(len(text), end + 16)]
-    match = SCOPE_TOKEN.search(window)
-    if not match:
-        return ""
-    return "parent" if match.group(0).startswith("母公司") else "consolidated"
-
-
-def _value_from_match(match: re.Match[str], *, text: str, card: Any, period: dict | None,
+def _value_from_match(match: re.Match[str], *, text: str, card: Any,
+                      period: DisclosurePeriod | None,
                       start: int, end: int, card_source_class: str) -> dict[str, Any]:
-    currency, magnitude = _unit_parts(match.group("unit"))
-    number = Decimal(match.group("value").replace(",", ""))
+    currency, magnitude, _family = unit_parts(match.group("unit"))
+    number = finite_decimal(match.group("value")) or Decimal(0)
     if match.group("sign") or match.group("loss"):
         number = -number
     return {
         "metric_period": period,
-        "period": period["label"] if period else "",
-        "year": period["year"] if period else 0,
-        "grain": period["grain"] if period else "",
+        "period": period.label if period else "",
+        "year": period.year if period else 0,
+        "grain": period.grain if period else "",
         "raw": re.sub(r"\s+", "", match.group(0)).lstrip("为是达约：:"),
         "value": str(number),
         "unit": match.group("unit"),
         "currency": currency,
         "magnitude": magnitude,
         "base": number * magnitude,
-        "scope": _scope_near(text, start, end),
+        "scope": scope_near(text, start, end),
         "citation_id": citation(card),
         "source": source_text(card),
         "source_class": card_source_class,
@@ -179,10 +115,10 @@ def _extract_values(text: str, card: Any) -> list[dict[str, Any]]:
             amounts = list(AMOUNT.finditer(window))
             if not amounts:
                 continue
-            period = _period_from_text(prefix)
+            period = parse_period(prefix)
             range_gap = window[amounts[0].end():amounts[1].start()] if len(amounts) == 2 else ""
             if (len(amounts) == 2 and RANGE_CONNECTOR.search(range_gap)
-                    and not PERIOD.search(range_gap)
+                    and not _RANGE_PERIOD_MARK.search(range_gap)
                     and not re.search(r"[，,。；;]", range_gap)):
                 # "从1亿元增长到12,000万元" states two amounts without periods
                 # of their own; never bind the card period to both.
@@ -195,8 +131,8 @@ def _extract_values(text: str, card: Any) -> list[dict[str, Any]]:
                     output.append(item)
                 continue
             for match in amounts:
-                local_period = (_period_from_text(sentence[:end + match.start()])
-                                or _period_from_text(window[match.end():match.end() + 12])
+                local_period = (parse_period(sentence[:end + match.start()])
+                                or parse_period(window[match.end():match.end() + 12])
                                 or period)
                 item = _value_from_match(
                     match, text=sentence, card=card, period=local_period,
@@ -205,14 +141,6 @@ def _extract_values(text: str, card: Any) -> list[dict[str, Any]]:
                 item["metric"] = key
                 output.append(item)
     return output
-
-
-def _finite_decimal(value: Any) -> Decimal | None:
-    try:
-        result = Decimal(str(value))
-    except (InvalidOperation, ValueError):
-        return None
-    return result if result.is_finite() else None
 
 
 def _format_number(value: Decimal) -> str:
@@ -228,11 +156,11 @@ def _format_percent(value: Decimal) -> str:
 
 
 def _display_value(item: Mapping[str, Any], magnitude: int) -> str:
-    base = _finite_decimal(item.get("base")) or Decimal(0)
+    base = finite_decimal(item.get("base")) or Decimal(0)
     raw = str(item.get("raw") or "")
     if int(item.get("magnitude") or 1) == magnitude:
         return raw
-    unit = _unit_label(str(item.get("currency") or "CNY"), magnitude)
+    unit = unit_label(str(item.get("currency") or "CNY"), magnitude)
     return f"{raw}（{_format_number(base / magnitude)}{unit}）"
 
 
@@ -265,43 +193,38 @@ def _sources(items: Iterable[Mapping[str, Any]]) -> list[str]:
 
 def _scope_reason(prior: Mapping[str, Any], current: Mapping[str, Any]) -> str:
     before, after = str(prior.get("scope") or ""), str(current.get("scope") or "")
-    return f"合并范围不同（{SCOPE_LABELS.get(before, before)}、{SCOPE_LABELS.get(after, after)}），不可比，未计算增速"
+    return (f"合并范围不同（{scope_label(before)}、{scope_label(after)}），"
+            "不可比，未计算增速")
 
 
 def _compare(prior: Mapping[str, Any], current: Mapping[str, Any]) -> dict[str, Any]:
     prior_period = prior.get("period") or ""
     current_period = current.get("period") or ""
-    if prior.get("grain") and current.get("grain") and prior.get("grain") != current.get("grain"):
-        return {"status": "not_comparable",
-                "reason": f"期间不同（{prior_period}、{current_period}），不可比，未计算增速",
+    verdict = financial_comparability(prior, current)
+    if verdict.status == "not_comparable":
+        reason = {
+            "period": (f"期间不同（{prior_period}、{current_period}），"
+                       "不可比，未计算增速"),
+            "currency": (
+                f"币种不同（{currency_label(str(prior.get('currency') or ''))}、"
+                f"{currency_label(str(current.get('currency') or ''))}），"
+                "缺少同一币种的换算依据，不可比，未计算增速"),
+            "scope": _scope_reason(prior, current),
+            "foreign_currency": "首期确定性计算仅覆盖人民币口径，外币数据未计算增速",
+            "negative_prior": "上期为负值，增速方向易误读，不可比，未计算增速",
+        }[verdict.reason_code]
+        return {"status": "not_comparable", "reason": reason,
                 "prior": _public_value(prior), "current": _public_value(current)}
-    if prior.get("currency") != current.get("currency"):
-        return {"status": "not_comparable",
-                "reason": (f"币种不同（{CURRENCY_LABELS.get(prior.get('currency'), prior.get('currency'))}、"
-                           f"{CURRENCY_LABELS.get(current.get('currency'), current.get('currency'))}），"
-                           "缺少同一币种的换算依据，不可比，未计算增速"),
-                "prior": _public_value(prior), "current": _public_value(current)}
-    if prior.get("scope") and current.get("scope") and prior.get("scope") != current.get("scope"):
-        return {"status": "not_comparable", "reason": _scope_reason(prior, current),
-                "prior": _public_value(prior), "current": _public_value(current)}
-    if prior.get("currency") != "CNY":
-        return {"status": "not_comparable",
-                "reason": "首期确定性计算仅覆盖人民币口径，外币数据未计算增速",
-                "prior": _public_value(prior), "current": _public_value(current)}
-    prior_base = _finite_decimal(prior.get("base")) or Decimal(0)
-    current_base = _finite_decimal(current.get("base")) or Decimal(0)
-    magnitude = min(int(prior.get("magnitude") or 1), int(current.get("magnitude") or 1))
-    unit = _unit_label(str(current.get("currency") or "CNY"), magnitude)
-    prior_display = _display_value(prior, magnitude)
-    current_display = _display_value(current, magnitude)
-    if prior_base == 0:
+    if verdict.status == "zero_denominator":
         return {"status": "zero_denominator",
                 "reason": "上期值为零，分母为零，未计算增速",
                 "prior": _public_value(prior), "current": _public_value(current)}
-    if prior_base < 0:
-        return {"status": "not_comparable",
-                "reason": "上期为负值，增速方向易误读，不可比，未计算增速",
-                "prior": _public_value(prior), "current": _public_value(current)}
+    prior_base = finite_decimal(prior.get("base")) or Decimal(0)
+    current_base = finite_decimal(current.get("base")) or Decimal(0)
+    magnitude = min(int(prior.get("magnitude") or 1), int(current.get("magnitude") or 1))
+    unit = unit_label(str(current.get("currency") or "CNY"), magnitude)
+    prior_display = _display_value(prior, magnitude)
+    current_display = _display_value(current, magnitude)
     change = current_base - prior_base
     ratio = change / prior_base
     magnitude_decimal = Decimal(magnitude)
@@ -343,9 +266,10 @@ def _select_pair(values: list[dict[str, Any]]) -> tuple[str, Any]:
         if item.get("period"):
             grouped.setdefault(str(item["period"]), []).append(item)
     if len(grouped) >= 2:
-        ordered = sorted(grouped, key=lambda label: (
-            next(item["year"] for item in grouped[label]),
-            GRAIN_RANK.get(next(item["grain"] for item in grouped[label]), 0)), reverse=True)
+        ordered = sorted(grouped, key=lambda label: period_sort_key({
+            "year": next(item["year"] for item in grouped[label]),
+            "grain": next(item["grain"] for item in grouped[label]),
+        }), reverse=True)
         current_period, prior_period = ordered[0], ordered[1]
         current_values, prior_values = grouped[current_period], grouped[prior_period]
         if len({str(item["base"]) for item in current_values}) > 1:
@@ -389,10 +313,12 @@ def analyze_financials(company: str, cards: Iterable[Any], *, full_name: str = "
             for item in card_values:
                 item["metric"] = key
                 if not item.get("period") and len(card_values) == 1:
-                    item["period"] = _card_period(card)
-                    item["grain"] = "annual" if item["period"] else ""
-                    if item["period"]:
-                        item["year"] = int(item["period"][:4])
+                    fallback = registered_period(card)
+                    item["metric_period"] = fallback
+                    item["period"] = fallback.label if fallback else ""
+                    item["grain"] = fallback.grain if fallback else ""
+                    if fallback:
+                        item["year"] = fallback.year
             if card_values:
                 target = formal[key] if card_values[0].get("source_class") == SOURCE_COMPANY else None
                 if target is not None:

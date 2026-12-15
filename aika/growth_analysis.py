@@ -13,8 +13,9 @@ disclosures and third-party leads separately. No cross-dimension score,
 uncalibrated probability, target price or trade advice is produced.
 
 Card accessors, company scoping, source classification and citation ordering
-are reused from the evidence card reader, and the period/caliber helpers from
-the existing analyses, instead of being re-implemented.
+are reused from the evidence card reader; period ordering comes from the shared
+period/amount vocabulary, while the caliber display helper still comes from the
+industry section.
 """
 from __future__ import annotations
 
@@ -36,7 +37,8 @@ from aika.evidence_card import (
     source_class,
     source_text,
 )
-from aika.industry_analysis import _caliber_text, _period_rank
+from aika.industry_analysis import _caliber_text
+from aika.period_amount import period_sort_key
 
 _HEADING = "## 经营、竞争与成长"
 STAGE_LABELS = {"demand": "需求", "order": "订单", "revenue": "收入", "profit": "利润"}
@@ -101,7 +103,7 @@ def _demand_stage(industry: Any) -> dict[str, Any]:
     for indicator in industry.get("indicators") or []:
         comparison = indicator.get("comparison") or {}
         ordered = sorted(indicator.get("observations") or [],
-                         key=lambda item: _period_rank(item.get("period_key") or {}))
+                         key=lambda item: period_sort_key(item.get("period_key") or {}))
         indicators.append({
             "name": str(indicator.get("name") or ""),
             "publisher": str(indicator.get("publisher") or ""),

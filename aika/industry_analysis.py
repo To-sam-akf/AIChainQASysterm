@@ -9,14 +9,13 @@ the same institution under the same caliber, so a single period or a caliber
 change keeps the usable facts but reports a trend gap instead of a trend. No
 cross-indicator prosperity score is produced.
 
-Card accessors, source classification, company names and period parsing are
-reused from the evidence card reader and financial analysis instead of being
-re-implemented.
+Card accessors, source classification and company names are reused from the
+evidence card reader; period, unit, currency and Decimal rules are reused from
+the shared period/amount vocabulary instead of being re-implemented.
 """
 from __future__ import annotations
 
 import re
-from decimal import Decimal, InvalidOperation
 from typing import Any, Iterable, Mapping
 
 from aika.evidence_card import (
@@ -28,7 +27,14 @@ from aika.evidence_card import (
     source_class,
     source_text,
 )
-from aika.financial_analysis import _period_from_text
+from aika.period_amount import (
+    finite_decimal,
+    industry_shared_comparability,
+    leading_number,
+    parse_industry_period,
+    period_sort_key,
+    unit_parts,
+)
 
 _HEADING = "## 行业景气"
 
@@ -61,7 +67,6 @@ CALIBER_TERMS = (
 )
 EXPLICIT_CALIBER = re.compile(
     r"(?:统计口径|统计范围|口径)\s*(?:为|是|：|:)\s*(?P<value>[^，。；;]{2,24})")
-MONTH_PERIOD = re.compile(r"(?P<year>(?:19|20)\d{2})\s*年\s*(?P<month>1[0-2]|0?[1-9])\s*月")
 AMOUNT = re.compile(
     r"(?<![\d.])(?P<value>\d[\d,]*(?:\.\d+)?)\s*"
     r"(?P<unit>亿美元|万美元|美元|亿港元|万港元|港元|亿元|万元|元|"
@@ -84,14 +89,6 @@ INDICATOR_DEFS: tuple[tuple[str, str, re.Pattern[str], tuple[str, ...]], ...] = 
     ("penetration", "渗透率", re.compile(r"渗透率"), ("percent",)),
     ("trade", "进出口额", re.compile(r"进出口额|出口额|进口额"), ("money",)),
 )
-PERCENT_UNITS = {"%", "％", "个百分点"}
-INDEX_UNITS = {"点"}
-MONEY_UNITS = {"元", "万元", "亿元", "美元", "万美元", "亿美元", "港元", "万港元", "亿港元"}
-GRAIN_RANK = {"annual": 12, "nine_months": 9, "half": 6,
-              "quarter_1": 3, "quarter_2": 6, "quarter_3": 9, "quarter_4": 12}
-GRAIN_RANK.update({f"month_{month}": month for month in range(1, 13)})
-GRAIN_KIND = {"quarter_1": "quarter", "quarter_2": "quarter", "quarter_3": "quarter",
-              "quarter_4": "quarter"}
 METHOD_NOTE = ("不生成跨指标景气总分：不同指标口径不同，不能相加或加权；方向只来自同一指标、"
                "同一发布机构、同一统计口径的可比观察值，单期或口径不同的数据只保留事实并说明趋势缺口。")
 PROSPERITY_SCORE = re.compile(
@@ -109,43 +106,6 @@ def _segments(text: str, pattern: re.Pattern[str], offset: int = 0) -> list[tupl
     if start < len(text):
         spans.append((offset + start, offset + len(text)))
     return [(begin, end) for begin, end in spans if text[begin - offset:end - offset].strip()]
-
-
-def _unit_family(unit: str) -> str:
-    if unit in PERCENT_UNITS:
-        return "percent"
-    if unit in MONEY_UNITS:
-        return "money"
-    if unit in INDEX_UNITS:
-        return "index"
-    return "count"
-
-
-def _currency(unit: str) -> str:
-    if unit.endswith("美元"):
-        return "USD"
-    if unit.endswith("港元"):
-        return "HKD"
-    if unit in {"元", "万元", "亿元"}:
-        return "CNY"
-    return ""
-
-
-def _grain_kind(grain: str) -> str:
-    return GRAIN_KIND.get(grain) or ("month" if grain.startswith("month_") else grain)
-
-
-def _period(text: str) -> dict[str, Any] | None:
-    months = list(MONTH_PERIOD.finditer(text))
-    if months:
-        match = months[-1]
-        year, month = int(match["year"]), int(match["month"])
-        return {"year": year, "grain": f"month_{month}", "label": f"{year}年{month}月"}
-    return _period_from_text(text)
-
-
-def _period_rank(period_key: Mapping[str, Any]) -> tuple[int, int]:
-    return (int(period_key.get("year") or 0), GRAIN_RANK.get(str(period_key.get("grain") or ""), 0))
 
 
 def _clean_publisher(value: str) -> str:
@@ -255,7 +215,8 @@ def _compare(observations: list[dict[str, Any]]) -> dict[str, Any]:
     periods: dict[str, list[dict[str, Any]]] = {}
     for item in observations:
         periods.setdefault(str(item["period"]), []).append(item)
-    ordered = sorted(periods, key=lambda label: _period_rank(periods[label][0]["period_key"]),
+    ordered = sorted(periods,
+                     key=lambda label: period_sort_key(periods[label][0]["period_key"]),
                      reverse=True)
     if len(ordered) == 1:
         rows = periods[ordered[0]]
@@ -275,19 +236,17 @@ def _compare(observations: list[dict[str, Any]]) -> dict[str, Any]:
         return {**pair, "status": "not_comparable",
                 "reason": (f"发布机构不同（{prior['publisher']}、{current['publisher']}），"
                            "不可直接比较，未给出方向")}
-    if str(current["unit"]) != str(prior["unit"]):
-        return {**pair, "status": "not_comparable",
-                "reason": (f"统计单位不同（{prior['unit']}、{current['unit']}），"
-                           "缺少换算依据，未给出方向")}
-    if str(current["currency"]) != str(prior["currency"]):
-        return {**pair, "status": "not_comparable",
-                "reason": (f"币种不同（{prior['currency']}、{current['currency']}），"
-                           "缺少同一币种换算依据，未给出方向")}
-    if _grain_kind(str(current["period_key"]["grain"])) != _grain_kind(
-            str(prior["period_key"]["grain"])):
-        return {**pair, "status": "not_comparable",
-                "reason": (f"期间口径不同（{prior['period']}、{current['period']}），"
-                           "不可直接比较，未给出方向")}
+    verdict = industry_shared_comparability(prior, current)
+    if verdict.status != "comparable":
+        reason = {
+            "unit": (f"统计单位不同（{prior['unit']}、{current['unit']}），"
+                     "缺少换算依据，未给出方向"),
+            "currency": (f"币种不同（{prior['currency']}、{current['currency']}），"
+                         "缺少同一币种换算依据，未给出方向"),
+            "period": (f"期间口径不同（{prior['period']}、{current['period']}），"
+                       "不可直接比较，未给出方向"),
+        }[verdict.reason_code]
+        return {**pair, "status": "not_comparable", "reason": reason}
     prior_caliber, current_caliber = dict(prior["caliber"]), dict(current["caliber"])
     if prior_caliber != current_caliber:
         return {**pair, "status": "not_comparable",
@@ -296,7 +255,8 @@ def _compare(observations: list[dict[str, Any]]) -> dict[str, Any]:
     if not _caliber_text(current_caliber).strip() or _caliber_text(current_caliber) == "未标注":
         return {**pair, "status": "not_comparable",
                 "reason": "统计口径未标注，不能确认两期同口径，未给出方向"}
-    prior_value, current_value = _decimal(prior["value"]), _decimal(current["value"])
+    prior_value, current_value = (finite_decimal(prior["value"]),
+                                  finite_decimal(current["value"]))
     if prior_value is None or current_value is None:
         return {**pair, "status": "not_comparable", "reason": "取值无法解析，未给出方向"}
     if current_value > prior_value:
@@ -308,14 +268,6 @@ def _compare(observations: list[dict[str, Any]]) -> dict[str, Any]:
     return {**pair, "status": "direction", "direction": direction,
             "direction_label": label,
             "reason": "同指标、同发布机构、同统计口径的可比观察值"}
-
-
-def _decimal(value: Any) -> Decimal | None:
-    try:
-        number = Decimal(str(value).replace(",", ""))
-    except (InvalidOperation, ValueError):
-        return None
-    return number if number.is_finite() else None
 
 
 def _dedupe(observations: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -356,19 +308,22 @@ def _observations(text: str, card: Any, *, tokens: list[str],
                 if amount is None:
                     continue
                 unit = amount["unit"]
-                if _unit_family(unit) not in families:
+                currency, _magnitude, family = unit_parts(unit)
+                if family not in families:
                     continue
                 token = _subject_token(clause, start, tokens)
                 if not token:
                     continue
                 value_start = end + clause_start + amount.start()
-                period = _period(text[sentence_start:value_start]) or _period(context)
-                if period is None:
-                    period = {"year": 0, "grain": "", "label": ""}
+                period_value = (parse_industry_period(text[sentence_start:value_start])
+                                or parse_industry_period(context))
+                period = ({"year": period_value.year, "grain": period_value.grain,
+                           "label": period_value.label} if period_value else
+                          {"year": 0, "grain": "", "label": ""})
                 publisher, publisher_class = _publisher(context)
                 region = _region(context)
                 definition = _caliber_definition(context)
-                number = _decimal(amount["value"])
+                number = finite_decimal(amount["value"])
                 if number is None:
                     continue
                 output.append({
@@ -376,7 +331,7 @@ def _observations(text: str, card: Any, *, tokens: list[str],
                     "subject": token,
                     "period": period["label"], "period_key": period,
                     "raw": re.sub(r"\s+", "", amount.group(0)),
-                    "value": str(number), "unit": unit, "currency": _currency(unit),
+                    "value": str(number), "unit": unit, "currency": currency,
                     "publisher": publisher, "publisher_class": publisher_class,
                     "caliber": {"region": region, "definition": definition},
                     "citation_id": citation_id, "source": source,
@@ -550,7 +505,7 @@ def render_industry_section(analysis: Mapping[str, Any] | None) -> str:
     for indicator in list(analysis.get("indicators") or [])[:4]:
         comparison = indicator.get("comparison") or {}
         ordered = sorted(indicator.get("observations") or [],
-                         key=lambda item: _period_rank(item.get("period_key") or {}))
+                         key=lambda item: period_sort_key(item.get("period_key") or {}))
         lines.append(f"- 指标：{indicator.get('name')}")
         lines.append(f"  - 适用理由：{indicator.get('applicability')}")
         lines.append(f"  - 发布机构：{indicator.get('publisher')}（机构统计）。")
@@ -570,7 +525,7 @@ def render_industry_section(analysis: Mapping[str, Any] | None) -> str:
             lines.append(f"  - 趋势缺口：{comparison.get('reason')}；两期可用事实已保留。")
     for lead in list(analysis.get("third_party_leads") or [])[:3]:
         observations = sorted(lead.get("observations") or [],
-                              key=lambda item: _period_rank(item.get("period_key") or {}))
+                              key=lambda item: period_sort_key(item.get("period_key") or {}))
         publisher = (observations[0] or {}).get("publisher") if observations else ""
         caliber = _caliber_text((observations[0] or {}).get("caliber") or {}) if observations else ""
         lines.append(f"- 第三方线索：{lead.get('name')}（发布机构：{publisher or '未标注'}；"
@@ -578,7 +533,7 @@ def render_industry_section(analysis: Mapping[str, Any] | None) -> str:
                      "未经机构统计确认，不用于方向判断。")
     for item in list(analysis.get("unattributed") or [])[:3]:
         observations = sorted(item.get("observations") or [],
-                              key=lambda row: _period_rank(row.get("period_key") or {}))
+                              key=lambda row: period_sort_key(row.get("period_key") or {}))
         missing = "、".join(item.get("missing") or []) or "发布机构"
         lines.append(f"- 未列入可核验指标：{item.get('name')}（{_observation_line(observations)}）"
                      f"缺少{missing}，仅保留事实。")
@@ -598,7 +553,7 @@ def strip_industry_claims(answer: str, analysis: Mapping[str, Any] | None) -> tu
     if isinstance(analysis, Mapping):
         for indicator in analysis.get("indicators") or []:
             for observation in indicator.get("observations") or []:
-                number = _leading_number(observation.get("value"))
+                number = leading_number(observation.get("value"))
                 if number is not None:
                     allowed.add(str(number))
                     allowed.add(str(observation.get("value") or ""))
@@ -623,8 +578,3 @@ def _score_allowed(piece: str, allowed: set[str]) -> bool:
         return False
     return all(number.replace(",", "") in {value.replace(",", "") for value in allowed}
                for number in numbers)
-
-
-def _leading_number(value: Any) -> Decimal | None:
-    match = re.match(r"\s*(\d[\d,]*(?:\.\d+)?)", str(value or ""))
-    return _decimal(match[1]) if match else None

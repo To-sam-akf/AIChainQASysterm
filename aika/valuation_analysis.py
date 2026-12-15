@@ -11,8 +11,8 @@ When the example method does not apply (for example a negative net profit) or a
 necessary market/financial input is missing, conflicting or later than the
 cutoff, the range is omitted and the gap is listed instead of being guessed.
 Card accessors, company scoping and citation ordering are reused from the
-evidence card reader, and the date helpers from the existing analyses, instead
-of being re-implemented.
+evidence card reader; unit, currency, Decimal and date helpers are reused from
+the shared period/amount vocabulary instead of being re-implemented.
 """
 from __future__ import annotations
 
@@ -30,8 +30,16 @@ from aika.evidence_card import (
     source_class,
     source_text,
 )
-from aika.financial_analysis import _finite_decimal, _format_number, _unit_parts
-from aika.market_analysis import _cutoff_date, _date_label, _dates
+from aika.financial_analysis import _format_number
+from aika.period_amount import (
+    cutoff_date,
+    date_label,
+    finite_decimal,
+    not_after_cutoff,
+    parse_dates,
+    unit_label,
+    unit_parts,
+)
 
 _HEADING = "## 估值依据"
 METHOD_NAME = "市盈率区间示例法"
@@ -60,7 +68,6 @@ LIMITATIONS = (
     "总市值口径取决于引用证据原文，未解析收盘价乘总股本",
     "示例区间不自动用于正式研究，不构成目标价、估值结论或交易建议",
 )
-MAGNITUDE_LABELS = {1: "元", 10_000: "万元", 100_000_000: "亿元"}
 MARKET_CAP = re.compile(
     r"(?:总市值|公司市值|总市场价值)\s*(?:为|达到|约|是|:|：)?\s*"
     r"(?P<value>\d[\d,]*(?:\.\d+)?)\s*(?P<unit>亿元|万元|元)")
@@ -89,8 +96,8 @@ REASON_MESSAGES = {
 
 def _amount(match: re.Match[str]) -> dict[str, Any]:
     unit = match.group("unit")
-    magnitude = 10_000 if unit == "万元" else 100_000_000 if unit == "亿元" else 1
-    value = Decimal(match.group("value").replace(",", ""))
+    _currency, magnitude, _family = unit_parts(unit)
+    value = finite_decimal(match.group("value")) or Decimal(0)
     return {"raw": f"{match.group('value')}{unit}", "value": str(value),
             "unit": unit, "base": value * magnitude, "magnitude": magnitude}
 
@@ -111,12 +118,12 @@ def _market_observations(scope: ResearchScope, cards: Iterable[Any], *,
             amounts = list(MARKET_CAP.finditer(sentence))
             if not amounts:
                 continue
-            dated = _dates(sentence)
+            dated = parse_dates(sentence)
             for match in amounts:
                 amount = _amount(match)
                 before = [(pos, value) for pos, value in dated if pos <= match.start()]
                 chosen = before[-1][1] if before else (dated[0][1] if dated else None)
-                row = {"date": chosen, "date_label": _date_label(chosen) if chosen else "",
+                row = {"date": chosen, "date_label": date_label(chosen) if chosen else "",
                        "raw": amount["raw"], "value": amount["value"],
                        "unit": amount["unit"], "base": amount["base"],
                        "citation_id": citation_id, "source": source,
@@ -126,7 +133,7 @@ def _market_observations(scope: ResearchScope, cards: Iterable[Any], *,
                                       (("日期", bool(chosen)), ("来源", bool(source)))
                                       if not present]
                     unattributed.append(row)
-                elif cutoff is not None and chosen > cutoff:
+                elif not not_after_cutoff(chosen, cutoff):
                     row["reason"] = "晚于分析时点"
                     excluded.append(row)
                 else:
@@ -194,8 +201,8 @@ def _financial_entry(financial_analysis: Any) -> dict[str, Any]:
         base["reason"] = str(comparison.get("reason") or base["reason"])
         return base
     unit = str(value.get("unit") or "")
-    currency, magnitude = _unit_parts(unit)
-    number = _finite_decimal(value.get("value"))
+    currency, magnitude, _family = unit_parts(unit)
+    number = finite_decimal(value.get("value"))
     if number is None:
         base["reason"] = "归母净利润原值无法解析，未给出区间。"
         return base
@@ -213,7 +220,8 @@ def _financial_entry(financial_analysis: Any) -> dict[str, Any]:
 def _display_amount(base: Decimal) -> tuple[str, str, Decimal]:
     magnitude = 100_000_000 if base >= 100_000_000 else 10_000 if base >= 10_000 else 1
     value = base / magnitude
-    return f"{_format_number(value)}{MAGNITUDE_LABELS[magnitude]}", MAGNITUDE_LABELS[magnitude], value
+    unit = unit_label("CNY", magnitude)
+    return f"{_format_number(value)}{unit}", unit, value
 
 
 def _bound(role: str, multiple: Decimal, period: str, raw: str, base: Decimal) -> dict[str, Any]:
@@ -234,7 +242,7 @@ def analyze_valuation(company: str, cards: Iterable[Any], *, full_name: str = ""
     scope = ResearchScope(company=company, full_name=str(full_name or ""),
                           stock_code=stock_code)
     cards = list(cards)
-    cutoff = _cutoff_date(as_of)
+    cutoff = cutoff_date(as_of)
     market = _market_observations(scope, cards, cutoff=cutoff)
     market_entry, conflict = _select_market(market)
     financial = _financial_entry(financial_analysis)
@@ -242,7 +250,7 @@ def analyze_valuation(company: str, cards: Iterable[Any], *, full_name: str = ""
 
     method_reason = ""
     if financial.get("status") == "frozen":
-        base = _finite_decimal(financial.get("base")) or Decimal(0)
+        base = finite_decimal(financial.get("base")) or Decimal(0)
         if base <= 0:
             method_reason = "归母净利润为负或为零，市盈率示例方法不适用"
         elif financial.get("currency") != "CNY":
@@ -284,8 +292,8 @@ def analyze_valuation(company: str, cards: Iterable[Any], *, full_name: str = ""
                            reason=REASON_MESSAGES["input_conflict"])
         gaps.append("行情输入存在冲突（同一日期存在不同取值），未给出区间。")
     else:
-        profit = _finite_decimal(financial.get("base")) or Decimal(0)
-        market_base = _finite_decimal(market_entry.get("base")) or Decimal(0)
+        profit = finite_decimal(financial.get("base")) or Decimal(0)
+        market_base = finite_decimal(market_entry.get("base")) or Decimal(0)
         lower = _bound("lower", LOWER_MULTIPLE, financial["period"], financial["raw"], profit)
         upper = _bound("upper", UPPER_MULTIPLE, financial["period"], financial["raw"], profit)
         pe = _format_number(market_base / profit) if profit else ""

@@ -15,7 +15,6 @@ from aika.evidence_card import (
     SOURCE_COMPANY,
     SOURCE_THIRD_PARTY,
     ResearchScope,
-    card_field,
     card_text,
     citation,
     citation_order,
@@ -27,6 +26,7 @@ from aika.evidence_card import (
     source_class,
     source_text,
 )
+from aika.period_amount import card_period, period_visible
 
 GRADE_LABELS = {
     "disclosed_ai_revenue": "披露的 AI 收入",
@@ -71,7 +71,6 @@ RISK_TERMS = re.compile(
 )
 EXPOSURE_TERMS = re.compile(r"核心敞口|直接敞口|间接敞口|仅提及")
 
-PERIOD_YEAR = re.compile(r"((?:19|20)\d{2})(?!\d)")
 AMOUNT = re.compile(
     r"(?P<value>\d[\d,]*(?:\.\d+)?)\s*(?P<unit>亿元|万元|元)"
 )
@@ -117,21 +116,6 @@ DENOMINATOR_VALUE = re.compile(
 SHARE_CONNECTOR = re.compile(r"^\s*(?:其中|占|占比|比例|比重|分母|基数)")
 REVENUE_DENOMINATOR = re.compile(r"营业(?:总)?收入|主营业务收入|销售收入|营收")
 OTHER_SUBJECT = re.compile(r"研发|投入|总资产|净资产|利润|毛利|费用|订单|产能|客户|员工|市值")
-
-
-def _period_from_card(card: Any, text: str = "") -> str:
-    period = card_field(card, "period").strip()
-    if period:
-        return period
-    source = " ".join(card_field(card, name) for name in ("source", "source_title", "title"))
-    years = PERIOD_YEAR.findall(source)
-    if len(set(years)) == 1:
-        return years[0]
-    if text:
-        years = PERIOD_YEAR.findall(text)
-        if years:
-            return years[-1]
-    return ""
 
 
 def _negated_before(text: str, start: int) -> bool:
@@ -191,7 +175,7 @@ def _format_ratio(value: str) -> str:
 
 def _extract_ai_revenue(text: str, card: Any) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     disclosures, segment_notes = [], []
-    period = _period_from_card(card, text)
+    period = card_period(card, text)
     citation_id = citation(card)
     source = source_text(card)
     card_source_class = source_class(card)
@@ -228,7 +212,7 @@ def _extract_ai_revenue(text: str, card: Any) -> tuple[list[dict[str, Any]], lis
                     "citation_id": citation_id,
                     "source": source,
                     "source_class": card_source_class,
-                    "period_visible": _period_visible(period, card),
+                    "period_visible": period_visible(period, card),
                 })
         if accepted_for_sentence:
             continue
@@ -351,21 +335,6 @@ def _revenue_prose(item: Mapping[str, Any], card_period_in_answer: bool) -> str:
     return text
 
 
-def _period_visible(period: str, card: Any) -> bool:
-    if not period:
-        return False
-    year = PERIOD_YEAR.search(period)
-    if not year:
-        return False
-    # Numeric verification binds years either from evidence text or from the
-    # card's registered `source` field. A year only in a display title can
-    # make otherwise supported amounts look unsourced.
-    haystack = " ".join(card_field(card, name) for name in (
-        "evidence", "evidence_span", "text", "source"
-    ))
-    return year.group(1) in haystack
-
-
 def analyze_ai_business(company: str, cards: Iterable[Any], *, full_name: str = "",
                         stock_code: str = "") -> dict[str, Any] | None:
     """Grade a company's AI business association from selected evidence cards."""
@@ -386,7 +355,7 @@ def analyze_ai_business(company: str, cards: Iterable[Any], *, full_name: str = 
         card_source_class = source_class(card)
         citation_id = citation(card)
         source = source_text(card)
-        period = _period_from_card(card, text)
+        period = card_period(card, text)
         formal = card_source_class == SOURCE_COMPANY
         if formal:
             business = _snippet(text, MAIN_BUSINESS_TERMS, limit=140)
@@ -445,7 +414,7 @@ def analyze_ai_business(company: str, cards: Iterable[Any], *, full_name: str = 
             if item.get("amount") or (item.get("ratio") and (item.get("denominator") or {}).get("label"))
         ]
         if effective_revenue:
-            prose = _revenue_prose(effective_revenue[0], _period_visible(period, card))
+            prose = _revenue_prose(effective_revenue[0], period_visible(period, card))
             if not prose:
                 prose = _revenue_prose(effective_revenue[0], False)
             card_facts.append({"level": "disclosed_ai_revenue",

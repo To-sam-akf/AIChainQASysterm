@@ -327,3 +327,55 @@ def test_same_quarter_change_is_recomputed_and_publishable(build_session):
     assert comparison["change"] == "20%"
     assert "2025年第一季度" in comparison["formula"]
     assert "增长 20%" in turn["answer"]
+
+
+PERIOD_LABEL_FORMULAS = (
+    ("annual", "公司2024年度营业收入为1亿元，2025年度营业收入为12,000万元。",
+     "2024年度", "2025年度"),
+    ("quarter", "公司2024年第一季度营业收入为2,500万元，2025年第一季度营业收入为3,000万元。",
+     "2024年第一季度", "2025年第一季度"),
+    ("half", "公司2024年上半年营业收入为5,000万元，2025年上半年营业收入为6,000万元。",
+     "2024年上半年", "2025年上半年"),
+    ("nine_months", "公司2024年前三季度营业收入为1亿元，2025年前三季度营业收入为12,000万元。",
+     "2024年前三季度", "2025年前三季度"),
+)
+
+
+def test_formula_period_labels_stay_recognized_by_numeric_evidence():
+    """Defect ① is left open, but rendered labels stay verifiable by existing syntax.
+
+    The financial section keeps comparing grain labels; the compatibility pin
+    only asserts that annual, quarterly, half-year and nine-month formula
+    labels match ``numeric_evidence.PERIOD_CHANGE`` and that a same-quarter
+    formula across two years is still accepted by ``period_change``.
+    """
+    from aika.financial_analysis import analyze_financials, render_financial_section
+    from aika.numeric_evidence import PERIOD_CHANGE, period_change, quantities
+
+    for name, text, prior_label, current_label in PERIOD_LABEL_FORMULAS:
+        card = {"citation_id": "E1", "kind": "rag", "title": "2025年年度报告",
+                "source": "2025年年度报告", "source_type": "company_annual_report",
+                "company": "浪潮信息", "period": "2025", "evidence": text}
+        analysis = analyze_financials("浪潮信息", [card])
+        comparison = next(item for item in analysis["metrics"]
+                          if item["key"] == "revenue")["comparison"]
+        assert comparison["status"] == "computed", name
+        assert comparison["formula"].startswith(f"({current_label} "), name
+        assert f"− {prior_label} " in comparison["formula"], name
+
+        lines = [line for line in render_financial_section(analysis).splitlines()
+                 if line.lstrip().startswith("公式：")]
+        assert len(lines) == 1, name
+        match = PERIOD_CHANGE.search(lines[0])
+        assert match is not None, name
+        assert match["current"].startswith(current_label), name
+        assert match["prior"].startswith(prior_label), name
+        assert match["divisor"].startswith(prior_label), name
+
+        outcomes = period_change(lines[0], quantities(text))
+        assert outcomes and outcomes[0]["status"] == "supported", (name, outcomes)
+        if name == "quarter":
+            # Same quarter across two years is still accepted by the shared
+            # verifier; this pins compatibility without changing numeric_evidence.
+            assert prior_label.endswith("第一季度") and current_label.endswith("第一季度")
+            assert prior_label[:4] != current_label[:4]
