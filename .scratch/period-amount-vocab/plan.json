@@ -6,8 +6,8 @@
     "grill": "done",
     "to-spec": "done",
     "to-tickets": "done",
-    "implement": "in_progress",
-    "review": "pending"
+    "implement": "done",
+    "review": "in_progress"
   },
   "tickets": {
     "01": {
@@ -20,13 +20,15 @@
       "status": "done",
       "owner": "impl-period-amount-vocab-02",
       "commit": "4d3eb79",
-      "tests": "定向 18 文件 340 passed; comparability_fidelity 5; period_amount 64"
+      "tests": "定向 18 文件 340 passed; comparability_fidelity 5"
     },
     "03": {
-      "status": "in_progress",
-      "owner": "impl-period-amount-vocab-03"
+      "status": "done",
+      "owner": "impl-period-amount-vocab-03",
+      "commit": "64d9e50",
+      "tests": "test_financial_analysis 47 passed; 定向 18 文件 367 passed"
     }
   },
   "waiting": [],
-  "updatedAt": "2026-12-15T15:54:22+08:00"
+  "updatedAt": "2026-12-15T16:14:41+08:00"
 }
