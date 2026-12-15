@@ -17,13 +17,16 @@
       "tests": "test_research_ledger 8 passed; 冒烟 5 文件 28 passed"
     },
     "02": {
-      "status": "in_progress",
-      "owner": "impl-research-ledger-02"
+      "status": "done",
+      "owner": "impl-research-ledger-02",
+      "commit": "3323faa",
+      "tests": "定向 19 文件 398 passed; test_research_ledger 10"
     },
     "03": {
-      "status": "pending"
+      "status": "in_progress",
+      "owner": "impl-research-ledger-03"
     }
   },
   "waiting": [],
-  "updatedAt": "2026-12-15T18:58:05+08:00"
+  "updatedAt": "2026-12-15T19:17:55+08:00"
 }
