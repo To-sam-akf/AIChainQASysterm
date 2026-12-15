@@ -17,13 +17,16 @@
       "tests": "test_research_rows 118; test_research_ledger 15; 定向 13 文件 336 passed"
     },
     "02": {
-      "status": "in_progress",
-      "owner": "impl-renderer-interface-02"
+      "status": "done",
+      "owner": "impl-renderer-interface-02",
+      "commit": "59d1fa8",
+      "tests": "test_research_rows 121; 定向 20 文件 535 passed"
     },
     "03": {
-      "status": "pending"
+      "status": "in_progress",
+      "owner": "impl-renderer-interface-03"
     }
   },
   "waiting": [],
-  "updatedAt": "2026-12-15T21:14:55+08:00"
+  "updatedAt": "2026-12-15T22:08:14+08:00"
 }
