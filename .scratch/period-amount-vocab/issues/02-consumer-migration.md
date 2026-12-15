@@ -38,3 +38,5 @@ env TEST_DATABASE_URL='' DATABASE_URL='' LLM_API_KEY='' EMBEDDING_API_KEY='' EMB
 未验证范围：按单卡约定未运行全量 `init.sh test`/`init.sh check` 与浏览器投资子集（批次收尾统一执行）；`web/` 无改动未跑前端 lint/build；未连接真实数据源、真实模型或真实浏览器，未验证真实年报/行业统计/行情句式与真实模型质量；缺陷①修复与缺陷②行为变更分别留给后续独立工单与卡 03。
 
 2026-12-15 审查后更正：原文“六个分析模块（金融、行业、行情、估值、成长）”“六个模块与 `ai_business`”“六个分析模块”计数有误，实际消费 `period_amount` 的是五个分析模块（金融、行业、行情、估值、成长）与 `ai_business`（共六个文件）；已按实际代码更正 What to build、验收项与私有引用核对段，仅改表述，不改实现、测试与当时验证结果。
+
+2026-12-15 批次收尾/审查复核：本卡迁移、私有引用收口与严格保真基线记录不变；审查修复 `d4b76ad` 已将消费方计数更正为“五个分析模块与 `ai_business`（共六个文件）”、“同句其他科目（营业成本）的不同期间金额”措辞（见上条）。复核（`6dc1bfd..9d99de8`）Standards 0 硬违规/2 判断项、Spec 0 硬违规/3 条低风险残余边界（均不阻塞）；未修项为 `DisclosureAmount` 技术债、非递归括注正则与残余边界、缺陷①后续独立工单。全量验证（`9d99de8`/代码 `d4b76ad`）：`init.sh check` 1273 passed/29 skipped、`init.sh test` 1703 passed/58 skipped，均退出 0；浏览器投资子集首轮 1 failed 后隔离复跑与两次整组 9 passed（时序抖动、非本批改动）；`git diff --check` 通过；未推送。细节见 `docs/QUALITY.md` 批次收尾节与 `docs/ARCHITECTURE.md` 审查复核补充。
