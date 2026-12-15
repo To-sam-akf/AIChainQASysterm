@@ -134,7 +134,7 @@ P6 失败分类统一为 budget_exhausted/source_unavailable/source_deleted/tran
 
 会话 JSON 仍是计划、累计预算、manifest、E 注册表及执行位置的唯一权威。graph_checkpoint_ref 指向私有 graph_checkpoint 对象。根 DTO 记录检查点身份、配置指纹、last_completed_node/next_node/round_index 及明确的数据字段；检索状态、查询结果、候选、证据、最终 result 和导入 bundle 分成不可变对象，以所属 manifest、依赖范围与内容哈希校验后解引用，再按封闭 codec 解码。私有图对象不能公开读取或选作用户成果。
 
-逐类 codec 包含 QuestionPlan、AgentTaskPlan/AgentBudget/AgentSubtask、AgentRetrievalState、assignments/results、候选/证据、review/coverage/gaps、trace、HyDE/Cypher 及检索 DTO，校验缺失/多余字段、类型、负计数及非有限值；无 pickle、动态导入或 str(object) 降级。锁、客户端、coordinator、工具、回调、线程、ResearchPlanSession 和 perf_counter 绝对值不落盘。恢复按当前权威状态重建 session/artifacts/客户端/工具，并接回保存的运行期来源映射、上下文诊断与协调器历史；计时只从已提交累计毫秒接续，停机不计入执行耗时。
+逐类 codec 包含 QuestionPlan、AgentTaskPlan/AgentBudget/AgentSubtask、AgentRetrievalState、assignments/results、候选/证据、review/coverage/gaps、trace、HyDE/Cypher 及检索 DTO，除 DTO 显式声明的检查点可选字段外校验缺失/多余字段，并校验类型、负计数及非有限值；检查点可选字段由 DTO 类方法 `checkpoint_optional_fields()` 声明缺失时的解码默认值，未声明缺失（即使字段有默认值）与多余字段仍拒绝（D-075）；无 pickle、动态导入或 str(object) 降级。锁、客户端、coordinator、工具、回调、线程、ResearchPlanSession 和 perf_counter 绝对值不落盘。恢复按当前权威状态重建 session/artifacts/客户端/工具，并接回保存的运行期来源映射、上下文诊断与协调器历史；计时只从已提交累计毫秒接续，停机不计入执行耗时。
 
 | next_node | 必须保留的数据（均累计继承前序必要字段） |
 | --- | --- |

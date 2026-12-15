@@ -479,3 +479,23 @@ env TEST_DATABASE_URL='' DATABASE_URL='' LLM_API_KEY='' EMBEDDING_API_KEY='' EMB
   - `git diff --check` 通过；未推送；未连接真实模型、数据库或外部数据源。
 - 未修项与归属：时间一致性容忍度（`temporal_consistency_check` 在证据来源年份跨 ≥2 年且正文出现“当前/目前/现在/最新”时给 `warn`，使 `claims_safe` 为假）仅记录不修：valuation“当前市盈率”与 framework 未满足条件“当前为”为已知潜在触发点；缺陷①（同年不同季度、`numeric_evidence` 季度粒度）仍留后续独立工单；`_format_percent` 边界、`DisclosureAmount`、非递归括注正则、`strip_*_claims` 循环重复、领域切分与兜底 heading 判断等既有债未动；上述 7 条 Standards 判断项与 4 条 Spec 观察未修/仅记录，后续是否处理另行决定。
 - 未验证范围：以上为离线假模型/合成语料、API 拦截浏览器用例与本机进程验证，不代表真实数据源、真实模型质量或真实前端验收；真实模型、真实数据库、真实数据源未验证；`check` 的 29 skipped 与 `test` 的 58 skipped 均为既有 opt-in/条件跳过项（如真实 PostgreSQL、浏览器未设 URL 等），本批未新增或解除跳过；浏览器投资子集只验证 Markdown 渲染与刷新后持久化，不替代真实后端浏览器验收。三张工单原记录的未验证范围不变。
+
+## DTO 可选字段自声明批次（规划草稿，2026-12-15）
+
+> 规划阶段草稿：卡 01 实现后须将本节替换为最终记录（删除“规划草稿”标记，补入实际实现范围、TDD 红绿命令与结果、定向测试 passed 计数、`git diff --check`、保真证据与未验证范围）。
+
+本批按 D-075 交付候选 06：把唯一针对具体 DTO 的 codec 例外（`decode_result` 的 `cls.__name__ == "EvidenceCard"` 与 `missing == {"source_type"}`）移回 DTO 声明。`EvidenceCard` 新增 `checkpoint_optional_fields()` 返回 `{"source_type": ""}`；`decode_result` 读取声明并 fail-closed 校验（不可调用/非 mapping/键非字符串/指向不存在字段即 `ValueError`，payload 齐全也校验），仅声明字段可缺并以声明默认值补齐后再走既有 `validate_type` 与 `_validate_counts`，未声明缺失（即使字段有默认值，如 `QuestionPlan.topics`）与未知/多余字段仍拒绝；dataclass 与 BaseModel 共用同一路径；旧硬编码分支删除且不留 shim；allowlist `result_types()` 不变。
+
+范围与保真（实现后核对）：旧检查点缺 `source_type` 仍解码为 `""`；新检查点与 `encode_result` 写全字段不变；`to_dict()` 空值省略不变；`EvidenceCard` 其余默认字段缺失仍拒绝；`decode_result`/`decode_graph_state` 接受/拒绝与错误边界除声明字段缺失外不变；`validate_type`/计数/allowlist、从 dict 重建卡片路径（`research_audit_store`、`research_runtime.rehydrate`/导入卡片、`to_dict` 消费方）、`schema v3`/runner v2/codec v1、审计/计划/核验/发布/Web 与 D-062 语义不改；只让 `EvidenceCard.source_type` 声明，不迁移其他 DTO、不修既有缺陷、不混入其他候选。生产代码预期仅改 `aika/research_results.py` 与 `aika/professional_qa.py`。
+
+测试计划与 seam：`tests/test_research_graph_state.py` 增加合成 dataclass/BaseModel（测试内 `monkeypatch` 临时覆盖 `aika.research_results.result_types`，生产 allowlist 不变）与旧图检查点嵌套 `EvidenceCard` 缺 `source_type` 回归、其余默认字段缺失仍拒绝、`checkpoint_optional_fields()` 协议断言与结构断言（`aika/research_results.py` 无 `source_type` 字面、`decode_result` 不点名 `EvidenceCard`、allowlist 仍含 `EvidenceCard`）；`tests/test_ai_business.py` 既有旧 `EvidenceCard` 用例保留不改；既有 codec 严格性/损坏检查/往返测试断言不改；不新建测试文件，不改 `tests/conftest.py`/`init.sh` 登记。TDD 预期：合成 DTO/协议/结构断言先红，实现后转绿；既有旧检查点用例改造前后均通过。
+
+定向命令（9 文件离线，基线 2026-12-15 收集 156 条）：
+
+```
+env TEST_DATABASE_URL='' DATABASE_URL='' LLM_API_KEY='' EMBEDDING_API_KEY='' EMBEDDING_MODEL='' KNOWLEDGE_GRAPH_ENABLED='' KNOWLEDGE_GRAPH_VIEW_ENABLED='' QA_DYNAMIC_GRAPH_ENABLED='' QA_MODE=demo QA_DISABLE_POSTGRES=true QA_GRAPH_BACKEND=csv .venv/bin/python -m pytest -q tests/test_research_graph_state.py tests/test_ai_business.py tests/test_research_query_reuse.py tests/test_source_metadata.py tests/test_qa_capabilities.py tests/test_research_resume.py tests/test_research_resume_integration.py tests/test_research_runtime.py tests/test_research_invalidation.py
+```
+
+基线分文件收集（2026-12-15）：`test_research_graph_state.py` 53、`test_ai_business.py` 23、`test_source_metadata.py` 4、`test_research_query_reuse.py` 6；其余 5 文件合计 70，9 文件共 156。实现后记录实际 passed 计数、`git diff --check` 与生产代码改动文件核对。
+
+批次收尾由 lead 统一执行：以规划提交为固定点的双轴 code-review、全量 `init.sh check`/`init.sh test`、隔离 Vite 投资研究浏览器子集；不推送、不改写历史。未验证范围（实现后确认）：卡内不跑全量与浏览器子集，不连接真实模型/数据库/外部数据源，旧检查点由编码后删字段的合成 payload 模拟；`web/` 无改动未跑前端 lint/build。
