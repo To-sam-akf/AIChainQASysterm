@@ -14,16 +14,19 @@
       "status": "done",
       "owner": "impl-period-amount-vocab-01",
       "commit": "008eeab",
-      "tests": "tests/test_period_amount.py 64 passed; 定向 220 passed"
+      "tests": "test_period_amount 64 passed; 定向 220 passed"
     },
     "02": {
-      "status": "in_progress",
-      "owner": "impl-period-amount-vocab-02"
+      "status": "done",
+      "owner": "impl-period-amount-vocab-02",
+      "commit": "4d3eb79",
+      "tests": "定向 18 文件 340 passed; comparability_fidelity 5; period_amount 64"
     },
     "03": {
-      "status": "pending"
+      "status": "in_progress",
+      "owner": "impl-period-amount-vocab-03"
     }
   },
   "waiting": [],
-  "updatedAt": "2026-12-15T15:35:02+08:00"
+  "updatedAt": "2026-12-15T15:54:22+08:00"
 }
