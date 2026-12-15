@@ -408,3 +408,25 @@ env TEST_DATABASE_URL='' DATABASE_URL='' LLM_API_KEY='' EMBEDDING_API_KEY='' EMB
 文档：`docs/ARCHITECTURE.md` 的台账节更新“唯一归属与保留接口”（`metric_entry` 公开归属与行为、growth/judgment 导入、`_metric` 删除且无再导出、剩余 2 处私有 import 与候选 05）与“保真与未验证”（卡 03 新增测试与边界断言）；`docs/QUALITY.md` 追加本节。`D-072`/`D-073`、`GLOSSARY.md`、spec、工单 01/02 未改；未改 `schema`/codec/研究计划/审计规则闭包/发布合同。
 
 未验证范围：按单卡约定未运行全量 `init.sh test`/`init.sh check` 与浏览器投资子集（批次收尾统一执行）；`web/` 无改动因此未跑前端 lint/build；未验证真实数据源、真实模型与真实浏览器；缺陷①（同年不同季度、`numeric_evidence` 季度粒度）仍留后续独立工单；剩余 2 处私有引用（`_format_number`、`_caliber_text`）与候选 05 渲染/格式词汇 interface 留待后续。
+
+## 单股研究台账批次收尾：审查与全量验证（2026-12-15）
+
+单股研究台账三张工单（卡 01 台账模块 `2beddc8`、卡 02 runner 接入与测试链迁移 `3323faa`、卡 03 `_metric` 收口 `69b4f3c`）实现完成后，对固定点 `7a4ecc3`、实现 HEAD `853a26f` 做了 Standards 与 Spec 双轴审查（`reviewer-research-ledger`，只读，未改代码）；审查后在 `853a26f`（代码为 `69b4f3c`，工作树干净、无并发重负载）由 lead 执行全量验证。规划状态提交 `853a26f`、`57db19d` 分别记录实现完成并进入审查、审查完成；本收尾基线为 `57db19d`。本次收尾仅追加文档记录，未改代码、测试、fixture、spec、`D-073` 既有正文、GLOSSARY 与 plan.json/plan.html，也未重新运行全量测试；以下验证计数沿用 lead 的实际执行结果。
+
+- 审查结论（`reviewer-research-ledger`，固定点 `7a4ecc3`，实现 HEAD `853a26f`，只读）：Standards 轴 **0 硬违规**、4 条低风险判断项；Spec 轴 **0 硬违规**，无缺失/半成品/范围蔓延/实现错误，2 条低风险观察；两轴通过。
+- Standards 判断项（4 条，均未修、不阻塞）：
+  1. `diagnostics(claims_removed=None)` 的默认参数与 `build_research_ledger` 的 `scope = scope or {}` 超出 spec 的显式接口（Speculative Generality）；当前测试与调用方未依赖这些宽容入口。
+  2. `_PROJECTIONS` 由 `_RESULT_DEFINITIONS` 再派生；新增小节时仍需同时修改八处 `analyze_*` 调用、`analyses` 字面量与结果/投影表（可维护性判断项）。
+  3. 结构断言辅助 `_imported_names` 只遍历 `Import`/`ImportFrom`，属性式私有访问（如 `module._private`）与 `from . import` 相对形式可绕过（当前代码无此写法）。
+  4. 冻结值对象 `ResearchLedger` 含 `MappingProxyType` 字段，`hash(ledger)` 会抛 `TypeError`（当前无调用方哈希）。
+- Spec 观察（2 条，均未修、不阻塞）：
+  1. `diagnostics()` 返回的 `service_failures` 为浅拷贝，嵌套 dict 与分析结果共享；旧 runner 投影同样浅拷贝（属严格保真保留行为、非回归），现有测试覆盖列表/指标 dict 层。
+  2. 结构断言依赖 import 语句形态（同 Standards 判断项 ③）。
+- 已核对（审查确认）：`tests/fixtures/research_ledger.json` 非自证——由固定点 `7a4ecc3` 的旧 runner 接线/投影复算，两场景 result/diagnostics 与 `EvidenceCard` 卡片输入逐字一致；测试链迁移未改断言与 fixture；`_metric` 收口无残留、分析模块间私有 import 恰剩 2 处；`result`/`diagnostics` 键序与旧投影逐字一致；无范围外改动；文档与计数同实现一致。
+- 全量验证（`853a26f`，代码 `69b4f3c`，工作树干净、无并发重负载；reviewer 做定向测试期间 `check` 仍通过）：
+  - `./docs/project-tracking/init.sh check`：退出 0，`1294 passed, 29 skipped`，2 条既有 websockets 弃用告警，1145.76s；`web/` 无改动，跳过前端 lint/build。
+  - `./docs/project-tracking/init.sh test`：退出 0，`1724 passed, 58 skipped`，2 条既有 websockets 弃用告警，1206.53s。
+  - 隔离 Vite 5179 + Chrome：`AIKA_WEB_TEST_URL=http://127.0.0.1:5179 .venv/bin/python -m pytest -q tests/test_research_browser.py -k 'investment_'` → `9 passed, 18 deselected`（19.71s）；跑完已停止该 5179 实例。
+  - `git diff --check` 通过；未推送；未连接真实模型、数据库或外部数据源。
+- 未修项与归属：缺陷①（同年不同季度、`numeric_evidence` 季度粒度）仍留后续独立工单；剩余 2 处私有引用 `_format_number`（valuation→financial）与 `_caliber_text`（growth→industry）归候选 05；上述 4 条 Standards 判断项与 2 条 Spec 观察未修、仅记录，后续是否处理另行决定。
+- 未验证范围：以上为离线假模型/合成语料、API 拦截浏览器用例与本机进程验证，不代表真实数据源、真实模型质量或真实前端验收；真实模型、真实数据库、真实数据源未验证；`check` 的 29 skipped 与 `test` 的 58 skipped 均为既有 opt-in/条件跳过项（如真实 PostgreSQL、浏览器未设 URL 等），本批未新增或解除跳过；浏览器投资子集只验证 Markdown 渲染与刷新后持久化，不替代真实后端浏览器验收。三张工单原记录的未验证范围不变。
