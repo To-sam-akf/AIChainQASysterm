@@ -452,3 +452,30 @@ env TEST_DATABASE_URL='' DATABASE_URL='' LLM_API_KEY='' EMBEDDING_API_KEY='' EMB
 结果 `529 passed in 560.89s (0:09:20)`（退出 0，0 failed/0 skipped）。分文件：`test_research_rows` 121、`test_investment_fidelity` 2（原 1 + 契约 1）、`test_section_composition` 9、`test_comparability_fidelity` 5、`test_research_ledger` 15、`test_ai_business` 23（24−1）、`test_financial_analysis` 74（75−1）、`test_industry_analysis` 16（17−1）、`test_market_analysis` 14（15−1）、`test_growth_analysis` 13（14−1）、`test_valuation_analysis` 14（15−1）、`test_judgment_analysis` 14（不变）、`test_framework_analysis` 16（17−1）、`test_period_amount` 64、`test_numeric_evidence` 63、`test_agent_verification` 9、`test_publication_contract` 27、`test_professional_qa` 20、`test_stock_entry` 3、`test_as_of_investment` 7，合计 529（= 卡 02 的 535 + 契约 1 − 删除 7）；同 20 文件 `--collect-only -q` 分文件计数逐项一致。`git diff --check` 与 `bash -n docs/project-tracking/init.sh` 通过；`tests/conftest.py` 与 `init.sh` 定向清单沿用卡 01 登记（已含 `test_research_rows.py`）。卡 01/02 的定向计数分别为 13 文件 `336 passed` 与 20 文件 `535 passed`。
 
 未修项与未验证范围：缺陷①（同年不同季度、`numeric_evidence` 季度粒度）仍未修，留后续独立工单；时间一致性容忍度（`temporal_consistency_check` 在证据来源年份跨 ≥2 年且正文出现“当前/目前/现在/最新”时给 `warn`，使 `claims_safe` 为假）仅记录不修：valuation“当前市盈率”与 framework 未满足条件“当前为”为已知潜在触发点，行模块不为时间词加守卫；行模块约束维持现状（守卫只及说明/缺口/通用计算行，事实/推断/引用行放行；卡 02 局部 `fact_row` 降级例外仅限行业与框架两模块，不改守卫、不扩大放行面）；未顺手修 `_format_percent` 边界、`DisclosureAmount` 技术债、非递归括注正则、`strip_*_claims` 循环重复、领域切分与兜底 heading 判断等既有债，未混入候选 06。按单卡约定，本卡未运行双轴 code-review、全量 `init.sh check`/`init.sh test` 与隔离 Vite 投资研究浏览器子集（由 lead 在批次收尾统一执行）；未运行定向 20 文件之外的其余测试（如 `test_research_browser`、Web/E2E 等）；`web/` 无改动未跑前端 lint/build；未验证真实数据源、真实模型与真实浏览器；离线假模型/合成语料验证不代表真实集成验收。
+
+## 研究行词表批次收尾：审查与全量验证（2026-12-15）
+
+研究行词表三张工单（卡 01 研究行模块 `34a566f`、卡 02 八节 renderer 迁移 `59d1fa8`、卡 03 契约收敛与文档 `13630f5`）实现完成后，对固定点 `76a1ca5`、实现 HEAD `71ce25e` 做了 Standards 与 Spec 双轴审查（`reviewer-renderer-interface`，只读，未改代码）；审查后在 `71ce25e`（代码为 `13630f5`，工作树干净、无并发重负载）由 lead 执行全量验证。规划状态提交 `3fb6397`、`6ea5eea` 记录进入工单 02/03，`71ce25e`、`f0e705d` 分别记录实现完成并进入审查、审查完成；本收尾基线为 `f0e705d`。本次收尾仅追加文档记录，未改代码、测试、fixture、spec、`D-074` 既有正文、GLOSSARY 与 plan.json/plan.html，也未重新运行全量测试；以下验证计数沿用 lead 的实际执行结果。
+
+- 审查结论（`reviewer-renderer-interface`，固定点 `76a1ca5`，实现 HEAD `71ce25e`，只读）：Standards 轴 **0 硬违规**、7 条判断项；Spec 轴 **0 硬违规**，无缺失/半成品/范围蔓延，4 条低风险观察；两轴通过。审查未触发代码修改，本批没有审查修复提交。
+- Standards 判断项（7 条，均未修、不阻塞）：
+  1. 最严重：`aika/industry_analysis.py` 与 `aika/investment_framework.py` 的 `_gap_row`/`_note_row` 逐字重复；且 `except ValueError` 的捕获面宽于文档表述，会接住任意守卫 `ValueError`（如 `framework.name="风险偏好型框架"`、`method_note="方法含不确定边界"` 也会静默降级输出），并非只接证据派生字面。用户已裁定该局部例外（A·保真优先），故列为判断项；建议后续用专用 `ValueError` 子类或共享 helper 收紧。
+  2. `research_rows.RISK_TRIGGER_WORDS` 与 `research_publication.claims_safe` 内联的风险词正则重复；测试只钉住字面，不钉住两处实现一致。
+  3. 删除 7 个旧兼容测试后，`tests/test_valuation_analysis.py` 的 `_valuation_card` 成为未调用死 helper。
+  4. 测试局部 `card()` 与既有 helper 重复（industry 有既有 `EvidenceCard` 辅助；framework 无既有辅助可接受；`tests/test_investment_fidelity.py` 契约测试再次构造 `EvidenceCard`）。
+  5. 八节 renderer 中 `citations=[citation] if citation else []` 与 `sources=...` 约 11/9 处重复；`kind_labels` 在 `investment_framework`/`judgment_analysis` 重复定义。
+  6. 测试辅助冗余/精度：`tests/test_research_ledger.py` 空集重复断言、`tests/test_research_rows.py` 重复覆盖 `-0.004 -> -0`、`_CITATION_FSTRING`/`_ATTRIBUTION_LITERAL` 覆盖有限。
+  7. 历史批次“剩余 2 处私有引用归候选 05”的旧表述未加交叉引用；按 QUALITY 规则属历史记录，非现行矛盾，未改。
+- Spec 观察（4 条，均未修、不阻塞）：
+  1. `financial_analysis` computed 公式次行引用回退 `refs = citations or _citations([prior, current])`，对“`citations=[]` 且 prior/current 自带 `citation_id`”的手造映射与旧实现不同；公开入口必设 `citations`，固定语料/会话入口不变，已在工单 02 与 `QUALITY.md` 披露。
+  2. 降级包装捕获面偏宽：未来静态文案含触发词会被静默降为 `fact_row`（当前静态文案不含触发词）；`_note_row` 保留原 `terminator`（现有命中本为 `""`，输出逐字一致）。
+  3. 守卫使非行业/框架小节的手造 analysis 映射（note/gap/calculation 含 `%` 或风险词）由正常渲染变为抛 `ValueError`；公开路径触发点仅在行业/框架，属用户裁定局部例外的固有边界。
+  4. 结构断言盲区：`.format` 式引用、拆分拼接、别名导入可漏检或误报；当前源码无此写法。
+- 已核对（审查确认）：`research_rows` 零 `aika` 依赖、14 个公开接口、守卫与负零边界；八节迁移与四份 fidelity fixture 逐字一致；7 个旧兼容测试的删除范围与保留的 judgment 无风险证据边界用例均正确；契约测试逐节 `pass` 且 `claims_safe`；核验/发布/`numeric_evidence`/`section_composition`/runner/台账/Web 零改动；文档与计数一致。`git diff 76a1ca5..HEAD` 为 29 files, +1584/-514；`git diff 76a1ca5..HEAD -- tests/fixtures` 为空。
+- 全量验证（`71ce25e`，代码 `13630f5`，工作树干净、无并发重负载）：
+  - `./docs/project-tracking/init.sh check`：退出 0，`1414 passed, 29 skipped`，2 条既有 websockets 弃用告警，1178.19s；`web/` 无改动，跳过前端 lint/build。
+  - `./docs/project-tracking/init.sh test`：退出 0，`1844 passed, 58 skipped`，2 条既有 websockets 弃用告警，1141.59s。
+  - 隔离 Vite 5179 + Chrome：`AIKA_WEB_TEST_URL=http://127.0.0.1:5179 .venv/bin/python -m pytest -q tests/test_research_browser.py -k 'investment_'` → `9 passed, 18 deselected`（19.29s）；跑完已停止该 5179 实例。
+  - `git diff --check` 通过；未推送；未连接真实模型、数据库或外部数据源。
+- 未修项与归属：时间一致性容忍度（`temporal_consistency_check` 在证据来源年份跨 ≥2 年且正文出现“当前/目前/现在/最新”时给 `warn`，使 `claims_safe` 为假）仅记录不修：valuation“当前市盈率”与 framework 未满足条件“当前为”为已知潜在触发点；缺陷①（同年不同季度、`numeric_evidence` 季度粒度）仍留后续独立工单；`_format_percent` 边界、`DisclosureAmount`、非递归括注正则、`strip_*_claims` 循环重复、领域切分与兜底 heading 判断等既有债未动；上述 7 条 Standards 判断项与 4 条 Spec 观察未修/仅记录，后续是否处理另行决定。
+- 未验证范围：以上为离线假模型/合成语料、API 拦截浏览器用例与本机进程验证，不代表真实数据源、真实模型质量或真实前端验收；真实模型、真实数据库、真实数据源未验证；`check` 的 29 skipped 与 `test` 的 58 skipped 均为既有 opt-in/条件跳过项（如真实 PostgreSQL、浏览器未设 URL 等），本批未新增或解除跳过；浏览器投资子集只验证 Markdown 渲染与刷新后持久化，不替代真实后端浏览器验收。三张工单原记录的未验证范围不变。
