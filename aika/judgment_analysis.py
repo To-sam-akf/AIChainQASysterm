@@ -35,7 +35,7 @@ from aika.evidence_card import (
     source_class,
     source_text,
 )
-from aika.growth_analysis import _metric
+from aika.financial_analysis import metric_entry
 
 _HEADING = "## 投资研究结论与多空情景"
 DIRECTION_LABELS = {"bullish": "偏多", "neutral": "中性", "bearish": "偏空",
@@ -141,7 +141,7 @@ def _demand_signal(growth: Any) -> dict[str, Any]:
 
 
 def _financial_signal(financial: Any, key: str) -> dict[str, Any]:
-    metric = _metric(financial, key)
+    metric = metric_entry(financial, key)
     label = FINANCIAL_LABELS.get(key, SIGNAL_LABELS.get(key, key))
     if not isinstance(metric, Mapping):
         return _signal("unknown", reason=f"缺少可核验的{label}。")
@@ -180,7 +180,7 @@ def _ai_signal(ai: Any) -> dict[str, Any]:
 
 def _financial_conflict(financial: Any) -> dict[str, Any] | None:
     for key in ("revenue", "net_profit"):
-        metric = _metric(financial, key)
+        metric = metric_entry(financial, key)
         if not isinstance(metric, Mapping):
             continue
         comparison = dict(metric.get("comparison") or {})

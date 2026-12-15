@@ -719,3 +719,44 @@ def test_unmarked_non_numeric_parenthetical_keeps_the_conservative_exclusion():
         "公司2025年度营业收入（营业成本）为1亿元。")])
     comparison = _analysis_metric(analysis, "revenue")["comparison"]
     assert comparison["status"] == "missing"
+
+
+def test_metric_entry_returns_the_matching_metric_mapping():
+    from aika.financial_analysis import metric_entry
+
+    revenue = {"key": "revenue", "comparison": {"status": "computed"}}
+    net_profit = {"key": "net_profit", "comparison": {"status": "single"}}
+    analysis = {"metrics": [revenue, net_profit]}
+    assert metric_entry(analysis, "revenue") is revenue
+    assert metric_entry(analysis, "net_profit") is net_profit
+
+
+def test_metric_entry_returns_none_when_the_key_is_missing():
+    from aika.financial_analysis import metric_entry
+
+    analysis = {"metrics": [{"key": "revenue", "comparison": {"status": "computed"}}]}
+    assert metric_entry(analysis, "net_profit") is None
+    assert metric_entry(analysis, "") is None
+
+
+def test_metric_entry_returns_none_without_metrics():
+    from aika.financial_analysis import metric_entry
+
+    assert metric_entry({}, "revenue") is None
+    assert metric_entry({"metrics": []}, "revenue") is None
+    assert metric_entry({"metrics": None}, "revenue") is None
+
+
+@pytest.mark.parametrize("analysis", [None, "analysis", [{"key": "revenue"}], 42])
+def test_metric_entry_returns_none_for_non_mapping_analysis(analysis):
+    from aika.financial_analysis import metric_entry
+
+    assert metric_entry(analysis, "revenue") is None
+
+
+def test_metric_entry_returns_the_first_matching_metric_for_duplicate_keys():
+    from aika.financial_analysis import metric_entry
+
+    first = {"key": "revenue", "comparison": {"status": "computed"}}
+    second = {"key": "revenue", "comparison": {"status": "single"}}
+    assert metric_entry({"metrics": [first, second]}, "revenue") is first

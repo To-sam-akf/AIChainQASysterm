@@ -435,6 +435,16 @@ def analyze_financials(company: str, cards: Iterable[Any], *, full_name: str = "
     }
 
 
+def metric_entry(analysis: Any, key: str) -> Mapping[str, Any] | None:
+    """Return the first metric mapping with ``key`` from a financial analysis."""
+    if not isinstance(analysis, Mapping):
+        return None
+    for metric in analysis.get("metrics") or []:
+        if str(metric.get("key") or "") == key:
+            return metric
+    return None
+
+
 def _dedupe(values: list[dict[str, Any]]) -> list[dict[str, Any]]:
     output, seen = [], set()
     for item in values:

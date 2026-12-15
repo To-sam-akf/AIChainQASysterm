@@ -16,8 +16,16 @@ import copy
 import json
 from pathlib import Path
 
+import aika.ai_business
+import aika.financial_analysis
+import aika.growth_analysis
+import aika.industry_analysis
+import aika.investment_framework
+import aika.judgment_analysis
 import aika.langgraph_runner
+import aika.market_analysis
 import aika.research_ledger
+import aika.valuation_analysis
 from aika.research_ledger import ResearchLedger, build_research_ledger
 
 FIXTURE = json.loads(
@@ -53,6 +61,23 @@ ANALYZE_IMPORTS = {
     "analyze_framework": "aika.investment_framework",
 }
 ANALYSIS_MODULE_PATHS = frozenset(ANALYZE_IMPORTS.values())
+ANALYSIS_MODULES = {
+    "aika.ai_business": aika.ai_business,
+    "aika.financial_analysis": aika.financial_analysis,
+    "aika.industry_analysis": aika.industry_analysis,
+    "aika.market_analysis": aika.market_analysis,
+    "aika.growth_analysis": aika.growth_analysis,
+    "aika.valuation_analysis": aika.valuation_analysis,
+    "aika.judgment_analysis": aika.judgment_analysis,
+    "aika.investment_framework": aika.investment_framework,
+}
+# After _metric moved to financial_analysis.metric_entry, only these two
+# private cross-module imports remain among the eight sections; both belong to
+# candidate 05 (render/format vocabulary) per D-072.
+REMAINING_PRIVATE_CROSS_IMPORTS = {
+    ("aika.valuation_analysis", "aika.financial_analysis", "_format_number"),
+    ("aika.growth_analysis", "aika.industry_analysis", "_caliber_text"),
+}
 FORBIDDEN_LEDGER_MODULES = frozenset(
     ("section_composition", "evidence_card", "period_amount", "numeric_evidence"))
 
@@ -385,3 +410,32 @@ def test_ledger_owns_analyze_calls_and_projection_and_imports_only_public_sectio
     literals = _string_literals(tree)
     assert set(RESULT_ORDER) <= literals, set(RESULT_ORDER) - literals
     assert "model_claims_removed" in literals
+
+
+def test_cross_module_private_imports_are_only_the_two_remaining_candidates():
+    assert set(ANALYSIS_MODULES) == set(ANALYSIS_MODULE_PATHS)
+    cross_imports = set()
+    for source, module in ANALYSIS_MODULES.items():
+        for target, name in _imported_names(_module_tree(module)):
+            if target in ANALYSIS_MODULES and target != source and name.startswith("_"):
+                cross_imports.add((source, target, name))
+    assert cross_imports == REMAINING_PRIVATE_CROSS_IMPORTS
+
+
+def test_metric_entry_is_owned_by_financial_analysis_and_called_by_growth_and_judgment():
+    metric_entry = getattr(aika.financial_analysis, "metric_entry", None)
+    assert callable(metric_entry)
+    assert metric_entry.__module__ == "aika.financial_analysis"
+    assert any(isinstance(node, ast.FunctionDef) and node.name == "metric_entry"
+               for node in _module_tree(aika.financial_analysis).body)
+    for source in ("aika.growth_analysis", "aika.judgment_analysis"):
+        tree = _module_tree(ANALYSIS_MODULES[source])
+        assert ("aika.financial_analysis", "metric_entry") in set(_imported_names(tree)), source
+        assert "metric_entry" in _called_names(tree), source
+
+
+def test_judgment_stops_importing_growth_and_metric_is_removed_without_reexport():
+    judgment_imports = list(_imported_names(_module_tree(aika.judgment_analysis)))
+    assert not [item for item in judgment_imports if item[0] == "aika.growth_analysis"]
+    assert not hasattr(aika.growth_analysis, "_metric")
+    assert not hasattr(aika.judgment_analysis, "_metric")

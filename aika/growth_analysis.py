@@ -14,8 +14,8 @@ uncalibrated probability, target price or trade advice is produced.
 
 Card accessors, company scoping, source classification and citation ordering
 are reused from the evidence card reader; period ordering comes from the shared
-period/amount vocabulary, while the caliber display helper still comes from the
-industry section.
+period/amount vocabulary, the metric lookup helper comes from the financial
+section, while the caliber display helper still comes from the industry section.
 """
 from __future__ import annotations
 
@@ -37,6 +37,7 @@ from aika.evidence_card import (
     source_class,
     source_text,
 )
+from aika.financial_analysis import metric_entry
 from aika.industry_analysis import _caliber_text
 from aika.period_amount import period_sort_key
 
@@ -80,15 +81,6 @@ GROWTH_MISLEADING = (
         r"订单[^。；;！？\n]{0,20}?(?:增长|上升|增加|提升|下降|减少)"
         r"[^。；;！？\n]{0,10}?\d+(?:\.\d+)?\s*[%％]")),
 )
-
-
-def _metric(analysis: Any, key: str) -> Mapping[str, Any] | None:
-    if not isinstance(analysis, Mapping):
-        return None
-    for metric in analysis.get("metrics") or []:
-        if str(metric.get("key") or "") == key:
-            return metric
-    return None
 
 
 def _demand_stage(industry: Any) -> dict[str, Any]:
@@ -217,7 +209,7 @@ def _financial_stage(analysis: Any, metric_key: str, stage_key: str,
         "status": "missing", "direction": "", "comparison": {}, "reason": "",
         "citations": [],
     }
-    metric = _metric(analysis, metric_key)
+    metric = metric_entry(analysis, metric_key)
     if metric is None:
         stage["reason"] = f"缺少可核验的{label}数据，无法计算同期变化。"
         return stage
