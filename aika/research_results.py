@@ -1,7 +1,13 @@
 """Closed, typed JSON codecs for durable query and graph values.
 
 Only explicitly listed DTO classes are accepted. Data never names an import.
+A DTO may expose a classmethod ``checkpoint_optional_fields()`` returning a
+mapping from field name to the value used when an earlier checkpoint omitted
+that field. Declared names must be real fields of the DTO; malformed
+declarations fail closed. Undeclared missing fields and unknown or extra
+fields still reject the payload.
 """
+from collections.abc import Mapping
 from dataclasses import fields, is_dataclass
 from functools import lru_cache
 import math
@@ -40,6 +46,26 @@ def result_types():
 @lru_cache(maxsize=None)
 def _hints(cls):
     return get_type_hints(cls)
+
+
+def _checkpoint_optional_fields(cls, names):
+    """Read and validate a DTO's checkpoint-optional field declaration."""
+    if not hasattr(cls, "checkpoint_optional_fields"):
+        return {}
+    declaration = cls.checkpoint_optional_fields
+    if not callable(declaration):
+        raise ValueError(f"Invalid checkpoint optional fields declaration on {cls.__name__}")
+    declared = declaration()
+    if not isinstance(declared, Mapping):
+        raise ValueError(f"Invalid checkpoint optional fields declaration on {cls.__name__}")
+    optional = {}
+    for name, default in declared.items():
+        if type(name) is not str:
+            raise ValueError(f"Invalid checkpoint optional field name on {cls.__name__}")
+        if name not in names:
+            raise ValueError(f"Unknown checkpoint optional field {name!r} on {cls.__name__}")
+        optional[name] = default
+    return optional
 
 
 def validate_type(value, expected, location="value"):
@@ -138,6 +164,15 @@ def encode_result(value):
 
 
 def decode_result(value):
+    """Decode a persisted value back into allowlisted DTOs.
+
+    A DTO's ``checkpoint_optional_fields()`` mapping may declare fields that
+    earlier checkpoints could omit, together with the value to substitute when
+    missing. The declaration must be callable and return a mapping of string
+    keys naming real DTO fields; it is validated on every decode, even when the
+    payload is complete. Missing fields are filled from the declaration and
+    then pass the same type and count validation as any other field.
+    """
     if type(value) is list:
         return [decode_result(item) for item in value]
     if type(value) is dict:
@@ -148,16 +183,14 @@ def decode_result(value):
             if cls is None or type(value["fields"]) is not dict:
                 raise ValueError("Unknown query result DTO")
             names = set(cls.model_fields) if issubclass(cls, BaseModel) else {field.name for field in fields(cls)}
+            optional = _checkpoint_optional_fields(cls, names)
             fields_payload = value["fields"]
             missing = names - set(fields_payload)
             extra = set(fields_payload) - names
-            # EvidenceCard.source_type was added after schema v3/codec v1.
-            # Existing checkpoints predate the optional field; decode them with
-            # the dataclass default while still rejecting unknown fields.
-            if extra or (missing and not (cls.__name__ == "EvidenceCard" and missing == {"source_type"})):
+            if extra or (missing - set(optional)):
                 raise ValueError("Missing or unexpected DTO fields")
             if missing:
-                fields_payload = {**fields_payload, "source_type": ""}
+                fields_payload = {**fields_payload, **{name: optional[name] for name in missing}}
             decoded = {key: decode_result(item) for key, item in fields_payload.items()}
             for name, item in decoded.items():
                 validate_type(item, _hints(cls)[name], f"{cls.__name__}.{name}")

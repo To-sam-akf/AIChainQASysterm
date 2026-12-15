@@ -72,6 +72,11 @@ class EvidenceCard:
         row["relation_label"] = RELATION_LABELS.get(self.relation, self.relation)
         return row
 
+    @classmethod
+    def checkpoint_optional_fields(cls) -> dict[str, Any]:
+        """Fields older checkpoints may omit, mapped to their decode value."""
+        return {"source_type": ""}
+
 
 def search_csv_graph(
     graph: LocalKnowledgeGraph,

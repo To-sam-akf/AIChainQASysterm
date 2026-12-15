@@ -1,13 +1,17 @@
 """P7 graph checkpoint codecs: closed types, fields and node contracts."""
-from dataclasses import MISSING, fields, is_dataclass
+from dataclasses import MISSING, dataclass, fields, is_dataclass
 from copy import deepcopy
 from typing import Any, Union, get_args, get_origin, get_type_hints
+import inspect
 import json
+from pathlib import Path
 import threading
 import types
 
 import pytest
+from pydantic import BaseModel
 
+import aika.research_results
 from aika.agent_state import AgentRetrievalState, AgentTraceStep
 from aika.agent_tools import AgentToolCall
 from aika.agents.centralized import AgentAssignment, AgentResult, EvidenceCandidate, ReviewReport
@@ -22,6 +26,103 @@ from aika.research_state import ArtifactEntry, SourceDependency
 
 META = dict(task_id='task', config_fingerprint='a'*64, checkpoint_id='checkpoint',
             next_node='verify_answer', last_completed_node='generate_answer', round_index=0)
+
+
+@dataclass(frozen=True)
+class SyntheticOptionalDTO:
+    required: str
+    optional: str = "current"
+    unlisted: str = "defaulted"
+
+    @classmethod
+    def checkpoint_optional_fields(cls) -> dict[str, Any]:
+        return {"optional": "legacy"}
+
+
+class SyntheticOptionalModel(BaseModel):
+    required: str
+    optional: str = "current"
+    unlisted: str = "defaulted"
+
+    @classmethod
+    def checkpoint_optional_fields(cls) -> dict[str, Any]:
+        return {"optional": "legacy"}
+
+
+@dataclass(frozen=True)
+class SyntheticMissingDeclarationDTO:
+    value: str = "current"
+
+    @classmethod
+    def checkpoint_optional_fields(cls) -> dict[str, Any]:
+        return {"typo": "legacy"}
+
+
+@dataclass(frozen=True)
+class SyntheticNonCallableDeclarationDTO:
+    value: str = "current"
+    checkpoint_optional_fields = {"value": "legacy"}
+
+
+@dataclass(frozen=True)
+class SyntheticNonMappingDeclarationDTO:
+    value: str = "current"
+
+    @classmethod
+    def checkpoint_optional_fields(cls):
+        return ["value"]
+
+
+@dataclass(frozen=True)
+class SyntheticNonStringKeyDeclarationDTO:
+    value: str = "current"
+
+    @classmethod
+    def checkpoint_optional_fields(cls):
+        return {1: "legacy"}
+
+
+@dataclass(frozen=True)
+class SyntheticBadDefaultDeclarationDTO:
+    value: str = "current"
+
+    @classmethod
+    def checkpoint_optional_fields(cls):
+        return {"value": 7}
+
+
+def allow_synthetic(monkeypatch, *classes):
+    base = result_types()
+    monkeypatch.setattr(aika.research_results, "result_types",
+                        lambda: {**base, **{cls.__name__: cls for cls in classes}})
+
+
+def evidence_card_nodes(node, path=()):
+    if type(node) is dict:
+        if node.get("dto") == "EvidenceCard" and type(node.get("fields")) is dict:
+            yield path, node
+        for key, item in node.items():
+            yield from evidence_card_nodes(item, path + (key,))
+    elif type(node) is list:
+        for index, item in enumerate(node):
+            yield from evidence_card_nodes(item, path + (index,))
+
+
+def evidence_cards(node):
+    if isinstance(node, EvidenceCard):
+        yield node
+    elif is_dataclass(node) and not isinstance(node, type):
+        for field in fields(node):
+            yield from evidence_cards(getattr(node, field.name))
+    elif isinstance(node, BaseModel):
+        for name in type(node).model_fields:
+            yield from evidence_cards(getattr(node, name))
+    elif type(node) is dict:
+        for item in node.values():
+            yield from evidence_cards(item)
+    elif type(node) in (list, tuple):
+        for item in node:
+            yield from evidence_cards(item)
 
 
 @pytest.mark.parametrize("name,kwargs", [
@@ -157,3 +258,139 @@ def test_forbidden_runtime_values_in_data_fields_cannot_be_stringified():
             encode_graph_state(state,**META)
     with pytest.raises(ValueError):
         encode_result(QuestionPlan('q','company_profile',companies='invalid'))
+
+
+def test_evidence_card_declares_only_source_type_as_checkpoint_optional():
+    assert EvidenceCard.checkpoint_optional_fields() == {"source_type": ""}
+
+
+def test_codec_has_no_evidence_card_specific_branch():
+    source = Path(aika.research_results.__file__).read_text(encoding="utf-8")
+    assert "source_type" not in source
+    assert "EvidenceCard" not in inspect.getsource(decode_result)
+    assert result_types()["EvidenceCard"] is EvidenceCard
+    assert len(result_types()) == 26
+
+
+def test_old_graph_checkpoint_without_source_type_still_decodes():
+    payload = encode_graph_state(graph(), **META)
+    nodes = list(evidence_card_nodes(payload))
+    paths = [".".join(str(part) for part in path) for path, _ in nodes]
+    assert len(paths) == 4 and all("source_type" in node["fields"] for _, node in nodes)
+    for wanted in ("raw_cards", "evidence_cards", "candidate_entries", "candidates"):
+        assert any(wanted in path for path in paths), paths
+    for _, node in nodes:
+        node["fields"].pop("source_type")
+    restored = decode(json.loads(json.dumps(payload)))
+    assert restored == graph()
+    cards = list(evidence_cards(restored))
+    assert len(cards) == 4 and all(card.source_type == "" for card in cards)
+    reencoded = encode_graph_state(restored, **META)
+    assert reencoded == encode_graph_state(graph(), **META)
+    assert all(node["fields"]["source_type"] == "" for _, node in evidence_card_nodes(reencoded))
+
+
+def test_old_graph_checkpoint_rejects_missing_other_evidence_card_default_fields():
+    default_fields = [field.name for field in fields(EvidenceCard) if field.default is not MISSING]
+    other_defaults = [name for name in default_fields if name != "source_type"]
+    assert len(default_fields) == 33 and len(other_defaults) == 32
+    for name in other_defaults:
+        payload = encode_graph_state(graph(), **META)
+        for _, node in list(evidence_card_nodes(payload)):
+            node["fields"].pop(name)
+        with pytest.raises(ValueError, match="Missing or unexpected DTO fields"):
+            decode(payload)
+
+
+def test_real_evidence_card_missing_source_is_rejected():
+    card = EvidenceCard('E1', 'rag', 'title', 'original passage', source='report', score=1.0)
+    payload = json.loads(json.dumps(encode_result(card)))
+    assert payload["fields"]["source_type"] == ""
+    payload["fields"].pop("source")
+    with pytest.raises(ValueError, match="Missing or unexpected DTO fields"):
+        decode_result(payload)
+
+
+def test_synthetic_dataclass_declared_field_decodes_with_declaration_default(monkeypatch):
+    allow_synthetic(monkeypatch, SyntheticOptionalDTO)
+    original = SyntheticOptionalDTO(required="r", optional="current", unlisted="u")
+    present = json.loads(json.dumps(encode_result(original)))
+    assert present["fields"]["optional"] == "current"
+    assert decode_result(present).optional == "current"
+    present["fields"].pop("optional")
+    restored = decode_result(present)
+    assert type(restored) is SyntheticOptionalDTO
+    assert (restored.required, restored.unlisted, restored.optional) == ("r", "u", "legacy")
+    assert type(restored.optional) is str
+    reencoded = encode_result(restored)
+    assert reencoded["dto"] == "SyntheticOptionalDTO"
+    assert reencoded["fields"]["optional"] == "legacy"
+    assert decode_result(reencoded) == restored
+
+
+def test_synthetic_dataclass_undeclared_missing_and_extra_fields_are_rejected(monkeypatch):
+    allow_synthetic(monkeypatch, SyntheticOptionalDTO)
+    base = json.loads(json.dumps(
+        encode_result(SyntheticOptionalDTO(required="r", optional="current", unlisted="u"))))
+    for name in ("unlisted", "required"):
+        payload = deepcopy(base)
+        payload["fields"].pop(name)
+        with pytest.raises(ValueError, match="Missing or unexpected DTO fields"):
+            decode_result(payload)
+    extra = deepcopy(base)
+    extra["fields"]["extra"] = "x"
+    with pytest.raises(ValueError, match="Missing or unexpected DTO fields"):
+        decode_result(extra)
+
+
+@pytest.mark.parametrize("cls", [
+    SyntheticMissingDeclarationDTO,
+    SyntheticNonCallableDeclarationDTO,
+    SyntheticNonMappingDeclarationDTO,
+    SyntheticNonStringKeyDeclarationDTO,
+])
+def test_invalid_checkpoint_optional_declarations_are_rejected_even_with_complete_payload(monkeypatch, cls):
+    allow_synthetic(monkeypatch, cls)
+    payload = json.loads(json.dumps(encode_result(cls(value="current"))))
+    with pytest.raises(ValueError):
+        decode_result(payload)
+    payload["fields"]["value"] = "other"
+    with pytest.raises(ValueError):
+        decode_result(payload)
+
+
+def test_declared_default_type_is_validated_when_missing_field_is_filled(monkeypatch):
+    allow_synthetic(monkeypatch, SyntheticBadDefaultDeclarationDTO)
+    complete = json.loads(json.dumps(encode_result(SyntheticBadDefaultDeclarationDTO(value="current"))))
+    assert decode_result(complete).value == "current"
+    missing = deepcopy(complete)
+    missing["fields"].pop("value")
+    with pytest.raises(ValueError, match="Invalid scalar"):
+        decode_result(missing)
+
+
+def test_synthetic_basemodel_declared_field_decodes_with_declaration_default(monkeypatch):
+    allow_synthetic(monkeypatch, SyntheticOptionalModel)
+    original = SyntheticOptionalModel(required="r", optional="current", unlisted="u")
+    present = json.loads(json.dumps(encode_result(original)))
+    assert decode_result(present).optional == "current"
+    present["fields"].pop("optional")
+    restored = decode_result(present)
+    assert type(restored) is SyntheticOptionalModel
+    assert (restored.required, restored.unlisted, restored.optional) == ("r", "u", "legacy")
+    assert encode_result(restored)["fields"]["optional"] == "legacy"
+
+
+def test_synthetic_basemodel_undeclared_missing_and_extra_fields_are_rejected(monkeypatch):
+    allow_synthetic(monkeypatch, SyntheticOptionalModel)
+    base = json.loads(json.dumps(
+        encode_result(SyntheticOptionalModel(required="r", optional="current", unlisted="u"))))
+    for name in ("unlisted", "required"):
+        payload = deepcopy(base)
+        payload["fields"].pop(name)
+        with pytest.raises(ValueError, match="Missing or unexpected DTO fields"):
+            decode_result(payload)
+    extra = deepcopy(base)
+    extra["fields"]["extra"] = "x"
+    with pytest.raises(ValueError, match="Missing or unexpected DTO fields"):
+        decode_result(extra)
