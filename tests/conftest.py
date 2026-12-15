@@ -22,6 +22,7 @@ TEST_CATEGORIES: dict[str, str | tuple[str, ...]] = {
     "test_investment_fidelity.py": "offline",
     "test_section_composition.py": "offline",
     "test_ai_business.py": "offline",
+    "test_period_amount.py": "offline",
     "test_financial_analysis.py": "offline",
     "test_industry_analysis.py": "offline",
     "test_market_analysis.py": "offline",
