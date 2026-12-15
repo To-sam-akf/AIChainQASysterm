@@ -7,7 +7,7 @@
     "to-spec": "done",
     "to-tickets": "done",
     "implement": "done",
-    "review": "in_progress"
+    "review": "done"
   },
   "tickets": {
     "01": {
@@ -30,5 +30,5 @@
     }
   },
   "waiting": [],
-  "updatedAt": "2026-12-15T22:21:30+08:00"
+  "updatedAt": "2026-12-15T23:01:22+08:00"
 }
